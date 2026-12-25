@@ -194,6 +194,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `primary.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `cancel.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `leading.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `primary.onPress` — Event handler; use component events/actions with an app binding.
+- `cancel.onPress` — Event handler; use component events/actions with an app binding.
+- `leading.onPress` — Event handler; use component events/actions with an app binding.

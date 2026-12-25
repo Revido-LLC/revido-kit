@@ -231,6 +231,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `blob` — Blob is a runtime object, not a JSON object.

@@ -212,4 +212,4 @@ const [view, setView] = useState<"list" | "map">("list");
 
 ## Unsupported props
 
-- `onViewChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onViewChange` — Event handler; use component events/actions with an app binding.

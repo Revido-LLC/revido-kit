@@ -502,23 +502,23 @@ const columns = helper.columns([
       "default": 5
     },
     "getRowLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
     },
     "isRowDisabled": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Disable interactions on auxiliary data rows such as totals and empty placeholders."
     },
     "renderGroupHeader": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Content before a visible row; return null when it continues the previous group. Spans every column."
     },
     "renderRowDetails": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Full-width content after a row; return null while collapsed. Expansion state stays with the owner."
     },
     "rowDataAttributes": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Domain metadata (data-testid, data-person, etc.) for real data rows only."
     },
     "footer": {
@@ -719,7 +719,7 @@ const columns = helper.columns([
               "description": "Y position relative to the target."
             },
             "continuePropagation": {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+              "x-kit-unsupported": "Function or render prop; needs app code.",
               "description": "By default, press events stop propagation to parent elements.\nIn cases where a handler decides not to handle a specific event,\nit can call `continuePropagation()` to allow a parent to handle it."
             }
           },
@@ -836,9 +836,9 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Unsupported props
 
-- `onRowSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onSortingChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onPaginationChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRowSelectionChange` — Event handler; use component events/actions with an app binding.
+- `onSortingChange` — Event handler; use component events/actions with an app binding.
+- `onPaginationChange` — Event handler; use component events/actions with an app binding.
 - `maxHeight` — `${number}rem` is not a supported JSON type.
 - `maxHeight` — `${number}vh` is not a supported JSON type.
 - `maxHeight` — `${number}dvh` is not a supported JSON type.
@@ -855,16 +855,16 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `columnWidths.*.maxWidth` — `${number}rem` is not a supported JSON type.
 - `columnWidths.*.maxWidth` — `var(--${string})` is not a supported JSON type.
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.
-- `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRowAction` — Event handler; use component events/actions with an app binding.
 - `onRowPress.row` — Unresolved generic TData requires an app binding.
 - `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
 - `onRowPress.event.target` — Element is a runtime object, not a JSON object.
-- `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
-- `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `getRowLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
-- `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.
-- `renderRowDetails` — Function/render prop requires application code; it is not a literal or binding.
-- `rowDataAttributes` — Function/render prop requires application code; it is not a literal or binding.
+- `onRowPress.event.key` — DOM escape hatch or mounted reference; not settable.
+- `onRowPress.event.continuePropagation` — Function or render prop; needs app code.
+- `onRowPress` — Event handler; use component events/actions with an app binding.
+- `getRowLabel` — Function or render prop; needs app code.
+- `isRowDisabled` — Function or render prop; needs app code.
+- `renderGroupHeader` — Function or render prop; needs app code.
+- `renderRowDetails` — Function or render prop; needs app code.
+- `rowDataAttributes` — Function or render prop; needs app code.
 - `footerDataAttributes` — DataTableDataAttributes has no expressible JSON fields.

@@ -104,7 +104,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ]
     },
@@ -131,5 +131,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `children` — Function or render prop; needs app code.

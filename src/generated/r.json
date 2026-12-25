@@ -2115,7 +2115,7 @@
         {
           "path": "components/app-frame.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/app-frame\n// Supply your own: crumbs, children\nimport { AppFrame, SidebarProvider, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n        <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n        <PageContent>{children}</PageContent>\n      </AppFrame>\n    </SidebarProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/app-frame\n// Supply your own: crumbs, children\nimport { AppFrame, SidebarProvider, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6923,7 +6923,7 @@
         {
           "path": "components/page-bar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-bar\n// Supply your own: crumbs, children\nimport { PageBar, SidebarProvider, AppFrame, Sidebar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n        <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n        <PageContent>{children}</PageContent>\n      </AppFrame>\n    </SidebarProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-bar\n// Supply your own: crumbs, children\nimport { PageBar, SidebarProvider, AppFrame, Sidebar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6952,7 +6952,7 @@
         {
           "path": "components/page-content.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-content\n// Supply your own: crumbs, children\nimport { PageContent, SidebarProvider, AppFrame, Sidebar, PageBar, SidebarTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n        <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n        <PageContent>{children}</PageContent>\n      </AppFrame>\n    </SidebarProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-content\n// Supply your own: crumbs, children\nimport { PageContent, SidebarProvider, AppFrame, Sidebar, PageBar, SidebarTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9240,7 +9240,7 @@
         {
           "path": "components/sidebar-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-header\nimport { SidebarHeader, SidebarProvider, SidebarTrigger, Sidebar, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-header\nimport { SidebarHeader, SidebarProvider, SidebarTrigger, Sidebar, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9296,7 +9296,7 @@
         {
           "path": "components/sidebar-provider.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-provider\n// Supply your own: crumbs, children\nimport { SidebarProvider, AppFrame, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n        <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n        <PageContent>{children}</PageContent>\n      </AppFrame>\n    </SidebarProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-provider\n// Supply your own: crumbs, children\nimport { SidebarProvider, AppFrame, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9324,7 +9324,7 @@
         {
           "path": "components/sidebar-section.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-section\nimport { SidebarSection, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-section\nimport { SidebarSection, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9352,7 +9352,7 @@
         {
           "path": "components/sidebar-toggle.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-toggle\nimport { SidebarToggle, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-toggle\nimport { SidebarToggle, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9380,7 +9380,7 @@
         {
           "path": "components/sidebar-trigger.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: crumbs, children\nimport { SidebarTrigger, SidebarProvider, AppFrame, Sidebar, PageBar, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n        <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n        <PageContent>{children}</PageContent>\n      </AppFrame>\n    </SidebarProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: crumbs, children\nimport { SidebarTrigger, SidebarProvider, AppFrame, Sidebar, PageBar, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {

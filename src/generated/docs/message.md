@@ -297,7 +297,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
@@ -369,11 +369,11 @@ Usage fragment · Supply the application values shown below.
       "default": "Attachments"
     },
     "moreAttachmentsLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Label for files beyond the first four. Pass a translation for non-English UIs."
     },
     "attachmentTypeLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "File kind shown on sent cards. Pass a translation for non-English UIs."
     },
     "className": {
@@ -462,10 +462,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `now` — Date is a runtime object, not a JSON object.
-- `copyText` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenAttachment` — Event handlers are not settable props; use component events/actions with an app binding.
-- `moreAttachmentsLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `attachmentTypeLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `copyText` — Function or render prop; needs app code.
+- `onOpenAttachment` — Event handler; use component events/actions with an app binding.
+- `moreAttachmentsLabel` — Function or render prop; needs app code.
+- `attachmentTypeLabel` — Function or render prop; needs app code.

@@ -261,7 +261,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
     },
     "errorMessage": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
     },
     "countries": {
@@ -930,8 +930,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `onChange.details.format.postalCodePattern` — RegExp is a runtime object, not a JSON object.
-- `onChange.details.format.subdivisions[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `onChange.details.format.subdivisions[].key` — DOM escape hatch or mounted reference; not settable.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `errorMessage` — Function or render prop; needs app code.

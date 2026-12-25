@@ -345,7 +345,7 @@ Usage fragment · Supply the application values shown below.
       "default": "Earlier"
     },
     "showMoreLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs."
     },
     "showLessLabel": {
@@ -382,6 +382,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `items[].leading.icon` — Function/render prop requires application code; it is not a literal or binding.
+- `items[].leading.icon` — Function or render prop; needs app code.
 - `now` — Date is a runtime object, not a JSON object.
-- `showMoreLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `showMoreLabel` — Function or render prop; needs app code.

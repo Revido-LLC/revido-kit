@@ -118,9 +118,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-image/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
+- `avatar-image/initials-without-a-photo` — Compose the parts to choose the initials yourself.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `onLoadingStatusChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `onLoadingStatusChange` — Event handler; use component events/actions with an app binding.

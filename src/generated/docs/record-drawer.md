@@ -474,10 +474,10 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Unsupported props
 
-- `onExitComplete` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `actions[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
-- `navigation.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
-- `navigation.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onBack` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExitComplete` — Event handler; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `actions[].onAction` — Event handler; use component events/actions with an app binding.
+- `navigation.onPrevious` — Event handler; use component events/actions with an app binding.
+- `navigation.onNext` — Event handler; use component events/actions with an app binding.
+- `onBack` — Event handler; use component events/actions with an app binding.
+- `onExpandedChange` — Event handler; use component events/actions with an app binding.

@@ -146,7 +146,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Shown when the field is invalid; defaults to the browser/validator message."
@@ -250,7 +250,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
@@ -258,12 +258,7 @@ Usage fragment · Supply the application values shown below.
     }
   },
   "additionalProperties": false,
-  "x-kit-aria": true,
-  "definitions": {
-    "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-    }
-  }
+  "x-kit-aria": true
 }
 ```
 
@@ -277,6 +272,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `className` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `errorMessage` — Function or render prop; needs app code.
+- `className` — Function or render prop; needs app code.

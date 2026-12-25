@@ -151,7 +151,7 @@ const menu = useContextMenu();
           "x-kit": "node"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ]
     }
@@ -212,10 +212,10 @@ const menu = useContextMenu();
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `onClose` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `onClose` — Event handler; use component events/actions with an app binding.
 - `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
-- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onSelectionChange` — Event handler; use component events/actions with an app binding.
+- `children` — Function or render prop; needs app code.

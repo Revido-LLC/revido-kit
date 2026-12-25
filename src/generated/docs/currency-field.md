@@ -175,7 +175,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages."
@@ -411,10 +411,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `errorMessage` — Function or render prop; needs app code.
+- `onChange` — Event handler; use component events/actions with an app binding.
 - `onFocus.payload` — FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app.
-- `onFocus` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onFocus` — Event handler; use component events/actions with an app binding.
 - `onBlur.payload` — FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onBlur` — Event handler; use component events/actions with an app binding.

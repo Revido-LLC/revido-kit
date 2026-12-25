@@ -162,7 +162,7 @@ Usage fragment · Supply the application values shown below.
       "description": "The current selection in the consuming board."
     },
     "setNodeRef": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Optional app drag ref; standard React ref is also supported."
     },
     "isOverlay": {
@@ -191,5 +191,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `setNodeRef` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `setNodeRef` — Function or render prop; needs app code.

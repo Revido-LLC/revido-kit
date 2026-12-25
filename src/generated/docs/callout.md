@@ -219,7 +219,7 @@ Usage fragment · Supply the application values shown below.
     "icon": {
       "anyOf": [
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         },
         {
           "type": "null"
@@ -276,7 +276,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Header content beside the title: progress, compact chips, or other concise context."
@@ -310,12 +310,7 @@ Usage fragment · Supply the application values shown below.
     }
   },
   "additionalProperties": false,
-  "x-kit-aria": true,
-  "definitions": {
-    "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-    }
-  }
+  "x-kit-aria": true
 }
 ```
 
@@ -348,9 +343,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `icon` — Function/render prop requires application code; it is not a literal or binding.
-- `onDismiss` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `summary` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `icon` — Function or render prop; needs app code.
+- `onDismiss` — Event handler; use component events/actions with an app binding.
+- `onExpandedChange` — Event handler; use component events/actions with an app binding.
+- `summary` — Function or render prop; needs app code.

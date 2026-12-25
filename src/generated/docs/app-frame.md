@@ -48,10 +48,12 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider>
-  <AppFrame className="h-dvh" sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-    <PageContent>{children}</PageContent>
-  </AppFrame>
+  <div className="flex h-dvh">
+    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
+      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
+      <PageContent>{children}</PageContent>
+    </AppFrame>
+  </div>
 </SidebarProvider>
 ```
 
@@ -74,7 +76,9 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider defaultCollapsed>
-  <AppFrame className="h-dvh" sidebar={<Sidebar aria-label="Main">…</Sidebar>}>{children}</AppFrame>
+  <div className="flex h-dvh">
+    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>{children}</AppFrame>
+  </div>
 </SidebarProvider>
 ```
 
@@ -149,10 +153,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `app-frame/edge-to-edge` — The default look: the page fills everything beside the sidebar and scrolls on its own. (documented: Prop sidebar is not a literal or binding.)
+- `app-frame/edge-to-edge` — The default look: the page fills everything beside the sidebar and scrolls on its own. (documented: Element div is outside the Kit catalog.)
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `contentRef` — React refs point to mounted objects; wire them in the app.

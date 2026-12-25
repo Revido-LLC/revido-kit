@@ -101,15 +101,12 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Example requires local variables, functions or state."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"expandedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"defaultExpandedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"onExpandedChange.payload","reason":"Set is a runtime collection; supply a JSON array or object binding."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -176,11 +173,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Example requires local variables, functions or state."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -246,12 +240,9 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Example requires local variables, functions or state."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -324,11 +315,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Example requires local variables, functions or state."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -400,7 +388,7 @@ export const manifest: KitManifest = {
             "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
           },
           "errorMessage": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
           },
           "countries": {
@@ -822,11 +810,11 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop value is not a literal or binding.","Prop messages is not a literal or binding."],
       "unsupported": [
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onChange.details.format.postalCodePattern","reason":"RegExp is a runtime object, not a JSON object."},
-        {"prop":"onChange.details.format.subdivisions[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"onChange.details.format.subdivisions[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -946,9 +934,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop onConfirm is not settable; use component events/actions.","Prop isOpen is not a literal or binding."],
       "unsupported": [
-        {"prop":"onConfirm","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onCancel","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onConfirm","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onCancel","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -1041,11 +1029,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Prop data is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -1151,11 +1136,8 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -1195,17 +1177,14 @@ export const manifest: KitManifest = {
           "id": "app-frame/edge-to-edge",
           "description": "The default look: the page fills everything beside the sidebar and scrolls on its own.",
           "element": {"type":"AppFrame","props":{}},
-          "unsupported": "Prop sidebar is not a literal or binding."
+          "unsupported": "Element div is outside the Kit catalog."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Prop sidebar is not a literal or binding.","Example has no roots; it needs a Kit element tree."],
+      "readinessReasons": ["Element div is outside the Kit catalog.","Example has no roots; it needs a Kit element tree."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"contentRef","reason":"React refs point to mounted objects; wire them in the app."}
       ]
     },
@@ -1306,12 +1285,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop item is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -1404,14 +1380,11 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop item is not a literal or binding.","Prop items is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onRemove","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onRemove","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onRetry","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -1450,14 +1423,11 @@ export const manifest: KitManifest = {
             },
             "description": "Files in display order. An empty list renders nothing."
           },
-          "openLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Accessible open name for each item."
-          },
+          "openLabel": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Accessible open name for each item."},
           "variant": {"type":"string","enum":["chip","card"],"description":"Sent messages use cards; composer drafts keep compact chips.","default":"chip"},
           "maxVisible": {"type":"number","description":"Maximum visible cards before the count chip. Chip lists show all items."},
-          "moreLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Remaining-count chip."},
-          "typeLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"File kind for cards."},
+          "moreLabel": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Remaining-count chip."},
+          "typeLabel": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"File kind for cards."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -1512,17 +1482,14 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop item is not a literal or binding.","Prop items is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onRemove","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"openLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"moreLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"typeLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onRemove","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onRetry","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"openLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"moreLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"typeLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -1614,11 +1581,8 @@ export const manifest: KitManifest = {
           "truncatedLabel": {"type":"string","description":"Truncation note.","default":"Showing the first part of this file."},
           "previousLabel": {"type":"string","description":"Previous file action.","default":"Previous file"},
           "nextLabel": {"type":"string","description":"Next file action.","default":"Next file"},
-          "positionLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Current position label."},
-          "sheetLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Sheet tab name for unnamed sheets."
-          },
+          "positionLabel": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Current position label."},
+          "sheetLabel": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Sheet tab name for unnamed sheets."},
           "sheetsLabel": {"type":"string","description":"Accessible sheet tab row name.","default":"Sheets"},
           "children": {"x-kit":"node"},
           "className": {
@@ -1695,16 +1659,13 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop item is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"content.onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onNavigate","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"positionLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sheetLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"content.onRetry","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onNavigate","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"positionLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"sheetLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -1761,12 +1722,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Prop header is not a literal or binding.","Element WorkspaceChooser is outside the Kit catalog."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "Avatar",
@@ -1817,12 +1773,12 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "avatar/sizes-and-shapes#md",
-          "description": "16 · 20 · 24 · 32 · 40 · 64 px. People are circles; companies rounded squares.",
+          "description": "People are circles, companies rounded squares.",
           "element": {"type":"Avatar","props":{"name":"Ada Lovelace","size":"md"}}
         },
         {
           "id": "avatar/sizes-and-shapes#lg",
-          "description": "16 · 20 · 24 · 32 · 40 · 64 px. People are circles; companies rounded squares.",
+          "description": "People are circles, companies rounded squares.",
           "element": {"type":"Avatar","props":{"name":"Acme Corp","shape":"company","size":"lg"}}
         },
         {
@@ -1832,7 +1788,7 @@ export const manifest: KitManifest = {
         },
         {
           "id": "avatar/small-project-team",
-          "description": "List the avatars by hand when the team is small enough to show everyone.",
+          "description": "A team small enough to show everyone.",
           "element": {
             "type": "AvatarGroup",
             "props": {},
@@ -1841,18 +1797,13 @@ export const manifest: KitManifest = {
         },
         {
           "id": "avatar/initials-without-a-photo",
-          "description": "Compose the image and fallback parts yourself when you need control over the initials.",
+          "description": "Compose the parts to choose the initials yourself.",
           "element": {"type":"Avatar","props":{},"children":[{"type":"AvatarImage","props":{"alt":"Priya Nair"}},{"type":"AvatarFallback","props":{"children":"PN"}}]}
         }
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop name is not a literal or binding.","Prop src is not a literal or binding.","Child expression requires application code."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "AvatarFallback",
@@ -1889,7 +1840,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "avatar-fallback/initials-without-a-photo",
-          "description": "Compose the image and fallback parts yourself when you need control over the initials.",
+          "description": "Compose the parts to choose the initials yourself.",
           "element": {"type":"Avatar","props":{},"children":[{"type":"AvatarImage","props":{"alt":"Priya Nair"}},{"type":"AvatarFallback","props":{"children":"PN"}}]}
         }
       ],
@@ -1900,12 +1851,7 @@ export const manifest: KitManifest = {
         "Prop src is not a literal or binding.",
         "Child expression requires application code."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "AvatarGroup",
@@ -1950,7 +1896,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "avatar-group/small-project-team",
-          "description": "List the avatars by hand when the team is small enough to show everyone.",
+          "description": "A team small enough to show everyone.",
           "element": {
             "type": "AvatarGroup",
             "props": {},
@@ -1965,12 +1911,7 @@ export const manifest: KitManifest = {
         "Prop src is not a literal or binding.",
         "Child expression requires application code."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "AvatarImage",
@@ -2004,7 +1945,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "avatar-image/initials-without-a-photo",
-          "description": "Compose the image and fallback parts yourself when you need control over the initials.",
+          "description": "Compose the parts to choose the initials yourself.",
           "element": {"type":"Avatar","props":{},"children":[{"type":"AvatarImage","props":{"alt":"Priya Nair"}},{"type":"AvatarFallback","props":{"children":"PN"}}]}
         }
       ],
@@ -2016,11 +1957,8 @@ export const manifest: KitManifest = {
         "Child expression requires application code."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onLoadingStatusChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onLoadingStatusChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -2127,11 +2065,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop icon is not a literal or binding.","Element Bell is outside the Kit catalog."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -2161,10 +2096,7 @@ export const manifest: KitManifest = {
             "description": "Horizontal for longer category labels; vertical for short sequences.",
             "default": "vertical"
           },
-          "valueFormat": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
-          },
+          "valueFormat": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Formats axis ticks, direct labels, tooltips and the accessible table."},
           "highlight": {"type":"string","description":"Label of the one emphasized bar. Defaults to the first maximum."},
           "children": {"x-kit":"node"},
           "className": {
@@ -2195,12 +2127,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Prop valueFormat is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"valueFormat","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"valueFormat","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -2272,7 +2201,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop items is not a literal or binding."],
-      "unsupported": [{"prop":"items[].onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"items[].onAction","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "Breakdown",
@@ -2366,11 +2295,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop lines is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -2415,8 +2341,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Element div is outside the Kit catalog.","Prop count is not a literal or binding."],
       "unsupported": [
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onClear","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onClear","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -2615,16 +2541,13 @@ export const manifest: KitManifest = {
         "Parent example does not contain Button."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressStart.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressStart","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onPressStart","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressEnd.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressEnd","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPressEnd","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -2742,11 +2665,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Element Bold is outside the Kit catalog."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -2817,11 +2737,8 @@ export const manifest: KitManifest = {
         "Parent example does not contain Calendar."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"value","reason":"Unresolved generic T requires an app binding."},
         {"prop":"defaultValue","reason":"Unresolved generic T requires an app binding."}
       ]
@@ -2843,7 +2760,10 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "tone": {"type":"string","enum":["neutral","info","success","warning","danger"],"description":"Colour and icon by meaning."},
-          "icon": {"anyOf":[{"$ref":"#/definitions/shared1"},{"type":"null"}],"description":"Override the tone's glyph, or pass null for a quiet message."},
+          "icon": {
+            "anyOf": [{"x-kit-unsupported":"Function or render prop; needs app code."},{"type":"null"}],
+            "description": "Override the tone's glyph, or pass null for a quiet message."
+          },
           "title": {"x-kit":"node","description":"Heading of the callout."},
           "description": {"x-kit":"node","description":"Text below the title."},
           "actions": {"x-kit":"node","description":"Kit Buttons, ordered secondary first and primary last."},
@@ -2863,7 +2783,7 @@ export const manifest: KitManifest = {
           "isExpanded": {"type":"boolean","description":"Expanded state, when the app controls it."},
           "persistenceKey": {"type":"string","description":"Viewer-scoped key supplied by the app; storage denial never blocks disclosure."},
           "summary": {
-            "anyOf": [{"x-kit":"node"},{"$ref":"#/definitions/shared1"}],
+            "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Header content beside the title: progress, compact chips, or other concise context."
           },
           "density": {
@@ -2885,8 +2805,7 @@ export const manifest: KitManifest = {
           "id": {"type":"string"}
         },
         "additionalProperties": false,
-        "x-kit-aria": true,
-        "definitions": {"shared1":{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}}
+        "x-kit-aria": true
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":273,"note":"standard attributes are accepted but not listed"},
@@ -2919,15 +2838,12 @@ export const manifest: KitManifest = {
         "Parent example does not contain Callout."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"icon","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onDismiss","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"summary","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"icon","reason":"Function or render prop; needs app code."},
+        {"prop":"onDismiss","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"summary","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -3066,12 +2982,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Element MoreHorizontal is outside the Kit catalog.","Element span is outside the Kit catalog.","Prop accent is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CardAction",
@@ -3132,12 +3043,7 @@ export const manifest: KitManifest = {
         "Element span is outside the Kit catalog.",
         "Prop accent is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CardContent",
@@ -3247,12 +3153,7 @@ export const manifest: KitManifest = {
         "Element span is outside the Kit catalog.",
         "Prop accent is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CardDescription",
@@ -3353,12 +3254,7 @@ export const manifest: KitManifest = {
         "Element span is outside the Kit catalog.",
         "Prop accent is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CardFooter",
@@ -3428,12 +3324,7 @@ export const manifest: KitManifest = {
         "Element span is outside the Kit catalog.",
         "Prop accent is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CardHeader",
@@ -3550,12 +3441,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain CardHeader.",
         "Prop accent is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CardTitle",
@@ -3681,12 +3567,7 @@ export const manifest: KitManifest = {
         "Element span is outside the Kit catalog.",
         "Prop accent is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ChatBubble",
@@ -3701,16 +3582,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "messageId": {"type":"string","description":"Stable identity shared with ChatThread.messageIds and quoted replies."},
-          "sender": {"type":"string","description":"Sender name shown by chat bubble; provide it when a message needs attribution."},
+          "sender": {"type":"string","description":"Sender name, read out with the message."},
           "time": {"type":"string","description":"Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft.","default":""},
           "dateTime": {"type":"string","description":"Machine-readable ISO timestamp for the time element."},
-          "direction": {"type":"string","enum":["in","out"],"description":"Incoming or outgoing alignment for chat bubble; set it from the message author."},
-          "position": {
-            "type": "string",
-            "enum": ["single","first","middle","last"],
-            "description": "Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run.",
-            "default": "single"
-          },
+          "direction": {"type":"string","enum":["in","out"],"description":"Received (`in`) or sent (`out`)."},
+          "position": {"type":"string","enum":["single","first","middle","last"],"description":"Place in a run of messages from one sender.","default":"single"},
           "text": {"type":"string","description":"Plain text: preserves line breaks and safely linkifies HTTP(S) URLs.","default":""},
           "children": {"x-kit":"node","description":"Rich body, e.g. EditorReadOnly. Supply text or aria-label as its accessible summary."},
           "bodyClassName": {"type":"string","description":"Rich body composition hook; plain text has no paragraph margins or minimum height."},
@@ -3721,9 +3597,9 @@ export const manifest: KitManifest = {
             "default": "primary"
           },
           "accent": {"type":"boolean","description":"One inset accent for the currently relevant message; never adds a second border.","default":false},
-          "header": {"x-kit":"node","description":"Content above the body of chat bubble; provide it when the message needs a heading or context."},
-          "footer": {"x-kit":"node","description":"Content below the body of chat bubble; provide it for timestamps or actions. A draft puts it below the bubble."},
-          "media": {"x-kit":"node","description":"Media attachment type shown by chat bubble; provide it when the message includes an attachment."},
+          "header": {"x-kit":"node","description":"Heading or context above the text."},
+          "footer": {"x-kit":"node","description":"Content below the text. A draft puts it below the bubble."},
+          "media": {"x-kit":"node","description":"Your own media above the text; use `attachments` for photos and files."},
           "highlighted": {"type":"boolean","description":"Consumer clears this after a quoted-message jump to replay the flash."},
           "selected": {"type":"boolean","description":"Visual selection state; consumers own multi-select behavior."},
           "status": {
@@ -3733,13 +3609,13 @@ export const manifest: KitManifest = {
           },
           "draftLabel": {"x-kit":"node","description":"Draft only: says that it was not sent. Text or a node.","default":"Not sent"},
           "openLabel": {"type":"string","description":"Draft only: name of that button."},
-          "edited": {"type":"boolean","description":"Mark chat bubble as edited; enable it after a message revision."},
+          "edited": {"type":"boolean","description":"Show \"edited\" beside the time."},
           "quote": {
             "type": "object",
             "properties": {"messageId":{"type":"string"},"sender":{"type":"string"},"text":{"type":"string"}},
             "required": ["messageId","sender","text"],
             "additionalProperties": false,
-            "description": "Quoted message preview in chat bubble; provide it when the message replies to another item."
+            "description": "The message this one answers."
           },
           "reactions": {
             "type": "array",
@@ -3749,7 +3625,7 @@ export const manifest: KitManifest = {
               "required": ["emoji","count"],
               "additionalProperties": false
             },
-            "description": "Reaction data shown by chat bubble; provide it when users have reacted to the message.",
+            "description": "Reactions under the bubble.",
             "default": []
           },
           "attachments": {
@@ -3791,8 +3667,8 @@ export const manifest: KitManifest = {
             "description": "At most four images per bubble; documents and player slots follow the grid.",
             "default": []
           },
-          "deleted": {"type":"boolean","description":"Show the deleted-message treatment in chat bubble; enable it when content has been removed."},
-          "unsupported": {"type":"boolean","description":"Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered."},
+          "deleted": {"type":"boolean","description":"Say that the message was deleted."},
+          "unsupported": {"type":"boolean","description":"Say that this kind of message cannot be shown."},
           "actions": {"x-kit":"node","description":"Reply/react/copy/menu controls. Positioned outside the bubble, never changes layout; name icon-only controls."},
           "className": {
             "type": "string",
@@ -3824,6 +3700,20 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
+          "id": "chat-bubble/bubble-states",
+          "description": "Delivery states, retry, missing content and an unsent reply.",
+          "element": {
+            "type": "ChatThread",
+            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
+            "children": [
+              {
+                "type": "ChatBubble",
+                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
+              }
+            ]
+          }
+        },
+        {
           "id": "chat-bubble/mixed-thread-nederlands",
           "description": "Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.",
           "element": {
@@ -3834,25 +3724,17 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": [
-        "Prop onOpen is not settable; use component events/actions.",
-        "Prop messageIds is not a literal or binding.",
-        "Element Header is outside the Kit catalog.",
-        "Prop attachments is not a literal or binding."
-      ],
+      "readinessReasons": ["Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onReactionClick.payload.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onReactionClick","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onQuoteClick","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"reactions[].onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"attachments[].onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onReactionClick.payload.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onReactionClick","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onRetry","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onQuoteClick","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"reactions[].onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"attachments[].onOpen","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -3868,7 +3750,7 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "top": {"x-kit":"node","description":"Reply/edit preview above the composer controls."},
-          "leading": {"x-kit":"node","description":"Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier."},
+          "leading": {"x-kit":"node","description":"Controls before the editor, such as attach."},
           "editor": {"x-kit":"node","description":"Editor node placed in chat composer shell; provide it when composing a new message."},
           "trailing": {"x-kit":"node","description":"Content placed after the main label in chat composer shell; use it for metadata or a secondary control."},
           "className": {
@@ -3893,25 +3775,23 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-composer-shell/bubble-states",
-          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
-          "element": {"type":"ChatComposerShell","props":{}},
-          "unsupported": "Prop onOpen is not settable; use component events/actions."
+          "description": "Delivery states, retry, missing content and an unsent reply.",
+          "element": {
+            "type": "ChatThread",
+            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
+            "children": [
+              {
+                "type": "ChatBubble",
+                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
+              }
+            ]
+          },
+          "unsupported": "Parent example does not contain ChatComposerShell."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": [
-        "Prop onOpen is not settable; use component events/actions.",
-        "Prop messageIds is not a literal or binding.",
-        "Parent example does not contain ChatComposerShell.",
-        "Element Header is outside the Kit catalog.",
-        "Prop attachments is not a literal or binding."
-      ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "readinessReasons": ["Parent example does not contain ChatComposerShell.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ChatDaySeparator",
@@ -3947,25 +3827,23 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-day-separator/bubble-states",
-          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
-          "element": {"type":"ChatDaySeparator","props":{}},
-          "unsupported": "Prop onOpen is not settable; use component events/actions."
+          "description": "Delivery states, retry, missing content and an unsent reply.",
+          "element": {
+            "type": "ChatThread",
+            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
+            "children": [
+              {
+                "type": "ChatBubble",
+                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
+              }
+            ]
+          },
+          "unsupported": "Parent example does not contain ChatDaySeparator."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": [
-        "Prop onOpen is not settable; use component events/actions.",
-        "Prop messageIds is not a literal or binding.",
-        "Parent example does not contain ChatDaySeparator.",
-        "Element Header is outside the Kit catalog.",
-        "Prop attachments is not a literal or binding."
-      ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "readinessReasons": ["Parent example does not contain ChatDaySeparator.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ChatMessageActions",
@@ -4129,14 +4007,11 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop actions is not a literal or binding.","Prop onReply is not settable; use component events/actions."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onReact","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onReply","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"items[].onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onEditShortcut","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onReact","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onReply","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"items[].onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onEditShortcut","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -4151,9 +4026,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "direction": {"type":"string","enum":["in","out"],"description":"Incoming or outgoing alignment for chat message group; set it from the message author."},
-          "sender": {"type":"string","description":"Sender name shown by chat message group; provide it when a message needs attribution."},
-          "avatarSrc": {"type":"string","description":"Sender avatar URL in chat message group; provide it when a sender image is available."},
+          "direction": {"type":"string","enum":["in","out"],"description":"Received (`in`) or sent (`out`)."},
+          "sender": {"type":"string","description":"Sender name above received messages."},
+          "avatarSrc": {"type":"string","description":"Sender photo URL; initials without it."},
           "showSender": {"type":"boolean","description":"Hide avatar and sender for 1:1 threads; article names remain available to assistive technology.","default":true},
           "originLabel": {"x-kit":"node","description":"Consumer-owned attribution shown once above outgoing groups, e.g. You · via phone."},
           "children": {"x-kit":"node"},
@@ -4184,19 +4059,10 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": [
-        "Prop onOpen is not settable; use component events/actions.",
-        "Prop messageIds is not a literal or binding.",
-        "Parent example does not contain ChatMessageGroup.",
-        "Element Header is outside the Kit catalog.",
-        "Prop attachments is not a literal or binding."
-      ],
+      "readinessReasons": ["Parent example does not contain ChatMessageGroup.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -4273,12 +4139,9 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop value is not a literal or binding.","Prop triggerRef is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -4342,11 +4205,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop top is not a literal or binding.","Prop text is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onCancel","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onCancel","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -4383,25 +4243,23 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-system-notice/bubble-states",
-          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
-          "element": {"type":"ChatSystemNotice","props":{}},
-          "unsupported": "Prop onOpen is not settable; use component events/actions."
+          "description": "Delivery states, retry, missing content and an unsent reply.",
+          "element": {
+            "type": "ChatThread",
+            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
+            "children": [
+              {
+                "type": "ChatBubble",
+                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
+              }
+            ]
+          },
+          "unsupported": "Parent example does not contain ChatSystemNotice."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": [
-        "Prop onOpen is not settable; use component events/actions.",
-        "Prop messageIds is not a literal or binding.",
-        "Parent example does not contain ChatSystemNotice.",
-        "Element Header is outside the Kit catalog.",
-        "Prop attachments is not a literal or binding."
-      ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "readinessReasons": ["Parent example does not contain ChatSystemNotice.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ChatThread",
@@ -4411,15 +4269,15 @@ export const manifest: KitManifest = {
       "import": "@revido/kit",
       "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
       "whenToUse": [
-        "Messaging conversations with distinct incoming/outgoing messages, whatever channel they come from. Bubbles look the same for every channel; show its icon and name in your header.",
-        "A prepared reply that was not sent: ChatBubble status=\"draft\", with header, draftLabel, onOpen and actions in footer. Outside a conversation use MessagePreview, the same bubble.",
-        "Theme: chat { surface, incoming, outgoing, border, radius } in createTheme. outgoing \"brand\" is a soft tint instead of the full brand color.",
+        "Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.",
+        "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.",
+        "Look: theme.chat; outgoing \"brand\" is a soft tint.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
         "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.",
         "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.",
         "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.",
         "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.",
-        "Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.",
+        "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.",
         "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."
       ],
       "whenNotToUse": [
@@ -4464,27 +4322,26 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-thread/bubble-states",
-          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
-          "element": {"type":"ChatThread","props":{}},
-          "unsupported": "Prop onOpen is not settable; use component events/actions."
+          "description": "Delivery states, retry, missing content and an unsent reply.",
+          "element": {
+            "type": "ChatThread",
+            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
+            "children": [
+              {
+                "type": "ChatBubble",
+                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop onOpen is not settable; use component events/actions.",
-        "Prop messageIds is not a literal or binding.",
-        "Parent example does not contain ChatThread.",
-        "Element Header is outside the Kit catalog.",
-        "Prop attachments is not a literal or binding."
-      ],
+      "readiness": "composable",
+      "readinessReasons": ["Prop messageIds is not a literal or binding.","Parent example does not contain ChatThread.","Prop attachments is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onLoadOlder","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onLoadOlder","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onKeyDown.payload","reason":"KeyboardEvent<HTMLDivElement> contains browser objects; bind the event in the app."},
-        {"prop":"onKeyDown","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onKeyDown","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -4499,7 +4356,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "count": {"type":"number","description":"Numeric total shown by chat unread divider; provide it when users need the size of the associated set."},
+          "count": {"type":"number","description":"Number of unread messages."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -4523,25 +4380,23 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chat-unread-divider/bubble-states",
-          "description": "Delivery states, retry, deleted, unsupported and unavailable content, and a prepared reply that was not sent.",
-          "element": {"type":"ChatUnreadDivider","props":{}},
-          "unsupported": "Prop onOpen is not settable; use component events/actions."
+          "description": "Delivery states, retry, missing content and an unsent reply.",
+          "element": {
+            "type": "ChatThread",
+            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
+            "children": [
+              {
+                "type": "ChatBubble",
+                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
+              }
+            ]
+          },
+          "unsupported": "Parent example does not contain ChatUnreadDivider."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": [
-        "Prop onOpen is not settable; use component events/actions.",
-        "Prop messageIds is not a literal or binding.",
-        "Parent example does not contain ChatUnreadDivider.",
-        "Element Header is outside the Kit catalog.",
-        "Prop attachments is not a literal or binding."
-      ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "readinessReasons": ["Parent example does not contain ChatUnreadDivider.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "Checkbox",
@@ -4643,13 +4498,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Prop isSelected is not a literal or binding.","Parent example does not contain Checkbox."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onCheckedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onCheckedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -4673,7 +4525,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "id": {"type":"string"},
@@ -4716,12 +4568,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain CheckboxGroup.","Prop value is not a literal or binding.","Prop isSelected is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -4792,7 +4641,7 @@ export const manifest: KitManifest = {
           },
           "grouped": {"type":"boolean","description":"Group requirement items in checklist; enable it when statuses should be scanned by section.","default":false},
           "summary": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Render progress alongside the group title. Containers can also use getChecklistSummary."
           },
           "maxVisible": {"type":"number","description":"Missing items shown as chips before \"+N\".","default":3},
@@ -4836,14 +4685,11 @@ export const manifest: KitManifest = {
         "Prop summary is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"items[].onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"summary","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onShowAll","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"items[].onAction","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"summary","reason":"Function or render prop; needs app code."},
+        {"prop":"onShowAll","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -4939,13 +4785,10 @@ export const manifest: KitManifest = {
         "Parent example does not contain Chip."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onRemove","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onRemove","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -4985,7 +4828,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Prop onOpen is not settable; use component events/actions."],
-      "unsupported": [{"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "CollapsibleCard",
@@ -5050,12 +4893,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop summary is not a literal or binding.","Element p is outside the Kit catalog.","Prop isExpanded is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -5110,9 +4950,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -5207,7 +5047,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "id": {"type":"string"},
@@ -5371,14 +5211,11 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop items is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onSelectionChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -5429,12 +5266,9 @@ export const manifest: KitManifest = {
             },
             "description": "Series definitions rendered as bars, lines, or both on a shared Y-axis."
           },
-          "valueFormat": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Formats axis ticks, tooltip values, and accessible table cells."
-          },
+          "valueFormat": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Formats axis ticks, tooltip values, and accessible table cells."},
           "deltaFormat": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Optional delta formatter shown beside each series value in the category tooltip."
           },
           "highlight": {"type":"string","description":"Category to emphasize with a band behind it. Defaults to none."},
@@ -5476,14 +5310,11 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop data is not a literal or binding.","Prop series is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"valueFormat","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"deltaFormat","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onCategoryPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"valueFormat","reason":"Function or render prop; needs app code."},
+        {"prop":"deltaFormat","reason":"Function or render prop; needs app code."},
+        {"prop":"onCategoryPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -5561,11 +5392,8 @@ export const manifest: KitManifest = {
         "Parent example does not contain Command."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onValueChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onValueChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -5650,12 +5478,9 @@ export const manifest: KitManifest = {
         "Parent example does not contain CommandDialog."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onValueChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onValueChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -5726,12 +5551,7 @@ export const manifest: KitManifest = {
         "Prop value is not a literal or binding.",
         "Parent example does not contain CommandEmpty."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CommandGroup",
@@ -5803,12 +5623,7 @@ export const manifest: KitManifest = {
         "Prop value is not a literal or binding.",
         "Parent example does not contain CommandGroup."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CommandInput",
@@ -5907,11 +5722,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop leading is not a literal or binding.","Example requires local variables, functions or state.","Prop value is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onValueChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onValueChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -6109,12 +5921,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop leading is not a literal or binding.","Example requires local variables, functions or state.","Prop value is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CommandList",
@@ -6206,12 +6013,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop leading is not a literal or binding.","Example requires local variables, functions or state.","Prop value is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CommandLoading",
@@ -6282,12 +6084,7 @@ export const manifest: KitManifest = {
         "Prop value is not a literal or binding.",
         "Parent example does not contain CommandLoading."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CommandSeparator",
@@ -6357,12 +6154,7 @@ export const manifest: KitManifest = {
         "Prop value is not a literal or binding.",
         "Parent example does not contain CommandSeparator."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "CommandTrigger",
@@ -6450,17 +6242,14 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop onPress is not settable; use component events/actions."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressStart.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressStart","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onPressStart","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressEnd.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressEnd","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onSearchText","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPressEnd","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onSearchText","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -6499,7 +6288,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain CommentVisibilityBadge."],
-      "unsupported": [{"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "ComposerSurface",
@@ -6550,11 +6339,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop header is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -6581,7 +6367,7 @@ export const manifest: KitManifest = {
           "selectionMode": {"type":"string","enum":["none","single","multiple"]},
           "selectedKeys": {"$ref":"#/definitions/shared1"},
           "defaultSelectedKeys": {"$ref":"#/definitions/shared1"},
-          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]}
+          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]}
         },
         "additionalProperties": false,
         "x-kit-aria": true,
@@ -6630,16 +6416,13 @@ export const manifest: KitManifest = {
         "Parent example does not contain ContextMenu."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onClose","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onClose","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"selectedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"defaultSelectedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"onSelectionChange.payload","reason":"Set is a runtime collection; supply a JSON array or object binding."},
-        {"prop":"onSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"onSelectionChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"children","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -6713,11 +6496,8 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -6825,14 +6605,11 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop sentAt is not a literal or binding.","Prop startedAt is not a literal or binding.","Element div is outside the Kit catalog."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"logRef","reason":"React refs point to mounted objects; wire them in the app."},
         {"prop":"onLogScroll.payload","reason":"UIEvent<HTMLDivElement, UIEvent> contains browser objects; bind the event in the app."},
-        {"prop":"onLogScroll","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onLogScroll","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -6847,7 +6624,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "icon": {"anyOf":[{"$ref":"#/definitions/shared1"},{"$ref":"#/definitions/shared2"}],"description":"Mark above the title."},
+          "icon": {"anyOf":[{"$ref":"#/definitions/shared1"},{"x-kit-unsupported":"Function or render prop; needs app code."}],"description":"Mark above the title."},
           "title": {"x-kit":"node","description":"Greeting or question, one line."},
           "description": {"x-kit":"node","description":"One supporting sentence."},
           "suggestions": {
@@ -6857,7 +6634,7 @@ export const manifest: KitManifest = {
               "properties": {
                 "id": {"type":"string","description":"Stable key; defaults to the label."},
                 "label": {"type":"string","description":"The prompt text, shown on the button and passed back on press."},
-                "icon": {"anyOf":[{"$ref":"#/definitions/shared1"},{"$ref":"#/definitions/shared2"}],"description":"Leading icon."}
+                "icon": {"anyOf":[{"$ref":"#/definitions/shared1"},{"x-kit-unsupported":"Function or render prop; needs app code."}],"description":"Leading icon."}
               },
               "required": ["label"],
               "additionalProperties": false
@@ -6909,8 +6686,7 @@ export const manifest: KitManifest = {
               "users",
               "x"
             ]
-          },
-          "shared2": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}
+          }
         }
       },
       "aria": true,
@@ -6959,7 +6735,7 @@ export const manifest: KitManifest = {
                       "x"
                     ]
                   },
-                  {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}
+                  {"x-kit-unsupported":"Function or render prop; needs app code."}
                 ],
                 "description": "Leading icon."
               }
@@ -6980,15 +6756,12 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop onSuggestion is not settable; use component events/actions.","Prop footer is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"icon","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"suggestions[].icon","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onSuggestion.payload.icon","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onSuggestion","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"icon","reason":"Function or render prop; needs app code."},
+        {"prop":"suggestions[].icon","reason":"Function or render prop; needs app code."},
+        {"prop":"onSuggestion.payload.icon","reason":"Function or render prop; needs app code."},
+        {"prop":"onSuggestion","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -7052,11 +6825,8 @@ export const manifest: KitManifest = {
         "Element div is outside the Kit catalog."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"scrollContainer","reason":"React refs point to mounted objects; wire them in the app."}
       ]
     },
@@ -7229,10 +6999,7 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop items is not a literal or binding.","Prop id is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"value","reason":"object is not a supported JSON type."}
       ]
     },
@@ -7288,11 +7055,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop count is not a literal or binding.","Element span is outside the Kit catalog."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -7337,11 +7101,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Element span is outside the Kit catalog."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -7394,13 +7155,13 @@ export const manifest: KitManifest = {
             "description": "Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored."
           },
           "countryNames": {
-            "anyOf": [{"type":"object","properties":{},"additionalProperties":{"type":"string"}},{"$ref":"#/definitions/shared1"}],
+            "anyOf": [{"type":"object","properties":{},"additionalProperties":{"type":"string"}},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name."
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"$ref":"#/definitions/shared1"}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "id": {"type":"string"},
@@ -7411,8 +7172,7 @@ export const manifest: KitManifest = {
           "isReadOnly": {"type":"boolean"}
         },
         "additionalProperties": false,
-        "x-kit-aria": true,
-        "definitions": {"shared1":{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}}
+        "x-kit-aria": true
       },
       "aria": true,
       "inherits": {
@@ -7454,15 +7214,12 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"countryNames","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"countryNames","reason":"Function or render prop; needs app code."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -7488,7 +7245,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
           "description": {"x-kit":"node","description":"One short sentence of help under the field."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages."
           },
           "value": {
@@ -7609,13 +7366,13 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop value is not a literal or binding."],
       "unsupported": [
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onFocus.payload","reason":"FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app."},
-        {"prop":"onFocus","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onFocus","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onBlur.payload","reason":"FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app."},
-        {"prop":"onBlur","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onBlur","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -7672,13 +7429,10 @@ export const manifest: KitManifest = {
         "Prop hasPrevious is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPrevious","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onNext","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPrevious","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onNext","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -7840,10 +7594,10 @@ export const manifest: KitManifest = {
         "definitions": {
           "shared1": {"type":"number","description":"Initial column width in pixels."},
           "shared2": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Per-record restrictions stay navigable and expose the reason to assistive technology."
           },
-          "shared3": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."},
+          "shared3": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "shared4": {"anyOf":[{"type":"string"},{"$ref":"#/definitions/shared3"}]},
           "shared8": {
             "type": "string",
@@ -7962,25 +7716,22 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop data is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"data[]","reason":"Unresolved generic T requires an app binding."},
-        {"prop":"columns[].isDisabled","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"columns[].isReadOnly","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"columns[].disabledReason","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"columns[].readOnlyReason","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"columns[].render","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"columns[].getValue","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"columns[].loadOptions","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onCellCommit","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onColumnVisibilityChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onColumnWidthsChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onRowSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"columns[].isDisabled","reason":"Function or render prop; needs app code."},
+        {"prop":"columns[].isReadOnly","reason":"Function or render prop; needs app code."},
+        {"prop":"columns[].disabledReason","reason":"Function or render prop; needs app code."},
+        {"prop":"columns[].readOnlyReason","reason":"Function or render prop; needs app code."},
+        {"prop":"columns[].render","reason":"Function or render prop; needs app code."},
+        {"prop":"columns[].getValue","reason":"Function or render prop; needs app code."},
+        {"prop":"columns[].loadOptions","reason":"Function or render prop; needs app code."},
+        {"prop":"onCellCommit","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onColumnVisibilityChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onColumnWidthsChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onRowSelectionChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onRowOpen.payload","reason":"Unresolved generic T requires an app binding."},
-        {"prop":"onRowOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onRowOpen","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -8102,23 +7853,23 @@ export const manifest: KitManifest = {
           "loading": {"type":"boolean","description":"Replace data with matching placeholder rows while content loads.","default":false},
           "loadingRows": {"type":"number","description":"Placeholder row count while loading.","default":5},
           "getRowLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
           },
           "isRowDisabled": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Disable interactions on auxiliary data rows such as totals and empty placeholders."
           },
           "renderGroupHeader": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Content before a visible row; return null when it continues the previous group. Spans every column."
           },
           "renderRowDetails": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Full-width content after a row; return null while collapsed. Expansion state stays with the owner."
           },
           "rowDataAttributes": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Domain metadata (data-testid, data-person, etc.) for real data rows only."
           },
           "footer": {
@@ -8192,7 +7943,7 @@ export const manifest: KitManifest = {
                   "x": {"type":"number","description":"X position relative to the target."},
                   "y": {"type":"number","description":"Y position relative to the target."},
                   "continuePropagation": {
-                    "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                    "x-kit-unsupported": "Function or render prop; needs app code.",
                     "description": "By default, press events stop propagation to parent elements.\nIn cases where a handler decides not to handle a specific event,\nit can call `continuePropagation()` to allow a parent to handle it."
                   }
                 },
@@ -8268,9 +8019,9 @@ export const manifest: KitManifest = {
         "Prop columns is not a literal or binding."
       ],
       "unsupported": [
-        {"prop":"onRowSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onSortingChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onPaginationChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onRowSelectionChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onSortingChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onPaginationChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"maxHeight","reason":"`${number}rem` is not a supported JSON type."},
         {"prop":"maxHeight","reason":"`${number}vh` is not a supported JSON type."},
         {"prop":"maxHeight","reason":"`${number}dvh` is not a supported JSON type."},
@@ -8287,18 +8038,18 @@ export const manifest: KitManifest = {
         {"prop":"columnWidths.*.maxWidth","reason":"`${number}rem` is not a supported JSON type."},
         {"prop":"columnWidths.*.maxWidth","reason":"`var(--${string})` is not a supported JSON type."},
         {"prop":"onRowAction.payload","reason":"Unresolved generic TData requires an app binding."},
-        {"prop":"onRowAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onRowAction","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onRowPress.row","reason":"Unresolved generic TData requires an app binding."},
         {"prop":"onRowPress.event.currentTarget","reason":"HTMLTableRowElement is a runtime object, not a JSON object."},
         {"prop":"onRowPress.event.target","reason":"Element is a runtime object, not a JSON object."},
-        {"prop":"onRowPress.event.key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onRowPress.event.continuePropagation","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onRowPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"getRowLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"isRowDisabled","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"renderGroupHeader","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"renderRowDetails","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"rowDataAttributes","reason":"Function/render prop requires application code; it is not a literal or binding."},
+        {"prop":"onRowPress.event.key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onRowPress.event.continuePropagation","reason":"Function or render prop; needs app code."},
+        {"prop":"onRowPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"getRowLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"isRowDisabled","reason":"Function or render prop; needs app code."},
+        {"prop":"renderGroupHeader","reason":"Function or render prop; needs app code."},
+        {"prop":"renderRowDetails","reason":"Function or render prop; needs app code."},
+        {"prop":"rowDataAttributes","reason":"Function or render prop; needs app code."},
         {"prop":"footerDataAttributes","reason":"DataTableDataAttributes has no expressible JSON fields."}
       ]
     },
@@ -8348,7 +8099,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "id": {"type":"string"},
@@ -8410,19 +8161,16 @@ export const manifest: KitManifest = {
         "Prop suffix is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onCommit.payload","reason":"CalendarDate is a runtime object, not a JSON object."},
         {"prop":"onCommit.payload","reason":"CalendarDateTime is a runtime object, not a JSON object."},
         {"prop":"onCommit.payload","reason":"ZonedDateTime is a runtime object, not a JSON object."},
-        {"prop":"onCommit","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
+        {"prop":"onCommit","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
         {"prop":"value","reason":"Unresolved generic T requires an app binding."},
         {"prop":"defaultValue","reason":"Unresolved generic T requires an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -8470,7 +8218,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "id": {"type":"string"},
@@ -8549,17 +8297,14 @@ export const manifest: KitManifest = {
         "Prop suffix is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
         {"prop":"value.start","reason":"Unresolved generic T requires an app binding."},
         {"prop":"value.end","reason":"Unresolved generic T requires an app binding."},
         {"prop":"defaultValue.start","reason":"Unresolved generic T requires an app binding."},
         {"prop":"defaultValue.end","reason":"Unresolved generic T requires an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -8634,11 +8379,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop items is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -8662,7 +8404,7 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "children": {
-            "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "The dialog's parts: header, body and footer."
           },
           "size": {
@@ -8750,8 +8492,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
       "unsupported": [
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"children","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"initialFocusRef","reason":"React refs point to mounted objects; wire them in the app."},
         {"prop":"finalFocusRef","reason":"React refs point to mounted objects; wire them in the app."}
       ]
@@ -8814,12 +8556,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain DialogBody.","Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "DialogClose",
@@ -8926,16 +8663,13 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain DialogClose.","Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressStart.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressStart","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onPressStart","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressEnd.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressEnd","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPressEnd","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -8996,12 +8730,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain DialogDescription.","Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "DialogFooter",
@@ -9061,12 +8790,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain DialogFooter.","Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "DialogHeader",
@@ -9126,12 +8850,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain DialogHeader.","Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "DialogTitle",
@@ -9192,12 +8911,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain DialogTitle.","Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "DialogTrigger",
@@ -9258,7 +8972,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
-      "unsupported": [{"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "Disclosure",
@@ -9289,10 +9003,7 @@ export const manifest: KitManifest = {
             "description": "Icon add action in the header; also the EmptyState button when empty."
           },
           "emptyState": {"x-kit":"node","description":"Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."},
-          "emptyIcon": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
-          },
+          "emptyIcon": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Icon for the compact count-zero EmptyState. Defaults to Inbox."},
           "defaultExpanded": {"type":"boolean","description":"Defaults to open without a count, otherwise count > 0. Explicit values always win."},
           "isExpanded": {"type":"boolean","description":"Expanded state, when the app controls it."},
           "density": {"type":"string","enum":["default","compact"],"description":"Main sections use default; property rail groups use compact.","default":"default"},
@@ -9357,9 +9068,9 @@ export const manifest: KitManifest = {
         "Child expression requires application code."
       ],
       "unsupported": [
-        {"prop":"addAction.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"emptyIcon","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"addAction.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"emptyIcon","reason":"Function or render prop; needs app code."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -9648,7 +9359,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Prop layouts is not a literal or binding.","Prop groupOptions is not a literal or binding."],
-      "unsupported": [{"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "DraftStatus",
@@ -9712,12 +9423,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop status is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onRetry","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -9802,10 +9510,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onBlur","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onBlur","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onKeyDown.payload","reason":"KeyboardEvent<HTMLTextAreaElement> contains browser objects; bind the event in the app."},
-        {"prop":"onKeyDown","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onKeyDown","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"inputRef","reason":"React refs point to mounted objects; wire them in the app."}
       ]
     },
@@ -9887,14 +9595,11 @@ export const manifest: KitManifest = {
                 },
                 "icon": {"x-kit":"node"},
                 "search": {"$ref":"#/definitions/shared3"},
-                "canOpen": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-                  "description": "Override the menu's opening rule for this source."
-                },
+                "canOpen": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Override the menu's opening rule for this source."},
                 "renderItem": {"$ref":"#/definitions/shared3"},
                 "renderChip": {"$ref":"#/definitions/shared3"},
                 "renderPreview": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
                 },
                 "href": {"$ref":"#/definitions/shared3"},
@@ -9970,7 +9675,7 @@ export const manifest: KitManifest = {
             "description": "Comment ranges, with callbacks for selected text and a pressed range."
           },
           "resolveMediaSrc": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Overrides the provider's display resolver without changing saved media identities."
           },
           "extraSlashCommands": {
@@ -10075,7 +9780,7 @@ export const manifest: KitManifest = {
             ]
           },
           "shared1": {"type":"array","items":{"$ref":"#/definitions/shared2"}},
-          "shared3": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."},
+          "shared3": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "shared4": {"type":"object","properties":{"blockId":{"type":"string"}},"additionalProperties":true},
           "shared6": {
             "anyOf": [
@@ -11134,35 +10839,35 @@ export const manifest: KitManifest = {
         {"prop":"onChange.payload.json.content[].attrs.*","reason":"unknown has no JSON value contract."},
         {"prop":"onChange.payload.json.content[].content","reason":"Recursive type requires a bounded app schema."},
         {"prop":"onChange.payload.json.content[].marks[].attrs.*","reason":"unknown has no JSON value contract."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"sources[].search","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].canOpen","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderItem","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderChip","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderPreview","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].href","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].toMarkdown","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"triggerMenus.*.emptyAction.onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"sources[].search","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].canOpen","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderItem","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderChip","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderPreview","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].href","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].toMarkdown","reason":"Function or render prop; needs app code."},
+        {"prop":"triggerMenus.*.emptyAction.onAction","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"menuAnchorRef","reason":"React refs point to mounted objects; wire them in the app."},
-        {"prop":"commentAnchors.onCommentSelection","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"commentAnchors.onAnchorClick","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"commentAnchors.onCommentSelection","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"commentAnchors.onAnchorClick","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onUploadImage.file","reason":"File is a runtime object, not a JSON object."},
-        {"prop":"onUploadImage.ctx.onProgress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onUploadImage.ctx.onProgress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onUploadImage.ctx","reason":"{ onProgress: (progress: number) => void; } has no expressible JSON fields."},
-        {"prop":"onUploadImage","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onUploadImage","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onUploadVideo.file","reason":"File is a runtime object, not a JSON object."},
-        {"prop":"onUploadVideo.ctx.onProgress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onUploadVideo.ctx.onProgress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onUploadVideo.ctx","reason":"{ onProgress: (progress: number) => void; } has no expressible JSON fields."},
-        {"prop":"onUploadVideo","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"resolveMediaSrc","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"extraSlashCommands[].run","reason":"Function/render prop requires application code; it is not a literal or binding."},
+        {"prop":"onUploadVideo","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"resolveMediaSrc","reason":"Function or render prop; needs app code."},
+        {"prop":"extraSlashCommands[].run","reason":"Function or render prop; needs app code."},
         {"prop":"onSubmit.payload","reason":"KeyboardEvent contains browser objects; bind the event in the app."},
-        {"prop":"onSubmit","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"onSubmit","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onPaste.payload","reason":"ClipboardEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPaste","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"agent.onComment","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"agent.onProposalDecision","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPaste","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"agent.onComment","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"agent.onProposalDecision","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -11311,14 +11016,11 @@ export const manifest: KitManifest = {
                 },
                 "icon": {"x-kit":"node"},
                 "search": {"$ref":"#/definitions/shared3"},
-                "canOpen": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-                  "description": "Override the menu's opening rule for this source."
-                },
+                "canOpen": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Override the menu's opening rule for this source."},
                 "renderItem": {"$ref":"#/definitions/shared3"},
                 "renderChip": {"$ref":"#/definitions/shared3"},
                 "renderPreview": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
                 },
                 "href": {"$ref":"#/definitions/shared3"},
@@ -11394,7 +11096,7 @@ export const manifest: KitManifest = {
             "description": "Comment ranges, with callbacks for selected text and a pressed range."
           },
           "resolveMediaSrc": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Overrides the provider's display resolver without changing saved media identities."
           },
           "extraSlashCommands": {
@@ -11499,7 +11201,7 @@ export const manifest: KitManifest = {
             ]
           },
           "shared1": {"type":"array","items":{"$ref":"#/definitions/shared2"}},
-          "shared3": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."},
+          "shared3": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "shared4": {"type":"object","properties":{"blockId":{"type":"string"}},"additionalProperties":true},
           "shared6": {
             "anyOf": [
@@ -11807,45 +11509,45 @@ export const manifest: KitManifest = {
         "Prop stopAction is not a literal or binding."
       ],
       "unsupported": [
-        {"prop":"sendAction.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"stopAction.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"attachments.onRemove","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"attachments.onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenAttachment","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"attachAction.onFiles","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"sendAction.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"stopAction.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"attachments.onRemove","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"attachments.onRetry","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenAttachment","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"attachAction.onFiles","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"containerRef","reason":"React refs point to mounted objects; wire them in the app."},
         {"prop":"onChange.payload.json.content[].attrs.*","reason":"unknown has no JSON value contract."},
         {"prop":"onChange.payload.json.content[].content","reason":"Recursive type requires a bounded app schema."},
         {"prop":"onChange.payload.json.content[].marks[].attrs.*","reason":"unknown has no JSON value contract."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"sources[].search","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].canOpen","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderItem","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderChip","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderPreview","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].href","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].toMarkdown","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"triggerMenus.*.emptyAction.onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"sources[].search","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].canOpen","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderItem","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderChip","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderPreview","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].href","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].toMarkdown","reason":"Function or render prop; needs app code."},
+        {"prop":"triggerMenus.*.emptyAction.onAction","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"menuAnchorRef","reason":"React refs point to mounted objects; wire them in the app."},
-        {"prop":"commentAnchors.onCommentSelection","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"commentAnchors.onAnchorClick","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"commentAnchors.onCommentSelection","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"commentAnchors.onAnchorClick","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onUploadImage.file","reason":"File is a runtime object, not a JSON object."},
-        {"prop":"onUploadImage.ctx.onProgress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onUploadImage.ctx.onProgress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onUploadImage.ctx","reason":"{ onProgress: (progress: number) => void; } has no expressible JSON fields."},
-        {"prop":"onUploadImage","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onUploadImage","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onUploadVideo.file","reason":"File is a runtime object, not a JSON object."},
-        {"prop":"onUploadVideo.ctx.onProgress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onUploadVideo.ctx.onProgress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onUploadVideo.ctx","reason":"{ onProgress: (progress: number) => void; } has no expressible JSON fields."},
-        {"prop":"onUploadVideo","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"resolveMediaSrc","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"extraSlashCommands[].run","reason":"Function/render prop requires application code; it is not a literal or binding."},
+        {"prop":"onUploadVideo","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"resolveMediaSrc","reason":"Function or render prop; needs app code."},
+        {"prop":"extraSlashCommands[].run","reason":"Function or render prop; needs app code."},
         {"prop":"onSubmit.payload","reason":"KeyboardEvent contains browser objects; bind the event in the app."},
-        {"prop":"onSubmit","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"onSubmit","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onPaste.payload","reason":"ClipboardEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPaste","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"agent.onComment","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"agent.onProposalDecision","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPaste","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"agent.onComment","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"agent.onProposalDecision","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -11873,14 +11575,11 @@ export const manifest: KitManifest = {
                 },
                 "icon": {"x-kit":"node"},
                 "search": {"$ref":"#/definitions/shared1"},
-                "canOpen": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-                  "description": "Override the menu's opening rule for this source."
-                },
+                "canOpen": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Override the menu's opening rule for this source."},
                 "renderItem": {"$ref":"#/definitions/shared1"},
                 "renderChip": {"$ref":"#/definitions/shared1"},
                 "renderPreview": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
                 },
                 "href": {"$ref":"#/definitions/shared1"},
@@ -11892,14 +11591,14 @@ export const manifest: KitManifest = {
             "description": "Sources that find and resolve mentions and linked records."
           },
           "resolveMediaSrc": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
           },
           "children": {"x-kit":"node","description":"The editors that share these sources."}
         },
         "additionalProperties": false,
         "required": ["children"],
-        "definitions": {"shared1":{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}}
+        "definitions": {"shared1":{"x-kit-unsupported":"Function or render prop; needs app code."}}
       },
       "slots": ["children"],
       "events": [],
@@ -11927,14 +11626,14 @@ export const manifest: KitManifest = {
         "Prop stopAction is not a literal or binding."
       ],
       "unsupported": [
-        {"prop":"sources[].search","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].canOpen","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderItem","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderChip","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderPreview","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].href","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].toMarkdown","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"resolveMediaSrc","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"sources[].search","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].canOpen","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderItem","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderChip","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderPreview","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].href","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].toMarkdown","reason":"Function or render prop; needs app code."},
+        {"prop":"resolveMediaSrc","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -11997,14 +11696,11 @@ export const manifest: KitManifest = {
                 },
                 "icon": {"x-kit":"node"},
                 "search": {"$ref":"#/definitions/shared3"},
-                "canOpen": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-                  "description": "Override the menu's opening rule for this source."
-                },
+                "canOpen": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Override the menu's opening rule for this source."},
                 "renderItem": {"$ref":"#/definitions/shared3"},
                 "renderChip": {"$ref":"#/definitions/shared3"},
                 "renderPreview": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
                 },
                 "href": {"$ref":"#/definitions/shared3"},
@@ -12016,7 +11712,7 @@ export const manifest: KitManifest = {
             "description": "Sources that resolve mentions and linked records."
           },
           "resolveMediaSrc": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
           }
         },
@@ -12037,7 +11733,7 @@ export const manifest: KitManifest = {
             ]
           },
           "shared1": {"type":"array","items":{"$ref":"#/definitions/shared2"}},
-          "shared3": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."},
+          "shared3": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "shared4": {"type":"object","properties":{"blockId":{"type":"string"}},"additionalProperties":true},
           "shared6": {
             "anyOf": [
@@ -12254,16 +11950,16 @@ export const manifest: KitManifest = {
         "Prop stopAction is not a literal or binding."
       ],
       "unsupported": [
-        {"prop":"commentAnchors.onCommentSelection","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"commentAnchors.onAnchorClick","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"sources[].search","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].canOpen","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderItem","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderChip","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].renderPreview","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].href","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"sources[].toMarkdown","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"resolveMediaSrc","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"commentAnchors.onCommentSelection","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"commentAnchors.onAnchorClick","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"sources[].search","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].canOpen","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderItem","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderChip","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].renderPreview","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].href","reason":"Function or render prop; needs app code."},
+        {"prop":"sources[].toMarkdown","reason":"Function or render prop; needs app code."},
+        {"prop":"resolveMediaSrc","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -12457,16 +12153,13 @@ export const manifest: KitManifest = {
         "Parent example does not contain EmailMessage."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onQuotedExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenAttachment","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onQuotedExpandedChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenAttachment","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onRetry","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -12557,12 +12250,9 @@ export const manifest: KitManifest = {
         "Parent example does not contain EmailThread."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -12655,12 +12345,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain EmptyState.","Prop icon is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onAction","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -12699,12 +12386,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop className is not a literal or binding.","Element div is outside the Kit catalog.","Parent example does not contain FieldDescription."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "FieldError",
@@ -12720,14 +12402,13 @@ export const manifest: KitManifest = {
         "properties": {
           "id": {"type":"string"},
           "className": {
-            "anyOf": [{"type":"string"},{"$ref":"#/definitions/shared1"}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
             "default": "react-aria-FieldError"
           },
-          "children": {"anyOf":[{"x-kit":"node"},{"$ref":"#/definitions/shared1"}]}
+          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]}
         },
-        "additionalProperties": false,
-        "definitions": {"shared1":{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}}
+        "additionalProperties": false
       },
       "inherits": {
         "from": "GlobalDOMAttributes | GlobalDOMEvents | FieldErrorProps | StyleRenderProps | DOMRenderProps",
@@ -12747,12 +12428,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop className is not a literal or binding.","Element div is outside the Kit catalog.","Parent example does not contain FieldError."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"className","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"className","reason":"Function or render prop; needs app code."},
+        {"prop":"children","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -12795,12 +12473,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop className is not a literal or binding.","Element div is outside the Kit catalog.","Parent example does not contain FieldLabel."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "FileDropZone",
@@ -12845,13 +12518,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop onFiles is not settable; use component events/actions."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onFiles.payload[]","reason":"File is a runtime object, not a JSON object."},
-        {"prop":"onFiles","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onFiles","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -12902,11 +12572,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop src is not a literal or binding.","Element div is outside the Kit catalog."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"blob","reason":"Blob is a runtime object, not a JSON object."}
       ]
     },
@@ -12980,9 +12647,9 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop isOpen is not a literal or binding."],
       "unsupported": [
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"blob","reason":"Blob is a runtime object, not a JSON object."},
-        {"prop":"onDownload","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onDownload","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -13131,11 +12798,11 @@ export const manifest: KitManifest = {
                   "description": "Remote results come in pages."
                 },
                 "renderValueControl": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
                 },
                 "formatValue": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "Label for a value that isn't one of `options` (free values, remote ids)."
                 },
                 "defaultValues": {
@@ -13220,12 +12887,12 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop fields is not a literal or binding.","Prop onPress is not settable; use component events/actions.","Parent example does not contain FilterBar."],
       "unsupported": [
-        {"prop":"fields[].onSearchChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"fields[].pagination.onNext","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"fields[].pagination.onPrevious","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"fields[].renderValueControl","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"fields[].formatValue","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"fields[].onSearchChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"fields[].pagination.onNext","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"fields[].pagination.onPrevious","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"fields[].renderValueControl","reason":"Function or render prop; needs app code."},
+        {"prop":"fields[].formatValue","reason":"Function or render prop; needs app code."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -13370,11 +13037,11 @@ export const manifest: KitManifest = {
                   "description": "Remote results come in pages."
                 },
                 "renderValueControl": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
                 },
                 "formatValue": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "Label for a value that isn't one of `options` (free values, remote ids)."
                 },
                 "defaultValues": {
@@ -13461,12 +13128,12 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop fields is not a literal or binding.","Prop onPress is not settable; use component events/actions.","Parent example does not contain FilterButton."],
       "unsupported": [
-        {"prop":"fields[].onSearchChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"fields[].pagination.onNext","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"fields[].pagination.onPrevious","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"fields[].renderValueControl","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"fields[].formatValue","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"fields[].onSearchChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"fields[].pagination.onNext","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"fields[].pagination.onPrevious","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"fields[].renderValueControl","reason":"Function or render prop; needs app code."},
+        {"prop":"fields[].formatValue","reason":"Function or render prop; needs app code."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -13611,11 +13278,11 @@ export const manifest: KitManifest = {
                   "description": "Remote results come in pages."
                 },
                 "renderValueControl": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
                 },
                 "formatValue": {
-                  "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                  "x-kit-unsupported": "Function or render prop; needs app code.",
                   "description": "Label for a value that isn't one of `options` (free values, remote ids)."
                 },
                 "defaultValues": {
@@ -13699,12 +13366,12 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop fields is not a literal or binding.","Prop onPress is not settable; use component events/actions.","Parent example does not contain FilterChips."],
       "unsupported": [
-        {"prop":"fields[].onSearchChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"fields[].pagination.onNext","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"fields[].pagination.onPrevious","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"fields[].renderValueControl","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"fields[].formatValue","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"fields[].onSearchChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"fields[].pagination.onNext","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"fields[].pagination.onPrevious","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"fields[].renderValueControl","reason":"Function or render prop; needs app code."},
+        {"prop":"fields[].formatValue","reason":"Function or render prop; needs app code."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -13756,10 +13423,7 @@ export const manifest: KitManifest = {
             "description": "Vertical for short sequences; horizontal when category labels are long.",
             "default": "vertical"
           },
-          "valueFormat": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
-          },
+          "valueFormat": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Formats axis ticks, direct labels, tooltips and the accessible table."},
           "highlight": {"type":"string","description":"Category to emphasize with a band behind it. Defaults to none."},
           "children": {"x-kit":"node"},
           "className": {
@@ -13810,13 +13474,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop data is not a literal or binding.","Prop series is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"valueFormat","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onCategoryPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"valueFormat","reason":"Function or render prop; needs app code."},
+        {"prop":"onCategoryPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -13914,12 +13575,9 @@ export const manifest: KitManifest = {
         "Prop pending is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onConfirm","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onConfirm","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -14068,11 +13726,8 @@ export const manifest: KitManifest = {
         "Prop colors is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"as","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"as","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -14178,12 +13833,9 @@ export const manifest: KitManifest = {
         "Prop colors is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"as","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"as","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -14236,8 +13888,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop items is not a literal or binding."],
       "unsupported": [
-        {"prop":"onIndexChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onIndexChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -14277,12 +13929,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop items is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ImageViewerTrigger",
@@ -14331,12 +13978,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop items is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "InlineAddRow",
@@ -14390,9 +14032,9 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state."
       ],
       "unsupported": [
-        {"prop":"onCreate","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenFullForm","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onCreate","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenFullForm","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -14409,7 +14051,7 @@ export const manifest: KitManifest = {
         "properties": {
           "children": {"type":"string","description":"The text. Anything that is not a link or bold is rendered literally."},
           "resolveHref": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.\nThe text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept."
           },
           "linkVariant": {"type":"string","enum":["default","subtle"],"description":"Passed to every `Link`.","default":"default"}
@@ -14434,7 +14076,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop resolveHref is not a literal or binding.","Example requires local variables, functions or state."],
-      "unsupported": [{"prop":"resolveHref","reason":"Function/render prop requires application code; it is not a literal or binding."}]
+      "unsupported": [{"prop":"resolveHref","reason":"Function or render prop; needs app code."}]
     },
     {
       "name": "InlineStatus",
@@ -14454,7 +14096,7 @@ export const manifest: KitManifest = {
             "description": "Colour and default icon by meaning.",
             "default": "neutral"
           },
-          "icon": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Replaces the tone's icon."},
+          "icon": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Replaces the tone's icon."},
           "tooltip": {"type":"string","description":"Explains the status on hover, focus or press."},
           "children": {"x-kit":"node"},
           "className": {
@@ -14481,12 +14123,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop trailing is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"icon","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"icon","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -14573,12 +14212,7 @@ export const manifest: KitManifest = {
         "Element props require an app binding or do not satisfy the exported props schema.",
         "Spread props require application code."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "KanbanBoard",
@@ -14644,12 +14278,7 @@ export const manifest: KitManifest = {
         "Prop setNodeRef is not a literal or binding.",
         "Parent example does not contain KanbanBoard."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "KanbanCard",
@@ -14687,10 +14316,7 @@ export const manifest: KitManifest = {
           },
           "isDragging": {"type":"boolean","description":"Card is being dragged in place (dimmed)."},
           "isSelected": {"type":"boolean","description":"The current selection in the consuming board."},
-          "setNodeRef": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Optional app drag ref; standard React ref is also supported."
-          },
+          "setNodeRef": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Optional app drag ref; standard React ref is also supported."},
           "isOverlay": {"type":"boolean","description":"Card is the floating drag preview."},
           "children": {"x-kit":"node"},
           "className": {
@@ -14740,11 +14366,8 @@ export const manifest: KitManifest = {
         "Parent example does not contain KanbanCard."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"setNodeRef","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"setNodeRef","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -14801,12 +14424,7 @@ export const manifest: KitManifest = {
         "Prop setNodeRef is not a literal or binding.",
         "Parent example does not contain KanbanCardFooter."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "KanbanCardHeader",
@@ -14863,12 +14481,7 @@ export const manifest: KitManifest = {
         "Prop setNodeRef is not a literal or binding.",
         "Parent example does not contain KanbanCardHeader."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "KanbanCardMenuButton",
@@ -14950,16 +14563,13 @@ export const manifest: KitManifest = {
         "Parent example does not contain KanbanCardMenuButton."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressStart.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressStart","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onPressStart","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressEnd.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressEnd","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPressEnd","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -15039,11 +14649,8 @@ export const manifest: KitManifest = {
         "Parent example does not contain KanbanCardTag."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -15100,12 +14707,7 @@ export const manifest: KitManifest = {
         "Prop setNodeRef is not a literal or binding.",
         "Parent example does not contain KanbanCardTags."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "KanbanCardTitle",
@@ -15161,12 +14763,7 @@ export const manifest: KitManifest = {
         "Prop setNodeRef is not a literal or binding.",
         "Parent example does not contain KanbanCardTitle."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "KanbanColumn",
@@ -15205,10 +14802,7 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "Shows a + button that adds a card to this column."
           },
-          "setNodeRef": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Attach the app's droppable ref to the column body."
-          },
+          "setNodeRef": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Attach the app's droppable ref to the column body."},
           "isOver": {"type":"boolean","description":"A card is dragged over the column: highlights its body.","default":false},
           "bodyClassName": {"type":"string","description":"Placement classes for the column's body."},
           "children": {"x-kit":"node","description":"The cards, or a `KanbanEmptyState`."},
@@ -15261,12 +14855,9 @@ export const manifest: KitManifest = {
         "Parent example does not contain KanbanColumn."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"addAction.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"setNodeRef","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"addAction.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"setNodeRef","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -15320,7 +14911,7 @@ export const manifest: KitManifest = {
         "Prop setNodeRef is not a literal or binding.",
         "Parent example does not contain KanbanEmptyState."
       ],
-      "unsupported": [{"prop":"onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onAction","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "Kbd",
@@ -15367,12 +14958,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain Kbd.","Element span is outside the Kit catalog."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "KbdGroup",
@@ -15416,12 +15002,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain KbdGroup.","Element span is outside the Kit catalog."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "KitProvider",
@@ -15437,13 +15018,10 @@ export const manifest: KitManifest = {
         "properties": {
           "children": {"x-kit":"node","description":"The app."},
           "navigate": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Client-side navigation for every Kit link and `href` button.\nFramework-agnostic: pass your router's push (Next: use NextKitProvider)."
           },
-          "useHref": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Turns router hrefs into real hrefs (e.g. a basePath)."
-          },
+          "useHref": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Turns router hrefs into real hrefs (e.g. a basePath)."},
           "locale": {"type":"string","description":"BCP 47 locale for dates, numbers and calendars (e.g. \"nl-NL\"). Defaults to the browser locale."},
           "messages": {
             "type": "object",
@@ -15470,10 +15048,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "unsupported": [
-        {"prop":"navigate","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"useHref","reason":"Function/render prop requires application code; it is not a literal or binding."}
-      ]
+      "unsupported": [{"prop":"navigate","reason":"Function or render prop; needs app code."},{"prop":"useHref","reason":"Function or render prop; needs app code."}]
     },
     {
       "name": "KitThemeScope",
@@ -15590,11 +15165,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Parent example does not contain Label."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -15648,11 +15220,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop leading is not a literal or binding.","Prop onPress is not settable; use component events/actions."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -15731,12 +15300,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ListRow",
@@ -15890,10 +15454,7 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Element h2 is outside the Kit catalog.","Prop items is not a literal or binding.","Parent example does not contain ListRow."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"value","reason":"object is not a supported JSON type."}
       ]
     },
@@ -15990,16 +15551,13 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop description is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressStart.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressStart","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onPressStart","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressEnd.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressEnd","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPressEnd","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -16047,11 +15605,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Element h2 is outside the Kit catalog.","Parent example does not contain ListRowGroup.","Prop items is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -16075,7 +15630,7 @@ export const manifest: KitManifest = {
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "children": {
-            "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "The `ListRow`s, or a function that renders one per item."
           },
           "density": {"type":"string","enum":["default","compact"],"description":"Dense 36px rows (default) matching DESIGN.md list density.","default":"default"},
@@ -16160,16 +15715,13 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Element h2 is outside the Kit catalog.","Prop items is not a literal or binding.","Parent example does not contain ListView."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onReorder","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"children","reason":"Function or render prop; needs app code."},
+        {"prop":"onReorder","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"selectedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"defaultSelectedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"onSelectionChange.payload","reason":"Set is a runtime collection; supply a JSON array or object binding."},
-        {"prop":"onSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onSelectionChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -16227,7 +15779,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Prop defaultCenter is not a literal or binding."],
-      "unsupported": [{"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "MapAreaEditor",
@@ -16339,7 +15891,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop value is not a literal or binding.","Prop disabled is not a literal or binding."],
-      "unsupported": [{"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "MapMarker",
@@ -16365,10 +15917,7 @@ export const manifest: KitManifest = {
           },
           "label": {"type":"string","description":"Name of the place. Announced to screen readers, and shown above the pin while it is selected."},
           "number": {"type":"number","description":"Number inside the pin, such as the order of a stop. It is announced before the label."},
-          "icon": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Icon inside the pin when there is no number."
-          },
+          "icon": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Icon inside the pin when there is no number."},
           "tone": {
             "type": "string",
             "enum": ["neutral","primary","success","warning","danger"],
@@ -16399,8 +15948,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop apiKey is not a literal or binding.","Element div is outside the Kit catalog."],
       "unsupported": [
-        {"prop":"icon","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"icon","reason":"Function or render prop; needs app code."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -16504,8 +16053,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop apiKey is not a literal or binding.","Prop defaultCenter is not a literal or binding.","Prop value is not a literal or binding."],
       "unsupported": [
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onLocate","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onLocate","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -16634,7 +16183,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Example requires local variables, functions or state."],
-      "unsupported": [{"prop":"onViewChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onViewChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "MapView",
@@ -16720,7 +16269,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Prop apiKey is not a literal or binding.","Element div is outside the Kit catalog."],
-      "unsupported": [{"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "Menu",
@@ -16787,7 +16336,7 @@ export const manifest: KitManifest = {
           "selectionMode": {"type":"string","enum":["none","single","multiple"]},
           "selectedKeys": {"$ref":"#/definitions/shared1"},
           "defaultSelectedKeys": {"$ref":"#/definitions/shared1"},
-          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]}
+          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]}
         },
         "additionalProperties": false,
         "x-kit-aria": true,
@@ -16858,17 +16407,14 @@ export const manifest: KitManifest = {
         "Parent example does not contain Menu."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"triggerRef","reason":"React refs point to mounted objects; wire them in the app."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"selectedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"defaultSelectedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"onSelectionChange.payload","reason":"Set is a runtime collection; supply a JSON array or object binding."},
-        {"prop":"onSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"onSelectionChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"children","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -17049,11 +16595,8 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"value","reason":"Unresolved generic T requires an app binding."}
       ]
     },
@@ -17150,14 +16693,11 @@ export const manifest: KitManifest = {
         "Parent example does not contain MenuSection."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"selectedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"defaultSelectedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
         {"prop":"onSelectionChange.payload","reason":"Set is a runtime collection; supply a JSON array or object binding."},
-        {"prop":"onSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onSelectionChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"value","reason":"Unresolved generic T requires an app binding."}
       ]
     },
@@ -17288,11 +16828,8 @@ export const manifest: KitManifest = {
         "Parent example does not contain MenuTrigger."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -17357,7 +16894,7 @@ export const manifest: KitManifest = {
             "description": "Quiet actions in the floating toolbar, for example retry under an assistant reply or `MessageEditButton` under a user message. Revealed on hover, keyboard focus, or touch tap."
           },
           "copyText": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
           },
           "editor": {
@@ -17390,11 +16927,11 @@ export const manifest: KitManifest = {
           },
           "attachmentsLabel": {"type":"string","description":"Accessible name for the sent file row. Pass a translation for non-English UIs.","default":"Attachments"},
           "moreAttachmentsLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Label for files beyond the first four. Pass a translation for non-English UIs."
           },
           "attachmentTypeLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "File kind shown on sent cards. Pass a translation for non-English UIs."
           },
           "className": {
@@ -17461,16 +16998,13 @@ export const manifest: KitManifest = {
         "Child expression requires application code."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"now","reason":"Date is a runtime object, not a JSON object."},
-        {"prop":"copyText","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenAttachment","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"moreAttachmentsLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"attachmentTypeLabel","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"copyText","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenAttachment","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"moreAttachmentsLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"attachmentTypeLabel","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -17486,7 +17020,7 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "text": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "The text to copy, or a function returning it (called on press, so an expensive conversion such as Markdown export only runs when used)."
           },
           "label": {"type":"string","description":"Accessible name and tooltip at rest. Pass a translation for non-English UIs.","default":"Copy"},
@@ -17530,13 +17064,10 @@ export const manifest: KitManifest = {
         "Child expression requires application code."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"text","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onCopy","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"text","reason":"Function or render prop; needs app code."},
+        {"prop":"onCopy","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -17586,12 +17117,9 @@ export const manifest: KitManifest = {
         "Child expression requires application code."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -17608,12 +17136,12 @@ export const manifest: KitManifest = {
         "properties": {
           "children": {"x-kit":"node","description":"The `Message`s of the group."},
           "copyText": {
-            "anyOf": [{"type":"string"},{"$ref":"#/definitions/shared1"}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Markdown for the whole group, in reading order; record labels are resolved by the application."
           },
           "copyTexts": {
             "type": "array",
-            "items": {"anyOf":[{"type":"string"},{"$ref":"#/definitions/shared1"}]},
+            "items": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
             "description": "Text of each message in reading order, already resolved to the application's record labels. Cards and work steps can be omitted."
           },
           "copyLabel": {"type":"string","description":"Use \"Copy\" for a single-message group.","default":"Copy answer"},
@@ -17631,8 +17159,7 @@ export const manifest: KitManifest = {
         },
         "additionalProperties": false,
         "x-kit-aria": true,
-        "required": ["children"],
-        "definitions": {"shared1":{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}}
+        "required": ["children"]
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
@@ -17657,13 +17184,10 @@ export const manifest: KitManifest = {
         "Child expression requires application code."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"copyText","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"copyTexts[]","reason":"Function/render prop requires application code; it is not a literal or binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"copyText","reason":"Function or render prop; needs app code."},
+        {"prop":"copyTexts[]","reason":"Function or render prop; needs app code."},
         {"prop":"now","reason":"Date is a runtime object, not a JSON object."}
       ]
     },
@@ -17714,7 +17238,7 @@ export const manifest: KitManifest = {
                   "x"
                 ]
               },
-              {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}
+              {"x-kit-unsupported":"Function or render prop; needs app code."}
             ],
             "description": "Leading glyph. The brand tone uses the Revido assistant glyph; neutral defaults to Sparkles."
           },
@@ -17759,12 +17283,9 @@ export const manifest: KitManifest = {
         "Child expression requires application code."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"icon","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"icon","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -17830,11 +17351,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop onOpen is not settable; use component events/actions.","Prop heading is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -17891,10 +17409,7 @@ export const manifest: KitManifest = {
             "default": false
           },
           "showScaleLabels": {"type":"boolean","description":"Show the formatted zero and maximum under the scale. Useful for percentages and thresholds.","default":false},
-          "valueFormat": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Formats every number in the tooltip, legend and accessible text."
-          },
+          "valueFormat": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Formats every number in the tooltip, legend and accessible text."},
           "remainderLabel": {"type":"string","description":"Name of the unfilled part; \"Remaining\" when `target` is set.","default":"Not started"},
           "projectedLabel": {
             "type": "string",
@@ -17902,7 +17417,7 @@ export const manifest: KitManifest = {
             "default": "projected"
           },
           "valueOfLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
           },
           "valueText": {"type":"string","description":"Summary shared by the visible header and assistive technology."},
@@ -18049,13 +17564,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop valueFormat is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"valueFormat","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"valueOfLabel","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"valueFormat","reason":"Function or render prop; needs app code."},
+        {"prop":"valueOfLabel","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -18112,17 +17624,14 @@ export const manifest: KitManifest = {
             "description": "Visual treatment for the model picker; choose the variant that matches its context and emphasis.",
             "default": "ghost"
           },
-          "triggerLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Accessible trigger name."},
+          "triggerLabel": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Accessible trigger name."},
           "selectLabel": {"type":"string","description":"Fallback when no value matches.","default":"Select model"},
           "searchLabel": {"type":"string","description":"Search label and placeholder.","default":"Search models"},
           "emptyLabel": {"type":"string","description":"Empty search result.","default":"No models match"},
           "loadingLabel": {"type":"string","description":"Loading status.","default":"Loading models…"},
           "defaultLabel": {"type":"string","description":"Badge for the default model.","default":"Default"},
-          "contextLabel": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Formats the context line."},
-          "priceLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Formats the input/output prices."
-          },
+          "contextLabel": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Formats the context line."},
+          "priceLabel": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Formats the input/output prices."},
           "listLabel": {"type":"string","description":"Accessible name of the choice list.","default":"Models"},
           "children": {"x-kit":"node"},
           "className": {
@@ -18152,15 +17661,12 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop models is not a literal or binding.","Prop footer is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"triggerLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"contextLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"priceLabel","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"triggerLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"contextLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"priceLabel","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -18178,7 +17684,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "className": {
@@ -18226,7 +17732,7 @@ export const manifest: KitManifest = {
           "defaultSelectedKeys": {"type":"array","items":{"type":"string"},"description":"Ids selected at first, when uncontrolled.","default":[]},
           "inputValue": {"type":"string","description":"Search text, when the app controls it."},
           "loadOptions": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Server search. Stale requests are aborted and ignored, including after unmount."
           },
           "isLoading": {"type":"boolean","description":"Shows the loading state.","default":false},
@@ -18302,18 +17808,15 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop items is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onInputChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"loadOptions","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onRetry","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onCreate","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onSelectionChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onInputChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"loadOptions","reason":"Function or render prop; needs app code."},
+        {"prop":"onRetry","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onCreate","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -18401,12 +17904,9 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"action.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"action.onPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -18427,7 +17927,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "separators": {
@@ -18508,12 +18008,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -18572,13 +18069,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onComplete","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onComplete","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -19104,12 +18598,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain Page.",
         "Child expression requires application code."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "PageBar",
@@ -19200,7 +18689,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain PageBar.",
         "Child expression requires application code."
       ],
-      "unsupported": [{"prop":"crumbs[].onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"crumbs[].onAction","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "PageContent",
@@ -19467,9 +18956,9 @@ export const manifest: KitManifest = {
         "Element div is outside the Kit catalog."
       ],
       "unsupported": [
-        {"prop":"primaryAction.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"secondaryActions[].onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"overflowActions[].onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"primaryAction.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"secondaryActions[].onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"overflowActions[].onPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -19779,15 +19268,12 @@ export const manifest: KitManifest = {
         "Prop hasPrevious is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPageChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onPageSizeChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onPaginationChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onClearSelection","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPageChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onPageSizeChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onPaginationChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onClearSelection","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -19867,9 +19353,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding."],
       "unsupported": [
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onExitComplete","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onExitComplete","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -19927,12 +19413,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "PeekClose",
@@ -20036,16 +19517,13 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressStart.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressStart","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onPressStart","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressEnd.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressEnd","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPressEnd","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -20103,12 +19581,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "PeekFooter",
@@ -20165,12 +19638,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "PeekHeader",
@@ -20227,12 +19695,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "PeekTitle",
@@ -20290,12 +19753,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "PhoneField",
@@ -20322,7 +19780,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
           "description": {"x-kit":"node","description":"One short sentence of help under the field."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"$ref":"#/definitions/shared1"}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
           },
           "value": {"type":"string","description":"The E.164 value (controlled), e.g. `\"+31612345678\"`; `\"\"` when empty."},
@@ -20335,11 +19793,11 @@ export const manifest: KitManifest = {
           },
           "preferredCountries": {"type":"array","items":{"type":"string"},"description":"Countries pinned above the rest of the list, in this order."},
           "countryNames": {
-            "anyOf": [{"type":"object","properties":{},"additionalProperties":{"type":"string"}},{"$ref":"#/definitions/shared1"}],
+            "anyOf": [{"type":"object","properties":{},"additionalProperties":{"type":"string"}},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders."
           },
           "validate": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
           },
           "isRequired": {"type":"boolean","description":"Marks the field required; an empty field shows the required error after it is left or its form is submitted."},
@@ -20367,8 +19825,7 @@ export const manifest: KitManifest = {
         },
         "additionalProperties": false,
         "x-kit-aria": true,
-        "patternProperties": {"^aria-(label)$":{"type":"string"}},
-        "definitions": {"shared1":{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}}
+        "patternProperties": {"^aria-(label)$":{"type":"string"}}
       },
       "aria": true,
       "slots": ["label","description"],
@@ -20420,13 +19877,13 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Example requires local variables, functions or state.","Prop errorMessage is not a literal or binding."],
       "unsupported": [
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"countryNames","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onCountryChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"validate","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onBlur","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"countryNames","reason":"Function or render prop; needs app code."},
+        {"prop":"onCountryChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"validate","reason":"Function or render prop; needs app code."},
+        {"prop":"onBlur","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -20447,10 +19904,7 @@ export const manifest: KitManifest = {
             "description": "Width from Kit layout tokens; auto follows content up to the wide limit.",
             "default": "auto"
           },
-          "children": {
-            "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
-            "description": "The popover's content."
-          },
+          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],"description":"The popover's content."},
           "preview": {"type":"boolean","description":"Non-interactive preview: keep trigger focus and let React Aria label the popover itself.","default":false},
           "className": {
             "type": "string",
@@ -20525,12 +19979,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"children","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -20568,7 +20019,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state.","Parent example does not contain PopoverTrigger."],
-      "unsupported": [{"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "PriorityIcon",
@@ -20748,11 +20199,8 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -20809,12 +20257,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop status is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "PropertyEditor",
@@ -20866,11 +20309,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop defaultMarkdown is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -21025,8 +20465,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onBlur","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onBlur","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -21093,7 +20533,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "agent-actionable",
       "readinessReasons": ["Example requires local variables, functions or state."],
-      "unsupported": [{"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "PropertySelect",
@@ -21331,7 +20771,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "agent-actionable",
       "readinessReasons": ["Example requires local variables, functions or state."],
-      "unsupported": [{"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "PropertyToggle",
@@ -21387,7 +20827,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state."],
-      "unsupported": [{"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "PropertyValue",
@@ -21581,11 +21021,8 @@ export const manifest: KitManifest = {
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -21661,11 +21098,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Parent example does not contain Radio."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -21717,11 +21151,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -21739,7 +21170,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "className": {
@@ -21786,14 +21217,11 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onValueChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onValueChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -21811,7 +21239,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "className": {
@@ -21895,14 +21323,11 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Parent example does not contain RadioGroup."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onValueChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onValueChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -21959,11 +21384,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Parent example does not contain RadioGroupItem."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -22001,10 +21423,7 @@ export const manifest: KitManifest = {
                   "type": "object",
                   "properties": {
                     "label": {"type":"string"},
-                    "range": {
-                      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-                      "description": "Start and end of the range, given today's date."
-                    }
+                    "range": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Start and end of the range, given today's date."}
                   },
                   "required": ["label","range"],
                   "additionalProperties": false
@@ -22077,12 +21496,9 @@ export const manifest: KitManifest = {
         "Parent example does not contain RangeCalendar."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"presets[].range","reason":"Function/render prop requires application code; it is not a literal or binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"presets[].range","reason":"Function or render prop; needs app code."},
         {"prop":"value.start","reason":"Unresolved generic T requires an app binding."},
         {"prop":"value.end","reason":"Unresolved generic T requires an app binding."},
         {"prop":"defaultValue.start","reason":"Unresolved generic T requires an app binding."},
@@ -22189,9 +21605,9 @@ export const manifest: KitManifest = {
       "readinessReasons": ["Example requires local variables, functions or state.","Prop suggestions is not a literal or binding.","Prop value is not a literal or binding."],
       "unsupported": [
         {"prop":"onSearch.signal","reason":"AbortSignal is a runtime object, not a JSON object."},
-        {"prop":"onSearch","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onSearch","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -22339,9 +21755,9 @@ export const manifest: KitManifest = {
       "readinessReasons": ["Example requires local variables, functions or state.","Prop suggestions is not a literal or binding.","Prop value is not a literal or binding."],
       "unsupported": [
         {"prop":"onSearch.signal","reason":"AbortSignal is a runtime object, not a JSON object."},
-        {"prop":"onSearch","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onSearch","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -22523,10 +21939,10 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
       "unsupported": [
-        {"prop":"summary.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -22588,7 +22004,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop preview is not a literal or binding.","Element p is outside the Kit catalog."],
-      "unsupported": [{"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "RecordCommentStream",
@@ -22612,7 +22028,7 @@ export const manifest: KitManifest = {
                 "createdAt": {"type":"string"},
                 "unread": {"type":"boolean"},
                 "replies": {"x-kit-unsupported":"Recursive type requires a bounded app schema."},
-                "render": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."},
+                "render": {"x-kit-unsupported":"Function or render prop; needs app code."},
                 "event": {
                   "type": "object",
                   "properties": {
@@ -22756,9 +22172,9 @@ export const manifest: KitManifest = {
       "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain RecordCommentStream."],
       "unsupported": [
         {"prop":"items[].replies","reason":"Recursive type requires a bounded app schema."},
-        {"prop":"items[].render","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"items[].event.leading.icon","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onFilterChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"items[].render","reason":"Function or render prop; needs app code."},
+        {"prop":"items[].event.leading.icon","reason":"Function or render prop; needs app code."},
+        {"prop":"onFilterChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -22856,9 +22272,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain RecordDecisionBar."],
       "unsupported": [
-        {"prop":"primary.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"secondary.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"checklist[].onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"primary.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"secondary.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"checklist[].onAction","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -23005,13 +22421,13 @@ export const manifest: KitManifest = {
       "readiness": "agent-actionable",
       "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain RecordDrawer."],
       "unsupported": [
-        {"prop":"onExitComplete","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"actions[].onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"navigation.onPrevious","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"navigation.onNext","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onBack","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onExitComplete","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"actions[].onAction","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"navigation.onPrevious","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"navigation.onNext","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onBack","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -23096,9 +22512,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop isOpen is not a literal or binding.","Prop rail is not a literal or binding.","Parent example does not contain RecordFooter."],
       "unsupported": [
-        {"prop":"primary.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"cancel.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"leading.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"primary.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"cancel.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"leading.onPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -23309,9 +22725,9 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
       "unsupported": [
-        {"prop":"results[].summary.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"results[].summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -23412,7 +22828,7 @@ export const manifest: KitManifest = {
             ],
             "description": "The record to show; `null` closes the panel."
           },
-          "loadDetail": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Loads the record's detail."},
+          "loadDetail": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Loads the record's detail."},
           "returnToWorkspace": {
             "type": "object",
             "properties": {"title":{"type":"string"}},
@@ -23599,7 +23015,7 @@ export const manifest: KitManifest = {
                 "required": ["type","id","title","leading","fields"],
                 "additionalProperties": false
               },
-              "back": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}
+              "back": {"x-kit-unsupported":"Function or render prop; needs app code."}
             },
             "required": ["summary","back"],
             "additionalProperties": false
@@ -23618,17 +23034,17 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
       "unsupported": [
-        {"prop":"summary.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onClose","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"loadDetail","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenPage.payload.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpenPage","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onAskRev.payload.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onAskRev","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"returnToWorkspace.onBack","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenWorkspaceIssue.summary.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpenWorkspaceIssue.back","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenWorkspaceIssue","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onClose","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"loadDetail","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenPage.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpenPage","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onAskRev.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onAskRev","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"returnToWorkspace.onBack","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenWorkspaceIssue.summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpenWorkspaceIssue.back","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenWorkspaceIssue","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -23770,7 +23186,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Element div is outside the Kit catalog."],
-      "unsupported": [{"prop":"summary.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."}]
+      "unsupported": [{"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."}]
     },
     {
       "name": "RecordPropertyBarEnd",
@@ -23824,14 +23240,8 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "children": {"x-kit":"node","description":"The part of the app that shows records."},
-          "loadSummaries": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Loads the summaries of the records on screen, in one batch."
-          },
-          "loadDetail": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Loads the detail of a record when its preview opens."
-          },
+          "loadSummaries": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Loads the summaries of the records on screen, in one batch."},
+          "loadDetail": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Loads the detail of a record when its preview opens."},
           "canAskRev": {"type":"boolean","description":"Whether the current reader can use Rev; controls the panel action.","default":true},
           "returnToWorkspace": {
             "type": "object",
@@ -24015,7 +23425,7 @@ export const manifest: KitManifest = {
                 "required": ["type","id","title","leading","fields"],
                 "additionalProperties": false
               },
-              "back": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}
+              "back": {"x-kit-unsupported":"Function or render prop; needs app code."}
             },
             "required": ["summary","back"],
             "additionalProperties": false
@@ -24034,16 +23444,16 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
       "unsupported": [
-        {"prop":"loadSummaries","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"loadDetail","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenPage.payload.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpenPage","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onAskRev.payload.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onAskRev","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"returnToWorkspace.onBack","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenWorkspaceIssue.summary.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpenWorkspaceIssue.back","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenWorkspaceIssue","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"loadSummaries","reason":"Function or render prop; needs app code."},
+        {"prop":"loadDetail","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenPage.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpenPage","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onAskRev.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onAskRev","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"returnToWorkspace.onBack","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenWorkspaceIssue.summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpenWorkspaceIssue.back","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenWorkspaceIssue","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -24225,10 +23635,10 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
       "unsupported": [
-        {"prop":"summary.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -24259,10 +23669,7 @@ export const manifest: KitManifest = {
             "description": "Icon add action in the header; also the EmptyState button when empty."
           },
           "emptyState": {"x-kit":"node","description":"Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."},
-          "emptyIcon": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
-          },
+          "emptyIcon": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Icon for the compact count-zero EmptyState. Defaults to Inbox."},
           "defaultExpanded": {"type":"boolean","description":"Defaults to open without a count, otherwise count > 0. Explicit values always win."},
           "isExpanded": {"type":"boolean","description":"Expanded state, when the app controls it."},
           "inset": {
@@ -24312,9 +23719,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop count is not a literal or binding.","Prop emptyIcon is not a literal or binding.","Prop addAction is not a literal or binding."],
       "unsupported": [
-        {"prop":"addAction.onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"emptyIcon","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"addAction.onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"emptyIcon","reason":"Function or render prop; needs app code."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -24385,12 +23792,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ResizableHandle",
@@ -24460,12 +23862,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ResizablePanel",
@@ -24535,12 +23932,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ResponsivePanel",
@@ -24592,11 +23984,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop active is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"onDismiss","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"onDismiss","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -24826,7 +24215,7 @@ export const manifest: KitManifest = {
         },
         "additionalProperties": false,
         "x-kit-aria": true,
-        "definitions": {"shared1":{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}}
+        "definitions": {"shared1":{"x-kit-unsupported":"Function or render prop; needs app code."}}
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
@@ -24844,16 +24233,13 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Element p is outside the Kit catalog.","Element div is outside the Kit catalog."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"as.propTypes","reason":"any has no JSON value contract."},
-        {"prop":"as.contextType","reason":"Function/render prop requires application code; it is not a literal or binding."},
+        {"prop":"as.contextType","reason":"Function or render prop; needs app code."},
         {"prop":"as.defaultProps.*","reason":"any has no JSON value contract."},
-        {"prop":"as.getDerivedStateFromProps","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"as.getDerivedStateFromError","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"as","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"as.getDerivedStateFromProps","reason":"Function or render prop; needs app code."},
+        {"prop":"as.getDerivedStateFromError","reason":"Function or render prop; needs app code."},
+        {"prop":"as","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -24902,12 +24288,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Prop context is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "ReviewSummaryButton",
@@ -24992,16 +24373,13 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop context is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressStart.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressStart","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onPressStart","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressEnd.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressEnd","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPressEnd","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -25056,12 +24434,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Prop context is not a literal or binding."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SearchField",
@@ -25078,7 +24451,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "className": {
@@ -25143,12 +24516,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Element div is outside the Kit catalog."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -25320,7 +24690,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding."],
-      "unsupported": [{"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "Select",
@@ -25337,7 +24707,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "className": {
@@ -25575,14 +24945,11 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop items is not a literal or binding.","Prop leading is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onSelectionChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -25735,10 +25102,7 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Example requires local variables, functions or state.","Prop items is not a literal or binding.","Prop leading is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"value","reason":"object is not a supported JSON type."}
       ]
     },
@@ -25836,11 +25200,8 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -25971,13 +25332,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop steps is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"steps[].onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"steps[].onAction","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -25997,7 +25355,7 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "children": {
-            "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "The sheet's parts: header, body and footer."
           },
           "side": {"type":"string","enum":["bottom","left","right"],"description":"Edge it slides in from. Default `right`.","default":"right"},
@@ -26120,11 +25478,11 @@ export const manifest: KitManifest = {
         "Prop isOpen is not a literal or binding."
       ],
       "unsupported": [
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"children","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"initialFocusRef","reason":"React refs point to mounted objects; wire them in the app."},
         {"prop":"finalFocusRef","reason":"React refs point to mounted objects; wire them in the app."},
-        {"prop":"onRequestClose","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onRequestClose","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -26218,12 +25576,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain SheetBody.",
         "Prop isOpen is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SheetClose",
@@ -26363,16 +25716,13 @@ export const manifest: KitManifest = {
         "Prop isOpen is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressStart.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressStart","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
+        {"prop":"onPressStart","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onPressEnd.payload","reason":"PressEvent contains browser objects; bind the event in the app."},
-        {"prop":"onPressEnd","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onPressEnd","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -26466,12 +25816,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain SheetDescription.",
         "Prop isOpen is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SheetFooter",
@@ -26564,12 +25909,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain SheetFooter.",
         "Prop isOpen is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SheetHeader",
@@ -26662,12 +26002,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain SheetHeader.",
         "Prop isOpen is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SheetTitle",
@@ -26761,12 +26096,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain SheetTitle.",
         "Prop isOpen is not a literal or binding."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "Sidebar",
@@ -26775,10 +26105,7 @@ export const manifest: KitManifest = {
       "category": "navigation",
       "import": "@revido/kit",
       "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",
-      "whenToUse": [
-        "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
-      ],
+      "whenToUse": ["The primary navigation of an app shell (one per app).","Let people collapse it to the rail, and keep their choice in a cookie."],
       "whenNotToUse": ["In-page navigation between views of one record — use segmented Tabs.","A list of records — use a list or table."],
       "props": {
         "type": "object",
@@ -26800,8 +26127,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -26823,7 +26150,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -26846,11 +26173,8 @@ export const manifest: KitManifest = {
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -26948,7 +26272,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain SidebarAction.",
         "Element p is outside the Kit catalog."
       ],
-      "unsupported": [{"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "SidebarContent",
@@ -26980,8 +26304,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-content/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar-content/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -27003,7 +26327,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -27025,12 +26349,7 @@ export const manifest: KitManifest = {
         "Prop menu is not a literal or binding.",
         "Element p is outside the Kit catalog."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SidebarFooter",
@@ -27061,8 +26380,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-footer/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar-footer/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -27084,7 +26403,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -27106,12 +26425,7 @@ export const manifest: KitManifest = {
         "Prop menu is not a literal or binding.",
         "Element p is outside the Kit catalog."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SidebarGroup",
@@ -27143,8 +26457,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-group/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar-group/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -27166,7 +26480,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -27188,12 +26502,7 @@ export const manifest: KitManifest = {
         "Prop menu is not a literal or binding.",
         "Element p is outside the Kit catalog."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SidebarHeader",
@@ -27224,8 +26533,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-header/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar-header/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -27247,7 +26556,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -27269,12 +26578,7 @@ export const manifest: KitManifest = {
         "Prop menu is not a literal or binding.",
         "Element p is outside the Kit catalog."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SidebarItem",
@@ -27320,8 +26624,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-item/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar-item/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -27343,7 +26647,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -27365,7 +26669,7 @@ export const manifest: KitManifest = {
         "Prop menu is not a literal or binding.",
         "Element p is outside the Kit catalog."
       ],
-      "unsupported": [{"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "SidebarProvider",
@@ -27393,8 +26697,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-provider/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar-provider/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -27416,7 +26720,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -27439,8 +26743,8 @@ export const manifest: KitManifest = {
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [
-        {"prop":"onCollapsedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onMobileOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onCollapsedChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onMobileOpenChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -27474,8 +26778,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-section/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar-section/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -27497,7 +26801,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -27519,7 +26823,7 @@ export const manifest: KitManifest = {
         "Prop menu is not a literal or binding.",
         "Element p is outside the Kit catalog."
       ],
-      "unsupported": [{"prop":"onExpandedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "SidebarToggle",
@@ -27545,8 +26849,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-toggle/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar-toggle/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -27568,7 +26872,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -27617,8 +26921,8 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-trigger/rev-current-pinned-disabled-and-empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
+          "id": "sidebar-trigger/row-states",
+          "description": "Pinned and disabled rows.",
           "element": {
             "type": "SidebarProvider",
             "props": {},
@@ -27640,7 +26944,7 @@ export const manifest: KitManifest = {
                           {
                             "type": "SidebarSection",
                             "props": {"label":"More"},
-                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Reports are paused","children":"Reports"}}]
+                            "children": [{"type":"SidebarItem","props":{"href":"/reports","isDisabled":true,"disabledReason":"Paused","children":"Reports"}}]
                           }
                         ]
                       }
@@ -27717,12 +27021,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Element div is outside the Kit catalog."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "Slider",
@@ -27796,15 +27095,12 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onChangeEnd","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onValueChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onValueCommit","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onChangeEnd","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onValueChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onValueCommit","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -27843,11 +27139,8 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -28048,7 +27341,7 @@ export const manifest: KitManifest = {
       "readinessReasons": ["Prop options is not a literal or binding.","Prop fields is not a literal or binding."],
       "unsupported": [
         {"prop":"options[].directionLabels","reason":"Tuple requires positional schemas (only fixed ReactNode tuples are composable)."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -28105,12 +27398,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain Spinner.","Element span is outside the Kit catalog."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "SplitButton",
@@ -28191,13 +27479,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop onPress is not settable; use component events/actions.","Prop icon is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onAction","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -28252,10 +27537,7 @@ export const manifest: KitManifest = {
             "description": "Vertical for short sequences; horizontal when category labels are long.",
             "default": "vertical"
           },
-          "valueFormat": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Formats axis ticks, totals, tooltips and the accessible table."
-          },
+          "valueFormat": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Formats axis ticks, totals, tooltips and the accessible table."},
           "highlight": {"type":"string","description":"Category label to emphasize; the other bars dim. Defaults to none."},
           "children": {"x-kit":"node"},
           "className": {
@@ -28306,13 +27588,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop data is not a literal or binding.","Prop series is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"valueFormat","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onCategoryPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"valueFormat","reason":"Function or render prop; needs app code."},
+        {"prop":"onCategoryPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -28375,7 +27654,7 @@ export const manifest: KitManifest = {
         "additionalProperties": false,
         "x-kit-aria": true,
         "required": ["label","value"],
-        "definitions": {"shared1":{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}}
+        "definitions": {"shared1":{"x-kit-unsupported":"Function or render prop; needs app code."}}
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":274,"note":"standard attributes are accepted but not listed"},
@@ -28402,16 +27681,13 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop action is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"icon.propTypes","reason":"any has no JSON value contract."},
-        {"prop":"icon.contextType","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"icon.getDerivedStateFromProps","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"icon.getDerivedStateFromError","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"icon","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"icon.contextType","reason":"Function or render prop; needs app code."},
+        {"prop":"icon.getDerivedStateFromProps","reason":"Function or render prop; needs app code."},
+        {"prop":"icon.getDerivedStateFromError","reason":"Function or render prop; needs app code."},
+        {"prop":"icon","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -28453,7 +27729,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Prop action is not a literal or binding.","Parent example does not contain StatCardAction."],
-      "unsupported": [{"prop":"onPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "StatGroup",
@@ -28561,11 +27837,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop items is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -28625,11 +27898,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain StatusIcon.","Prop color is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -28697,11 +27967,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop color is not a literal or binding.","Parent example does not contain StatusLabel."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -28787,12 +28054,9 @@ export const manifest: KitManifest = {
       ],
       "readiness": "agent-actionable",
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onStepChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onStepChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -28853,12 +28117,9 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop steps is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onStepPress","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onStepPress","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -28916,12 +28177,7 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Parent example does not contain SubmenuTrigger."
       ],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "Switch",
@@ -29002,13 +28258,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop isSelected is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onCheckedChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onCheckedChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -29119,7 +28372,7 @@ export const manifest: KitManifest = {
           "rel": {"type":"string"},
           "id": {"anyOf":[{"type":"string"},{"type":"number"}]},
           "isDisabled": {"type":"boolean"},
-          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]}
+          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]}
         },
         "additionalProperties": false,
         "x-kit-aria": true
@@ -29190,12 +28443,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop overflow is not a literal or binding.","Prop selectedKey is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"children","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -29281,12 +28531,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain Table."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "TableBody",
@@ -29375,12 +28620,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain TableBody."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "TableCell",
@@ -29476,12 +28716,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain TableCell."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "TableFooter",
@@ -29524,12 +28759,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Parent example does not contain TableFooter."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "TableHead",
@@ -29625,12 +28855,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain TableHead."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "TableHeader",
@@ -29719,12 +28944,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain TableHeader."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "TableRow",
@@ -29813,12 +29033,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Parent example does not contain TableRow."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "TabList",
@@ -29950,7 +29165,7 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "Extra sections inside More. Trailing primary tabs also collapse automatically."
           },
-          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]}
+          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]}
         },
         "additionalProperties": false,
         "x-kit-aria": true
@@ -30021,12 +29236,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop overflow is not a literal or binding.","Prop selectedKey is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"overflow.onAction","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"overflow.onAction","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"children","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -30045,7 +29257,7 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
-          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]},
+          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "id": {"anyOf":[{"type":"string"},{"type":"number"}]}
         },
         "additionalProperties": false,
@@ -30117,11 +29329,8 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop overflow is not a literal or binding.","Prop selectedKey is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"children","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -30159,7 +29368,7 @@ export const manifest: KitManifest = {
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
-          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]},
+          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "isDisabled": {"type":"boolean"},
           "selectedKey": {"anyOf":[{"type":"string"},{"type":"number"}]},
           "defaultSelectedKey": {"anyOf":[{"type":"string"},{"type":"number"}]}
@@ -30243,12 +29452,9 @@ export const manifest: KitManifest = {
       "readiness": "agent-actionable",
       "readinessReasons": ["Prop overflow is not a literal or binding.","Prop selectedKey is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"onSelectionChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"children","reason":"Function or render prop; needs app code."},
+        {"prop":"onSelectionChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -30270,7 +29476,7 @@ export const manifest: KitManifest = {
           "size": {"type":"string","enum":["sm","md","lg","compact"],"description":"Control size, like TextField.","default":"md"},
           "maxTags": {"type":"number","description":"No more than this many tags; further ones are ignored."},
           "validate": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine."
           },
           "placeholder": {"type":"string","description":"Hint shown in the empty input while there are no tags."},
@@ -30304,9 +29510,9 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"validate","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"validate","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -30377,12 +29583,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "TextField",
@@ -30403,7 +29604,7 @@ export const manifest: KitManifest = {
           },
           "description": {"x-kit":"node","description":"Helper text under the field (linked via aria-describedby)."},
           "errorMessage": {
-            "anyOf": [{"x-kit":"node"},{"$ref":"#/definitions/shared1"}],
+            "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Shown when the field is invalid; defaults to the browser/validator message."
           },
           "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
@@ -30452,14 +29653,13 @@ export const manifest: KitManifest = {
           "value": {"type":"string"},
           "defaultValue": {"type":"string"},
           "className": {
-            "anyOf": [{"type":"string"},{"$ref":"#/definitions/shared1"}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
             "default": "react-aria-TextField"
           }
         },
         "additionalProperties": false,
-        "x-kit-aria": true,
-        "definitions": {"shared1":{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}}
+        "x-kit-aria": true
       },
       "aria": true,
       "inherits": {
@@ -30506,12 +29706,9 @@ export const manifest: KitManifest = {
         "Parent example does not contain TextField."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"className","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"className","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -30560,12 +29757,9 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop leading is not a literal or binding.","Prop title is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"onBack","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onBack","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -30623,7 +29817,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "documented",
       "readinessReasons": ["Prop options is not a literal or binding."],
-      "unsupported": [{"prop":"onChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "TimeField",
@@ -30640,7 +29834,7 @@ export const manifest: KitManifest = {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
-            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
+            "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "className": {
@@ -30698,12 +29892,9 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"errorMessage","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"value","reason":"Unresolved generic T requires an app binding."},
         {"prop":"defaultValue","reason":"Unresolved generic T requires an app binding."}
       ]
@@ -30833,7 +30024,7 @@ export const manifest: KitManifest = {
             "default": "Earlier"
           },
           "showMoreLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs."
           },
           "showLessLabel": {
@@ -30890,9 +30081,9 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop items is not a literal or binding.","Parent example does not contain Timeline."],
       "unsupported": [
-        {"prop":"items[].leading.icon","reason":"Function/render prop requires application code; it is not a literal or binding."},
+        {"prop":"items[].leading.icon","reason":"Function or render prop; needs app code."},
         {"prop":"now","reason":"Date is a runtime object, not a JSON object."},
-        {"prop":"showMoreLabel","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"showMoreLabel","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -31031,10 +30222,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Prop items is not a literal or binding.","Parent example does not contain TimelineItem."],
-      "unsupported": [
-        {"prop":"event.leading.icon","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"now","reason":"Date is a runtime object, not a JSON object."}
-      ]
+      "unsupported": [{"prop":"event.leading.icon","reason":"Function or render prop; needs app code."},{"prop":"now","reason":"Date is a runtime object, not a JSON object."}]
     },
     {
       "name": "Toaster",
@@ -31070,12 +30258,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Example has no roots; it needs a Kit element tree."],
-      "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        }
-      ]
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
       "name": "Toolbar",
@@ -31097,7 +30280,7 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
-          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}]},
+          "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "orientation": {"type":"string","enum":["horizontal","vertical"],"description":"The orientation of the entire toolbar.","default":"horizontal"}
         },
         "additionalProperties": false,
@@ -31136,11 +30319,8 @@ export const manifest: KitManifest = {
         "Prop value is not a literal or binding."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"children","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"children","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -31265,7 +30445,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": ["Element Search is outside the Kit catalog.","Prop content is not a literal or binding.","Prop href is not a literal or binding."],
-      "unsupported": [{"prop":"onOpenChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}]
+      "unsupported": [{"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
       "name": "TopProgressBar",
@@ -31364,11 +30544,8 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -31469,10 +30646,7 @@ export const manifest: KitManifest = {
           },
           "isDragging": {"type":"boolean","description":"Card is being dragged in place (dimmed)."},
           "isSelected": {"type":"boolean","description":"The current selection in the consuming board."},
-          "setNodeRef": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Optional app drag ref; standard React ref is also supported."
-          },
+          "setNodeRef": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Optional app drag ref; standard React ref is also supported."},
           "isOverlay": {"type":"boolean","description":"Card is the floating drag preview."},
           "displayId": {"x-kit":"node","description":"Readable record ID, such as `ENG-123`."},
           "menu": {"x-kit":"node","description":"Right side of the header row (usually a `KanbanCardMenuButton`)."},
@@ -31537,11 +30711,8 @@ export const manifest: KitManifest = {
         "Parent example does not contain WorkItemKanbanCard."
       ],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"setNodeRef","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"setNodeRef","reason":"Function or render prop; needs app code."}
       ]
     },
     {
@@ -31583,11 +30754,8 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop item is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
       ]
     },
     {
@@ -31730,15 +30898,12 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop item is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"item","reason":"Unresolved generic T requires an app binding."},
         {"prop":"onOpen.payload","reason":"Unresolved generic T requires an app binding."},
-        {"prop":"onOpen","reason":"Event handlers are not settable props; use component events/actions with an app binding."},
-        {"prop":"onNameChange","reason":"Event handlers are not settable props; use component events/actions with an app binding."}
+        {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onNameChange","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -31784,11 +30949,11 @@ export const manifest: KitManifest = {
             "default": "Writing the answer"
           },
           "summaryLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Text of the finished summary. `duration` is null when `durationMs` was not given. Pass a translation for non-English UIs."
           },
           "notCompletedLabel": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Text appended to the summary when steps failed. Pass a translation for non-English UIs."
           },
           "children": {"x-kit":"node"},
@@ -31818,13 +30983,10 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop steps is not a literal or binding."],
       "unsupported": [
-        {
-          "prop": "$inherits",
-          "reason": "Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract."
-        },
-        {"prop":"ref","reason":"DOM escape hatches and mounted references are not settable manifest props."},
-        {"prop":"summaryLabel","reason":"Function/render prop requires application code; it is not a literal or binding."},
-        {"prop":"notCompletedLabel","reason":"Function/render prop requires application code; it is not a literal or binding."}
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"summaryLabel","reason":"Function or render prop; needs app code."},
+        {"prop":"notCompletedLabel","reason":"Function or render prop; needs app code."}
       ]
     }
   ]

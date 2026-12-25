@@ -1425,7 +1425,7 @@
         {
           "name": "Edge to edge",
           "description": "The default look: the page fills everything beside the sidebar and scrolls on its own.",
-          "code": "<SidebarProvider>\n  <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n    <PageContent>{children}</PageContent>\n  </AppFrame>\n</SidebarProvider>"
+          "code": "<SidebarProvider>\n  <div className=\"flex h-dvh\">\n    <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n      <PageContent>{children}</PageContent>\n    </AppFrame>\n  </div>\n</SidebarProvider>"
         },
         {
           "name": "Raised sheet",
@@ -1435,7 +1435,7 @@
         {
           "name": "Beside the icon rail",
           "description": "A collapsed sidebar gives its room to the page; a section that peeks open floats over the sheet.",
-          "code": "<SidebarProvider defaultCollapsed>\n  <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>{children}</AppFrame>\n</SidebarProvider>"
+          "code": "<SidebarProvider defaultCollapsed>\n  <div className=\"flex h-dvh\">\n    <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>{children}</AppFrame>\n  </div>\n</SidebarProvider>"
         }
       ],
       "props": [
@@ -2327,7 +2327,7 @@
       "examples": [
         {
           "name": "Sizes and shapes",
-          "description": "16 · 20 · 24 · 32 · 40 · 64 px. People are circles; companies rounded squares.",
+          "description": "People are circles, companies rounded squares.",
           "code": "<Avatar name=\"Ada Lovelace\" size=\"md\" />\n<Avatar name=\"Acme Corp\" shape=\"company\" size=\"lg\" />"
         },
         {
@@ -2352,12 +2352,12 @@
         },
         {
           "name": "Small project team",
-          "description": "List the avatars by hand when the team is small enough to show everyone.",
+          "description": "A team small enough to show everyone.",
           "code": "<AvatarGroup>\n  <Avatar name=\"Priya Nair\" />\n  <Avatar name=\"Marco Silva\" />\n  <Avatar name=\"Lena Fischer\" />\n</AvatarGroup>"
         },
         {
           "name": "Initials without a photo",
-          "description": "Compose the image and fallback parts yourself when you need control over the initials.",
+          "description": "Compose the parts to choose the initials yourself.",
           "code": "<Avatar>\n  <AvatarImage alt=\"Priya Nair\" />\n  <AvatarFallback>PN</AvatarFallback>\n</Avatar>"
         }
       ],
@@ -24921,7 +24921,7 @@
         {
           "name": "Edge to edge",
           "description": "Shows PageBar in the Page pattern. Use it when composing that part of Page.",
-          "code": "<SidebarProvider>\n  <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n    <PageContent>{children}</PageContent>\n  </AppFrame>\n</SidebarProvider>"
+          "code": "<SidebarProvider>\n  <div className=\"flex h-dvh\">\n    <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n      <PageContent>{children}</PageContent>\n    </AppFrame>\n  </div>\n</SidebarProvider>"
         }
       ],
       "props": [
@@ -25015,7 +25015,7 @@
         {
           "name": "Edge to edge",
           "description": "Shows PageContent in the Page pattern. Use it when composing that part of Page.",
-          "code": "<SidebarProvider>\n  <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n    <PageContent>{children}</PageContent>\n  </AppFrame>\n</SidebarProvider>"
+          "code": "<SidebarProvider>\n  <div className=\"flex h-dvh\">\n    <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n      <PageContent>{children}</PageContent>\n    </AppFrame>\n  </div>\n</SidebarProvider>"
         }
       ],
       "props": [
@@ -34414,7 +34414,7 @@
       "docs": "App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon\nrail (`--sidebar-width-collapsed`) where every item keeps its label as a\ntooltip. A collapsed sidebar can *peek* — open at full width over the\ncontent — from a section icon; it closes on Escape, on leaving it or after\nnavigating.\nBelow the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.\n\nCompose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /\n`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a\n`SidebarProvider`. Place it in a flex row (it stretches to the row's\nheight); the app positions that row (fixed full-height frame, sticky, or a\ngrid column). Not for in-page section\nnavigation — use Tabs or a list.",
       "whenToUse": [
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "In-page navigation between views of one record — use segmented Tabs.",
@@ -34507,9 +34507,9 @@
           "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
         },
         {
-          "name": "Rev current, pinned, disabled and empty",
-          "description": "A pinned row, a disabled row with its reason, and more rows on request.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "name": "Row states",
+          "description": "Pinned and disabled rows.",
+          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         },
         {
           "name": "Rev empty recents",
@@ -34543,7 +34543,7 @@
       "whenToUse": [
         "Use SidebarAccount when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarAccount alone.",
@@ -34647,7 +34647,7 @@
       "whenToUse": [
         "Use SidebarAction when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarAction alone.",
@@ -34736,7 +34736,7 @@
       "whenToUse": [
         "Use SidebarContent when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarContent alone.",
@@ -34811,7 +34811,7 @@
       "whenToUse": [
         "Use SidebarFooter when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarFooter alone.",
@@ -34878,7 +34878,7 @@
       "whenToUse": [
         "Use SidebarGroup when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarGroup alone.",
@@ -34952,7 +34952,7 @@
       "whenToUse": [
         "Use SidebarHeader when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarHeader alone.",
@@ -34987,9 +34987,9 @@
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
-          "name": "Rev current, pinned, disabled and empty",
+          "name": "Row states",
           "description": "Shows SidebarHeader in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         }
       ],
       "props": [
@@ -35019,7 +35019,7 @@
       "whenToUse": [
         "Use SidebarItem when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarItem alone.",
@@ -35193,7 +35193,7 @@
       "whenToUse": [
         "Use SidebarProvider when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarProvider alone.",
@@ -35230,7 +35230,7 @@
         {
           "name": "Edge to edge",
           "description": "Shows SidebarProvider in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "<SidebarProvider>\n  <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n    <PageContent>{children}</PageContent>\n  </AppFrame>\n</SidebarProvider>"
+          "code": "<SidebarProvider>\n  <div className=\"flex h-dvh\">\n    <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n      <PageContent>{children}</PageContent>\n    </AppFrame>\n  </div>\n</SidebarProvider>"
         }
       ],
       "props": [
@@ -35298,7 +35298,7 @@
       "whenToUse": [
         "Use SidebarSection when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarSection alone.",
@@ -35333,9 +35333,9 @@
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
-          "name": "Rev current, pinned, disabled and empty",
+          "name": "Row states",
           "description": "Shows SidebarSection in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         }
       ],
       "props": [
@@ -35409,7 +35409,7 @@
       "whenToUse": [
         "Use SidebarToggle when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarToggle alone.",
@@ -35444,9 +35444,9 @@
       "source": "src/components/sidebar/sidebar.examples.tsx",
       "examples": [
         {
-          "name": "Rev current, pinned, disabled and empty",
+          "name": "Row states",
           "description": "Shows SidebarToggle in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         }
       ],
       "props": [
@@ -35470,7 +35470,7 @@
       "whenToUse": [
         "Use SidebarTrigger when composing Sidebar.",
         "The primary navigation of an app shell (one per app).",
-        "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
+        "Let people collapse it to the rail, and keep their choice in a cookie."
       ],
       "whenNotToUse": [
         "Use Sidebar for the complete pattern rather than SidebarTrigger alone.",
@@ -35507,7 +35507,7 @@
         {
           "name": "Edge to edge",
           "description": "Shows SidebarTrigger in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "<SidebarProvider>\n  <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n    <PageContent>{children}</PageContent>\n  </AppFrame>\n</SidebarProvider>"
+          "code": "<SidebarProvider>\n  <div className=\"flex h-dvh\">\n    <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n      <PageContent>{children}</PageContent>\n    </AppFrame>\n  </div>\n</SidebarProvider>"
         }
       ],
       "props": [

@@ -213,11 +213,11 @@ Usage fragment · Supply the application values shown below.
       "description": "Series definitions rendered as bars, lines, or both on a shared Y-axis."
     },
     "valueFormat": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Formats axis ticks, tooltip values, and accessible table cells."
     },
     "deltaFormat": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Optional delta formatter shown beside each series value in the category tooltip."
     },
     "highlight": {
@@ -268,8 +268,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
-- `deltaFormat` — Function/render prop requires application code; it is not a literal or binding.
-- `onCategoryPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `valueFormat` — Function or render prop; needs app code.
+- `deltaFormat` — Function or render prop; needs app code.
+- `onCategoryPress` — Event handler; use component events/actions with an app binding.

@@ -175,7 +175,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."
     },
     "emptyIcon": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
     },
     "defaultExpanded": {
@@ -248,6 +248,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `emptyIcon` — Function/render prop requires application code; it is not a literal or binding.
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `addAction.onPress` — Event handler; use component events/actions with an app binding.
+- `emptyIcon` — Function or render prop; needs app code.
+- `onExpandedChange` — Event handler; use component events/actions with an app binding.

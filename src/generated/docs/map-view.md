@@ -250,4 +250,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPress` — Event handler; use component events/actions with an app binding.

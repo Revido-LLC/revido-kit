@@ -475,7 +475,7 @@ export default function ProjectComment() {
             "$ref": "#/definitions/shared3"
           },
           "canOpen": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Override the menu's opening rule for this source."
           },
           "renderItem": {
@@ -485,7 +485,7 @@ export default function ProjectComment() {
             "$ref": "#/definitions/shared3"
           },
           "renderPreview": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
@@ -631,7 +631,7 @@ export default function ProjectComment() {
       "description": "Comment ranges, with callbacks for selected text and a pressed range."
     },
     "resolveMediaSrc": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Overrides the provider's display resolver without changing saved media identities."
     },
     "extraSlashCommands": {
@@ -889,7 +889,7 @@ export default function ProjectComment() {
       }
     },
     "shared3": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function or render prop; needs app code."
     },
     "shared4": {
       "type": "object",
@@ -1684,42 +1684,42 @@ export default function ProjectComment() {
 
 ## Unsupported props
 
-- `sendAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `stopAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachments.onRemove` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachments.onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenAttachment` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachAction.onFiles` — Event handlers are not settable props; use component events/actions with an app binding.
+- `sendAction.onPress` — Event handler; use component events/actions with an app binding.
+- `stopAction.onPress` — Event handler; use component events/actions with an app binding.
+- `attachments.onRemove` — Event handler; use component events/actions with an app binding.
+- `attachments.onRetry` — Event handler; use component events/actions with an app binding.
+- `onOpenAttachment` — Event handler; use component events/actions with an app binding.
+- `attachAction.onFiles` — Event handler; use component events/actions with an app binding.
 - `containerRef` — React refs point to mounted objects; wire them in the app.
 - `onChange.payload.json.content[].attrs.*` — unknown has no JSON value contract.
 - `onChange.payload.json.content[].content` — Recursive type requires a bounded app schema.
 - `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
-- `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `sources[].search` — Function or render prop; needs app code.
+- `sources[].canOpen` — Function or render prop; needs app code.
+- `sources[].renderItem` — Function or render prop; needs app code.
+- `sources[].renderChip` — Function or render prop; needs app code.
+- `sources[].renderPreview` — Function or render prop; needs app code.
+- `sources[].href` — Function or render prop; needs app code.
+- `sources[].toMarkdown` — Function or render prop; needs app code.
+- `triggerMenus.*.emptyAction.onAction` — Event handler; use component events/actions with an app binding.
 - `menuAnchorRef` — React refs point to mounted objects; wire them in the app.
-- `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
-- `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
+- `commentAnchors.onCommentSelection` — Event handler; use component events/actions with an app binding.
+- `commentAnchors.onAnchorClick` — Event handler; use component events/actions with an app binding.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.
-- `onUploadImage.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage.ctx.onProgress` — Event handler; use component events/actions with an app binding.
 - `onUploadImage.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
-- `onUploadImage` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage` — Event handler; use component events/actions with an app binding.
 - `onUploadVideo.file` — File is a runtime object, not a JSON object.
-- `onUploadVideo.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadVideo.ctx.onProgress` — Event handler; use component events/actions with an app binding.
 - `onUploadVideo.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
-- `onUploadVideo` — Event handlers are not settable props; use component events/actions with an app binding.
-- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
-- `extraSlashCommands[].run` — Function/render prop requires application code; it is not a literal or binding.
+- `onUploadVideo` — Event handler; use component events/actions with an app binding.
+- `resolveMediaSrc` — Function or render prop; needs app code.
+- `extraSlashCommands[].run` — Function or render prop; needs app code.
 - `onSubmit.payload` — KeyboardEvent contains browser objects; bind the event in the app.
-- `onSubmit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onSubmit` — Event handler; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `onPaste.payload` — ClipboardEvent contains browser objects; bind the event in the app.
-- `onPaste` — Event handlers are not settable props; use component events/actions with an app binding.
-- `agent.onComment` — Event handlers are not settable props; use component events/actions with an app binding.
-- `agent.onProposalDecision` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPaste` — Event handler; use component events/actions with an app binding.
+- `agent.onComment` — Event handler; use component events/actions with an app binding.
+- `agent.onProposalDecision` — Event handler; use component events/actions with an app binding.

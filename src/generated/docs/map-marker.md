@@ -109,7 +109,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Number inside the pin, such as the order of a stop. It is announced before the label."
     },
     "icon": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Icon inside the pin when there is no number."
     },
     "tone": {
@@ -159,5 +159,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `icon` — Function/render prop requires application code; it is not a literal or binding.
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `icon` — Function or render prop; needs app code.
+- `onPress` — Event handler; use component events/actions with an app binding.

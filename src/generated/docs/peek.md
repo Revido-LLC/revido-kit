@@ -220,6 +220,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onExitComplete` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `onExitComplete` — Event handler; use component events/actions with an app binding.
+- `onExpandedChange` — Event handler; use component events/actions with an app binding.

@@ -495,10 +495,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onQuotedExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenAttachment` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onQuotedExpandedChange` — Event handler; use component events/actions with an app binding.
+- `onOpenAttachment` — Event handler; use component events/actions with an app binding.
+- `onRetry` — Event handler; use component events/actions with an app binding.
+- `onOpen` — Event handler; use component events/actions with an app binding.
+- `onExpandedChange` — Event handler; use component events/actions with an app binding.

@@ -41,33 +41,33 @@ export interface AttachmentPreviewProps extends Omit<HTMLAttributes<HTMLDivEleme
   items?: readonly AttachmentItem[];
   /** Called when the user moves to another file. */
   onNavigate?: (item: AttachmentItem) => void;
-  /** File type text. Pass a translation for non-English UIs. @default derived from the MIME type and extension */
+  /** File type text. @default derived from the MIME type and extension */
   typeLabel?: string;
-  /** Download action text. Pass a translation for non-English UIs. @default "Download" */
+  /** Download action text. @default "Download" */
   downloadLabel?: string;
-  /** Close action name. Pass a translation for non-English UIs. @default "Close" */
+  /** Close action name. @default "Close" */
   closeLabel?: string;
-  /** PDF fallback link. Pass a translation for non-English UIs. @default "Open in new tab" */
+  /** PDF fallback link. @default "Open in new tab" */
   openInNewTabLabel?: string;
-  /** Loading region name. Pass a translation for non-English UIs. @default "Loading preview" */
+  /** Loading region name. @default "Loading preview" */
   loadingLabel?: string;
-  /** Unavailable heading. Pass a translation for non-English UIs. @default "Preview unavailable" */
+  /** Unavailable heading. @default "Preview unavailable" */
   unavailableLabel?: string;
-  /** Error heading. Pass a translation for non-English UIs. @default "Could not preview this file" */
+  /** Error heading. @default "Could not preview this file" */
   errorLabel?: string;
-  /** Retry action text. Pass a translation for non-English UIs. @default "Retry" */
+  /** Retry action text. @default "Retry" */
   retryLabel?: string;
-  /** Truncation note. Pass a translation for non-English UIs. @default "Showing the first part of this file." */
+  /** Truncation note. @default "Showing the first part of this file." */
   truncatedLabel?: string;
-  /** Previous file action. Pass a translation for non-English UIs. @default "Previous file" */
+  /** Previous file action. @default "Previous file" */
   previousLabel?: string;
-  /** Next file action. Pass a translation for non-English UIs. @default "Next file" */
+  /** Next file action. @default "Next file" */
   nextLabel?: string;
-  /** Current position label. Pass a translation for non-English UIs. @default (index, total) => `${index} of ${total}` */
+  /** Current position label. @default (index, total) => `${index} of ${total}` */
   positionLabel?: (index: number, total: number) => string;
-  /** Sheet tab name for unnamed sheets. Pass a translation for non-English UIs. @default (index) => `Sheet ${index}` */
+  /** Sheet tab name for unnamed sheets. @default (index) => `Sheet ${index}` */
   sheetLabel?: (index: number) => string;
-  /** Accessible sheet tab row name. Pass a translation for non-English UIs. @default "Sheets" */
+  /** Accessible sheet tab row name. @default "Sheets" */
   sheetsLabel?: string;
   /** Ref to the content root inside the Kit dialog. */
   ref?: Ref<HTMLDivElement>;

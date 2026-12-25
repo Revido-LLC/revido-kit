@@ -81,9 +81,13 @@ export const thingLeading =
 /** A pressable part fills the frame around it, so hover, press and focus show on the whole chip. */
 export const pressableFrame = [
   interactiveMotion,
-  "has-[>[data-press][data-hovered]]:bg-secondary has-[>[data-press][data-pressed]]:bg-secondary-hover",
   "has-[>[data-press][data-focus-visible]]:ring-2 has-[>[data-press][data-focus-visible]]:ring-ring",
 ].join(" ");
+/** Hover and press: grey while off. While on, the brand fill stays and its edge gets stronger. */
+export const pressableFill = {
+  off: "has-[>[data-press][data-hovered]]:bg-secondary has-[>[data-press][data-pressed]]:bg-secondary-hover",
+  on: "has-[>[data-press][data-hovered]]:border-primary/70 has-[>[data-press][data-pressed]]:border-primary",
+} as const;
 
 export type ChipStatusTone = "neutral" | "primary" | "success" | "warning" | "danger" | "info";
 export type ChipCategoryTone = `category-${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`;

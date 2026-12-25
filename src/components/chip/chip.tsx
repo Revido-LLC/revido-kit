@@ -3,7 +3,7 @@
 import { CircleAlert, X } from "lucide-react";
 import { Children, type HTMLAttributes, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import { chipSurface, chipText, pressableFrame, thingBody, thingFrame, thingLeading, thingSize } from "../../lib/chip-styles";
+import { chipSurface, chipText, pressableFill, pressableFrame, thingBody, thingFrame, thingLeading, thingSize } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
 import { chipRemoveButton } from "../../lib/surface-styles";
 import { useKitMessages } from "../../providers/kit-messages";
@@ -43,7 +43,7 @@ export function Chip({ leading, onRemove, removeLabel, onPress, isInvalid, isDis
   const start = isInvalid ? <CircleAlert role="img" aria-label={t("Invalid")} className="text-destructive" /> : leading;
   const body = (
     <>
-      {start ? <span data-slot="chip-leading" aria-hidden={isInvalid ? undefined : true} className={thingLeading}>{start}</span> : null}
+      {start ? <span data-slot="chip-leading" aria-hidden={isInvalid ? undefined : true} className={thingLeading}>{start}</span> : null}{" "}
       <span data-slot="chip-label" className={chipText}>{children}</span>
     </>
   );
@@ -59,7 +59,7 @@ export function Chip({ leading, onRemove, removeLabel, onPress, isInvalid, isDis
         thingFrame,
         thingSize.md,
         isInvalid ? chipSurface.invalid : isSelected ? chipSurface.selected : chipSurface.ring,
-        onPress && pressableFrame,
+        onPress && [pressableFrame, isSelected && !isInvalid ? pressableFill.on : pressableFill.off],
         isDisabled && "opacity-50",
         className,
       )}

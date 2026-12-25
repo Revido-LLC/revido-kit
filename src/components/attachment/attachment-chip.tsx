@@ -5,7 +5,7 @@ import { RotateCcw, X } from "lucide-react";
 import type { HTMLAttributes, Ref } from "react";
 import { useLocale } from "react-aria";
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
-import { chipSurface, fileFrame, filePadding, pressableFrame } from "../../lib/chip-styles";
+import { chipSurface, fileFrame, filePadding, pressableFill, pressableFrame } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
 import { chipRemoveButton } from "../../lib/surface-styles";
 import { Button } from "../button/button";
@@ -42,13 +42,13 @@ export interface AttachmentChipProps extends HTMLAttributes<HTMLSpanElement> {
   onRetry?: () => void;
   /** Open the file in an application-owned preview. */
   onOpen?: (item: AttachmentItem) => void;
-  /** Accessible open name. Pass a translation for non-English UIs. @default `Open ${item.name}` */
+  /** Accessible open name. @default `Open ${item.name}` */
   openLabel?: string;
-  /** Accessible remove name. Pass a translation for non-English UIs. @default `Remove ${item.name}` */
+  /** Accessible remove name. @default `Remove ${item.name}` */
   removeLabel?: string;
   /** Extra classes for the remove control; the shared remove button is always applied. */
   removeButtonClassName?: string;
-  /** Accessible retry name. Pass a translation for non-English UIs. @default `Retry ${item.name}` */
+  /** Accessible retry name. @default `Retry ${item.name}` */
   retryLabel?: string;
   /** Ref to the root chip. */
   ref?: Ref<HTMLSpanElement>;
@@ -81,7 +81,7 @@ export function AttachmentChip({ item, onRemove, onRetry, onOpen, openLabel, rem
       data-slot="attachment-chip"
       data-status={status}
       aria-description={[item.type, status === "error" ? item.error : undefined].filter(Boolean).join("; ") || undefined}
-      className={cn(fileFrame, status === "error" ? chipSurface.invalid : chipSurface.ring, pressable && pressableFrame, className)}
+      className={cn(fileFrame, status === "error" ? chipSurface.invalid : chipSurface.ring, pressable && [pressableFrame, pressableFill.off], className)}
       {...props}
     >
       {onOpen ? (

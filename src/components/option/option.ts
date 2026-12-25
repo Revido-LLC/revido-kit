@@ -15,25 +15,25 @@ export type OptionLeading =
 
 /** One choice or action. Its visual meaning is independent of the control. */
 export interface Option {
-  /** Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key. */
+  /** Stable id, used as the value. */
   id: string;
-  /** Accessible name for the option; provide it when the control needs a clear label. */
+  /** Text of the option. */
   label: string;
-  /** Supporting description below the option title; provide it when the title needs context. */
+  /** Second line below the label. */
   description?: string;
-  /** Compact list-only metadata, such as a person's project or organization role. */
+  /** Short extra text in lists, such as a person's role. */
   meta?: string;
-  /** Content placed before the main label in option; use it for an icon, avatar or other identifier. */
+  /** Icon, avatar or dot before the label. */
   leading?: OptionLeading;
-  /** Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut. */
+  /** Shortcut to show. The app registers the keys. */
   shortcut?: string;
-  /** Disable interaction with the option; use it when the action is unavailable. */
+  /** The option cannot be used. */
   isDisabled?: boolean;
-  /** Explain why the option cannot be used; provide it when disabling an available-looking action. */
+  /** Why the option cannot be used. */
   disabledReason?: string;
-  /** Semantic colour treatment for the option; choose it to convey status or action intent. */
+  /** Color by meaning, e.g. `danger` for delete. */
   tone?: "default" | "danger";
-  /** Extra search terms for option; provide them when users may search by synonyms. */
+  /** Extra search terms, such as synonyms. */
   keywords?: string[];
 }
 

@@ -49,6 +49,8 @@ describe("Chip", () => {
     expect(screen.getByRole("button")).toHaveAttribute("aria-pressed", "false");
     rerender(<Chip onPress={() => {}} isSelected>Weekdays</Chip>);
     expect(screen.getByRole("button")).toHaveAttribute("aria-pressed", "true");
+    // The brand fill stays under the pointer: grey would read as switched off.
+    expect(document.querySelector('[data-slot="chip"]')!.className).not.toMatch(/data-hovered\]\]:bg-/);
     expect(chip()).toHaveClass("bg-badge-primary", "text-primary-text");
   });
 

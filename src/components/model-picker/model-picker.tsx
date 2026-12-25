@@ -51,23 +51,23 @@ export interface ModelPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   size?: ControlSize;
   /** Visual treatment for the model picker; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Accessible trigger name. Pass a translation for non-English UIs. @default (label) => `Model: ${label}` */
+  /** Accessible trigger name. @default (label) => `Model: ${label}` */
   triggerLabel?: (label: string) => string;
-  /** Fallback when no value matches. Pass a translation for non-English UIs. @default "Select model" */
+  /** Fallback when no value matches. @default "Select model" */
   selectLabel?: string;
-  /** Search label and placeholder. Pass a translation for non-English UIs. @default "Search models" */
+  /** Search label and placeholder. @default "Search models" */
   searchLabel?: string;
-  /** Empty search result. Pass a translation for non-English UIs. @default "No models match" */
+  /** Empty search result. @default "No models match" */
   emptyLabel?: string;
-  /** Loading status. Pass a translation for non-English UIs. @default "Loading models…" */
+  /** Loading status. @default "Loading models…" */
   loadingLabel?: string;
-  /** Badge for the default model. Pass a translation for non-English UIs. @default "Default" */
+  /** Badge for the default model. @default "Default" */
   defaultLabel?: string;
-  /** Formats the context line. Pass a translation for non-English UIs. @default (amount) => `${amount} context` */
+  /** Formats the context line. @default (amount) => `${amount} context` */
   contextLabel?: (amount: string) => string;
-  /** Formats the input/output prices. Pass a translation for non-English UIs. @default (input, output) => `$${input} / $${output} per M` */
+  /** Formats the input/output prices. @default (input, output) => `$${input} / $${output} per M` */
   priceLabel?: (input: string, output: string) => string;
-  /** Accessible name of the choice list. Pass a translation for non-English UIs. @default "Models" */
+  /** Accessible name of the choice list. @default "Models" */
   listLabel?: string;
 }
 

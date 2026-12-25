@@ -170,7 +170,8 @@ test.describe("link tabs on a server-rendered page", () => {
   });
 
   test.describe("a press on Files begun before hydration, which folds it into More", () => {
-    test.use({ viewport: { width: 260, height: 600 } });
+    // Too narrow for any tab beside the selected one and More, in WebKit's narrower text too.
+    test.use({ viewport: { width: 230, height: 600 } });
     type Point = { x: number; y: number };
     /** Presses Files with the mouse or a finger, holds it while the page hydrates and gets time to fold, then `end`s it. */
     const press = async (page: Page, how: "mouse" | "touch", query: string, end: (from: Point, touch: (type: "touchMove" | "touchEnd" | "touchCancel", point?: Point) => Promise<unknown>) => Promise<unknown>, target = tab(page, "files")) => {

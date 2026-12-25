@@ -135,10 +135,11 @@ test('conversation and sidebar values reach the preview, per mode', async ({page
   await expect(page).toHaveURL(/chat\.incoming=sunken&mode=both$/);
   await expect.poll(async () => await incoming('theme-dark') === await incoming('kit-dark')).toBe(false);
 
-  const marker = (variant: string) => page.locator(`[data-look=${variant}]`).getByRole('link',{name:'Home'}).evaluate(item => getComputedStyle(item).getPropertyValue('--sidebar-marker').trim());
+  const marker = (variant: string) => page.locator(`[data-look=${variant}] [data-slot=sidebar-indicator]`).evaluate(item => getComputedStyle(item,'::before').width);
   await openValues(page,'Sidebar');
   await values(page,'Sidebar').getByRole('slider',{name:/marker/}).press('End');
-  await expect.poll(() => marker('theme-light')).not.toBe(await marker('kit-light'));
+  await expect.poll(() => marker('theme-light')).toBe('6px');
+  expect(await marker('kit-light')).toBe('0px');
   await expect(page).toHaveURL(/sidebar\.marker=6/);
   await expect(page.getByRole('button',{name:'Sidebar 1 changed'})).toBeVisible();
 });

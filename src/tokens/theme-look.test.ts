@@ -146,6 +146,11 @@ describe("theme look values", () => {
     expect([light["--chat"], dark["--chat"]]).toEqual(["var(--background)", "var(--background)"]);
     expect(light["--chat-incoming"]).toBe("var(--background-sunken)");
     expect([light["--chat-outgoing"], light["--chat-outgoing-foreground"]]).toEqual(["var(--primary)", "var(--primary-foreground)"]);
+    // The time and links of a full-color bubble come from its own text and fill, also when a stylesheet changes those.
+    for (const [mode, variables] of [["light", light], ["dark", dark]] as const) for (const name of ["--chat-outgoing", "--chat-success"] as const) {
+      expect(variables[`${name}-accent`], mode).toBe(`var(${name}-foreground)`);
+      expect(variables[`${name}-secondary`], mode).toMatch(new RegExp(`^color-mix\\(in srgb, var\\(${name}-foreground\\) \\d+%, var\\(${name}\\)\\)$`));
+    }
     for (const theme of [revidoTheme, createTheme({ name: "acme", surface: { page: 0, canvas: 100 }, colors: { brand: "#16A34A" } })]) {
       for (const mode of ["light", "dark"] as const) {
         // The resolved value in tokens.json is the one of the token it points at.

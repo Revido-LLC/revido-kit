@@ -39,7 +39,7 @@ it("applies the corners of a snapshot that has them", () => {
 });
 
 it("keeps the conversations, labels and sidebar of a snapshot from before they had their own variables", () => {
-  const later = /^--(chat(?!-bubble-max-width)|label-|background-brand$|radius-bubble$|sidebar-marker$)/;
+  const later = /^--(chat(?!-bubble-max-width)|label-|background-brand$|(radius|shadow)-bubble$|sidebar-marker$)/;
   const older = Object.fromEntries(Object.entries(createKitThemeSnapshot(createTheme({ name: "acme", colors: { brand: "#136f53" } }))
     .variables).filter(([name]) => !later.test(name)));
   const style = styleOf({ version: 1, mode: "light", variables: older });

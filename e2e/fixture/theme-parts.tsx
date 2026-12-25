@@ -17,15 +17,15 @@ const addCss = (css: string) => document.head.append(Object.assign(document.crea
 if (params.has("parts")) {
   addCss(renderTokensCss([createTheme({
     name: "acme", border: { strong: { light: 0.6 } }, font: { labels: "sentence" },
-    chat: { surface: "page", incoming: "sunken", outgoing: "raised", border: 0, radius: 6 },
+    chat: { surface: "page", incoming: "sunken", outgoing: "raised", border: 1, radius: 6 },
     sidebar: { surface: "brand", current: "brand", marker: 3 },
   })], clampToSrgb));
 }
 // A stylesheet an app rendered before conversations had variables of their own.
-if (params.has("older-css")) addCss(":root { --background-canvas: rgb(1 2 3); --primary: rgb(0 100 0); --primary-subtle: rgb(0 200 0); --radius-dialog: 20px; }");
+if (params.has("older-css")) addCss(":root, .dark { --background: rgb(1 2 3); --background-sunken: rgb(4 5 6); --gray-850: rgb(7 8 9); --primary: rgb(250 220 90); --primary-foreground: rgb(20 10 0); }");
 
 const older = Object.fromEntries(Object.entries(createKitThemeSnapshot().variables)
-  .filter(([name]) => !/^--(chat|label-|background-brand$|radius-bubble$|sidebar-marker$)/.test(name)));
+  .filter(([name]) => !/^--(chat(?!-bubble-max-width)|label-|background-brand$|(radius|shadow)-bubble$|sidebar-marker$)/.test(name)));
 
 function Conversation() {
   return (

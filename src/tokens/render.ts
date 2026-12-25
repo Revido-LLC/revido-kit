@@ -90,6 +90,7 @@ ${colors.join("\n")}
   --radius-button-inner: calc(var(--radius-button) - 0.125rem);
   --radius-button-outer: calc(var(--radius-button) + 0.125rem);
   --radius-badge: var(--radius-badge);
+  --radius-bubble: var(--radius-bubble);
   --radius-sm: calc(var(--radius-control) - 0.125rem);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-card);

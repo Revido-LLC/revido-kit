@@ -145,6 +145,13 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
     (["destructive-subtle", "destructive-subtle-hover"] as const).map((background) => ({ foreground: "destructive", background, over, minimum: 4.5 }))),
   ...CONTROL_SURFACES.map((background) => ({ foreground: "ring", background, minimum: 3 })),
   { foreground: "primary", background: "background", minimum: 3 },
+  // Parts a theme can give their own surface: the text the Kit puts on each.
+  ...(["foreground", "sidebar-foreground", "foreground-tertiary"] as const).map((foreground) => ({ foreground, background: "sidebar", minimum: 4.5 })),
+  { foreground: "sidebar-accent-foreground", background: "sidebar-accent", over: "sidebar", minimum: 4.5 },
+  ...(["foreground", "foreground-secondary", "foreground-tertiary"] as const).map((foreground) => ({ foreground, background: "chat", minimum: 4.5 })),
+  // Small text in a bubble is foreground-secondary: foreground-tertiary is too faint on a brand tint.
+  ...(["chat-incoming", "chat-outgoing"] as const).flatMap((background) =>
+    (["foreground", "foreground-secondary", "primary-text"] as const).map((foreground) => ({ foreground, background, over: "chat", minimum: 4.5 }))),
 ];
 
 export interface ContrastResult extends ContrastPair { mode: Mode; ratio: number; pass: boolean }

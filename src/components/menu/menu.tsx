@@ -172,7 +172,7 @@ export interface MenuSectionProps<T extends object = object>
   extends Omit<AriaMenuSectionProps<T>, "children" | "items"> {
   /** Static `MenuItem`s (for dynamic lists, map them yourself). */
   children?: ReactNode;
-  /** Small uppercase heading for the group. */
+  /** Small heading for the group. */
   title?: ReactNode;
 }
 
@@ -181,7 +181,7 @@ export function MenuSection<T extends object>({ title, children, className, ...p
   return (
     <AriaMenuSection data-slot="menu-section" className={cn("px-1 not-first:pt-1 [&_[data-slot=menu-item]]:px-2", className)} {...props}>
       {title ? (
-        <Header className="px-2 pt-1.5 pb-1 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase">
+        <Header className="px-2 pt-1.5 pb-1 label-case text-2xs font-medium text-foreground-tertiary">
           {title}
         </Header>
       ) : null}

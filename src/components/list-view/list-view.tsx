@@ -356,7 +356,7 @@ export function ListRowGroup({ label, count, divided = false, className, ref, ..
       data-slot="list-row-group"
       data-divided={divided || undefined}
       className={cn(
-        "flex h-(--size-step-8) items-center gap-2 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase",
+        "flex h-(--size-step-8) items-center gap-2 label-case text-2xs font-medium text-foreground-tertiary",
         divided ? "px-4" : "px-2",
         className,
       )}

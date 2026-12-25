@@ -260,8 +260,16 @@ export function SidebarHeader({ className, ...props }: HTMLAttributes<HTMLDivEle
   );
 }
 
+/** The theme's brand marker beside the current item, on the outer edge of the sidebar's 8px padding. */
+const markerClass = "before:absolute before:inset-y-1 before:-start-2 before:w-(--sidebar-marker) before:rounded-pill before:bg-primary before:content-['']";
+
+export interface SidebarContentProps extends HTMLAttributes<HTMLElement> {
+  /** Item height: `lg` uses the list row height. */
+  size?: "md" | "lg";
+}
+
 /** Scrollable middle: groups 24px apart (12px with a hairline in the rail). */
-export function SidebarContent({ className, children, ...props }: HTMLAttributes<HTMLElement>) {
+export function SidebarContent({ size = "md", className, children, ...props }: SidebarContentProps) {
   const trackRef = useRef<HTMLElement>(null);
   const { isRail } = useSidebar();
   const { box, animated } = useSegmentIndicator(trackRef, '[data-slot="sidebar-item"]', [isRail]);
@@ -270,6 +278,7 @@ export function SidebarContent({ className, children, ...props }: HTMLAttributes
       ref={trackRef}
       data-slot="sidebar-content"
       data-pill={box ? "" : undefined}
+      data-size={size}
       className={cn(
         "group/sidebar-nav relative isolate flex min-h-0 flex-1 flex-col gap-6 overflow-x-hidden overflow-y-auto px-2 pt-2 pb-3 [scrollbar-width:none]",
         "group-data-rail/sidebar:gap-3",
@@ -278,7 +287,7 @@ export function SidebarContent({ className, children, ...props }: HTMLAttributes
       {...props}
     >
       {/* Anchor to the scrolling content so the surface travels with its row. */}
-      <SegmentIndicator box={box} animated={animated} slot="sidebar-indicator" className="rounded-control bg-sidebar-accent shadow-none" />
+      <SegmentIndicator box={box} animated={animated} slot="sidebar-indicator" className={cn("rounded-control bg-sidebar-accent shadow-none", markerClass)} />
       {children}
     </nav>
   );
@@ -310,7 +319,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
         <>
           <h2
             id={labelId}
-            className="relative z-raised px-2 text-2xs font-semibold tracking-wide text-foreground-tertiary uppercase group-data-rail/sidebar:sr-only"
+            className="relative z-raised px-2 label-case text-2xs font-semibold text-foreground-tertiary group-data-rail/sidebar:sr-only"
           >
             {label}
           </h2>
@@ -334,9 +343,9 @@ const itemClass = (isActive: boolean | undefined) =>
   cn(
     "group/item relative z-raised flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-body font-medium pointer-coarse:min-h-(--size-step-11)",
     "outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring",
-    "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
+    "group-data-[size=lg]/sidebar-nav:h-row group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
-      ? "bg-sidebar-accent text-sidebar-accent-foreground group-data-pill/sidebar-nav:bg-transparent"
+      ? cn("bg-sidebar-accent text-sidebar-accent-foreground group-data-pill/sidebar-nav:bg-transparent group-data-pill/sidebar-nav:before:hidden", markerClass)
       : "text-sidebar-foreground hover:bg-background-hover hover:text-foreground aria-disabled:hover:bg-transparent aria-disabled:hover:text-sidebar-foreground",
   );
 
@@ -367,7 +376,7 @@ function ItemContent({
           aria-hidden
           className={cn(
             "flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)",
-            isActive ? "text-foreground" : "text-foreground-tertiary group-hover/item:text-foreground",
+            isActive ? "text-sidebar-accent-foreground" : "text-foreground-tertiary group-hover/item:text-foreground",
           )}
         >
           {icon}

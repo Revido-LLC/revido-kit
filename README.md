@@ -452,7 +452,14 @@ component follows, so nothing needs a class or a CSS override.
 | `shadow.hover` | `1` | Lift and halo of hovered fields, checkboxes, switches and clickable cards |
 | `border.subtle`, `.default`, `.strong`, `.input` | `1` | Line strength: `0.5` is half as strong, `2` twice; `input` is the field border |
 | `surface.page` | `25` | Light-mode page and dialog gray: `0` (white), `25` or `50` |
-| `surface.canvas` | `75` | Gray behind the app shell and sidebar: `0`, `25`, `50`, `75` or `100` |
+| `surface.canvas` | `75` | Light-mode gray behind the app shell: `0`, `25`, `50`, `75` or `100` |
+| `chat.surface` | `"canvas"` | Background behind the messages of a conversation |
+| `chat.incoming`, `chat.outgoing` | `"raised"`, `"brand"` | Received and sent bubbles; `outgoing` also colors `MessagePreview` |
+| `chat.border`, `chat.radius` | `1`, dialog corner | Strength of the bubble line, bubble corners (px) |
+| `sidebar.surface` | `"canvas"` | Sidebar background |
+| `sidebar.current` | `"neutral"` | Color of the current item: `"neutral"` or `"brand"` |
+| `sidebar.marker` | `0` | Width (px) of a brand bar on the outer edge beside the current item |
+| `font.labels` | `"uppercase"` | Small group labels in menus, lists and the sidebar: `"uppercase"` or `"sentence"` |
 
 ```ts
 // A softer look: rounded rectangles, flat cards, light lines, a white page.
@@ -462,6 +469,23 @@ createTheme({
   shadow: { card: 0, hover: 0 },
   border: { strong: 0.6 },
   surface: { page: 0 },
+});
+```
+
+Backgrounds of a part go by role, so they fit both modes and text on them stays
+readable: `"page"`, `"canvas"`, `"raised"` (like a card), `"sunken"` or `"brand"`
+(a light tint of the brand color).
+
+**Per mode.** `shadow.hover`, every `border` value, `chat.surface`, `.incoming`,
+`.outgoing`, `.border` and `sidebar.surface` take one value for both modes, or one
+each. A mode you leave out keeps its default:
+
+```ts
+createTheme({
+  name: "acme",
+  border: { strong: { light: 0.6 } }, // dark mode keeps its lines
+  chat: { surface: "page", incoming: { light: "sunken" }, border: 0, radius: 6 },
+  sidebar: { surface: "brand", current: "brand", marker: 3 },
 });
 ```
 
@@ -501,7 +525,7 @@ opens exactly what you saw and an agent can open one without clicking:
 | Parameter | Value |
 |---|---|
 | `show` | Component slugs such as `button,date-picker`, or a screen such as `invoice-review` |
-| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `density`, `colors.brand`, `colors.gray` | Theme values; colors as six hex digits, `radius.button=pill` for a full pill |
+| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `chat.*`, `sidebar.*`, `font.labels`, `density`, `colors.brand`, `colors.gray` | Theme values; colors as six hex digits, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode |
 | `mode` | `light`, `dark` or `both` |
 | `compare` | `0` hides the unchanged Kit |
 | `examples` | `1` shows every documented example |

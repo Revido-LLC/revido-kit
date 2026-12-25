@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { wcagAaFailures } from "./__fixtures__/contrast";
-import { contrastRatio, parseOklch, resolver } from "./contrast";
+import { contrastRatio, contrastReport, parseOklch, resolver } from "./contrast";
 import { renderThemeCss, renderTokensCss, themeVariables } from "./render";
 import { createTheme, revidoTheme } from "./theme";
 import type { Mode, ThemeInput } from "./types";
@@ -126,5 +126,80 @@ describe("theme look values", () => {
     const old: ThemeInput = { name, colors, density, font, radius: { control, card, dialog } };
     expect(renderTokensCss([old])).toBe(renderTokensCss([revidoTheme]));
     expect(createTheme(old)).toEqual(revidoTheme);
+  });
+
+  it("takes a strength for both modes or one per mode, where a mode left out keeps the default", () => {
+    const light = createTheme({ name: "acme", border: { strong: { light: 0.6 } }, shadow: { hover: { dark: 0 } } });
+    expect(alpha(light, "border-strong")).toBeCloseTo(alpha(revidoTheme, "border-strong") * 0.6);
+    expect(alpha(light, "border-strong", "dark")).toBe(alpha(revidoTheme, "border-strong", "dark"));
+    expect(themeVariables(light, "light")["--shadow-control-hover"]).toBe(themeVariables(revidoTheme, "light")["--shadow-control-hover"]);
+    expect(themeVariables(light, "dark")["--shadow-control-hover"]).toBe(FLAT);
+    expect(alpha(createTheme({ name: "acme", border: { input: { light: 0.5, dark: 0.2 } } }), "input", "dark")).toBe(alpha(revidoTheme, "input", "dark"));
+    // A theme that went through createTheme() before gives the same result.
+    expect(createTheme(light)).toEqual(light);
+  });
+
+  it("sets conversations on their own, with bubbles that follow the dialog corner until chat.radius is set", () => {
+    const base = themeVariables(revidoTheme, "light");
+    expect(base["--chat"]).toBe(base["--background-canvas"]);
+    expect(base["--chat-incoming"]).toBe(base["--background-raised"]);
+    expect(base["--chat-outgoing"]).toBe(base["--primary-subtle"]);
+    expect(base["--chat-incoming-border"]).toBe(base["--border-subtle"]);
+
+    expect(themeVariables(createTheme({ name: "acme", radius: { dialog: 16 } }), "light")["--radius-bubble"]).toBe("1rem");
+    const chat = createTheme({ name: "acme", radius: { dialog: 16 }, chat: { radius: 8, surface: "page", incoming: { light: "sunken" }, border: { light: 0 } } });
+    const [light, dark] = [themeVariables(chat, "light"), themeVariables(chat, "dark")];
+    expect([light["--radius-bubble"], light["--radius-dialog"]]).toEqual(["0.5rem", "1rem"]);
+    expect([light["--chat"], dark["--chat"]]).toEqual([light["--background"], dark["--background"]]);
+    expect([light["--chat-incoming"], dark["--chat-incoming"]]).toEqual([light["--background-sunken"], dark["--background-raised"]]);
+    expect([alpha(chat, "chat-incoming-border"), alpha(chat, "chat-outgoing-border")]).toEqual([0, 0]);
+    expect(alpha(chat, "chat-outgoing-border", "dark")).toBeCloseTo(0.15);
+  });
+
+  it("sets the sidebar on its own, away from the shell behind the page", () => {
+    const base = themeVariables(revidoTheme, "light");
+    expect([base["--sidebar"], base["--sidebar-marker"]]).toEqual([base["--background-canvas"], "0rem"]);
+    const theme = createTheme({ name: "acme", sidebar: { surface: "brand", current: "brand", marker: 3 } });
+    for (const mode of ["light", "dark"] as const) {
+      const own = themeVariables(theme, mode);
+      const before = themeVariables(revidoTheme, mode);
+      expect(own["--sidebar"]).toBe(own["--background-brand"]);
+      expect(own["--background-canvas"]).toBe(before["--background-canvas"]);
+      expect(own["--sidebar-accent-foreground"]).toBe(own["--primary-text"]);
+      expect(own["--sidebar-marker"]).toBe("0.1875rem");
+    }
+  });
+
+  it("writes small group labels in uppercase or as they are", () => {
+    const sentence = themeVariables(createTheme({ name: "acme", font: { labels: "sentence" } }), "light");
+    expect([sentence["--label-case"], sentence["--label-tracking"]]).toEqual(["none", "0em"]);
+    expect(themeVariables(revidoTheme, "light")["--label-case"]).toBe("uppercase");
+  });
+
+  const NAMES = ["page", "canvas", "raised", "sunken", "brand"] as const;
+  it.each(NAMES)("keeps text readable with %s behind the messages or the sidebar, whatever the bubbles are", (surface) => {
+    for (const brand of [undefined, "#16A34A", "#1D4ED8", "#F59E0B", "#111111"]) {
+      for (const page of [0, 50] as const) {
+        for (const bubble of NAMES) {
+          const theme = createTheme({
+            name: "acme", surface: { page, canvas: 100 }, chat: { surface, incoming: bubble, outgoing: bubble },
+            sidebar: { surface, current: "brand" }, ...(brand ? { colors: { brand } } : {}),
+          });
+          const failures = contrastReport(theme).filter(({ background, pass }) => /^(chat|sidebar)/.test(background) && !pass);
+          expect(failures, `${brand} page ${page}, ${bubble} bubbles`).toEqual([]);
+        }
+      }
+    }
+  });
+
+  it("names a part value it cannot use", () => {
+    const refused = (overrides: object, message: string) => expect(() => createTheme({ name: "acme", ...overrides })).toThrow(message);
+    refused({ border: { strong: { dark: -1 } } }, "border.strong.dark must be a number of 0 or more, not -1.");
+    refused({ border: { strong: { ligth: 1 } } }, 'border.strong must be one value or { light, dark }, not {"ligth":1}.');
+    refused({ shadow: { card: { light: 1 } } }, 'shadow.card must be a number of 0 or more, not {"light":1}.');
+    refused({ chat: { incoming: "blue" } }, 'chat.incoming must be page, canvas, raised, sunken, brand, not "blue".');
+    refused({ sidebar: { surface: { dark: "x" } } }, 'sidebar.surface.dark must be page, canvas, raised, sunken, brand, not "x".');
+    refused({ sidebar: { marker: "3" } }, 'sidebar.marker must be a number of 0 or more, not "3".');
+    refused({ font: { labels: "Title" } }, 'font.labels must be uppercase, sentence, not "Title".');
   });
 });

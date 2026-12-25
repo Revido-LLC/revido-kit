@@ -17,6 +17,7 @@ export {
   type SidebarActionProps,
   type SidebarGroupProps,
   type SidebarItemProps,
+  type SidebarContentProps,
   type SidebarProps,
   type SidebarProviderProps,
   type SidebarSectionProps,

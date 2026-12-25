@@ -1,7 +1,7 @@
 import { hexToOklch } from "./color";
 import { accent, hued, neutral, oklch, scale, scaleEntries, SCALE_STEPS, type ScaleName, type ScaleStep } from "./ramp";
-import { createTheme } from "./theme";
-import type { ThemeInput, TokenDef } from "./types";
+import { createTheme, inMode } from "./theme";
+import type { Mode, PerMode, Strength, SurfaceName, ThemeInput, TokenDef } from "./types";
 
 /**
  * Every token Revido Kit emits, derived from a theme.
@@ -95,7 +95,7 @@ function shadow(theme: ThemeInput, layers: Array<[number, number, number, number
 }
 
 export function defineTokens(theme: ThemeInput): TokenDef[] {
-  const { radius, shadow: elevation, border, surface } = createTheme(theme);
+  const { radius, shadow: elevation, border, surface, chat, sidebar, font } = createTheme(theme);
   const n = (step: Parameters<typeof neutral>[1], alpha?: number) => neutral(theme, step, alpha);
   const a = (step: Parameters<typeof accent>[1], alpha?: number) => accent(theme, step, alpha);
   const brand = theme.colors.brand;
@@ -115,11 +115,30 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   /** Translucent neutral layers; the argument is a percentage. */
   const ink = (pct: number) => n(1000, pct / 100);
   const white = (pct: number) => n(0, pct / 100);
-  /** A line at its Revido percentage times the theme's strength for it. */
-  const line = (pct: number, strength: number, paint = ink) => paint(Math.min(Math.max(pct * strength, 0), 100));
+  /** A line's light and dark colour from its opacity in the Revido look and the theme's strength. */
+  const line = (light: number, dark: number, strength: Strength, darkMinimum = 0): [string, string] => [
+    ink(Math.min(light * inMode(strength, "light", 1), 100)),
+    white(Math.min(dark * Math.max(inMode(strength, "dark", 1), darkMinimum), 100)),
+  ];
   const d = DENSITY[theme.density];
   const page = n(surface.page);
   const canvas = n(surface.canvas);
+  /** The named backgrounds a theme can give to a part, in light and dark. */
+  const surfaces: Record<SurfaceName, readonly [light: string, dark: string]> = {
+    page: [page, n(950)],
+    canvas: [canvas, n(975)],
+    raised: [n(0), n(900)],
+    sunken: [n(100), n(975)],
+    // Lighter than the brand tint of small parts, which still has to show on top of it.
+    brand: [`color-mix(in srgb, ${a(500)} 7%, ${n(0)})`, `color-mix(in srgb, ${a(500)} 18%, ${n(950)})`],
+  };
+  const surfaceOf = (value: PerMode<SurfaceName>, fallback: SurfaceName, options = surfaces): [string, string] => [
+    options[inMode(value, "light", fallback)][0],
+    options[inMode(value, "dark", fallback)][1],
+  ];
+  const brandTint: [string, string] = [a(500, 0.1), a(500, 0.2)];
+  /** A brand bubble is see-through, so it takes on the surface behind the messages. */
+  const bubbles = { ...surfaces, brand: brandTint };
 
   const tokens: TokenDef[] = [
     // ── Surfaces ───────────────────────────────────────────────────────────
@@ -143,6 +162,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Pressed / current-page state layer (e.g. active sidebar item)."),
     color("background-selected", "color.background.selected", a(500, 0.12), a(500, 0.22),
       "Selected rows and items. Accent-tinted, translucent."),
+    color("background-brand", "color.background.brand", ...surfaces.brand,
+      "Light, opaque brand tint, for a panel or a selected row that covers other content."),
     color("card", "color.card.default", n(0), n(900), "shadcn alias of background-raised for Card."),
     color("card-foreground", "color.card.foreground", n(950), n(100), "Text on cards."),
     color("popover", "color.popover.default", n(0), n(850),
@@ -174,12 +195,12 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "shadcn alias of foreground-tertiary — the most-used secondary text colour."),
 
     // ── Lines ──────────────────────────────────────────────────────────────
-    color("border", "color.border.default", line(9, border.default), line(8, border.default, white), "Default hairline: dividers, card and input borders."),
-    color("border-subtle", "color.border.subtle", line(6, border.subtle), line(5.5, border.subtle, white), "Quiet separators inside a surface."),
-    color("border-strong", "color.border.strong", line(26, border.strong), line(24, border.strong, white), "Emphasised separators: hovered cards, split views."),
+    color("border", "color.border.default", ...line(9, 8, border.default), "Default hairline: dividers, card and input borders."),
+    color("border-subtle", "color.border.subtle", ...line(6, 5.5, border.subtle), "Quiet separators inside a surface."),
+    color("border-strong", "color.border.strong", ...line(26, 24, border.strong), "Emphasised separators: hovered cards, split views."),
     color("border-graphic", "color.border.graphic", n(500), n(600),
       "Lines that carry meaning on their own, with no text beside them (outline ticks, markers): 3:1 on the page and canvas surfaces (WCAG 1.4.11). Decorative hairlines use border."),
-    color("input", "color.input.default", line(15, border.input), line(42, Math.max(border.input, 1), white), "Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11)."),
+    color("input", "color.input.default", ...line(15, 42, border.input, 1), "Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11)."),
     color("input-hover", "color.input.hover", brandAlpha(0.45), a(400, 0.8), "Border of a hovered form control. Dark: 3:1 or better on every surface."),
     color("input-active", "color.input.active", brandAlpha(0.75), a(400), "Border of a pressed form control. Dark: 3:1 or better on every surface."),
     color("ring", "color.ring.default", lightRing, a(400),
@@ -189,7 +210,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("primary", "color.primary.default", a(500), darkPrimary, "Brand accent: primary buttons, focus, selection."),
     color("primary-foreground", "color.primary.foreground", onBrand, onBrand, "Text on primary fills."),
     color("primary-hover", "color.primary.hover", primaryHover(brandLightness), primaryHover(darkPrimaryLightness), "Hovered primary fill. Derived from the brand so the label keeps AA contrast."),
-    color("primary-subtle", "color.primary.subtle", a(500, 0.1), a(500, 0.2), "Tinted accent background (badges, highlights)."),
+    color("primary-subtle", "color.primary.subtle", ...brandTint, "Tinted accent background (badges, highlights)."),
     color("primary-text", "color.primary.text", a(600), a(300), "Accent-coloured text and links on surfaces (AA)."),
     color("primary-text-hover", "color.primary.textHover", a(700), a(200),
       "Hovered accent-coloured text and links on surfaces (AA)."),
@@ -262,12 +283,21 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("overlay-heavy", "color.overlay.heavy", ink(60), n(1000, 0.72), "Backdrop for lightboxes and focus modes."),
 
     // ── Shell (shadcn sidebar contract) ─────────────────────────────────────
-    color("sidebar", "color.sidebar.default", canvas, n(975), "Sidebar background (= background-canvas)."),
+    color("sidebar", "color.sidebar.default", ...surfaceOf(sidebar.surface, "canvas"), "Sidebar background. Theme: sidebar.surface."),
     color("sidebar-foreground", "color.sidebar.foreground", n(700), n(300), "Sidebar item text."),
-    color("sidebar-accent", "color.sidebar.accent", ink(11), white(14), "Active sidebar item."),
-    color("sidebar-accent-foreground", "color.sidebar.accent-foreground", n(950), n(100), "Active sidebar item text."),
-    color("sidebar-border", "color.sidebar.border", line(6, border.subtle), line(5.5, border.subtle, white), "Sidebar separators."),
+    color("sidebar-accent", "color.sidebar.accent", ...(sidebar.current === "brand" ? brandTint : [ink(11), white(14)] as const), "Active sidebar item. Theme: sidebar.current."),
+    color("sidebar-accent-foreground", "color.sidebar.accent-foreground", ...(sidebar.current === "brand" ? [a(600), a(300)] as const : [n(950), n(100)] as const), "Text and icon of the active sidebar item. Theme: sidebar.current."),
+    color("sidebar-border", "color.sidebar.border", ...line(6, 5.5, border.subtle), "Sidebar separators."),
     color("sidebar-ring", "color.sidebar.ring", lightRing, a(400), "Sidebar focus ring."),
+
+    // ── Conversations ──────────────────────────────────────────────────────
+    color("chat", "color.chat.default", ...surfaceOf(chat.surface, "canvas"), "Behind the messages of a conversation. Theme: chat.surface."),
+    color("chat-incoming", "color.chat.incoming", ...surfaceOf(chat.incoming, "raised", bubbles), "Received message bubble. Theme: chat.incoming."),
+    color("chat-outgoing", "color.chat.outgoing", ...surfaceOf(chat.outgoing, "brand", bubbles), "Sent message bubble and message preview. Theme: chat.outgoing."),
+    color("chat-incoming-border", "color.chat.incomingBorder", ...line(6, 5.5, chat.border), "Border of a received message bubble. Theme: chat.border."),
+    color("chat-outgoing-border", "color.chat.outgoingBorder",
+      brandAlpha(Math.min(0.15 * inMode(chat.border, "light", 1), 1)), oklch(darkPrimaryLightness, brandColor.c, brandColor.h, Math.min(0.15 * inMode(chat.border, "dark", 1), 1)),
+      "Border of a sent message bubble. Theme: chat.border."),
 
     // ── Charts: cobalt shades first, categorical only for > 4 series ────────
     color("chart-1", "color.chart.1", a(500), a(400), "Chart series 1 (sequential cobalt)."),
@@ -289,8 +319,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   );
 
   // ── Non-colour tokens (mode-independent) ──────────────────────────────────
-  const faded = (alpha: number) => Math.min(alpha * elevation.hover, 1);
-  const lift = (value: string) => (elevation.hover <= 0 ? FLAT_SHADOW : value);
+  /** The hover shadow in one mode; `faded` scales an opacity by the theme's strength. */
+  const hoverShadow = (mode: Mode, layers: (faded: (alpha: number) => number) => string) => {
+    const strength = inMode(elevation.hover, mode, 1);
+    return strength <= 0 ? FLAT_SHADOW : layers((alpha) => Math.min(alpha * strength, 1));
+  };
   tokens.push(
     { name: "radius-control", path: "radius.control", type: "dimension", light: corner(radius.control),
       description: "Inputs, selects, menus items and other non-button controls." },
@@ -302,6 +335,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       description: "Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars." },
     { name: "radius-button", path: "radius.button", type: "dimension", light: corner(radius.button),
       description: "Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button." },
+    { name: "radius-bubble", path: "radius.bubble", type: "dimension", light: corner(chat.radius),
+      description: "Message bubbles and previews. Follows radius-dialog unless the theme sets chat.radius." },
     { name: "radius-badge", path: "radius.badge", type: "dimension", light: corner(radius.badge),
       description: "Badges, tags and chips. A full pill unless the theme sets radius.badge." },
 
@@ -309,8 +344,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       light: shadow(theme, [[1, 2, 0, 0.25, 6], [1, 3, 0, 0.25, 8]], elevation.card), dark: FLAT_SHADOW,
       description: "Card elevation, scaled by the theme's shadow.card. Light only — dark cards separate by lightness + border." },
     { name: "shadow-control-hover", path: "shadow.control.hover", type: "shadow",
-      light: lift(`0 1px 2px 0 ${a(500, faded(0.1))}, 0 0 0 2px ${a(500, faded(0.14))}`),
-      dark: lift(`0 1px 2px 0 ${oklch(0, 0, 0, faded(0.32))}, 0 0 0 2px ${a(400, faded(0.22))}`),
+      light: hoverShadow("light", (faded) => `0 1px 2px 0 ${a(500, faded(0.1))}, 0 0 0 2px ${a(500, faded(0.14))}`),
+      dark: hoverShadow("dark", (faded) => `0 1px 2px 0 ${oklch(0, 0, 0, faded(0.32))}, 0 0 0 2px ${a(400, faded(0.22))}`),
       description: "Primary-tinted subtle lift and soft halo for hovered input-like controls, scaled by the theme's shadow.hover." },
     { name: "shadow-control-active", path: "shadow.control.active", type: "shadow",
       light: `inset 0 1px 2px 0 ${a(600, 0.14)}, 0 0 0 2px ${a(500, 0.24)}`,
@@ -335,6 +370,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       description: "Code blocks only. IDs and amounts use tabular-nums on the sans font." },
     { name: "font-features", path: "font.features.sans", type: "fontFeatures", light: theme.font.features,
       description: "font-feature-settings for UI text (Inter: cv11 single-storey a, ss01 open digits); applied by @revido/kit/css/base.css." },
+    { name: "label-case", path: "font.labels.case", type: "keyword", light: font.labels === "sentence" ? "none" : "uppercase",
+      description: "text-transform of small group labels in menus, lists and the sidebar. Theme: font.labels." },
+    { name: "label-tracking", path: "font.labels.tracking", type: "dimension", light: font.labels === "sentence" ? "0em" : "0.025em",
+      description: "Letter spacing of small group labels, wider for uppercase." },
 
     { name: "size-control", path: "size.control.default", type: "dimension", light: px(d.control), description: "Default control height." },
     { name: "size-control-compact", path: "size.control.compact", type: "dimension", light: px(d.compact), description: "Compact control height (toolbars, dense tables)." },
@@ -367,6 +406,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "ease-exit", path: "motion.easing.exit", type: "cubicBezier", light: "cubic-bezier(0.4, 0, 1, 1)", description: "Leaving surfaces." },
 
     { name: "sidebar-width", path: "layout.sidebar.width", type: "dimension", light: "220px", description: "Expanded sidebar width." },
+    { name: "sidebar-marker", path: "layout.sidebar.marker", type: "dimension", light: px(sidebar.marker), description: "Width of the brand marker beside the active sidebar item; 0 hides it. Theme: sidebar.marker." },
     { name: "sidebar-width-collapsed", path: "layout.sidebar.collapsed", type: "dimension", light: "48px", description: "Collapsed sidebar icon rail: a 32px item plus 8px either side." },
     { name: "header-height", path: "layout.header.height", type: "dimension", light: "44px", description: "Compact top bar height (breadcrumb + actions)." },
     { name: "conversation-width", path: "layout.conversation.width", type: "dimension", light: "36rem", description: "Readable conversation column, shared by messages and composer." },

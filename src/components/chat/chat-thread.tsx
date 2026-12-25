@@ -170,7 +170,7 @@ export function ChatThread({ messageIds, variant = "group", onLoadOlder, hasOlde
   };
   const loading = loadingOlder || pending;
   return <ChatVariantContext.Provider value={variant}><div data-slot="chat-thread-frame" className="relative flex min-h-0 flex-1 flex-col">
-    <div {...props} ref={scrollRef} data-slot="chat-thread" role="log" aria-label={label ?? t("Chat messages")} aria-live="off" aria-relevant="additions" tabIndex={0} className={cn("scrollbar-subtle min-h-0 flex-auto overflow-y-auto overscroll-contain bg-background-canvas [overflow-anchor:none]", className)} onKeyDown={navigate} onFocusCapture={(event) => {
+    <div {...props} ref={scrollRef} data-slot="chat-thread" role="log" aria-label={label ?? t("Chat messages")} aria-live="off" aria-relevant="additions" tabIndex={0} className={cn("scrollbar-subtle min-h-0 flex-auto overflow-y-auto overscroll-contain bg-chat [overflow-anchor:none]", className)} onKeyDown={navigate} onFocusCapture={(event) => {
       onFocusCapture?.(event);
       const target = event.target;
       if (target instanceof HTMLElement && target.matches(selector)) {

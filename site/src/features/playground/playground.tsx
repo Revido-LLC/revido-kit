@@ -1,42 +1,54 @@
 'use client';
 
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import {Button, Callout, ColorPicker, MessageCopyButton, MultiComboBox, SegmentedControl, Slider, Switch} from '@revido/kit';
+import {Button, Callout, ColorPicker, MessageCopyButton, MultiComboBox, SegmentedControl, Select, SelectItem, Slider, Switch} from '@revido/kit';
 import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
 import {CodeBlock} from '../catalog/code-block';
 import {
-  CHOICES, DEFAULT_STATE, PILL, STARTING_POINTS, VALUE_GROUPS, parsePlayground, serializePlayground,
-  themeCode, themeFromLook, valueOf, withValue, type Look, type ModeView, type NumberValue, type PlaygroundState,
+  DEFAULT_STATE, PILL, STARTING_POINTS, VALUE_GROUPS, differs, isChoice, parsePlayground, serializePlayground,
+  themeCode, themeFromLook, valueOf, withValue, type ChoiceValue, type Look, type ModeView, type NumberValue, type PlaygroundState, type Scope,
 } from './model';
 import {Specimen, previewKey, type Settle, type Variant} from './specimen';
 
 export interface PlaygroundEntry {slug: string; name: string; parent?: string}
 
 const MODES = [{value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark'}, {value: 'both', label: 'Both'}] as const;
-const steps = (path: string) => CHOICES[path]!.options.map(step => ({value: step, label: step === '0' ? 'White' : step}));
-const DENSITIES = CHOICES.density!.options.map(value => ({value, label: value[0]!.toUpperCase() + value.slice(1)}));
+const SCOPES = [{value: 'both', label: 'Both modes'}, {value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark'}] as const;
+const optionLabel = (option: string) => option === '0' ? 'White' : option[0]!.toUpperCase() + option.slice(1);
 const BRAND = '#4460E6';
 const KIT = {light: createKitThemeSnapshot(undefined, 'light'), dark: createKitThemeSnapshot(undefined, 'dark')};
 
+interface ControlProps<T> {value: T; look: Look; scope: Scope; onChange: (look: Look) => void}
+
 /** A slider in the unit of the value; the last step of a corner that can be a pill is the pill. */
-function ValueSlider({value, look, onChange}: {value: NumberValue; look: Look; onChange: (look: Look) => void}) {
-  const current = Number(valueOf(look, value.path));
+function ValueSlider({value, look, scope, onChange}: ControlProps<NumberValue>) {
+  const at = value.perMode ? scope : 'both';
+  const current = Number(valueOf(look, value.path, at));
   const end = value.pill ? value.max + value.step : value.max;
-  const shown = value.pill && current >= PILL ? 'pill' : String(current);
+  const shown = value.pill && current >= PILL ? 'pill'
+    : at === 'both' && differs(look, value.path) ? `${current} light, ${valueOf(look, value.path, 'dark')} dark` : String(current);
   return <Slider
     label={<>{value.label} <span className="font-normal text-foreground-tertiary tabular-nums">{shown}</span></>}
     min={value.min} max={end} step={value.step} value={Math.min(current, end)}
     onChange={next => {
       const number = Math.round(Number(next) * 10) / 10;
-      onChange(withValue(look, value.path, value.pill && number >= end ? PILL : number));
+      onChange(withValue(look, value.path, value.pill && number >= end ? PILL : number, at));
     }}
   />;
 }
 
-function Choice({path, label, options, look, onChange}: {path: string; label: string; options: readonly {value: string; label: string}[]; look: Look; onChange: (look: Look) => void}) {
+/** A few short options side by side, more or longer ones in a list. */
+function ValueChoice({value, look, scope, onChange}: ControlProps<ChoiceValue>) {
+  const at = value.perMode ? scope : 'both';
+  const current = String(valueOf(look, value.path, at));
+  const label = at === 'both' && differs(look, value.path) ? `${value.label} (dark: ${valueOf(look, value.path, 'dark')})` : value.label;
+  const choose = (next: string) => onChange(withValue(look, value.path, next, at));
+  if (value.options.join('').length > 26) return <Select label={label} size="sm" value={current} onChange={next => { if (next !== null) choose(String(next)); }}>
+    {value.options.map(option => <SelectItem key={option} id={option}>{optionLabel(option)}</SelectItem>)}
+  </Select>;
   return <div className="flex min-w-0 flex-col gap-1.5">
     <span className="text-xs font-medium">{label}</span>
-    <SegmentedControl aria-label={label} size="sm" value={String(valueOf(look, path))} onChange={value => onChange(withValue(look, path, value))} options={[...options]} />
+    <SegmentedControl aria-label={label} size="sm" value={current} onChange={choose} options={value.options.map(option => ({value: option, label: optionLabel(option)}))} />
   </div>;
 }
 
@@ -65,6 +77,7 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
   const [ignored, setIgnored] = useState<string[]>([]);
   const [opened, setOpened] = useState(false);
   const [tuning, setTuning] = useState(false);
+  const [scope, setScope] = useState<Scope>('both');
   const [settled, setSettled] = useState<Readonly<Record<string, string | null>>>({});
   const names = useMemo(() => new Map(entries.map(entry => [entry.slug, entry])), [entries]);
 
@@ -130,15 +143,22 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
         <Button size="sm" variant="ghost" className="lg:hidden" aria-expanded={tuning} aria-controls="theme-values" onPress={() => setTuning(!tuning)}>{tuning ? 'Hide values' : 'Every value'}</Button>
       </div>
       <div id="theme-values" className={`${tuning ? 'flex' : 'hidden'} min-w-0 flex-col gap-6 px-2 lg:flex lg:px-0`}>
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <span className="text-xs font-medium">Set shadows, lines and parts for</span>
+          <SegmentedControl aria-label="Set shadows, lines and parts for" size="sm" value={scope} options={[...SCOPES]} onChange={next => {
+            setScope(next as Scope);
+            // A change to a mode that is not on screen would look like nothing happened.
+            if (next !== 'both' && next !== mode && mode !== 'both') patch({mode: 'both'});
+          }} />
+        </div>
         {VALUE_GROUPS.map(group => <div key={group.label} role="group" aria-label={group.label} className="flex flex-col gap-3">
-          <div><h2 className="text-sm font-semibold">{group.label}</h2><p className="text-xs text-foreground-tertiary">{group.hint}</p></div>
-          {group.values.map(value => <ValueSlider key={value.path} value={value} look={look} onChange={setLook} />)}
+          <div><h2 className="text-sm font-semibold">{group.label}</h2>{group.hint && <p className="text-xs text-foreground-tertiary">{group.hint}</p>}</div>
+          {group.values.map(value => isChoice(value)
+            ? <ValueChoice key={value.path} value={value} look={look} scope={scope} onChange={setLook} />
+            : <ValueSlider key={value.path} value={value} look={look} scope={scope} onChange={setLook} />)}
         </div>)}
-        <div role="group" aria-label="Surface and size" className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold">Surface and size</h2>
-          <Choice path="surface.page" label="Page, light mode" options={steps('surface.page')} look={look} onChange={setLook} />
-          <Choice path="surface.canvas" label="Sidebar, light mode" options={steps('surface.canvas')} look={look} onChange={setLook} />
-          <Choice path="density" label="Density" options={DENSITIES} look={look} onChange={setLook} />
+        <div role="group" aria-label="Color" className="flex flex-col gap-3">
+          <h2 className="text-sm font-semibold">Color</h2>
           <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium">Brand color</span><ColorPicker aria-label="Brand color" size="sm" value={String(look['colors.brand'] ?? BRAND)} onChange={hex => setLook(withValue(look, 'colors.brand', hex === BRAND ? undefined : hex))} presets={[BRAND, '#136F53', '#AA4825', '#5749CC']} /></div>
         </div>
       </div>

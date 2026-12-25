@@ -127,7 +127,7 @@ export function CommandEmpty({ className, ...props }: CommandEmptyProps) {
 
 export type CommandGroupProps = ComponentProps<typeof Cmdk.Group>;
 
-/** A titled group of items (`heading` renders small uppercase). */
+/** A titled group of items (`heading` renders as a small label). */
 export function CommandGroup({ className, ref, ...props }: CommandGroupProps) {
   const confinedRef = useConfinedScrollRef(ref, groupHeading);
   return (
@@ -137,8 +137,8 @@ export function CommandGroup({ className, ref, ...props }: CommandGroupProps) {
       className={cn(
         "px-1 not-first:pt-1 [&_[data-slot=command-item]]:px-2",
         "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1",
-        "[&_[cmdk-group-heading]]:text-2xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide",
-        "[&_[cmdk-group-heading]]:text-foreground-tertiary [&_[cmdk-group-heading]]:uppercase",
+        "[&_[cmdk-group-heading]]:text-2xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:label-case",
+        "[&_[cmdk-group-heading]]:text-foreground-tertiary",
         className,
       )}
       {...props}

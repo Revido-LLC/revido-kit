@@ -1,4 +1,4 @@
-import type { Theme, ThemeInput } from "./types";
+import type { Mode, PerMode, SurfaceName, Theme, ThemeInput } from "./types";
 
 /** System font stack after the primary family (used when the web font is loading or missing). */
 const SANS_FALLBACK = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -26,12 +26,15 @@ export const revidoTheme: Theme = {
   shadow: { card: 1, hover: 1 },
   border: { subtle: 1, default: 1, strong: 1, input: 1 },
   surface: { page: 25, canvas: 75 },
+  chat: { surface: "canvas", incoming: "raised", outgoing: "brand", border: 1, radius: 10 },
+  sidebar: { surface: "canvas", current: "neutral", marker: 0 },
   density: "balanced",
   font: {
     sans: `var(--font-inter, "Inter Variable"), "Inter Variable", "Inter", ${SANS_FALLBACK}`,
     mono: MONO,
     // Single-storey a (cv11) and open digits (ss01) — part of the Revido look.
     features: '"cv11", "ss01"',
+    labels: "uppercase",
   },
 };
 
@@ -45,21 +48,26 @@ type ThemeOverrides = Omit<Partial<ThemeInput>, "colors" | "radius" | "font" | "
 /**
  * Derive a client theme from the Revido defaults. Only override what the
  * brand needs — usually `colors.brand`, sometimes `colors.gray` and `font`.
- * Corners, shadows, lines and page shade are separate values: change one, or
- * several together for a softer or sharper look.
+ * Corners, shadows, lines and page shade are separate values for the whole Kit;
+ * `chat` and `sidebar` set those parts on their own. Change one, or several
+ * together for a softer or sharper look.
  *
  * @example createTheme({ name: "acme", colors: { brand: "#16A34A" } })
  * @example createTheme({ name: "acme", font: { sans: '"Geist", system-ui, sans-serif', features: "normal" } })
  * @example createTheme({ name: "acme", radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 } })
+ * @example createTheme({ name: "acme", border: { strong: { light: 0.6 } }, chat: { surface: "page", radius: 6 }, sidebar: { surface: "brand" } })
  */
 export function createTheme(overrides: ThemeOverrides): Theme {
+  const radius = merged(revidoTheme.radius, overrides.radius);
   const theme: Theme = {
     name: overrides.name,
     colors: merged(revidoTheme.colors, overrides.colors),
-    radius: merged(revidoTheme.radius, overrides.radius),
+    radius,
     shadow: merged(revidoTheme.shadow, overrides.shadow),
     border: merged(revidoTheme.border, overrides.border),
     surface: merged(revidoTheme.surface, overrides.surface),
+    chat: merged({ ...revidoTheme.chat, radius: radius.dialog }, overrides.chat),
+    sidebar: merged(revidoTheme.sidebar, overrides.sidebar),
     density: overrides.density ?? revidoTheme.density,
     font: merged(revidoTheme.font, overrides.font),
   };
@@ -72,19 +80,47 @@ function merged<T extends object>(base: T, overrides: Partial<NoInfer<T>> | unde
   return { ...base, ...Object.fromEntries(Object.entries(overrides ?? {}).filter(([, value]) => value !== undefined)) };
 }
 
-const PAGE_STEPS: readonly number[] = [0, 25, 50];
-const SURFACE_STEPS: readonly number[] = [...PAGE_STEPS, 75, 100];
+/** The value that applies in one mode; `fallback` is the Revido default. */
+export function inMode<T extends string | number>(value: PerMode<T>, mode: Mode, fallback: T): T {
+  return typeof value === "object" ? value[mode] ?? fallback : value;
+}
+
+const PAGE_STEPS = [0, 25, 50];
+const SURFACE_STEPS = [...PAGE_STEPS, 75, 100];
+const SURFACE_NAMES: readonly SurfaceName[] = ["page", "canvas", "raised", "sunken", "brand"];
 
 /** Themes also come from JSON and app settings, where a bad value would end up as broken CSS without a word. */
-function checkLook({ name, radius, shadow, border, surface }: Theme) {
+function checkLook({ name, radius, shadow, border, surface, chat, sidebar, font }: Theme) {
+  type Check = (path: string, value: unknown) => void;
   const refuse = (path: string, value: unknown, expected: string): never => {
     throw new Error(`Kit theme "${name}": ${path} must be ${expected}, not ${JSON.stringify(value) ?? String(value)}.`);
   };
-  for (const [group, values] of Object.entries({ radius, shadow, border })) {
-    for (const [key, value] of Object.entries(values)) {
-      if (!(Number.isFinite(value) && value >= 0)) refuse(`${group}.${key}`, value, "a number of 0 or more");
+  const amount: Check = (path, value) => {
+    if (!(Number.isFinite(value) && (value as number) >= 0)) refuse(path, value, "a number of 0 or more");
+  };
+  const oneOf = (options: readonly unknown[]): Check => (path, value) => {
+    if (!options.includes(value)) refuse(path, value, options.join(", "));
+  };
+  const perMode = (check: Check): Check => (path, value) => {
+    if (typeof value !== "object" || value === null) return check(path, value);
+    for (const [mode, each] of Object.entries(value)) {
+      if (mode !== "light" && mode !== "dark") refuse(path, value, "one value or { light, dark }");
+      if (each !== undefined) check(`${path}.${mode}`, each);
     }
-  }
-  if (!PAGE_STEPS.includes(surface.page)) refuse("surface.page", surface.page, PAGE_STEPS.join(", "));
-  if (!SURFACE_STEPS.includes(surface.canvas)) refuse("surface.canvas", surface.canvas, SURFACE_STEPS.join(", "));
+  };
+  const surfaceName = perMode(oneOf(SURFACE_NAMES));
+
+  for (const [key, value] of Object.entries(radius)) amount(`radius.${key}`, value);
+  amount("shadow.card", shadow.card);
+  perMode(amount)("shadow.hover", shadow.hover);
+  for (const [key, value] of Object.entries(border)) perMode(amount)(`border.${key}`, value);
+  oneOf(PAGE_STEPS)("surface.page", surface.page);
+  oneOf(SURFACE_STEPS)("surface.canvas", surface.canvas);
+  for (const key of ["surface", "incoming", "outgoing"] as const) surfaceName(`chat.${key}`, chat[key]);
+  perMode(amount)("chat.border", chat.border);
+  amount("chat.radius", chat.radius);
+  surfaceName("sidebar.surface", sidebar.surface);
+  oneOf(["neutral", "brand"])("sidebar.current", sidebar.current);
+  amount("sidebar.marker", sidebar.marker);
+  oneOf(["uppercase", "sentence"])("font.labels", font.labels);
 }

@@ -20,7 +20,9 @@ export type TokenType =
   | "cubicBezier"
   | "number"
   /** Extension (not in DTCG): a `font-feature-settings` value. */
-  | "fontFeatures";
+  | "fontFeatures"
+  /** Extension (not in DTCG): a CSS keyword, such as a `text-transform` value. */
+  | "keyword";
 
 /** One CSS custom property, possibly different per colour mode. */
 export interface TokenDef {
@@ -42,6 +44,19 @@ export interface TokenDef {
 
 /** A main color: hex ("#4460E6") or exact OKLCH. Its full scale is generated; the color sits at step 500. */
 export type MainColor = string | { l: number; c: number; h: number };
+
+/** One value for both modes, or one per mode. A mode that is left out keeps the Revido default. */
+export type PerMode<T> = T | { light?: T; dark?: T };
+
+/** How strong a line or shadow is: 1 is the Revido look, 0 is none, 0.5 half as strong, 2 twice as strong. */
+export type Strength = PerMode<number>;
+
+/**
+ * A background by its role, so it fits both modes and keeps text readable:
+ * the `page`, the app shell (`canvas`), `raised` like a card, `sunken` below
+ * the page, or `brand`, a light tint of the brand color.
+ */
+export type SurfaceName = "page" | "canvas" | "raised" | "sunken" | "brand";
 
 /** Light-mode gray steps for the page, light enough to keep status text readable on a tint of it. 0 is white. */
 export type PageStep = 0 | 25 | 50;
@@ -66,30 +81,40 @@ export interface ThemeInput {
    */
   radius: { control: number; card: number; dialog: number; button?: number; badge?: number };
   /**
-   * Shadow strength: 1 is the Revido look, 0 is flat, 0.5 is half as dark.
-   * `card` lifts cards, `hover` lifts a hovered field, checkbox, switch
-   * or clickable card. Menus and dialogs keep
-   * their shadow, because they float over other content.
+   * Shadow strength. `card` lifts cards in light mode; dark cards have no
+   * shadow. `hover` lifts a hovered field, checkbox, switch or clickable card.
+   * Menus and dialogs keep their shadow, because they float over other content.
    */
-  shadow?: { card?: number; hover?: number };
+  shadow?: { card?: number; hover?: Strength };
   /**
-   * Line strength, on the same scale as `shadow`: 1 is the Revido look, 0.5 is
-   * half as strong, 2 twice as strong. `input` is the border of form fields;
-   * in dark mode it never drops below 1, where it carries the 3:1 contrast.
+   * Line strength. `input` is the border of form fields; in dark mode it never
+   * drops below 1, where it carries the 3:1 contrast.
    */
-  border?: { subtle?: number; default?: number; strong?: number; input?: number };
+  border?: { subtle?: Strength; default?: Strength; strong?: Strength; input?: Strength };
   /**
    * Light-mode gray step behind the content (`page`, also dialogs) and behind
    * the app shell (`canvas`, also the sidebar). 0 is white.
    */
   surface?: { page?: PageStep; canvas?: SurfaceStep };
+  /**
+   * Conversations: the `surface` behind the messages, the `incoming` and
+   * `outgoing` bubbles, the bubble `border` strength and the bubble `radius` in
+   * px, which follows `radius.dialog` when it is not set.
+   */
+  chat?: { surface?: PerMode<SurfaceName>; incoming?: PerMode<SurfaceName>; outgoing?: PerMode<SurfaceName>; border?: Strength; radius?: number };
+  /**
+   * App navigation: its `surface`, the color of the `current` item, and the
+   * width in px of a brand `marker` on the outer edge beside it, 0 for none.
+   */
+  sidebar?: { surface?: PerMode<SurfaceName>; current?: "neutral" | "brand"; marker?: number };
   /** Control height and list-row height. */
   density: "compact" | "balanced" | "comfortable";
   /**
    * `sans` / `mono`: font-family stacks. `features`: font-feature-settings for
-   * the sans font (`"normal"` for fonts without Inter's cv11/ss01).
+   * the sans font (`"normal"` for fonts without Inter's cv11/ss01). `labels`:
+   * how the small group labels of menus, lists and the sidebar are written.
    */
-  font: { sans: string; mono: string; features: string };
+  font: { sans: string; mono: string; features: string; labels?: "uppercase" | "sentence" };
 }
 
 /** A theme with every look value filled in: what `createTheme()` returns. */
@@ -98,4 +123,7 @@ export interface Theme extends ThemeInput {
   shadow: Required<NonNullable<ThemeInput["shadow"]>>;
   border: Required<NonNullable<ThemeInput["border"]>>;
   surface: Required<NonNullable<ThemeInput["surface"]>>;
+  chat: Required<NonNullable<ThemeInput["chat"]>>;
+  sidebar: Required<NonNullable<ThemeInput["sidebar"]>>;
+  font: Required<ThemeInput["font"]>;
 }

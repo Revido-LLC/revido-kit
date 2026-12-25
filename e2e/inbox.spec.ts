@@ -65,9 +65,30 @@ test("a row's actions replace the time and labels without moving the row", async
   await expect.poll(() => opacity(page, "Tom Okafor")).toBe("1");
   expect(await read()).toEqual(before);
   expect((await target.locator('[data-slot="conversation-row-time"]').boundingBox())!.width).toBeLessThanOrEqual(1);
-  // An amount is never hidden, and the selected row keeps its actions.
+  // An amount is never hidden.
   await expect(row(page, "Riverside").getByText("€ 1,284.00")).toBeVisible();
-  expect(await opacity(page, "Is my bike ready today")).toBe("1");
+});
+
+test("a selected row at rest keeps its time and labels, also right after a click", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/inbox.html");
+  const atRest = async (name: string) => {
+    await expect(row(page, name)).toHaveAttribute("aria-selected", "true");
+    await expect.poll(() => opacity(page, name)).toBe("0");
+    for (const part of ["time", "labels"]) expect((await row(page, name).locator(`[data-slot="conversation-row-${part}"]`).boundingBox())!.width, part).toBeGreaterThan(20);
+  };
+  await atRest("Is my bike ready today");
+  await row(page, "Tom Okafor").click();
+  await expect.poll(() => opacity(page, "Tom Okafor")).toBe("1");
+  await page.mouse.move(1000, 400);
+  await atRest("Tom Okafor");
+});
+
+test("an owner without a reply keeps the row at two lines", async ({ page }) => {
+  await page.goto("/inbox.html");
+  expect((await row(page, "Sam Reyes").boundingBox())!.height).toBe((await row(page, "Ana Lima").boundingBox())!.height);
+  const [owner, preview] = [(await row(page, "Sam Reyes").getByRole("img", { name: "Milan Peters" }).boundingBox())!, (await row(page, "Sam Reyes").getByText("Thanks, it rides like new!").boundingBox())!];
+  expect(owner.y + owner.height / 2).toBeCloseTo(preview.y + preview.height / 2, 0);
 });
 
 test("the keyboard shows and reaches a row's actions, and a screen reader hears the whole row", async ({ page }) => {
@@ -120,6 +141,25 @@ test("the thread header is 64px high and never wraps", async ({ page }) => {
     expect((await box(page, '[data-slot="thread-header"] [data-slot="avatar"]')).width).toBe(36);
     await expect(page.getByRole("button", { name: "More actions" })).toBeInViewport({ ratio: 1 });
   }
+});
+
+test("labels give way to the name, also with text at 200%", async ({ page }) => {
+  const read = () => page.locator('[data-slot="thread-header-name"]').evaluate((line) => {
+    const [name, label] = [line.querySelector("h2")!, line.querySelector('[data-slot="badge"]')!];
+    const [lineBox, nameBox, labelBox] = [line, name, label].map((element) => element!.getBoundingClientRect());
+    return { cut: name.scrollWidth > name.clientWidth, nameWidth: nameBox!.width, lineWidth: lineBox!.width, labelShown: labelBox!.top < lineBox!.bottom, overflow: document.documentElement.scrollWidth - innerWidth };
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/inbox.html?pane=thread");
+  expect(await read()).toMatchObject({ cut: false, labelShown: true });
+  await page.goto("/inbox.html?pane=thread&long");
+  const long = await read();
+  expect(long.labelShown).toBe(false);
+  expect(long.nameWidth).toBeCloseTo(long.lineWidth, 0);
+  await page.goto("/inbox.html?pane=thread");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await expect.poll(read).toMatchObject({ cut: false, labelShown: false, overflow: 0 });
+  await expect(page.getByRole("button", { name: "More actions" })).toBeInViewport({ ratio: 1 });
 });
 
 test.describe("on touch", () => {

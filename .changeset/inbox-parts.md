@@ -2,7 +2,7 @@
 "@revido/kit": minor
 ---
 
-Parts for an inbox. `ConversationRow` is a row for conversations, tickets and emails in a `ListView`: avatar, title, time, preview, labels, a prepared reply with an amount, an owner, and actions that appear on hover, keyboard focus and selection and are always visible on touch. `Skeleton variant="conversations"` has the same measurements.
+Parts for an inbox. `ConversationRow` is a row for conversations, tickets and emails in a `ListView`: avatar, title, time, preview, labels, a prepared reply with an amount, an owner, and actions that appear on hover and keyboard focus and are always visible on touch. `Skeleton variant="conversations"` has the same measurements.
 
 `ThreadHeader` is the top of a conversation or record pane: avatar, title, one quiet line, labels, actions and an optional back button.
 

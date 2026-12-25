@@ -37,6 +37,14 @@ describe("ThreadHeader", () => {
     expect(container.querySelector('[data-slot="thread-header-actions"]')).toHaveClass("shrink-0", "whitespace-nowrap");
   });
 
+  it("lets labels give way to the name, one at a time", () => {
+    const { container } = render(<ThreadHeader title="Annemarie van der Westhuizen" labels={<><Badge size="sm">Workshop</Badge><Badge size="sm">Parts</Badge></>} />);
+    const name = container.querySelector('[data-slot="thread-header-name"]');
+    expect(name).toHaveClass("flex-wrap", "overflow-clip", "h-(--size-step-5)");
+    expect(name).toContainElement(screen.getByText("Parts"));
+    expect(container.querySelector('[data-slot="thread-header-labels"]')).toHaveClass("contents");
+  });
+
   it("goes back, with the app's words, mirrored for right-to-left", () => {
     const onBack = vi.fn();
     const { rerender } = render(<KitProvider motion={false} messages={{ Back: "Terug" }}><ThreadHeader title="Hanna Vos" onBack={onBack} /></KitProvider>);

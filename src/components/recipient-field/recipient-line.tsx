@@ -3,7 +3,7 @@
 import { useContext, useEffect, useId, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { mergeProps, mergeRefs, useDrop, useFilter, useLocale } from "react-aria";
 import {
-  ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, Popover, TagGroup, TagList, Text, Tooltip, type Key,
+  ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, Popover, TagGroup, TagList, Text, type Key,
 } from "react-aria-components";
 import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
@@ -19,7 +19,7 @@ import { optionMatches, optionRank } from "../option/option-filter";
 import { useRemoteOptions } from "../option/use-remote-options";
 import { listBoxClassName, listBoxPopoverClassName, renderSelectItems } from "../select/select";
 import { Spinner } from "../spinner/spinner";
-import { tooltipSurface } from "../tooltip/tooltip";
+import { AnchoredTooltip } from "../tooltip/tooltip";
 import { RecipientChip } from "./recipient-chip";
 import {
   formatRecipient, isEmailAddress, isFinishedEntry, mergeRecipients, parseRecipients, pastedEntries, recipientKey, recipientName, type Recipient,
@@ -136,7 +136,7 @@ export function RecipientLine({
       const match = known.get(recipientKey(person));
       // The typed name wins; the app's record adds what is missing: name, photo and id.
       if (!match) return person;
-      if (match !== editing?.original) return { ...match, ...person };
+      if (match !== editing?.original) return person.name ? { ...match, name: person.name } : match;
       const { name: _removed, ...rest } = match;
       return { ...rest, ...person };
     }));
@@ -399,7 +399,7 @@ export function RecipientLine({
         >
           <RecipientInput
             inputRef={inputRefs}
-            isAddress={isAddressText}
+            hasOptions={options.length > 0}
             placeholder={value.length ? undefined : placeholder}
             onKeyDown={onKeyDown}
             onPaste={onPaste}
@@ -409,7 +409,7 @@ export function RecipientLine({
               setDraft("");
               nextFocus.current = editing.index;
             } : undefined}
-            className={cn("h-(--size-step-7) min-w-(--size-step-24) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed pointer-coarse:text-base", !plain && "px-2", editedIndex >= 0 && "order-1")}
+            className={cn("h-(--size-step-7) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed pointer-coarse:text-base", !plain && (items.length ? "pe-2" : "px-2"), draft ? "min-w-(--size-step-32)" : "min-w-px", editedIndex >= 0 && "order-1")}
           />
           <Popover {...placementProps} offset={4} triggerRef={frameRef} style={kitLayerStyle} className={listBoxPopoverClassName}>
             <ListBox<Option> className={listBoxClassName}>{renderSelectItems}</ListBox>
@@ -445,11 +445,7 @@ export function RecipientLine({
       {plain ? <div className="flex min-w-0 flex-1 flex-col">{control}<div className="flex flex-col gap-1 pb-1.5 empty:hidden">{help}</div></div> : <>{control}{help}</>}
       <span role="status" className="sr-only">{announcement}</span>
       {name ? value.concat(query && !editing ? parseRecipients(draft) : []).map((recipient, index) => <input key={index} type="hidden" name={name} value={recipient.email} disabled={isDisabled} />) : null}
-      {hinted ? (
-        <Tooltip {...placementProps} triggerRef={{ current: hint }} isOpen placement="top" offset={6} data-slot="tooltip" style={kitLayerStyle} className={tooltipSurface("wide")}>
-          <span className="min-w-0 break-all">{formatRecipient(hinted)}</span>
-        </Tooltip>
-      ) : null}
+      {hint && hinted ? <AnchoredTooltip anchor={hint} onClose={() => setHint(null)}>{formatRecipient(hinted)}</AnchoredTooltip> : null}
       {menuFor && menuIndex !== null ? (
         <Menu
           aria-label={t("Actions for {name}", { name: recipientName(menuFor) })}
@@ -509,7 +505,8 @@ function chipKeys(value: Recipient[]): string[] {
 
 interface RecipientInputProps {
   inputRef: Ref<HTMLInputElement>;
-  isAddress: (text: string) => boolean;
+  /** Whether there are suggestions for the text. */
+  hasOptions: boolean;
   placeholder?: string;
   onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
   onPaste: (event: ClipboardEvent<HTMLInputElement>) => void;
@@ -521,11 +518,21 @@ interface RecipientInputProps {
 }
 
 /** The input inside the combo box: its keys run before React Aria's, which know nothing of chips. */
-function RecipientInput({ inputRef, isAddress, placeholder, onKeyDown, onPaste, onStart, onCancel, className }: RecipientInputProps) {
-  const state = useContext(ComboBoxStateContext)!;
+function RecipientInput({ inputRef, hasOptions, placeholder, onKeyDown, onPaste, onStart, onCancel, className }: RecipientInputProps) {
+  // Null while React Aria collects the options: it renders the children of the combo box a second time for that.
+  const state = useContext(ComboBoxStateContext);
   const { direction } = useLocale();
+  const text = state?.inputValue;
+  const isFocused = state?.isFocused;
+
+  // React Aria opens the list when the text changes, but suggestions for new text come a render or a search later.
+  // Escape changes none of these, so a closed list stays closed until the next letter.
+  useEffect(() => {
+    if (state && hasOptions && isFocused && text && !state.isOpen) state.open(null, "input");
+  }, [hasOptions, isFocused, text]);
 
   function onKeyDownCapture(event: KeyboardEvent<HTMLInputElement>) {
+    if (!state) return;
     const pressed = event["key"];
     const { selectionStart, selectionEnd, readOnly } = event.currentTarget;
     const stop = () => {
@@ -541,7 +548,7 @@ function RecipientInput({ inputRef, isAddress, placeholder, onKeyDown, onPaste, 
     if ((pressed === "Enter" || pressed === "Tab") && !event.shiftKey && !event.ctrlKey && !event.metaKey && state.isOpen) {
       const { selectionManager, collection, inputValue } = state;
       // The highlighted suggestion, or the best one for text that is not an address itself.
-      const key = selectionManager.focusedKey ?? (inputValue.trim() && !isAddress(inputValue) ? collection.getFirstKey() : null);
+      const key = selectionManager.focusedKey ?? (inputValue.trim() && !isAddressText(inputValue) ? collection.getFirstKey() : null);
       if (key != null) {
         stop();
         return selectionManager.select(key);
@@ -552,7 +559,7 @@ function RecipientInput({ inputRef, isAddress, placeholder, onKeyDown, onPaste, 
       return state.isOpen ? state.close() : onCancel?.();
     }
     // Nothing to choose from: an empty list must not open.
-    if ((pressed === "ArrowDown" || pressed === "ArrowUp") && !state.isOpen && !state.collection.size) return event.stopPropagation();
+    if ((pressed === "ArrowDown" || pressed === "ArrowUp") && !hasOptions) return event.stopPropagation();
     onKeyDown(event);
     if (event.isDefaultPrevented()) event.stopPropagation();
   }

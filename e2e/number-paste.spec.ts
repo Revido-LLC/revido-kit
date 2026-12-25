@@ -27,6 +27,68 @@ for (const { before, text } of replacements) {
   });
 }
 
+for (const { before, text } of replacements) {
+  test(`undo and redo bring back ${before} and ${text}`, async ({ page }) => {
+    await page.goto("/field-format.html");
+    const field = page.getByRole("textbox", { name: "Amount" });
+    await field.fill(before);
+    await field.press("ControlOrMeta+a");
+    await page.keyboard.insertText(text);
+    await expect(field).toHaveValue(text);
+    await field.press("ControlOrMeta+z");
+    await expect(field).toHaveValue(before);
+    await field.press("ControlOrMeta+Shift+z");
+    await expect(field).toHaveValue(text);
+    await field.blur();
+    await expect(field).toHaveValue(text);
+  });
+}
+
+test("undo and redo keep the way a number was typed", async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("");
+  await page.keyboard.insertText("1,23");
+  await page.keyboard.insertText("4");
+  await expect(field).toHaveValue("1,234");
+  await field.press("ControlOrMeta+z");
+  await expect(field).toHaveValue("1,23");
+  await field.blur();
+  await expect(field).toHaveValue("1.23");
+
+  await field.fill("1234");
+  await field.blur();
+  await expect(field).toHaveValue("1,234");
+  await field.press("ControlOrMeta+a");
+  await page.keyboard.insertText("1,23");
+  await field.press("ControlOrMeta+z");
+  await expect(field).toHaveValue("1,234");
+  await field.press("ControlOrMeta+Shift+z");
+  await expect(field).toHaveValue("1,23");
+  await field.blur();
+  await expect(field).toHaveValue("1.23");
+});
+
+test("undo tells two numbers with the same text apart", async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("1234");
+  await field.blur();
+  await expect(field).toHaveValue("1,234");
+  await field.evaluate((input: HTMLInputElement) => { input.focus(); input.setSelectionRange(5, 5); });
+  await field.press("Backspace");
+  await expect(field).toHaveValue("1,23");
+  await page.keyboard.insertText("4");
+  await field.press("ControlOrMeta+a");
+  await page.keyboard.insertText("1,23");
+  await field.press("ControlOrMeta+z");
+  await expect(field).toHaveValue("1,234");
+  await field.press("ControlOrMeta+z");
+  await expect(field).toHaveValue("1,23");
+  await field.blur();
+  await expect(field).toHaveValue("123");
+});
+
 test("a second amount pasted into one that keeps its decimals is refused", async ({ page }) => {
   await page.goto("/field-format.html");
   const field = page.getByRole("textbox", { name: "Amount" });

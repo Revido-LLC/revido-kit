@@ -28,14 +28,15 @@ describe('playground address', () => {
       DEFAULT_STATE,
       {...DEFAULT_STATE, show: []},
       ...STARTING_POINTS.map(({look}): PlaygroundState => ({look, show: ['tabs'], mode: 'dark', compare: false, examples: true, bare: false})),
+      {...DEFAULT_STATE, look: {'radius.button': 32, 'shadow.card': 2.5}},
       {...DEFAULT_STATE, look: {'radius.control': 0, 'colors.gray': '#EEE4D7', 'surface.canvas': '100'}, bare: true},
     ];
-    for (const state of states.filter(entry => entry.show.length > 0)) expect(read(serializePlayground(state)), serializePlayground(state)).toEqual({state, ignored: []});
+    for (const state of states) expect(read(serializePlayground(state)), serializePlayground(state)).toEqual({state, ignored: []});
   });
 
   it('names what it could not use instead of quietly showing something else', () => {
-    const {state, ignored} = read('?show=button,buton&radius.buttons=8&radius.button=soft&radius.card=-4&shadow.card=&surface.page=10&colors.brand=green&mode=night&constructor=1&radius.dialog=500&examples=true');
-    expect(ignored).toEqual(['radius.buttons=8', 'radius.button=soft', 'radius.card=-4', 'shadow.card=', 'surface.page=10', 'colors.brand=green', 'constructor=1', 'radius.dialog=500', 'show=buton', 'mode=night', 'examples=true']);
+    const {state, ignored} = read('?show=button,buton&radius.buttons=8&radius.button=soft&radius.card=-4&shadow.card=&surface.page=10&colors.brand=green&mode=night&constructor=1&examples=true');
+    expect(ignored).toEqual(['radius.buttons=8', 'radius.button=soft', 'radius.card=-4', 'shadow.card=', 'surface.page=10', 'colors.brand=green', 'constructor=1', 'show=buton', 'mode=night', 'examples=true']);
     expect(state.look).toEqual({});
     expect(state.show).toEqual(['button']);
   });

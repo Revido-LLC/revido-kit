@@ -53,14 +53,38 @@ type ThemeOverrides = Omit<Partial<ThemeInput>, "colors" | "radius" | "font" | "
  * @example createTheme({ name: "acme", radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 } })
  */
 export function createTheme(overrides: ThemeOverrides): Theme {
-  return {
+  const theme: Theme = {
     name: overrides.name,
-    colors: { ...revidoTheme.colors, ...overrides.colors },
-    radius: { ...revidoTheme.radius, ...overrides.radius },
-    shadow: { ...revidoTheme.shadow, ...overrides.shadow },
-    border: { ...revidoTheme.border, ...overrides.border },
-    surface: { ...revidoTheme.surface, ...overrides.surface },
+    colors: merged(revidoTheme.colors, overrides.colors),
+    radius: merged(revidoTheme.radius, overrides.radius),
+    shadow: merged(revidoTheme.shadow, overrides.shadow),
+    border: merged(revidoTheme.border, overrides.border),
+    surface: merged(revidoTheme.surface, overrides.surface),
     density: overrides.density ?? revidoTheme.density,
-    font: { ...revidoTheme.font, ...overrides.font },
+    font: merged(revidoTheme.font, overrides.font),
   };
+  checkLook(theme);
+  return theme;
+}
+
+/** `overrides` over `base`; an undefined value, such as an unset app setting, keeps the default. */
+function merged<T extends object>(base: T, overrides: Partial<NoInfer<T>> | undefined): T {
+  return { ...base, ...Object.fromEntries(Object.entries(overrides ?? {}).filter(([, value]) => value !== undefined)) };
+}
+
+const PAGE_STEPS: readonly number[] = [0, 25, 50];
+const SURFACE_STEPS: readonly number[] = [...PAGE_STEPS, 75, 100];
+
+/** Themes also come from JSON and app settings, where a bad value would end up as broken CSS without a word. */
+function checkLook({ name, radius, shadow, border, surface }: Theme) {
+  const refuse = (path: string, value: unknown, expected: string): never => {
+    throw new Error(`Kit theme "${name}": ${path} must be ${expected}, not ${JSON.stringify(value) ?? String(value)}.`);
+  };
+  for (const [group, values] of Object.entries({ radius, shadow, border })) {
+    for (const [key, value] of Object.entries(values)) {
+      if (!(Number.isFinite(value) && value >= 0)) refuse(`${group}.${key}`, value, "a number of 0 or more");
+    }
+  }
+  if (!PAGE_STEPS.includes(surface.page)) refuse("surface.page", surface.page, PAGE_STEPS.join(", "));
+  if (!SURFACE_STEPS.includes(surface.canvas)) refuse("surface.canvas", surface.canvas, SURFACE_STEPS.join(", "));
 }

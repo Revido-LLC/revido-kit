@@ -8,7 +8,7 @@ import {
   CHOICES, DEFAULT_STATE, PILL, STARTING_POINTS, VALUE_GROUPS, parsePlayground, serializePlayground,
   themeCode, themeFromLook, valueOf, withValue, type Look, type ModeView, type NumberValue, type PlaygroundState,
 } from './model';
-import {Specimen, type Variant} from './specimen';
+import {Specimen, previewKey, type Settle, type Variant} from './specimen';
 
 export interface PlaygroundEntry {slug: string; name: string; parent?: string}
 
@@ -65,7 +65,7 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
   const [ignored, setIgnored] = useState<string[]>([]);
   const [opened, setOpened] = useState(false);
   const [tuning, setTuning] = useState(false);
-  const [settled, setSettled] = useState<ReadonlySet<string>>(new Set());
+  const [settled, setSettled] = useState<Readonly<Record<string, string | null>>>({});
   const names = useMemo(() => new Map(entries.map(entry => [entry.slug, entry])), [entries]);
 
   useEffect(() => {
@@ -99,7 +99,7 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
     setState(current => ({...current, ...next}));
   }, []);
   const setLook = (look: Look) => patch({look});
-  const onSettled = useCallback((key: string) => setSettled(current => current.has(key) ? current : new Set(current).add(key)), []);
+  const onSettled = useCallback<Settle>((slug, key) => setSettled(current => current[slug] === key ? current : {...current, [slug]: key}), []);
 
   const {look, mode, compare, bare} = state;
   const variants = useMemo<Variant[]>(() => {
@@ -110,7 +110,7 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
       {id: `theme-${each}`, label: `This theme, ${each}`, theme: createKitThemeSnapshot(theme, each)},
     ]);
   }, [look, mode, compare]);
-  const ready = opened && state.show.every(slug => settled.has(`${slug}:${state.examples}`));
+  const ready = opened && state.show.every(slug => settled[slug] === previewKey(slug, state.examples));
   const code = themeCode(look);
 
   return <div data-playground={bare ? 'bare' : 'full'} data-ready={ready} className={bare ? 'bg-background p-6' : 'grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]'}>

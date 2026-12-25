@@ -13,8 +13,11 @@ const entries = [
   ...registry.components.map(({slug, component}) => ({slug, name: component, parent: parents.get(component)})),
 ];
 
+// Lets `pnpm look` tell this checkout's dev server from another one on the same port.
+const checkout = process.env.NODE_ENV === 'development' ? process.cwd() : undefined;
+
 export default function PlaygroundPage() {
-  return <main id="main-content" tabIndex={-1} className="components-overview playground-page">
+  return <main id="main-content" tabIndex={-1} className="components-overview playground-page" data-checkout={checkout}>
     <Page>
       <PageHeader className="components-intro" title="Playground" description="Set the theme, see any component in it, and share the exact view as a link." />
       <Playground entries={entries} />

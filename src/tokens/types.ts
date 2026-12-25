@@ -67,7 +67,8 @@ export interface ThemeInput {
   radius: { control: number; card: number; dialog: number; button?: number; badge?: number };
   /**
    * Shadow strength: 1 is the Revido look, 0 is flat, 0.5 is half as dark.
-   * `card` lifts cards, `hover` lifts a hovered input. Menus and dialogs keep
+   * `card` lifts cards, `hover` lifts a hovered field, checkbox, switch
+   * or clickable card. Menus and dialogs keep
    * their shadow, because they float over other content.
    */
   shadow?: { card?: number; hover?: number };

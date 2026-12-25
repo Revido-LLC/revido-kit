@@ -442,7 +442,9 @@ export interface SidebarItemProps {
 export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
   const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
   const child = asChild && isValidElement<{ "aria-current"?: unknown; children?: ReactNode }>(children) ? children : null;
-  const current = [ariaCurrent, child?.props["aria-current"]].find((value) => value === "page" || value === "true") as "page" | "true" | undefined;
+  const current = [ariaCurrent, child?.props["aria-current"]]
+    .map((value) => (value === true ? "true" : value))
+    .find((value): value is "page" | "true" => value === "page" || value === "true");
   const active = isActive ?? current !== undefined;
   const closeAfterPress = () => {
     setPeeking(false);

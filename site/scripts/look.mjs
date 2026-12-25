@@ -6,11 +6,12 @@
 //   pnpm look invoice-review --width 390 --examples --out /tmp/shots
 //   pnpm look button --url https://kit.revido.co            the released Kit instead of this checkout
 //
-// Theme values use their createTheme() path. Without --url it uses the site's dev server, and starts one when none is
-// running. Prints one line per PNG, then any browser error. Exits 1 when a name or value was not understood
-// or a preview did not load.
+// Theme values use their createTheme() path. Without --url it uses this checkout's dev server, and starts one when none
+// is running. Prints one line per PNG, then any browser error. Exits 1 when a name or value was not understood, a
+// preview did not load or draw, or the page threw an error.
 import {spawn} from 'node:child_process';
 import {mkdirSync} from 'node:fs';
+import {createServer} from 'node:net';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
@@ -32,38 +33,54 @@ const {values, positionals} = parseArgs({
 
 // pnpm runs this in site/; a relative --out means the folder the command was typed in.
 const out = resolve(process.env.INIT_CWD ?? process.cwd(), values.out);
-const LOCAL = 'http://localhost:3187';
-const answers = async url => fetch(url).then(response => response.ok, () => false);
+const PORT = 3187;
+const freePort = () => new Promise((done, fail) => {
+  const probe = createServer().once('error', fail).listen(0, () => {
+    const {port} = probe.address();
+    probe.close(() => done(port));
+  });
+});
+/** Whether this checkout's own dev server answers there: another worktree would show other code. */
+const isOurs = origin => fetch(`${origin}/playground`).then(async response => response.ok && (await response.text()).includes(`data-checkout="${site}"`), () => false);
 
-/** The local dev server: the running one, or a new one that stops with this script. */
+/** Where this checkout is served: by the running dev server, or by a new one that stops with this script. */
 async function localSite() {
-  if (await answers(`${LOCAL}/playground`)) return () => {};
-  const server = spawn('pnpm', ['exec', 'next', 'dev', '--port', '3187'], {cwd: site, env: {...process.env, STUDIO_PROXY: 'off'}, stdio: 'ignore', detached: true});
-  const stop = () => { try { process.kill(-server.pid); } catch { /* It already stopped. */ } };
-  for (const deadline = Date.now() + 120_000; Date.now() < deadline;) {
-    if (await answers(`${LOCAL}/playground`)) return stop;
+  const usual = `http://localhost:${PORT}`;
+  if (await isOurs(usual)) return usual;
+  const port = await freePort();
+  const server = spawn('pnpm', ['exec', 'next', 'dev', '--port', String(port)], {cwd: site, env: {...process.env, STUDIO_PROXY: 'off'}, stdio: ['ignore', 'pipe', 'pipe'], detached: true});
+  let output = '';
+  for (const stream of [server.stdout, server.stderr]) stream.on('data', chunk => { output = (output + chunk).slice(-2000); });
+  // Its own process group, so the server's children stop too, however this script ends.
+  process.on('exit', () => { try { process.kill(-server.pid); } catch { /* It already stopped. */ } });
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(1));
+  const origin = `http://localhost:${port}`;
+  for (const deadline = Date.now() + 120_000; Date.now() < deadline && server.exitCode === null;) {
+    if (await isOurs(origin)) return origin;
     await new Promise(done => setTimeout(done, 500));
   }
-  stop();
-  throw new Error('The site did not start within two minutes. Run `pnpm --filter @revido-kit/site dev` to see why.');
+  throw new Error(`The site's dev server did not start. If one already runs on another port, pass it as --url.\n${output}`);
 }
 
-const stop = values.url ? () => {} : await localSite();
-const browser = await chromium.launch();
+const origin = (values.url ?? await localSite()).replace(/\/$/, '');
 let failed = false;
+const browser = await chromium.launch();
 try {
   const params = [
     ...(positionals.length > 0 ? [`show=${positionals.join(',')}`] : []),
     ...values.set.map(entry => entry.replace('=#', '=')),
     `mode=${values.mode}`, `compare=${values.compare ? 1 : 0}`, `examples=${values.examples ? 1 : 0}`, 'bare=1',
   ];
-  const address = `${(values.url ?? LOCAL).replace(/\/$/, '')}/playground?${params.join('&')}`;
+  const address = `${origin}/playground?${params.join('&')}`;
   const page = await browser.newPage({viewport: {width: Number(values.width), height: 900}, reducedMotion: 'reduce'});
   const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', error => {
+    failed = true;
+    errors.push(error.message);
+  });
   page.on('console', message => {
     // The page builder's /api runs on another server, so a local site answers 404 there.
-    if (message.type() === 'error' && !message.location().url.startsWith(`${LOCAL}/api/`)) errors.push(`${message.text()} ${message.location().url}`);
+    if (message.type() === 'error' && (values.url || !message.location().url.startsWith(`${origin}/api/`))) errors.push(`${message.text()} ${message.location().url}`);
   });
   await page.goto(address);
   await page.locator('[data-playground][data-ready=true]').waitFor({timeout: 120_000}).catch(async () => {
@@ -83,11 +100,12 @@ try {
     const path = resolve(out, `${await specimen.getAttribute('data-specimen')}.png`);
     await specimen.screenshot({path});
     const problem = await specimen.locator('[data-problem]').allTextContents();
+    if (problem.length > 0) failed = true;
     console.log(problem.length > 0 ? `${path}  (${problem.join(' ')})` : path);
   }
   for (const error of new Set(errors)) console.error(`Browser error: ${error.slice(0, 400)}`);
 } finally {
   await browser.close();
-  stop();
 }
-if (failed) process.exitCode = 1;
+// Ends the script even while a server it started is still running; that stops with it.
+process.exit(failed ? 1 : 0);

@@ -1,4 +1,4 @@
-import {createTheme, type SurfaceStep, type Theme} from '@revido/kit/tokens';
+import {createTheme, type Theme} from '@revido/kit/tokens';
 
 /**
  * The playground's whole state lives in its address, so a person can share a view and an agent can open one without
@@ -21,7 +21,7 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
   ]},
   {label: 'Shadows', hint: '1 is the Revido look, 0 is flat', values: [
     {path: 'shadow.card', label: 'Cards', min: 0, max: 2, step: 0.1, base: 1},
-    {path: 'shadow.hover', label: 'Hovered fields', min: 0, max: 2, step: 0.1, base: 1},
+    {path: 'shadow.hover', label: 'Hover', min: 0, max: 2, step: 0.1, base: 1},
   ]},
   {label: 'Lines', hint: '1 is the Revido look, 0.5 is half as strong', values: [
     {path: 'border.subtle', label: 'Quiet', min: 0, max: 3, step: 0.1, base: 1},
@@ -78,7 +78,7 @@ export function readValue(path: string, raw: string): string | number | undefine
     const value = raw.trim() === '' ? NaN : Number(raw);
     if (!Number.isFinite(value) || value < 0) return undefined;
     if (number.pill && value >= PILL) return PILL;
-    return value <= number.max ? value : undefined;
+    return value;
   }
   if (Object.hasOwn(CHOICES, path)) return CHOICES[path]!.options.includes(raw) ? raw : undefined;
   if ((COLORS as readonly string[]).includes(path)) {
@@ -113,7 +113,8 @@ export function parsePlayground(search: string, known: ReadonlySet<string>): {st
     if (value === undefined) ignored.push(`${name}=${raw}`);
     else look = withValue(look, name, value);
   }
-  const asked = [...new Set((params.get('show') ?? '').split(',').map(slug => slug.trim()).filter(Boolean))];
+  const listed = params.get('show');
+  const asked = [...new Set((listed ?? '').split(',').map(slug => slug.trim()).filter(Boolean))];
   const show = asked.filter(slug => known.has(slug));
   ignored.push(...asked.filter(slug => !known.has(slug)).map(slug => `show=${slug}`));
   const flag = (name: string, base: boolean) => {
@@ -126,7 +127,7 @@ export function parsePlayground(search: string, known: ReadonlySet<string>): {st
   return {
     state: {
       look,
-      show: asked.length > 0 ? show : DEFAULT_SHOW,
+      show: listed === null ? DEFAULT_SHOW : show,
       mode: mode === 'dark' || mode === 'both' ? mode : 'light',
       compare: flag('compare', true),
       examples: flag('examples', false),
@@ -162,7 +163,7 @@ function nested(look: Look): ThemeValues {
     if (value === undefined) continue;
     const [group, key] = path.split('.') as [string, string | undefined];
     if (!key) values[group] = String(value);
-    else (values[group] ??= {}) && ((values[group] as Record<string, string | number>)[key] = group === 'surface' ? (Number(value) as SurfaceStep) : value);
+    else (values[group] ??= {}) && ((values[group] as Record<string, string | number>)[key] = group === 'surface' ? Number(value) : value);
   }
   return values;
 }

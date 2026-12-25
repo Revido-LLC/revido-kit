@@ -68,3 +68,23 @@ test('the arrow of a wrapped component picker stays at its end', async ({page}) 
   expect(frame!.height).toBeGreaterThan(44);
   expect(frame!.x + frame!.width - (arrow!.x + arrow!.width)).toBeLessThan(16);
 });
+
+test('it is only ready once the asked previews are on screen, and an empty choice stays empty', async ({page}) => {
+  await page.goto('/playground?show=badge');
+  await ready(page);
+  // Records what is on screen each time the page says it is ready.
+  await page.evaluate(() => {
+    const root = document.querySelector<HTMLElement>('[data-playground]')!;
+    const seen: number[] = [];
+    Object.assign(window, {seen});
+    new MutationObserver(() => { if (root.dataset.ready === 'true') seen.push(document.querySelectorAll('[data-example]').length); }).observe(document.body, {attributes: true, subtree: true, attributeFilter: ['data-ready']});
+  });
+  await page.getByText('Every example').click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as {seen: number[]}).seen.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => (window as unknown as {seen: number[]}).seen[0])).toBeGreaterThan(1);
+  await page.getByRole('button',{name:/Remove/}).first().click();
+  await expect(page.getByText('Choose a component to see it in this theme.')).toBeVisible();
+  await expect(page).toHaveURL(/show=&examples=1$/);
+  await page.reload();
+  await expect(page.getByText('Choose a component to see it in this theme.')).toBeVisible();
+});

@@ -104,6 +104,22 @@ describe("theme look values", () => {
     }
   });
 
+  it("keeps the default for a value that is not set, and names one it cannot use", () => {
+    const unset = createTheme({ name: "acme", radius: { button: undefined }, shadow: { card: undefined }, colors: { brand: undefined } });
+    expect(unset).toEqual({ ...revidoTheme, name: "acme" });
+    expect(() => createTheme({ name: "acme", radius: { button: -4 } })).toThrow('Kit theme "acme": radius.button must be a number of 0 or more, not -4.');
+    expect(() => createTheme({ name: "acme", border: { input: Number.NaN } })).toThrow("border.input must be a number of 0 or more");
+    // A theme read from JSON has no types to stop it.
+    expect(() => createTheme({ name: "acme", surface: { page: 75 as 50 } })).toThrow("surface.page must be 0, 25, 50, not 75.");
+    expect(() => createTheme({ name: "acme", surface: { canvas: 30 as 50 } })).toThrow("surface.canvas must be 0, 25, 50, 75, 100, not 30.");
+  });
+
+  it("restates flat shadows in dark mode, so they also hold in a nested dark region", () => {
+    const css = renderTokensCss([createTheme({ name: "acme", shadow: { card: 0, hover: 0 } })]);
+    const dark = css.slice(css.indexOf(".dark {"));
+    for (const name of ["shadow-card", "shadow-control-hover"]) expect(dark).toContain(`--${name}: 0 0 #0000;`);
+  });
+
   it("gives the Revido look to a theme object written before these values existed", () => {
     const { control, card, dialog } = revidoTheme.radius;
     const { name, colors, density, font } = revidoTheme;

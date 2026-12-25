@@ -13,6 +13,9 @@ import {workflowExamples, type WorkflowSlug} from '../examples/workflow-examples
 export interface Variant {id: string; label: string; theme: KitThemeSnapshot}
 interface Piece {name: string; render: () => ReactNode}
 type Loaded = {pieces: Piece[]} | {problem: string};
+/** Tells the page which preview of a component is on screen, or that it has none yet. */
+export type Settle = (slug: string, key: string | null) => void;
+export const previewKey = (slug: string, examples: boolean) => `${slug}:${examples}`;
 
 const screenOf = (slug: string) => workflowExamples.find(example => example.slug === slug);
 
@@ -37,18 +40,22 @@ async function load(slug: string, parent: string | undefined, examples: boolean)
 }
 
 /** One component, drawn once per theme variant from the same live example, so any difference is the theme. */
-export const Specimen = memo(function Specimen({slug, name, parent, variants, examples, onSettled}: {slug: string; name: string; parent?: string; variants: readonly Variant[]; examples: boolean; onSettled: (key: string) => void}) {
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const key = `${slug}:${examples}`;
+export const Specimen = memo(function Specimen({slug, name, parent, variants, examples, onSettled}: {slug: string; name: string; parent?: string; variants: readonly Variant[]; examples: boolean; onSettled: Settle}) {
+  const [result, setResult] = useState<{key: string; loaded: Loaded} | null>(null);
+  const key = previewKey(slug, examples);
+  const loaded = result?.key === key ? result.loaded : null;
   useEffect(() => {
     let active = true;
-    setLoaded(null);
     load(slug, parent, examples)
       .catch((): Loaded => ({problem: 'This preview could not be loaded.'}))
-      .then(result => { if (active) setLoaded(result); });
+      .then(next => { if (active) setResult({key, loaded: next}); });
     return () => { active = false; };
-  }, [slug, parent, examples]);
-  useEffect(() => { if (loaded) onSettled(key); }, [loaded, key, onSettled]);
+  }, [slug, parent, examples, key]);
+  const shown = loaded !== null;
+  useEffect(() => {
+    onSettled(slug, shown ? key : null);
+    return () => onSettled(slug, null);
+  }, [slug, key, shown, onSettled]);
 
   return <section data-specimen={slug} data-loading={loaded ? undefined : ''} aria-label={name} className="flex min-w-0 flex-col gap-3">
     <h2 className="text-sm font-semibold"><Link variant="subtle" href={screenOf(slug) ? `/examples/${slug}` : `/components/${slug}`}>{name}</Link></h2>
@@ -61,7 +68,7 @@ export const Specimen = memo(function Specimen({slug, name, parent, variants, ex
               {variants.length > 1 && <figcaption className="text-2xs text-foreground-tertiary">{variant.label}</figcaption>}
               <KitThemeScope theme={variant.theme} className="flex min-w-0 flex-1">
                 <div className="min-w-0 flex-1 overflow-x-auto rounded-card border border-border bg-background p-6 text-body text-foreground"><KitProvider>
-                  <PreviewStage><PreviewBoundary fallback="This preview could not be drawn.">{piece.render()}</PreviewBoundary></PreviewStage>
+                  <PreviewStage><PreviewBoundary fallback={<span data-problem>This preview could not be drawn.</span>}>{piece.render()}</PreviewBoundary></PreviewStage>
                 </KitProvider></div>
               </KitThemeScope>
             </figure>)}

@@ -37,7 +37,7 @@ component follows, so nothing needs a class or a CSS override.
 | `radius.badge` | `9999` (pill) | Badges, tags and chips |
 | `radius.control`, `.card`, `.dialog` | `6`, `8`, `10` | Fields and menu items, cards, dialogs (px) |
 | `shadow.card` | `1` | Card shadow: `0` is flat, `0.5` half as dark |
-| `shadow.hover` | `1` | Lift and halo of a hovered field |
+| `shadow.hover` | `1` | Lift and halo of hovered fields, checkboxes, switches and clickable cards |
 | `border.subtle`, `.default`, `.strong`, `.input` | `1` | Line strength: `0.5` is half as strong, `2` twice; `input` is the field border |
 | `surface.page` | `25` | Light-mode page and dialog gray: `0` (white), `25` or `50` |
 | `surface.canvas` | `75` | Gray behind the app shell and sidebar: `0`, `25`, `50`, `75` or `100` |

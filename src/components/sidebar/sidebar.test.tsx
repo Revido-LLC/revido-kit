@@ -403,6 +403,7 @@ describe("SidebarContent sliding indicator", () => {
           <SidebarContent>
             <SidebarItem aria-current="true" onPress={() => {}}>Inbox</SidebarItem>
             <SidebarItem asChild><a href="/sent" aria-current="true">Sent</a></SidebarItem>
+            <SidebarItem asChild><a href="/later" aria-current>Later</a></SidebarItem>
             <SidebarItem isActive aria-current="true" onPress={() => {}}>Drafts</SidebarItem>
             <SidebarItem isActive={false} aria-current="true" onPress={() => {}}>Spam</SidebarItem>
             <SidebarItem isActive onPress={() => {}}>Archive</SidebarItem>
@@ -412,7 +413,7 @@ describe("SidebarContent sliding indicator", () => {
       </SidebarProvider>,
     );
     const item = (name: string) => screen.getByText(name).closest("[data-slot=sidebar-item]")!;
-    for (const name of ["Inbox", "Sent", "Drafts"]) {
+    for (const name of ["Inbox", "Sent", "Later", "Drafts"]) {
       expect(item(name), name).toHaveAttribute("aria-current", "true");
       expect(item(name), name).toHaveAttribute("data-active");
     }

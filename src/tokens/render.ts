@@ -54,7 +54,7 @@ export function themeVariables(theme: ThemeInput, mode: Mode, transform: ColorTr
  * after `@revido/kit/css` to restyle the whole app.
  */
 export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform = (c) => c): string {
-  let out = "/* GENERATED from a Kit theme by renderTokensCss() — do not edit. Change the theme, then render this file again. */\n";
+  let out = "/* GENERATED from a Kit theme by renderTokensCss() — do not edit. Change the theme and render it again; inside the Kit, edit src/tokens/ and run `pnpm build`. */\n";
   for (const [i, theme] of themes.entries()) {
     const tokens = transformed(defineTokens(theme), transform);
     const base = i === 0 ? ":root, .light" : `[data-kit-theme="${theme.name}"]`;
@@ -62,8 +62,9 @@ export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform 
     out += `\n/* ── ${theme.name} ── */\n`;
     const primitives = scaleEntries(theme).map(({ name, value }) => `  --${name}: ${transform(value)};`);
     out += block(base, "light", [...primitives, ...tokens.map((t) => declaration(t, t.light, "light"))]);
-    // Every colour is restated in dark mode (explicit parity); other tokens only when they differ.
-    const darkTokens = tokens.filter((t) => t.dark !== undefined && (t.type === "color" || t.dark !== t.light));
+    // Every colour and shadow is restated in dark mode, so an app's theme file also wins over the Kit's own `.dark`
+    // in a nested dark region; other tokens only when they differ.
+    const darkTokens = tokens.filter((t) => t.dark !== undefined && (t.type === "color" || t.type === "shadow" || t.dark !== t.light));
     out += block(dark, "dark", darkTokens.map((t) => declaration(t, t.dark!, "dark")));
   }
   return out;

@@ -88,3 +88,57 @@ test('it is only ready once the asked previews are on screen, and an empty choic
   await page.reload();
   await expect(page.getByText('Choose a component to see it in this theme.')).toBeVisible();
 });
+
+const values = (page: Page, group: string) => page.getByRole('complementary',{name:'Theme values'}).getByRole('group',{name:new RegExp(`^${group}`)});
+const openValues = (page: Page, group: string) => page.getByRole('complementary',{name:'Theme values'}).getByRole('button',{name:new RegExp(`^${group}`)}).click();
+const setFor = (page: Page, mode: string) => page.getByRole('radiogroup',{name:'Set shadows, lines and parts for'}).getByRole('radio',{name:mode}).click();
+
+test('the mode control decides which mode a value changes, and always shows that mode', async ({page}) => {
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto('/playground?show=chat-thread&border.strong=0.6');
+  await ready(page);
+  await openValues(page,'Lines');
+  const strong = values(page,'Lines').getByRole('slider',{name:/Strong/});
+  await expect(page.locator('[data-look=theme-dark]')).toHaveCount(0);
+  await setFor(page,'Dark');
+  await expect(page.locator('[data-look=theme-dark]')).toBeVisible();
+  await expect(strong).toHaveAccessibleName('Strong, dark mode 0.6');
+  await strong.press('ArrowRight');
+  await expect(page).toHaveURL(/border\.strong=0\.6&border\.strong\.dark=0\.7&mode=both$/);
+  await expect(page.locator('.code-block')).toContainText('border: { strong: { light: 0.6, dark: 0.7 } }');
+  await setFor(page,'Both modes');
+  await expect(strong).toHaveAccessibleName('Strong 0.6 light, 0.7 dark');
+  await strong.press('ArrowRight');
+  await expect(strong).toHaveAccessibleName('Strong 0.7');
+  await expect(page).toHaveURL(/border\.strong=0\.7&mode=both$/);
+  // Going back to one mode on screen takes the control along, so a change never lands out of sight.
+  await setFor(page,'Dark');
+  await page.getByRole('radiogroup',{name:'Mode',exact:true}).getByRole('radio',{name:'Light'}).click();
+  await expect(strong).toHaveAccessibleName('Strong, light mode 0.7');
+});
+
+test('conversation and sidebar values reach the preview, per mode', async ({page}) => {
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto('/playground?show=chat-thread,sidebar&mode=both&chat.incoming.light=sunken');
+  await ready(page);
+  const incoming = (variant: string) => page.locator(`[data-look=${variant}] [data-slot=chat-bubble]`).first().evaluate(bubble => getComputedStyle(bubble).backgroundColor);
+  expect(await incoming('theme-light')).not.toBe(await incoming('kit-light'));
+  expect(await incoming('theme-dark')).toBe(await incoming('kit-dark'));
+
+  // Different values leave the list empty, so the light value can be chosen for both.
+  await openValues(page,'Messages');
+  const received = values(page,'Messages').getByRole('button',{name:/Received/});
+  await expect(received).toHaveAccessibleName(/sunken light, raised dark/);
+  // By keyboard: a click may scroll the page first, and that closes the list.
+  await received.press('Enter');
+  await page.getByRole('option',{name:'Sunken'}).press('Enter');
+  await expect(page).toHaveURL(/chat\.incoming=sunken&mode=both$/);
+  await expect.poll(async () => await incoming('theme-dark') === await incoming('kit-dark')).toBe(false);
+
+  const marker = (variant: string) => page.locator(`[data-look=${variant}]`).getByRole('link',{name:'Home'}).evaluate(item => getComputedStyle(item).getPropertyValue('--sidebar-marker').trim());
+  await openValues(page,'Sidebar');
+  await values(page,'Sidebar').getByRole('slider',{name:/marker/}).press('End');
+  await expect.poll(() => marker('theme-light')).not.toBe(await marker('kit-light'));
+  await expect(page).toHaveURL(/sidebar\.marker=6/);
+  await expect(page.getByRole('button',{name:'Sidebar 1 changed'})).toBeVisible();
+});

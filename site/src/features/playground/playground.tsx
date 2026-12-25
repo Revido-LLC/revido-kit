@@ -1,12 +1,12 @@
 'use client';
 
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import {Button, Callout, ColorPicker, MessageCopyButton, MultiComboBox, SegmentedControl, Select, SelectItem, Slider, Switch} from '@revido/kit';
+import {Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, Callout, ColorPicker, FieldLabel, MessageCopyButton, MultiComboBox, SegmentedControl, Select, SelectItem, Slider, Switch} from '@revido/kit';
 import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
 import {CodeBlock} from '../catalog/code-block';
 import {
-  DEFAULT_STATE, PILL, STARTING_POINTS, VALUE_GROUPS, differs, isChoice, parsePlayground, serializePlayground,
-  themeCode, themeFromLook, valueOf, withValue, type ChoiceValue, type Look, type ModeView, type NumberValue, type PlaygroundState, type Scope,
+  DEFAULT_STATE, PILL, STARTING_POINTS, VALUE_GROUPS, differs, isChanged, isChoice, parsePlayground, serializePlayground,
+  themeCode, themeFromLook, valueOf, withValue, type ChoiceValue, type Look, type ModeView, type NumberValue, type PlaygroundState, type Scope, type ThemeValue,
 } from './model';
 import {Specimen, previewKey, type Settle, type Variant} from './specimen';
 
@@ -20,15 +20,21 @@ const KIT = {light: createKitThemeSnapshot(undefined, 'light'), dark: createKitT
 
 interface ControlProps<T> {value: T; look: Look; scope: Scope; onChange: (look: Look) => void}
 
+/** The name of a value with the mode a change applies to, and what it is now when the control cannot show that. */
+function ValueLabel({value, scope, shown}: {value: ThemeValue; scope: Scope; shown?: string}) {
+  return <>{value.label}{value.perMode && scope !== 'both' && `, ${scope} mode`}{shown && <> <span className="font-normal text-foreground-tertiary tabular-nums">{shown}</span></>}</>;
+}
+const perMode = (look: Look, path: string) => `${valueOf(look, path, 'light')} light, ${valueOf(look, path, 'dark')} dark`;
+
 /** A slider in the unit of the value; the last step of a corner that can be a pill is the pill. */
 function ValueSlider({value, look, scope, onChange}: ControlProps<NumberValue>) {
   const at = value.perMode ? scope : 'both';
   const current = Number(valueOf(look, value.path, at));
   const end = value.pill ? value.max + value.step : value.max;
   const shown = value.pill && current >= PILL ? 'pill'
-    : at === 'both' && differs(look, value.path) ? `${current} light, ${valueOf(look, value.path, 'dark')} dark` : String(current);
+    : at === 'both' && differs(look, value.path) ? perMode(look, value.path) : String(current);
   return <Slider
-    label={<>{value.label} <span className="font-normal text-foreground-tertiary tabular-nums">{shown}</span></>}
+    label={<ValueLabel value={value} scope={scope} shown={shown} />}
     min={value.min} max={end} step={value.step} value={Math.min(current, end)}
     onChange={next => {
       const number = Math.round(Number(next) * 10) / 10;
@@ -41,14 +47,16 @@ function ValueSlider({value, look, scope, onChange}: ControlProps<NumberValue>) 
 function ValueChoice({value, look, scope, onChange}: ControlProps<ChoiceValue>) {
   const at = value.perMode ? scope : 'both';
   const current = String(valueOf(look, value.path, at));
-  const label = at === 'both' && differs(look, value.path) ? `${value.label} (dark: ${valueOf(look, value.path, 'dark')})` : value.label;
+  // Two different values leave the list empty, so choosing either of them sets both modes.
+  const mixed = at === 'both' && differs(look, value.path);
+  const label = <ValueLabel value={value} scope={scope} shown={mixed ? perMode(look, value.path) : undefined} />;
   const choose = (next: string) => onChange(withValue(look, value.path, next, at));
-  if (value.options.join('').length > 26) return <Select label={label} size="sm" value={current} onChange={next => { if (next !== null) choose(String(next)); }}>
+  if (value.options.join('').length > 26) return <Select label={label} size="sm" placeholder="Differs per mode" selectedKey={mixed ? null : current} onSelectionChange={next => { if (next !== null) choose(String(next)); }}>
     {value.options.map(option => <SelectItem key={option} id={option}>{optionLabel(option)}</SelectItem>)}
   </Select>;
   return <div className="flex min-w-0 flex-col gap-1.5">
-    <span className="text-xs font-medium">{label}</span>
-    <SegmentedControl aria-label={label} size="sm" value={current} onChange={choose} options={value.options.map(option => ({value: option, label: optionLabel(option)}))} />
+    <FieldLabel elementType="span">{label}</FieldLabel>
+    <SegmentedControl aria-label={value.label} size="sm" value={current} onChange={choose} options={value.options.map(option => ({value: option, label: optionLabel(option)}))} />
   </div>;
 }
 
@@ -130,37 +138,46 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
     {!bare && <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
       <MultiComboBox label="Components and screens" placeholder="Add a component" items={entries.map(entry => ({id: entry.slug, label: entry.name}))} selectedKeys={[...state.show]} onSelectionChange={show => patch({show})} />
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <SegmentedControl aria-label="Mode" size="sm" value={mode} onChange={next => patch({mode: next as ModeView})} options={[...MODES]} />
+        <SegmentedControl aria-label="Mode" size="sm" value={mode} onChange={next => {
+          patch({mode: next as ModeView});
+          // What you see is what you change.
+          if (scope !== 'both' && next !== 'both') setScope(next as Scope);
+        }} options={[...MODES]} />
         <Switch isSelected={compare} onChange={next => patch({compare: next})}>Beside the Kit default</Switch>
         <Switch isSelected={state.examples} onChange={next => patch({examples: next})}>Every example</Switch>
         <CopyLink search={search} />
       </div>
     </div>}
-    {!bare && <aside aria-label="Theme values" className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-24 lg:col-start-1 lg:row-span-2 lg:row-start-1 playground-values lg:overflow-y-auto lg:px-2 lg:pb-4 scrollbar-subtle">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Start from">
+    {!bare && <aside aria-label="Theme values" className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-24 lg:col-start-1 lg:row-span-2 lg:row-start-1 playground-values lg:overflow-y-auto lg:pb-4 scrollbar-subtle">
+      <div className="flex flex-wrap gap-2 lg:px-3" role="group" aria-label="Start from">
         <Button size="sm" variant="outline" aria-pressed={Object.keys(look).length === 0} onPress={() => setLook({})}>Kit default</Button>
         {STARTING_POINTS.map(point => <Button key={point.label} size="sm" variant="outline" aria-pressed={serializePlayground({...DEFAULT_STATE, look: point.look}) === serializePlayground({...DEFAULT_STATE, look})} onPress={() => setLook(point.look)}>{point.label}</Button>)}
         <Button size="sm" variant="ghost" className="lg:hidden" aria-expanded={tuning} aria-controls="theme-values" onPress={() => setTuning(!tuning)}>{tuning ? 'Hide values' : 'Every value'}</Button>
       </div>
-      <div id="theme-values" className={`${tuning ? 'flex' : 'hidden'} min-w-0 flex-col gap-6 px-2 lg:flex lg:px-0`}>
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <span className="text-xs font-medium">Set shadows, lines and parts for</span>
+      <div id="theme-values" className={`${tuning ? 'flex' : 'hidden'} min-w-0 flex-col gap-4 lg:flex`}>
+        <div className="flex min-w-0 flex-col gap-1.5 px-3">
+          <FieldLabel elementType="span">Set shadows, lines and parts for</FieldLabel>
           <SegmentedControl aria-label="Set shadows, lines and parts for" size="sm" value={scope} options={[...SCOPES]} onChange={next => {
             setScope(next as Scope);
             // A change to a mode that is not on screen would look like nothing happened.
             if (next !== 'both' && next !== mode && mode !== 'both') patch({mode: 'both'});
           }} />
         </div>
-        {VALUE_GROUPS.map(group => <div key={group.label} role="group" aria-label={group.label} className="flex flex-col gap-3">
-          <div><h2 className="text-sm font-semibold">{group.label}</h2>{group.hint && <p className="text-xs text-foreground-tertiary">{group.hint}</p>}</div>
-          {group.values.map(value => isChoice(value)
-            ? <ValueChoice key={value.path} value={value} look={look} scope={scope} onChange={setLook} />
-            : <ValueSlider key={value.path} value={value} look={look} scope={scope} onChange={setLook} />)}
-        </div>)}
-        <div role="group" aria-label="Color" className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold">Color</h2>
-          <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium">Brand color</span><ColorPicker aria-label="Brand color" size="sm" value={String(look['colors.brand'] ?? BRAND)} onChange={hex => setLook(withValue(look, 'colors.brand', hex === BRAND ? undefined : hex))} presets={[BRAND, '#136F53', '#AA4825', '#5749CC']} /></div>
-        </div>
+        <Accordion type="multiple" variant="flush" density="compact" defaultExpandedKeys={[VALUE_GROUPS[0]!.label]}>
+          {VALUE_GROUPS.map(group => {
+            const changed = group.values.filter(value => isChanged(look, value.path)).length;
+            return <AccordionItem key={group.label} id={group.label}>
+              <AccordionTrigger>{group.label}{changed > 0 && <span className="font-normal text-foreground-tertiary"> {changed} changed</span>}</AccordionTrigger>
+              <AccordionContent><div className="flex flex-col gap-3">
+                {group.hint && <p className="text-xs text-foreground-tertiary">{group.hint}</p>}
+                {group.values.map(value => isChoice(value)
+                  ? <ValueChoice key={value.path} value={value} look={look} scope={scope} onChange={setLook} />
+                  : <ValueSlider key={value.path} value={value} look={look} scope={scope} onChange={setLook} />)}
+              </div></AccordionContent>
+            </AccordionItem>;
+          })}
+        </Accordion>
+        <div className="flex items-center justify-between gap-2 px-3"><FieldLabel elementType="span">Brand color</FieldLabel><ColorPicker aria-label="Brand color" size="sm" value={String(look['colors.brand'] ?? BRAND)} onChange={hex => setLook(withValue(look, 'colors.brand', hex === BRAND ? undefined : hex))} presets={[BRAND, '#136F53', '#AA4825', '#5749CC']} /></div>
       </div>
     </aside>}
     <div className="flex min-w-0 flex-col gap-8 lg:col-start-2">

@@ -95,19 +95,19 @@ const setFor = (page: Page, mode: string) => page.getByRole('radiogroup',{name:'
 
 test('the mode control decides which mode a value changes, and always shows that mode', async ({page}) => {
   await page.setViewportSize({width:1280,height:900});
-  await page.goto('/playground?show=chat-thread&border.strong=0.6');
+  await page.goto('/playground?show=chat-thread&border.strong.light=0.6');
   await ready(page);
   await openValues(page,'Lines');
   const strong = values(page,'Lines').getByRole('slider',{name:/Strong/});
   await expect(page.locator('[data-look=theme-dark]')).toHaveCount(0);
   await setFor(page,'Dark');
   await expect(page.locator('[data-look=theme-dark]')).toBeVisible();
-  await expect(strong).toHaveAccessibleName('Strong, dark mode 0.6');
-  await strong.press('ArrowRight');
-  await expect(page).toHaveURL(/border\.strong=0\.6&border\.strong\.dark=0\.7&mode=both$/);
-  await expect(page.locator('.code-block')).toContainText('border: { strong: { light: 0.6, dark: 0.7 } }');
+  await expect(strong).toHaveAccessibleName('Strong, dark mode 1');
+  await strong.press('ArrowLeft');
+  await expect(page).toHaveURL(/border\.strong\.light=0\.6&border\.strong\.dark=0\.9&mode=both$/);
+  await expect(page.locator('.code-block')).toContainText('border: { strong: { light: 0.6, dark: 0.9 } }');
   await setFor(page,'Both modes');
-  await expect(strong).toHaveAccessibleName('Strong 0.6 light, 0.7 dark');
+  await expect(strong).toHaveAccessibleName('Strong 0.6 light, 0.9 dark');
   await strong.press('ArrowRight');
   await expect(strong).toHaveAccessibleName('Strong 0.7');
   await expect(page).toHaveURL(/border\.strong=0\.7&mode=both$/);
@@ -119,7 +119,7 @@ test('the mode control decides which mode a value changes, and always shows that
 
 test('conversation and sidebar values reach the preview, per mode', async ({page}) => {
   await page.setViewportSize({width:1280,height:900});
-  await page.goto('/playground?show=chat-thread,sidebar&mode=both&chat.incoming.light=sunken');
+  await page.goto('/playground?show=chat-thread,sidebar&mode=both&chat.incoming.light=brand');
   await ready(page);
   const incoming = (variant: string) => page.locator(`[data-look=${variant}] [data-slot=chat-bubble]`).first().evaluate(bubble => getComputedStyle(bubble).backgroundColor);
   expect(await incoming('theme-light')).not.toBe(await incoming('kit-light'));
@@ -128,11 +128,11 @@ test('conversation and sidebar values reach the preview, per mode', async ({page
   // Different values leave the list empty, so the light value can be chosen for both.
   await openValues(page,'Messages');
   const received = values(page,'Messages').getByRole('button',{name:/Received/});
-  await expect(received).toHaveAccessibleName(/sunken light, raised dark/);
+  await expect(received).toHaveAccessibleName(/brand light, raised dark/);
   // By keyboard: a click may scroll the page first, and that closes the list.
   await received.press('Enter');
-  await page.getByRole('option',{name:'Sunken'}).press('Enter');
-  await expect(page).toHaveURL(/chat\.incoming=sunken&mode=both$/);
+  await page.getByRole('option',{name:'Brand',exact:true}).press('Enter');
+  await expect(page).toHaveURL(/chat\.incoming=brand&mode=both$/);
   await expect.poll(async () => await incoming('theme-dark') === await incoming('kit-dark')).toBe(false);
 
   const marker = (variant: string) => page.locator(`[data-look=${variant}] [data-slot=sidebar-indicator]`).evaluate(item => getComputedStyle(item,'::before').width);
@@ -142,4 +142,41 @@ test('conversation and sidebar values reach the preview, per mode', async ({page
   expect(await marker('kit-light')).toBe('0px');
   await expect(page).toHaveURL(/sidebar\.marker=6/);
   await expect(page.getByRole('button',{name:'Sidebar 1 changed'})).toBeVisible();
+});
+
+test('a screen fills the window in one theme, without the page around it', async ({page}) => {
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto('/playground?show=inbox,button&screen=1&frame.inset=8&mode=dark');
+  await ready(page);
+  await expect(page.locator('[data-specimen]')).toHaveCount(1);
+  await expect(page.getByRole('heading',{level:1})).toHaveCount(0);
+  await expect(page.getByRole('complementary',{name:'Theme values'})).toHaveCount(0);
+  expect(await page.locator('[data-slot=app-frame]').boundingBox()).toEqual({x:0,y:0,width:1280,height:800});
+  expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([1280,800]);
+});
+
+test('Raised sheet fills in values that reach the app frame', async ({page}) => {
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto('/playground?show=inbox&compare=0');
+  await ready(page);
+  const sheet = page.getByRole('button',{name:'Raised sheet'});
+  await sheet.click();
+  await expect(sheet).toHaveAttribute('aria-pressed','true');
+  await expect(page).toHaveURL(/frame\.inset=8/);
+  await expect(page.locator('.code-block')).toContainText('frame: { inset: 8 }');
+  await expect.poll(() => page.locator('[data-look=theme-light] [data-slot=app-frame-content]').evaluate(content => getComputedStyle(content.parentElement!).paddingTop)).toBe('8px');
+});
+
+test('category colors are one text field', async ({page}) => {
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto('/playground?show=badge');
+  await ready(page);
+  await openValues(page,'More colors');
+  const field = values(page,'More colors').getByRole('textbox',{name:/categor/i});
+  await field.fill('#7c3aed, #0d94');
+  // Half a color is not a change yet.
+  await expect(page).toHaveURL(/show=badge$/);
+  await field.fill('#7c3aed, #0d9488');
+  await expect(page).toHaveURL(/colors\.categories=7C3AED,0D9488$/);
+  await expect(page.locator('.code-block')).toContainText('categories: ["#7C3AED", "#0D9488"]');
 });

@@ -33,6 +33,19 @@
   }
 }
 
+/*
+ * What covers a fixed layer on a phone: the notch, the home bar and the on-screen keyboard. React Aria writes
+ * --visual-viewport-height on every modal overlay; the keyboard makes it smaller, while the screen keeps its height.
+ * The home bar lies under an open keyboard, so --safe-bottom is 0 then. All of them are 0 on a desktop.
+ */
+@utility screen-insets {
+  --keyboard: max(0px, 100dvh - var(--visual-viewport-height, 100dvh));
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-bottom: max(0px, env(safe-area-inset-bottom, 0px) - var(--keyboard));
+}
+
 @utility scroll-fade-x {
   /* Without scroll timelines the animation would jump to its last frame (left fade only). */
   @supports (animation-timeline: scroll()) {
@@ -197,9 +210,6 @@
   color: oklch(1 0 0);
 }
 
-@utility chat-composer-safe-area {
-  padding-block-end: max(0.75rem, env(safe-area-inset-bottom));
-}
 
 @layer components {
   /* Selection and focus. Set on the message, outside the bubble's own colours. */

@@ -147,7 +147,8 @@ export function ImageViewer({
           isDismissable
           data-slot="image-viewer-overlay"
           className={cn(
-            "pointer-events-auto fixed inset-0 z-modal flex items-center justify-center overflow-y-auto bg-overlay p-4",
+            "pointer-events-auto fixed inset-0 z-modal flex items-center justify-center overflow-y-auto overscroll-contain bg-overlay px-4",
+            "screen-insets pt-[max(1rem,var(--safe-top))] pb-[max(1rem,var(--safe-bottom))]",
             // Same motion as Dialog; a closing viewer lets every click through.
             "transition-opacity duration-(--duration-base) ease-standard entering:opacity-0 motion-reduce:transition-none",
             "exiting:pointer-events-none exiting:opacity-0 exiting:duration-(--duration-fast)",

@@ -218,11 +218,12 @@ export function Dialog({
       shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
       data-slot="dialog-overlay"
       className={cn(
-        "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto bg-overlay p-4",
+        "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto overscroll-contain bg-overlay px-4",
         // Every modal root (Dialog, Sheet overlay, Peek, non-modal Sheet panel) shares the modal layer, so the one
         // opened later — later in the DOM — paints on top: a dialog opened from a drawer always covers that drawer.
         "z-modal",
-        placement === "top" ? "items-start pt-[15vh]" : "items-center",
+        "screen-insets pb-[calc(var(--keyboard)+max(1rem,var(--safe-bottom)))]",
+        placement === "top" ? "items-start pt-[15vh]" : "items-center pt-[max(1rem,var(--safe-top))]",
         // Transitions, never keyframes keyed on the entering state: React Aria keeps a closing overlay mounted until
         // what runs at close has finished, and a cancelled keyframe animation never does. A closing dialog lets
         // every click through, on each layer that takes them back with `pointer-events-auto`.
@@ -311,7 +312,7 @@ export function DialogBody({ className, ...props }: HTMLAttributes<HTMLDivElemen
   return (
     <div
       data-slot="dialog-body"
-      className={cn("flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-5 pb-3", className)}
+      className={cn("flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 pb-3", className)}
       {...props}
     />
   );

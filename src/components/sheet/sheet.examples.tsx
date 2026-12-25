@@ -98,7 +98,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Decision phone sheet",
-      description: "The bottom sheet stops at 95vh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.",
+      description: "The bottom sheet stops at 95dvh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.",
       render: () => (
         <DialogTrigger>
           <Button>Open decision</Button>
@@ -109,7 +109,7 @@ export const { meta, examples } = defineExamples(
           </Sheet>
         </DialogTrigger>
       ),
-      code: '<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label="Decide">…</SheetFooter>\n</Sheet>',
+      code: '<Sheet side="bottom" maxHeight="95dvh" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label="Decide">…</SheetFooter>\n</Sheet>',
     },
     {
       name: "Form drawer",

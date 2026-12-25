@@ -7,7 +7,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Menu, MenuTrigger } from "../menu/menu";
 
-/** CSS variable the open bar writes on the document root: its current height. */
+/** CSS variable the open bar writes on the document root: the height it covers, with the room around it. */
 export const BULK_ACTION_BAR_HEIGHT_VAR = "--bulk-action-bar-height";
 
 /** How long the bar stays mounted while it leaves: `--duration-base`. */
@@ -69,7 +69,7 @@ export function BulkActionBar({ ref, count, onClear, actions, overflowActions, i
     const node = innerRef.current;
     if (!mounted || !open || !node) return;
     const root = document.documentElement;
-    const publish = () => root.style.setProperty(BULK_ACTION_BAR_HEIGHT_VAR, `${node.offsetHeight}px`);
+    const publish = () => root.style.setProperty(BULK_ACTION_BAR_HEIGHT_VAR, `${node.parentElement!.offsetHeight}px`);
     publish();
     const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(publish);
     observer?.observe(node);
@@ -86,7 +86,7 @@ export function BulkActionBar({ ref, count, onClear, actions, overflowActions, i
     <div
       ref={ref}
       data-slot="bulk-action-bar-layer"
-      className={cn("pointer-events-none fixed inset-x-0 bottom-0 z-sticky-header flex justify-center p-3", className)}
+      className={cn("screen-insets pointer-events-none fixed inset-x-0 bottom-0 z-sticky-header flex justify-center p-3 pb-[max(0.75rem,var(--safe-bottom))]", className)}
     >
       <div
         ref={innerRef}

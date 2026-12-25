@@ -53,16 +53,17 @@ function PresentOverlay(props: ComponentProps<typeof MotionModalOverlay>) {
 
 // Side sheets float: inset from the viewport edges (--drawer-inset) with dialog corners, border and shadow, at every
 // width. `overflow-clip` keeps the rounded corners clean without making the panel a scroll container.
+const FLOATING = "top-[max(var(--drawer-inset),var(--safe-top))] bottom-[calc(var(--keyboard)+max(var(--drawer-inset),var(--safe-bottom)))]";
 const SIDES = {
   right:
   // direction-exception: sheet side names describe physical screen edges
-  "inset-y-(--drawer-inset) right-(--drawer-inset) overflow-clip rounded-dialog border",
+  `${FLOATING} right-[max(var(--drawer-inset),var(--safe-right))] overflow-clip rounded-dialog border`,
   left:
   // direction-exception: sheet side names describe physical screen edges
-  "inset-y-(--drawer-inset) left-(--drawer-inset) overflow-clip rounded-dialog border",
+  `${FLOATING} left-[max(var(--drawer-inset),var(--safe-left))] overflow-clip rounded-dialog border`,
   bottom:
   // position-exception: the fill below the edge shows when the sheet is pulled up past its place
-  "inset-x-0 bottom-0 w-full rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-(--size-step-10) after:bg-inherit",
+  "inset-x-0 bottom-(--keyboard) w-full pb-(--safe-bottom) rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-(--size-step-10) after:bg-inherit",
 } as const;
 
 const WIDTHS = {
@@ -111,7 +112,7 @@ export interface SheetProps {
   initialFocusRef?: RefObject<HTMLElement | null>;
   /** Element to restore focus to when the surface closes (e.g., if the trigger unmounted). */
   finalFocusRef?: RefObject<HTMLElement | null>;
-  /** Maximum height of a bottom sheet. Defaults to `95vh`. */
+  /** Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off. */
   maxHeight?: CSSProperties["maxHeight"];
   /** Called when a bottom sheet is dragged or flicked down by its grabber. Return `false` to keep it open; it then slides back. */
   onRequestClose?: () => boolean | void;
@@ -144,7 +145,7 @@ export function Sheet({
   onOpenChange,
   initialFocusRef,
   finalFocusRef,
-  maxHeight = "95vh",
+  maxHeight = "95dvh",
   onRequestClose,
   className,
   "aria-label": ariaLabel,
@@ -161,12 +162,12 @@ export function Sheet({
   // popover sets `body { pointer-events: none }` — otherwise chrome clicks fall
   // through and React Aria dismisses the whole sheet.
   const panelClass = cn(
-    `pointer-events-auto fixed flex flex-col border-border ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
+    `screen-insets pointer-events-auto fixed flex flex-col border-border ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
     SIDES[side],
     side !== "bottom" && WIDTHS[size],
     className,
   );
-  const panelStyle = side === "bottom" ? { maxHeight } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
+  const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top)))` } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
   const content = (
     <DialogDescriptionProvider value={value}>
       <AriaDialog
@@ -357,7 +358,7 @@ export const SheetDescription = DialogDescription;
 export const SheetBody = DialogBody;
 /** Action row pinned to the bottom. Same as `DialogFooter`, with a top border. */
 export function SheetFooter({ className, role, "aria-label": ariaLabel, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <DialogFooter data-slot="sheet-footer" role={role ?? (ariaLabel ? "region" : undefined)} aria-label={ariaLabel} className={cn("shrink-0 border-t border-border-subtle pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]", className)} {...props} />;
+  return <DialogFooter data-slot="sheet-footer" role={role ?? (ariaLabel ? "region" : undefined)} aria-label={ariaLabel} className={cn("shrink-0 border-t border-border-subtle pt-3 pb-3", className)} {...props} />;
 }
 /** Closes the sheet. Same as `DialogClose`. */
 export const SheetClose = DialogClose;

@@ -45,12 +45,12 @@ function Example(props: { modal?: boolean; side?: "left" | "right" | "bottom" })
 }
 
 describe("Sheet", () => {
-  it("shows a bottom grabber, uses 95vh by default, and lets a consumer veto swipe close", async () => {
+  it("shows a bottom grabber, uses 95dvh by default, and lets a consumer veto swipe close", async () => {
     const onRequestClose = vi.fn(() => false);
     const onOpenChange = vi.fn();
     render(<Motion><Sheet side="bottom" isOpen onOpenChange={onOpenChange} onRequestClose={onRequestClose} aria-label="Decision"><SheetBody>Decision body</SheetBody></Sheet></Motion>);
     const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
-    expect(panel.style.maxHeight).toBe("95vh");
+    expect(panel.style.maxHeight).toContain("95dvh");
     const grabber = document.querySelector('[data-slot="sheet-grabber"]')!;
     expect(grabber).toHaveClass("cursor-grab", "active:cursor-grabbing");
     expect(grabber.firstElementChild).toHaveClass("hover:bg-border-strong", "active:bg-foreground-tertiary", "transition-colors", "duration-(--duration-fast)");
@@ -99,7 +99,9 @@ describe("Sheet", () => {
     const footer = document.querySelector('[data-slot="sheet-footer"]')!;
     expect(body).toHaveClass("overflow-y-auto");
     expect(body.contains(footer)).toBe(false);
-    expect(footer).toHaveClass("shrink-0", "pb-[calc(0.75rem+env(safe-area-inset-bottom))]");
+    expect(footer).toHaveClass("shrink-0")
+    // The panel owns the room for the home bar, so a sheet without a footer has it too.
+    expect(document.querySelector('[data-slot="sheet-panel"]')).toHaveClass("pb-(--safe-bottom)");
   });
   it.each([["left", "border"], ["right", "border"], ["bottom", "border-t"]] as const)("uses the shared border and drawer layer on the %s side", (side, border) => {
     render(<Example side={side} />);

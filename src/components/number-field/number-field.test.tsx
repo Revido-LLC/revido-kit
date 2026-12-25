@@ -304,6 +304,21 @@ describe("NumberField reading and stepping", () => {
     }
   });
 
+  it("forgets a replacement once it is done", () => {
+    // The app keeps 250.5, so the field shows it again after the replacement was accepted.
+    const onChange = show({ value: 250.5 });
+    const input = field() as HTMLInputElement;
+    input.setSelectionRange(0, input.value.length);
+    fireEvent(input, new InputEvent("beforeinput", { bubbles: true, cancelable: true, inputType: "insertText", data: "1,250.5" }));
+    fireEvent.input(input, { target: { value: "1,250.5" }, inputType: "insertText", data: "1,250.5" });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(input).toHaveValue("250.5");
+    fireEvent.input(input, { target: { value: "1,250.5" }, inputType: "insertText", data: "1," });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
   it("reads a pasted unit once, and keeps the number when the paste is unclear", () => {
     const onChange = show({ formatOptions: { style: "unit", unit: "meter" }, defaultValue: 7 });
     const paste = (text: string) => { field().select(); fireEvent.paste(field(), { clipboardData: { getData: () => text } }); };

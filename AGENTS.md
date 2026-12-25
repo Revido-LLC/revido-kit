@@ -49,6 +49,7 @@ is out of date. `docs/automation.md` describes what is refreshed automatically.
 | `pnpm test` | Vitest: component, token, boundary and guard tests |
 | `pnpm build:package` | Build `dist/` for publishing |
 | `pnpm smoke` | Pack, install in fresh Next.js and Vite apps, browser-check (~3 min) |
+| `pnpm exec playwright test -c e2e/playwright.config.ts` | Browser tests; run `pnpm exec playwright install chromium webkit` once before |
 
 ## Package subpaths
 

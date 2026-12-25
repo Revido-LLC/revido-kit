@@ -2,4 +2,4 @@
 "@revido/kit": patch
 ---
 
-NumberField: an amount that replaces the whole selected amount without a paste, such as a phone keyboard's suggestion, is no longer refused when the two begin or end alike. Replacing `250.5` with `1,250.5` kept `250.5`.
+NumberField: an amount inserted over the selected one without a paste, as some on-screen keyboards and tools do, is no longer refused when the two begin or end alike. Inserting `1,250.5` over the whole of `250.5` kept `250.5`. Pasting over it already worked.

@@ -19,7 +19,7 @@ for (const { before, text } of replacements) {
     await field.press("ControlOrMeta+v");
     await expect(field).toHaveValue(text);
 
-    // A phone keyboard's suggestion or dictation replaces the selection without a paste event.
+    // Some on-screen keyboards and tools replace the selection without a paste event.
     await field.fill(before);
     await field.press("ControlOrMeta+a");
     await page.keyboard.insertText(text);

@@ -284,5 +284,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `event.leading.icon` — Function/render prop requires application code; it is not a literal or binding.
+- `event.leading.icon` — Function or render prop; needs app code.
 - `now` — Date is a runtime object, not a JSON object.

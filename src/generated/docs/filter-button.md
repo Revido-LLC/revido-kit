@@ -387,11 +387,11 @@ Usage fragment · Supply the application values shown below.
             "description": "Remote results come in pages."
           },
           "renderValueControl": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
           },
           "formatValue": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Label for a value that isn't one of `options` (free values, remote ids)."
           },
           "defaultValues": {
@@ -527,9 +527,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `fields[].onSearchChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `fields[].pagination.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
-- `fields[].pagination.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
-- `fields[].renderValueControl` — Function/render prop requires application code; it is not a literal or binding.
-- `fields[].formatValue` — Function/render prop requires application code; it is not a literal or binding.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].onSearchChange` — Event handler; use component events/actions with an app binding.
+- `fields[].pagination.onNext` — Event handler; use component events/actions with an app binding.
+- `fields[].pagination.onPrevious` — Event handler; use component events/actions with an app binding.
+- `fields[].renderValueControl` — Function or render prop; needs app code.
+- `fields[].formatValue` — Function or render prop; needs app code.
+- `onChange` — Event handler; use component events/actions with an app binding.

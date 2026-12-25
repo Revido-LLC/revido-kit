@@ -187,6 +187,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.

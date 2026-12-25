@@ -141,7 +141,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Files in display order. An empty list renders nothing."
     },
     "openLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Accessible open name for each item."
     },
     "variant": {
@@ -158,11 +158,11 @@ Usage fragment · Supply the application values shown below.
       "description": "Maximum visible cards before the count chip. Chip lists show all items."
     },
     "moreLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Remaining-count chip."
     },
     "typeLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "File kind for cards."
     },
     "children": {
@@ -270,11 +270,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `onRemove` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
-- `openLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `moreLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `typeLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `onRemove` — Event handler; use component events/actions with an app binding.
+- `onRetry` — Event handler; use component events/actions with an app binding.
+- `onOpen` — Event handler; use component events/actions with an app binding.
+- `openLabel` — Function or render prop; needs app code.
+- `moreLabel` — Function or render prop; needs app code.
+- `typeLabel` — Function or render prop; needs app code.
+- `ref` — DOM escape hatch or mounted reference; not settable.

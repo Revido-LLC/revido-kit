@@ -260,7 +260,7 @@
           "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`."
         },
         "errorMessage": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
         },
         "countries": {
@@ -1117,7 +1117,7 @@
           "description": "Files in display order. An empty list renders nothing."
         },
         "openLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Accessible open name for each item."
         },
         "variant": {
@@ -1134,11 +1134,11 @@
           "description": "Maximum visible cards before the count chip. Chip lists show all items."
         },
         "moreLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Remaining-count chip."
         },
         "typeLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "File kind for cards."
         },
         "children": {
@@ -1407,11 +1407,11 @@
           "default": "Next file"
         },
         "positionLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Current position label."
         },
         "sheetLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Sheet tab name for unnamed sheets."
         },
         "sheetsLabel": {
@@ -1847,7 +1847,7 @@
           "default": "vertical"
         },
         "valueFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
         },
         "highlight": {
@@ -2440,7 +2440,7 @@
         "icon": {
           "anyOf": [
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             },
             {
               "type": "null"
@@ -2497,7 +2497,7 @@
               "x-kit": "node"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Header content beside the title: progress, compact chips, or other concise context."
@@ -2532,11 +2532,6 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "Inline contextual feedback: set tone, optional title, and description or children. Place follow-up controls in actions; nest Checklist with items for completion requirements."
     },
     "Card": {
@@ -3772,7 +3767,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -3890,7 +3885,7 @@
           "default": false
         },
         "summary": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Render progress alongside the group title. Containers can also use getChecklistSummary."
         },
         "maxVisible": {
@@ -4344,7 +4339,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -4743,11 +4738,11 @@
           "description": "Series definitions rendered as bars, lines, or both on a shared Y-axis."
         },
         "valueFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Formats axis ticks, tooltip values, and accessible table cells."
         },
         "deltaFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Optional delta formatter shown beside each series value in the category tooltip."
         },
         "highlight": {
@@ -5535,7 +5530,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ]
         }
@@ -5726,7 +5721,7 @@
               "$ref": "#/definitions/shared1"
             },
             {
-              "$ref": "#/definitions/shared2"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Mark above the title."
@@ -5758,7 +5753,7 @@
                     "$ref": "#/definitions/shared1"
                   },
                   {
-                    "$ref": "#/definitions/shared2"
+                    "x-kit-unsupported": "Function or render prop; needs app code."
                   }
                 ],
                 "description": "Leading icon."
@@ -5834,9 +5829,6 @@
             "users",
             "x"
           ]
-        },
-        "shared2": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       },
       "description": "A greeting and optional starter prompts before a conversation has messages."
@@ -6269,7 +6261,7 @@
               }
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name."
@@ -6288,7 +6280,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -6314,11 +6306,6 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized."
     },
     "CurrencyField": {
@@ -6346,7 +6333,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages."
@@ -6983,11 +6970,11 @@
           "description": "Initial column width in pixels."
         },
         "shared2": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Per-record restrictions stay navigable and expose the reason to assistive technology."
         },
         "shared3": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         },
         "shared4": {
           "anyOf": [
@@ -7391,23 +7378,23 @@
           "default": 5
         },
         "getRowLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
         },
         "isRowDisabled": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Disable interactions on auxiliary data rows such as totals and empty placeholders."
         },
         "renderGroupHeader": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Content before a visible row; return null when it continues the previous group. Spans every column."
         },
         "renderRowDetails": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Full-width content after a row; return null while collapsed. Expansion state stays with the owner."
         },
         "rowDataAttributes": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Domain metadata (data-testid, data-person, etc.) for real data rows only."
         },
         "footer": {
@@ -7555,7 +7542,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -7678,7 +7665,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -7830,7 +7817,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "The dialog's parts: header, body and footer."
@@ -8201,7 +8188,7 @@
           "description": "Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."
         },
         "emptyIcon": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
         },
         "defaultExpanded": {
@@ -9035,7 +9022,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "canOpen": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Override the menu's opening rule for this source."
               },
               "renderItem": {
@@ -9045,7 +9032,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "renderPreview": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
               },
               "href": {
@@ -9191,7 +9178,7 @@
           "description": "Comment ranges, with callbacks for selected text and a pressed range."
         },
         "resolveMediaSrc": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Overrides the provider's display resolver without changing saved media identities."
         },
         "extraSlashCommands": {
@@ -9449,7 +9436,7 @@
           }
         },
         "shared3": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         },
         "shared4": {
           "type": "object",
@@ -10358,7 +10345,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "canOpen": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Override the menu's opening rule for this source."
               },
               "renderItem": {
@@ -10368,7 +10355,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "renderPreview": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
               },
               "href": {
@@ -10514,7 +10501,7 @@
           "description": "Comment ranges, with callbacks for selected text and a pressed range."
         },
         "resolveMediaSrc": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Overrides the provider's display resolver without changing saved media identities."
         },
         "extraSlashCommands": {
@@ -10772,7 +10759,7 @@
           }
         },
         "shared3": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         },
         "shared4": {
           "type": "object",
@@ -11400,7 +11387,7 @@
                 "$ref": "#/definitions/shared1"
               },
               "canOpen": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Override the menu's opening rule for this source."
               },
               "renderItem": {
@@ -11410,7 +11397,7 @@
                 "$ref": "#/definitions/shared1"
               },
               "renderPreview": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
               },
               "href": {
@@ -11430,7 +11417,7 @@
           "description": "Sources that find and resolve mentions and linked records."
         },
         "resolveMediaSrc": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
         },
         "children": {
@@ -11444,7 +11431,7 @@
       ],
       "definitions": {
         "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       },
       "description": "Configure reference search, chip rendering and navigation once for an app or project."
@@ -11553,7 +11540,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "canOpen": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Override the menu's opening rule for this source."
               },
               "renderItem": {
@@ -11563,7 +11550,7 @@
                 "$ref": "#/definitions/shared3"
               },
               "renderPreview": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
               },
               "href": {
@@ -11583,7 +11570,7 @@
           "description": "Sources that resolve mentions and linked records."
         },
         "resolveMediaSrc": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
         }
       },
@@ -11630,7 +11617,7 @@
           }
         },
         "shared3": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         },
         "shared4": {
           "type": "object",
@@ -12662,7 +12649,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
@@ -12674,17 +12661,12 @@
               "x-kit": "node"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ]
         }
       },
       "additionalProperties": false,
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "Validation message for a field (12px, destructive)."
     },
     "FieldLabel": {
@@ -13228,11 +13210,11 @@
                 "description": "Remote results come in pages."
               },
               "renderValueControl": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
               },
               "formatValue": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Label for a value that isn't one of `options` (free values, remote ids)."
               },
               "defaultValues": {
@@ -13605,11 +13587,11 @@
                 "description": "Remote results come in pages."
               },
               "renderValueControl": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
               },
               "formatValue": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Label for a value that isn't one of `options` (free values, remote ids)."
               },
               "defaultValues": {
@@ -14005,11 +13987,11 @@
                 "description": "Remote results come in pages."
               },
               "renderValueControl": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
               },
               "formatValue": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "x-kit-unsupported": "Function or render prop; needs app code.",
                 "description": "Label for a value that isn't one of `options` (free values, remote ids)."
               },
               "defaultValues": {
@@ -14144,7 +14126,7 @@
           "default": "vertical"
         },
         "valueFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
         },
         "highlight": {
@@ -14745,7 +14727,7 @@
           "description": "The text. Anything that is not a link or bold is rendered literally."
         },
         "resolveHref": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.\nThe text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept."
         },
         "linkVariant": {
@@ -14781,7 +14763,7 @@
           "default": "neutral"
         },
         "icon": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Replaces the tone's icon."
         },
         "tooltip": {
@@ -15022,7 +15004,7 @@
           "description": "The current selection in the consuming board."
         },
         "setNodeRef": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Optional app drag ref; standard React ref is also supported."
         },
         "isOverlay": {
@@ -15351,7 +15333,7 @@
           "description": "Shows a + button that adds a card to this column."
         },
         "setNodeRef": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Attach the app's droppable ref to the column body."
         },
         "isOver": {
@@ -15455,11 +15437,11 @@
           "description": "The app."
         },
         "navigate": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Client-side navigation for every Kit link and `href` button.\nFramework-agnostic: pass your router's push (Next: use NextKitProvider)."
         },
         "useHref": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Turns router hrefs into real hrefs (e.g. a basePath)."
         },
         "locale": {
@@ -16167,7 +16149,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "The `ListRow`s, or a function that renders one per item."
@@ -16466,7 +16448,7 @@
           "description": "Number inside the pin, such as the order of a stop. It is announced before the label."
         },
         "icon": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Icon inside the pin when there is no number."
         },
         "tone": {
@@ -16845,7 +16827,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ]
         }
@@ -17306,7 +17288,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
@@ -17378,11 +17360,11 @@
           "default": "Attachments"
         },
         "moreAttachmentsLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Label for files beyond the first four. Pass a translation for non-English UIs."
         },
         "attachmentTypeLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "File kind shown on sent cards. Pass a translation for non-English UIs."
         },
         "className": {
@@ -17410,7 +17392,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "The text to copy, or a function returning it (called on press, so an expensive conversion such as Markdown export only runs when used)."
@@ -17488,7 +17470,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Markdown for the whole group, in reading order; record labels are resolved by the application."
@@ -17501,7 +17483,7 @@
                 "type": "string"
               },
               {
-                "$ref": "#/definitions/shared1"
+                "x-kit-unsupported": "Function or render prop; needs app code."
               }
             ]
           },
@@ -17555,11 +17537,6 @@
       "required": [
         "children"
       ],
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "One assistant answer group with a whole-turn Copy action and model label."
     },
     "MessageMark": {
@@ -17601,7 +17578,7 @@
               ]
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Leading glyph. The brand tone uses the Revido assistant glyph; neutral defaults to Sparkles."
@@ -17786,7 +17763,7 @@
           "default": false
         },
         "valueFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Formats every number in the tooltip, legend and accessible text."
         },
         "remainderLabel": {
@@ -17800,7 +17777,7 @@
           "default": "projected"
         },
         "valueOfLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
         },
         "valueText": {
@@ -18013,7 +17990,7 @@
           "default": "ghost"
         },
         "triggerLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Accessible trigger name."
         },
         "selectLabel": {
@@ -18042,11 +18019,11 @@
           "default": "Default"
         },
         "contextLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Formats the context line."
         },
         "priceLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Formats the input/output prices."
         },
         "listLabel": {
@@ -18090,7 +18067,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -18174,7 +18151,7 @@
           "description": "Search text, when the app controls it."
         },
         "loadOptions": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Server search. Stale requests are aborted and ignored, including after unmount."
         },
         "isLoading": {
@@ -18390,7 +18367,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -20142,7 +20119,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
@@ -20184,13 +20161,13 @@
               }
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders."
         },
         "validate": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
         },
         "isRequired": {
@@ -20249,11 +20226,6 @@
           "type": "string"
         }
       },
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164."
     },
     "Popover": {
@@ -20279,7 +20251,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "The popover's content."
@@ -21723,7 +21695,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -21806,7 +21778,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -21971,7 +21943,7 @@
                     "type": "string"
                   },
                   "range": {
-                    "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                    "x-kit-unsupported": "Function or render prop; needs app code.",
                     "description": "Start and end of the range, given today's date."
                   }
                 },
@@ -22580,7 +22552,7 @@
                 "x-kit-unsupported": "Recursive type requires a bounded app schema."
               },
               "render": {
-                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+                "x-kit-unsupported": "Function or render prop; needs app code."
               },
               "event": {
                 "type": "object",
@@ -23720,7 +23692,7 @@
           "description": "The record to show; `null` closes the panel."
         },
         "loadDetail": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Loads the record's detail."
         },
         "returnToWorkspace": {
@@ -24072,11 +24044,11 @@
           "description": "The part of the app that shows records."
         },
         "loadSummaries": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Loads the summaries of the records on screen, in one batch."
         },
         "loadDetail": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Loads the detail of a record when its preview opens."
         },
         "canAskRev": {
@@ -24367,7 +24339,7 @@
           "description": "Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."
         },
         "emptyIcon": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
         },
         "defaultExpanded": {
@@ -24774,7 +24746,7 @@
       "x-kit-aria": true,
       "definitions": {
         "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       },
       "description": "CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run."
@@ -25013,7 +24985,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -25407,7 +25379,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -26357,7 +26329,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "The sheet's parts: header, body and footer."
@@ -27691,7 +27663,7 @@
           "default": "vertical"
         },
         "valueFormat": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Formats axis ticks, totals, tooltips and the accessible table."
         },
         "highlight": {
@@ -27807,7 +27779,7 @@
       ],
       "definitions": {
         "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       },
       "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts."
@@ -28439,7 +28411,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ]
         }
@@ -28849,7 +28821,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ]
         }
@@ -28871,7 +28843,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ]
         },
@@ -28924,7 +28896,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ]
         },
@@ -28994,7 +28966,7 @@
           "description": "No more than this many tags; further ones are ignored."
         },
         "validate": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine."
         },
         "placeholder": {
@@ -29151,7 +29123,7 @@
               "x-kit": "node"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Shown when the field is invalid; defaults to the browser/validator message."
@@ -29255,7 +29227,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
@@ -29264,11 +29236,6 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "definitions": {
-        "shared1": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      },
       "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria."
     },
     "ThreadHeader": {
@@ -29435,7 +29402,7 @@
               "type": "string"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -29706,7 +29673,7 @@
           "default": "Earlier"
         },
         "showMoreLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs."
         },
         "showLessLabel": {
@@ -29975,7 +29942,7 @@
               "x-kit": "node"
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ]
         },
@@ -30290,7 +30257,7 @@
           "description": "The current selection in the consuming board."
         },
         "setNodeRef": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Optional app drag ref; standard React ref is also supported."
         },
         "isOverlay": {
@@ -30675,11 +30642,11 @@
           "default": "Writing the answer"
         },
         "summaryLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Text of the finished summary. `duration` is null when `durationMs` was not given. Pass a translation for non-English UIs."
         },
         "notCompletedLabel": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Text appended to the summary when steps failed. Pass a translation for non-English UIs."
         },
         "children": {

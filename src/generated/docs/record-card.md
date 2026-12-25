@@ -487,7 +487,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onOpen.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpen.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpen` — Event handler; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.

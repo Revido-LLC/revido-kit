@@ -112,7 +112,7 @@ Usage fragment · Supply the application values shown below.
           "$ref": "#/definitions/shared1"
         },
         {
-          "$ref": "#/definitions/shared2"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Mark above the title."
@@ -144,7 +144,7 @@ Usage fragment · Supply the application values shown below.
                 "$ref": "#/definitions/shared1"
               },
               {
-                "$ref": "#/definitions/shared2"
+                "x-kit-unsupported": "Function or render prop; needs app code."
               }
             ],
             "description": "Leading icon."
@@ -220,9 +220,6 @@ Usage fragment · Supply the application values shown below.
         "users",
         "x"
       ]
-    },
-    "shared2": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
     }
   }
 }
@@ -281,7 +278,7 @@ Usage fragment · Supply the application values shown below.
               ]
             },
             {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              "x-kit-unsupported": "Function or render prop; needs app code."
             }
           ],
           "description": "Leading icon."
@@ -302,9 +299,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `icon` — Function/render prop requires application code; it is not a literal or binding.
-- `suggestions[].icon` — Function/render prop requires application code; it is not a literal or binding.
-- `onSuggestion.payload.icon` — Function/render prop requires application code; it is not a literal or binding.
-- `onSuggestion` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `icon` — Function or render prop; needs app code.
+- `suggestions[].icon` — Function or render prop; needs app code.
+- `onSuggestion.payload.icon` — Function or render prop; needs app code.
+- `onSuggestion` — Event handler; use component events/actions with an app binding.

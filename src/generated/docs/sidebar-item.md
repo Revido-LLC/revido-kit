@@ -196,8 +196,8 @@ const [active, setActive] = useState("home");
 
 ## Candidates
 
-- `sidebar-item/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
+- `sidebar-item/row-states` — Pinned and disabled rows.
 
 ## Unsupported props
 
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPress` — Event handler; use component events/actions with an app binding.

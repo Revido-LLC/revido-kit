@@ -27,9 +27,9 @@ Consecutive bubbles, with an incoming avatar/name or outgoing origin once. Syste
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `direction` (required) | `"in" \| "out"` |  | Incoming or outgoing alignment for chat message group; set it from the message author. |
-| `sender` (required) | `string` |  | Sender name shown by chat message group; provide it when a message needs attribution. |
-| `avatarSrc` | `string` |  | Sender avatar URL in chat message group; provide it when a sender image is available. |
+| `direction` (required) | `"in" \| "out"` |  | Received (`in`) or sent (`out`). |
+| `sender` (required) | `string` |  | Sender name above received messages. |
+| `avatarSrc` | `string` |  | Sender photo URL; initials without it. |
 | `originLabel` | `ReactNode` |  | Consumer-owned attribution shown once above outgoing groups, e.g. You · via phone. |
 | `showSender` | `boolean` | `true` | Hide avatar and sender for 1:1 threads; article names remain available to assistive technology. |
 | `children` | `ReactNode` |  |  |
@@ -94,15 +94,15 @@ Usage fragment · Supply the application values shown below.
         "in",
         "out"
       ],
-      "description": "Incoming or outgoing alignment for chat message group; set it from the message author."
+      "description": "Received (`in`) or sent (`out`)."
     },
     "sender": {
       "type": "string",
-      "description": "Sender name shown by chat message group; provide it when a message needs attribution."
+      "description": "Sender name above received messages."
     },
     "avatarSrc": {
       "type": "string",
-      "description": "Sender avatar URL in chat message group; provide it when a sender image is available."
+      "description": "Sender photo URL; initials without it."
     },
     "showSender": {
       "type": "boolean",
@@ -139,5 +139,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.

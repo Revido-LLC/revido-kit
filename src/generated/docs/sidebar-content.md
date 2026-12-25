@@ -113,8 +113,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-content/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
+- `sidebar-content/row-states` — Pinned and disabled rows.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

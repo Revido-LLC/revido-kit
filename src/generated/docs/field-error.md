@@ -98,7 +98,7 @@ export default function InvalidReference() {
           "type": "string"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
@@ -110,17 +110,12 @@ export default function InvalidReference() {
           "x-kit": "node"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ]
     }
   },
-  "additionalProperties": false,
-  "definitions": {
-    "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-    }
-  }
+  "additionalProperties": false
 }
 ```
 
@@ -130,6 +125,6 @@ export default function InvalidReference() {
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `className` — Function/render prop requires application code; it is not a literal or binding.
-- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `className` — Function or render prop; needs app code.
+- `children` — Function or render prop; needs app code.

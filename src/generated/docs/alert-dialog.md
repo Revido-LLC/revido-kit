@@ -280,6 +280,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onConfirm` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onCancel` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onConfirm` — Event handler; use component events/actions with an app binding.
+- `onCancel` — Event handler; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

@@ -277,7 +277,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -368,13 +368,13 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `onCommit.payload` — CalendarDate is a runtime object, not a JSON object.
 - `onCommit.payload` — CalendarDateTime is a runtime object, not a JSON object.
 - `onCommit.payload` — ZonedDateTime is a runtime object, not a JSON object.
-- `onCommit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `onCommit` — Event handler; use component events/actions with an app binding.
+- `errorMessage` — Function or render prop; needs app code.
 - `value` — Unresolved generic T requires an app binding.
 - `defaultValue` — Unresolved generic T requires an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

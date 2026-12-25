@@ -263,6 +263,6 @@ Usage fragment · Supply the application values shown below.
 ## Unsupported props
 
 - `onSearch.signal` — AbortSignal is a runtime object, not a JSON object.
-- `onSearch` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onSearch` — Event handler; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onChange` — Event handler; use component events/actions with an app binding.

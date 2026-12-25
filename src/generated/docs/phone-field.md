@@ -153,7 +153,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
@@ -195,13 +195,13 @@ Usage fragment · Supply the application values shown below.
           }
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders."
     },
     "validate": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
     },
     "isRequired": {
@@ -258,11 +258,6 @@ Usage fragment · Supply the application values shown below.
   "patternProperties": {
     "^aria-(label)$": {
       "type": "string"
-    }
-  },
-  "definitions": {
-    "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
     }
   }
 }
@@ -330,10 +325,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `countryNames` — Function/render prop requires application code; it is not a literal or binding.
-- `onCountryChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `validate` — Function/render prop requires application code; it is not a literal or binding.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `errorMessage` — Function or render prop; needs app code.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `countryNames` — Function or render prop; needs app code.
+- `onCountryChange` — Event handler; use component events/actions with an app binding.
+- `validate` — Function or render prop; needs app code.
+- `onBlur` — Event handler; use component events/actions with an app binding.

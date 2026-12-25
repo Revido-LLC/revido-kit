@@ -173,7 +173,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Shows a + button that adds a card to this column."
     },
     "setNodeRef": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Attach the app's droppable ref to the column body."
     },
     "isOver": {
@@ -212,6 +212,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `setNodeRef` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `addAction.onPress` — Event handler; use component events/actions with an app binding.
+- `setNodeRef` — Function or render prop; needs app code.

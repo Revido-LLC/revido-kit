@@ -50,7 +50,7 @@ background. Not for icons or logos without a fallback — use an icon.
 
 ### Sizes and shapes
 
-16 · 20 · 24 · 32 · 40 · 64 px. People are circles; companies rounded squares.
+People are circles, companies rounded squares.
 
 Usage fragment · Supply the application values shown below.
 
@@ -106,7 +106,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Small project team
 
-List the avatars by hand when the team is small enough to show everyone.
+A team small enough to show everyone.
 
 Usage fragment · Supply the application values shown below.
 
@@ -120,7 +120,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Initials without a photo
 
-Compose the image and fallback parts yourself when you need control over the initials.
+Compose the parts to choose the initials yourself.
 
 Usage fragment · Supply the application values shown below.
 
@@ -242,12 +242,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar/sizes-and-shapes#md` — 16 · 20 · 24 · 32 · 40 · 64 px. People are circles; companies rounded squares.
-- `avatar/sizes-and-shapes#lg` — 16 · 20 · 24 · 32 · 40 · 64 px. People are circles; companies rounded squares.
+- `avatar/sizes-and-shapes#md` — People are circles, companies rounded squares.
+- `avatar/sizes-and-shapes#lg` — People are circles, companies rounded squares.
 - `avatar/colored-initials#support` — `auto` always gives a name the same color. Set it for a whole app with the theme's `avatar.color`.
-- `avatar/small-project-team` — List the avatars by hand when the team is small enough to show everyone.
-- `avatar/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
+- `avatar/small-project-team` — A team small enough to show everyone.
+- `avatar/initials-without-a-photo` — Compose the parts to choose the initials yourself.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

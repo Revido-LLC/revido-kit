@@ -471,4 +471,4 @@ Usage fragment · Supply the application values shown below.
 ## Unsupported props
 
 - `options[].directionLabels` — Tuple requires positional schemas (only fixed ReactNode tuples are composable).
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handler; use component events/actions with an app binding.

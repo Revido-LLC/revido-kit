@@ -180,4 +180,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `items[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `items[].onAction` — Event handler; use component events/actions with an app binding.

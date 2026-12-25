@@ -385,8 +385,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `onReact` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onReply` — Event handlers are not settable props; use component events/actions with an app binding.
-- `items[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onEditShortcut` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `onReact` — Event handler; use component events/actions with an app binding.
+- `onReply` — Event handler; use component events/actions with an app binding.
+- `items[].onPress` — Event handler; use component events/actions with an app binding.
+- `onEditShortcut` — Event handler; use component events/actions with an app binding.

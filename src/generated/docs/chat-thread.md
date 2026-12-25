@@ -217,7 +217,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `onLoadOlder` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `onLoadOlder` — Event handler; use component events/actions with an app binding.
 - `onKeyDown.payload` — KeyboardEvent<HTMLDivElement> contains browser objects; bind the event in the app.
-- `onKeyDown` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onKeyDown` — Event handler; use component events/actions with an app binding.

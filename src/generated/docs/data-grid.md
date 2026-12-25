@@ -562,11 +562,11 @@ Usage fragment · Supply the application values shown below.
       "description": "Initial column width in pixels."
     },
     "shared2": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Per-record restrictions stay navigable and expose the reason to assistive technology."
     },
     "shared3": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function or render prop; needs app code."
     },
     "shared4": {
       "anyOf": [
@@ -854,19 +854,19 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `data[]` — Unresolved generic T requires an app binding.
-- `columns[].isDisabled` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].isReadOnly` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].disabledReason` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].readOnlyReason` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].render` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].getValue` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].loadOptions` — Function/render prop requires application code; it is not a literal or binding.
-- `onCellCommit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onColumnVisibilityChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onColumnWidthsChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onRowSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `columns[].isDisabled` — Function or render prop; needs app code.
+- `columns[].isReadOnly` — Function or render prop; needs app code.
+- `columns[].disabledReason` — Function or render prop; needs app code.
+- `columns[].readOnlyReason` — Function or render prop; needs app code.
+- `columns[].render` — Function or render prop; needs app code.
+- `columns[].getValue` — Function or render prop; needs app code.
+- `columns[].loadOptions` — Function or render prop; needs app code.
+- `onCellCommit` — Event handler; use component events/actions with an app binding.
+- `onColumnVisibilityChange` — Event handler; use component events/actions with an app binding.
+- `onColumnWidthsChange` — Event handler; use component events/actions with an app binding.
+- `onRowSelectionChange` — Event handler; use component events/actions with an app binding.
 - `onRowOpen.payload` — Unresolved generic T requires an app binding.
-- `onRowOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRowOpen` — Event handler; use component events/actions with an app binding.

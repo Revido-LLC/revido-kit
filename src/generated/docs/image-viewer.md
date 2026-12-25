@@ -203,5 +203,5 @@ const [index, setIndex] = useState(0);
 
 ## Unsupported props
 
-- `onIndexChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onIndexChange` — Event handler; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

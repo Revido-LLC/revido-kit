@@ -33,7 +33,7 @@ See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete comp
 
 ## Examples
 
-### Rev current, pinned, disabled and empty
+### Row states
 
 Shows SidebarToggle in the Sidebar pattern. Use it when composing that part of Sidebar.
 
@@ -41,7 +41,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ## Tokens
@@ -85,4 +85,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-toggle/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
+- `sidebar-toggle/row-states` — Pinned and disabled rows.

@@ -48,10 +48,12 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider>
-  <AppFrame className="h-dvh" sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-    <PageContent>{children}</PageContent>
-  </AppFrame>
+  <div className="flex h-dvh">
+    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
+      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
+      <PageContent>{children}</PageContent>
+    </AppFrame>
+  </div>
 </SidebarProvider>
 ```
 
@@ -138,9 +140,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-provider/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
+- `sidebar-provider/row-states` — Pinned and disabled rows.
 
 ## Unsupported props
 
-- `onCollapsedChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onMobileOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCollapsedChange` — Event handler; use component events/actions with an app binding.
+- `onMobileOpenChange` — Event handler; use component events/actions with an app binding.

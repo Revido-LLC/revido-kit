@@ -190,7 +190,7 @@ export default function RangeFormats() {
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -284,11 +284,11 @@ export default function RangeFormats() {
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `errorMessage` — Function or render prop; needs app code.
 - `value.start` — Unresolved generic T requires an app binding.
 - `value.end` — Unresolved generic T requires an app binding.
 - `defaultValue.start` — Unresolved generic T requires an app binding.
 - `defaultValue.end` — Unresolved generic T requires an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

@@ -259,7 +259,7 @@ Usage fragment · Supply the application values shown below.
       "default": false
     },
     "valueFormat": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Formats every number in the tooltip, legend and accessible text."
     },
     "remainderLabel": {
@@ -273,7 +273,7 @@ Usage fragment · Supply the application values shown below.
       "default": "projected"
     },
     "valueOfLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
     },
     "valueText": {
@@ -399,7 +399,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
-- `valueOfLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `valueFormat` — Function or render prop; needs app code.
+- `valueOfLabel` — Function or render prop; needs app code.

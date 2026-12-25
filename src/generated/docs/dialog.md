@@ -149,7 +149,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "The dialog's parts: header, body and footer."
@@ -248,7 +248,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `children` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function or render prop; needs app code.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.
 - `initialFocusRef` — React refs point to mounted objects; wire them in the app.
 - `finalFocusRef` — React refs point to mounted objects; wire them in the app.

@@ -94,8 +94,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-fallback/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
+- `avatar-fallback/initials-without-a-photo` — Compose the parts to choose the initials yourself.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

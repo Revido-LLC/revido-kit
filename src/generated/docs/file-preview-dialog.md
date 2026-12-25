@@ -271,6 +271,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.
 - `blob` — Blob is a runtime object, not a JSON object.
-- `onDownload` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onDownload` — Event handler; use component events/actions with an app binding.

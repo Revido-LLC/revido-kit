@@ -185,6 +185,6 @@ const [open, setOpen] = useState(false);
 
 ## Unsupported props
 
-- `onCreate` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenFullForm` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCreate` — Event handler; use component events/actions with an app binding.
+- `onOpenFullForm` — Event handler; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

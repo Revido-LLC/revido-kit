@@ -225,7 +225,7 @@ export default function DeliveryDecision() {
             "$ref": "#/definitions/shared3"
           },
           "canOpen": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Override the menu's opening rule for this source."
           },
           "renderItem": {
@@ -235,7 +235,7 @@ export default function DeliveryDecision() {
             "$ref": "#/definitions/shared3"
           },
           "renderPreview": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
@@ -255,7 +255,7 @@ export default function DeliveryDecision() {
       "description": "Sources that resolve mentions and linked records."
     },
     "resolveMediaSrc": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
     }
   },
@@ -302,7 +302,7 @@ export default function DeliveryDecision() {
       }
     },
     "shared3": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function or render prop; needs app code."
     },
     "shared4": {
       "type": "object",
@@ -904,13 +904,13 @@ export default function DeliveryDecision() {
 
 ## Unsupported props
 
-- `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
-- `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
-- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
-- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
+- `commentAnchors.onCommentSelection` — Event handler; use component events/actions with an app binding.
+- `commentAnchors.onAnchorClick` — Event handler; use component events/actions with an app binding.
+- `sources[].search` — Function or render prop; needs app code.
+- `sources[].canOpen` — Function or render prop; needs app code.
+- `sources[].renderItem` — Function or render prop; needs app code.
+- `sources[].renderChip` — Function or render prop; needs app code.
+- `sources[].renderPreview` — Function or render prop; needs app code.
+- `sources[].href` — Function or render prop; needs app code.
+- `sources[].toMarkdown` — Function or render prop; needs app code.
+- `resolveMediaSrc` — Function or render prop; needs app code.

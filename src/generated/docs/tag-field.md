@@ -138,7 +138,7 @@ Usage fragment · Supply the application values shown below.
       "description": "No more than this many tags; further ones are ignored."
     },
     "validate": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine."
     },
     "placeholder": {
@@ -201,6 +201,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `validate` — Function/render prop requires application code; it is not a literal or binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `validate` — Function or render prop; needs app code.

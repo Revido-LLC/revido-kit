@@ -256,7 +256,7 @@ Usage fragment · Supply the application values shown below.
       "default": "ghost"
     },
     "triggerLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Accessible trigger name."
     },
     "selectLabel": {
@@ -285,11 +285,11 @@ Usage fragment · Supply the application values shown below.
       "default": "Default"
     },
     "contextLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Formats the context line."
     },
     "priceLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Formats the input/output prices."
     },
     "listLabel": {
@@ -336,9 +336,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `triggerLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `contextLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `priceLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `triggerLabel` — Function or render prop; needs app code.
+- `contextLabel` — Function or render prop; needs app code.
+- `priceLabel` — Function or render prop; needs app code.

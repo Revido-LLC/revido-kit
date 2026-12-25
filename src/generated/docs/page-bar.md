@@ -55,10 +55,12 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider>
-  <AppFrame className="h-dvh" sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-    <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-    <PageContent>{children}</PageContent>
-  </AppFrame>
+  <div className="flex h-dvh">
+    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
+      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
+      <PageContent>{children}</PageContent>
+    </AppFrame>
+  </div>
 </SidebarProvider>
 ```
 
@@ -165,4 +167,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `crumbs[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `crumbs[].onAction` — Event handler; use component events/actions with an app binding.

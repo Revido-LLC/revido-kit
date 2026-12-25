@@ -123,8 +123,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar-group/small-project-team` — List the avatars by hand when the team is small enough to show everyone.
+- `avatar-group/small-project-team` — A team small enough to show everyone.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

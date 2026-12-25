@@ -322,6 +322,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `primaryAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `secondaryActions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `overflowActions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `primaryAction.onPress` — Event handler; use component events/actions with an app binding.
+- `secondaryActions[].onPress` — Event handler; use component events/actions with an app binding.
+- `overflowActions[].onPress` — Event handler; use component events/actions with an app binding.

@@ -16,7 +16,7 @@
     {
       "path": "components/app-frame.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/app-frame\n// Supply your own: crumbs, children\nimport { AppFrame, SidebarProvider, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <AppFrame className=\"h-dvh\" sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n        <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n        <PageContent>{children}</PageContent>\n      </AppFrame>\n    </SidebarProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/app-frame\n// Supply your own: crumbs, children\nimport { AppFrame, SidebarProvider, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -24,7 +24,7 @@ navigation — use Tabs or a list.
 ## When to use
 
 - The primary navigation of an app shell (one per app).
-- Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load.
+- Let people collapse it to the rail, and keep their choice in a cookie.
 
 ## When not to use
 
@@ -161,15 +161,15 @@ Usage fragment · Supply the application values shown below.
 </SidebarFooter>
 ```
 
-### Rev current, pinned, disabled and empty
+### Row states
 
-A pinned row, a disabled row with its reason, and more rows on request.
+Pinned and disabled rows.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ### Rev empty recents
@@ -232,9 +232,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar/rev-current-pinned-disabled-and-empty` — A pinned row, a disabled row with its reason, and more rows on request.
+- `sidebar/row-states` — Pinned and disabled rows.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.

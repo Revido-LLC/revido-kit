@@ -72,11 +72,11 @@ Usage fragment · Supply the application values shown below.
       "description": "The app."
     },
     "navigate": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Client-side navigation for every Kit link and `href` button.\nFramework-agnostic: pass your router's push (Next: use NextKitProvider)."
     },
     "useHref": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Turns router hrefs into real hrefs (e.g. a basePath)."
     },
     "locale": {
@@ -109,5 +109,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `navigate` — Function/render prop requires application code; it is not a literal or binding.
-- `useHref` — Function/render prop requires application code; it is not a literal or binding.
+- `navigate` — Function or render prop; needs app code.
+- `useHref` — Function or render prop; needs app code.

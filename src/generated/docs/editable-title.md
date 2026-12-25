@@ -250,8 +250,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `onBlur` — Event handler; use component events/actions with an app binding.
 - `onKeyDown.payload` — KeyboardEvent<HTMLTextAreaElement> contains browser objects; bind the event in the app.
-- `onKeyDown` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onKeyDown` — Event handler; use component events/actions with an app binding.
 - `inputRef` — React refs point to mounted objects; wire them in the app.

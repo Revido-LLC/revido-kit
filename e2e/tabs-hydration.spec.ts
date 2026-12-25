@@ -209,16 +209,60 @@ test.describe("link tabs on a server-rendered page", () => {
       await expect(page.getByRole("menu")).toHaveCount(0);
     });
 
-    test("a press on a folding tab released elsewhere does not count, and More then opens", async ({ page }) => {
+    /** One tab, the selected one, is reachable with the Tab key, and nothing was opened. */
+    const atRest = async (page: Page) => {
+      await expect(strip(page).locator('[role=tab][tabindex="0"]')).toHaveText("overview");
+      expect(await visits(page)).toEqual([]);
+      await expect(page.getByRole("menu")).toHaveCount(0);
+    };
+
+    // `s7` folds too, so a release on its place is not on the tab the press began on.
+    for (const [where, to] of [["blank space", undefined], ["another folded tab", "s7"]] as const) {
+      test(`a press on a folding tab released on ${where} does not count, and More then opens`, async ({ page }) => {
+        await page.goto("/tabs-hydration.html?many");
+        const box = to ? (await exact(page, to).boundingBox())! : { x: 5, y: 400, width: 0, height: 0 };
+        await exact(page, "s8").hover();
+        await page.mouse.down();
+        await fold(page, "s8");
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        await page.mouse.up();
+        await atRest(page);
+        await tab(page, "More sections").click();
+        await expect(page.getByRole("menuitem", { name: "s8", exact: true })).toBeVisible();
+      });
+    }
+
+    test("a press begun beside the strip and released where a tab folded does not count", async ({ page }) => {
+      await page.goto("/tabs-hydration.html?many");
+      const { x, y, width, height } = (await exact(page, "s8").boundingBox())!;
+      await page.mouse.move(100, 500);
+      await page.mouse.down();
+      await fold(page, "s8");
+      await page.mouse.move(x + width / 2, y + height / 2);
+      await page.mouse.up();
+      await atRest(page);
+    });
+
+    test("a wheel turn during the press ends it", async ({ page, browserName }) => {
+      test.skip(browserName === "webkit", "Playwright has no wheel for mobile WebKit.");
       await page.goto("/tabs-hydration.html?many");
       await exact(page, "s8").hover();
       await page.mouse.down();
       await fold(page, "s8");
-      await page.mouse.move(5, 400);
+      await page.mouse.wheel(0, 200);
       await page.mouse.up();
-      await tab(page, "More sections").click();
-      await expect(page.getByRole("menuitem", { name: "s8", exact: true })).toBeVisible();
-      expect(await visits(page)).toEqual([]);
+      await atRest(page);
+    });
+
+    test("a touch on a folding tab that is cancelled does not count", async ({ page, context, browserName }) => {
+      test.skip(browserName !== "chromium", "Only Chromium can hold a finger down.");
+      await page.goto("/tabs-hydration.html?many");
+      const { x, y, width, height } = (await exact(page, "s8").boundingBox())!;
+      const cdp = await context.newCDPSession(page);
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: x + width / 2, y: y + height / 2 }] });
+      await fold(page, "s8");
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
+      await atRest(page);
     });
 
     test("a press where a folded tab was, begun after hydration, is not that tab's", async ({ page }) => {

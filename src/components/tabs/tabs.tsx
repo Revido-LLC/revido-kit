@@ -198,14 +198,14 @@ function completeEarlyPress(event: ReactMouseEvent<HTMLElement>) {
 /**
  * A tab can fold into More while a press begun before hydration is still on it. The release then lands on whatever
  * took its place, with a click or without one. `onFolded` gets the tab that was under such a release. Any press the
- * page sees begin, or a touch that turns into a scroll, ends the watch.
+ * page sees begin, a wheel turn, or a touch that turns into a scroll, ends the watch.
  */
 function watchFoldedPress(foldedTabAt: (x: number, y: number) => string | undefined, onFolded: (key: string, event: MouseEvent) => void) {
-  const types = ["pointerdown", "pointercancel", "pointerup", "click"];
+  const types = ["pointerdown", "pointercancel", "wheel", "pointerup", "click"];
   let found = false;
   const stop = () => types.forEach((type) => window.removeEventListener(type, watch, true));
   function watch(event: Event) {
-    if (event.type === "pointerdown" || event.type === "pointercancel") return stop();
+    if (event.type === "pointerdown" || event.type === "pointercancel" || event.type === "wheel") return stop();
     const release = event as MouseEvent;
     const click = release.type === "click";
     if (!release.isTrusted || release.button !== 0 || (click && release.detail === 0)) return;
@@ -282,11 +282,17 @@ export function TabList<T extends object>({ className, children, items, overflow
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only focus from before mount goes unseen.
   }, []);
 
-  useEffect(() => watchFoldedPress(
-    (x, y) => [...serverBoxes.current ?? []].find(([key, box]) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
-      && ![...trackRef.current!.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR)].some((tab) => tab.dataset.key === key))?.[0],
-    (key, event) => { foldedRelease.current = event; setPressedKey(key); },
-  ), [setPressedKey]);
+  useEffect(() => {
+    // What a press from before mount is still on. An engine may not tell, as for a finger just put down.
+    const active = Array.from(document.querySelectorAll(":active")).pop();
+    const held = active && (active.closest<HTMLElement>(`a, button, [role="button"], ${SEGMENT_SELECTOR}`)?.dataset.key ?? null);
+    return watchFoldedPress(
+      (x, y) => [...serverBoxes.current ?? []].find(([key, box]) => (held === undefined || held === key)
+        && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
+        && ![...trackRef.current!.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR)].some((tab) => tab.dataset.key === key))?.[0],
+      (key, event) => { foldedRelease.current = event; setPressedKey(key); },
+    );
+  }, [setPressedKey]);
 
   // The folded tab is back in the strip for the render after its press: it gets the click there, then may fold again.
   useEffect(() => {
@@ -295,6 +301,13 @@ export function TabList<T extends object>({ className, children, items, overflow
     sendVirtualClick(tab, foldedRelease.current);
     foldedRelease.current = undefined;
     setPressedKey(null);
+  });
+
+  // A tab that folds while focused takes the focus with it, and React Aria would leave the strip without a tab stop.
+  useEffect(() => {
+    if (!state || !collapsed.some((tab) => tab.props.id === state.selectionManager.focusedKey)) return;
+    state.selectionManager.setFocused(false);
+    state.selectionManager.setFocusedKey(selectedKey ?? null);
   });
 
   useEffect(() => {

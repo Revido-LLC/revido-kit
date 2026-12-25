@@ -56,6 +56,22 @@ describe("ConversationRow", () => {
     for (const name of ["leading", "labels", "reply", "value", "time", "actions"]) expect(slot(row, name), name).toBeNull();
   });
 
+  it("puts the owner on the last line, and an owner alone adds no line", () => {
+    const owner = <Avatar size="sm" name="Milan Peters" />;
+    const view = render(<ListView aria-label="Conversations"><ConversationRow id="a" title="Sam Reyes" preview="Thanks!" labels={<Badge size="sm">Parts</Badge>} owner={owner} /></ListView>);
+    const row = () => screen.getByRole("row");
+    expect(slot(row(), "reply")).toBeNull();
+    expect(slot(row(), "preview")).toContainElement(slot(row(), "owner"));
+    expect(slot(row(), "labels")!.compareDocumentPosition(slot(row(), "owner")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    for (const reply of [{ text: "You: ok" }, { text: "", value: "€ 84.50" }]) {
+      view.rerender(<ListView aria-label="Conversations"><ConversationRow id="a" title="Sam Reyes" preview="Thanks!" reply={reply} owner={owner} /></ListView>);
+      expect(slot(row(), "reply")).toContainElement(slot(row(), "owner"));
+      expect(screen.getAllByRole("img", { name: "Milan Peters" })).toHaveLength(1);
+    }
+    view.rerender(<ListView aria-label="Conversations"><ConversationRow id="a" title="Sam Reyes" preview="Thanks!" reply={{ text: "" }} owner={owner} /></ListView>);
+    expect(slot(row(), "reply")).toBeNull();
+  });
+
   it("truncates long text and never the amount or the time", () => {
     const long = "Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft";
     const row = one({ title: long, preview: `${long} ${long}`, time: "Yesterday", reply: { text: long, value: "€ 1,284.50" } });

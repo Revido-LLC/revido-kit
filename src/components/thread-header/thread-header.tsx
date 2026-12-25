@@ -15,7 +15,7 @@ export interface ThreadHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   description?: ReactNode;
   /** An avatar, shown at 36px. */
   leading?: ReactNode;
-  /** Small badges after the title. */
+  /** Small badges after the title. One that does not fit beside the whole title is hidden. */
   labels?: ReactNode;
   /** Controls at the end, on one row: an owner picker and one more-menu. */
   actions?: ReactNode;
@@ -38,22 +38,23 @@ export function ThreadHeader({ title, description, leading, labels, actions, onB
   const Heading = `h${headingLevel}` as const;
   const fullText = (value: ReactNode) => (typeof value === "string" ? value : undefined);
   return (
-    <div {...props} ref={ref} data-slot="thread-header" className={cn("min-w-0 shrink-0", look.root, className)}>
-      <div className={cn("flex min-w-0 items-center", look.bar)}>
+    <div {...props} ref={ref} data-slot="thread-header" className={cn("@container/thread-header min-w-0 shrink-0", look.root, className)}>
+      <div className={cn("flex min-w-0 items-center @max-[18rem]/thread-header:flex-wrap", look.bar)}>
         {onBack ? (
           <Button variant="ghost" size="icon-sm" aria-label={backLabel ?? t("Back")} onPress={onBack} className={backUntil === "md" ? "md:hidden" : backUntil === "lg" ? "lg:hidden" : undefined}>
             <ArrowLeft aria-hidden className="rtl:rotate-180" />
           </Button>
         ) : null}
-        {leading != null ? <div data-slot="thread-header-leading" className={cn("flex shrink-0 items-center", look.avatar)}>{leading}</div> : null}
+        {leading != null ? <div data-slot="thread-header-leading" className={cn("flex shrink-0 items-center @max-[18rem]/thread-header:hidden", look.avatar)}>{leading}</div> : null}
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex min-w-0 items-center gap-2">
+          {/* The name comes first: a label with no room beside it wraps to a next line, which this one-line box cuts off. */}
+          <div data-slot="thread-header-name" className={cn("flex min-w-0 flex-wrap content-start items-center gap-2 overflow-clip", look.line)}>
             <Heading dir="auto" title={fullText(title)} className={cn("min-w-0 truncate", look.title)}>{title}</Heading>
-            {labels != null ? <div data-slot="thread-header-labels" className="flex shrink-0 items-center gap-1">{labels}</div> : null}
+            {labels != null ? <div data-slot="thread-header-labels" className="contents">{labels}</div> : null}
           </div>
           {description != null ? <div className="flex min-w-0"><p dir="auto" title={fullText(description)} className={cn("min-w-0 truncate", look.description)}>{description}</p></div> : null}
         </div>
-        {actions != null ? <div data-slot="thread-header-actions" className="flex shrink-0 items-center gap-1 whitespace-nowrap">{actions}</div> : null}
+        {actions != null ? <div data-slot="thread-header-actions" className="flex shrink-0 items-center gap-1 whitespace-nowrap @max-[18rem]/thread-header:w-full @max-[18rem]/thread-header:justify-end">{actions}</div> : null}
       </div>
     </div>
   );

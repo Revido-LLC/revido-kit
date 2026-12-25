@@ -11,7 +11,7 @@ export interface ComposerSurfaceProps extends Omit<HTMLAttributes<HTMLDivElement
   children: ReactNode;
   /** `raised` floats below a thread or on a page. @default "flat" */
   elevation?: "flat" | "raised";
-  /** Above the text: a status line, then up to three rows such as recipients. */
+  /** Above the text: a status line, then up to three rows such as recipients. Rows bring their own lines. */
   header?: ReactNode;
   /** Quiet tools at the start and actions, such as Edit and Send, at the end. */
   footer?: { left?: ReactNode; right?: ReactNode };
@@ -41,10 +41,9 @@ export function ComposerShell({ "data-slot": slot, elevation, isCompact = false,
     <div {...props} ref={ref} data-slot={slot} data-elevation={elevation} className={cn(look.shell, isCompact ? look.compact : look.roomy, raised ? look.raised : look.flat, className)}>
       {overlays}
       {header != null ? (
-        <div data-slot={`${slot}-header`} className={cn("flex min-w-0 flex-col", raised ? "pb-2" : "pb-3")}>
+        <div data-slot={`${slot}-header`} className="min-w-0 pb-2">
           {/* Rows wrap and grow; past this height they scroll, so the text below stays in reach on a phone. */}
-          <div className={cn("flex max-h-[min(10rem,30dvh)] min-w-0 flex-col gap-2 overflow-y-auto scrollbar-subtle pb-3", raised && look.inset)}>{header}</div>
-          <div aria-hidden className={raised ? "px-2" : undefined}><div className="border-t border-border-subtle" /></div>
+          <div className={cn("flex max-h-[min(10rem,30dvh)] min-w-0 flex-col gap-2 overflow-y-auto scrollbar-subtle", raised && look.inset)}>{header}</div>
         </div>
       ) : null}
       {children}

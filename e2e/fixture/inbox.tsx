@@ -18,9 +18,10 @@ import { cn } from "../../src/lib/cn";
 import { KitProvider } from "../../src/providers/kit-provider";
 import "./style.css";
 
-// ?dark ?dir=rtl ?loading ?pane=list|thread (below md) ?composer=prepared|empty ?recipients
+// ?dark ?dir=rtl ?loading ?pane=list|thread (below md) ?composer=prepared|editing|empty ?recipients ?long ?corners (a theme with less round buttons)
 const params = new URLSearchParams(location.search);
 if (params.has("dark")) document.documentElement.classList.add("dark");
+if (params.has("corners")) document.documentElement.style.setProperty("--radius-button", "0.5rem");
 const rtl = params.get("dir") === "rtl";
 const pane = params.get("pane") ?? "list";
 
@@ -60,12 +61,12 @@ function ComposerArea() {
         <Button variant="quiet" size="icon-sm" aria-label="Write another reply"><RefreshCw aria-hidden /></Button>
         <Button variant="quiet" size="icon-sm" aria-label="Discard"><X aria-hidden /></Button>
       </div>
-      {params.has("recipients") ? ["To", "Cc", "Bcc"].map((line) => (
-        <div key={line} data-testid="recipients" className="flex min-w-0 items-baseline gap-2 text-body">
+      {params.has("recipients") ? <div className="flex min-w-0 flex-col">{["To", "Cc", "Bcc"].map((line) => (
+        <div key={line} data-testid="recipients" className="flex min-w-0 items-baseline gap-2 border-b border-border-subtle py-1.5 text-body">
           <span className="w-(--size-step-7) shrink-0 text-foreground-tertiary">{line}</span>
           <span className="flex min-w-0 flex-wrap gap-1">{["Hanna Vos", "Annemarie van der Westhuizen-Oosterbroek", "workshop@example.com"].map((name) => <Badge key={name}>{name}</Badge>)}</span>
         </div>
-      )) : null}
+      ))}</div> : null}
     </>
   );
   if (mode === "prepared") {

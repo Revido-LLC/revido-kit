@@ -53,6 +53,8 @@ describe("EditorComposer", () => {
     const { rerender } = render(<EditorComposer aria-label="Message" defaultMarkdown="Hello" sendAction={{ onPress, label: "Send" }} />);
     expect(screen.getByRole("button", { name: "Send" })).toHaveTextContent("");
     rerender(<EditorComposer aria-label="Message" defaultMarkdown="Hello" sendAction={{ onPress, label: "Send", showLabel: true }} />);
+    // Its corners are the theme's button corners, not a fixed pill.
+    expect(screen.getByRole("button", { name: "Send" })).toHaveClass("rounded-button");
     const send = screen.getByRole("button", { name: "Send" });
     expect(send).toHaveTextContent("Send");
     expect(send).not.toHaveAttribute("aria-label");

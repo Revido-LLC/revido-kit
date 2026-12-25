@@ -67,19 +67,21 @@
 
 /*
  * A row's actions (ConversationRow): hidden at rest where a mouse can hover, shown while the row is hovered,
- * focused from the keyboard, selected or has a menu open. On touch neither state applies: they simply show.
+ * has visible keyboard focus or has one of their menus open. A selected row at rest keeps its time and labels.
+ * `data-focus-visible`, not `:focus-visible`: a browser also matches that one after some clicks.
+ * On touch neither state applies: they simply show.
  * The hidden actions stay in the page, so the keyboard and screen readers always reach them.
  */
 @custom-variant row-actions-idle {
   @media (hover: hover) and (pointer: fine) {
-    &:is([data-slot="conversation-row"]:not(:hover, :focus-visible, [data-focus-visible], [data-selected]):not(:has(:focus-visible, [aria-expanded="true"])) *) {
+    &:is([data-slot="conversation-row"]:not(:hover, [data-focus-visible]):not(:has([data-focus-visible], [aria-expanded="true"])) *) {
       @slot;
     }
   }
 }
 @custom-variant row-actions-shown {
   @media (hover: hover) and (pointer: fine) {
-    &:is([data-slot="conversation-row"]:is(:hover, :focus-visible, [data-focus-visible], [data-selected]) *, [data-slot="conversation-row"]:has(:focus-visible, [aria-expanded="true"]) *) {
+    &:is([data-slot="conversation-row"]:is(:hover, [data-focus-visible]) *, [data-slot="conversation-row"]:has([data-focus-visible], [aria-expanded="true"]) *) {
       @slot;
     }
   }

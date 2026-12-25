@@ -31,7 +31,7 @@ export interface ConversationRowProps extends Omit<GridListItemProps, "className
   reply?: ConversationRowReply;
   /** Small badges at the end of the second line. */
   labels?: ReactNode;
-  /** A 20px avatar (`size="sm"`) at the end of the third line. */
+  /** A 20px avatar (`size="sm"`) at the end of the last line. */
   owner?: ReactNode;
   /** One or two `quiet` `icon-sm` buttons, or one menu. Always visible on touch. */
   actions?: ReactNode;
@@ -46,7 +46,7 @@ export interface ConversationRowProps extends Omit<GridListItemProps, "className
 /**
  * One conversation, ticket or email in a `ListView`: who, when, about what, and what happens next. The list
  * gives it arrow keys and selection. With a mouse, `actions` take the place of the time and labels while the
- * row is hovered, focused from the keyboard or selected; the row keeps its height and the amount stays.
+ * row is hovered or focused from the keyboard; the row keeps its height and the amount stays.
  *
  * Use `ListRow` for tasks and records with properties, and `ListRowButton` outside a list.
  */
@@ -69,13 +69,16 @@ export function ConversationRow({
   const t = useKitMessages();
   const hasPreview = preview != null && preview !== "";
   const swaps = actions != null;
+  const hasReply = reply != null && ((reply.text != null && reply.text !== "") || reply.value != null);
+  // Without a third line the owner closes the second one, so an owner alone never adds an empty line.
+  const ownerNode = owner != null ? <span data-slot="conversation-row-owner" className="flex shrink-0 items-center">{owner}</span> : null;
   return (
     <GridListItem
       data-slot="conversation-row"
       data-unread={isUnread || undefined}
       textValue={textValue ?? (typeof title === "string" ? title : undefined)}
       className={cn(
-        "relative min-w-0 cursor-default outline-none",
+        "relative min-w-0 outline-none",
         interactiveRow,
         look.row,
         // Rows sit 2px apart in a scrolling list: a ring outside the row would touch its neighbour or be cut off.
@@ -99,14 +102,19 @@ export function ConversationRow({
               {isWaiting ? <span className="sr-only">{t("Waiting for a reply")}</span> : null}
               <span data-slot="conversation-row-preview" className={cn("col-start-1 row-start-2 flex min-w-0 items-start gap-3", look.preview, swaps ? "col-end-3 row-actions-idle:col-end-4" : "col-end-4")}>
                 <span dir="auto" className={cn("min-w-0", density === "comfortable" ? "line-clamp-2 wrap-anywhere" : "truncate", !hasPreview ? "text-foreground-tertiary" : isUnread ? "text-foreground" : "text-foreground-secondary")}>{hasPreview ? preview : t("No subject")}</span>
-                {labels != null ? <span data-slot="conversation-row-labels" className={cn("flex flex-1 shrink-0 items-center justify-end gap-1", look.line, swaps && "row-actions-shown:sr-only")}>{labels}</span> : null}
+                {labels != null || (ownerNode && !hasReply) ? (
+                  <span className={cn("flex flex-1 shrink-0 items-center justify-end gap-1.5", look.line, swaps && "row-actions-shown:sr-only")}>
+                    {labels != null ? <span data-slot="conversation-row-labels" className="flex shrink-0 items-center gap-1">{labels}</span> : null}
+                    {hasReply ? null : ownerNode}
+                  </span>
+                ) : null}
               </span>
-              {reply || owner != null ? (
+              {hasReply ? (
                 <span data-slot="conversation-row-reply" className={cn("col-span-full row-start-3 flex min-w-0 items-center", look.reply)}>
-                  {reply?.icon != null ? <span aria-hidden className="flex shrink-0 items-center [&_svg]:size-(--size-step-3-5)">{reply.icon}</span> : null}
-                  <span className="flex min-w-0 flex-1"><span dir="auto" className="min-w-0 truncate">{reply?.text}</span></span>
-                  {reply?.value != null ? <span dir="auto" data-slot="conversation-row-value" className={cn("shrink-0 whitespace-nowrap", look.value)}>{reply.value}</span> : null}
-                  {owner != null ? <span className="flex shrink-0 items-center">{owner}</span> : null}
+                  {reply.icon != null ? <span aria-hidden className="flex shrink-0 items-center [&_svg]:size-(--size-step-3-5)">{reply.icon}</span> : null}
+                  <span className="flex min-w-0 flex-1"><span dir="auto" className="min-w-0 truncate">{reply.text}</span></span>
+                  {reply.value != null ? <span dir="auto" data-slot="conversation-row-value" className={cn("shrink-0 whitespace-nowrap", look.value)}>{reply.value}</span> : null}
+                  {ownerNode}
                 </span>
               ) : null}
               {time != null ? <span data-slot="conversation-row-time" className={cn("col-start-2 row-start-1 flex items-center justify-self-end ps-3 whitespace-nowrap", look.line, look.time, swaps ? "row-actions-idle:col-end-4 row-actions-shown:sr-only" : "col-end-4")}>{time}</span> : null}

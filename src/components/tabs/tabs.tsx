@@ -3,8 +3,9 @@
 import { ChevronDown } from "lucide-react";
 import {
   Children, Fragment, createContext, isValidElement, memo, useCallback, useContext,
-  useEffect, useId, useMemo, useRef, useState, type ComponentPropsWithRef, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode, type Ref, type RefObject, type SyntheticEvent,
+  useEffect, useId, useMemo, useReducer, useRef, useState, type ComponentPropsWithRef, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode, type Ref, type RefObject, type SyntheticEvent,
 } from "react";
+import { flushSync } from "react-dom";
 import {
   CollectionRendererContext,
   DefaultCollectionRenderer,
@@ -173,6 +174,12 @@ function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
   return true;
 }
 
+const pressTarget = (event: { target: unknown }) => (event.target as Element).closest(`a, button, [role="button"], ${SEGMENT_SELECTOR}`);
+
+function sendVirtualClick(control: Element, { altKey, ctrlKey, metaKey, shiftKey }: Pick<MouseEvent, "altKey" | "ctrlKey" | "metaKey" | "shiftKey">) {
+  control.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, altKey, ctrlKey, metaKey, shiftKey }));
+}
+
 /**
  * React Aria ignores a click whose press it did not see begin, and stops the link from opening too. That is a press
  * begun on the server-rendered tab and ended after hydration. It gets the click of assistive technology instead,
@@ -181,12 +188,11 @@ function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
  * unless it is disabled: React Aria would then hand the click to the tab.
  */
 function completeEarlyPress(event: ReactMouseEvent<HTMLElement>) {
-  const control = (event.target as Element).closest(`a, button, [role="button"], ${SEGMENT_SELECTOR}`);
+  const control = pressTarget(event);
   if (!control?.matches(`${SEGMENT_SELECTOR}, button[data-slot="button"]:not([aria-disabled="true"])`) || !event.isTrusted || event.detail === 0) return;
   event.preventDefault();
   event.stopPropagation();
-  const { altKey, ctrlKey, metaKey, shiftKey } = event;
-  control.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, altKey, ctrlKey, metaKey, shiftKey }));
+  sendVirtualClick(control, event);
 }
 
 /**
@@ -205,6 +211,9 @@ export function TabList<T extends object>({ className, children, items, overflow
   const sawPressBegin = useRef(false);
   // The tab that had focus from before mount, until the strip is first measured.
   const earlyFocus = useRef<Key>(undefined);
+  // While set, the strip stays as the server sent it: folding would take a tab from under a press begun before mount.
+  const holdFolding = useRef(false);
+  const [refolds, refold] = useReducer((count: number) => count + 1, 0);
   const menuId = useId();
   const { size, variant } = useContext(SizeContext);
   const context = useContext(OverflowContext)!;
@@ -245,6 +254,43 @@ export function TabList<T extends object>({ className, children, items, overflow
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only focus from before mount goes unseen.
   }, []);
 
+  // A press begun before mount, on a tab that may be about to fold. A mouse press shows as `:active`: folding waits for
+  // its click. A finger need not show, but its events keep going to the tab it is on, even once that has folded: its
+  // release there unfolds the strip for the click.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const listeners = new AbortController();
+    const release = () => {
+      listeners.abort();
+      holdFolding.current = false;
+      refold();
+    };
+    if (track.querySelector(`${SEGMENT_SELECTOR}:active`)) {
+      holdFolding.current = true;
+      // The click comes after this event, that of a finger in a later task.
+      const wait = () => setTimeout(release, 500);
+      document.addEventListener("pointerup", wait, { capture: true, signal: listeners.signal });
+      document.addEventListener("pointercancel", wait, { capture: true, signal: listeners.signal });
+    }
+    for (const tab of track.querySelectorAll<HTMLElement>(`${SEGMENT_SELECTOR}:not([aria-disabled="true"])`)) {
+      const box = tab.getBoundingClientRect();
+      tab.addEventListener("touchend", (event) => {
+        const { clientX: x, clientY: y } = event.changedTouches[0]!;
+        // Not cancelable: the finger scrolled.
+        if (sawPressBegin.current || tab.isConnected || !event.cancelable || pressTarget(event) !== tab || x < box.left || x > box.right || y < box.top || y > box.bottom) return;
+        // No click for what is in the tab's place now.
+        event.preventDefault();
+        holdFolding.current = true;
+        flushSync(() => setCollapsed([]));
+        const unfolded = [...track.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR)].find((item) => item.dataset.key === tab.dataset.key);
+        if (unfolded) sendVirtualClick(unfolded, event);
+        release();
+      }, { signal: listeners.signal });
+    }
+    return () => listeners.abort();
+  }, [setCollapsed]);
+
   useEffect(() => {
     const list = trackRef.current;
     if (!list || !state) return;
@@ -254,6 +300,7 @@ export function TabList<T extends object>({ className, children, items, overflow
       return (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
     };
     function measure() {
+      if (holdFolding.current) return;
       const segments = list!.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR);
       for (const segment of segments) {
         const tab = tabs.find((item) => String(item.props.id) === segment.dataset.key);
@@ -295,7 +342,7 @@ export function TabList<T extends object>({ className, children, items, overflow
     if (parent) observer.observe(parent);
     for (const segment of list.querySelectorAll(SEGMENT_SELECTOR)) observer.observe(segment);
     return () => observer.disconnect();
-  }, [tabs, explicit, selectedKey, setCollapsed, state, size, variant, showMore, triggerRef]);
+  }, [tabs, explicit, selectedKey, setCollapsed, state, size, variant, showMore, triggerRef, refolds]);
 
   const close = () => {
     setOpen(false);

@@ -2,11 +2,12 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown, X } from "lucide-react";
-import { useContext, useEffect, useRef, useState, type Ref } from "react";
+import { useContext, useRef, useState, type Ref } from "react";
 import {
   Button as AriaButton, ComboBox as AriaComboBox, ComboBoxStateContext, ComboBoxValue, Group, Input, ListBox,
   ListBoxItem, Popover, Tag, TagGroup, TagList, Text, type ComboBoxProps as AriaComboBoxProps, type Key,
 } from "react-aria-components";
+import { useRemoteOptions } from "../../hooks/use-remote-options";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
@@ -87,35 +88,19 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const [localKeys, setLocalKeys] = useState(defaultSelectedKeys);
   const [localQuery, setLocalQuery] = useState("");
-  const [results, setResults] = useState<MultiComboBoxOption[]>([]);
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string>();
-  const [attempt, setAttempt] = useState(0);
   const cache = useRef(new Map<string, MultiComboBoxOption>());
   const inputRef = useRef<HTMLInputElement>(null);
   const keys = selectedKeys ?? localKeys;
   const query = inputValue ?? localQuery;
   const locked = isDisabled || isReadOnly;
-  useEffect(() => {
-    if (!loadOptions || isDisabled) return;
-    const controller = new AbortController();
-    setPending(true);
-    setResults([]);
-    setError(undefined);
-    Promise.resolve().then(() => loadOptions(query, controller.signal)).then((next) => {
-      if (!controller.signal.aborted) setResults(next);
-    }, (reason: unknown) => {
-      if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : t("Could not load options"));
-    }).finally(() => { if (!controller.signal.aborted) setPending(false); });
-    return () => controller.abort();
-  }, [query, loadOptions, attempt, isDisabled]);
+  const { results, isPending: pending, error, retry: searchAgain } = useRemoteOptions(loadOptions, query, isDisabled);
   for (const item of [...items, ...results]) cache.current.set(item.id, item);
   const options = loadOptions ? results : items.filter((item) =>
     [item.label, item.description, ...(item.keywords ?? [])].some((text) => text?.toLocaleLowerCase().includes(query.toLocaleLowerCase())));
   const selected = keys.map((id) => cache.current.get(id) ?? { id, label: id });
   const loading = isLoading || pending;
   const failure = loadError ?? error;
-  const retry = () => { setAttempt((n) => n + 1); onRetry?.(); };
+  const retry = () => { searchAgain(); onRetry?.(); };
   function change(next: Key[]) {
     if (locked) return;
     const strings = next.map(String);
@@ -174,7 +159,8 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
   </AriaComboBox>;
 }
 
-function LoadFailure({ message, isDisabled, onRetry }: { message: string; isDisabled: boolean; onRetry: () => void }) {
+/** A failed search with a retry, inside a React Aria combo box. @internal */
+export function LoadFailure({ message, isDisabled, onRetry }: { message: string; isDisabled: boolean; onRetry: () => void }) {
   const t = useKitMessages();
   return <div role="alert" className="flex items-center gap-2 text-xs text-destructive">{message}
     <AriaButton slot={null} isDisabled={isDisabled} onPress={onRetry}

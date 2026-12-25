@@ -150,6 +150,8 @@ import { WorkSteps } from "../components/work-steps/work-steps";
 import { BulkActionBar } from "../components/bulk-action-bar/bulk-action-bar";
 import { Steps } from "../components/steps/steps";
 import { TagField } from "../components/tag-field/tag-field";
+import { RecipientField } from "../components/recipient-field/recipient-field";
+import { RecipientFields } from "../components/recipient-field/recipient-fields";
 import { RadioCard, RadioCardGroup } from "../components/radio-card/radio-card";
 import { TopProgressBar } from "../components/top-progress-bar/top-progress-bar";
 import { ViewToolbar } from "../components/view-toolbar/view-toolbar";
@@ -205,6 +207,6 @@ export const componentMap: ComponentMap = Object.freeze({
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
-  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RadioCard, RadioCardGroup,
+  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RecipientField, RecipientFields, RadioCard, RadioCardGroup,
   Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, KitProvider, KitThemeScope, OverlayHost, Slot,
 });

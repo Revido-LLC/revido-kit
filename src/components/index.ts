@@ -96,6 +96,7 @@ export * from "./model-picker";
 export * from "./multi-combobox";
 export * from "./icon";
 export * from "./split-button";
+export * from "./recipient-field";
 export * from "./record-drawer";
 export * from "./records";
 export * from "./hover-card";

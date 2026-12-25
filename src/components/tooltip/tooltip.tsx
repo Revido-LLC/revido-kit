@@ -39,6 +39,14 @@ export interface TooltipProps {
   className?: string;
 }
 
+/** The look of a tooltip, for one that is placed by hand on a part of another component. @internal */
+export const tooltipSurface = (size: "compact" | "wide" = "compact") => cn(
+  `z-tooltip flex items-center gap-1.5 rounded-control ${surfaceTier.popover} border border-border px-2 py-1 text-xs text-popover-foreground shadow-popover`,
+  size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
+  popoverMotion,
+  "duration-(--duration-fast) ease-standard",
+);
+
 /**
  * A short text hint for an icon-only or truncated control, optionally with its
  * keyboard shortcut. Opens after 500ms of hover or on keyboard focus.
@@ -83,13 +91,7 @@ export function Tooltip({
         offset={6}
         data-slot="tooltip"
         style={kitLayerStyle}
-        className={cn(
-          `z-tooltip flex items-center gap-1.5 rounded-control ${surfaceTier.popover} border border-border px-2 py-1 text-xs text-popover-foreground shadow-popover`,
-          size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
-          popoverMotion,
-          "duration-(--duration-fast) ease-standard",
-          className,
-        )}
+        className={cn(tooltipSurface(size), className)}
       >
         <span>{content}</span>
         {keys.length > 0 ? (

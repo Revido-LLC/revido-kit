@@ -1,0 +1,201 @@
+import type { RecipientFieldsValue } from "../src";
+import { expect, test, type Page } from "./test";
+
+const value = async (page: Page) => JSON.parse((await page.getByTestId("value").textContent())!) as Required<RecipientFieldsValue>;
+const emails = async (page: Page, line: "to" | "cc" | "bcc" = "to") => (await value(page))[line].map(({ email }) => email);
+const field = (page: Page, name = "To") => page.getByRole("combobox", { name, exact: true });
+const chip = (page: Page, name: RegExp | string) => page.getByRole("row", { name });
+
+test("typing makes chips from separators, suggestions and leaving", async ({ page }) => {
+  await page.goto("/recipients.html");
+  await field(page).pressSequentially("ann@example.com,bob@example.com;cas@example.com dirk");
+  expect(await emails(page)).toEqual(["ann@example.com", "bob@example.com", "cas@example.com"]);
+  await field(page).fill("");
+  await field(page).pressSequentially('"Berg, Eva" <eva@example.com>,');
+  expect((await value(page)).to[3]).toEqual({ name: "Berg, Eva", email: "eva@example.com" });
+  await field(page).pressSequentially("exam");
+  await expect(page.getByRole("option")).toHaveCount(4);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await field(page).pressSequentially("lisa");
+  await page.getByRole("option", { name: /Lisa Bos/ }).click();
+  await expect(field(page)).toBeFocused();
+  await field(page).pressSequentially("last@example.com");
+  await page.getByRole("button", { name: "Send" }).click();
+  expect(await emails(page)).toEqual(["ann@example.com", "bob@example.com", "cas@example.com", "eva@example.com", "mark@example.com", "lisa@example.com", "last@example.com"]);
+  await expect(page.getByTestId("sent")).toContainText("last@example.com");
+});
+
+test("a send shortcut sees the address that is still text", async ({ page }) => {
+  await page.goto("/recipients.html");
+  await field(page).pressSequentially("ann@example.com");
+  await page.keyboard.press("Control+Enter");
+  await expect(page.getByTestId("sent")).toContainText("ann@example.com");
+});
+
+test("suggestions from a search", async ({ page }) => {
+  await page.goto("/recipients.html?search&one");
+  await field(page, "Send to").pressSequentially("so");
+  await expect(page.getByRole("status", { name: "Loading options" })).toBeVisible();
+  await expect(page.getByRole("option", { name: /Sofia Romano/ })).toBeVisible();
+  await page.keyboard.press("Tab");
+  expect(await emails(page)).toEqual(["sofia@example.net"]);
+  await expect(field(page, "Send to")).toBeFocused();
+});
+
+test("paste reads names and lists, and leaves plain words alone", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/recipients.html");
+  const paste = async (text: string) => {
+    await page.evaluate((copied) => navigator.clipboard.writeText(copied), text);
+    await field(page).press("ControlOrMeta+v");
+  };
+  await paste('Mark Visser <mark@example.com>, "Bos, Lisa" <lisa@example.com>;amir@example.org\nnot an address');
+  expect(await emails(page)).toEqual(["mark@example.com", "lisa@example.com", "amir@example.org", "not an address"]);
+  await expect(chip(page, "not an address, Not a valid address")).toBeVisible();
+  await paste("sofia");
+  await expect(field(page)).toHaveValue("sofia");
+  await paste("@example.net");
+  expect(await emails(page)).toHaveLength(5);
+});
+
+test("the keyboard walks, edits, moves and removes chips", async ({ page }) => {
+  await page.goto("/recipients.html?count=3");
+  await field(page).focus();
+  await page.keyboard.press("Backspace");
+  await expect(chip(page, /Amir/)).toBeFocused();
+  await expect(page.getByRole("tooltip")).toHaveText("Amir Haddad 3 <person3@example.com>");
+  await page.keyboard.press("Backspace");
+  await expect(field(page)).toBeFocused();
+  expect(await emails(page)).toEqual(["person1@example.com", "person2@example.com"]);
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(chip(page, /Mark/)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(field(page)).toHaveValue("Mark Visser 1 <person1@example.com>");
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("new@example.com");
+  await page.keyboard.press("Enter");
+  expect(await emails(page)).toEqual(["new@example.com", "person2@example.com"]);
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("menuitem", { name: "Edit" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(chip(page, /Lisa/)).toBeFocused();
+  await page.keyboard.press("Space");
+  await page.getByRole("menuitem", { name: "Move to Bcc" }).press("Enter");
+  expect(await emails(page, "bcc")).toEqual(["person2@example.com"]);
+  await expect(field(page)).toBeFocused();
+  // One tab stop for the chips and one for the input.
+  await page.keyboard.press("Shift+Tab");
+  await expect(chip(page, /new@/)).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("button", { name: "Before" })).toBeFocused();
+});
+
+test("the arrow keys follow right-to-left text", async ({ page }) => {
+  await page.goto("/recipients.html?count=2&rtl");
+  await field(page).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(chip(page, /Lisa/)).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(chip(page, /Mark/)).toBeFocused();
+  const [first, second] = [await chip(page, /Mark/).boundingBox(), await chip(page, /Lisa/).boundingBox()];
+  expect(first!.x).toBeGreaterThan(second!.x);
+});
+
+test("a mouse edits with a double click, removes, and moves by the menu and by dragging", async ({ page }) => {
+  await page.goto("/recipients.html?count=3&cc=1");
+  await chip(page, /Mark Visser 1,/).dblclick();
+  await expect(field(page)).toHaveValue(/person1@example.com/);
+  await expect(field(page)).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(chip(page, /Mark Visser 1,/)).toBeFocused();
+  await page.getByRole("button", { name: /Remove Lisa/ }).click();
+  expect(await emails(page)).toEqual(["person1@example.com", "person3@example.com"]);
+  await chip(page, /Amir/).click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Edit" }).click();
+  await expect(field(page)).toBeFocused();
+  await expect(field(page)).toHaveValue(/person3@example.com/);
+  await page.keyboard.press("Escape");
+  await chip(page, /Amir/).getByText(/Amir/).dragTo(field(page, "Cc"));
+  await expect.poll(() => emails(page, "cc")).toEqual(["person41@example.com", "person3@example.com"]);
+  expect(await emails(page)).toEqual(["person1@example.com"]);
+});
+
+test("Cc and Bcc open, fold away empty, and all lines fold to one", async ({ page }) => {
+  await page.goto("/recipients.html?count=5&bcc=2&fold&variant=plain");
+  const folded = page.getByRole("button", { name: "Mark, Lisa and 3 more · 2 in Bcc" });
+  await folded.click();
+  await expect(field(page)).toBeFocused();
+  await page.getByRole("button", { name: "Add Cc" }).click();
+  await expect(field(page, "Cc")).toBeFocused();
+  // Menus and suggestions live elsewhere in the page but belong to the field.
+  await chip(page, /Mark Visser 1,/).click({ button: "right" });
+  await expect(page.getByRole("menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(field(page, "Cc")).toBeVisible();
+  await page.getByRole("button", { name: "Before" }).focus();
+  await expect(folded).toBeVisible();
+  await expect(field(page, "Cc")).toHaveCount(0);
+});
+
+test("a plain row is 40px and its buttons stay on the To line", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const count of [0, 1]) {
+    await page.goto(`/recipients.html?count=${count}&variant=plain`);
+    expect((await page.locator('[data-slot="recipient-field"]').boundingBox())!.height).toBe(40);
+  }
+  await page.goto("/recipients.html?count=8&variant=plain&long");
+  const row = (await page.locator('[data-slot="recipient-field"]').boundingBox())!;
+  const cc = (await page.getByRole("button", { name: "Add Cc" }).boundingBox())!;
+  expect(cc.y - row.y).toBeLessThan(40);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("a screen reader gets names, states and changes", async ({ page }) => {
+  await page.goto("/recipients.html?count=1&wrong&cc=1");
+  await expect(page.getByRole("group", { name: "Recipients" }).first()).toMatchAriaSnapshot(`
+    - group "Recipients":
+      - text: To
+      - group:
+        - grid "Recipients":
+          - row "Mark Visser 1, person1@example.com"
+          - row "mark@example, Not a valid address"
+        - combobox "To"
+        - button "Add Bcc"
+  `);
+  await expect(field(page)).toHaveAccessibleDescription(/“mark@example” is not a valid email address/);
+  await field(page).pressSequentially("person41@example.com,");
+  await expect(page.getByRole("status").filter({ hasText: "person41@example.com is already in Cc" })).toHaveCount(1);
+  await field(page).pressSequentially("ann@example.com,");
+  await expect(page.getByRole("status").filter({ hasText: "ann@example.com added" })).toHaveCount(1);
+});
+
+test.describe("touch @webkit", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test("a tap opens the chip's menu, and Cc opens with the focus in it", async ({ page }) => {
+    await page.goto("/recipients.html?count=2&variant=plain");
+    await expect(page.getByRole("button", { name: /Remove/ })).toHaveCount(0);
+    await chip(page, /Mark/).tap();
+    await page.getByRole("menuitem", { name: "Move to Cc" }).tap();
+    await expect.poll(() => emails(page, "cc")).toEqual(["person1@example.com"]);
+    await chip(page, /Lisa/).tap();
+    await page.getByRole("menuitem", { name: "Remove" }).tap();
+    await expect.poll(() => emails(page)).toEqual([]);
+    await page.getByRole("button", { name: "Add Bcc" }).tap();
+    await expect(field(page, "Bcc")).toBeFocused();
+    // An on-screen keyboard inserts text without telling which key was pressed.
+    await page.keyboard.insertText("ann@example.com,");
+    await expect.poll(() => emails(page, "bcc")).toEqual(["ann@example.com"]);
+    await field(page, "Bcc").pressSequentially("lis");
+    await page.getByRole("option", { name: /Lisa/ }).tap();
+    await expect.poll(() => emails(page, "bcc")).toEqual(["ann@example.com", "lisa@example.com"]);
+  });
+
+  test("the text of the input is large enough that a phone does not zoom in", async ({ page }) => {
+    await page.goto("/recipients.html?variant=plain");
+    expect(await field(page).evaluate((input) => parseFloat(getComputedStyle(input).fontSize))).toBeGreaterThanOrEqual(16);
+  });
+});

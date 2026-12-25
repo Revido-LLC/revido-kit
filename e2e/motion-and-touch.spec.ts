@@ -129,6 +129,9 @@ test("the command palette is there at once and gone at once", async ({ page }) =
     const names: string[] = [];
     Object.assign(window, { animated: names });
     document.addEventListener("animationstart", (event) => names.push(event.animationName), true);
+    document.addEventListener("transitionrun", (event) => {
+      if ((event.target as HTMLElement).closest("[data-slot=dialog-overlay]") && ["opacity", "scale"].includes(event.propertyName)) names.push(event.propertyName);
+    }, true);
   });
   await page.goto("/overlay-motion.html");
   await page.getByRole("button", { name: "Open palette" }).click();
@@ -185,4 +188,202 @@ test("no hover look is left without a mouse", async ({ page }) => {
   });
   // The scrollbar is only drawn for a mouse, and Sonner brings its own styles for the close button.
   expect(loose.filter((path) => !/scrollbar-subtle|data-sonner/.test(path))).toEqual([]);
+});
+
+test.describe("on a wide screen", () => {
+  test.use({ viewport: { width: 1280, height: 900 } });
+
+  test("the page takes clicks right after a sheet starts to close", async ({ page }) => {
+    await page.goto("/overlay-motion.html");
+    const counter = page.getByRole("button", { name: /^Pressed/ });
+    const box = (await counter.boundingBox())!;
+    const panel = page.locator(PANEL);
+    for (const [index, wait] of [0, 100, 200].entries()) {
+      await page.getByRole("button", { name: "Open right sheet" }).click();
+      await expect(panel).toBeVisible();
+      await page.waitForTimeout(500);
+      await page.keyboard.press("Escape");
+      if (wait) await page.waitForTimeout(wait);
+      await page.mouse.click(box.x + 8, box.y + 8);
+      await expect(counter).toHaveText(`Pressed ${index + 1}`);
+      await expect(panel).toHaveCount(0);
+    }
+    // What the person clicked keeps focus: the sheet does not take it back when it is gone.
+    await page.getByRole("button", { name: "Open right sheet" }).click();
+    await page.waitForTimeout(500);
+    const field = (await page.getByRole("textbox", { name: "Note", includeHidden: true }).boundingBox())!;
+    await page.keyboard.press("Escape");
+    await page.mouse.click(field.x + 8, field.y + 8);
+    await expect(panel).toHaveCount(0);
+    await page.waitForTimeout(100);
+    await expect(page.getByRole("textbox", { name: "Note" })).toBeFocused();
+  });
+
+  test("a sheet opened again while it closes comes back and works", async ({ page }) => {
+    await page.goto("/overlay-motion.html");
+    const trigger = page.getByRole("button", { name: "Open right sheet" });
+    await trigger.click();
+    await page.waitForTimeout(500);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(80);
+    const box = (await trigger.boundingBox())!;
+    await page.mouse.click(box.x + 8, box.y + 8);
+    await page.waitForTimeout(600);
+    await expect(page.locator(PANEL)).toHaveCount(1);
+    await expect(page.locator("[data-slot=sheet-overlay]")).toHaveCSS("pointer-events", "auto");
+    await expect(page.locator(PANEL)).toHaveCSS("pointer-events", "auto");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(PANEL)).toHaveCount(0);
+  });
+
+  test("a closed panel sheet gives focus back to its button", async ({ page }) => {
+    await page.goto("/overlay-motion.html");
+    const trigger = page.getByRole("button", { name: "Open panel sheet" });
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => page.evaluate((panel) => document.querySelector(panel)?.contains(document.activeElement), PANEL)).toBe(true);
+    await page.keyboard.press("Escape");
+    // At once, not only when it has slid out.
+    await expect(trigger).toBeFocused({ timeout: 200 });
+    await expect(page.locator(PANEL)).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+
+    // Opened again on its way out, it takes focus like the first time.
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(500);
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused({ timeout: 200 });
+    await page.keyboard.press("Enter");
+    await expect.poll(() => page.evaluate((panel) => document.querySelector(panel)?.contains(document.activeElement), PANEL)).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(page.locator(PANEL)).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+
+  const SECTIONS = [
+    { name: "disclosure", toggle: "Details", moving: "[data-slot=disclosure-panel]", closed: 0 },
+    { name: "accordion", toggle: "Delivery", moving: "[data-slot=accordion-content]", closed: 0 },
+    { name: "collapsible card", toggle: /^(Hide|Show) details$/, moving: "[data-slot=collapsible-card-panel]", closed: 0 },
+  ];
+  for (const { name, toggle, moving, closed } of SECTIONS) {
+    test(`a ${name} opens and closes smoothly, and turns around on the way`, async ({ page }) => {
+      await page.goto("/overlay-motion.html?parts");
+      const button = page.getByRole("button", { name: toggle }).first();
+      /** Presses the button after each wait and reads the height of every frame. */
+      const heights = (waits: number[]) => button.evaluate(async (element: HTMLElement, { selector, waits }) => {
+        const panel = document.querySelector(selector)!;
+        const seen: number[] = [];
+        for (const wait of waits) {
+          element.click();
+          const end = performance.now() + wait;
+          while (performance.now() < end) { await new Promise(requestAnimationFrame); seen.push(panel.getBoundingClientRect().height); }
+        }
+        return seen;
+      }, { selector: moving, waits });
+      const open = (await page.locator(moving).first().boundingBox())!.height;
+      expect(open).toBeGreaterThan(100);
+      const between = (all: number[]) => new Set(all.filter((height) => height > closed + 1 && height < open - 1).map(Math.round)).size;
+
+      const closing = await heights([500]);
+      expect(between(closing)).toBeGreaterThan(4);
+      expect(closing.at(-1)).toBe(closed);
+      const opening = await heights([500]);
+      expect(between(opening)).toBeGreaterThan(4);
+      expect(opening.at(-1)).toBeCloseTo(open, 0);
+      // Pressed again on the way: it never reaches the end it was going to.
+      const turned = await heights([80, 500]);
+      expect(Math.min(...turned)).toBeGreaterThan(closed + 1);
+      expect(turned.at(-1)).toBeCloseTo(open, 0);
+    });
+  }
+
+  test("a collapsible card drops its content once closed, and starts fresh", async ({ page }) => {
+    await page.goto("/overlay-motion.html?parts");
+    const draft = page.getByRole("textbox", { name: "Draft" });
+    await draft.fill("Half a thought");
+    await page.getByRole("button", { name: "Hide details" }).click();
+    await expect(page.locator("[data-slot=collapsible-card] input")).toHaveCount(0);
+    await page.getByRole("button", { name: "Show details" }).click();
+    await expect(draft).toHaveValue("");
+  });
+
+  test("a held key turns months and moves the tab pill without motion", async ({ page }) => {
+    await page.goto("/overlay-motion.html?parts");
+    await page.getByRole("tab", { name: "Day" }).click();
+    await page.waitForTimeout(300);
+    for (const label of ["Week", "Month", "Quarter"]) {
+      await page.keyboard.press("ArrowRight");
+      const trail = await page.getByRole("tab", { name: label }).evaluate(async (tab) => {
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        return Math.abs(document.querySelector("[data-slot=tab-indicator]")!.getBoundingClientRect().left - tab.getBoundingClientRect().left);
+      });
+      expect(trail).toBeLessThan(2);
+    }
+    await page.locator("[role=grid] [role=button][tabindex='0'], [role=grid] button[tabindex='0']").first().focus();
+    for (let month = 0; month < 3; month++) {
+      await page.keyboard.press("PageDown");
+      expect(await page.getByRole("grid").evaluate((grid) => Number(getComputedStyle(grid.closest<HTMLElement>("[style]") ?? grid).opacity))).toBe(1);
+    }
+  });
+
+  test("a bar for selected rows turns around instead of flashing", async ({ page }) => {
+    await page.goto("/overlay-motion.html?parts");
+    const { at, next } = await page.getByRole("button", { name: "Select rows" }).evaluate(async (button: HTMLElement) => {
+      const frame = () => new Promise(requestAnimationFrame);
+      const opacity = () => { const bar = document.querySelector("[data-slot=bulk-action-bar]"); return bar ? Number(getComputedStyle(bar).opacity) : 0; };
+      button.click();
+      for (let left = 60; left > 0 && opacity() < 0.2; left--) await frame();
+      const at = opacity();
+      button.click();
+      const next: number[] = [];
+      for (let left = 6; left > 0; left--) { await frame(); next.push(opacity()); }
+      return { at, next };
+    });
+    expect(Math.max(...next)).toBeLessThan(Math.min(at + 0.35, 0.99));
+  });
+
+  test("a loading bar that starts again starts from the left", async ({ page }) => {
+    await page.goto("/overlay-motion.html?parts");
+    const widths = await page.getByRole("button", { name: "Load" }).evaluate(async (button: HTMLElement) => {
+      const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+      const width = () => { const bar = document.querySelector("[data-slot=top-progress-bar] > div"); return bar ? new DOMMatrix(getComputedStyle(bar).transform).a : 0; };
+      button.click();
+      await wait(300);
+      button.click();
+      await wait(300);
+      const full = width();
+      button.click();
+      await wait(60);
+      return { full, again: width() };
+    });
+    expect(widths.full).toBeGreaterThan(0.95);
+    expect(widths.again).toBeLessThan(0.3);
+  });
+
+  test("an entrance holds no fixed element, and a long list enters in order", async ({ page }) => {
+    await page.goto("/overlay-motion.html?parts");
+    await page.waitForTimeout(400);
+    expect(await page.getByTestId("pinned").evaluate((element) => element.getBoundingClientRect().bottom)).toBe(900);
+    const delays = await page.getByTestId("stagger").evaluate((list) => [...list.children].map((item) => Number.parseFloat(getComputedStyle(item).animationDelay)));
+    expect(delays).toEqual([...delays].sort((a, b) => a - b));
+  });
+});
+
+test("with reduced motion the ring of a highlighted message holds still, then goes", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/overlay-motion.html?parts");
+  // Restarted here, so a slow page load does not count.
+  const rings = await page.locator(".chat-highlight").evaluate(async (bubble: HTMLElement) => {
+    const [flash] = bubble.getAnimations();
+    const at = (time: number) => { flash!.pause(); flash!.currentTime = time; return getComputedStyle(bubble).boxShadow; };
+    const first = at(0);
+    const late = at(1400);
+    flash!.finish();
+    return { first, late, after: getComputedStyle(bubble).boxShadow, outline: getComputedStyle(bubble).outlineStyle };
+  });
+  expect(rings.first).toContain("0px 0px 0px 5px");
+  expect(rings.late).toBe(rings.first);
+  expect(rings.after).not.toContain("5px");
+  expect(rings.outline).toBe("none");
 });

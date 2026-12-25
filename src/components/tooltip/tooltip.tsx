@@ -45,7 +45,7 @@ const tooltipSurface = (size: "compact" | "wide") => cn(
   `z-tooltip flex items-center gap-1.5 rounded-control ${surfaceTier.popover} border border-border px-2 py-1 text-xs text-popover-foreground shadow-popover`,
   size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
   popoverMotion,
-  "duration-(--duration-fast) ease-standard",
+  "duration-(--duration-fast)",
 );
 
 /**

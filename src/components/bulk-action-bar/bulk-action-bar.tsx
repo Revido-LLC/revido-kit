@@ -10,8 +10,8 @@ import { Menu, MenuTrigger } from "../menu/menu";
 /** CSS variable the open bar writes on the document root: its current height. */
 export const BULK_ACTION_BAR_HEIGHT_VAR = "--bulk-action-bar-height";
 
-/** How long the exit animation keeps the bar mounted. */
-const EXIT_MS = 160;
+/** How long the bar stays mounted while it leaves: `--duration-base`. */
+const EXIT_MS = 180;
 
 /**
  * Style for the scroll container above a `BulkActionBar`: reserves the bar's
@@ -96,8 +96,8 @@ export function BulkActionBar({ ref, count, onClear, actions, overflowActions, i
         data-state={open ? "open" : "closed"}
         className={cn(
           "pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-card border border-border bg-background-raised p-2 shadow-popover",
-          "duration-(--duration-base) motion-reduce:animate-none",
-          open ? "animate-in fade-in-0 slide-in-from-bottom-2" : "animate-out fade-out-0 slide-out-to-bottom-2",
+          "transition-[opacity,translate] duration-(--duration-base) ease-standard starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none",
+          !open && "translate-y-2 opacity-0",
         )}
       >
         <span data-slot="bulk-action-bar-count" role="status" className="px-1 text-body font-medium text-foreground tabular-nums">

@@ -189,7 +189,9 @@ describe("Accordion", () => {
     const trigger = screen.getByRole("button", { name: "General" });
     expect(trigger).toHaveClass("px-3", "py-2", "text-xs");
     const content = document.querySelector('[data-slot="accordion-content"]')!;
-    expect(content).toHaveClass("px-3", "pb-3");
+    // On the panel itself the padding would stay visible when closed.
+    expect(content).not.toHaveClass("pb-3");
+    expect(content.firstElementChild).toHaveClass("px-3", "pb-3");
   });
 
   it("pads default density and separates items with a hairline", () => {
@@ -197,7 +199,7 @@ describe("Accordion", () => {
     const trigger = screen.getByRole("button", { name: "General" });
     expect(trigger).toHaveClass("px-4", "py-3", "text-body");
     const content = document.querySelector('[data-slot="accordion-content"]')!;
-    expect(content).toHaveClass("px-4", "pb-4");
+    expect(content.firstElementChild).toHaveClass("px-4", "pb-4");
     const items = document.querySelectorAll('[data-slot="accordion-item"]');
     expect(items[0]).toHaveClass("border-b");
   });

@@ -27,7 +27,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
-import { shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { shouldCloseModalOnInteractOutside, stillUntilReady } from "../../lib/overlay";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { Button, type ButtonProps } from "../button/button";
 
@@ -67,18 +67,31 @@ export interface FocusTargetsProps {
   initialFocusRef?: RefObject<HTMLElement | null>;
   /** Element to restore focus to when the surface closes (e.g., if the trigger unmounted). */
   finalFocusRef?: RefObject<HTMLElement | null>;
+  /** The surface, to bring focus back into it when it is opened again while it still closes. */
+  panel: Element | null;
 }
 
 /**
  * Internal: focuses `initialFocusRef` after a dialog surface mounts and
  * `finalFocusRef` when it unmounts. Rendered inside the surface, so mount and
- * unmount track its open and close.
+ * unmount track its open and close. A surface opened again while it still closes
+ * does not mount again, so React Aria would leave focus on the page behind it,
+ * where Escape and Tab do not reach the dialog: focus moves in here instead.
  * @internal
  */
-export function FocusTargets({ initialFocusRef, finalFocusRef }: FocusTargetsProps) {
+export function FocusTargets({ initialFocusRef, finalFocusRef, panel }: FocusTargetsProps) {
+  const isOpen = useContext(OverlayTriggerStateContext)?.isOpen ?? true;
+  const wasOpen = useRef(isOpen);
+  useEffect(() => {
+    if (wasOpen.current === isOpen) return;
+    wasOpen.current = isOpen;
+    if (!isOpen || !panel || panel.contains(document.activeElement)) return;
+    const target = initialFocusRef?.current ?? panel.querySelector<HTMLElement>('[role="dialog"], [role="alertdialog"]');
+    target?.focus();
+  }, [isOpen, panel, initialFocusRef]);
   // Latest refs without re-running the mount effect (a new ref object mid-open
   // must not refocus or restore early).
-  const latest = useRef<FocusTargetsProps>({});
+  const latest = useRef<Omit<FocusTargetsProps, "panel">>({});
   useLayoutEffect(() => {
     latest.current = { initialFocusRef, finalFocusRef };
   });
@@ -169,9 +182,8 @@ export interface DialogProps {
 
 /**
  * Modal dialog: a focused task or decision that blocks the page until done.
- * 10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:
- * none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
- * so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
+ * 10px radius, popover surface, dimmed backdrop, a short fade and zoom both ways (reduced motion:
+ * none). The page takes clicks again the moment it closes, while the dialog still fades. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
  * `DialogBody` and `DialogFooter`; `DialogClose` closes it.
  *
  * Put it inside a `DialogTrigger` next to its trigger button, or control it with
@@ -211,11 +223,12 @@ export function Dialog({
         // opened later — later in the DOM — paints on top: a dialog opened from a drawer always covers that drawer.
         "z-modal",
         placement === "top" ? "items-start pt-[15vh]" : "items-center",
-        // The enter animation is unconditional and there is no exit animation. React Aria keeps a closing overlay
-        // mounted until the animations running at close finish; a `data-entering`-keyed animation is cancelled when
-        // that attribute drops mid-close, its promise never resolves, and the invisible overlay blocked every click.
-        "animate-in fade-in-0",
-        "duration-(--duration-base) ease-standard motion-reduce:animate-none",
+        // Transitions, never keyframes keyed on the entering state: React Aria keeps a closing overlay mounted until
+        // what runs at close has finished, and a cancelled keyframe animation never does. A closing dialog lets
+        // every click through, on each layer that takes them back with `pointer-events-auto`.
+        "transition-opacity duration-(--duration-base) ease-standard entering:opacity-0 motion-reduce:transition-none",
+        "exiting:pointer-events-none exiting:opacity-0 exiting:duration-(--duration-fast)",
+        stillUntilReady,
         overlayClassName,
       )}
     >
@@ -224,11 +237,12 @@ export function Dialog({
         className={cn(
           "pointer-events-auto relative z-modal flex max-h-full w-full justify-center outline-none",
           SIZES[size],
-          "animate-in fade-in-0 zoom-in-95",
-          "duration-(--duration-base) ease-emphasized motion-reduce:animate-none",
+          "transition-[scale] duration-(--duration-base) ease-emphasized entering:scale-95 motion-reduce:transition-none",
+          "exiting:pointer-events-none exiting:scale-95 exiting:duration-(--duration-fast)",
+          stillUntilReady,
         )}
       >
-        <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} />
+        <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} panel={portalHost} />
         <ModalPortalProvider panel={portalHost}>
         <DescriptionContext.Provider value={value}>
           <AriaDialog
@@ -239,7 +253,7 @@ export function Dialog({
             data-size={size}
             className={cn(
               "relative flex min-h-0 w-full min-w-0 self-stretch flex-col justify-between overflow-hidden rounded-dialog border border-border",
-              `pointer-events-auto ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
+              `pointer-events-auto in-data-exiting:pointer-events-none ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
               className,
             )}
           >

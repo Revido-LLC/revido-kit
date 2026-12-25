@@ -34,7 +34,7 @@ afterEach(() => {
 
 const expectEntrance = (direction: "forward" | "backward") => {
   const [animation, transition] = startAnimation.mock.calls.at(-1)!;
-  expect(animation.opacity).toEqual([0, 1]);
+  expect(animation.opacity).toEqual([0.6, 1]);
   expect(animation.x[1]).toBe(0);
   expect(Math.sign(parseFloat(animation.x[0]))).toBe(direction === "forward" ? 1 : -1);
   expect(transition.duration).toBe(0.15);
@@ -57,15 +57,15 @@ describe("Calendar month motion", () => {
     expect(startAnimation).not.toHaveBeenCalled();
   });
 
-  it("animates PageDown/PageUp without losing keyboard focus", () => {
+  it("turns the month at once from the keyboard, without losing focus", () => {
     render(<Calendar aria-label="Date" defaultFocusedValue={parseDate("2026-10-10")} />);
     const day = screen.getByRole("button", { name: /October 10, 2026/ });
     act(() => day.focus());
     fireEvent.keyDown(day, { key: "PageDown" });
-    expectEntrance("forward");
+    expect(setAnimation).toHaveBeenLastCalledWith({ x: 0, opacity: 1 });
     expect(document.activeElement).toHaveAccessibleName(/November 10, 2026/);
     fireEvent.keyDown(document.activeElement!, { key: "PageUp" });
-    expectEntrance("backward");
+    expect(startAnimation).not.toHaveBeenCalled();
     expect(document.activeElement).toHaveAccessibleName(/October 10, 2026/);
   });
 

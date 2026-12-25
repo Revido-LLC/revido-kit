@@ -1,10 +1,11 @@
 "use client";
 
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useIsPresent, useReducedMotion } from "motion/react";
 import {
   useEffect,
   useRef,
   useState,
+  type ComponentProps,
   type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
@@ -40,6 +41,15 @@ import {
 
 const MotionModalOverlay = m.create(ModalOverlay);
 const MotionModal = m.create(Modal);
+
+/**
+ * Tells React Aria that the sheet is closing while it still slides out. Left "open" until it is gone, it would keep the
+ * page behind it inert and swallow the next clicks.
+ */
+function PresentOverlay(props: ComponentProps<typeof MotionModalOverlay>) {
+  const isPresent = useIsPresent();
+  return <MotionModalOverlay isOpen={isPresent} isExiting={!isPresent} {...props} />;
+}
 
 // Side sheets float: inset from the viewport edges (--drawer-inset) with dialog corners, border and shadow, at every
 // width. `overflow-clip` keeps the rounded corners clean without making the panel a scroll container.
@@ -170,7 +180,7 @@ export function Sheet({
         className="flex min-h-0 flex-1 flex-col justify-between outline-none"
       >
         {(opts) => <>
-          <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} />
+          <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} panel={portalHost} />
           {side === "bottom" ? <SheetGrabber {...grabberProps} /> : null}
           {typeof children === "function" ? children(opts) : children}
         </>}
@@ -184,6 +194,7 @@ export function Sheet({
         state={state}
         isDismissable={isDismissable ?? false}
         isKeyboardDismissDisabled={isKeyboardDismissDisabled}
+        finalFocusRef={finalFocusRef}
       >
         {(ref) => (
           <AnimatePresence>
@@ -211,9 +222,8 @@ export function Sheet({
   return (
     <AnimatePresence>
       {state.isOpen ? (
-        <MotionModalOverlay
+        <PresentOverlay
           key="sheet"
-          isOpen
           onOpenChange={state.setOpen}
           isDismissable={isDismissable ?? true}
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
@@ -221,7 +231,7 @@ export function Sheet({
           data-slot="sheet-overlay"
           // The fade runs on a custom property, never on inline `opacity`: React Aria saves and restores that one while
           // the overlay enters, and on touch it can put Motion's first value (0) back after the fade has finished.
-          className="pointer-events-auto fixed inset-0 z-modal bg-overlay opacity-(--sheet-overlay-opacity)"
+          className="pointer-events-auto fixed inset-0 z-modal bg-overlay opacity-(--sheet-overlay-opacity) exiting:pointer-events-none"
           // motion-exception: mounts after interaction
           initial={{ "--sheet-overlay-opacity": 0 }}
           animate={{ "--sheet-overlay-opacity": 1 }}
@@ -231,7 +241,7 @@ export function Sheet({
           <MotionModal
             ref={setPortalHost}
             data-slot="sheet-panel"
-            className={cn("z-modal", panelClass)}
+            className={cn("z-modal exiting:pointer-events-none", panelClass)}
             style={panelStyle}
             initial={OFFSCREEN[side]}
             animate={{ x: 0, y: 0 }}
@@ -240,7 +250,7 @@ export function Sheet({
           >
             <ModalPortalProvider panel={portalHost}>{content}</ModalPortalProvider>
           </MotionModal>
-        </MotionModalOverlay>
+        </PresentOverlay>
       ) : null}
     </AnimatePresence>
   );
@@ -263,17 +273,20 @@ function SheetGrabber(props: HTMLAttributes<HTMLDivElement>) {
 
 /**
  * Non-modal shell: uses the active portal host, exposes the state to `SheetClose`,
- * closes on Escape from inside, and (opt-in) on a pointer-down outside.
+ * closes on Escape from inside, and (opt-in) on a pointer-down outside. Focus that
+ * was inside goes back to where it was before the sheet opened.
  */
 function NonModalSheet({
   state,
   isDismissable,
   isKeyboardDismissDisabled,
+  finalFocusRef,
   children,
 }: {
   state: OverlayState;
   isDismissable: boolean;
   isKeyboardDismissDisabled: boolean;
+  finalFocusRef?: RefObject<HTMLElement | null>;
   children: (ref: RefObject<HTMLDivElement | null>) => ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -281,7 +294,29 @@ function NonModalSheet({
   const { isOpen, close } = state;
   const { getContainer } = useUNSAFE_PortalContext();
 
+  // Read while rendering: a field with `autoFocus` has already taken focus when effects run.
+  const [opened, setOpened] = useState<{ isOpen: boolean; opener: Element | null; isBack: boolean }>({ isOpen: false, opener: null, isBack: false });
+  if (opened.isOpen !== isOpen) {
+    setOpened({
+      isOpen,
+      opener: isOpen && typeof document !== "undefined" ? document.activeElement : opened.opener,
+      // Opened again while it still slides out: the dialog does not mount again, so it does not take focus by itself.
+      isBack: isOpen && ref.current !== null,
+    });
+  }
+
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (opened.isBack && !ref.current?.contains(document.activeElement)) ref.current?.querySelector<HTMLElement>('[role="dialog"]')?.focus();
+    return () => {
+      const active = document.activeElement;
+      const isFocusLost = !active || active === document.body || ref.current?.contains(active);
+      const target = finalFocusRef?.current ?? opened.opener;
+      if (isFocusLost && target instanceof HTMLElement && target.isConnected) target.focus();
+    };
+  }, [isOpen, opened.opener, opened.isBack, finalFocusRef]);
 
   useEffect(() => {
     if (!isOpen) return;

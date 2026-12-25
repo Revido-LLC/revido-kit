@@ -82,8 +82,10 @@ map package, and no type it publishes may need Google's types. Its examples run 
   and `scroll-ps`/`scroll-pe`. Use `insetInlineStart`/`insetInlineEnd` in
   inline styles. Physical left/right is reserved for real viewport or chart
   coordinates, with an adjacent `// direction-exception: <reason>` comment.
-- **Motion**: menus/popovers use `popoverMotion` from `src/lib/overlay.ts` (CSS from
-  tw-animate-css, switched off for reduced motion) with `duration-(--duration-base)`.
+- **Motion**: menus/popovers use `popoverMotion` from `src/lib/overlay.ts` (CSS
+  transitions, never keyframes, so a layer closed while it opens turns around; switched off for
+  reduced motion) with `duration-(--duration-base)`. Panels that fold use `collapsiblePanel` from
+  `src/lib/collapsible-panel.ts`.
   Sheets, dialogs and the peek panel may use `motion/react` with `springs` from
   `src/motion.ts` (always respect reduced motion).
 - `className` merges last via `cn()` from `src/lib/cn.ts`. Accept `ref` as a prop

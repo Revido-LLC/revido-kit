@@ -266,7 +266,7 @@ export function CommandDialog({
       onOpenChange={onOpenChange}
       aria-label={label}
       // Opened from the keyboard many times a day, so it is there at once: no fade or zoom on the backdrop or the panel.
-      overlayClassName="animate-none! *:animate-none!"
+      overlayClassName="transition-none! *:transition-none!"
     >
       <InDialogContext.Provider value>
         <CommandSizeContext.Provider value={size}>

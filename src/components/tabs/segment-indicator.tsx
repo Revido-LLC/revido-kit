@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
+import { isKeyboardModality } from "../../lib/interaction-modality";
 import { cn } from "../../lib/cn";
 import { segmentStyles } from "./segment-styles";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
@@ -108,7 +109,8 @@ export interface SegmentIndicatorProps {
 /**
  * The decorative pill. Render it as a sibling before the segments, inside a
  * positioned ancestor that is the segments' offset parent. Renders nothing
- * until the selected segment has been measured.
+ * until the selected segment has been measured. From the keyboard it jumps: with
+ * an arrow key held it would trail behind the selection.
  */
 export function SegmentIndicator({ box, animated, slot, className }: SegmentIndicatorProps) {
   if (!box) return null;
@@ -123,7 +125,7 @@ export function SegmentIndicator({ box, animated, slot, className }: SegmentIndi
         // position-exception: animated indicator overlays measured tabs
         "pointer-events-none absolute top-0 left-0 rounded-button-inner",
         segmentStyles.pill,
-        animated && "transition-[transform,width,height] duration-(--duration-base) ease-emphasized motion-reduce:transition-none",
+        animated && !isKeyboardModality() && "transition-[transform,width,height] duration-(--duration-base) ease-emphasized motion-reduce:transition-none",
         className,
       )}
       style={{ width: box.width, height: box.height, transform: `translate(${box.x}px, ${box.y}px)` }}

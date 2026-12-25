@@ -56,6 +56,11 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
 
   const edit = useRef<Event | null>(null);
   const replacement = useRef<Replacement | null>(null);
+  // Every text an edit left behind, with the separators a person put there: undo and redo go back to one of these.
+  const leftBehind = useRef(new Map<string, string>());
+  /** The separators typed in a text that undo or redo brings back; undefined for any other edit. */
+  const restored = (event: Event | null, nextText: string) =>
+    (event as InputEvent | null)?.inputType?.startsWith("history") ? leftBehind.current.get(nextText) : undefined;
 
   // React Aria's state keeps doing the validation, on our number.
   const base = useNumberFieldState({ ...options, value: number, defaultValue: undefined, onChange: setNumber, commitBehavior: "validate" });
@@ -96,7 +101,10 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
       const event = edit.current;
       edit.current = null;
       replacement.current = null;
+      const typed = restored(event, nextText);
+      leftBehind.current.set(shown.text, shown.inserted);
       setShown((current) => {
+        if (typed !== undefined) return { text: nextText, inserted: typed };
         const inserted = Array.from(current.inserted + insertedByEdit(event, current.text, nextText)).filter((char) => nextText.includes(char)).join("");
         // Once typed separators read as thousands they are like the field's own: `1,000` and another `0` is 10000.
         const isGrouped = text.decimalAt(nextText, inserted) === -1 && !Number.isNaN(text.parse(nextText, inserted));
@@ -107,7 +115,11 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
     numberValue: parsed,
     defaultNumberValue: defaultValue === undefined || Number.isNaN(defaultValue) ? initial : defaultValue,
     setNumberValue: setNumber,
-    validate: (candidate) => !(addsToText(edit.current) && text.joins(shown.text, candidate, shown.inserted, replacement.current)) && text.isPartial(candidate, minValue, maxValue),
+    // Autofill and dictation replace the whole text, undo and redo bring back an accepted one; every other edit adds to what is there.
+    validate: (candidate) => {
+      const adds = (edit.current === null || (edit.current as InputEvent).inputType) && restored(edit.current, candidate) === undefined;
+      return !(adds && text.joins(shown.text, candidate, shown.inserted, replacement.current)) && text.isPartial(candidate, minValue, maxValue);
+    },
     canIncrement: canStep && (Number.isNaN(parsed) || next !== undefined),
     canDecrement: canStep && (Number.isNaN(parsed) || before !== undefined),
     // From empty the first step lands on the range's own edge, or on 0.
@@ -134,13 +146,6 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
       if (!Object.is(next, number)) base.commitValidation();
     },
   };
-}
-
-/** Autofill and dictation replace the whole text, undo and redo bring back an accepted one; every other edit adds to what is there. */
-function addsToText(edit: Event | null): boolean {
-  if (edit === null) return true;
-  const { inputType } = edit as InputEvent;
-  return Boolean(inputType) && !inputType.startsWith("history");
 }
 
 function clampRange(value: number, min: number, max: number): number {

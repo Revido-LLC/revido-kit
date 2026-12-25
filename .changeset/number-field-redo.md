@@ -2,4 +2,4 @@
 "@revido/kit": patch
 ---
 
-`NumberField`: redo brings back an amount that replaced another one it shares its ends with, such as `1,250.5` over `250.5`. It was refused as a second amount.
+`NumberField`: undo and redo bring back the number as it was. Redo was refused after `1,250.5` replaced `250.5`, and undoing the 4 in `1,234` showed `1,23` again but saved 123 instead of 1.23.

@@ -337,6 +337,35 @@ describe("NumberField reading and stepping", () => {
     }
   });
 
+  it("reads a number that undo or redo brings back as it was typed", () => {
+    for (const { start, steps, number } of [
+      { start: undefined, steps: [["insertText", "1,23"], ["insertText", "1,234"], ["historyUndo", "1,23"]], number: 1.23 },
+      { start: undefined, steps: [["insertText", "1,23"], ["insertText", "1,234"], ["historyUndo", "1,23"], ["historyRedo", "1,234"]], number: 1234 },
+      { start: 1234, steps: [["insertFromAutoComplete", ""], ["insertText", "1,23"], ["historyUndo", ""], ["historyUndo", "1,234"], ["historyRedo", ""], ["historyRedo", "1,23"]], number: 1.23 },
+      { start: 1234.5, steps: [["deleteContentBackward", ""], ["insertText", "1,23"], ["historyUndo", "1,234.5"]], number: 1234.5 },
+    ] as const) {
+      const onChange = show({ defaultValue: start });
+      for (const [inputType, text] of steps) {
+        fireEvent.input(field(), { target: { value: text }, inputType });
+        expect(field(), `${inputType} ${text}`).toHaveValue(text);
+      }
+      fireEvent.blur(field());
+      if (number === start) expect(onChange).not.toHaveBeenCalled();
+      else expect(onChange).toHaveBeenLastCalledWith(number);
+      cleanup();
+    }
+  });
+
+  it("does not bring back an amount it refused", () => {
+    const onChange = show({ defaultValue: 250.5 });
+    for (const inputType of ["insertText", "historyRedo"]) {
+      fireEvent.input(field(), { target: { value: "100,250.5" }, inputType });
+      expect(field(), inputType).toHaveValue("250.5");
+    }
+    fireEvent.blur(field());
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it("reads a pasted unit once, and keeps the number when the paste is unclear", () => {
     const onChange = show({ formatOptions: { style: "unit", unit: "meter" }, defaultValue: 7 });
     const paste = (text: string) => { field().select(); fireEvent.paste(field(), { clipboardData: { getData: () => text } }); };

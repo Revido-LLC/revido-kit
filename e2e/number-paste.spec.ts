@@ -39,8 +39,35 @@ for (const { before, text } of replacements) {
     await expect(field).toHaveValue(before);
     await field.press("ControlOrMeta+Shift+z");
     await expect(field).toHaveValue(text);
+    await field.blur();
+    await expect(field).toHaveValue(text);
   });
 }
+
+test("undo and redo keep the way a number was typed", async ({ page }) => {
+  await page.goto("/field-format.html");
+  const field = page.getByRole("textbox", { name: "Amount" });
+  await field.fill("");
+  await page.keyboard.insertText("1,23");
+  await page.keyboard.insertText("4");
+  await expect(field).toHaveValue("1,234");
+  await field.press("ControlOrMeta+z");
+  await expect(field).toHaveValue("1,23");
+  await field.blur();
+  await expect(field).toHaveValue("1.23");
+
+  await field.fill("1234");
+  await field.blur();
+  await expect(field).toHaveValue("1,234");
+  await field.press("ControlOrMeta+a");
+  await page.keyboard.insertText("1,23");
+  await field.press("ControlOrMeta+z");
+  await expect(field).toHaveValue("1,234");
+  await field.press("ControlOrMeta+Shift+z");
+  await expect(field).toHaveValue("1,23");
+  await field.blur();
+  await expect(field).toHaveValue("1.23");
+});
 
 test("a second amount pasted into one that keeps its decimals is refused", async ({ page }) => {
   await page.goto("/field-format.html");

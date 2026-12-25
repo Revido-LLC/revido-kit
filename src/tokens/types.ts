@@ -74,6 +74,12 @@ export interface ThemeInput {
     warning: MainColor;
     success: MainColor;
     info: MainColor;
+    /**
+     * Your own category colors, up to 8, in order: the first is `category-1`.
+     * The dot, text and tint are made readable from each, in both modes. A
+     * category that is left out keeps the Kit's color.
+     */
+    categories?: readonly MainColor[];
   };
   /**
    * Corner radii in px. `button` also rounds segmented tabs, toolbars and icon

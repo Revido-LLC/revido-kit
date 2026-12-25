@@ -1,3 +1,4 @@
+import { CATEGORY_COUNT } from "./categories";
 import type { Mode, PerMode, SurfaceName, Theme, ThemeInput } from "./types";
 
 /** System font stack after the primary family (used when the web font is loading or missing). */
@@ -56,6 +57,7 @@ type ThemeOverrides = Omit<Partial<ThemeInput>, "colors" | "radius" | "font" | "
  * @example createTheme({ name: "acme", font: { sans: '"Geist", system-ui, sans-serif', features: "normal" } })
  * @example createTheme({ name: "acme", radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 } })
  * @example createTheme({ name: "acme", border: { strong: { light: 0.6 } }, chat: { surface: "page", radius: 6 }, sidebar: { surface: "brand" } })
+ * @example createTheme({ name: "acme", colors: { categories: ["#7C3AED", "#0D9488", "#DB2777"] } })
  */
 export function createTheme(overrides: ThemeOverrides): Theme {
   const radius = merged(revidoTheme.radius, overrides.radius);
@@ -85,12 +87,13 @@ export function inMode<T extends string | number>(value: PerMode<T>, mode: Mode,
   return typeof value === "object" ? value[mode] ?? fallback : value;
 }
 
+const HEX = /^#(?:[\da-f]{3}|[\da-f]{6})$/i;
 const PAGE_STEPS = [0, 25, 50];
 const SURFACE_STEPS = [...PAGE_STEPS, 75, 100];
 const SURFACE_NAMES: readonly SurfaceName[] = ["page", "canvas", "raised", "sunken", "brand"];
 
 /** Themes also come from JSON and app settings, where a bad value would end up as broken CSS without a word. */
-function checkLook({ name, radius, shadow, border, surface, chat, sidebar, font }: Theme) {
+function checkLook({ name, colors, radius, shadow, border, surface, chat, sidebar, font }: Theme) {
   type Check = (path: string, value: unknown) => void;
   const refuse = (path: string, value: unknown, expected: string): never => {
     throw new Error(`Kit theme "${name}": ${path} must be ${expected}, not ${JSON.stringify(value) ?? String(value)}.`);
@@ -110,6 +113,17 @@ function checkLook({ name, radius, shadow, border, surface, chat, sidebar, font 
   };
   const surfaceName = perMode(oneOf(SURFACE_NAMES));
 
+  const mainColor: Check = (path, value) => {
+    const { l, c, h } = (typeof value === "object" && value !== null ? value : {}) as Record<string, unknown>;
+    const exact = [l, c, h].every(Number.isFinite) && (l as number) >= 0 && (l as number) <= 1 && (c as number) >= 0;
+    if (!exact && !(typeof value === "string" && HEX.test(value))) refuse(path, value, 'a hex color such as "#7C3AED" or { l, c, h } with l from 0 to 1');
+  };
+  const { categories } = colors;
+  if (categories !== undefined) {
+    if (!Array.isArray(categories) || categories.length > CATEGORY_COUNT) refuse("colors.categories", categories, `a list of up to ${CATEGORY_COUNT} colors`);
+    // Array.from also visits holes, which forEach skips.
+    Array.from(categories as unknown[]).forEach((value, index) => mainColor(`colors.categories[${index}]`, value));
+  }
   for (const [key, value] of Object.entries(radius)) amount(`radius.${key}`, value);
   amount("shadow.card", shadow.card);
   perMode(amount)("shadow.hover", shadow.hover);

@@ -37,3 +37,13 @@ it("applies the corners of a snapshot that has them", () => {
   expect(style.getPropertyValue("--radius-button")).toBe("0.5rem");
   expect(style.getPropertyValue("--radius-badge")).toBe("0.375rem");
 });
+
+it("fills in the categories of a snapshot from before there were eight, on its own page and with its own first four", () => {
+  const theme = createKitThemeSnapshot(undefined, "dark");
+  const older = Object.fromEntries(Object.entries(theme.variables).filter(([name]) => !/category-[5-8]|-dot$/.test(name))) as KitThemeSnapshot["variables"];
+  const style = styleOf({ ...theme, variables: { ...older, "--category-1": "#b388ff", "--background": "#101010" } });
+  expect(style.getPropertyValue("--category-1-dot")).toBe("#b388ff");
+  expect(style.getPropertyValue("--category-8")).toBe(theme.variables["--category-8"]);
+  expect(style.getPropertyValue("--category-8-dot")).toBe(theme.variables["--category-8-dot"]);
+  expect(style.getPropertyValue("--badge-category-8")).toMatch(/^color-mix\(in srgb, .+ 18%, #101010\)$/);
+});

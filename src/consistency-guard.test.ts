@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { controlHeight, controlInputVariants, controlMultilineVariants, controlVariants } from "./lib/control-styles";
 import { surfaceTier, tableStyle } from "./lib/surface-styles";
-import { labelSize } from "./lib/label-styles";
+import { labelSize } from "./lib/chip-styles";
 import { defineTokens } from "./tokens/definitions";
 import { revidoTheme } from "./tokens/theme";
 

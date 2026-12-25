@@ -23,6 +23,7 @@ export * from "./calendar";
 export * from "./citation-marker";
 export * from "./card";
 export * from "./checkbox";
+export * from "./chip";
 export * from "./color-picker";
 export * from "./combobox";
 export * from "./country-flag";

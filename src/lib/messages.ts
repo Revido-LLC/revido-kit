@@ -203,6 +203,7 @@ export const kitMessageKeys = [
   "Insert block",
   "Insert {label}",
   "Internal",
+  "Invalid",
   "Internal because the parent comment is internal",
   "Internal — click to share with the client",
   "Internal — only the team can see this comment",

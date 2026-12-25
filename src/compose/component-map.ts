@@ -46,6 +46,7 @@ import { Checklist, ChecklistProgress } from "../components/callout/checklist";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../components/card/card";
 import { CollapsibleCard } from "../components/card/collapsible-card";
 import { Checkbox, CheckboxGroup, CheckboxIndicator } from "../components/checkbox/checkbox";
+import { Chip } from "../components/chip/chip";
 import { ColorPicker } from "../components/color-picker/color-picker";
 import { ComboBox } from "../components/combobox/combobox";
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandLoading, CommandSeparator } from "../components/command/command";
@@ -170,7 +171,7 @@ export const componentMap: ComponentMap = Object.freeze({
   Badge, BarChart, Breadcrumbs, Breakdown, Button, ButtonGroup, Calendar, ComboChart, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
-  CheckboxIndicator, Checklist, ChecklistProgress, CollapsibleCard, ColorPicker, ComboBox,
+  CheckboxIndicator, Checklist, ChecklistProgress, Chip, CollapsibleCard, ColorPicker, ComboBox,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput,
   CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
   DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,

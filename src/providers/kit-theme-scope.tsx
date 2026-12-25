@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { UNSAFE_PortalProvider, useUNSAFE_PortalContext } from "react-aria/PortalProvider";
 import { cn } from "../lib/cn";
 import { useModalPortalContainer } from "../lib/overlay";
+import { CATEGORY_COUNT, categoryColors } from "../tokens/categories";
 import type { KitThemeSnapshot } from "../tokens/theme-snapshot";
 
 export interface KitThemeScopeProps {
@@ -23,7 +24,14 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
   const tint = (percent: number) => `color-mix(in oklab, ${primary} ${percent}%, transparent)`;
   const same = { "--radius-bubble": "--radius-dialog", "--chat": "--background-canvas", "--chat-incoming": "--background-raised", "--chat-outgoing": "--primary-subtle", "--chat-incoming-border": "--border-subtle", "--background-brand": "--badge-primary" } as const;
   const parts = Object.fromEntries(Object.entries(same).flatMap(([name, source]) => variables[source] ? [[name, variables[source]]] : []));
+  const page = variables["--background"];
+  const categories = Object.fromEntries(Array.from({ length: CATEGORY_COUNT }, (_, index) => {
+    const { text, dot, tint: [color, percent] } = categoryColors(index, mode);
+    const name = `--category-${index + 1}` as const;
+    return [[name, text], [`${name}-dot`, variables[name] ?? dot], ...(page ? [[`--badge-category-${index + 1}`, `color-mix(in srgb, ${color} ${percent}%, ${page})`]] : [])];
+  }).flat());
   return {
+    ...categories,
     "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px",
     "--chat-outgoing-border": `color-mix(in oklab, ${primary} 15%, transparent)`, "--sidebar-marker": "0rem", "--label-case": "uppercase", "--label-tracking": "0.025em",
     ...parts, ...variables,

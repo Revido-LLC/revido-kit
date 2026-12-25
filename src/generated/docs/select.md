@@ -241,7 +241,7 @@ Usage fragment · Supply the application values shown below.
                   "properties": {
                     "id": {
                       "type": "string",
-                      "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+                      "description": "Stable identifier, used for selection, links and accessibility."
                     },
                     "label": {
                       "$ref": "#/definitions/shared2"
@@ -259,16 +259,17 @@ Usage fragment · Supply the application values shown below.
                       "$ref": "#/definitions/shared15"
                     },
                     "isDisabled": {
-                      "$ref": "#/definitions/shared16"
+                      "type": "boolean",
+                      "description": "The option cannot be chosen now."
                     },
                     "disabledReason": {
-                      "$ref": "#/definitions/shared17"
+                      "$ref": "#/definitions/shared16"
                     },
                     "tone": {
-                      "$ref": "#/definitions/shared18"
+                      "$ref": "#/definitions/shared17"
                     },
                     "keywords": {
-                      "$ref": "#/definitions/shared19"
+                      "$ref": "#/definitions/shared18"
                     }
                   },
                   "required": [
@@ -384,11 +385,11 @@ Usage fragment · Supply the application values shown below.
   "definitions": {
     "shared2": {
       "type": "string",
-      "description": "Accessible name for the option; provide it when the control needs a clear label."
+      "description": "Visible text of the option, and its accessible name."
     },
     "shared3": {
       "type": "string",
-      "description": "Supporting description below the option title; provide it when the title needs context."
+      "description": "Supporting line, for a label that needs context."
     },
     "shared4": {
       "type": "string",
@@ -601,34 +602,30 @@ Usage fragment · Supply the application values shown below.
           "$ref": "#/definitions/shared14"
         }
       ],
-      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+      "description": "Icon, avatar, status or other visual before the label."
     },
     "shared15": {
       "type": "string",
-      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+      "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
     },
     "shared16": {
-      "type": "boolean",
-      "description": "Disable interaction with the option; use it when the action is unavailable."
+      "type": "string",
+      "description": "With `isDisabled`, why the option cannot be chosen."
     },
     "shared17": {
-      "type": "string",
-      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
-    },
-    "shared18": {
       "type": "string",
       "enum": [
         "default",
         "danger"
       ],
-      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+      "description": "Colour by intent: `danger` for a destructive action."
     },
-    "shared19": {
+    "shared18": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Extra search terms for option; provide them when users may search by synonyms."
+      "description": "Extra search terms, such as synonyms."
     },
     "shared1": {
       "type": "object",
@@ -649,16 +646,17 @@ Usage fragment · Supply the application values shown below.
           "$ref": "#/definitions/shared15"
         },
         "isDisabled": {
-          "$ref": "#/definitions/shared16"
+          "type": "boolean",
+          "description": "The option cannot be chosen now."
         },
         "disabledReason": {
-          "$ref": "#/definitions/shared17"
+          "$ref": "#/definitions/shared16"
         },
         "tone": {
-          "$ref": "#/definitions/shared18"
+          "$ref": "#/definitions/shared17"
         },
         "keywords": {
-          "$ref": "#/definitions/shared19"
+          "$ref": "#/definitions/shared18"
         },
         "id": {
           "anyOf": [

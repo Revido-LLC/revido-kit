@@ -36,7 +36,7 @@ label/empty-state props still take precedence. The complete catalog is in
 | `label` (required) | `string` |  | Visible and accessible label. |
 | `onFiles` (required) | `(files: File[]) => void` |  | Called only when the entire selection is valid; an invalid batch is rejected atomically. |
 | `accept` | `string[]` | `[]` | MIME types, wildcard MIME families, or extensions (for example image/*, .pdf). |
-| `isDisabled` | `boolean` | `false` | Disable interaction with the file drop zone; use it when the action is unavailable. |
+| `isDisabled` | `boolean` | `false` | Turns the drop zone off. |
 | `maxSize` | `number` |  | Maximum bytes per file. |
 | `multiple` | `boolean` | `true` | Allow several files in file drop zone; enable it when the upload accepts a batch. |
 | `children` | `ReactNode` |  |  |
@@ -124,7 +124,7 @@ Usage fragment · Supply the application values shown below.
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the file drop zone; use it when the action is unavailable.",
+      "description": "Turns the drop zone off.",
       "default": false
     },
     "children": {

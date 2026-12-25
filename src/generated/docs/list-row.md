@@ -36,7 +36,7 @@ on mouse and on touch (long press); controls inside the row never start a drag.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `title` (required) | `ReactNode` |  | Primary label (title). |
-| `children` | `ReactNode` |  | Content rendered inside the list row; provide it when composing its body or slots. |
+| `children` | `ReactNode` |  | The row's content. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `leading` | `OptionLeading` |  | Semantic leading visual (status, priority, avatar, icon). |
 | `subtitle` | `ReactNode` |  | Secondary meta under the title (id, client, due…). |
@@ -311,7 +311,7 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the list row; provide it when composing its body or slots."
+      "description": "The row's content."
     },
     "href": {
       "type": "string"

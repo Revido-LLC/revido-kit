@@ -45,12 +45,12 @@ label/empty-state props still take precedence. The complete catalog is in
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `defaultValue` (required) | `DisplayValue` |  | The view's defaults: the button shows a dot when customised, and "Reset" returns here. |
-| `onChange` (required) | `(next: DisplayValue) => void` |  | Receive changes from the display options; use it to update controlled application state. |
-| `value` (required) | `DisplayValue` |  | Controlled value displayed by the display options; provide it when the application owns the current value. |
+| `onChange` (required) | `(next: DisplayValue) => void` |  | Called with the new view settings. |
+| `value` (required) | `DisplayValue` |  | The current view settings. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `groupingRequired` | `boolean` | `false` | The view is always grouped: no "No grouping" choice. |
 | `groupOptions` | `readonly DisplayChoice[]` |  | Fields a list can be grouped by ("No grouping" is offered unless `groupingRequired`). |
-| `label` | `string` |  | Accessible name for the display options; provide it when the control needs a clear label. |
+| `label` | `string` | `"Display"` | Text of the trigger. |
 | `layoutLabel` | `string` |  | Label of the layout row when the choices aren't layouts (e.g. "View" for report types). |
 | `layouts` | `readonly DisplayChoice[]` |  | Layouts of the same data (Board / List): the first setting row, with each layout's icon. |
 | `orderings` | `readonly DisplayChoice[]` |  | Fields a list can be ordered by; a button beside the select flips the direction. |
@@ -270,7 +270,7 @@ Usage fragment · Supply the application values shown below.
         "properties"
       ],
       "additionalProperties": false,
-      "description": "Controlled value displayed by the display options; provide it when the application owns the current value."
+      "description": "The current view settings."
     },
     "defaultValue": {
       "type": "object",
@@ -308,7 +308,8 @@ Usage fragment · Supply the application values shown below.
     },
     "label": {
       "type": "string",
-      "description": "Accessible name for the display options; provide it when the control needs a clear label."
+      "description": "Text of the trigger.",
+      "default": "Display"
     },
     "size": {
       "anyOf": [
@@ -349,15 +350,15 @@ Usage fragment · Supply the application values shown below.
     },
     "shared3": {
       "type": "string",
-      "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+      "description": "Stable identifier, used for selection, links and accessibility."
     },
     "shared4": {
       "type": "string",
-      "description": "Accessible name for the option; provide it when the control needs a clear label."
+      "description": "Visible text of the option, and its accessible name."
     },
     "shared5": {
       "type": "string",
-      "description": "Supporting description below the option title; provide it when the title needs context."
+      "description": "Supporting line, for a label that needs context."
     },
     "shared6": {
       "type": "string",
@@ -573,19 +574,19 @@ Usage fragment · Supply the application values shown below.
           "$ref": "#/definitions/shared16"
         }
       ],
-      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+      "description": "Icon, avatar, status or other visual before the label."
     },
     "shared18": {
       "type": "string",
-      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+      "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
     },
     "shared19": {
       "type": "boolean",
-      "description": "Disable interaction with the option; use it when the action is unavailable."
+      "description": "The option cannot be chosen now."
     },
     "shared20": {
       "type": "string",
-      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+      "description": "With `isDisabled`, why the option cannot be chosen."
     },
     "shared21": {
       "type": "string",
@@ -593,14 +594,14 @@ Usage fragment · Supply the application values shown below.
         "default",
         "danger"
       ],
-      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+      "description": "Colour by intent: `danger` for a destructive action."
     },
     "shared22": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Extra search terms for option; provide them when users may search by synonyms."
+      "description": "Extra search terms, such as synonyms."
     },
     "shared1": {
       "type": "object",

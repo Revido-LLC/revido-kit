@@ -26,8 +26,8 @@ Shared activity row for Timeline and interleaved RecordCommentStream events; use
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `event` (required) | `TimelineEvent` |  | Timeline event rendered by timeline item; provide it when showing activity history. |
-| `as` | `"li" \| "div"` | `"li"` | Element type rendered by timeline item; choose it when semantic HTML needs a different tag. |
+| `event` (required) | `TimelineEvent` |  | The event to show. |
+| `as` | `"li" \| "div"` | `"li"` | HTML element: `div` outside a list. |
 | `density` | `"default" \| "compact"` | `"compact"` | Row spacing for the timeline item; use compact in dense lists and default or comfortable where space allows. |
 | `now` | `Date` | `new Date()` | Reference time used by timeline item for relative labels; provide it for deterministic rendering or tests. |
 | `timeFormat` | `"relative" \| "time" \| "dateTime"` | `"relative"` | "relative" ("3 hours ago"), "time" (time of day; the day heading carries the date) or "dateTime" (date and time of day, for logs read item by item; no tooltip, since the text is already complete). |
@@ -227,7 +227,7 @@ Usage fragment · Supply the application values shown below.
         "action"
       ],
       "additionalProperties": false,
-      "description": "Timeline event rendered by timeline item; provide it when showing activity history."
+      "description": "The event to show."
     },
     "as": {
       "type": "string",
@@ -235,7 +235,7 @@ Usage fragment · Supply the application values shown below.
         "li",
         "div"
       ],
-      "description": "Element type rendered by timeline item; choose it when semantic HTML needs a different tag.",
+      "description": "HTML element: `div` outside a list.",
       "default": "li"
     },
     "now": {

@@ -7,13 +7,13 @@ import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effec
 import { cn } from "../../lib/cn";
 
 export interface ResponsivePanelProps extends Omit<ComponentProps<"div">, "role" | "aria-modal"> {
-  /** Accessible name for the responsive panel; provide it when the control needs a clear label. */
+  /** Accessible name of the panel. */
   label: string;
   /** Open content becomes a modal on small screens; desktop remains in the document layout. */
   active?: boolean;
-  /** Breakpoint below which responsive panel becomes a modal; choose it for narrow layouts. */
+  /** Width below which the panel is a modal; `false` for never. @default "sm" */
   modalBelow?: "sm" | "md" | false;
-  /** Handle dismiss from the responsive panel; provide it when the application needs to respond to that interaction. */
+  /** Called when Escape is pressed in the modal panel. */
   onDismiss?: () => void;
 }
 

@@ -25,8 +25,8 @@ A CSS-only entrance. Server-rendered content becomes visible without hydration.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `as` | `ElementType` | `"div"` | Element type rendered by reveal; choose it when semantic HTML needs a different tag. |
-| `children` | `ReactNode` |  | Content rendered inside the reveal; provide it when composing its body or slots. |
+| `as` | `ElementType` | `"div"` | HTML element to render. |
+| `children` | `ReactNode` |  | The content that enters. |
 | `delay` | `string` |  | CSS entrance delay; use with `animate-enter-stagger` on a parent for a sequence. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -294,12 +294,12 @@ Usage fragment · Supply the application values shown below.
           "$ref": "#/definitions/shared1"
         }
       ],
-      "description": "Element type rendered by reveal; choose it when semantic HTML needs a different tag.",
+      "description": "HTML element to render.",
       "default": "div"
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the reveal; provide it when composing its body or slots."
+      "description": "The content that enters."
     },
     "delay": {
       "type": "string",

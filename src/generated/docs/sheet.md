@@ -29,9 +29,9 @@
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the sheet has no `SheetTitle`. |
-| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the sheet; provide it when composing its body or slots. |
+| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | The sheet's parts: header, body and footer. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes. |
+| `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
@@ -39,7 +39,7 @@
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `maxHeight` | `MaxHeight<number \| string>` | `"95vh"` | Maximum height of a bottom sheet. Defaults to `95vh`. |
 | `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the sheet; use it to synchronize controlled state. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `onRequestClose` | `(() => boolean \| void)` |  | Called after a downward grabber swipe. Return `false` to keep the sheet open. |
 | `side` | `"bottom" \| "left" \| "right"` | `"right"` | Edge it slides in from. Default `right`. |
 | `size` | `"lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
@@ -191,7 +191,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       ],
-      "description": "Content rendered inside the sheet; provide it when composing its body or slots."
+      "description": "The sheet's parts: header, body and footer."
     },
     "side": {
       "type": "string",
@@ -235,7 +235,7 @@ Usage fragment · Supply the application values shown below.
     },
     "defaultOpen": {
       "type": "boolean",
-      "description": "Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes."
+      "description": "Starts open, when uncontrolled."
     },
     "initialFocusRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",

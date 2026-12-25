@@ -31,7 +31,7 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   description?: ReactNode;
   /** Shown when the field is invalid; defaults to the browser/validator message. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
-  /** Hint shown before a value is entered; use it to suggest the expected text field input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
   /** Render a multi-line TextArea instead of an input. */
   multiline?: boolean;

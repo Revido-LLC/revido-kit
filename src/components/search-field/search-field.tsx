@@ -36,7 +36,7 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className"
   /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
   /** @default "Search" */
-  /** Hint shown before a value is entered; use it to suggest the expected search field input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
 }
 

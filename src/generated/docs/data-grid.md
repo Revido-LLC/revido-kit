@@ -40,24 +40,24 @@ label/empty-state props still take precedence. The complete catalog is in
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` (required) | `string` |  | Defines a string value that labels the current element. |
-| `columns` (required) | `DataGridColumn<T>[]` |  | Column definitions, including cell rendering and editing; provide them when configuring the grid. |
+| `columns` (required) | `DataGridColumn<T>[]` |  | The columns: header, cell rendering and editing. |
 | `data` (required) | `T[]` |  | Rows shown by the grid; replace them after loading or committing an edit. |
 | `onCellCommit` (required) | `(change: DataGridCellCommit) => Promise<void>` |  | Persist an edited cell; return a promise so the grid can show pending and failure states. |
 | `columnVisibility` | `Record<string, boolean>` |  | Omitted entries are visible. Controlled when provided. |
 | `columnWidths` | `Record<string, number>` |  | Controlled pixel widths; use onColumnWidthsChange to persist them. |
-| `disabledReason` | `string` |  | Explain why the data grid cannot be used; provide it when disabling an available-looking action. |
-| `emptyState` | `ReactNode` |  | Content shown when there are no rows; provide it to explain how to add or find data. |
+| `disabledReason` | `string` |  | With `isDisabled`, why the grid cannot be used. |
+| `emptyState` | `ReactNode` |  | Shown without rows: say how to add or find data. |
 | `frozenColumns` | `number` | `0` | Freeze the first N visible data columns (selection remains pinned too). |
 | `height` | `number` | `360` | Scroll viewport height in pixels. |
-| `isDisabled` | `boolean` | `false` | Disable interaction with the data grid; use it when the action is unavailable. |
-| `isReadOnly` | `boolean` | `false` | Prevent editing the data grid while keeping its content visible; use it for view-only contexts. |
-| `loading` | `boolean` | `false` | Show the data grid loading state; set it while data is being fetched. |
+| `isDisabled` | `boolean` | `false` | Turns the grid off. |
+| `isReadOnly` | `boolean` | `false` | Cells can be read, not edited. |
+| `loading` | `boolean` | `false` | Shows the loading state. |
 | `onColumnVisibilityChange` | `((visibility: Record<string, boolean>) => void)` |  | Receive visibility changes; use when column preferences are persisted. |
 | `onColumnWidthsChange` | `((widths: Record<string, number>) => void)` |  | Receive resized column widths; use when column sizing is persisted. |
 | `onRowOpen` | `((row: T) => void)` |  | Visible record action and Ctrl/Cmd+Enter from an active cell. |
 | `onRowSelectionChange` | `((ids: string[]) => void)` |  | Receive selected row IDs; use with selectable grids and app-owned selection. |
 | `overscan` | `number` | `5` | Extra mounted rows above and below the viewport. |
-| `readOnlyReason` | `string` |  | Explain why the data grid cannot be used; provide it when disabling an available-looking action. |
+| `readOnlyReason` | `string` |  | With `isReadOnly`, why the cells cannot be edited. |
 | `rowHeight` | `number` | `44` | Fixed row height for windowing; must fit the compact field. |
 | `selectable` | `boolean` | `false` | Enable row selection controls; use when the grid offers bulk actions. |
 | `selectedRowIds` | `string[]` |  | Controlled selected row IDs; provide with onRowSelectionChange when the app owns selection. |
@@ -446,23 +446,25 @@ Usage fragment · Supply the application values shown below.
           }
         ]
       },
-      "description": "Column definitions, including cell rendering and editing; provide them when configuring the grid."
+      "description": "The columns: header, cell rendering and editing."
     },
     "isReadOnly": {
       "type": "boolean",
-      "description": "Prevent editing the data grid while keeping its content visible; use it for view-only contexts.",
+      "description": "Cells can be read, not edited.",
       "default": false
     },
     "readOnlyReason": {
-      "$ref": "#/definitions/shared9"
+      "type": "string",
+      "description": "With `isReadOnly`, why the cells cannot be edited."
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the data grid; use it when the action is unavailable.",
+      "description": "Turns the grid off.",
       "default": false
     },
     "disabledReason": {
-      "$ref": "#/definitions/shared9"
+      "type": "string",
+      "description": "With `isDisabled`, why the grid cannot be used."
     },
     "columnVisibility": {
       "type": "object",
@@ -519,12 +521,12 @@ Usage fragment · Supply the application values shown below.
     },
     "loading": {
       "type": "boolean",
-      "description": "Show the data grid loading state; set it while data is being fetched.",
+      "description": "Shows the loading state.",
       "default": false
     },
     "emptyState": {
       "x-kit": "node",
-      "description": "Content shown when there are no rows; provide it to explain how to add or find data."
+      "description": "Shown without rows: say how to add or find data."
     },
     "showColumnControls": {
       "type": "boolean",
@@ -682,10 +684,6 @@ Usage fragment · Supply the application values shown below.
         "options"
       ],
       "additionalProperties": false
-    },
-    "shared9": {
-      "type": "string",
-      "description": "Explain why the data grid cannot be used; provide it when disabling an available-looking action."
     }
   }
 }

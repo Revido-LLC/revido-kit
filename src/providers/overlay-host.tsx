@@ -14,7 +14,7 @@ import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
  * content element. Kit Dialogs/Sheets don't need it.
  */
 export function OverlayHost({ children }: {
-  /** Content rendered inside the overlay host; provide it when composing its body or slots. */
+  /** The part of the app whose overlays open in this host. */
   children: ReactNode }) {
   const [container, setContainer] = useState<HTMLElement | null>(null);
   const getContainer = useCallback(() => container, [container]);

@@ -42,24 +42,24 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the record drawer; provide it when composing its body or slots. |
-| `isOpen` (required) | `boolean` |  | Controlled open for the record drawer; provide it when the application owns this state. |
-| `onOpenChange` (required) | `(open: boolean) => void` |  | Receive open changes from the record drawer; use it to synchronize controlled state. |
-| `recordType` (required) | `string` |  | Human-readable record type shown in the header and announcements; set it for the opened record. |
-| `title` (required) | `ReactNode` |  | Record title shown in the drawer header; set it for every opened record. |
-| `actions` | `RecordAction[]` |  | Header actions for this record; provide them when users can operate on the open record. |
-| `aria-label` | `string` |  | Accessible name for the record drawer; provide it when the control needs a clear label. |
-| `banner` | `ReactNode` |  | Optional full-width status or warning above the record content; use it for record-level context. |
+| `children` (required) | `ReactNode` |  | The record's main content. |
+| `isOpen` (required) | `boolean` |  | Open state. |
+| `onOpenChange` (required) | `(open: boolean) => void` |  | Called when it opens or closes. |
+| `recordType` (required) | `string` |  | Readable record type for the header and announcements. |
+| `title` (required) | `ReactNode` |  | Record title in the header. |
+| `actions` | `RecordAction[]` |  | Actions on this record, in the header. |
+| `aria-label` | `string` |  | Accessible name; defaults to a text `title`. |
+| `banner` | `ReactNode` |  | Full-width status or warning above the record content. |
 | `breadcrumb` | `ReactNode` |  | Parent trail ending in the record ID. The breadcrumb owns identity. |
 | `comments` | `ReactNode` |  | Chronological activity after the content sections; the composer follows the newest entry. |
 | `embedded` | `boolean` | `false` | Render inside an existing overlay; the host owns focus, scrolling and keyboard events. |
-| `expanded` | `boolean` |  | Whether record drawer uses its expanded layout; set it from the owning expansion state. |
-| `footer` | `ReactNode` |  | Actions or summary below the record content; use it when the drawer needs a persistent footer. |
-| `mode` | `"view" \| "create"` | `"view"` | View or create mode of record drawer; set it to match the record workflow. |
-| `navigation` | `RecordNavigation` |  | Previous and next record controls; provide them when the drawer sits in a result set. |
-| `onBack` | `(() => void)` |  | Handle back from the record drawer; provide it when the application needs to respond to that interaction. |
+| `expanded` | `boolean` |  | Expanded layout, when the app controls it. |
+| `footer` | `ReactNode` |  | Actions or summary that stay below the content. |
+| `mode` | `"view" \| "create"` | `"view"` | `create` puts focus in the title, `view` on the heading. |
+| `navigation` | `RecordNavigation` |  | Previous and next record, also with J/K and the arrow keys. |
+| `onBack` | `(() => void)` |  | Shows a back button; called when it is pressed. |
 | `onExitComplete` | `(() => void)` |  | Forwarded to Peek — keep the drawer mounted until this fires so close can slide out. |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the record drawer; use it to synchronize controlled state. |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when the drawer expands or shrinks. |
 | `propertyBar` | `ReactNode` |  | Compact, wrapping chips at the top of the main column; progress stays inline. |
 | `rail` | `ReactNode` |  | Independently scrolling canvas rail aligned with the main column below the header. |
 | `recordId` | `{ label: string; copyValue: string; }` |  | Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID. |
@@ -209,7 +209,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "isOpen": {
       "type": "boolean",
-      "description": "Controlled open for the record drawer; provide it when the application owns this state."
+      "description": "Open state."
     },
     "embedded": {
       "type": "boolean",
@@ -218,7 +218,7 @@ Usage fragment · Supply the application values shown below.
     },
     "recordType": {
       "type": "string",
-      "description": "Human-readable record type shown in the header and announcements; set it for the opened record."
+      "description": "Readable record type for the header and announcements."
     },
     "size": {
       "type": "string",
@@ -236,7 +236,7 @@ Usage fragment · Supply the application values shown below.
         "view",
         "create"
       ],
-      "description": "View or create mode of record drawer; set it to match the record workflow.",
+      "description": "`create` puts focus in the title, `view` on the heading.",
       "default": "view"
     },
     "breadcrumb": {
@@ -262,7 +262,7 @@ Usage fragment · Supply the application values shown below.
     },
     "title": {
       "x-kit": "node",
-      "description": "Record title shown in the drawer header; set it for every opened record."
+      "description": "Record title in the header."
     },
     "actions": {
       "type": "array",
@@ -313,7 +313,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Header actions for this record; provide them when users can operate on the open record."
+      "description": "Actions on this record, in the header."
     },
     "navigation": {
       "type": "object",
@@ -330,15 +330,15 @@ Usage fragment · Supply the application values shown below.
         "total"
       ],
       "additionalProperties": false,
-      "description": "Previous and next record controls; provide them when the drawer sits in a result set."
+      "description": "Previous and next record, also with J/K and the arrow keys."
     },
     "expanded": {
       "type": "boolean",
-      "description": "Whether record drawer uses its expanded layout; set it from the owning expansion state."
+      "description": "Expanded layout, when the app controls it."
     },
     "banner": {
       "x-kit": "node",
-      "description": "Optional full-width status or warning above the record content; use it for record-level context."
+      "description": "Full-width status or warning above the record content."
     },
     "propertyBar": {
       "x-kit": "node",
@@ -350,7 +350,7 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the record drawer; provide it when composing its body or slots."
+      "description": "The record's main content."
     },
     "rail": {
       "x-kit": "node",
@@ -358,7 +358,7 @@ Usage fragment · Supply the application values shown below.
     },
     "footer": {
       "x-kit": "node",
-      "description": "Actions or summary below the record content; use it when the drawer needs a persistent footer."
+      "description": "Actions or summary that stay below the content."
     }
   },
   "additionalProperties": false,

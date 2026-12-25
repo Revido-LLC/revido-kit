@@ -10,19 +10,19 @@ import { recordKey, recordTypeLabel, type RecordDetailResult, type RecordRef, ty
 import { RecordRow } from "./record-row";
 import { useRecordHistory } from "./use-record-history";
 export interface RecordPeekProps {
-  /** Summary data rendered by record peek; provide it when the record has been loaded. */
+  /** The record to show; `null` closes the panel. */
   summary: RecordSummary | null;
-  /** Handle close from the record peek; provide it when the application needs to respond to that interaction. */
+  /** Called when the panel closes. */
   onClose: () => void;
-  /** Asynchronous loader for a record detail; provide it when record peek opens a record preview. */
+  /** Loads the record's detail. */
   loadDetail: (ref: RecordRef) => Promise<RecordDetailResult>;
-  /** Handle open Page from the record peek; provide it when the application needs to respond to that interaction. */
+  /** Called for "Open page"; without it the record's `href` opens. */
   onOpenPage?: (summary: RecordSummary) => void;
-  /** Handle ask Rev from the record peek; provide it when the application needs to respond to that interaction. */
+  /** Shows "Ask Rev about this" and is called when it is chosen. */
   onAskRev?: (summary: RecordSummary) => void;
-  /** Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer. */
+  /** Goes back to the editable drawer this panel replaced. */
   returnToWorkspace?: { title: string; onBack: () => void };
-  /** Handle open Workspace Issue from the record peek; provide it when the application needs to respond to that interaction. */
+  /** Called for a related record; return `true` to open it in the app's own drawer. */
   onOpenWorkspaceIssue?: (summary: RecordSummary, back: () => void) => boolean }
 /** Read-only record panel on RecordDrawer; host drawer handover uses returnToWorkspace. */
 export function RecordPeek({ summary, onClose, loadDetail, onOpenPage, onAskRev, returnToWorkspace, onOpenWorkspaceIssue }: RecordPeekProps) {

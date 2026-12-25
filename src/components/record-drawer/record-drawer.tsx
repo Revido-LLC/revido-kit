@@ -33,49 +33,49 @@ export interface RecordAction {
 }
 
 export interface RecordDrawerProps {
-  /** Controlled open for the record drawer; provide it when the application owns this state. */
+  /** Open state. */
   isOpen: boolean;
   /** Render inside an existing overlay; the host owns focus, scrolling and keyboard events. */
   embedded?: boolean;
   /** Forwarded to Peek — keep the drawer mounted until this fires so close can slide out. */
   onExitComplete?: () => void;
-  /** Receive open changes from the record drawer; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange: (open: boolean) => void;
-  /** Human-readable record type shown in the header and announcements; set it for the opened record. */
+  /** Readable record type for the header and announcements. */
   recordType: string;
   /** Control size for the record drawer; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: "record" | "md" | "sm";
-  /** View or create mode of record drawer; set it to match the record workflow. */
+  /** `create` puts focus in the title, `view` on the heading. */
   mode?: "view" | "create";
   /** Parent trail ending in the record ID. The breadcrumb owns identity. */
   breadcrumb?: ReactNode;
   /** Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID. */
   recordId?: { label: string; copyValue: string };
-  /** Record title shown in the drawer header; set it for every opened record. */
+  /** Record title in the header. */
   title: ReactNode;
-  /** Header actions for this record; provide them when users can operate on the open record. */
+  /** Actions on this record, in the header. */
   actions?: RecordAction[];
-  /** Previous and next record controls; provide them when the drawer sits in a result set. */
+  /** Previous and next record, also with J/K and the arrow keys. */
   navigation?: RecordNavigation;
-  /** Handle back from the record drawer; provide it when the application needs to respond to that interaction. */
+  /** Shows a back button; called when it is pressed. */
   onBack?: () => void;
-  /** Whether record drawer uses its expanded layout; set it from the owning expansion state. */
+  /** Expanded layout, when the app controls it. */
   expanded?: boolean;
-  /** Receive expanded changes from the record drawer; use it to synchronize controlled state. */
+  /** Called when the drawer expands or shrinks. */
   onExpandedChange?: (expanded: boolean) => void;
-  /** Optional full-width status or warning above the record content; use it for record-level context. */
+  /** Full-width status or warning above the record content. */
   banner?: ReactNode;
   /** Compact, wrapping chips at the top of the main column; progress stays inline. */
   propertyBar?: ReactNode;
   /** Chronological activity after the content sections; the composer follows the newest entry. */
   comments?: ReactNode;
-  /** Content rendered inside the record drawer; provide it when composing its body or slots. */
+  /** The record's main content. */
   children: ReactNode;
   /** Independently scrolling canvas rail aligned with the main column below the header. */
   rail?: ReactNode;
-  /** Actions or summary below the record content; use it when the drawer needs a persistent footer. */
+  /** Actions or summary that stay below the content. */
   footer?: ReactNode;
-  /** Accessible name for the record drawer; provide it when the control needs a clear label. */
+  /** Accessible name; defaults to a text `title`. */
   "aria-label"?: string;
 }
 
@@ -228,7 +228,7 @@ export function useRecordPendingEdits() {
 
 /** Inline property-bar group for progress or a compact summary, immediately after the chips. */
 export function RecordPropertyBarEnd({ children }: {
-  /** Content rendered inside the record property bar end; provide it when composing its body or slots. */
+  /** Progress or a compact summary, right after the chips. */
   children: ReactNode }) {
   return <div data-slot="record-property-bar-end" className="inline-flex items-center gap-1.5">{children}</div>;
 }

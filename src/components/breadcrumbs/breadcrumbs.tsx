@@ -31,7 +31,7 @@ export interface BreadcrumbItem {
 export type BreadcrumbsSize = "default" | "large";
 
 export interface BreadcrumbsProps {
-  /** Items rendered by the breadcrumbs; provide them when configuring its content. */
+  /** The trail, from the top level to the current page. */
   items: BreadcrumbItem[];
   /**
    * Most items shown before the middle collapses into a "…" menu. Default 4:

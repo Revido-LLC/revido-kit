@@ -27,7 +27,7 @@
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` (required) | `BreadcrumbItem[]` |  | Items rendered by the breadcrumbs; provide them when configuring its content. |
+| `items` (required) | `BreadcrumbItem[]` |  | The trail, from the top level to the current page. |
 | `aria-label` | `string` |  | Accessible name of the navigation landmark. Default "Breadcrumbs". |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `endsAtCurrent` | `boolean` | `true` | The last item is the current page (default). Pass false when the trail holds only ancestors and the page renders its own title (PageBar): every item stays a link and a chevron follows the last one. |
@@ -135,7 +135,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Items rendered by the breadcrumbs; provide them when configuring its content."
+      "description": "The trail, from the top level to the current page."
     },
     "maxItems": {
       "type": "number",

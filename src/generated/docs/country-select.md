@@ -43,7 +43,7 @@ code use PhoneField.
 | `isLoading` | `boolean` |  | Shows a spinner in the input while async results load. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onChange` | `((country: string) => void)` |  | Called with the new ISO alpha-2 code (upper case), or `null` when cleared. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected combo box input. |
+| `placeholder` | `string` |  | Hint shown while the field is empty. |
 | `preferredCountries` | `readonly string[]` |  | Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored. |
 | `shape` | `ControlShape` |  | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize` |  | `md` 32px (default) or `compact` 28px. |
@@ -134,7 +134,7 @@ Usage fragment · Supply the application values shown below.
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected combo box input."
+      "description": "Hint shown while the field is empty."
     },
     "size": {
       "type": "string",

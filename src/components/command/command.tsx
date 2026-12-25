@@ -224,13 +224,13 @@ export function CommandSeparator({ className, alwaysRender, ...props }: CommandS
 }
 
 export interface CommandDialogProps extends Omit<CommandProps, "children"> {
-  /** Content rendered inside the command dialog; provide it when composing its body or slots. */
+  /** The `Command` content: input, list and groups. */
   children?: ReactNode;
-  /** Controlled open for the command dialog; provide it when the application owns this state. */
+  /** Open state, when the app controls it. */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the command dialog; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Accessible name of the dialog and the search. Default "Command palette". */
   label?: string;

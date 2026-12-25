@@ -39,11 +39,11 @@ or interactive content — tooltips are invisible on touch; use a `Popover`.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `closeDelay` | `number` | `0` | Delay before closing, ms. Default 0. |
 | `crossOffset` | `number` |  | Shift the tooltip along the trigger's cross axis, in CSS pixels. |
-| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes. |
+| `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `delay` | `number` | `500` | Hover delay before opening, ms. Default 500 (keyboard focus opens immediately). |
-| `isDisabled` | `boolean` |  | Disable interaction with the tooltip; use it when the action is unavailable. |
-| `isOpen` | `boolean` |  | Controlled open for the tooltip; provide it when the application owns this state. |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the tooltip; use it to synchronize controlled state. |
+| `isDisabled` | `boolean` |  | Never shows the tooltip. |
+| `isOpen` | `boolean` |  | Open state, when the app controls it. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `placement` | `Placement` | `"top"` | Default `top`. |
 | `shortcut` | `string \| string[]` |  | Keyboard shortcut rendered as keys after the label, e.g. `["⌘", "K"]` or `"E"`. |
 | `size` | `"compact" \| "wide"` | `"compact"` | Maximum width from Kit layout tokens. |
@@ -188,15 +188,15 @@ Usage fragment · Supply the application values shown below.
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the tooltip; use it when the action is unavailable."
+      "description": "Never shows the tooltip."
     },
     "isOpen": {
       "type": "boolean",
-      "description": "Controlled open for the tooltip; provide it when the application owns this state."
+      "description": "Open state, when the app controls it."
     },
     "defaultOpen": {
       "type": "boolean",
-      "description": "Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes."
+      "description": "Starts open, when uncontrolled."
     },
     "className": {
       "type": "string",

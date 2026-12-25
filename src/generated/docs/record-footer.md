@@ -27,10 +27,10 @@ Record create/edit footer: leading danger action, then cancel and primary. Stack
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `primary` (required) | `RecordCta` |  | Primary action shown by record footer; provide it when users can complete the main next step. |
-| `cancel` | `{ label?: string; onPress: () => void; }` |  | Cancel action in record footer; provide it when users can leave the edit flow. |
+| `primary` (required) | `RecordCta` |  | The main action, such as saving. |
+| `cancel` | `{ label?: string; onPress: () => void; }` |  | Cancel button; asks first when there are unsaved edits. |
 | `hint` | `ReactNode` |  | Supporting hint beside record footer actions; provide it for validation or disabled-action reasons. |
-| `leading` | `RecordCta` |  | Content placed before the main label in record footer; use it for an icon, avatar or other identifier. |
+| `leading` | `RecordCta` |  | Action at the start of the footer, such as deleting. |
 
 See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
@@ -107,7 +107,7 @@ Usage fragment · Supply the application values shown below.
         "label"
       ],
       "additionalProperties": false,
-      "description": "Primary action shown by record footer; provide it when users can complete the main next step."
+      "description": "The main action, such as saving."
     },
     "cancel": {
       "type": "object",
@@ -117,7 +117,7 @@ Usage fragment · Supply the application values shown below.
         }
       },
       "additionalProperties": false,
-      "description": "Cancel action in record footer; provide it when users can leave the edit flow."
+      "description": "Cancel button; asks first when there are unsaved edits."
     },
     "leading": {
       "type": "object",
@@ -149,7 +149,7 @@ Usage fragment · Supply the application values shown below.
         "label"
       ],
       "additionalProperties": false,
-      "description": "Content placed before the main label in record footer; use it for an icon, avatar or other identifier."
+      "description": "Action at the start of the footer, such as deleting."
     },
     "hint": {
       "x-kit": "node",

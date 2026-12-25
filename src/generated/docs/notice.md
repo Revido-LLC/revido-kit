@@ -29,11 +29,11 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "q…` |  | Action control displayed by notice; provide it when users can act on the shown state. |
+| `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "q…` |  | Button or link beside the text. |
 | `actionLayout` | `"surface" \| "separate"` | `"surface"` | Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable. |
 | `emphasis` | `"quiet" \| "strong"` | `"quiet"` | `quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says). |
-| `showIcon` | `boolean` | `true` | Controls whether the notice icon is shown or enabled; set it when that state applies. |
-| `tone` | `NoticeTone` | `"neutral"` | Semantic colour treatment for the notice; choose it to convey status or action intent. |
+| `showIcon` | `boolean` | `true` | Shows the tone's icon. |
+| `tone` | `NoticeTone` | `"neutral"` | Colour and icon by meaning. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -116,7 +116,7 @@ Usage fragment · Supply the application values shown below.
         "warning",
         "danger"
       ],
-      "description": "Semantic colour treatment for the notice; choose it to convey status or action intent.",
+      "description": "Colour and icon by meaning.",
       "default": "neutral"
     },
     "action": {
@@ -156,7 +156,7 @@ Usage fragment · Supply the application values shown below.
         "label"
       ],
       "additionalProperties": false,
-      "description": "Action control displayed by notice; provide it when users can act on the shown state."
+      "description": "Button or link beside the text."
     },
     "actionLayout": {
       "type": "string",
@@ -169,7 +169,7 @@ Usage fragment · Supply the application values shown below.
     },
     "showIcon": {
       "type": "boolean",
-      "description": "Controls whether the notice icon is shown or enabled; set it when that state applies.",
+      "description": "Shows the tone's icon.",
       "default": true
     },
     "emphasis": {

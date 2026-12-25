@@ -34,29 +34,29 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
   className?: string;
   /** Include selected options here to preserve their labels across remote searches. */
   items?: MultiComboBoxOption[];
-  /** Controlled selected Keys for the multi combo box; provide it when the application owns this state. */
+  /** Ids of the selected options, when the app controls them. */
   selectedKeys?: string[];
-  /** Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes. */
+  /** Ids selected at first, when uncontrolled. */
   defaultSelectedKeys?: string[];
-  /** Receive selection changes from the multi combo box; use it to synchronize controlled state. */
+  /** Called with the ids of all selected options. */
   onSelectionChange?: (keys: string[]) => void;
-  /** Controlled input Value for the multi combo box; provide it when the application owns this state. */
+  /** Search text, when the app controls it. */
   inputValue?: string;
-  /** Receive input changes from the multi combo box; use it to synchronize controlled state. */
+  /** Called with the search text as the person types. */
   onInputChange?: (query: string) => void;
   /** Server search. Stale requests are aborted and ignored, including after unmount. */
   loadOptions?: (query: string, signal: AbortSignal) => Promise<MultiComboBoxOption[]>;
-  /** Show the multi combo box loading state; set it while data is being fetched. */
+  /** Shows the loading state. */
   isLoading?: boolean;
   /** External async error; pair with onRetry when the application owns fetching. */
   loadError?: string;
-  /** Handle retry from the multi combo box; provide it when the application needs to respond to that interaction. */
+  /** Called when the person tries again after `loadError`. */
   onRetry?: () => void;
   /** Footer action. The application creates the record and updates the selection. */
   onCreate?: (query: string) => void;
-  /** Text for the create control in the multi combo box; customize it for the surrounding action. */
+  /** Text of the create action, before what was typed. @default "Create" */
   createLabel?: string;
-  /** Hint shown before a value is entered; use it to suggest the expected multi combo box input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
   /** Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;
@@ -64,7 +64,7 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
   variant?: ControlVariant;
   /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame. */
   shape?: ControlShape;
-  /** Content shown by multi combo box when there are no results; provide it to explain the next step. */
+  /** Text without results. @default "No results" */
   emptyState?: string;
 }
 

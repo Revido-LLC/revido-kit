@@ -97,7 +97,7 @@ export function KanbanCardMenuButton({
   children,
   ...props
 }: Omit<ComponentProps<typeof Button>, "variant" | "size"> & {
-  /** Accessible name for the kanban card menu button; provide it when the control needs a clear label. */
+  /** Accessible name of the menu button. */
   label?: string }) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Card actions") : labelMessageOverride;
@@ -158,11 +158,11 @@ export function KanbanCardFooter({ className, ...props }: ComponentProps<"div">)
 }
 
 interface WorkItemKanbanCardProps extends Omit<KanbanCardProps, "title"> {
-  /** Human-readable record ID shown by work item kanban card; provide it when the record has an external reference. */
+  /** Readable record ID, such as `ENG-123`. */
   displayId?: ReactNode;
   /** Right side of the header row (usually a `KanbanCardMenuButton`). */
   menu?: ReactNode;
-  /** Visible title of the work item kanban card; provide it when the item needs a named heading. */
+  /** Title of the work item. */
   title: ReactNode;
   /** Priority badge — capitalised via `formatPriorityLabel` by the caller's badge. */
   priority?: ReactNode;

@@ -28,7 +28,7 @@ Opens the sidebar's mobile sheet from an app header below the md breakpoint.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `label` | `string` |  | Accessible name for the sidebar trigger; provide it when the control needs a clear label. |
+| `label` | `string` | `"Open navigation"` | Accessible name of the button. |
 
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
@@ -66,10 +66,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--sidebar-marker` — Width of the brand marker beside the active sidebar item; 0 hides it. Theme: sidebar.marker. (0rem)
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
 - `--size-control` — Default control height. (2rem)
@@ -99,7 +100,8 @@ Usage fragment · Supply the application values shown below.
     },
     "label": {
       "type": "string",
-      "description": "Accessible name for the sidebar trigger; provide it when the control needs a clear label."
+      "description": "Accessible name of the button.",
+      "default": "Open navigation"
     }
   },
   "additionalProperties": false

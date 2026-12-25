@@ -38,7 +38,7 @@ owns the label and error rendering.
 | `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
 | `labelAction` | `ReactNode` |  | Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). |
 | `multiline` | `boolean` | `false` | Render a multi-line TextArea instead of an input. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected text field input. |
+| `placeholder` | `string` |  | Hint shown while the field is empty. |
 | `prefix` | `string` |  | Flush leading segment separated by a divider inside the field frame, such as `"https://"`. Single-line only; JSON-composable. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Multiline stays `control`. |
 | `size` | `ControlSize` | `"md"` | Control size for the text field; choose a compact size in dense layouts or a larger size for touch targets. |
@@ -153,7 +153,7 @@ Usage fragment · Supply the application values shown below.
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected text field input."
+      "description": "Hint shown while the field is empty."
     },
     "multiline": {
       "type": "boolean",

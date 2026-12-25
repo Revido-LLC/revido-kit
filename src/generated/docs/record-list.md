@@ -27,11 +27,11 @@ Reply surface: ordered mixed records, final-size loading rows, retry, and in-pla
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `refs` (required) | `RecordRef[]` |  | Record references rendered by record list; provide them when the list should resolve a set of records. |
+| `refs` (required) | `RecordRef[]` |  | The records to load and show. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record list; use compact in dense lists and default or comfortable where space allows. |
-| `label` | `string` |  | Accessible name for the record list; provide it when the control needs a clear label. |
-| `onOpen` | `((summary: RecordSummary) => void)` |  | Handle open from the record list; provide it when the application needs to respond to that interaction. |
+| `label` | `string` |  | Accessible name of the list. |
+| `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when a row is pressed. |
 | `results` | `RecordResult[]` |  | Preloaded results in the same order as refs. When omitted, RecordProvider loads them. |
 
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
@@ -96,7 +96,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Record references rendered by record list; provide them when the list should resolve a set of records."
+      "description": "The records to load and show."
     },
     "results": {
       "type": "array",
@@ -317,7 +317,7 @@ Usage fragment · Supply the application values shown below.
     },
     "label": {
       "type": "string",
-      "description": "Accessible name for the record list; provide it when the control needs a clear label."
+      "description": "Accessible name of the list."
     },
     "className": {
       "type": "string",

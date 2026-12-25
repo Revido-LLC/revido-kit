@@ -72,7 +72,7 @@ export type SheetSide = keyof typeof SIDES;
 export type SheetSize = keyof typeof WIDTHS;
 
 export interface SheetProps {
-  /** Content rendered inside the sheet; provide it when composing its body or slots. */
+  /** The sheet's parts: header, body and footer. */
   children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
   /** Edge it slides in from. Default `right`. */
   side?: SheetSide;
@@ -91,9 +91,9 @@ export interface SheetProps {
   isKeyboardDismissDisabled?: boolean;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the sheet; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Element to focus when the surface opens instead of the first tabbable element. */
   initialFocusRef?: RefObject<HTMLElement | null>;

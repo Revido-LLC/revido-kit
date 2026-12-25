@@ -29,8 +29,8 @@ PropertyNumber when the viewer can change the value.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the property value; provide it when composing its body or slots. |
-| `icon` | `ReactNode` |  | Icon shown by property value; choose it when the item needs a recognizable visual cue. |
+| `children` (required) | `ReactNode` |  | The value. |
+| `icon` | `ReactNode` |  | Icon before the value. |
 | `isEmpty` | `boolean` | `false` | Read-only placeholder state, such as an unassigned owner. |
 | `leading` | `OptionLeading` |  | Semantic value visual (status, avatar, priority, color or custom icon); takes precedence over icon. |
 | `unit` | `ReactNode` |  | Inline unit for a computed fact, e.g. 7 SP. |
@@ -163,7 +163,7 @@ export default function ProjectClient() {
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the property value; provide it when composing its body or slots."
+      "description": "The value."
     },
     "unit": {
       "x-kit": "node",
@@ -171,7 +171,7 @@ export default function ProjectClient() {
     },
     "icon": {
       "x-kit": "node",
-      "description": "Icon shown by property value; choose it when the item needs a recognizable visual cue."
+      "description": "Icon before the value."
     },
     "leading": {
       "oneOf": [

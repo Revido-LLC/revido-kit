@@ -6,15 +6,15 @@ import { cn } from "../../lib/cn";
 import { interactiveMotion } from "../../lib/surface-styles";
 
 export interface CitationMarkerProps {
-  /** Citation index displayed by citation marker; provide it to match the source list. */
+  /** Number of the source in the source list. */
   number: number;
-  /** Visible title of the citation marker; provide it when the item needs a named heading. */
+  /** Title of the source. */
   title: string;
   /** Quoted source passage in citation marker; provide it so readers can inspect the citation. */
   passage: string;
   /** Optional source location included in the accessible name. */
   locator?: string;
-  /** Handle open from the citation marker; provide it when the application needs to respond to that interaction. */
+  /** Called with the number when the marker is pressed. */
   onOpen: (number: number) => void;
   className?: string;
 }

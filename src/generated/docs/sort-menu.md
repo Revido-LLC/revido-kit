@@ -35,11 +35,11 @@ table (the table owns that).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `defaultValue` (required) | `SortValue` |  | The view's default order: the button shows the sort only when it differs, and "Reset" returns here. |
-| `onChange` (required) | `(next: SortValue) => void` |  | Receive changes from the sort menu; use it to update controlled application state. |
-| `options` (required) | `readonly SortOption[]` |  | Options rendered by the sort menu; provide them when configuring its content. |
-| `value` (required) | `SortValue` |  | Controlled value displayed by the sort menu; provide it when the application owns the current value. |
+| `onChange` (required) | `(next: SortValue) => void` |  | Called with the new field and direction. |
+| `options` (required) | `readonly SortOption[]` |  | The fields people can sort by. |
+| `value` (required) | `SortValue` |  | The current field and direction. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `label` | `string` |  | Accessible name for the sort menu; provide it when the control needs a clear label. |
+| `label` | `string` | `"Sort"` | Text of the trigger. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"sm"` | Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it. |
 
 ## Examples
@@ -115,15 +115,15 @@ Usage fragment · Supply the application values shown below.
         "properties": {
           "id": {
             "type": "string",
-            "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+            "description": "Stable identifier, used for selection, links and accessibility."
           },
           "label": {
             "type": "string",
-            "description": "Accessible name for the option; provide it when the control needs a clear label."
+            "description": "Visible text of the option, and its accessible name."
           },
           "description": {
             "type": "string",
-            "description": "Supporting description below the option title; provide it when the title needs context."
+            "description": "Supporting line, for a label that needs context."
           },
           "meta": {
             "type": "string",
@@ -309,19 +309,19 @@ Usage fragment · Supply the application values shown below.
                 "additionalProperties": false
               }
             ],
-            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the label."
           },
           "shortcut": {
             "type": "string",
-            "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+            "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
           },
           "isDisabled": {
             "type": "boolean",
-            "description": "Disable interaction with the option; use it when the action is unavailable."
+            "description": "The option cannot be chosen now."
           },
           "disabledReason": {
             "type": "string",
-            "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+            "description": "With `isDisabled`, why the option cannot be chosen."
           },
           "tone": {
             "type": "string",
@@ -329,14 +329,14 @@ Usage fragment · Supply the application values shown below.
               "default",
               "danger"
             ],
-            "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+            "description": "Colour by intent: `danger` for a destructive action."
           },
           "keywords": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Extra search terms for option; provide them when users may search by synonyms."
+            "description": "Extra search terms, such as synonyms."
           },
           "directionLabels": {
             "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
@@ -349,7 +349,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Options rendered by the sort menu; provide them when configuring its content."
+      "description": "The fields people can sort by."
     },
     "value": {
       "type": "object",
@@ -370,7 +370,7 @@ Usage fragment · Supply the application values shown below.
         "direction"
       ],
       "additionalProperties": false,
-      "description": "Controlled value displayed by the sort menu; provide it when the application owns the current value."
+      "description": "The current field and direction."
     },
     "defaultValue": {
       "type": "object",
@@ -395,7 +395,8 @@ Usage fragment · Supply the application values shown below.
     },
     "label": {
       "type": "string",
-      "description": "Accessible name for the sort menu; provide it when the control needs a clear label."
+      "description": "Text of the trigger.",
+      "default": "Sort"
     },
     "size": {
       "anyOf": [

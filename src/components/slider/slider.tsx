@@ -26,7 +26,7 @@ export interface SliderProps
   showValue?: boolean;
   /** A number for one thumb, an array for one thumb per entry (a range). */
   value?: SliderValue;
-  /** Initial uncontrolled value for the slider; use it when the application does not control subsequent changes. */
+  /** Starting value, when uncontrolled. */
   defaultValue?: SliderValue;
   /** Called continuously while dragging, with the same shape as `value`. */
   onChange?: (value: SliderValue) => void;

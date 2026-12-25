@@ -50,13 +50,13 @@ const PEEK_INSET = "var(--peek-inset, var(--drawer-inset))";
 type OverlayState = NonNullable<ContextType<typeof OverlayTriggerStateContext>>;
 
 export interface PeekProps {
-  /** Content rendered inside the peek; provide it when composing its body or slots. */
+  /** The panel's content. */
   children?: ReactNode;
-  /** Controlled open for the peek; provide it when the application owns this state. */
+  /** Open state, when the app controls it. */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the peek; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the peek; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. */
   onExitComplete?: () => void;
@@ -71,9 +71,9 @@ export interface PeekProps {
   size?: keyof typeof WIDTHS;
   /** Controlled expanded (full-width) state. */
   expanded?: boolean;
-  /** Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes. */
+  /** Starts expanded, when uncontrolled. */
   defaultExpanded?: boolean;
-  /** Receive expanded changes from the peek; use it to synchronize controlled state. */
+  /** Called when the panel expands or shrinks. */
   onExpandedChange?: (expanded: boolean) => void;
   className?: string;
 }

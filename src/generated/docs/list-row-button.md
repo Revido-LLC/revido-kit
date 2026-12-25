@@ -26,27 +26,27 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` (required) | `ReactNode` |  | Visible title of the list row button; provide it when the item needs a named heading. |
+| `title` (required) | `ReactNode` |  | First line of the row. |
 | `asChild` | `boolean` |  | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
-| `data-slot` | `string` |  | Stable slot marker on list row button; set it only when integrating with Kit-owned slot styling. |
+| `data-slot` | `string` |  | Replaces the `data-slot` marker, for Kit slot styling only. |
 | `density` | `"compact" \| "comfortable"` | `"compact"` | Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows. |
-| `description` | `ReactNode` |  | Supporting description below the list row button title; provide it when the title needs context. |
+| `description` | `ReactNode` |  | Line below the title. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
-| `leading` | `ReactNode` |  | Content placed before the main label in list row button; use it for an icon, avatar or other identifier. |
+| `leading` | `ReactNode` |  | Icon, avatar or other visual before the text. |
 | `loading` | `boolean` |  | Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. |
-| `meta` | `ReactNode` |  | Metadata shown by list row button; provide it when the row needs a date, owner or status. |
+| `meta` | `ReactNode` |  | Date, owner or status at the end of the first line. |
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `pending` | `boolean` |  | An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label, and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed. Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name. With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it; no effect with `asChild`. |
 | `reloadDocument` | `boolean` |  | With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the page unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download or a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating, unfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a button. It brings `target`, `rel` and `download`, which apply only here: `target="_blank"` also adds `rel="noopener noreferrer"` (merged with your `rel`) and a screen-reader note that it opens in a new tab; `download` (true, or a file name) downloads the target. |
-| `selected` | `boolean` |  | Whether list row button represents the current selection; set it from selection state. |
+| `selected` | `boolean` |  | Marks the current row. |
 | `shape` | `"button" \| "pill" \| "control"` |  | `button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height: a compact size in dense toolbars, an icon size for icon-only buttons. |
-| `supporting` | `ReactNode` |  | Supporting text in list row button; provide it when the primary label needs a second line. |
-| `trailing` | `ReactNode` |  | Content placed after the main label in list row button; use it for metadata or a secondary control. |
-| `unread` | `boolean` |  | Mark list row button as unread; set it when the item has not been seen. |
+| `supporting` | `ReactNode` |  | Extra line below the description. |
+| `trailing` | `ReactNode` |  | Metadata or status after the text. |
+| `unread` | `boolean` |  | Makes the title bold for something not seen yet. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -170,31 +170,31 @@ Usage fragment · Supply the application values shown below.
     },
     "data-slot": {
       "type": "string",
-      "description": "Stable slot marker on list row button; set it only when integrating with Kit-owned slot styling."
+      "description": "Replaces the `data-slot` marker, for Kit slot styling only."
     },
     "title": {
       "x-kit": "node",
-      "description": "Visible title of the list row button; provide it when the item needs a named heading."
+      "description": "First line of the row."
     },
     "description": {
       "x-kit": "node",
-      "description": "Supporting description below the list row button title; provide it when the title needs context."
+      "description": "Line below the title."
     },
     "meta": {
       "x-kit": "node",
-      "description": "Metadata shown by list row button; provide it when the row needs a date, owner or status."
+      "description": "Date, owner or status at the end of the first line."
     },
     "leading": {
       "x-kit": "node",
-      "description": "Content placed before the main label in list row button; use it for an icon, avatar or other identifier."
+      "description": "Icon, avatar or other visual before the text."
     },
     "trailing": {
       "x-kit": "node",
-      "description": "Content placed after the main label in list row button; use it for metadata or a secondary control."
+      "description": "Metadata or status after the text."
     },
     "supporting": {
       "x-kit": "node",
-      "description": "Supporting text in list row button; provide it when the primary label needs a second line."
+      "description": "Extra line below the description."
     },
     "density": {
       "type": "string",
@@ -207,11 +207,11 @@ Usage fragment · Supply the application values shown below.
     },
     "selected": {
       "type": "boolean",
-      "description": "Whether list row button represents the current selection; set it from selection state."
+      "description": "Marks the current row."
     },
     "unread": {
       "type": "boolean",
-      "description": "Mark list row button as unread; set it when the item has not been seen."
+      "description": "Makes the title bold for something not seen yet."
     },
     "className": {
       "type": "string",

@@ -8,11 +8,11 @@ import { RecordEditsContext } from "./use-pending-edits";
 
 /** Record create/edit footer: leading danger action, then cancel and primary. Stacks on phones. */
 export function RecordFooter({ primary, cancel, leading, hint }: {
-  /** Primary action shown by record footer; provide it when users can complete the main next step. */
+  /** The main action, such as saving. */
   primary: RecordCta;
-  /** Cancel action in record footer; provide it when users can leave the edit flow. */
+  /** Cancel button; asks first when there are unsaved edits. */
   cancel?: { label?: string; onPress: () => void };
-  /** Content placed before the main label in record footer; use it for an icon, avatar or other identifier. */
+  /** Action at the start of the footer, such as deleting. */
   leading?: RecordCta;
   /** Supporting hint beside record footer actions; provide it for validation or disabled-action reasons. */
   hint?: ReactNode;

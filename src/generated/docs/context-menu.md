@@ -34,7 +34,7 @@ undiscoverable and absent on touch.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `onClose` (required) | `() => void` |  | Handle close from the context menu; provide it when the application needs to respond to that interaction. |
+| `onClose` (required) | `() => void` |  | Called when the menu closes. |
 | `position` (required) | `Point \| null` |  | Where to open (from `useContextMenu().menuProps`); `null` = closed. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Where the focus should be set. |

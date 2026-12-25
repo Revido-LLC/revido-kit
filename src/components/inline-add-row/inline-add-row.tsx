@@ -12,20 +12,20 @@ import { TextField } from "../input/text-field";
 export interface InlineAddRowProps {
   /** Visible ghost-row action and accessible field label, e.g. "Add task". */
   label: string;
-  /** Hint shown before a value is entered; use it to suggest the expected inline add row input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
   /** Creates by name. Reject to keep the draft for retry. */
   onCreate?: (name: string) => void | Promise<void>;
   /** Optional canonical form for details beyond the name. */
   onOpenFullForm?: () => void;
-  /** Text for the full Form control in the inline add row; customize it for the surrounding action. */
+  /** Accessible name of the full form button. @default "Open full form" */
   fullFormLabel?: string;
   /** Use the denser presentation of inline add row; enable it in narrow or information-dense layouts. */
   compact?: boolean;
   className?: string;
   /** Controlled editor state, for a collection's section-header add action. */
   isOpen?: boolean;
-  /** Receive open changes from the inline add row; use it to synchronize controlled state. */
+  /** Called when the row opens or closes. */
   onOpenChange?: (open: boolean) => void;
   /** A section can own the trigger while this component owns the draft. */
   hideTrigger?: boolean;

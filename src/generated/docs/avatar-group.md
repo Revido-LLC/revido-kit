@@ -27,9 +27,9 @@ ring in the page background so the overlap reads; on a card, pass
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the avatar group; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode` |  | The `Avatar`s. |
 | `max` | `number` |  | Show at most this many avatars, then a "+N" chip. |
-| `shape` | `AvatarShape` |  | Avatar outline shape in avatar group; choose it to match the identity treatment. |
+| `shape` | `AvatarShape` |  | `person` for circles, `company` for rounded squares. |
 | `size` | `AvatarSize` | `"md"` | Size for every Avatar in the group (an Avatar's own `size` wins). Default `md`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -97,11 +97,11 @@ Usage fragment · Supply the application values shown below.
         "person",
         "company"
       ],
-      "description": "Avatar outline shape in avatar group; choose it to match the identity treatment."
+      "description": "`person` for circles, `company` for rounded squares."
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the avatar group; provide it when composing its body or slots."
+      "description": "The `Avatar`s."
     },
     "className": {
       "type": "string",

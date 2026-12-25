@@ -35,9 +35,9 @@ Configure reference search, chip rendering and navigation once for an app or pro
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the editor provider; provide it when composing its body or slots. |
-| `resolveMediaSrc` | `MediaSrcResolver` |  | Resolver for private media URLs in editor provider; provide it when stored paths need signed display URLs. |
-| `sources` | `ReferenceSource<unknown>[]` | `emptySources` | Reference sources available to editor provider; provide them when mentions or linked records can be inserted. |
+| `children` (required) | `ReactNode` |  | The editors that share these sources. |
+| `resolveMediaSrc` | `MediaSrcResolver` |  | Turns a stored media path into a URL the browser can load, such as a signed one. |
+| `sources` | `ReferenceSource<unknown>[]` | `emptySources` | Sources that find and resolve mentions and linked records. |
 
 ## Examples
 
@@ -160,15 +160,15 @@ const projectSources = [
         ],
         "additionalProperties": false
       },
-      "description": "Reference sources available to editor provider; provide them when mentions or linked records can be inserted."
+      "description": "Sources that find and resolve mentions and linked records."
     },
     "resolveMediaSrc": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Resolver for private media URLs in editor provider; provide it when stored paths need signed display URLs."
+      "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the editor provider; provide it when composing its body or slots."
+      "description": "The editors that share these sources."
     }
   },
   "additionalProperties": false,

@@ -66,13 +66,13 @@ export interface DisplayOptionsProps {
   properties?: readonly DisplayChoice[];
   /** On/off view options, e.g. "Show archived". */
   toggles?: readonly DisplayChoice[];
-  /** Controlled value displayed by the display options; provide it when the application owns the current value. */
+  /** The current view settings. */
   value: DisplayValue;
-  /** Receive changes from the display options; use it to update controlled application state. */
+  /** Called with the new view settings. */
   onChange: (next: DisplayValue) => void;
   /** The view's defaults: the button shows a dot when customised, and "Reset" returns here. */
   defaultValue: DisplayValue;
-  /** Accessible name for the display options; provide it when the control needs a clear label. */
+  /** Text of the trigger. @default "Display" */
   label?: string;
   /** Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. */
   size?: ButtonProps["size"];

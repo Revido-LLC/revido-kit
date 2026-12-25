@@ -24,7 +24,7 @@ export interface ChecklistItem {
 /** A readiness list, or actionable missing-item chips for a compact header. */
 export interface ChecklistProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
-  /** Items rendered by the checklist; provide them when configuring its content. */
+  /** The requirements and their state. */
   items: readonly ChecklistItem[];
   /** Visual treatment for the checklist; choose the variant that matches its context and emphasis. */
   variant?: "list" | "compact";
@@ -32,9 +32,9 @@ export interface ChecklistProps extends HTMLAttributes<HTMLDivElement> {
   grouped?: boolean;
   /** Render progress alongside the group title. Containers can also use getChecklistSummary. */
   summary?: (summary: ChecklistSummary) => ReactNode;
-  /** Maximum requirement items shown before expansion in checklist; set it for a compact summary. */
+  /** Missing items shown as chips before "+N". @default 3 */
   maxVisible?: number;
-  /** Handle show All from the checklist; provide it when the application needs to respond to that interaction. */
+  /** Called for "+N", instead of showing the rest in place. */
   onShowAll?: () => void;
 }
 

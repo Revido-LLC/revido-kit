@@ -33,11 +33,11 @@ it opens.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | `ReactNode` |  | Content rendered inside the command dialog; provide it when composing its body or slots. |
-| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes. |
-| `isOpen` | `boolean` |  | Controlled open for the command dialog; provide it when the application owns this state. |
+| `children` | `ReactNode` |  | The `Command` content: input, list and groups. |
+| `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
+| `isOpen` | `boolean` |  | Open state, when the app controls it. |
 | `label` | `string` |  | Accessible name of the dialog and the search. Default "Command palette". |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the command dialog; use it to synchronize controlled state. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `size` | `CommandSize` | `"md"` | Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -99,15 +99,15 @@ useShortcut("mod+k", () => setOpen((o) => !o));
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the command dialog; provide it when composing its body or slots."
+      "description": "The `Command` content: input, list and groups."
     },
     "isOpen": {
       "type": "boolean",
-      "description": "Controlled open for the command dialog; provide it when the application owns this state."
+      "description": "Open state, when the app controls it."
     },
     "defaultOpen": {
       "type": "boolean",
-      "description": "Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes."
+      "description": "Starts open, when uncontrolled."
     },
     "label": {
       "type": "string",

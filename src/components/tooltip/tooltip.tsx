@@ -28,13 +28,13 @@ export interface TooltipProps {
   delay?: number;
   /** Delay before closing, ms. Default 0. */
   closeDelay?: number;
-  /** Disable interaction with the tooltip; use it when the action is unavailable. */
+  /** Never shows the tooltip. */
   isDisabled?: boolean;
-  /** Controlled open for the tooltip; provide it when the application owns this state. */
+  /** Open state, when the app controls it. */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the tooltip; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   className?: string;
 }

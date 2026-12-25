@@ -11,13 +11,13 @@ export interface TierOption<Value extends string | number = string> {
 }
 
 export interface TierStepperProps<Value extends string | number = string> {
-  /** Accessible name for the tier stepper; provide it when the control needs a clear label. */
+  /** Visible label and accessible name. */
   label: string;
-  /** Options rendered by the tier stepper; provide them when configuring its content. */
+  /** The tiers, from low to high. */
   options: readonly TierOption<Value>[];
-  /** Controlled value displayed by the tier stepper; provide it when the application owns the current value. */
+  /** Value of the current tier. */
   value: Value;
-  /** Receive changes from the tier stepper; use it to update controlled application state. */
+  /** Called with the value of the new tier. */
   onChange: (value: Value) => void;
   /** Text shown when decrement is unavailable. */
   minReason: string;
@@ -27,7 +27,7 @@ export interface TierStepperProps<Value extends string | number = string> {
   description?: string;
   /** The decision-page control size. */
   size?: "lg";
-  /** Disable interaction with the tier stepper; use it when the action is unavailable. */
+  /** Turns the control off. */
   isDisabled?: boolean;
   className?: string;
 }

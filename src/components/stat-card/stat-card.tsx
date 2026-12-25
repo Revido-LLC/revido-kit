@@ -37,16 +37,16 @@ export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
 const StatCardPressable = createContext(false);
 
 export interface StatCardActionProps {
-  /** Content rendered inside the stat card action; provide it when composing its body or slots. */
+  /** Text or icon of the action. */
   children: ReactNode;
   /** In-app press handler (filter, switch tab, open a related list). */
   onPress?: () => void;
   /** Navigate through the Kit router when set. */
   href?: string;
   className?: string;
-  /** Accessible name for the stat card action; provide it when the control needs a clear label. */
+  /** Accessible name, needed for an icon alone. */
   "aria-label"?: string;
-  /** Disable interaction with the stat card action; use it when the action is unavailable. */
+  /** Turns the action off. */
   isDisabled?: boolean;
 }
 

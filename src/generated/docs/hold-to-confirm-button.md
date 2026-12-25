@@ -36,7 +36,7 @@ impossible there. Not for routine actions (use `Button`) or undoable ones.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `onConfirm` (required) | `() => void` |  | Runs once the button has been held for `holdDurationMs`. |
-| `children` | `ReactNode` |  | Content rendered inside the hold to confirm button; provide it when composing its body or slots. |
+| `children` | `ReactNode` |  | Button text. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
 | `holdDurationMs` | `number` | `1200` | How long the press must be held, in milliseconds. |
 | `holdHint` | `string` |  | Screen-reader instruction, linked with `aria-describedby`. Default: "Press and hold for 1.2 seconds to confirm." Translate it when you localise. |
@@ -186,7 +186,7 @@ const [confirmed, setConfirmed] = useState(0);
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the hold to confirm button; provide it when composing its body or slots."
+      "description": "Button text."
     },
     "className": {
       "type": "string",

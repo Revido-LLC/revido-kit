@@ -343,7 +343,7 @@
       "name": "command-group",
       "type": "registry:ui",
       "title": "CommandGroup",
-      "description": "A titled group of items (`heading` renders small uppercase)."
+      "description": "A titled group of items (`heading` renders as a small label)."
     },
     {
       "name": "command-input",

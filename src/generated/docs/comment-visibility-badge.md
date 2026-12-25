@@ -27,10 +27,10 @@ One visibility treatment for comments and replies. Only authors receive the opti
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `isInternal` (required) | `boolean` |  | Controls whether the comment visibility badge internal is shown or enabled; set it when that state applies. |
+| `isInternal` (required) | `boolean` |  | The comment is internal, not shared with the client. |
 | `inherited` | `boolean` | `false` | Replies inherit their internal parent's visibility and cannot change it. |
-| `isDisabled` | `boolean` |  | Disable interaction with the comment visibility badge; use it when the action is unavailable. |
-| `onPress` | `(() => void)` |  | Handle press from the comment visibility badge; provide it when the application needs to respond to that interaction. |
+| `isDisabled` | `boolean` |  | Turns the button off. |
+| `onPress` | `(() => void)` |  | Makes the badge a button that switches the visibility. |
 
 See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
@@ -78,7 +78,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "isInternal": {
       "type": "boolean",
-      "description": "Controls whether the comment visibility badge internal is shown or enabled; set it when that state applies."
+      "description": "The comment is internal, not shared with the client."
     },
     "inherited": {
       "type": "boolean",
@@ -87,7 +87,7 @@ Usage fragment · Supply the application values shown below.
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the comment visibility badge; use it when the action is unavailable."
+      "description": "Turns the button off."
     }
   },
   "additionalProperties": false,

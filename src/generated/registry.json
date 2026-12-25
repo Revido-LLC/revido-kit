@@ -1014,7 +1014,7 @@
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "description": "Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes.",
+          "description": "Starts open, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -1066,7 +1066,7 @@
           "name": "onOpenChange",
           "type": "((isOpen: boolean) => void)",
           "required": false,
-          "description": "Receive open changes from the alert dialog; use it to synchronize controlled state.",
+          "description": "Called when it opens or closes.",
           "source": "kit"
         }
       ]
@@ -2395,7 +2395,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the avatar group; provide it when composing its body or slots.",
+          "description": "The `Avatar`s.",
           "source": "kit"
         },
         {
@@ -2409,7 +2409,7 @@
           "name": "shape",
           "type": "AvatarShape",
           "required": false,
-          "description": "Avatar outline shape in avatar group; choose it to match the identity treatment.",
+          "description": "`person` for circles, `company` for rounded squares.",
           "source": "kit"
         },
         {
@@ -2869,7 +2869,7 @@
           "name": "items",
           "type": "BreadcrumbItem[]",
           "required": true,
-          "description": "Items rendered by the breadcrumbs; provide them when configuring its content.",
+          "description": "The trail, from the top level to the current page.",
           "source": "kit"
         },
         {
@@ -2983,7 +2983,7 @@
           "name": "lines",
           "type": "readonly BreakdownLine[]",
           "required": true,
-          "description": "Lines rendered by the breakdown; provide them when configuring its content.",
+          "description": "The lines, in the order they are shown.",
           "source": "kit"
         },
         {
@@ -3939,7 +3939,7 @@
           "name": "defaultExpanded",
           "type": "boolean",
           "required": false,
-          "description": "Initial uncontrolled expanded for the callout; use it when the application does not control subsequent changes.",
+          "description": "Starts expanded, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -3953,7 +3953,7 @@
           "name": "description",
           "type": "ReactNode",
           "required": false,
-          "description": "Supporting description below the callout title; provide it when the title needs context.",
+          "description": "Text below the title.",
           "source": "kit"
         },
         {
@@ -3983,7 +3983,7 @@
           "name": "isExpanded",
           "type": "boolean",
           "required": false,
-          "description": "Controlled expanded for the callout; provide it when the application owns this state.",
+          "description": "Expanded state, when the app controls it.",
           "source": "kit"
         },
         {
@@ -3998,14 +3998,14 @@
           "name": "onDismiss",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle dismiss from the callout; provide it when the application needs to respond to that interaction.",
+          "description": "Shows a close button; called when it is pressed.",
           "source": "kit"
         },
         {
           "name": "onExpandedChange",
           "type": "((expanded: boolean) => void)",
           "required": false,
-          "description": "Receive expanded changes from the callout; use it to synchronize controlled state.",
+          "description": "Called when it expands or collapses.",
           "source": "kit"
         },
         {
@@ -4026,14 +4026,14 @@
           "name": "title",
           "type": "ReactNode",
           "required": false,
-          "description": "Visible title of the callout; provide it when the item needs a named heading.",
+          "description": "Heading of the callout.",
           "source": "kit"
         },
         {
           "name": "tone",
           "type": "CalloutTone",
           "required": false,
-          "description": "Semantic colour treatment for the callout; choose it to convey status or action intent.",
+          "description": "Colour and icon by meaning.",
           "source": "kit"
         },
         {
@@ -6505,7 +6505,7 @@
           "name": "items",
           "type": "readonly ChecklistItem[]",
           "required": true,
-          "description": "Items rendered by the checklist; provide them when configuring its content.",
+          "description": "The requirements and their state.",
           "source": "kit"
         },
         {
@@ -6521,14 +6521,14 @@
           "type": "number",
           "required": false,
           "default": "3",
-          "description": "Maximum requirement items shown before expansion in checklist; set it for a compact summary.",
+          "description": "Missing items shown as chips before \"+N\".",
           "source": "kit"
         },
         {
           "name": "onShowAll",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle show All from the checklist; provide it when the application needs to respond to that interaction.",
+          "description": "Called for \"+N\", instead of showing the rest in place.",
           "source": "kit"
         },
         {
@@ -6617,14 +6617,14 @@
           "name": "done",
           "type": "number",
           "required": true,
-          "description": "Number of required items already complete; use it to show progress toward readiness.",
+          "description": "Number of required items that are complete.",
           "source": "kit"
         },
         {
           "name": "total",
           "type": "number",
           "required": true,
-          "description": "Total required items; use it with done to show the completion ratio.",
+          "description": "Number of required items.",
           "source": "kit"
         }
       ],
@@ -6675,14 +6675,14 @@
           "name": "number",
           "type": "number",
           "required": true,
-          "description": "Citation index displayed by citation marker; provide it to match the source list.",
+          "description": "Number of the source in the source list.",
           "source": "kit"
         },
         {
           "name": "onOpen",
           "type": "(number: number) => void",
           "required": true,
-          "description": "Handle open from the citation marker; provide it when the application needs to respond to that interaction.",
+          "description": "Called with the number when the marker is pressed.",
           "source": "kit"
         },
         {
@@ -6696,7 +6696,7 @@
           "name": "title",
           "type": "string",
           "required": true,
-          "description": "Visible title of the citation marker; provide it when the item needs a named heading.",
+          "description": "Title of the source.",
           "source": "kit"
         },
         {
@@ -7182,7 +7182,7 @@
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected combo box input.",
+          "description": "Hint shown while the field is empty.",
           "source": "kit"
         },
         {
@@ -7606,21 +7606,21 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Content rendered inside the command dialog; provide it when composing its body or slots.",
+          "description": "The `Command` content: input, list and groups.",
           "source": "kit"
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "description": "Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes.",
+          "description": "Starts open, when uncontrolled.",
           "source": "kit"
         },
         {
           "name": "isOpen",
           "type": "boolean",
           "required": false,
-          "description": "Controlled open for the command dialog; provide it when the application owns this state.",
+          "description": "Open state, when the app controls it.",
           "source": "kit"
         },
         {
@@ -7634,7 +7634,7 @@
           "name": "onOpenChange",
           "type": "((isOpen: boolean) => void)",
           "required": false,
-          "description": "Receive open changes from the command dialog; use it to synchronize controlled state.",
+          "description": "Called when it opens or closes.",
           "source": "kit"
         },
         {
@@ -7726,8 +7726,8 @@
       "component": "CommandGroup",
       "category": "navigation",
       "status": "stable",
-      "description": "A titled group of items (`heading` renders small uppercase).",
-      "docs": "A titled group of items (`heading` renders small uppercase).",
+      "description": "A titled group of items (`heading` renders as a small label).",
+      "docs": "A titled group of items (`heading` renders as a small label).",
       "whenToUse": [
         "Use CommandGroup when composing Command.",
         "The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).",
@@ -7915,35 +7915,35 @@
           "name": "description",
           "type": "ReactNode",
           "required": false,
-          "description": "Supporting description below the command item title; provide it when the title needs context.",
+          "description": "Supporting line below the text.",
           "source": "kit"
         },
         {
           "name": "disabledReason",
           "type": "string",
           "required": false,
-          "description": "Explain why the command item cannot be used; provide it when disabling an available-looking action.",
+          "description": "Why the option cannot be chosen; shown below the text.",
           "source": "kit"
         },
         {
           "name": "isSelected",
           "type": "boolean",
           "required": false,
-          "description": "Controlled selected for the command item; provide it when the application owns this state.",
+          "description": "Shows the option as selected.",
           "source": "kit"
         },
         {
           "name": "leading",
           "type": "OptionLeading",
           "required": false,
-          "description": "Content placed before the main label in command item; use it for an icon, avatar or other identifier.",
+          "description": "Icon, avatar, status or other visual before the text.",
           "source": "kit"
         },
         {
           "name": "selectionMode",
           "type": "\"none\" | \"single\" | \"multiple\"",
           "required": false,
-          "description": "Single or multiple selection treatment for command item; set it to match the owning picker.",
+          "description": "Selection mark that matches the owning picker.",
           "source": "kit"
         },
         {
@@ -7957,14 +7957,14 @@
           "name": "tone",
           "type": "\"default\" | \"danger\"",
           "required": false,
-          "description": "Semantic colour treatment for the command item; choose it to convey status or action intent.",
+          "description": "Colour by intent: `danger` for a destructive action.",
           "source": "kit"
         },
         {
           "name": "trailing",
           "type": "ReactNode",
           "required": false,
-          "description": "Content placed after the main label in command item; use it for metadata or a secondary control.",
+          "description": "Metadata or a control after the text.",
           "source": "kit"
         },
         {
@@ -8237,7 +8237,7 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the command trigger; provide it when the control needs a clear label.",
+          "description": "Visible text and accessible name.",
           "source": "kit"
         },
         {
@@ -8321,7 +8321,7 @@
           "name": "shortcut",
           "type": "string",
           "required": false,
-          "description": "Keyboard shortcut displayed by command trigger; set it when the same action also has a registered shortcut.",
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself.",
           "source": "kit"
         },
         {
@@ -8409,7 +8409,7 @@
           "name": "isInternal",
           "type": "boolean",
           "required": true,
-          "description": "Controls whether the comment visibility badge internal is shown or enabled; set it when that state applies.",
+          "description": "The comment is internal, not shared with the client.",
           "source": "kit"
         },
         {
@@ -8424,14 +8424,14 @@
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
-          "description": "Disable interaction with the comment visibility badge; use it when the action is unavailable.",
+          "description": "Turns the button off.",
           "source": "kit"
         },
         {
           "name": "onPress",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle press from the comment visibility badge; provide it when the application needs to respond to that interaction.",
+          "description": "Makes the badge a button that switches the visibility.",
           "source": "kit"
         }
       ],
@@ -8495,7 +8495,7 @@
           "name": "onClose",
           "type": "() => void",
           "required": true,
-          "description": "Handle close from the context menu; provide it when the application needs to respond to that interaction.",
+          "description": "Called when the menu closes.",
           "source": "kit"
         },
         {
@@ -9668,7 +9668,7 @@
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected combo box input.",
+          "description": "Hint shown while the field is empty.",
           "source": "kit"
         },
         {
@@ -10176,28 +10176,28 @@
           "name": "hasNext",
           "type": "boolean",
           "required": true,
-          "description": "Controls whether the cursor pagination next is shown or enabled; set it when that state applies.",
+          "description": "There is a later page; turns the next button on.",
           "source": "kit"
         },
         {
           "name": "hasPrevious",
           "type": "boolean",
           "required": true,
-          "description": "Controls whether the cursor pagination previous is shown or enabled; set it when that state applies.",
+          "description": "There is an earlier page; turns the previous button on.",
           "source": "kit"
         },
         {
           "name": "onNext",
           "type": "() => void",
           "required": true,
-          "description": "Handle next from the cursor pagination; provide it when the application needs to respond to that interaction.",
+          "description": "Called for the next page.",
           "source": "kit"
         },
         {
           "name": "onPrevious",
           "type": "() => void",
           "required": true,
-          "description": "Handle previous from the cursor pagination; provide it when the application needs to respond to that interaction.",
+          "description": "Called for the previous page.",
           "source": "kit"
         },
         {
@@ -10212,14 +10212,16 @@
           "name": "nextLabel",
           "type": "string",
           "required": false,
-          "description": "Text for the next control in the cursor pagination; customize it for the surrounding action.",
+          "default": "\"Next results\"",
+          "description": "Accessible name of the next button.",
           "source": "kit"
         },
         {
           "name": "previousLabel",
           "type": "string",
           "required": false,
-          "description": "Text for the previous control in the cursor pagination; customize it for the surrounding action.",
+          "default": "\"Previous results\"",
+          "description": "Accessible name of the previous button.",
           "source": "kit"
         },
         {
@@ -10328,7 +10330,7 @@
           "name": "columns",
           "type": "DataGridColumn<T>[]",
           "required": true,
-          "description": "Column definitions, including cell rendering and editing; provide them when configuring the grid.",
+          "description": "The columns: header, cell rendering and editing.",
           "source": "kit"
         },
         {
@@ -10363,14 +10365,14 @@
           "name": "disabledReason",
           "type": "string",
           "required": false,
-          "description": "Explain why the data grid cannot be used; provide it when disabling an available-looking action.",
+          "description": "With `isDisabled`, why the grid cannot be used.",
           "source": "kit"
         },
         {
           "name": "emptyState",
           "type": "ReactNode",
           "required": false,
-          "description": "Content shown when there are no rows; provide it to explain how to add or find data.",
+          "description": "Shown without rows: say how to add or find data.",
           "source": "kit"
         },
         {
@@ -10394,7 +10396,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disable interaction with the data grid; use it when the action is unavailable.",
+          "description": "Turns the grid off.",
           "source": "kit"
         },
         {
@@ -10402,7 +10404,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Prevent editing the data grid while keeping its content visible; use it for view-only contexts.",
+          "description": "Cells can be read, not edited.",
           "source": "kit"
         },
         {
@@ -10410,7 +10412,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show the data grid loading state; set it while data is being fetched.",
+          "description": "Shows the loading state.",
           "source": "kit"
         },
         {
@@ -10453,7 +10455,7 @@
           "name": "readOnlyReason",
           "type": "string",
           "required": false,
-          "description": "Explain why the data grid cannot be used; provide it when disabling an available-looking action.",
+          "description": "With `isReadOnly`, why the cells cannot be edited.",
           "source": "kit"
         },
         {
@@ -11275,7 +11277,7 @@
           "name": "controlClassName",
           "type": "string",
           "required": false,
-          "description": "Placement classes for the control in date range picker; use them when the surrounding layout needs a width.",
+          "description": "Placement classes for the control, such as a width.",
           "source": "kit"
         },
         {
@@ -11612,7 +11614,7 @@
           "name": "children",
           "type": "ReactNode | ((opts: DialogRenderProps) => ReactNode)",
           "required": false,
-          "description": "Content rendered inside the dialog; provide it when composing its body or slots.",
+          "description": "The dialog's parts: header, body and footer.",
           "source": "kit"
         },
         {
@@ -11626,7 +11628,7 @@
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "description": "Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes.",
+          "description": "Starts open, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -11669,7 +11671,7 @@
           "name": "onOpenChange",
           "type": "((isOpen: boolean) => void)",
           "required": false,
-          "description": "Receive open changes from the dialog; use it to synchronize controlled state.",
+          "description": "Called when it opens or closes.",
           "source": "kit"
         },
         {
@@ -12373,7 +12375,7 @@
           "name": "title",
           "type": "ReactNode",
           "required": true,
-          "description": "Visible title of the disclosure; provide it when the item needs a named heading.",
+          "description": "Heading of the section, also its toggle.",
           "source": "kit"
         },
         {
@@ -12401,7 +12403,7 @@
           "name": "count",
           "type": "number",
           "required": false,
-          "description": "Numeric total shown by disclosure; provide it when users need the size of the associated set.",
+          "description": "Item count after the title; at 0 the section starts closed.",
           "source": "kit"
         },
         {
@@ -12452,7 +12454,7 @@
           "name": "id",
           "type": "string",
           "required": false,
-          "description": "Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key.",
+          "description": "Element id, to link to the section.",
           "source": "kit"
         },
         {
@@ -12467,14 +12469,14 @@
           "name": "isExpanded",
           "type": "boolean",
           "required": false,
-          "description": "Controlled expanded for the disclosure; provide it when the application owns this state.",
+          "description": "Expanded state, when the app controls it.",
           "source": "kit"
         },
         {
           "name": "onExpandedChange",
           "type": "((expanded: boolean) => void)",
           "required": false,
-          "description": "Receive expanded changes from the disclosure; use it to synchronize controlled state.",
+          "description": "Called when the section expands or collapses.",
           "source": "kit"
         }
       ]
@@ -12561,14 +12563,14 @@
           "name": "onChange",
           "type": "(next: DisplayValue) => void",
           "required": true,
-          "description": "Receive changes from the display options; use it to update controlled application state.",
+          "description": "Called with the new view settings.",
           "source": "kit"
         },
         {
           "name": "value",
           "type": "DisplayValue",
           "required": true,
-          "description": "Controlled value displayed by the display options; provide it when the application owns the current value.",
+          "description": "The current view settings.",
           "source": "kit"
         },
         {
@@ -12597,7 +12599,8 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the display options; provide it when the control needs a clear label.",
+          "default": "\"Display\"",
+          "description": "Text of the trigger.",
           "source": "kit"
         },
         {
@@ -12786,14 +12789,14 @@
           "name": "onChange",
           "type": "(value: string) => void",
           "required": true,
-          "description": "Receive changes from the editable title; use it to update controlled application state.",
+          "description": "Called with the title as the person types.",
           "source": "kit"
         },
         {
           "name": "value",
           "type": "string",
           "required": true,
-          "description": "Controlled value displayed by the editable title; provide it when the application owns the current value.",
+          "description": "The title.",
           "source": "kit"
         },
         {
@@ -12815,7 +12818,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "required": false,
-          "description": "Focus editable title when it mounts; use it when editing should begin immediately.",
+          "description": "Focuses the title when it appears.",
           "source": "kit"
         },
         {
@@ -12837,7 +12840,7 @@
           "name": "disabled",
           "type": "boolean",
           "required": false,
-          "description": "Disable interaction with the editable title; use it when the action is unavailable.",
+          "description": "Turns editing off.",
           "source": "kit"
         },
         {
@@ -12867,21 +12870,21 @@
           "name": "onBlur",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle blur from the editable title; provide it when the application needs to respond to that interaction.",
+          "description": "Called when focus leaves the title; save here.",
           "source": "kit"
         },
         {
           "name": "onKeyDown",
           "type": "((event: KeyboardEvent<HTMLTextAreaElement>) => void)",
           "required": false,
-          "description": "Handle key Down from the editable title; provide it when the application needs to respond to that interaction.",
+          "description": "Called on every key press in the title.",
           "source": "kit"
         },
         {
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected editable title input.",
+          "description": "Hint shown while the title is empty.",
           "source": "kit"
         },
         {
@@ -13145,7 +13148,7 @@
           "name": "aria-label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the editor; provide it when the control needs a clear label.",
+          "description": "Accessible name of the editor.",
           "source": "kit"
         },
         {
@@ -13166,21 +13169,21 @@
           "name": "commentAnchors",
           "type": "{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…",
           "required": false,
-          "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion.",
+          "description": "Comment ranges, with callbacks for selected text and a pressed range.",
           "source": "kit"
         },
         {
           "name": "defaultMarkdown",
           "type": "string",
           "required": false,
-          "description": "Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied.",
+          "description": "Starting text as Markdown, when uncontrolled.",
           "source": "kit"
         },
         {
           "name": "extraSlashCommands",
           "type": "SlashCommand[]",
           "required": false,
-          "description": "Additional app-specific slash commands; provide them to extend the editor command menu.",
+          "description": "The app's own slash commands, added to the Kit's.",
           "source": "kit"
         },
         {
@@ -13215,7 +13218,7 @@
           "name": "onChange",
           "type": "((value: { json: RichDoc; markdown: string; }) => void)",
           "required": false,
-          "description": "Receive both RichDoc JSON and Markdown after edits; use it to persist editor content.",
+          "description": "Called after each edit with the document as JSON and as Markdown; save it here.",
           "source": "kit"
         },
         {
@@ -13236,21 +13239,21 @@
           "name": "onUploadImage",
           "type": "MediaUploader",
           "required": false,
-          "description": "Upload inserted images and return their URL; provide it when image insertion is enabled.",
+          "description": "Uploads an inserted image and returns its URL.",
           "source": "kit"
         },
         {
           "name": "onUploadVideo",
           "type": "MediaUploader",
           "required": false,
-          "description": "Upload inserted videos and return their URL; provide it when video insertion is enabled.",
+          "description": "Uploads an inserted video and returns its URL.",
           "source": "kit"
         },
         {
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected editor input.",
+          "description": "Hint shown while the editor is empty.",
           "source": "kit"
         },
         {
@@ -13264,7 +13267,7 @@
           "name": "readOnly",
           "type": "boolean",
           "required": false,
-          "description": "Prevent editing the editor while keeping its content visible; use it for view-only contexts.",
+          "description": "The content can be read, not edited.",
           "source": "kit"
         },
         {
@@ -13342,7 +13345,7 @@
           "name": "value",
           "type": "RichDoc",
           "required": false,
-          "description": "Controlled RichDoc content; provide it when the application owns document state.",
+          "description": "The document, when the app controls it.",
           "source": "kit"
         },
         {
@@ -13444,7 +13447,7 @@
           "name": "aria-label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the editor; provide it when the control needs a clear label.",
+          "description": "Accessible name of the editor.",
           "source": "kit"
         },
         {
@@ -13479,7 +13482,7 @@
           "name": "commentAnchors",
           "type": "{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…",
           "required": false,
-          "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion.",
+          "description": "Comment ranges, with callbacks for selected text and a pressed range.",
           "source": "kit"
         },
         {
@@ -13493,7 +13496,7 @@
           "name": "defaultMarkdown",
           "type": "string",
           "required": false,
-          "description": "Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied.",
+          "description": "Starting text as Markdown, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -13516,7 +13519,7 @@
           "name": "extraSlashCommands",
           "type": "SlashCommand[]",
           "required": false,
-          "description": "Additional app-specific slash commands; provide them to extend the editor command menu.",
+          "description": "The app's own slash commands, added to the Kit's.",
           "source": "kit"
         },
         {
@@ -13582,7 +13585,7 @@
           "name": "onChange",
           "type": "((value: { json: RichDoc; markdown: string; }) => void)",
           "required": false,
-          "description": "Receive both RichDoc JSON and Markdown after edits; use it to persist editor content.",
+          "description": "Called after each edit with the document as JSON and as Markdown; save it here.",
           "source": "kit"
         },
         {
@@ -13610,21 +13613,21 @@
           "name": "onUploadImage",
           "type": "MediaUploader",
           "required": false,
-          "description": "Upload inserted images and return their URL; provide it when image insertion is enabled.",
+          "description": "Uploads an inserted image and returns its URL.",
           "source": "kit"
         },
         {
           "name": "onUploadVideo",
           "type": "MediaUploader",
           "required": false,
-          "description": "Upload inserted videos and return their URL; provide it when video insertion is enabled.",
+          "description": "Uploads an inserted video and returns its URL.",
           "source": "kit"
         },
         {
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected editor input.",
+          "description": "Hint shown while the editor is empty.",
           "source": "kit"
         },
         {
@@ -13638,7 +13641,7 @@
           "name": "readOnly",
           "type": "boolean",
           "required": false,
-          "description": "Prevent editing the editor while keeping its content visible; use it for view-only contexts.",
+          "description": "The content can be read, not edited.",
           "source": "kit"
         },
         {
@@ -13761,7 +13764,7 @@
           "name": "value",
           "type": "RichDoc",
           "required": false,
-          "description": "Controlled RichDoc content; provide it when the application owns document state.",
+          "description": "The document, when the app controls it.",
           "source": "kit"
         },
         {
@@ -13862,14 +13865,14 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the editor provider; provide it when composing its body or slots.",
+          "description": "The editors that share these sources.",
           "source": "kit"
         },
         {
           "name": "resolveMediaSrc",
           "type": "MediaSrcResolver",
           "required": false,
-          "description": "Resolver for private media URLs in editor provider; provide it when stored paths need signed display URLs.",
+          "description": "Turns a stored media path into a URL the browser can load, such as a signed one.",
           "source": "kit"
         },
         {
@@ -13877,7 +13880,7 @@
           "type": "ReferenceSource<unknown>[]",
           "required": false,
           "default": "emptySources",
-          "description": "Reference sources available to editor provider; provide them when mentions or linked records can be inserted.",
+          "description": "Sources that find and resolve mentions and linked records.",
           "source": "kit"
         }
       ]
@@ -13979,7 +13982,7 @@
           "name": "commentAnchors",
           "type": "{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…",
           "required": false,
-          "description": "Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback.",
+          "description": "Text ranges with comments, and what happens when one is opened.",
           "source": "kit"
         },
         {
@@ -13987,28 +13990,28 @@
           "type": "string",
           "required": false,
           "default": "\"\"",
-          "description": "Markdown document rendered by editor read only; provide it when rich JSON content is unavailable.",
+          "description": "Markdown to show when there is no `value`.",
           "source": "kit"
         },
         {
           "name": "resolveMediaSrc",
           "type": "MediaSrcResolver",
           "required": false,
-          "description": "Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs.",
+          "description": "Turns a stored media path into a URL the browser can load, such as a signed one.",
           "source": "kit"
         },
         {
           "name": "sources",
           "type": "ReferenceSource<unknown>[]",
           "required": false,
-          "description": "Reference sources available to editor read only; provide them when mentions or linked records can be inserted.",
+          "description": "Sources that resolve mentions and linked records.",
           "source": "kit"
         },
         {
           "name": "value",
           "type": "RichDoc",
           "required": false,
-          "description": "Controlled value displayed by the editor read only; provide it when the application owns the current value.",
+          "description": "The document, as editor JSON.",
           "source": "kit"
         }
       ]
@@ -14110,7 +14113,7 @@
           "name": "actionDisabledReason",
           "type": "string",
           "required": false,
-          "description": "Explain why the empty state cannot be used; provide it when disabling an available-looking action.",
+          "description": "Why the action cannot be used, for assistive technology.",
           "source": "kit"
         },
         {
@@ -14536,7 +14539,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disable interaction with the file drop zone; use it when the action is unavailable.",
+          "description": "Turns the drop zone off.",
           "source": "kit"
         },
         {
@@ -14991,14 +14994,14 @@
           "name": "fields",
           "type": "readonly FilterField[]",
           "required": true,
-          "description": "Fields rendered by the filter bar; provide them when configuring its content.",
+          "description": "The fields people can filter by.",
           "source": "kit"
         },
         {
           "name": "onChange",
           "type": "(next: FilterValue) => void",
           "required": true,
-          "description": "Receive changes from the filter bar; use it to update controlled application state.",
+          "description": "Called with the new filters.",
           "source": "kit"
         },
         {
@@ -15086,14 +15089,14 @@
           "name": "fields",
           "type": "readonly FilterField[]",
           "required": true,
-          "description": "Fields rendered by the filter bar; provide them when configuring its content.",
+          "description": "The fields people can filter by.",
           "source": "kit"
         },
         {
           "name": "onChange",
           "type": "(next: FilterValue) => void",
           "required": true,
-          "description": "Receive changes from the filter bar; use it to update controlled application state.",
+          "description": "Called with the new filters.",
           "source": "kit"
         },
         {
@@ -15122,7 +15125,8 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the filter button; provide it when the control needs a clear label.",
+          "default": "\"Filter\"",
+          "description": "Text of the button.",
           "source": "kit"
         },
         {
@@ -15190,14 +15194,14 @@
           "name": "fields",
           "type": "readonly FilterField[]",
           "required": true,
-          "description": "Fields rendered by the filter bar; provide them when configuring its content.",
+          "description": "The fields people can filter by.",
           "source": "kit"
         },
         {
           "name": "onChange",
           "type": "(next: FilterValue) => void",
           "required": true,
-          "description": "Receive changes from the filter bar; use it to update controlled application state.",
+          "description": "Called with the new filters.",
           "source": "kit"
         },
         {
@@ -15430,7 +15434,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Content rendered inside the hold to confirm button; provide it when composing its body or slots.",
+          "description": "Button text.",
           "source": "kit"
         },
         {
@@ -15558,7 +15562,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the hover card; provide it when composing its body or slots.",
+          "description": "The preview.",
           "source": "kit"
         },
         {
@@ -15588,7 +15592,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Whether preview content has finished loading; set it when hover card can expose its full description.",
+          "description": "The preview has loaded, so with `mention` it can describe the trigger.",
           "source": "kit"
         },
         {
@@ -16274,7 +16278,8 @@
           "name": "fullFormLabel",
           "type": "string",
           "required": false,
-          "description": "Text for the full Form control in the inline add row; customize it for the surrounding action.",
+          "default": "\"Open full form\"",
+          "description": "Accessible name of the full form button.",
           "source": "kit"
         },
         {
@@ -16303,7 +16308,7 @@
           "name": "onOpenChange",
           "type": "((open: boolean) => void)",
           "required": false,
-          "description": "Receive open changes from the inline add row; use it to synchronize controlled state.",
+          "description": "Called when the row opens or closes.",
           "source": "kit"
         },
         {
@@ -16317,7 +16322,7 @@
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected inline add row input.",
+          "description": "Hint shown while the field is empty.",
           "source": "kit"
         }
       ]
@@ -16465,7 +16470,7 @@
           "name": "icon",
           "type": "LucideIcon",
           "required": false,
-          "description": "Icon shown by inline status; choose it when the item needs a recognizable visual cue.",
+          "description": "Replaces the tone's icon.",
           "source": "kit"
         },
         {
@@ -16473,14 +16478,14 @@
           "type": "InlineStatusTone",
           "required": false,
           "default": "\"neutral\"",
-          "description": "Semantic colour treatment for the inline status; choose it to convey status or action intent.",
+          "description": "Colour and default icon by meaning.",
           "source": "kit"
         },
         {
           "name": "tooltip",
           "type": "string",
           "required": false,
-          "description": "Accessible explanatory tooltip for inline status; provide it when its label alone is unclear.",
+          "description": "Explains the status on hover, focus or press.",
           "source": "kit"
         },
         {
@@ -17090,7 +17095,7 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the kanban card menu button; provide it when the control needs a clear label.",
+          "description": "Accessible name of the menu button.",
           "source": "kit"
         },
         {
@@ -17413,35 +17418,35 @@
           "name": "count",
           "type": "number | string",
           "required": true,
-          "description": "Numeric total shown by kanban column; provide it when users need the size of the associated set.",
+          "description": "Number of cards, shown after the name.",
           "source": "kit"
         },
         {
           "name": "name",
           "type": "string",
           "required": true,
-          "description": "Visible name shown by kanban column; provide it to identify the column or item.",
+          "description": "Column name, shown as its heading.",
           "source": "kit"
         },
         {
           "name": "addAction",
           "type": "KanbanColumnAddAction",
           "required": false,
-          "description": "Creation control in kanban column; provide it when users can add a card to this column.",
+          "description": "Shows a + button that adds a card to this column.",
           "source": "kit"
         },
         {
           "name": "bodyClassName",
           "type": "string",
           "required": false,
-          "description": "Layout classes for the body of kanban column; use them when a board requires a different width or placement.",
+          "description": "Placement classes for the column's body.",
           "source": "kit"
         },
         {
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Content rendered inside the kanban column; provide it when composing its body or slots.",
+          "description": "The cards, or a `KanbanEmptyState`.",
           "source": "kit"
         },
         {
@@ -17449,7 +17454,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Controls whether the kanban column over is shown or enabled; set it when that state applies.",
+          "description": "A card is dragged over the column: highlights its body.",
           "source": "kit"
         },
         {
@@ -17478,21 +17483,21 @@
           "type": "\"backlog\" | \"blocked\" | \"cancelled\" | \"done\" | \"in-progress\" | \"in-review\" | \"todo\"",
           "required": false,
           "default": "\"todo\"",
-          "description": "Status glyph shown by kanban column; provide it when the column status has a known icon.",
+          "description": "Status glyph before the name.",
           "source": "kit"
         },
         {
           "name": "tooltip",
           "type": "string",
           "required": false,
-          "description": "Accessible explanatory tooltip for kanban column; provide it when its label alone is unclear.",
+          "description": "Explains the column in a tooltip on an info button beside the name.",
           "source": "kit"
         },
         {
           "name": "trailing",
           "type": "ReactNode",
           "required": false,
-          "description": "Content placed after the main label in kanban column; use it for metadata or a secondary control.",
+          "description": "Extra control or metadata at the end of the header.",
           "source": "kit"
         },
         {
@@ -17558,14 +17563,15 @@
           "name": "message",
           "type": "string",
           "required": true,
-          "description": "Main message shown by kanban empty state; provide it when communicating the current state.",
+          "description": "Text for a column without cards.",
           "source": "kit"
         },
         {
           "name": "actionLabel",
           "type": "string",
           "required": false,
-          "description": "Text for the action control in the kanban empty state; customize it for the surrounding action.",
+          "default": "\"Add item\"",
+          "description": "Text of the add button.",
           "source": "kit"
         },
         {
@@ -17573,14 +17579,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Controls whether the kanban empty state over is shown or enabled; set it when that state applies.",
+          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message.",
           "source": "kit"
         },
         {
           "name": "onAction",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle action from the kanban empty state; provide it when the application needs to respond to that interaction.",
+          "description": "Shows an add button instead of the message.",
           "source": "kit"
         }
       ],
@@ -17761,7 +17767,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the kit provider; provide it when composing its body or slots.",
+          "description": "The app.",
           "source": "kit"
         },
         {
@@ -18215,7 +18221,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Content rendered inside the link; provide it when composing its body or slots.",
+          "description": "Link text.",
           "source": "kit"
         },
         {
@@ -18407,7 +18413,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Content rendered inside the list row; provide it when composing its body or slots.",
+          "description": "The row's content.",
           "source": "kit"
         },
         {
@@ -18595,7 +18601,7 @@
           "name": "title",
           "type": "ReactNode",
           "required": true,
-          "description": "Visible title of the list row button; provide it when the item needs a named heading.",
+          "description": "First line of the row.",
           "source": "kit"
         },
         {
@@ -18609,7 +18615,7 @@
           "name": "data-slot",
           "type": "string",
           "required": false,
-          "description": "Stable slot marker on list row button; set it only when integrating with Kit-owned slot styling.",
+          "description": "Replaces the `data-slot` marker, for Kit slot styling only.",
           "source": "kit"
         },
         {
@@ -18624,7 +18630,7 @@
           "name": "description",
           "type": "ReactNode",
           "required": false,
-          "description": "Supporting description below the list row button title; provide it when the title needs context.",
+          "description": "Line below the title.",
           "source": "kit"
         },
         {
@@ -18645,7 +18651,7 @@
           "name": "leading",
           "type": "ReactNode",
           "required": false,
-          "description": "Content placed before the main label in list row button; use it for an icon, avatar or other identifier.",
+          "description": "Icon, avatar or other visual before the text.",
           "source": "kit"
         },
         {
@@ -18659,7 +18665,7 @@
           "name": "meta",
           "type": "ReactNode",
           "required": false,
-          "description": "Metadata shown by list row button; provide it when the row needs a date, owner or status.",
+          "description": "Date, owner or status at the end of the first line.",
           "source": "kit"
         },
         {
@@ -18701,7 +18707,7 @@
           "name": "selected",
           "type": "boolean",
           "required": false,
-          "description": "Whether list row button represents the current selection; set it from selection state.",
+          "description": "Marks the current row.",
           "source": "kit"
         },
         {
@@ -18722,21 +18728,21 @@
           "name": "supporting",
           "type": "ReactNode",
           "required": false,
-          "description": "Supporting text in list row button; provide it when the primary label needs a second line.",
+          "description": "Extra line below the description.",
           "source": "kit"
         },
         {
           "name": "trailing",
           "type": "ReactNode",
           "required": false,
-          "description": "Content placed after the main label in list row button; use it for metadata or a secondary control.",
+          "description": "Metadata or status after the text.",
           "source": "kit"
         },
         {
           "name": "unread",
           "type": "boolean",
           "required": false,
-          "description": "Mark list row button as unread; set it when the item has not been seen.",
+          "description": "Makes the title bold for something not seen yet.",
           "source": "kit"
         },
         {
@@ -18941,7 +18947,7 @@
           "name": "children",
           "type": "ReactNode | ((item: T) => ReactNode)",
           "required": true,
-          "description": "Content rendered inside the list view; provide it when composing its body or slots.",
+          "description": "The `ListRow`s, or a function that renders one per item.",
           "source": "kit"
         },
         {
@@ -20296,7 +20302,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Content rendered inside the menu item; provide it when composing its body or slots.",
+          "description": "Text of the item.",
           "source": "kit"
         },
         {
@@ -20515,7 +20521,7 @@
           "name": "title",
           "type": "ReactNode",
           "required": false,
-          "description": "Small uppercase heading for the group.",
+          "description": "Small heading for the group.",
           "source": "kit"
         },
         {
@@ -21302,7 +21308,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the message group; provide it when composing its body or slots.",
+          "description": "The `Message`s of the group.",
           "source": "kit"
         },
         {
@@ -21739,14 +21745,14 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the meter; provide it when the control needs a clear label.",
+          "description": "Visible label and accessible name.",
           "source": "kit"
         },
         {
           "name": "value",
           "type": "number",
           "required": true,
-          "description": "Controlled value displayed by the meter; provide it when the application owns the current value.",
+          "description": "The measured amount.",
           "source": "kit"
         },
         {
@@ -21760,7 +21766,7 @@
           "name": "details",
           "type": "ReactNode",
           "required": false,
-          "description": "Secondary details displayed by meter; provide them when the main text needs more context.",
+          "description": "Secondary line below the track.",
           "source": "kit"
         },
         {
@@ -21798,7 +21804,7 @@
           "name": "segments",
           "type": "readonly MeterSegment[]",
           "required": false,
-          "description": "Segments rendered by the meter; provide them when configuring its content.",
+          "description": "Parts of the bar, each with its own label and tone.",
           "source": "kit"
         },
         {
@@ -21860,7 +21866,7 @@
           "name": "trailing",
           "type": "ReactNode",
           "required": false,
-          "description": "Content placed after the main label in meter; use it for metadata or a secondary control.",
+          "description": "Content at the end of the line below the track.",
           "source": "kit"
         },
         {
@@ -22190,7 +22196,8 @@
           "name": "createLabel",
           "type": "string",
           "required": false,
-          "description": "Text for the create control in the multi combo box; customize it for the surrounding action.",
+          "default": "\"Create\"",
+          "description": "Text of the create action, before what was typed.",
           "source": "kit"
         },
         {
@@ -22198,7 +22205,7 @@
           "type": "string[]",
           "required": false,
           "default": "[]",
-          "description": "Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes.",
+          "description": "Ids selected at first, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -22212,7 +22219,8 @@
           "name": "emptyState",
           "type": "string",
           "required": false,
-          "description": "Content shown by multi combo box when there are no results; provide it to explain the next step.",
+          "default": "\"No results\"",
+          "description": "Text without results.",
           "source": "kit"
         },
         {
@@ -22226,7 +22234,7 @@
           "name": "inputValue",
           "type": "string",
           "required": false,
-          "description": "Controlled input Value for the multi combo box; provide it when the application owns this state.",
+          "description": "Search text, when the app controls it.",
           "source": "kit"
         },
         {
@@ -22234,7 +22242,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show the multi combo box loading state; set it while data is being fetched.",
+          "description": "Shows the loading state.",
           "source": "kit"
         },
         {
@@ -22277,35 +22285,35 @@
           "name": "onInputChange",
           "type": "((query: string) => void)",
           "required": false,
-          "description": "Receive input changes from the multi combo box; use it to synchronize controlled state.",
+          "description": "Called with the search text as the person types.",
           "source": "kit"
         },
         {
           "name": "onRetry",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle retry from the multi combo box; provide it when the application needs to respond to that interaction.",
+          "description": "Called when the person tries again after `loadError`.",
           "source": "kit"
         },
         {
           "name": "onSelectionChange",
           "type": "((keys: string[]) => void)",
           "required": false,
-          "description": "Receive selection changes from the multi combo box; use it to synchronize controlled state.",
+          "description": "Called with the ids of all selected options.",
           "source": "kit"
         },
         {
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected multi combo box input.",
+          "description": "Hint shown while the field is empty.",
           "source": "kit"
         },
         {
           "name": "selectedKeys",
           "type": "string[]",
           "required": false,
-          "description": "Controlled selected Keys for the multi combo box; provide it when the application owns this state.",
+          "description": "Ids of the selected options, when the app controls them.",
           "source": "kit"
         },
         {
@@ -22487,7 +22495,7 @@
           "name": "action",
           "type": "{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: \"primary\" | \"secondary\" | \"outline\" | \"primary-outline\" | \"ghost\" | \"q…",
           "required": false,
-          "description": "Action control displayed by notice; provide it when users can act on the shown state.",
+          "description": "Button or link beside the text.",
           "source": "kit"
         },
         {
@@ -22511,7 +22519,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Controls whether the notice icon is shown or enabled; set it when that state applies.",
+          "description": "Shows the tone's icon.",
           "source": "kit"
         },
         {
@@ -22519,7 +22527,7 @@
           "type": "NoticeTone",
           "required": false,
           "default": "\"neutral\"",
-          "description": "Semantic colour treatment for the notice; choose it to convey status or action intent.",
+          "description": "Colour and icon by meaning.",
           "source": "kit"
         },
         {
@@ -23222,49 +23230,49 @@
           "name": "id",
           "type": "string",
           "required": true,
-          "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key.",
+          "description": "Stable identifier, used for selection, links and accessibility.",
           "source": "kit"
         },
         {
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the option; provide it when the control needs a clear label.",
+          "description": "Visible text of the option, and its accessible name.",
           "source": "kit"
         },
         {
           "name": "description",
           "type": "string",
           "required": false,
-          "description": "Supporting description below the option title; provide it when the title needs context.",
+          "description": "Supporting line, for a label that needs context.",
           "source": "kit"
         },
         {
           "name": "disabledReason",
           "type": "string",
           "required": false,
-          "description": "Explain why the option cannot be used; provide it when disabling an available-looking action.",
+          "description": "With `isDisabled`, why the option cannot be chosen.",
           "source": "kit"
         },
         {
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
-          "description": "Disable interaction with the option; use it when the action is unavailable.",
+          "description": "The option cannot be chosen now.",
           "source": "kit"
         },
         {
           "name": "keywords",
           "type": "string[]",
           "required": false,
-          "description": "Extra search terms for option; provide them when users may search by synonyms.",
+          "description": "Extra search terms, such as synonyms.",
           "source": "kit"
         },
         {
           "name": "leading",
           "type": "OptionLeading",
           "required": false,
-          "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier.",
+          "description": "Icon, avatar, status or other visual before the label.",
           "source": "kit"
         },
         {
@@ -23278,14 +23286,14 @@
           "name": "shortcut",
           "type": "string",
           "required": false,
-          "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut.",
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself.",
           "source": "kit"
         },
         {
           "name": "tone",
           "type": "\"default\" | \"danger\"",
           "required": false,
-          "description": "Semantic colour treatment for the option; choose it to convey status or action intent.",
+          "description": "Colour by intent: `danger` for a destructive action.",
           "source": "kit"
         }
       ]
@@ -23346,35 +23354,35 @@
           "name": "label",
           "type": "ReactNode",
           "required": true,
-          "description": "Accessible name for the option item content; provide it when the control needs a clear label.",
+          "description": "Text of the option.",
           "source": "kit"
         },
         {
           "name": "description",
           "type": "ReactNode",
           "required": false,
-          "description": "Supporting description below the command item title; provide it when the title needs context.",
+          "description": "Supporting line below the text.",
           "source": "kit"
         },
         {
           "name": "descriptionId",
           "type": "string",
           "required": false,
-          "description": "ID of supporting description text for option item content; provide it to connect the option to accessible help.",
+          "description": "Element id of the description, for `aria-describedby`.",
           "source": "kit"
         },
         {
           "name": "disabledReason",
           "type": "string",
           "required": false,
-          "description": "Explain why the command item cannot be used; provide it when disabling an available-looking action.",
+          "description": "Why the option cannot be chosen; shown below the text.",
           "source": "kit"
         },
         {
           "name": "hasSubmenu",
           "type": "boolean",
           "required": false,
-          "description": "Controls whether the option item content submenu is shown or enabled; set it when that state applies.",
+          "description": "Shows the arrow of an item that opens a submenu.",
           "source": "kit"
         },
         {
@@ -23382,7 +23390,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Text for the hide control in the option item content; customize it for the surrounding action.",
+          "description": "Leaves the text out, for an icon-only control that has its own accessible name.",
           "source": "kit"
         },
         {
@@ -23397,21 +23405,21 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Controlled selected for the command item; provide it when the application owns this state.",
+          "description": "Shows the option as selected.",
           "source": "kit"
         },
         {
           "name": "labelClassName",
           "type": "string",
           "required": false,
-          "description": "Layout classes for the label in option item content; use them only when the parent layout requires placement.",
+          "description": "Placement classes for the label.",
           "source": "kit"
         },
         {
           "name": "leading",
           "type": "OptionLeading",
           "required": false,
-          "description": "Content placed before the main label in command item; use it for an icon, avatar or other identifier.",
+          "description": "Icon, avatar, status or other visual before the text.",
           "source": "kit"
         },
         {
@@ -23434,14 +23442,14 @@
           "type": "\"none\" | \"single\" | \"multiple\"",
           "required": false,
           "default": "\"none\"",
-          "description": "Single or multiple selection treatment for command item; set it to match the owning picker.",
+          "description": "Selection mark that matches the owning picker.",
           "source": "kit"
         },
         {
           "name": "shortcut",
           "type": "string",
           "required": false,
-          "description": "Keyboard shortcut displayed by option item content; set it when the same action also has a registered shortcut.",
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself.",
           "source": "kit"
         },
         {
@@ -23457,14 +23465,14 @@
           "type": "\"default\" | \"danger\"",
           "required": false,
           "default": "\"default\"",
-          "description": "Semantic colour treatment for the command item; choose it to convey status or action intent.",
+          "description": "Colour by intent: `danger` for a destructive action.",
           "source": "kit"
         },
         {
           "name": "trailing",
           "type": "ReactNode",
           "required": false,
-          "description": "Content placed after the main label in command item; use it for metadata or a secondary control.",
+          "description": "Metadata or a control after the text.",
           "source": "kit"
         }
       ],
@@ -23534,7 +23542,7 @@
           "name": "leading",
           "type": "OptionLeading",
           "required": false,
-          "description": "Content placed before the main label in option leading content; use it for an icon, avatar or other identifier.",
+          "description": "Icon, avatar, status or other visual.",
           "source": "kit"
         }
       ],
@@ -23579,7 +23587,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the overlay host; provide it when composing its body or slots.",
+          "description": "The part of the app whose overlays open in this host.",
           "source": "kit"
         }
       ]
@@ -23678,7 +23686,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the page; provide it when composing its body or slots.",
+          "description": "The page's header and content.",
           "source": "kit"
         },
         {
@@ -23859,7 +23867,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the page content; provide it when composing its body or slots.",
+          "description": "The route's `Page`.",
           "source": "kit"
         },
         {
@@ -23923,14 +23931,14 @@
           "name": "count",
           "type": "number",
           "required": true,
-          "description": "Numeric total shown by page count; provide it when users need the size of the associated set.",
+          "description": "The number to show.",
           "source": "kit"
         },
         {
           "name": "title",
           "type": "string",
           "required": true,
-          "description": "Visible title of the page count; provide it when the item needs a named heading.",
+          "description": "What is counted, for the accessible name: \"12 projects\".",
           "source": "kit"
         }
       ],
@@ -23987,7 +23995,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the page edge; provide it when composing its body or slots.",
+          "description": "Content that runs to the page's edges.",
           "source": "kit"
         },
         {
@@ -24229,7 +24237,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the page inset; provide it when composing its body or slots.",
+          "description": "Content inside the page's side padding.",
           "source": "kit"
         },
         {
@@ -24293,7 +24301,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the page provider; provide it when composing its body or slots.",
+          "description": "The app or page: its bar and headers.",
           "source": "kit"
         }
       ],
@@ -24350,7 +24358,7 @@
           "name": "items",
           "type": "PageSummaryItem[]",
           "required": true,
-          "description": "Items rendered by the page summary; provide them when configuring its content.",
+          "description": "The facts, in the order they are shown.",
           "source": "kit"
         },
         {
@@ -24414,14 +24422,14 @@
           "name": "title",
           "type": "string",
           "required": true,
-          "description": "Visible title of the page title; provide it when the item needs a named heading.",
+          "description": "Page title.",
           "source": "kit"
         },
         {
           "name": "accessory",
           "type": "ReactNode",
           "required": false,
-          "description": "Content beside the title in page title; use it for a status or compact supporting control.",
+          "description": "Status or small control beside the title.",
           "source": "kit"
         },
         {
@@ -24443,7 +24451,7 @@
           "name": "count",
           "type": "number",
           "required": false,
-          "description": "Numeric total shown by page title; provide it when users need the size of the associated set.",
+          "description": "Item count, shown after the title.",
           "source": "kit"
         }
       ],
@@ -24572,14 +24580,14 @@
           "name": "onClearSelection",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle clear Selection from the pagination; provide it when the application needs to respond to that interaction.",
+          "description": "Shows \"Clear\" beside the selection count; called when it is pressed.",
           "source": "kit"
         },
         {
           "name": "onPageChange",
           "type": "((page: number) => void)",
           "required": false,
-          "description": "Handle page Change from the pagination; provide it when the application needs to respond to that interaction.",
+          "description": "Called with the new page number.",
           "source": "kit"
         },
         {
@@ -24716,7 +24724,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Content rendered inside the peek; provide it when composing its body or slots.",
+          "description": "The panel's content.",
           "source": "kit"
         },
         {
@@ -24731,14 +24739,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes.",
+          "description": "Starts expanded, when uncontrolled.",
           "source": "kit"
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "description": "Initial uncontrolled open for the peek; use it when the application does not control subsequent changes.",
+          "description": "Starts open, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -24752,7 +24760,7 @@
           "name": "isOpen",
           "type": "boolean",
           "required": false,
-          "description": "Controlled open for the peek; provide it when the application owns this state.",
+          "description": "Open state, when the app controls it.",
           "source": "kit"
         },
         {
@@ -24766,14 +24774,14 @@
           "name": "onExpandedChange",
           "type": "((expanded: boolean) => void)",
           "required": false,
-          "description": "Receive expanded changes from the peek; use it to synchronize controlled state.",
+          "description": "Called when the panel expands or shrinks.",
           "source": "kit"
         },
         {
           "name": "onOpenChange",
           "type": "((isOpen: boolean) => void)",
           "required": false,
-          "description": "Receive open changes from the peek; use it to synchronize controlled state.",
+          "description": "Called when it opens or closes.",
           "source": "kit"
         },
         {
@@ -25629,7 +25637,7 @@
           "name": "children",
           "type": "ReactNode | ((opts: DialogRenderProps) => ReactNode)",
           "required": false,
-          "description": "Content rendered inside the popover; provide it when composing its body or slots.",
+          "description": "The popover's content.",
           "source": "kit"
         },
         {
@@ -25936,7 +25944,7 @@
           "name": "level",
           "type": "\"none\" | \"low\" | \"medium\" | \"high\" | \"urgent\"",
           "required": true,
-          "description": "Priority level shown by priority icon; set it from the item priority.",
+          "description": "Priority to show.",
           "source": "kit"
         }
       ],
@@ -26036,7 +26044,7 @@
           "name": "detail",
           "type": "ReactNode",
           "required": false,
-          "description": "Supporting detail shown by progress pill; provide it when the main value needs clarification.",
+          "description": "Detail shown in a tooltip on hover or focus.",
           "source": "kit"
         },
         {
@@ -26052,7 +26060,7 @@
           "type": "\"primary\" | \"success\" | \"warning\"",
           "required": false,
           "default": "\"primary\"",
-          "description": "Semantic colour treatment for the progress pill; choose it to convey status or action intent.",
+          "description": "Colour of the bar by meaning.",
           "source": "kit"
         },
         {
@@ -26304,7 +26312,7 @@
           "name": "title",
           "type": "ReactNode",
           "required": true,
-          "description": "Visible title of the project card; provide it when the item needs a named heading.",
+          "description": "Project name.",
           "source": "kit"
         },
         {
@@ -26347,7 +26355,7 @@
           "name": "subtitle",
           "type": "ReactNode",
           "required": false,
-          "description": "Secondary line beneath the title in project card; provide it when a project needs context.",
+          "description": "Line below the title, such as the client.",
           "source": "kit"
         },
         {
@@ -26528,14 +26536,14 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the property field; provide it when composing its body or slots.",
+          "description": "The property's control or value.",
           "source": "kit"
         },
         {
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the property field; provide it when the control needs a clear label.",
+          "description": "Visible label, linked to the control.",
           "source": "kit"
         },
         {
@@ -26564,7 +26572,7 @@
           "name": "labelAdornment",
           "type": "ReactNode",
           "required": false,
-          "description": "Content beside the field label in property field; use it for a required marker or hint.",
+          "description": "Required marker or hint after the label.",
           "source": "kit"
         },
         {
@@ -26646,7 +26654,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the property grid; provide it when composing its body or slots.",
+          "description": "The `PropertyField`s.",
           "source": "kit"
         },
         {
@@ -26661,7 +26669,7 @@
           "type": "1 | 2",
           "required": false,
           "default": "1",
-          "description": "Column layout of property grid; choose it according to the available width and field count.",
+          "description": "One or two columns; a drawer rail always has one.",
           "source": "kit"
         }
       ]
@@ -26723,14 +26731,14 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the property link; provide it when the control needs a clear label.",
+          "description": "Accessible name of the field and its edit button.",
           "source": "kit"
         },
         {
           "name": "onChange",
           "type": "(value: string) => void",
           "required": true,
-          "description": "Receive changes from the property link; use it to update controlled application state.",
+          "description": "Called with the text as the person types.",
           "source": "kit"
         },
         {
@@ -26744,21 +26752,22 @@
           "name": "emptyLabel",
           "type": "string",
           "required": false,
-          "description": "Text for the empty control in the property link; customize it for the surrounding action.",
+          "default": "\"Add link\"",
+          "description": "Button text without a link.",
           "source": "kit"
         },
         {
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
-          "description": "Disable interaction with the property link; use it when the action is unavailable.",
+          "description": "Turns the field off.",
           "source": "kit"
         },
         {
           "name": "isRequired",
           "type": "boolean",
           "required": false,
-          "description": "Controls whether the property link required is shown or enabled; set it when that state applies.",
+          "description": "Marks the field as required.",
           "source": "kit"
         },
         {
@@ -26772,7 +26781,7 @@
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected property link input.",
+          "description": "Hint shown while the field is empty.",
           "source": "kit"
         },
         {
@@ -26906,28 +26915,28 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the property number; provide it when the control needs a clear label.",
+          "description": "Accessible name of the field.",
           "source": "kit"
         },
         {
           "name": "onChange",
           "type": "(value: number | null) => void",
           "required": true,
-          "description": "Receive changes from the property number; use it to update controlled application state.",
+          "description": "Called with the new number, or `null` when cleared.",
           "source": "kit"
         },
         {
           "name": "value",
           "type": "number | null",
           "required": true,
-          "description": "Controlled value displayed by the property number; provide it when the application owns the current value.",
+          "description": "The number, or `null` when empty.",
           "source": "kit"
         },
         {
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
-          "description": "Disable interaction with the property number; use it when the action is unavailable.",
+          "description": "Turns the field off.",
           "source": "kit"
         },
         {
@@ -26941,14 +26950,14 @@
           "name": "max",
           "type": "number",
           "required": false,
-          "description": "Upper allowed value for property number; set it when the domain has a maximum.",
+          "description": "Highest value allowed.",
           "source": "kit"
         },
         {
           "name": "min",
           "type": "number",
           "required": false,
-          "description": "Lower allowed value for property number; set it when the domain has a minimum.",
+          "description": "Lowest value allowed.",
           "source": "kit"
         },
         {
@@ -26963,14 +26972,14 @@
           "name": "step",
           "type": "number",
           "required": false,
-          "description": "Increment used by property number controls; set it to match the value precision.",
+          "description": "Amount one step changes the value.",
           "source": "kit"
         },
         {
           "name": "suffix",
           "type": "string",
           "required": false,
-          "description": "Unit or symbol after the number in property number; provide it when values have a unit.",
+          "description": "Unit or symbol after the number.",
           "source": "kit"
         },
         {
@@ -27249,7 +27258,8 @@
           "name": "noneLabel",
           "type": "string",
           "required": false,
-          "description": "Text for the none control in the property select; customize it for the surrounding action.",
+          "default": "\"None\"",
+          "description": "Text of the empty choice.",
           "source": "kit"
         },
         {
@@ -27397,7 +27407,7 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the property toggle; provide it when the control needs a clear label.",
+          "description": "Visible label of a chip; accessible name of a switch.",
           "source": "kit"
         },
         {
@@ -27412,7 +27422,7 @@
           "name": "disabledReason",
           "type": "string",
           "required": false,
-          "description": "Explain why the property toggle cannot be used; provide it when disabling an available-looking action.",
+          "description": "With `isDisabled`, why it cannot be changed; the control stays focusable.",
           "source": "kit"
         },
         {
@@ -27427,7 +27437,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disable interaction with the property toggle; use it when the action is unavailable.",
+          "description": "Turns the control off.",
           "source": "kit"
         },
         {
@@ -27448,7 +27458,7 @@
           "name": "onChange",
           "type": "((selected: boolean) => void)",
           "required": false,
-          "description": "Receive changes from the property toggle; use it to update controlled application state.",
+          "description": "Called with the new state.",
           "source": "kit"
         },
         {
@@ -27558,14 +27568,14 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the property value; provide it when composing its body or slots.",
+          "description": "The value.",
           "source": "kit"
         },
         {
           "name": "icon",
           "type": "ReactNode",
           "required": false,
-          "description": "Icon shown by property value; choose it when the item needs a recognizable visual cue.",
+          "description": "Icon before the value.",
           "source": "kit"
         },
         {
@@ -28687,7 +28697,7 @@
           "name": "summary",
           "type": "RecordSummary",
           "required": true,
-          "description": "Summary data rendered by record card; provide it when the record has been loaded.",
+          "description": "The loaded record.",
           "source": "kit"
         },
         {
@@ -28709,7 +28719,7 @@
           "name": "onOpen",
           "type": "((summary: RecordSummary) => void)",
           "required": false,
-          "description": "Handle open from the record card; provide it when the application needs to respond to that interaction.",
+          "description": "Called with the record when the card is pressed.",
           "source": "kit"
         }
       ],
@@ -28801,21 +28811,21 @@
           "name": "avatarUrl",
           "type": "string",
           "required": false,
-          "description": "Avatar image URL shown by record chip; provide it when the record has an owner or person image.",
+          "description": "Picture of the person or company.",
           "source": "kit"
         },
         {
           "name": "displayId",
           "type": "string",
           "required": false,
-          "description": "Human-readable record ID shown by record chip; provide it when the record has an external reference.",
+          "description": "Readable record ID, such as `ENG-123`.",
           "source": "kit"
         },
         {
           "name": "href",
           "type": "string",
           "required": false,
-          "description": "Navigation destination used by record chip; set it when the item should open a route or resource.",
+          "description": "Where the chip links to.",
           "source": "kit"
         },
         {
@@ -28823,21 +28833,21 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show the record chip loading state; set it while data is being fetched.",
+          "description": "Shows the loading state.",
           "source": "kit"
         },
         {
           "name": "onOpen",
           "type": "((event: { type: RecordType; }) => void)",
           "required": false,
-          "description": "Handle open from the record chip; provide it when the application needs to respond to that interaction.",
+          "description": "Called on a press, instead of following `href`.",
           "source": "kit"
         },
         {
           "name": "preview",
           "type": "ReactNode",
           "required": false,
-          "description": "Preview content shown by record chip; provide it when hovering should reveal record context.",
+          "description": "Record preview shown on hover or focus.",
           "source": "kit"
         }
       ]
@@ -29033,28 +29043,28 @@
           "name": "message",
           "type": "ReactNode",
           "required": true,
-          "description": "Main message shown by record decision bar; provide it when communicating the current state.",
+          "description": "What has to be decided, or why.",
           "source": "kit"
         },
         {
           "name": "checklist",
           "type": "readonly ChecklistItem[]",
           "required": false,
-          "description": "Requirement items shown by record decision bar; provide them when a decision depends on completion.",
+          "description": "What has to be done before deciding.",
           "source": "kit"
         },
         {
           "name": "primary",
           "type": "RecordCta",
           "required": false,
-          "description": "Primary action shown by record decision bar; provide it when users can complete the main next step.",
+          "description": "The main decision.",
           "source": "kit"
         },
         {
           "name": "secondary",
           "type": "RecordCta",
           "required": false,
-          "description": "Secondary action in record decision bar; provide it when an alternative next step is available.",
+          "description": "The alternative decision.",
           "source": "kit"
         },
         {
@@ -29062,7 +29072,7 @@
           "type": "\"info\" | \"warning\"",
           "required": false,
           "default": "\"info\"",
-          "description": "Semantic colour treatment for the record decision bar; choose it to convey status or action intent.",
+          "description": "Colour by meaning; `success` once every checklist item is done.",
           "source": "kit"
         }
       ],
@@ -29074,7 +29084,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.",
-      "docs": "Non-modal record layout on Peek. Without identity the title shares the toolbar;\r\nwith a breadcrumb or record ID it occupies a separate row above the content.\r\nBelow 44rem the main column precedes the rail. Wider containers align their\r\ntops and scroll independently; propertyBar belongs inside the main column.\r\nNever repeat the ID (breadcrumb owns it) or any property shown in the properties bar.\r\nPut unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.",
+      "docs": "Non-modal record layout on Peek. Without identity the title shares the toolbar;\nwith a breadcrumb or record ID it occupies a separate row above the content.\nBelow 44rem the main column precedes the rail. Wider containers align their\ntops and scroll independently; propertyBar belongs inside the main column.\nNever repeat the ID (breadcrumb owns it) or any property shown in the properties bar.\nPut unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.",
       "whenToUse": [
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
@@ -29207,56 +29217,56 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the record drawer; provide it when composing its body or slots.",
+          "description": "The record's main content.",
           "source": "kit"
         },
         {
           "name": "isOpen",
           "type": "boolean",
           "required": true,
-          "description": "Controlled open for the record drawer; provide it when the application owns this state.",
+          "description": "Open state.",
           "source": "kit"
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
           "required": true,
-          "description": "Receive open changes from the record drawer; use it to synchronize controlled state.",
+          "description": "Called when it opens or closes.",
           "source": "kit"
         },
         {
           "name": "recordType",
           "type": "string",
           "required": true,
-          "description": "Human-readable record type shown in the header and announcements; set it for the opened record.",
+          "description": "Readable record type for the header and announcements.",
           "source": "kit"
         },
         {
           "name": "title",
           "type": "ReactNode",
           "required": true,
-          "description": "Record title shown in the drawer header; set it for every opened record.",
+          "description": "Record title in the header.",
           "source": "kit"
         },
         {
           "name": "actions",
           "type": "RecordAction[]",
           "required": false,
-          "description": "Header actions for this record; provide them when users can operate on the open record.",
+          "description": "Actions on this record, in the header.",
           "source": "kit"
         },
         {
           "name": "aria-label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the record drawer; provide it when the control needs a clear label.",
+          "description": "Accessible name; defaults to a text `title`.",
           "source": "kit"
         },
         {
           "name": "banner",
           "type": "ReactNode",
           "required": false,
-          "description": "Optional full-width status or warning above the record content; use it for record-level context.",
+          "description": "Full-width status or warning above the record content.",
           "source": "kit"
         },
         {
@@ -29285,14 +29295,14 @@
           "name": "expanded",
           "type": "boolean",
           "required": false,
-          "description": "Whether record drawer uses its expanded layout; set it from the owning expansion state.",
+          "description": "Expanded layout, when the app controls it.",
           "source": "kit"
         },
         {
           "name": "footer",
           "type": "ReactNode",
           "required": false,
-          "description": "Actions or summary below the record content; use it when the drawer needs a persistent footer.",
+          "description": "Actions or summary that stay below the content.",
           "source": "kit"
         },
         {
@@ -29300,21 +29310,21 @@
           "type": "\"view\" | \"create\"",
           "required": false,
           "default": "\"view\"",
-          "description": "View or create mode of record drawer; set it to match the record workflow.",
+          "description": "`create` puts focus in the title, `view` on the heading.",
           "source": "kit"
         },
         {
           "name": "navigation",
           "type": "RecordNavigation",
           "required": false,
-          "description": "Previous and next record controls; provide them when the drawer sits in a result set.",
+          "description": "Previous and next record, also with J/K and the arrow keys.",
           "source": "kit"
         },
         {
           "name": "onBack",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle back from the record drawer; provide it when the application needs to respond to that interaction.",
+          "description": "Shows a back button; called when it is pressed.",
           "source": "kit"
         },
         {
@@ -29328,7 +29338,7 @@
           "name": "onExpandedChange",
           "type": "((expanded: boolean) => void)",
           "required": false,
-          "description": "Receive expanded changes from the record drawer; use it to synchronize controlled state.",
+          "description": "Called when the drawer expands or shrinks.",
           "source": "kit"
         },
         {
@@ -29424,14 +29434,14 @@
           "name": "primary",
           "type": "RecordCta",
           "required": true,
-          "description": "Primary action shown by record footer; provide it when users can complete the main next step.",
+          "description": "The main action, such as saving.",
           "source": "kit"
         },
         {
           "name": "cancel",
           "type": "{ label?: string; onPress: () => void; }",
           "required": false,
-          "description": "Cancel action in record footer; provide it when users can leave the edit flow.",
+          "description": "Cancel button; asks first when there are unsaved edits.",
           "source": "kit"
         },
         {
@@ -29445,7 +29455,7 @@
           "name": "leading",
           "type": "RecordCta",
           "required": false,
-          "description": "Content placed before the main label in record footer; use it for an icon, avatar or other identifier.",
+          "description": "Action at the start of the footer, such as deleting.",
           "source": "kit"
         }
       ],
@@ -29504,7 +29514,7 @@
           "name": "refs",
           "type": "RecordRef[]",
           "required": true,
-          "description": "Record references rendered by record list; provide them when the list should resolve a set of records.",
+          "description": "The records to load and show.",
           "source": "kit"
         },
         {
@@ -29526,14 +29536,14 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the record list; provide it when the control needs a clear label.",
+          "description": "Accessible name of the list.",
           "source": "kit"
         },
         {
           "name": "onOpen",
           "type": "((summary: RecordSummary) => void)",
           "required": false,
-          "description": "Handle open from the record list; provide it when the application needs to respond to that interaction.",
+          "description": "Called with the record when a row is pressed.",
           "source": "kit"
         },
         {
@@ -29599,49 +29609,49 @@
           "name": "loadDetail",
           "type": "(ref: RecordRef) => Promise<RecordDetailResult>",
           "required": true,
-          "description": "Asynchronous loader for a record detail; provide it when record peek opens a record preview.",
+          "description": "Loads the record's detail.",
           "source": "kit"
         },
         {
           "name": "onClose",
           "type": "() => void",
           "required": true,
-          "description": "Handle close from the record peek; provide it when the application needs to respond to that interaction.",
+          "description": "Called when the panel closes.",
           "source": "kit"
         },
         {
           "name": "summary",
           "type": "RecordSummary | null",
           "required": true,
-          "description": "Summary data rendered by record peek; provide it when the record has been loaded.",
+          "description": "The record to show; `null` closes the panel.",
           "source": "kit"
         },
         {
           "name": "onAskRev",
           "type": "((summary: RecordSummary) => void)",
           "required": false,
-          "description": "Handle ask Rev from the record peek; provide it when the application needs to respond to that interaction.",
+          "description": "Shows \"Ask Rev about this\" and is called when it is chosen.",
           "source": "kit"
         },
         {
           "name": "onOpenPage",
           "type": "((summary: RecordSummary) => void)",
           "required": false,
-          "description": "Handle open Page from the record peek; provide it when the application needs to respond to that interaction.",
+          "description": "Called for \"Open page\"; without it the record's `href` opens.",
           "source": "kit"
         },
         {
           "name": "onOpenWorkspaceIssue",
           "type": "((summary: RecordSummary, back: () => void) => boolean)",
           "required": false,
-          "description": "Handle open Workspace Issue from the record peek; provide it when the application needs to respond to that interaction.",
+          "description": "Called for a related record; return `true` to open it in the app's own drawer.",
           "source": "kit"
         },
         {
           "name": "returnToWorkspace",
           "type": "{ title: string; onBack: () => void; }",
           "required": false,
-          "description": "Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer.",
+          "description": "Goes back to the editable drawer this panel replaced.",
           "source": "kit"
         }
       ],
@@ -29704,14 +29714,14 @@
           "type": "string",
           "required": false,
           "default": "summary?.identifier",
-          "description": "Human-readable record ID shown by record preview; provide it when the record has an external reference.",
+          "description": "Readable record ID; defaults to the summary's.",
           "source": "kit"
         },
         {
           "name": "error",
           "type": "string",
           "required": false,
-          "description": "Failure message shown by record preview; provide it when loading the preview fails.",
+          "description": "Message shown instead when loading failed.",
           "source": "kit"
         },
         {
@@ -29719,14 +29729,14 @@
           "type": "string",
           "required": false,
           "default": "summary?.href",
-          "description": "Navigation destination used by record preview; set it when the item should open a route or resource.",
+          "description": "Where the title links to; defaults to the summary's.",
           "source": "kit"
         },
         {
           "name": "id",
           "type": "string",
           "required": false,
-          "description": "Stable identifier for record preview; provide it when selection, linking or accessibility needs a persistent key.",
+          "description": "Element id, for `aria-describedby`.",
           "source": "kit"
         },
         {
@@ -29734,21 +29744,21 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show the record preview loading state; set it while data is being fetched.",
+          "description": "Shows the loading state.",
           "source": "kit"
         },
         {
           "name": "properties",
           "type": "{ label: string; value: ReactNode; }[]",
           "required": false,
-          "description": "Labelled record fields shown by record preview; provide them when the preview includes quick facts.",
+          "description": "Labelled facts about the record.",
           "source": "kit"
         },
         {
           "name": "status",
           "type": "{ label: string; tone?: \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"; }",
           "required": false,
-          "description": "Current status shown by record preview; provide it when users need to see the item lifecycle.",
+          "description": "Current status; defaults to the summary's.",
           "source": "kit"
         },
         {
@@ -29763,7 +29773,7 @@
           "type": "string",
           "required": false,
           "default": "summary?.title",
-          "description": "Visible title of the record preview; provide it when the item needs a named heading.",
+          "description": "Record title; defaults to the summary's.",
           "source": "kit"
         },
         {
@@ -29838,7 +29848,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the record property bar end; provide it when composing its body or slots.",
+          "description": "Progress or a compact summary, right after the chips.",
           "source": "kit"
         }
       ],
@@ -29897,21 +29907,21 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the record provider; provide it when composing its body or slots.",
+          "description": "The part of the app that shows records.",
           "source": "kit"
         },
         {
           "name": "loadDetail",
           "type": "(ref: RecordRef) => Promise<RecordDetailResult>",
           "required": true,
-          "description": "Asynchronous loader for a record detail; provide it when record provider opens a record preview.",
+          "description": "Loads the detail of a record when its preview opens.",
           "source": "kit"
         },
         {
           "name": "loadSummaries",
           "type": "(refs: RecordRef[]) => Promise<RecordResult[]>",
           "required": true,
-          "description": "Asynchronous batch loader for record summaries; provide it when record provider renders referenced records.",
+          "description": "Loads the summaries of the records on screen, in one batch.",
           "source": "kit"
         },
         {
@@ -29926,14 +29936,14 @@
           "name": "onAskRev",
           "type": "((summary: RecordSummary) => void)",
           "required": false,
-          "description": "Handle ask Rev from the record provider; provide it when the application needs to respond to that interaction.",
+          "description": "Shows \"Ask Rev about this\" and is called when it is chosen.",
           "source": "kit"
         },
         {
           "name": "onOpenPage",
           "type": "((summary: RecordSummary) => void)",
           "required": false,
-          "description": "Handle open Page from the record provider; provide it when the application needs to respond to that interaction.",
+          "description": "Called for \"Open page\"; without it the record's `href` opens.",
           "source": "kit"
         },
         {
@@ -30034,7 +30044,7 @@
           "name": "summary",
           "type": "RecordSummary",
           "required": true,
-          "description": "Summary data rendered by record row; provide it when the record has been loaded.",
+          "description": "The loaded record.",
           "source": "kit"
         },
         {
@@ -30056,7 +30066,7 @@
           "name": "onOpen",
           "type": "((summary: RecordSummary) => void)",
           "required": false,
-          "description": "Handle open from the record row; provide it when the application needs to respond to that interaction.",
+          "description": "Called with the record when the row is pressed.",
           "source": "kit"
         }
       ]
@@ -30135,7 +30145,7 @@
           "name": "title",
           "type": "ReactNode",
           "required": true,
-          "description": "Visible title of the disclosure; provide it when the item needs a named heading.",
+          "description": "Heading of the section, also its toggle.",
           "source": "kit"
         },
         {
@@ -30163,7 +30173,7 @@
           "name": "count",
           "type": "number",
           "required": false,
-          "description": "Numeric total shown by disclosure; provide it when users need the size of the associated set.",
+          "description": "Item count after the title; at 0 the section starts closed.",
           "source": "kit"
         },
         {
@@ -30205,7 +30215,7 @@
           "name": "id",
           "type": "string",
           "required": false,
-          "description": "Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key.",
+          "description": "Element id, to link to the section.",
           "source": "kit"
         },
         {
@@ -30220,14 +30230,14 @@
           "name": "isExpanded",
           "type": "boolean",
           "required": false,
-          "description": "Controlled expanded for the disclosure; provide it when the application owns this state.",
+          "description": "Expanded state, when the app controls it.",
           "source": "kit"
         },
         {
           "name": "onExpandedChange",
           "type": "((expanded: boolean) => void)",
           "required": false,
-          "description": "Receive expanded changes from the disclosure; use it to synchronize controlled state.",
+          "description": "Called when the section expands or collapses.",
           "source": "kit"
         },
         {
@@ -30477,7 +30487,7 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the responsive panel; provide it when the control needs a clear label.",
+          "description": "Accessible name of the panel.",
           "source": "kit"
         },
         {
@@ -30493,14 +30503,14 @@
           "type": "\"sm\" | \"md\" | false",
           "required": false,
           "default": "\"sm\"",
-          "description": "Breakpoint below which responsive panel becomes a modal; choose it for narrow layouts.",
+          "description": "Width below which the panel is a modal; `false` for never.",
           "source": "kit"
         },
         {
           "name": "onDismiss",
           "type": "(() => void)",
           "required": false,
-          "description": "Handle dismiss from the responsive panel; provide it when the application needs to respond to that interaction.",
+          "description": "Called when Escape is pressed in the modal panel.",
           "source": "kit"
         },
         {
@@ -30564,14 +30574,14 @@
           "type": "ElementType",
           "required": false,
           "default": "\"div\"",
-          "description": "Element type rendered by reveal; choose it when semantic HTML needs a different tag.",
+          "description": "HTML element to render.",
           "source": "kit"
         },
         {
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Content rendered inside the reveal; provide it when composing its body or slots.",
+          "description": "The content that enters.",
           "source": "kit"
         },
         {
@@ -30635,7 +30645,7 @@
           "name": "context",
           "type": "ReactNode",
           "required": true,
-          "description": "Context column of review row; provide it when reviewers need the source of a change.",
+          "description": "What is reviewed, with its source.",
           "source": "kit"
         },
         {
@@ -30649,14 +30659,14 @@
           "name": "selected",
           "type": "boolean",
           "required": false,
-          "description": "Whether review row represents the current selection; set it from selection state.",
+          "description": "Marks the current row.",
           "source": "kit"
         },
         {
           "name": "summary",
           "type": "ReactNode",
           "required": false,
-          "description": "Summary data rendered by review row; provide it when the record has been loaded.",
+          "description": "Facts beside it, such as extracted values.",
           "source": "kit"
         },
         {
@@ -30858,7 +30868,7 @@
           "name": "items",
           "type": "readonly { label: string; value: string; emphasis?: boolean | undefined; }[]",
           "required": true,
-          "description": "Items rendered by the review values; provide them when configuring its content.",
+          "description": "The labelled values, in order.",
           "source": "kit"
         },
         {
@@ -30988,7 +30998,7 @@
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected search field input.",
+          "description": "Hint shown while the field is empty.",
           "source": "kit"
         },
         {
@@ -31260,28 +31270,28 @@
           "name": "aria-label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the segmented control; provide it when the control needs a clear label.",
+          "description": "Accessible name of the group.",
           "source": "kit"
         },
         {
           "name": "onChange",
           "type": "(value: T) => void",
           "required": true,
-          "description": "Receive changes from the segmented control; use it to update controlled application state.",
+          "description": "Called with the value of the option the person picks.",
           "source": "kit"
         },
         {
           "name": "options",
           "type": "readonly SegmentedControlOption<T>[]",
           "required": true,
-          "description": "Options rendered by the segmented control; provide them when configuring its content.",
+          "description": "The choices, in order.",
           "source": "kit"
         },
         {
           "name": "value",
           "type": "T",
           "required": true,
-          "description": "Controlled value displayed by the segmented control; provide it when the application owns the current value.",
+          "description": "Value of the selected option.",
           "source": "kit"
         },
         {
@@ -31311,7 +31321,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show only option icons in segmented control; use it when an accessible label is still provided.",
+          "description": "Shows only the icons; each label becomes the accessible name and a tooltip.",
           "source": "kit"
         },
         {
@@ -31655,7 +31665,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Content rendered inside the select item; provide it when composing its body or slots.",
+          "description": "Text of the option.",
           "source": "kit"
         },
         {
@@ -31669,21 +31679,21 @@
           "name": "description",
           "type": "ReactNode",
           "required": false,
-          "description": "Supporting description below the select item title; provide it when the title needs context.",
+          "description": "Supporting line below the text.",
           "source": "kit"
         },
         {
           "name": "disabledReason",
           "type": "string",
           "required": false,
-          "description": "Explain why the select item cannot be used; provide it when disabling an available-looking action.",
+          "description": "With `isDisabled`, why the option cannot be chosen.",
           "source": "kit"
         },
         {
           "name": "leading",
           "type": "OptionLeading",
           "required": false,
-          "description": "Content placed before the main label in select item; use it for an icon, avatar or other identifier.",
+          "description": "Icon, avatar, status or other visual before the text.",
           "source": "kit"
         },
         {
@@ -31697,14 +31707,14 @@
           "name": "shortcut",
           "type": "string",
           "required": false,
-          "description": "Keyboard shortcut displayed by select item; set it when the same action also has a registered shortcut.",
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself.",
           "source": "kit"
         },
         {
           "name": "tone",
           "type": "\"default\" | \"danger\"",
           "required": false,
-          "description": "Semantic colour treatment for the select item; choose it to convey status or action intent.",
+          "description": "Colour by intent: `danger` for a destructive choice.",
           "source": "kit"
         },
         {
@@ -31864,7 +31874,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the select section; provide it when composing its body or slots.",
+          "description": "The section's `SelectItem`s.",
           "source": "kit"
         },
         {
@@ -31878,7 +31888,7 @@
           "name": "id",
           "type": "Key",
           "required": false,
-          "description": "Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key.",
+          "description": "Stable key of the section.",
           "source": "kit"
         },
         {
@@ -32261,7 +32271,7 @@
           "name": "children",
           "type": "ReactNode | ((opts: DialogRenderProps) => ReactNode)",
           "required": false,
-          "description": "Content rendered inside the sheet; provide it when composing its body or slots.",
+          "description": "The sheet's parts: header, body and footer.",
           "source": "kit"
         },
         {
@@ -32275,7 +32285,7 @@
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "description": "Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes.",
+          "description": "Starts open, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -32334,7 +32344,7 @@
           "name": "onOpenChange",
           "type": "((isOpen: boolean) => void)",
           "required": false,
-          "description": "Receive open changes from the sheet; use it to synchronize controlled state.",
+          "description": "Called when it opens or closes.",
           "source": "kit"
         },
         {
@@ -32895,6 +32905,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33019,6 +33030,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33122,6 +33134,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33210,6 +33223,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33233,6 +33247,14 @@
         }
       ],
       "props": [
+        {
+          "name": "size",
+          "type": "\"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Item height: `lg` uses the list row height.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -33276,6 +33298,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33342,6 +33365,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33415,6 +33439,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33481,6 +33506,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33557,7 +33583,7 @@
           "name": "disabledReason",
           "type": "string",
           "required": false,
-          "description": "Explain why the sidebar item cannot be used; provide it when disabling an available-looking action.",
+          "description": "With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip.",
           "source": "kit"
         },
         {
@@ -33614,7 +33640,7 @@
           "name": "trailingLabel",
           "type": "string",
           "required": false,
-          "description": "Text for the trailing control in the sidebar item; customize it for the surrounding action.",
+          "description": "Accessible name of `trailing`.",
           "source": "kit"
         }
       ],
@@ -33647,6 +33673,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33674,7 +33701,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the sidebar provider; provide it when composing its body or slots.",
+          "description": "The app: the `Sidebar` and the page beside it.",
           "source": "kit"
         },
         {
@@ -33689,7 +33716,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Initial uncontrolled collapsed state of sidebar provider; set it when the sidebar should start closed.",
+          "description": "Starts as the icon rail, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -33697,28 +33724,28 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Initial uncontrolled mobile drawer state of sidebar provider; set it when it should start open.",
+          "description": "Phone sheet starts open, when uncontrolled.",
           "source": "kit"
         },
         {
           "name": "mobileOpen",
           "type": "boolean",
           "required": false,
-          "description": "Controlled mobile drawer state of sidebar provider; provide it when the app owns that drawer.",
+          "description": "Phone sheet open state, when the app controls it.",
           "source": "kit"
         },
         {
           "name": "onCollapsedChange",
           "type": "((collapsed: boolean) => void)",
           "required": false,
-          "description": "Handle collapsed Change from the sidebar provider; provide it when the application needs to respond to that interaction.",
+          "description": "Called when it collapses or expands; save the choice here.",
           "source": "kit"
         },
         {
           "name": "onMobileOpenChange",
           "type": "((open: boolean) => void)",
           "required": false,
-          "description": "Handle mobile Open Change from the sidebar provider; provide it when the application needs to respond to that interaction.",
+          "description": "Called when the phone sheet opens or closes.",
           "source": "kit"
         }
       ],
@@ -33751,6 +33778,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33785,7 +33813,7 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the sidebar section; provide it when the control needs a clear label.",
+          "description": "Visible name of the section; its accessible name in the rail.",
           "source": "kit"
         },
         {
@@ -33800,7 +33828,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes.",
+          "description": "Starts expanded, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -33814,7 +33842,7 @@
           "name": "icon",
           "type": "ReactNode",
           "required": false,
-          "description": "Icon shown by sidebar section; choose it when the item needs a recognizable visual cue.",
+          "description": "Leading icon; the only visible part in the rail.",
           "source": "kit"
         },
         {
@@ -33828,7 +33856,7 @@
           "name": "onExpandedChange",
           "type": "((expanded: boolean) => void)",
           "required": false,
-          "description": "Receive expanded changes from the sidebar section; use it to synchronize controlled state.",
+          "description": "Called when the section expands or collapses.",
           "source": "kit"
         }
       ],
@@ -33861,6 +33889,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33921,6 +33950,7 @@
         "sidebar-foreground",
         "sidebar-accent",
         "sidebar-border",
+        "sidebar-marker",
         "sidebar-width",
         "sidebar-width-collapsed",
         "size-control",
@@ -33955,7 +33985,8 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the sidebar trigger; provide it when the control needs a clear label.",
+          "default": "\"Open navigation\"",
+          "description": "Accessible name of the button.",
           "source": "kit"
         }
       ],
@@ -34153,7 +34184,7 @@
           "name": "defaultValue",
           "type": "SliderValue",
           "required": false,
-          "description": "Initial uncontrolled value for the slider; use it when the application does not control subsequent changes.",
+          "description": "Starting value, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -34362,21 +34393,21 @@
           "name": "onChange",
           "type": "(next: SortValue) => void",
           "required": true,
-          "description": "Receive changes from the sort menu; use it to update controlled application state.",
+          "description": "Called with the new field and direction.",
           "source": "kit"
         },
         {
           "name": "options",
           "type": "readonly SortOption[]",
           "required": true,
-          "description": "Options rendered by the sort menu; provide them when configuring its content.",
+          "description": "The fields people can sort by.",
           "source": "kit"
         },
         {
           "name": "value",
           "type": "SortValue",
           "required": true,
-          "description": "Controlled value displayed by the sort menu; provide it when the application owns the current value.",
+          "description": "The current field and direction.",
           "source": "kit"
         },
         {
@@ -34390,7 +34421,8 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the sort menu; provide it when the control needs a clear label.",
+          "default": "\"Sort\"",
+          "description": "Text of the trigger.",
           "source": "kit"
         },
         {
@@ -35078,14 +35110,14 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content rendered inside the stat card action; provide it when composing its body or slots.",
+          "description": "Text or icon of the action.",
           "source": "kit"
         },
         {
           "name": "aria-label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the stat card action; provide it when the control needs a clear label.",
+          "description": "Accessible name, needed for an icon alone.",
           "source": "kit"
         },
         {
@@ -35106,7 +35138,7 @@
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
-          "description": "Disable interaction with the stat card action; use it when the action is unavailable.",
+          "description": "Turns the action off.",
           "source": "kit"
         },
         {
@@ -35193,7 +35225,7 @@
           "name": "items",
           "type": "readonly StatGroupItem[]",
           "required": true,
-          "description": "Items rendered by the stat group; provide them when configuring its content.",
+          "description": "The stats, in the order they are shown.",
           "source": "kit"
         },
         {
@@ -35315,7 +35347,7 @@
           "name": "category",
           "type": "\"backlog\" | \"blocked\" | \"cancelled\" | \"done\" | \"in-progress\" | \"in-review\" | \"todo\"",
           "required": true,
-          "description": "Category that selects the matching visual and label for status icon; set it from the item status.",
+          "description": "Status category; sets the glyph and its colour.",
           "source": "kit"
         },
         {
@@ -35410,7 +35442,7 @@
           "name": "category",
           "type": "\"backlog\" | \"blocked\" | \"cancelled\" | \"done\" | \"in-progress\" | \"in-review\" | \"todo\"",
           "required": true,
-          "description": "Category that selects the matching visual and label for status label; set it from the item status.",
+          "description": "Status category; sets the glyph and its colour.",
           "source": "kit"
         },
         {
@@ -37283,7 +37315,7 @@
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Hint shown before a value is entered; use it to suggest the expected text field input.",
+          "description": "Hint shown while the field is empty.",
           "source": "kit"
         },
         {
@@ -37548,7 +37580,7 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the tier stepper; provide it when the control needs a clear label.",
+          "description": "Visible label and accessible name.",
           "source": "kit"
         },
         {
@@ -37569,21 +37601,21 @@
           "name": "onChange",
           "type": "(value: Value) => void",
           "required": true,
-          "description": "Receive changes from the tier stepper; use it to update controlled application state.",
+          "description": "Called with the value of the new tier.",
           "source": "kit"
         },
         {
           "name": "options",
           "type": "readonly TierOption<Value>[]",
           "required": true,
-          "description": "Options rendered by the tier stepper; provide them when configuring its content.",
+          "description": "The tiers, from low to high.",
           "source": "kit"
         },
         {
           "name": "value",
           "type": "Value",
           "required": true,
-          "description": "Controlled value displayed by the tier stepper; provide it when the application owns the current value.",
+          "description": "Value of the current tier.",
           "source": "kit"
         },
         {
@@ -37605,7 +37637,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disable interaction with the tier stepper; use it when the action is unavailable.",
+          "description": "Turns the control off.",
           "source": "kit"
         },
         {
@@ -37939,14 +37971,14 @@
           "name": "items",
           "type": "readonly TimelineEvent[]",
           "required": true,
-          "description": "Items rendered by the timeline; provide them when configuring its content.",
+          "description": "The events, in the order they are shown.",
           "source": "kit"
         },
         {
           "name": "aria-label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the timeline; provide it when the control needs a clear label.",
+          "description": "Accessible name of the list.",
           "source": "kit"
         },
         {
@@ -37977,7 +38009,7 @@
           "type": "number",
           "required": false,
           "default": "5",
-          "description": "Maximum events shown by timeline; set it when older activity should be collapsed.",
+          "description": "Events shown before \"Show more\".",
           "source": "kit"
         },
         {
@@ -38085,7 +38117,7 @@
           "name": "event",
           "type": "TimelineEvent",
           "required": true,
-          "description": "Timeline event rendered by timeline item; provide it when showing activity history.",
+          "description": "The event to show.",
           "source": "kit"
         },
         {
@@ -38093,7 +38125,7 @@
           "type": "\"li\" | \"div\"",
           "required": false,
           "default": "\"li\"",
-          "description": "Element type rendered by timeline item; choose it when semantic HTML needs a different tag.",
+          "description": "HTML element: `div` outside a list.",
           "source": "kit"
         },
         {
@@ -38521,7 +38553,7 @@
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "description": "Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes.",
+          "description": "Starts open, when uncontrolled.",
           "source": "kit"
         },
         {
@@ -38536,21 +38568,21 @@
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
-          "description": "Disable interaction with the tooltip; use it when the action is unavailable.",
+          "description": "Never shows the tooltip.",
           "source": "kit"
         },
         {
           "name": "isOpen",
           "type": "boolean",
           "required": false,
-          "description": "Controlled open for the tooltip; provide it when the application owns this state.",
+          "description": "Open state, when the app controls it.",
           "source": "kit"
         },
         {
           "name": "onOpenChange",
           "type": "((isOpen: boolean) => void)",
           "required": false,
-          "description": "Receive open changes from the tooltip; use it to synchronize controlled state.",
+          "description": "Called when it opens or closes.",
           "source": "kit"
         },
         {
@@ -38927,7 +38959,7 @@
           "name": "title",
           "type": "ReactNode",
           "required": true,
-          "description": "Visible title of the work item kanban card; provide it when the item needs a named heading.",
+          "description": "Title of the work item.",
           "source": "kit"
         },
         {
@@ -38969,7 +39001,7 @@
           "name": "displayId",
           "type": "ReactNode",
           "required": false,
-          "description": "Human-readable record ID shown by work item kanban card; provide it when the record has an external reference.",
+          "description": "Readable record ID, such as `ENG-123`.",
           "source": "kit"
         },
         {
@@ -39199,7 +39231,7 @@
           "name": "item",
           "type": "T",
           "required": true,
-          "description": "Work item rendered by work item row; provide it when the row represents a particular task.",
+          "description": "The work item to show.",
           "source": "kit"
         },
         {
@@ -39263,7 +39295,7 @@
           "name": "reviewer",
           "type": "ReactNode",
           "required": false,
-          "description": "Reviewer content shown by work item row; provide it when the work item has an assigned reviewer.",
+          "description": "The assigned reviewer, such as an avatar.",
           "source": "kit"
         },
         {

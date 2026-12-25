@@ -27,13 +27,13 @@ The standard work-item card: id + menu, title, priority + tags, client, SP, avat
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` (required) | `ReactNode` |  | Visible title of the work item kanban card; provide it when the item needs a named heading. |
+| `title` (required) | `ReactNode` |  | Title of the work item. |
 | `accent` | `{ color: string; width?: 2 \| 3; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
 | `assignee` | `ReactNode` |  | Footer right: assignee avatar. |
 | `children` | `ReactNode` |  | Extra rows between the tags and the footer (progress, expanded content). |
 | `client` | `ReactNode` |  | Footer left: client / project / value. |
 | `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
-| `displayId` | `ReactNode` |  | Human-readable record ID shown by work item kanban card; provide it when the record has an external reference. |
+| `displayId` | `ReactNode` |  | Readable record ID, such as `ENG-123`. |
 | `isDragging` | `boolean` |  | Card is being dragged in place (dimmed). |
 | `isOverlay` | `boolean` |  | Card is the floating drag preview. |
 | `isSelected` | `boolean` |  | The current selection in the consuming board. |
@@ -183,7 +183,7 @@ Usage fragment · Supply the application values shown below.
     },
     "displayId": {
       "x-kit": "node",
-      "description": "Human-readable record ID shown by work item kanban card; provide it when the record has an external reference."
+      "description": "Readable record ID, such as `ENG-123`."
     },
     "menu": {
       "x-kit": "node",
@@ -191,7 +191,7 @@ Usage fragment · Supply the application values shown below.
     },
     "title": {
       "x-kit": "node",
-      "description": "Visible title of the work item kanban card; provide it when the item needs a named heading."
+      "description": "Title of the work item."
     },
     "priority": {
       "x-kit": "node",

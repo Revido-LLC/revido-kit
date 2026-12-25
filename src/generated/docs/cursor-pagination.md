@@ -29,13 +29,13 @@ pages; this footer intentionally shows no page numbers or size picker.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `hasNext` (required) | `boolean` |  | Controls whether the cursor pagination next is shown or enabled; set it when that state applies. |
-| `hasPrevious` (required) | `boolean` |  | Controls whether the cursor pagination previous is shown or enabled; set it when that state applies. |
-| `onNext` (required) | `() => void` |  | Handle next from the cursor pagination; provide it when the application needs to respond to that interaction. |
-| `onPrevious` (required) | `() => void` |  | Handle previous from the cursor pagination; provide it when the application needs to respond to that interaction. |
+| `hasNext` (required) | `boolean` |  | There is a later page; turns the next button on. |
+| `hasPrevious` (required) | `boolean` |  | There is an earlier page; turns the previous button on. |
+| `onNext` (required) | `() => void` |  | Called for the next page. |
+| `onPrevious` (required) | `() => void` |  | Called for the previous page. |
 | `isPending` | `boolean` | `false` | Disable navigation while the next result window is loading. |
-| `nextLabel` | `string` |  | Text for the next control in the cursor pagination; customize it for the surrounding action. |
-| `previousLabel` | `string` |  | Text for the previous control in the cursor pagination; customize it for the surrounding action. |
+| `nextLabel` | `string` | `"Next results"` | Accessible name of the next button. |
+| `previousLabel` | `string` | `"Previous results"` | Accessible name of the previous button. |
 | `summary` | `ReactNode` |  | App-owned window summary; no total or page count is inferred. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
@@ -83,11 +83,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "hasPrevious": {
       "type": "boolean",
-      "description": "Controls whether the cursor pagination previous is shown or enabled; set it when that state applies."
+      "description": "There is an earlier page; turns the previous button on."
     },
     "hasNext": {
       "type": "boolean",
-      "description": "Controls whether the cursor pagination next is shown or enabled; set it when that state applies."
+      "description": "There is a later page; turns the next button on."
     },
     "isPending": {
       "type": "boolean",
@@ -100,11 +100,13 @@ Usage fragment · Supply the application values shown below.
     },
     "previousLabel": {
       "type": "string",
-      "description": "Text for the previous control in the cursor pagination; customize it for the surrounding action."
+      "description": "Accessible name of the previous button.",
+      "default": "Previous results"
     },
     "nextLabel": {
       "type": "string",
-      "description": "Text for the next control in the cursor pagination; customize it for the surrounding action."
+      "description": "Accessible name of the next button.",
+      "default": "Next results"
     },
     "children": {
       "x-kit": "node"

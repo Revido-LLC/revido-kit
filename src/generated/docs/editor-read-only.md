@@ -36,11 +36,11 @@ Read-only canonical JSON, with Markdown fallback for records awaiting backfill. 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback. |
-| `markdown` | `string` | `""` | Markdown document rendered by editor read only; provide it when rich JSON content is unavailable. |
-| `resolveMediaSrc` | `MediaSrcResolver` |  | Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs. |
-| `sources` | `ReferenceSource<unknown>[]` |  | Reference sources available to editor read only; provide them when mentions or linked records can be inserted. |
-| `value` | `RichDoc` |  | Controlled value displayed by the editor read only; provide it when the application owns the current value. |
+| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Text ranges with comments, and what happens when one is opened. |
+| `markdown` | `string` | `""` | Markdown to show when there is no `value`. |
+| `resolveMediaSrc` | `MediaSrcResolver` |  | Turns a stored media path into a URL the browser can load, such as a signed one. |
+| `sources` | `ReferenceSource<unknown>[]` |  | Sources that resolve mentions and linked records. |
+| `value` | `RichDoc` |  | The document, as editor JSON. |
 
 ## Examples
 
@@ -155,7 +155,7 @@ export default function DeliveryDecision() {
     },
     "markdown": {
       "type": "string",
-      "description": "Markdown document rendered by editor read only; provide it when rich JSON content is unavailable.",
+      "description": "Markdown to show when there is no `value`.",
       "default": ""
     },
     "className": {
@@ -193,7 +193,7 @@ export default function DeliveryDecision() {
         "anchors"
       ],
       "additionalProperties": false,
-      "description": "Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback."
+      "description": "Text ranges with comments, and what happens when one is opened."
     },
     "sources": {
       "type": "array",
@@ -252,11 +252,11 @@ export default function DeliveryDecision() {
         ],
         "additionalProperties": false
       },
-      "description": "Reference sources available to editor read only; provide them when mentions or linked records can be inserted."
+      "description": "Sources that resolve mentions and linked records."
     },
     "resolveMediaSrc": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs."
+      "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
     }
   },
   "additionalProperties": false,

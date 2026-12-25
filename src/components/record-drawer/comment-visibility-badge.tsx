@@ -8,13 +8,13 @@ import { interactiveMotion } from "../../lib/surface-styles";
 import { Tooltip } from "../tooltip/tooltip";
 
 export interface CommentVisibilityBadgeProps {
-  /** Controls whether the comment visibility badge internal is shown or enabled; set it when that state applies. */
+  /** The comment is internal, not shared with the client. */
   isInternal: boolean;
   /** Replies inherit their internal parent's visibility and cannot change it. */
   inherited?: boolean;
-  /** Handle press from the comment visibility badge; provide it when the application needs to respond to that interaction. */
+  /** Makes the badge a button that switches the visibility. */
   onPress?: () => void;
-  /** Disable interaction with the comment visibility badge; use it when the action is unavailable. */
+  /** Turns the button off. */
   isDisabled?: boolean;
 }
 

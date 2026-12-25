@@ -23,7 +23,7 @@ export interface HoldToConfirmButtonProps
    * "Press and hold for 1.2 seconds to confirm." Translate it when you localise.
    */
   holdHint?: string;
-  /** Content rendered inside the hold to confirm button; provide it when composing its body or slots. */
+  /** Button text. */
   children?: ReactNode;
 }
 

@@ -18,7 +18,7 @@ export interface FileDropZoneProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   /** @default true */
   /** Allow several files in file drop zone; enable it when the upload accepts a batch. */
   multiple?: boolean;
-  /** Disable interaction with the file drop zone; use it when the action is unavailable. */
+  /** Turns the drop zone off. */
   isDisabled?: boolean;
   /** Called only when the entire selection is valid; an invalid batch is rejected atomically. */
   onFiles: (files: File[]) => void;

@@ -43,7 +43,7 @@ const UNDERLINE = [
 ].join(" ");
 
 export interface LinkProps extends Omit<AriaLinkProps, "className" | "children"> {
-  /** Content rendered inside the link; provide it when composing its body or slots. */
+  /** Link text. */
   children?: ReactNode;
   /** `default` cobalt text; `subtle` secondary text for dense UI and metadata. */
   variant?: keyof typeof VARIANTS;

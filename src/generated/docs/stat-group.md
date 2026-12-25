@@ -35,7 +35,7 @@ use PropertyGrid for prose properties.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` (required) | `readonly StatGroupItem[]` |  | Items rendered by the stat group; provide them when configuring its content. |
+| `items` (required) | `readonly StatGroupItem[]` |  | The stats, in the order they are shown. |
 | `layout` | `"tiles" \| "rows"` | `"tiles"` | Render each metric as a rail property row. The default divided tile surface is unchanged. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
@@ -165,7 +165,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Items rendered by the stat group; provide them when configuring its content."
+      "description": "The stats, in the order they are shown."
     },
     "layout": {
       "type": "string",

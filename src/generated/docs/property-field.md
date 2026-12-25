@@ -30,12 +30,12 @@ Use FieldLabel for conventional form labels and headings for whole sections.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the property field; provide it when composing its body or slots. |
-| `label` (required) | `string` |  | Accessible name for the property field; provide it when the control needs a clear label. |
+| `children` (required) | `ReactNode` |  | The property's control or value. |
+| `label` (required) | `string` |  | Visible label, linked to the control. |
 | `htmlFor` | `string` |  | Explicit id for a control outside the property family. |
 | `icon` | `ReactNode` |  | Decorative property icon beside the label; value visuals belong to the child control. |
 | `isEmpty` | `boolean` | `false` | Mark an app-supplied date, credential or inline action as empty. The Kit applies the rail placeholder tone. |
-| `labelAdornment` | `ReactNode` |  | Content beside the field label in property field; use it for a required marker or hint. |
+| `labelAdornment` | `ReactNode` |  | Required marker or hint after the label. |
 | `layout` | `"stacked" \| "row"` | `"row"` | Single-line label and value. Rail labels share the drawer's 7rem track; tall values align to the first control line. |
 | `span` | `1 \| 2` | `1` | Span both columns in a form grid; rail placement always keeps a single row column. |
 
@@ -189,7 +189,7 @@ export default function BillingContact() {
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for the property field; provide it when the control needs a clear label."
+      "description": "Visible label, linked to the control."
     },
     "icon": {
       "x-kit": "node",
@@ -197,7 +197,7 @@ export default function BillingContact() {
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the property field; provide it when composing its body or slots."
+      "description": "The property's control or value."
     },
     "span": {
       "type": "number",
@@ -223,7 +223,7 @@ export default function BillingContact() {
     },
     "labelAdornment": {
       "x-kit": "node",
-      "description": "Content beside the field label in property field; use it for a required marker or hint."
+      "description": "Required marker or hint after the label."
     },
     "isEmpty": {
       "type": "boolean",

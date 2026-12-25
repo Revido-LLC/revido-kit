@@ -39,15 +39,15 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the dialog has no `DialogTitle`. |
-| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the dialog; provide it when composing its body or slots. |
+| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | The dialog's parts: header, body and footer. |
 | `className` | `string` |  | Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes. |
+| `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the dialog; use it to synchronize controlled state. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `overlayClassName` | `string` |  | Classes for the backdrop. |
 | `placement` | `"center" \| "top"` | `"center"` | `center` (default) or `top` (15vh from the top — command palettes, search). |
 | `role` | `"dialog" \| "alertdialog"` | `"dialog"` | ARIA role. AlertDialog passes `alertdialog`. |
@@ -152,7 +152,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       ],
-      "description": "Content rendered inside the dialog; provide it when composing its body or slots."
+      "description": "The dialog's parts: header, body and footer."
     },
     "size": {
       "type": "string",
@@ -199,7 +199,7 @@ Usage fragment · Supply the application values shown below.
     },
     "defaultOpen": {
       "type": "boolean",
-      "description": "Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes."
+      "description": "Starts open, when uncontrolled."
     },
     "initialFocusRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",

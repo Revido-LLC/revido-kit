@@ -27,13 +27,13 @@ Actions should be real links or buttons supplied in the surrounding layout.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` (required) | `ReactNode` |  | Visible title of the project card; provide it when the item needs a named heading. |
+| `title` (required) | `ReactNode` |  | Project name. |
 | `children` | `ReactNode` |  | Secondary context such as team members or a progress indicator. |
 | `leading` | `ReactNode` |  | Optional project icon, avatar or colour marker supplied by the caller. |
 | `metric` | `{ label: ReactNode; value: ReactNode; detail?: ReactNode; }` |  | Descriptive label and formatted value; no currency assumptions are made. |
 | `size` | `"compact" \| "standard"` | `"standard"` | Compact is useful in metric grids; standard gives details more breathing room. |
 | `status` | `ReactNode` |  | A Badge or another concise status indicator, when explicitly known. |
-| `subtitle` | `ReactNode` |  | Secondary line beneath the title in project card; provide it when a project needs context. |
+| `subtitle` | `ReactNode` |  | Line below the title, such as the client. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
@@ -86,11 +86,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "title": {
       "x-kit": "node",
-      "description": "Visible title of the project card; provide it when the item needs a named heading."
+      "description": "Project name."
     },
     "subtitle": {
       "x-kit": "node",
-      "description": "Secondary line beneath the title in project card; provide it when a project needs context."
+      "description": "Line below the title, such as the client."
     },
     "status": {
       "x-kit": "node",

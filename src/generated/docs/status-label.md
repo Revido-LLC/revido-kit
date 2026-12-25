@@ -26,7 +26,7 @@ Colour is never the only cue: the text carries the meaning.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `category` (required) | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` |  | Category that selects the matching visual and label for status label; set it from the item status. |
+| `category` (required) | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` |  | Status category; sets the glyph and its colour. |
 | `children` (required) | `ReactNode` |  | The status name, e.g. "In review". |
 | `color` | `string` |  | Icon colour (any CSS colour or `var(--token)`); the text stays neutral. |
 | `progress` | `number` |  | Filled fraction (0–1) within an active category. |
@@ -92,7 +92,7 @@ Usage fragment · Supply the application values shown below.
         "in-review",
         "todo"
       ],
-      "description": "Category that selects the matching visual and label for status label; set it from the item status."
+      "description": "Status category; sets the glyph and its colour."
     },
     "color": {
       "type": "string",

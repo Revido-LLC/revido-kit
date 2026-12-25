@@ -32,7 +32,7 @@ navigation that should look like a button (use `<Button href>`).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | `ReactNode` |  | Content rendered inside the link; provide it when composing its body or slots. |
+| `children` | `ReactNode` |  | Link text. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `external` | `boolean` |  | Opens in a new tab with `rel="noopener noreferrer"` and a ↗ icon. Defaults to true for absolute `http(s)://` hrefs. |
 | `size` | `"body" \| "inherit" \| "label" \| "lg" \| "md" \| "sm" \| "xs"` | `"inherit"` | Type scale; `inherit` follows the surrounding text and `label` matches a field `<Label>`. |
@@ -112,7 +112,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the link; provide it when composing its body or slots."
+      "description": "Link text."
     },
     "variant": {
       "type": "string",

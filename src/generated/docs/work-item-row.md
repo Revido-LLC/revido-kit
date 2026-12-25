@@ -41,7 +41,7 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `item` (required) | `T` |  | Work item rendered by work item row; provide it when the row represents a particular task. |
+| `item` (required) | `T` |  | The work item to show. |
 | `actions` | `ReactNode` |  | Quick controls. Use icon PropertySelect controls and actionsAlwaysVisible in compact rows. |
 | `actionsAlwaysVisible` | `boolean` | `false` | Touch always reveals controls, regardless of this desktop override. |
 | `compact` | `boolean` |  | Use the denser presentation of work item row; enable it in narrow or information-dense layouts. |
@@ -50,7 +50,7 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
 | `metadata` | `ReactNode` |  | Quiet progress, story points, avatars and read-only status. |
 | `onNameChange` | `((id: string, name: string) => void \| Promise<void>)` |  | Canonical rename adapter. Reject to retain the draft and expose retry. |
 | `onOpen` | `((item: T) => void)` |  | Omit for a read-only summary without record-button semantics. |
-| `reviewer` | `ReactNode` |  | Reviewer content shown by work item row; provide it when the work item has an assigned reviewer. |
+| `reviewer` | `ReactNode` |  | The assigned reviewer, such as an avatar. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -131,7 +131,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "item": {
       "x-kit-unsupported": "Unresolved generic T requires an app binding.",
-      "description": "Work item rendered by work item row; provide it when the row represents a particular task."
+      "description": "The work item to show."
     },
     "identifier": {
       "x-kit": "node",
@@ -328,7 +328,7 @@ Usage fragment · Supply the application values shown below.
     },
     "reviewer": {
       "x-kit": "node",
-      "description": "Reviewer content shown by work item row; provide it when the work item has an assigned reviewer."
+      "description": "The assigned reviewer, such as an avatar."
     },
     "actions": {
       "x-kit": "node",

@@ -35,13 +35,13 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 | `label` (required) | `string` |  | Visible ghost-row action and accessible field label, e.g. "Add task". |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `compact` | `boolean` | `false` | Use the denser presentation of inline add row; enable it in narrow or information-dense layouts. |
-| `fullFormLabel` | `string` |  | Text for the full Form control in the inline add row; customize it for the surrounding action. |
+| `fullFormLabel` | `string` | `"Open full form"` | Accessible name of the full form button. |
 | `hideTrigger` | `boolean` | `false` | A section can own the trigger while this component owns the draft. |
 | `isOpen` | `boolean` |  | Controlled editor state, for a collection's section-header add action. |
 | `onCreate` | `((name: string) => void \| Promise<void>)` |  | Creates by name. Reject to keep the draft for retry. |
-| `onOpenChange` | `((open: boolean) => void)` |  | Receive open changes from the inline add row; use it to synchronize controlled state. |
+| `onOpenChange` | `((open: boolean) => void)` |  | Called when the row opens or closes. |
 | `onOpenFullForm` | `(() => void)` |  | Optional canonical form for details beyond the name. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected inline add row input. |
+| `placeholder` | `string` |  | Hint shown while the field is empty. |
 
 ## Examples
 
@@ -119,11 +119,12 @@ const [open, setOpen] = useState(false);
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected inline add row input."
+      "description": "Hint shown while the field is empty."
     },
     "fullFormLabel": {
       "type": "string",
-      "description": "Text for the full Form control in the inline add row; customize it for the surrounding action."
+      "description": "Accessible name of the full form button.",
+      "default": "Open full form"
     },
     "compact": {
       "type": "boolean",

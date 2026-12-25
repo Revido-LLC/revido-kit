@@ -28,7 +28,7 @@ count badge next to the title) and not for KPIs that need a card.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` (required) | `PageSummaryItem[]` |  | Items rendered by the page summary; provide them when configuring its content. |
+| `items` (required) | `PageSummaryItem[]` |  | The facts, in the order they are shown. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 See [Page](https://kit.revido.co/components/page.md) for the complete composition.
@@ -124,7 +124,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Items rendered by the page summary; provide them when configuring its content."
+      "description": "The facts, in the order they are shown."
     },
     "className": {
       "type": "string",

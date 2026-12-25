@@ -21,9 +21,9 @@ import {
 
 /** A list page's item count after its title — the same badge on every page. */
 export function PageCount({ count, title }: {
-  /** Numeric total shown by page count; provide it when users need the size of the associated set. */
+  /** The number to show. */
   count: number;
-  /** Visible title of the page count; provide it when the item needs a named heading. */
+  /** What is counted, for the accessible name: "12 projects". */
   title: string }) {
   return (
     <Badge size="sm" tone="neutral" aria-label={`${count} ${title.toLowerCase()}`} className="min-w-(--size-step-5) justify-center tabular-nums">

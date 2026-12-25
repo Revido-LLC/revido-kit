@@ -20,7 +20,7 @@ export type PopoverSize = keyof typeof popoverWidths;
 export interface PopoverProps extends Omit<AriaPopoverProps, "children" | "className"> {
   /** Width from Kit layout tokens; auto follows content up to the wide limit. */
   size?: PopoverSize;
-  /** Content rendered inside the popover; provide it when composing its body or slots. */
+  /** The popover's content. */
   children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
   /** Non-interactive preview: keep trigger focus and let React Aria label the popover itself. */
   preview?: boolean;

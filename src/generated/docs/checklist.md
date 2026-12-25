@@ -26,10 +26,10 @@ Readiness in a Callout. Use compact chips for a header, grouped rows for details
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` (required) | `readonly ChecklistItem[]` |  | Items rendered by the checklist; provide them when configuring its content. |
+| `items` (required) | `readonly ChecklistItem[]` |  | The requirements and their state. |
 | `grouped` | `boolean` | `false` | Group requirement items in checklist; enable it when statuses should be scanned by section. |
-| `maxVisible` | `number` | `3` | Maximum requirement items shown before expansion in checklist; set it for a compact summary. |
-| `onShowAll` | `(() => void)` |  | Handle show All from the checklist; provide it when the application needs to respond to that interaction. |
+| `maxVisible` | `number` | `3` | Missing items shown as chips before "+N". |
+| `onShowAll` | `(() => void)` |  | Called for "+N", instead of showing the rest in place. |
 | `summary` | `((summary: ChecklistSummary) => ReactNode)` |  | Render progress alongside the group title. Containers can also use getChecklistSummary. |
 | `variant` | `"list" \| "compact"` | `"list"` | Visual treatment for the checklist; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
@@ -123,7 +123,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Items rendered by the checklist; provide them when configuring its content."
+      "description": "The requirements and their state."
     },
     "variant": {
       "type": "string",
@@ -145,7 +145,7 @@ Usage fragment · Supply the application values shown below.
     },
     "maxVisible": {
       "type": "number",
-      "description": "Maximum requirement items shown before expansion in checklist; set it for a compact summary.",
+      "description": "Missing items shown as chips before \"+N\".",
       "default": 3
     },
     "children": {

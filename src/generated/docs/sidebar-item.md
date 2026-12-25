@@ -36,7 +36,7 @@ the accessible name. Navigating closes a peeking sidebar.
 | `children` | `ReactNode` |  | The label; with `asChild`, the child element's own children. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | Needs-attention count; inline when expanded and positioned on the item corner in a rail. |
-| `disabledReason` | `string` |  | Explain why the sidebar item cannot be used; provide it when disabling an available-looking action. |
+| `disabledReason` | `string` |  | With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip. |
 | `href` | `string` |  | Destination (routed through KitProvider's navigate). |
 | `icon` | `ReactNode` |  | Leading 16px icon (required for a readable rail). |
 | `isActive` | `boolean` |  | Current item: tinted row, `aria-current="page"` unless `aria-current` says otherwise. |
@@ -44,7 +44,7 @@ the accessible name. Navigating closes a peeking sidebar.
 | `onPress` | `(() => void)` |  | Action instead of navigation. |
 | `tooltip` | `string` |  | Plain-text label for the rail tooltip when `children` isn't a string. |
 | `trailing` | `ReactNode` |  | Non-interactive trailing visual. Give it a label when it conveys information. |
-| `trailingLabel` | `string` |  | Text for the trailing control in the sidebar item; customize it for the surrounding action. |
+| `trailingLabel` | `string` |  | Accessible name of `trailing`. |
 
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
@@ -66,10 +66,11 @@ const [active, setActive] = useState("home");
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--sidebar-marker` — Width of the brand marker beside the active sidebar item; 0 hides it. Theme: sidebar.marker. (0rem)
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
 - `--size-control` — Default control height. (2rem)
@@ -125,7 +126,7 @@ const [active, setActive] = useState("home");
     },
     "trailingLabel": {
       "type": "string",
-      "description": "Text for the trailing control in the sidebar item; customize it for the surrounding action."
+      "description": "Accessible name of `trailing`."
     },
     "isDisabled": {
       "type": "boolean",
@@ -134,7 +135,7 @@ const [active, setActive] = useState("home");
     },
     "disabledReason": {
       "type": "string",
-      "description": "Explain why the sidebar item cannot be used; provide it when disabling an available-looking action."
+      "description": "With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip."
     },
     "count": {
       "type": "number",

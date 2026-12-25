@@ -34,14 +34,14 @@ each edge that hides more, and keeps the selected choice in view.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-label` (required) | `string` |  | Accessible name for the segmented control; provide it when the control needs a clear label. |
-| `onChange` (required) | `(value: T) => void` |  | Receive changes from the segmented control; use it to update controlled application state. |
-| `options` (required) | `readonly SegmentedControlOption<T>[]` |  | Options rendered by the segmented control; provide them when configuring its content. |
-| `value` (required) | `T` |  | Controlled value displayed by the segmented control; provide it when the application owns the current value. |
+| `aria-label` (required) | `string` |  | Accessible name of the group. |
+| `onChange` (required) | `(value: T) => void` |  | Called with the value of the option the person picks. |
+| `options` (required) | `readonly SegmentedControlOption<T>[]` |  | The choices, in order. |
+| `value` (required) | `T` |  | Value of the selected option. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `emphasis` | `"neutral" \| "primary"` | `"neutral"` | Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment. |
 | `hideLabelsBelow` | `"sm" \| "md"` |  | Hide the labels visually below this breakpoint (icons stay; the label stays the accessible name). For view switches in tight toolbars on small screens. Every option needs a `leading` visual. |
-| `iconOnly` | `boolean` | `false` | Show only option icons in segmented control; use it when an accessible label is still provided. |
+| `iconOnly` | `boolean` | `false` | Shows only the icons; each label becomes the accessible name and a tooltip. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control size for the segmented control; choose a compact size in dense layouts or a larger size for touch targets. |
 
 ## Examples
@@ -142,7 +142,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "value": {
       "type": "string",
-      "description": "Controlled value displayed by the segmented control; provide it when the application owns the current value."
+      "description": "Value of the selected option."
     },
     "options": {
       "type": "array",
@@ -151,11 +151,11 @@ Usage fragment · Supply the application values shown below.
         "properties": {
           "label": {
             "type": "string",
-            "description": "Accessible name for the option; provide it when the control needs a clear label."
+            "description": "Visible text of the option, and its accessible name."
           },
           "description": {
             "type": "string",
-            "description": "Supporting description below the option title; provide it when the title needs context."
+            "description": "Supporting line, for a label that needs context."
           },
           "meta": {
             "type": "string",
@@ -341,19 +341,19 @@ Usage fragment · Supply the application values shown below.
                 "additionalProperties": false
               }
             ],
-            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the label."
           },
           "shortcut": {
             "type": "string",
-            "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+            "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
           },
           "isDisabled": {
             "type": "boolean",
-            "description": "Disable interaction with the option; use it when the action is unavailable."
+            "description": "The option cannot be chosen now."
           },
           "disabledReason": {
             "type": "string",
-            "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+            "description": "With `isDisabled`, why the option cannot be chosen."
           },
           "tone": {
             "type": "string",
@@ -361,14 +361,14 @@ Usage fragment · Supply the application values shown below.
               "default",
               "danger"
             ],
-            "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+            "description": "Colour by intent: `danger` for a destructive action."
           },
           "keywords": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Extra search terms for option; provide them when users may search by synonyms."
+            "description": "Extra search terms, such as synonyms."
           },
           "value": {
             "type": "string"
@@ -380,7 +380,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Options rendered by the segmented control; provide them when configuring its content."
+      "description": "The choices, in order."
     },
     "size": {
       "type": "string",
@@ -403,7 +403,7 @@ Usage fragment · Supply the application values shown below.
     },
     "iconOnly": {
       "type": "boolean",
-      "description": "Show only option icons in segmented control; use it when an accessible label is still provided.",
+      "description": "Shows only the icons; each label becomes the accessible name and a tooltip.",
       "default": false
     },
     "hideLabelsBelow": {

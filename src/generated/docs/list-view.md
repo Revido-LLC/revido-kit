@@ -40,7 +40,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  | Content rendered inside the list view; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  | The `ListRow`s, or a function that renders one per item. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
 | `divided` | `boolean` | `false` | Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a list that fills a `Card` under its `CardHeader`, such as "Recent shipments". The list has a rule above its first row. Leave it off for a list that stands on the page. |
@@ -233,7 +233,7 @@ Usage fragment · Supply the application values shown below.
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       ],
-      "description": "Content rendered inside the list view; provide it when composing its body or slots."
+      "description": "The `ListRow`s, or a function that renders one per item."
     },
     "density": {
       "type": "string",

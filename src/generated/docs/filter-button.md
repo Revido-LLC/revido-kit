@@ -30,12 +30,12 @@ row below a toolbar), or use `FilterBar` for both inline.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `fields` (required) | `readonly FilterField[]` |  | Fields rendered by the filter bar; provide them when configuring its content. |
-| `onChange` (required) | `(next: FilterValue) => void` |  | Receive changes from the filter bar; use it to update controlled application state. |
+| `fields` (required) | `readonly FilterField[]` |  | The fields people can filter by. |
+| `onChange` (required) | `(next: FilterValue) => void` |  | Called with the new filters. |
 | `value` (required) | `FilterValue` |  | Active filters (controlled). Keep it in the URL so views are shareable. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
-| `label` | `string` |  | Accessible name for the filter button; provide it when the control needs a clear label. |
+| `label` | `string` | `"Filter"` | Text of the button. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"sm"` | Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it. |
 
 See [FilterBar](https://kit.revido.co/components/filter-bar.md) for the complete composition.
@@ -125,11 +125,11 @@ Usage fragment · Supply the application values shown below.
                 },
                 "label": {
                   "type": "string",
-                  "description": "Accessible name for the option; provide it when the control needs a clear label."
+                  "description": "Visible text of the option, and its accessible name."
                 },
                 "description": {
                   "type": "string",
-                  "description": "Supporting description below the option title; provide it when the title needs context."
+                  "description": "Supporting line, for a label that needs context."
                 },
                 "meta": {
                   "type": "string",
@@ -315,19 +315,19 @@ Usage fragment · Supply the application values shown below.
                       "additionalProperties": false
                     }
                   ],
-                  "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                  "description": "Icon, avatar, status or other visual before the label."
                 },
                 "shortcut": {
                   "type": "string",
-                  "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+                  "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
                 },
                 "isDisabled": {
                   "type": "boolean",
-                  "description": "Disable interaction with the option; use it when the action is unavailable."
+                  "description": "The option cannot be chosen now."
                 },
                 "disabledReason": {
                   "type": "string",
-                  "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+                  "description": "With `isDisabled`, why the option cannot be chosen."
                 },
                 "tone": {
                   "type": "string",
@@ -335,7 +335,7 @@ Usage fragment · Supply the application values shown below.
                     "default",
                     "danger"
                   ],
-                  "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+                  "description": "Colour by intent: `danger` for a destructive action."
                 }
               },
               "required": [
@@ -409,7 +409,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Fields rendered by the filter bar; provide them when configuring its content."
+      "description": "The fields people can filter by."
     },
     "value": {
       "type": "object",
@@ -450,7 +450,8 @@ Usage fragment · Supply the application values shown below.
     },
     "label": {
       "type": "string",
-      "description": "Accessible name for the filter button; provide it when the control needs a clear label."
+      "description": "Text of the button.",
+      "default": "Filter"
     },
     "size": {
       "anyOf": [

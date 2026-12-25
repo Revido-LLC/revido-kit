@@ -27,10 +27,10 @@ Responsive presentation and focus containment, without owning data or save polic
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  | Accessible name for the responsive panel; provide it when the control needs a clear label. |
+| `label` (required) | `string` |  | Accessible name of the panel. |
 | `active` | `boolean` | `true` | Open content becomes a modal on small screens; desktop remains in the document layout. |
-| `modalBelow` | `"sm" \| "md" \| false` | `"sm"` | Breakpoint below which responsive panel becomes a modal; choose it for narrow layouts. |
-| `onDismiss` | `(() => void)` |  | Handle dismiss from the responsive panel; provide it when the application needs to respond to that interaction. |
+| `modalBelow` | `"sm" \| "md" \| false` | `"sm"` | Width below which the panel is a modal; `false` for never. |
+| `onDismiss` | `(() => void)` |  | Called when Escape is pressed in the modal panel. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -72,7 +72,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for the responsive panel; provide it when the control needs a clear label."
+      "description": "Accessible name of the panel."
     },
     "active": {
       "type": "boolean",
@@ -93,7 +93,7 @@ Usage fragment · Supply the application values shown below.
           "const": false
         }
       ],
-      "description": "Breakpoint below which responsive panel becomes a modal; choose it for narrow layouts.",
+      "description": "Width below which the panel is a modal; `false` for never.",
       "default": "sm"
     },
     "children": {

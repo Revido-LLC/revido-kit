@@ -599,7 +599,7 @@
         },
         "defaultOpen": {
           "type": "boolean",
-          "description": "Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes."
+          "description": "Starts open, when uncontrolled."
         },
         "className": {
           "type": "string",
@@ -1617,11 +1617,11 @@
             "person",
             "company"
           ],
-          "description": "Avatar outline shape in avatar group; choose it to match the identity treatment."
+          "description": "`person` for circles, `company` for rounded squares."
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the avatar group; provide it when composing its body or slots."
+          "description": "The `Avatar`s."
         },
         "className": {
           "type": "string",
@@ -1824,7 +1824,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Items rendered by the breadcrumbs; provide them when configuring its content."
+          "description": "The trail, from the top level to the current page."
         },
         "maxItems": {
           "type": "number",
@@ -1913,7 +1913,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Lines rendered by the breakdown; provide them when configuring its content."
+          "description": "The lines, in the order they are shown."
         },
         "result": {
           "type": "object",
@@ -2358,7 +2358,7 @@
             "warning",
             "danger"
           ],
-          "description": "Semantic colour treatment for the callout; choose it to convey status or action intent."
+          "description": "Colour and icon by meaning."
         },
         "icon": {
           "anyOf": [
@@ -2373,11 +2373,11 @@
         },
         "title": {
           "x-kit": "node",
-          "description": "Visible title of the callout; provide it when the item needs a named heading."
+          "description": "Heading of the callout."
         },
         "description": {
           "x-kit": "node",
-          "description": "Supporting description below the callout title; provide it when the title needs context."
+          "description": "Text below the title."
         },
         "actions": {
           "x-kit": "node",
@@ -2404,11 +2404,11 @@
         },
         "defaultExpanded": {
           "type": "boolean",
-          "description": "Initial uncontrolled expanded for the callout; use it when the application does not control subsequent changes."
+          "description": "Starts expanded, when uncontrolled."
         },
         "isExpanded": {
           "type": "boolean",
-          "description": "Controlled expanded for the callout; provide it when the application owns this state."
+          "description": "Expanded state, when the app controls it."
         },
         "persistenceKey": {
           "type": "string",
@@ -3786,7 +3786,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Items rendered by the checklist; provide them when configuring its content."
+          "description": "The requirements and their state."
         },
         "variant": {
           "type": "string",
@@ -3808,7 +3808,7 @@
         },
         "maxVisible": {
           "type": "number",
-          "description": "Maximum requirement items shown before expansion in checklist; set it for a compact summary.",
+          "description": "Missing items shown as chips before \"+N\".",
           "default": 3
         },
         "children": {
@@ -3834,11 +3834,11 @@
       "properties": {
         "done": {
           "type": "number",
-          "description": "Number of required items already complete; use it to show progress toward readiness."
+          "description": "Number of required items that are complete."
         },
         "total": {
           "type": "number",
-          "description": "Total required items; use it with done to show the completion ratio."
+          "description": "Number of required items."
         }
       },
       "additionalProperties": false,
@@ -3853,11 +3853,11 @@
       "properties": {
         "number": {
           "type": "number",
-          "description": "Citation index displayed by citation marker; provide it to match the source list."
+          "description": "Number of the source in the source list."
         },
         "title": {
           "type": "string",
-          "description": "Visible title of the citation marker; provide it when the item needs a named heading."
+          "description": "Title of the source."
         },
         "passage": {
           "type": "string",
@@ -4073,7 +4073,7 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+                          "description": "Stable identifier, used for selection, links and accessibility."
                         },
                         "label": {
                           "$ref": "#/definitions/shared2"
@@ -4091,16 +4091,17 @@
                           "$ref": "#/definitions/shared15"
                         },
                         "isDisabled": {
-                          "$ref": "#/definitions/shared16"
+                          "type": "boolean",
+                          "description": "The option cannot be chosen now."
                         },
                         "disabledReason": {
-                          "$ref": "#/definitions/shared17"
+                          "$ref": "#/definitions/shared16"
                         },
                         "tone": {
-                          "$ref": "#/definitions/shared18"
+                          "$ref": "#/definitions/shared17"
                         },
                         "keywords": {
-                          "$ref": "#/definitions/shared19"
+                          "$ref": "#/definitions/shared18"
                         }
                       },
                       "required": [
@@ -4171,7 +4172,7 @@
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected combo box input."
+          "description": "Hint shown while the field is empty."
         },
         "size": {
           "type": "string",
@@ -4250,11 +4251,11 @@
       "definitions": {
         "shared2": {
           "type": "string",
-          "description": "Accessible name for the option; provide it when the control needs a clear label."
+          "description": "Visible text of the option, and its accessible name."
         },
         "shared3": {
           "type": "string",
-          "description": "Supporting description below the option title; provide it when the title needs context."
+          "description": "Supporting line, for a label that needs context."
         },
         "shared4": {
           "type": "string",
@@ -4467,34 +4468,30 @@
               "$ref": "#/definitions/shared14"
             }
           ],
-          "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar, status or other visual before the label."
         },
         "shared15": {
           "type": "string",
-          "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
         },
         "shared16": {
-          "type": "boolean",
-          "description": "Disable interaction with the option; use it when the action is unavailable."
+          "type": "string",
+          "description": "With `isDisabled`, why the option cannot be chosen."
         },
         "shared17": {
-          "type": "string",
-          "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
-        },
-        "shared18": {
           "type": "string",
           "enum": [
             "default",
             "danger"
           ],
-          "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+          "description": "Colour by intent: `danger` for a destructive action."
         },
-        "shared19": {
+        "shared18": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "Extra search terms for option; provide them when users may search by synonyms."
+          "description": "Extra search terms, such as synonyms."
         },
         "shared1": {
           "type": "object",
@@ -4515,16 +4512,17 @@
               "$ref": "#/definitions/shared15"
             },
             "isDisabled": {
-              "$ref": "#/definitions/shared16"
+              "type": "boolean",
+              "description": "The option cannot be chosen now."
             },
             "disabledReason": {
-              "$ref": "#/definitions/shared17"
+              "$ref": "#/definitions/shared16"
             },
             "tone": {
-              "$ref": "#/definitions/shared18"
+              "$ref": "#/definitions/shared17"
             },
             "keywords": {
-              "$ref": "#/definitions/shared19"
+              "$ref": "#/definitions/shared18"
             },
             "id": {
               "anyOf": [
@@ -4681,15 +4679,15 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the command dialog; provide it when composing its body or slots."
+          "description": "The `Command` content: input, list and groups."
         },
         "isOpen": {
           "type": "boolean",
-          "description": "Controlled open for the command dialog; provide it when the application owns this state."
+          "description": "Open state, when the app controls it."
         },
         "defaultOpen": {
           "type": "boolean",
-          "description": "Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes."
+          "description": "Starts open, when uncontrolled."
         },
         "label": {
           "type": "string",
@@ -4756,7 +4754,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "A titled group of items (`heading` renders small uppercase)."
+      "description": "A titled group of items (`heading` renders as a small label)."
     },
     "CommandInput": {
       "type": "object",
@@ -4833,7 +4831,7 @@
         },
         "description": {
           "x-kit": "node",
-          "description": "Supporting description below the command item title; provide it when the title needs context."
+          "description": "Supporting line below the text."
         },
         "leading": {
           "oneOf": [
@@ -5015,11 +5013,11 @@
               "additionalProperties": false
             }
           ],
-          "description": "Content placed before the main label in command item; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar, status or other visual before the text."
         },
         "disabledReason": {
           "type": "string",
-          "description": "Explain why the command item cannot be used; provide it when disabling an available-looking action."
+          "description": "Why the option cannot be chosen; shown below the text."
         },
         "tone": {
           "type": "string",
@@ -5027,7 +5025,7 @@
             "default",
             "danger"
           ],
-          "description": "Semantic colour treatment for the command item; choose it to convey status or action intent."
+          "description": "Colour by intent: `danger` for a destructive action."
         },
         "selectionMode": {
           "type": "string",
@@ -5036,15 +5034,15 @@
             "single",
             "multiple"
           ],
-          "description": "Single or multiple selection treatment for command item; set it to match the owning picker."
+          "description": "Selection mark that matches the owning picker."
         },
         "isSelected": {
           "type": "boolean",
-          "description": "Controlled selected for the command item; provide it when the application owns this state."
+          "description": "Shows the option as selected."
         },
         "trailing": {
           "x-kit": "node",
-          "description": "Content placed after the main label in command item; use it for metadata or a secondary control."
+          "description": "Metadata or a control after the text."
         },
         "children": {
           "x-kit": "node"
@@ -5220,11 +5218,11 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name for the command trigger; provide it when the control needs a clear label."
+          "description": "Visible text and accessible name."
         },
         "shortcut": {
           "type": "string",
-          "description": "Keyboard shortcut displayed by command trigger; set it when the same action also has a registered shortcut."
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
         },
         "className": {
           "type": "string",
@@ -5282,7 +5280,7 @@
       "properties": {
         "isInternal": {
           "type": "boolean",
-          "description": "Controls whether the comment visibility badge internal is shown or enabled; set it when that state applies."
+          "description": "The comment is internal, not shared with the client."
         },
         "inherited": {
           "type": "boolean",
@@ -5291,7 +5289,7 @@
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the comment visibility badge; use it when the action is unavailable."
+          "description": "Turns the button off."
         }
       },
       "additionalProperties": false,
@@ -5902,7 +5900,7 @@
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected combo box input."
+          "description": "Hint shown while the field is empty."
         },
         "size": {
           "type": "string",
@@ -6221,11 +6219,11 @@
       "properties": {
         "hasPrevious": {
           "type": "boolean",
-          "description": "Controls whether the cursor pagination previous is shown or enabled; set it when that state applies."
+          "description": "There is an earlier page; turns the previous button on."
         },
         "hasNext": {
           "type": "boolean",
-          "description": "Controls whether the cursor pagination next is shown or enabled; set it when that state applies."
+          "description": "There is a later page; turns the next button on."
         },
         "isPending": {
           "type": "boolean",
@@ -6238,11 +6236,13 @@
         },
         "previousLabel": {
           "type": "string",
-          "description": "Text for the previous control in the cursor pagination; customize it for the surrounding action."
+          "description": "Accessible name of the previous button.",
+          "default": "Previous results"
         },
         "nextLabel": {
           "type": "string",
-          "description": "Text for the next control in the cursor pagination; customize it for the surrounding action."
+          "description": "Accessible name of the next button.",
+          "default": "Next results"
         },
         "children": {
           "x-kit": "node"
@@ -6574,23 +6574,25 @@
               }
             ]
           },
-          "description": "Column definitions, including cell rendering and editing; provide them when configuring the grid."
+          "description": "The columns: header, cell rendering and editing."
         },
         "isReadOnly": {
           "type": "boolean",
-          "description": "Prevent editing the data grid while keeping its content visible; use it for view-only contexts.",
+          "description": "Cells can be read, not edited.",
           "default": false
         },
         "readOnlyReason": {
-          "$ref": "#/definitions/shared9"
+          "type": "string",
+          "description": "With `isReadOnly`, why the cells cannot be edited."
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the data grid; use it when the action is unavailable.",
+          "description": "Turns the grid off.",
           "default": false
         },
         "disabledReason": {
-          "$ref": "#/definitions/shared9"
+          "type": "string",
+          "description": "With `isDisabled`, why the grid cannot be used."
         },
         "columnVisibility": {
           "type": "object",
@@ -6647,12 +6649,12 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Show the data grid loading state; set it while data is being fetched.",
+          "description": "Shows the loading state.",
           "default": false
         },
         "emptyState": {
           "x-kit": "node",
-          "description": "Content shown when there are no rows; provide it to explain how to add or find data."
+          "description": "Shown without rows: say how to add or find data."
         },
         "showColumnControls": {
           "type": "boolean",
@@ -6810,10 +6812,6 @@
             "options"
           ],
           "additionalProperties": false
-        },
-        "shared9": {
-          "type": "string",
-          "description": "Explain why the data grid cannot be used; provide it when disabling an available-looking action."
         }
       },
       "description": "Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves."
@@ -7321,7 +7319,7 @@
         },
         "controlClassName": {
           "type": "string",
-          "description": "Placement classes for the control in date range picker; use them when the surrounding layout needs a width."
+          "description": "Placement classes for the control, such as a width."
         },
         "size": {
           "type": "string",
@@ -7529,7 +7527,7 @@
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
             }
           ],
-          "description": "Content rendered inside the dialog; provide it when composing its body or slots."
+          "description": "The dialog's parts: header, body and footer."
         },
         "size": {
           "type": "string",
@@ -7576,7 +7574,7 @@
         },
         "defaultOpen": {
           "type": "boolean",
-          "description": "Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes."
+          "description": "Starts open, when uncontrolled."
         },
         "initialFocusRef": {
           "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
@@ -7856,11 +7854,11 @@
       "properties": {
         "title": {
           "x-kit": "node",
-          "description": "Visible title of the disclosure; provide it when the item needs a named heading."
+          "description": "Heading of the section, also its toggle."
         },
         "count": {
           "type": "number",
-          "description": "Numeric total shown by disclosure; provide it when users need the size of the associated set."
+          "description": "Item count after the title; at 0 the section starts closed."
         },
         "actions": {
           "x-kit": "node",
@@ -7906,7 +7904,7 @@
         },
         "isExpanded": {
           "type": "boolean",
-          "description": "Controlled expanded for the disclosure; provide it when the application owns this state."
+          "description": "Expanded state, when the app controls it."
         },
         "density": {
           "type": "string",
@@ -7940,7 +7938,7 @@
         },
         "id": {
           "type": "string",
-          "description": "Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key."
+          "description": "Element id, to link to the section."
         }
       },
       "additionalProperties": false,
@@ -8062,7 +8060,7 @@
             "properties"
           ],
           "additionalProperties": false,
-          "description": "Controlled value displayed by the display options; provide it when the application owns the current value."
+          "description": "The current view settings."
         },
         "defaultValue": {
           "type": "object",
@@ -8100,7 +8098,8 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name for the display options; provide it when the control needs a clear label."
+          "description": "Text of the trigger.",
+          "default": "Display"
         },
         "size": {
           "anyOf": [
@@ -8141,15 +8140,15 @@
         },
         "shared3": {
           "type": "string",
-          "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+          "description": "Stable identifier, used for selection, links and accessibility."
         },
         "shared4": {
           "type": "string",
-          "description": "Accessible name for the option; provide it when the control needs a clear label."
+          "description": "Visible text of the option, and its accessible name."
         },
         "shared5": {
           "type": "string",
-          "description": "Supporting description below the option title; provide it when the title needs context."
+          "description": "Supporting line, for a label that needs context."
         },
         "shared6": {
           "type": "string",
@@ -8365,19 +8364,19 @@
               "$ref": "#/definitions/shared16"
             }
           ],
-          "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar, status or other visual before the label."
         },
         "shared18": {
           "type": "string",
-          "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
         },
         "shared19": {
           "type": "boolean",
-          "description": "Disable interaction with the option; use it when the action is unavailable."
+          "description": "The option cannot be chosen now."
         },
         "shared20": {
           "type": "string",
-          "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+          "description": "With `isDisabled`, why the option cannot be chosen."
         },
         "shared21": {
           "type": "string",
@@ -8385,14 +8384,14 @@
             "default",
             "danger"
           ],
-          "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+          "description": "Colour by intent: `danger` for a destructive action."
         },
         "shared22": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "Extra search terms for option; provide them when users may search by synonyms."
+          "description": "Extra search terms, such as synonyms."
         },
         "shared1": {
           "type": "object",
@@ -8569,7 +8568,7 @@
         },
         "value": {
           "type": "string",
-          "description": "Controlled value displayed by the editable title; provide it when the application owns the current value."
+          "description": "The title."
         },
         "commitMode": {
           "type": "string",
@@ -8582,15 +8581,15 @@
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected editable title input."
+          "description": "Hint shown while the title is empty."
         },
         "disabled": {
           "type": "boolean",
-          "description": "Disable interaction with the editable title; use it when the action is unavailable."
+          "description": "Turns editing off."
         },
         "autoFocus": {
           "type": "boolean",
-          "description": "Focus editable title when it mounts; use it when editing should begin immediately."
+          "description": "Focuses the title when it appears."
         },
         "inputRef": {
           "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
@@ -8647,7 +8646,7 @@
         },
         "defaultMarkdown": {
           "type": "string",
-          "description": "Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied."
+          "description": "Starting text as Markdown, when uncontrolled."
         },
         "variant": {
           "type": "string",
@@ -8660,11 +8659,11 @@
         },
         "readOnly": {
           "type": "boolean",
-          "description": "Prevent editing the editor while keeping its content visible; use it for view-only contexts."
+          "description": "The content can be read, not edited."
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected editor input."
+          "description": "Hint shown while the editor is empty."
         },
         "templateHeadings": {
           "anyOf": [
@@ -8882,7 +8881,7 @@
             "anchors"
           ],
           "additionalProperties": false,
-          "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
+          "description": "Comment ranges, with callbacks for selected text and a pressed range."
         },
         "resolveMediaSrc": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -8936,7 +8935,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Additional app-specific slash commands; provide them to extend the editor command menu."
+          "description": "The app's own slash commands, added to the Kit's."
         },
         "submitShortcut": {
           "type": "string",
@@ -9963,7 +9962,7 @@
         },
         "defaultMarkdown": {
           "type": "string",
-          "description": "Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied."
+          "description": "Starting text as Markdown, when uncontrolled."
         },
         "variant": {
           "type": "string",
@@ -9976,11 +9975,11 @@
         },
         "readOnly": {
           "type": "boolean",
-          "description": "Prevent editing the editor while keeping its content visible; use it for view-only contexts."
+          "description": "The content can be read, not edited."
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected editor input."
+          "description": "Hint shown while the editor is empty."
         },
         "templateHeadings": {
           "anyOf": [
@@ -10198,7 +10197,7 @@
             "anchors"
           ],
           "additionalProperties": false,
-          "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
+          "description": "Comment ranges, with callbacks for selected text and a pressed range."
         },
         "resolveMediaSrc": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -10252,7 +10251,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Additional app-specific slash commands; provide them to extend the editor command menu."
+          "description": "The app's own slash commands, added to the Kit's."
         },
         "submitShortcut": {
           "type": "string",
@@ -11114,15 +11113,15 @@
             ],
             "additionalProperties": false
           },
-          "description": "Reference sources available to editor provider; provide them when mentions or linked records can be inserted."
+          "description": "Sources that find and resolve mentions and linked records."
         },
         "resolveMediaSrc": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Resolver for private media URLs in editor provider; provide it when stored paths need signed display URLs."
+          "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the editor provider; provide it when composing its body or slots."
+          "description": "The editors that share these sources."
         }
       },
       "additionalProperties": false,
@@ -11170,7 +11169,7 @@
         },
         "markdown": {
           "type": "string",
-          "description": "Markdown document rendered by editor read only; provide it when rich JSON content is unavailable.",
+          "description": "Markdown to show when there is no `value`.",
           "default": ""
         },
         "className": {
@@ -11208,7 +11207,7 @@
             "anchors"
           ],
           "additionalProperties": false,
-          "description": "Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback."
+          "description": "Text ranges with comments, and what happens when one is opened."
         },
         "sources": {
           "type": "array",
@@ -11267,11 +11266,11 @@
             ],
             "additionalProperties": false
           },
-          "description": "Reference sources available to editor read only; provide them when mentions or linked records can be inserted."
+          "description": "Sources that resolve mentions and linked records."
         },
         "resolveMediaSrc": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs."
+          "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
         }
       },
       "additionalProperties": false,
@@ -11989,7 +11988,7 @@
         },
         "actionDisabledReason": {
           "type": "string",
-          "description": "Explain why the empty state cannot be used; provide it when disabling an available-looking action."
+          "description": "Why the action cannot be used, for assistive technology."
         },
         "density": {
           "type": "string",
@@ -12122,7 +12121,7 @@
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the file drop zone; use it when the action is unavailable.",
+          "description": "Turns the drop zone off.",
           "default": false
         },
         "children": {
@@ -12354,11 +12353,11 @@
                     },
                     "label": {
                       "type": "string",
-                      "description": "Accessible name for the option; provide it when the control needs a clear label."
+                      "description": "Visible text of the option, and its accessible name."
                     },
                     "description": {
                       "type": "string",
-                      "description": "Supporting description below the option title; provide it when the title needs context."
+                      "description": "Supporting line, for a label that needs context."
                     },
                     "meta": {
                       "type": "string",
@@ -12544,19 +12543,19 @@
                           "additionalProperties": false
                         }
                       ],
-                      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                      "description": "Icon, avatar, status or other visual before the label."
                     },
                     "shortcut": {
                       "type": "string",
-                      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+                      "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
                     },
                     "isDisabled": {
                       "type": "boolean",
-                      "description": "Disable interaction with the option; use it when the action is unavailable."
+                      "description": "The option cannot be chosen now."
                     },
                     "disabledReason": {
                       "type": "string",
-                      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+                      "description": "With `isDisabled`, why the option cannot be chosen."
                     },
                     "tone": {
                       "type": "string",
@@ -12564,7 +12563,7 @@
                         "default",
                         "danger"
                       ],
-                      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+                      "description": "Colour by intent: `danger` for a destructive action."
                     }
                   },
                   "required": [
@@ -12638,7 +12637,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Fields rendered by the filter bar; provide them when configuring its content."
+          "description": "The fields people can filter by."
         },
         "value": {
           "type": "object",
@@ -12731,11 +12730,11 @@
                     },
                     "label": {
                       "type": "string",
-                      "description": "Accessible name for the option; provide it when the control needs a clear label."
+                      "description": "Visible text of the option, and its accessible name."
                     },
                     "description": {
                       "type": "string",
-                      "description": "Supporting description below the option title; provide it when the title needs context."
+                      "description": "Supporting line, for a label that needs context."
                     },
                     "meta": {
                       "type": "string",
@@ -12921,19 +12920,19 @@
                           "additionalProperties": false
                         }
                       ],
-                      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                      "description": "Icon, avatar, status or other visual before the label."
                     },
                     "shortcut": {
                       "type": "string",
-                      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+                      "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
                     },
                     "isDisabled": {
                       "type": "boolean",
-                      "description": "Disable interaction with the option; use it when the action is unavailable."
+                      "description": "The option cannot be chosen now."
                     },
                     "disabledReason": {
                       "type": "string",
-                      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+                      "description": "With `isDisabled`, why the option cannot be chosen."
                     },
                     "tone": {
                       "type": "string",
@@ -12941,7 +12940,7 @@
                         "default",
                         "danger"
                       ],
-                      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+                      "description": "Colour by intent: `danger` for a destructive action."
                     }
                   },
                   "required": [
@@ -13015,7 +13014,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Fields rendered by the filter bar; provide them when configuring its content."
+          "description": "The fields people can filter by."
         },
         "value": {
           "type": "object",
@@ -13056,7 +13055,8 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name for the filter button; provide it when the control needs a clear label."
+          "description": "Text of the button.",
+          "default": "Filter"
         },
         "size": {
           "anyOf": [
@@ -13130,11 +13130,11 @@
                     },
                     "label": {
                       "type": "string",
-                      "description": "Accessible name for the option; provide it when the control needs a clear label."
+                      "description": "Visible text of the option, and its accessible name."
                     },
                     "description": {
                       "type": "string",
-                      "description": "Supporting description below the option title; provide it when the title needs context."
+                      "description": "Supporting line, for a label that needs context."
                     },
                     "meta": {
                       "type": "string",
@@ -13320,19 +13320,19 @@
                           "additionalProperties": false
                         }
                       ],
-                      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                      "description": "Icon, avatar, status or other visual before the label."
                     },
                     "shortcut": {
                       "type": "string",
-                      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+                      "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
                     },
                     "isDisabled": {
                       "type": "boolean",
-                      "description": "Disable interaction with the option; use it when the action is unavailable."
+                      "description": "The option cannot be chosen now."
                     },
                     "disabledReason": {
                       "type": "string",
-                      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+                      "description": "With `isDisabled`, why the option cannot be chosen."
                     },
                     "tone": {
                       "type": "string",
@@ -13340,7 +13340,7 @@
                         "default",
                         "danger"
                       ],
-                      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+                      "description": "Colour by intent: `danger` for a destructive action."
                     }
                   },
                   "required": [
@@ -13414,7 +13414,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Fields rendered by the filter bar; provide them when configuring its content."
+          "description": "The fields people can filter by."
         },
         "value": {
           "type": "object",
@@ -13646,7 +13646,7 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the hold to confirm button; provide it when composing its body or slots."
+          "description": "Button text."
         },
         "className": {
           "type": "string",
@@ -13705,7 +13705,7 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the hover card; provide it when composing its body or slots."
+          "description": "The preview."
         },
         "mention": {
           "type": "boolean",
@@ -13719,7 +13719,7 @@
         },
         "loaded": {
           "type": "boolean",
-          "description": "Whether preview content has finished loading; set it when hover card can expose its full description.",
+          "description": "The preview has loaded, so with `mention` it can describe the trigger.",
           "default": true
         },
         "delay": {
@@ -14092,11 +14092,12 @@
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected inline add row input."
+          "description": "Hint shown while the field is empty."
         },
         "fullFormLabel": {
           "type": "string",
-          "description": "Text for the full Form control in the inline add row; customize it for the surrounding action."
+          "description": "Accessible name of the full form button.",
+          "default": "Open full form"
         },
         "compact": {
           "type": "boolean",
@@ -14163,16 +14164,16 @@
             "danger",
             "info"
           ],
-          "description": "Semantic colour treatment for the inline status; choose it to convey status or action intent.",
+          "description": "Colour and default icon by meaning.",
           "default": "neutral"
         },
         "icon": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Icon shown by inline status; choose it when the item needs a recognizable visual cue."
+          "description": "Replaces the tone's icon."
         },
         "tooltip": {
           "type": "string",
-          "description": "Accessible explanatory tooltip for inline status; provide it when its label alone is unclear."
+          "description": "Explains the status on hover, focus or press."
         },
         "children": {
           "x-kit": "node"
@@ -14517,7 +14518,7 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name for the kanban card menu button; provide it when the control needs a clear label."
+          "description": "Accessible name of the menu button."
         },
         "children": {
           "x-kit": "node"
@@ -14652,7 +14653,7 @@
       "properties": {
         "name": {
           "type": "string",
-          "description": "Visible name shown by kanban column; provide it to identify the column or item."
+          "description": "Column name, shown as its heading."
         },
         "count": {
           "anyOf": [
@@ -14663,7 +14664,7 @@
               "type": "string"
             }
           ],
-          "description": "Numeric total shown by kanban column; provide it when users need the size of the associated set."
+          "description": "Number of cards, shown after the name."
         },
         "statusIcon": {
           "type": "string",
@@ -14676,7 +14677,7 @@
             "in-review",
             "todo"
           ],
-          "description": "Status glyph shown by kanban column; provide it when the column status has a known icon.",
+          "description": "Status glyph before the name.",
           "default": "todo"
         },
         "statusColor": {
@@ -14709,11 +14710,11 @@
         },
         "tooltip": {
           "type": "string",
-          "description": "Accessible explanatory tooltip for kanban column; provide it when its label alone is unclear."
+          "description": "Explains the column in a tooltip on an info button beside the name."
         },
         "trailing": {
           "x-kit": "node",
-          "description": "Content placed after the main label in kanban column; use it for metadata or a secondary control."
+          "description": "Extra control or metadata at the end of the header."
         },
         "addAction": {
           "type": "object",
@@ -14726,7 +14727,7 @@
             "label"
           ],
           "additionalProperties": false,
-          "description": "Creation control in kanban column; provide it when users can add a card to this column."
+          "description": "Shows a + button that adds a card to this column."
         },
         "setNodeRef": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -14734,16 +14735,16 @@
         },
         "isOver": {
           "type": "boolean",
-          "description": "Controls whether the kanban column over is shown or enabled; set it when that state applies.",
+          "description": "A card is dragged over the column: highlights its body.",
           "default": false
         },
         "bodyClassName": {
           "type": "string",
-          "description": "Layout classes for the body of kanban column; use them when a board requires a different width or placement."
+          "description": "Placement classes for the column's body."
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the kanban column; provide it when composing its body or slots."
+          "description": "The cards, or a `KanbanEmptyState`."
         },
         "className": {
           "type": "string",
@@ -14766,16 +14767,17 @@
       "properties": {
         "isOver": {
           "type": "boolean",
-          "description": "Controls whether the kanban empty state over is shown or enabled; set it when that state applies.",
+          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message.",
           "default": false
         },
         "message": {
           "type": "string",
-          "description": "Main message shown by kanban empty state; provide it when communicating the current state."
+          "description": "Text for a column without cards."
         },
         "actionLabel": {
           "type": "string",
-          "description": "Text for the action control in the kanban empty state; customize it for the surrounding action."
+          "description": "Text of the add button.",
+          "default": "Add item"
         }
       },
       "additionalProperties": false,
@@ -14829,7 +14831,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the kit provider; provide it when composing its body or slots."
+          "description": "The app."
         },
         "navigate": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -15014,7 +15016,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the link; provide it when composing its body or slots."
+          "description": "Link text."
         },
         "variant": {
           "type": "string",
@@ -15275,7 +15277,7 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the list row; provide it when composing its body or slots."
+          "description": "The row's content."
         },
         "href": {
           "type": "string"
@@ -15396,31 +15398,31 @@
         },
         "data-slot": {
           "type": "string",
-          "description": "Stable slot marker on list row button; set it only when integrating with Kit-owned slot styling."
+          "description": "Replaces the `data-slot` marker, for Kit slot styling only."
         },
         "title": {
           "x-kit": "node",
-          "description": "Visible title of the list row button; provide it when the item needs a named heading."
+          "description": "First line of the row."
         },
         "description": {
           "x-kit": "node",
-          "description": "Supporting description below the list row button title; provide it when the title needs context."
+          "description": "Line below the title."
         },
         "meta": {
           "x-kit": "node",
-          "description": "Metadata shown by list row button; provide it when the row needs a date, owner or status."
+          "description": "Date, owner or status at the end of the first line."
         },
         "leading": {
           "x-kit": "node",
-          "description": "Content placed before the main label in list row button; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar or other visual before the text."
         },
         "trailing": {
           "x-kit": "node",
-          "description": "Content placed after the main label in list row button; use it for metadata or a secondary control."
+          "description": "Metadata or status after the text."
         },
         "supporting": {
           "x-kit": "node",
-          "description": "Supporting text in list row button; provide it when the primary label needs a second line."
+          "description": "Extra line below the description."
         },
         "density": {
           "type": "string",
@@ -15433,11 +15435,11 @@
         },
         "selected": {
           "type": "boolean",
-          "description": "Whether list row button represents the current selection; set it from selection state."
+          "description": "Marks the current row."
         },
         "unread": {
           "type": "boolean",
-          "description": "Mark list row button as unread; set it when the item has not been seen."
+          "description": "Makes the title bold for something not seen yet."
         },
         "className": {
           "type": "string",
@@ -15547,7 +15549,7 @@
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
             }
           ],
-          "description": "Content rendered inside the list view; provide it when composing its body or slots."
+          "description": "The `ListRow`s, or a function that renders one per item."
         },
         "density": {
           "type": "string",
@@ -16249,7 +16251,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the menu item; provide it when composing its body or slots."
+          "description": "Text of the item."
         },
         "leading": {
           "oneOf": [
@@ -16497,7 +16499,7 @@
         },
         "title": {
           "x-kit": "node",
-          "description": "Small uppercase heading for the group."
+          "description": "Small heading for the group."
         },
         "selectionMode": {
           "type": "string",
@@ -16857,7 +16859,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the message group; provide it when composing its body or slots."
+          "description": "The `Message`s of the group."
         },
         "copyText": {
           "anyOf": [
@@ -17094,11 +17096,11 @@
       "properties": {
         "label": {
           "type": "string",
-          "description": "Accessible name for the meter; provide it when the control needs a clear label."
+          "description": "Visible label and accessible name."
         },
         "value": {
           "type": "number",
-          "description": "Controlled value displayed by the meter; provide it when the application owns the current value."
+          "description": "The measured amount."
         },
         "max": {
           "type": "number",
@@ -17231,7 +17233,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Segments rendered by the meter; provide them when configuring its content."
+          "description": "Parts of the bar, each with its own label and tone."
         },
         "showLegend": {
           "type": "boolean",
@@ -17240,11 +17242,11 @@
         },
         "details": {
           "x-kit": "node",
-          "description": "Secondary details displayed by meter; provide them when the main text needs more context."
+          "description": "Secondary line below the track."
         },
         "trailing": {
           "x-kit": "node",
-          "description": "Content placed after the main label in meter; use it for metadata or a secondary control."
+          "description": "Content at the end of the line below the track."
         },
         "size": {
           "type": "string",
@@ -17532,19 +17534,19 @@
           "items": {
             "type": "string"
           },
-          "description": "Controlled selected Keys for the multi combo box; provide it when the application owns this state."
+          "description": "Ids of the selected options, when the app controls them."
         },
         "defaultSelectedKeys": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes.",
+          "description": "Ids selected at first, when uncontrolled.",
           "default": []
         },
         "inputValue": {
           "type": "string",
-          "description": "Controlled input Value for the multi combo box; provide it when the application owns this state."
+          "description": "Search text, when the app controls it."
         },
         "loadOptions": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -17552,7 +17554,7 @@
         },
         "isLoading": {
           "type": "boolean",
-          "description": "Show the multi combo box loading state; set it while data is being fetched.",
+          "description": "Shows the loading state.",
           "default": false
         },
         "loadError": {
@@ -17561,11 +17563,12 @@
         },
         "createLabel": {
           "type": "string",
-          "description": "Text for the create control in the multi combo box; customize it for the surrounding action."
+          "description": "Text of the create action, before what was typed.",
+          "default": "Create"
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected multi combo box input."
+          "description": "Hint shown while the field is empty."
         },
         "size": {
           "type": "string",
@@ -17600,7 +17603,8 @@
         },
         "emptyState": {
           "type": "string",
-          "description": "Content shown by multi combo box when there are no results; provide it to explain the next step."
+          "description": "Text without results.",
+          "default": "No results"
         },
         "id": {
           "type": "string"
@@ -17664,7 +17668,7 @@
             "warning",
             "danger"
           ],
-          "description": "Semantic colour treatment for the notice; choose it to convey status or action intent.",
+          "description": "Colour and icon by meaning.",
           "default": "neutral"
         },
         "action": {
@@ -17704,7 +17708,7 @@
             "label"
           ],
           "additionalProperties": false,
-          "description": "Action control displayed by notice; provide it when users can act on the shown state."
+          "description": "Button or link beside the text."
         },
         "actionLayout": {
           "type": "string",
@@ -17717,7 +17721,7 @@
         },
         "showIcon": {
           "type": "boolean",
-          "description": "Controls whether the notice icon is shown or enabled; set it when that state applies.",
+          "description": "Shows the tone's icon.",
           "default": true
         },
         "emphasis": {
@@ -17983,15 +17987,15 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+          "description": "Stable identifier, used for selection, links and accessibility."
         },
         "label": {
           "type": "string",
-          "description": "Accessible name for the option; provide it when the control needs a clear label."
+          "description": "Visible text of the option, and its accessible name."
         },
         "description": {
           "type": "string",
-          "description": "Supporting description below the option title; provide it when the title needs context."
+          "description": "Supporting line, for a label that needs context."
         },
         "meta": {
           "type": "string",
@@ -18177,19 +18181,19 @@
               "additionalProperties": false
             }
           ],
-          "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar, status or other visual before the label."
         },
         "shortcut": {
           "type": "string",
-          "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the option; use it when the action is unavailable."
+          "description": "The option cannot be chosen now."
         },
         "disabledReason": {
           "type": "string",
-          "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+          "description": "With `isDisabled`, why the option cannot be chosen."
         },
         "tone": {
           "type": "string",
@@ -18197,14 +18201,14 @@
             "default",
             "danger"
           ],
-          "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+          "description": "Colour by intent: `danger` for a destructive action."
         },
         "keywords": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "Extra search terms for option; provide them when users may search by synonyms."
+          "description": "Extra search terms, such as synonyms."
         }
       },
       "additionalProperties": false,
@@ -18219,11 +18223,11 @@
       "properties": {
         "label": {
           "x-kit": "node",
-          "description": "Accessible name for the option item content; provide it when the control needs a clear label."
+          "description": "Text of the option."
         },
         "description": {
           "x-kit": "node",
-          "description": "Supporting description below the command item title; provide it when the title needs context."
+          "description": "Supporting line below the text."
         },
         "meta": {
           "type": "string",
@@ -18409,15 +18413,15 @@
               "additionalProperties": false
             }
           ],
-          "description": "Content placed before the main label in command item; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar, status or other visual before the text."
         },
         "shortcut": {
           "type": "string",
-          "description": "Keyboard shortcut displayed by option item content; set it when the same action also has a registered shortcut."
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
         },
         "disabledReason": {
           "type": "string",
-          "description": "Explain why the command item cannot be used; provide it when disabling an available-looking action."
+          "description": "Why the option cannot be chosen; shown below the text."
         },
         "tone": {
           "type": "string",
@@ -18425,7 +18429,7 @@
             "default",
             "danger"
           ],
-          "description": "Semantic colour treatment for the command item; choose it to convey status or action intent.",
+          "description": "Colour by intent: `danger` for a destructive action.",
           "default": "default"
         },
         "selectionMode": {
@@ -18435,12 +18439,12 @@
             "single",
             "multiple"
           ],
-          "description": "Single or multiple selection treatment for command item; set it to match the owning picker.",
+          "description": "Selection mark that matches the owning picker.",
           "default": "none"
         },
         "isSelected": {
           "type": "boolean",
-          "description": "Controlled selected for the command item; provide it when the application owns this state.",
+          "description": "Shows the option as selected.",
           "default": false
         },
         "presentation": {
@@ -18459,15 +18463,15 @@
         },
         "labelClassName": {
           "type": "string",
-          "description": "Layout classes for the label in option item content; use them only when the parent layout requires placement."
+          "description": "Placement classes for the label."
         },
         "descriptionId": {
           "type": "string",
-          "description": "ID of supporting description text for option item content; provide it to connect the option to accessible help."
+          "description": "Element id of the description, for `aria-describedby`."
         },
         "hideLabel": {
           "type": "boolean",
-          "description": "Text for the hide control in the option item content; customize it for the surrounding action.",
+          "description": "Leaves the text out, for an icon-only control that has its own accessible name.",
           "default": false
         },
         "inheritIconColor": {
@@ -18476,11 +18480,11 @@
         },
         "hasSubmenu": {
           "type": "boolean",
-          "description": "Controls whether the option item content submenu is shown or enabled; set it when that state applies."
+          "description": "Shows the arrow of an item that opens a submenu."
         },
         "trailing": {
           "x-kit": "node",
-          "description": "Content placed after the main label in command item; use it for metadata or a secondary control."
+          "description": "Metadata or a control after the text."
         }
       },
       "additionalProperties": false,
@@ -18672,7 +18676,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Content placed before the main label in option leading content; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar, status or other visual."
         },
         "inheritColor": {
           "type": "boolean",
@@ -18688,7 +18692,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the overlay host; provide it when composing its body or slots."
+          "description": "The part of the app whose overlays open in this host."
         }
       },
       "additionalProperties": false,
@@ -18702,7 +18706,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the page; provide it when composing its body or slots."
+          "description": "The page's header and content."
         },
         "width": {
           "type": "string",
@@ -18815,7 +18819,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the page content; provide it when composing its body or slots."
+          "description": "The route's `Page`."
         },
         "className": {
           "type": "string",
@@ -18833,11 +18837,11 @@
       "properties": {
         "count": {
           "type": "number",
-          "description": "Numeric total shown by page count; provide it when users need the size of the associated set."
+          "description": "The number to show."
         },
         "title": {
           "type": "string",
-          "description": "Visible title of the page count; provide it when the item needs a named heading."
+          "description": "What is counted, for the accessible name: \"12 projects\"."
         }
       },
       "additionalProperties": false,
@@ -18852,7 +18856,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the page edge; provide it when composing its body or slots."
+          "description": "Content that runs to the page's edges."
         },
         "className": {
           "type": "string",
@@ -19024,7 +19028,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the page inset; provide it when composing its body or slots."
+          "description": "Content inside the page's side padding."
         },
         "className": {
           "type": "string",
@@ -19042,7 +19046,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the page provider; provide it when composing its body or slots."
+          "description": "The app or page: its bar and headers."
         }
       },
       "additionalProperties": false,
@@ -19088,7 +19092,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Items rendered by the page summary; provide them when configuring its content."
+          "description": "The facts, in the order they are shown."
         },
         "className": {
           "type": "string",
@@ -19106,15 +19110,15 @@
       "properties": {
         "title": {
           "type": "string",
-          "description": "Visible title of the page title; provide it when the item needs a named heading."
+          "description": "Page title."
         },
         "count": {
           "type": "number",
-          "description": "Numeric total shown by page title; provide it when users need the size of the associated set."
+          "description": "Item count, shown after the title."
         },
         "accessory": {
           "x-kit": "node",
-          "description": "Content beside the title in page title; use it for a status or compact supporting control."
+          "description": "Status or small control beside the title."
         },
         "accessoryPlacement": {
           "type": "string",
@@ -19216,15 +19220,15 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the peek; provide it when composing its body or slots."
+          "description": "The panel's content."
         },
         "isOpen": {
           "type": "boolean",
-          "description": "Controlled open for the peek; provide it when the application owns this state."
+          "description": "Open state, when the app controls it."
         },
         "defaultOpen": {
           "type": "boolean",
-          "description": "Initial uncontrolled open for the peek; use it when the application does not control subsequent changes."
+          "description": "Starts open, when uncontrolled."
         },
         "widthCookie": {
           "type": "string",
@@ -19247,7 +19251,7 @@
         },
         "defaultExpanded": {
           "type": "boolean",
-          "description": "Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes.",
+          "description": "Starts expanded, when uncontrolled.",
           "default": false
         },
         "className": {
@@ -19653,7 +19657,7 @@
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
             }
           ],
-          "description": "Content rendered inside the popover; provide it when composing its body or slots."
+          "description": "The popover's content."
         },
         "preview": {
           "type": "boolean",
@@ -19745,7 +19749,7 @@
             "high",
             "urgent"
           ],
-          "description": "Priority level shown by priority icon; set it from the item priority."
+          "description": "Priority to show."
         }
       },
       "additionalProperties": false,
@@ -19768,7 +19772,7 @@
         },
         "detail": {
           "x-kit": "node",
-          "description": "Supporting detail shown by progress pill; provide it when the main value needs clarification."
+          "description": "Detail shown in a tooltip on hover or focus."
         },
         "valueText": {
           "type": "string",
@@ -19785,7 +19789,7 @@
             "success",
             "warning"
           ],
-          "description": "Semantic colour treatment for the progress pill; choose it to convey status or action intent.",
+          "description": "Colour of the bar by meaning.",
           "default": "primary"
         },
         "variant": {
@@ -19889,11 +19893,11 @@
       "properties": {
         "title": {
           "x-kit": "node",
-          "description": "Visible title of the project card; provide it when the item needs a named heading."
+          "description": "Project name."
         },
         "subtitle": {
           "x-kit": "node",
-          "description": "Secondary line beneath the title in project card; provide it when a project needs context."
+          "description": "Line below the title, such as the client."
         },
         "status": {
           "x-kit": "node",
@@ -19995,7 +19999,7 @@
       "properties": {
         "label": {
           "type": "string",
-          "description": "Accessible name for the property field; provide it when the control needs a clear label."
+          "description": "Visible label, linked to the control."
         },
         "icon": {
           "x-kit": "node",
@@ -20003,7 +20007,7 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the property field; provide it when composing its body or slots."
+          "description": "The property's control or value."
         },
         "span": {
           "type": "number",
@@ -20029,7 +20033,7 @@
         },
         "labelAdornment": {
           "x-kit": "node",
-          "description": "Content beside the field label in property field; use it for a required marker or hint."
+          "description": "Required marker or hint after the label."
         },
         "isEmpty": {
           "type": "boolean",
@@ -20053,12 +20057,12 @@
             1,
             2
           ],
-          "description": "Column layout of property grid; choose it according to the available width and field count.",
+          "description": "One or two columns; a drawer rail always has one.",
           "default": 1
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the property grid; provide it when composing its body or slots."
+          "description": "The `PropertyField`s."
         },
         "className": {
           "type": "string",
@@ -20076,7 +20080,7 @@
       "properties": {
         "label": {
           "type": "string",
-          "description": "Accessible name for the property link; provide it when the control needs a clear label."
+          "description": "Accessible name of the field and its edit button."
         },
         "value": {
           "type": "string",
@@ -20084,19 +20088,20 @@
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected property link input."
+          "description": "Hint shown while the field is empty."
         },
         "emptyLabel": {
           "type": "string",
-          "description": "Text for the empty control in the property link; customize it for the surrounding action."
+          "description": "Button text without a link.",
+          "default": "Add link"
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the property link; use it when the action is unavailable."
+          "description": "Turns the field off."
         },
         "isRequired": {
           "type": "boolean",
-          "description": "Controls whether the property link required is shown or enabled; set it when that state applies."
+          "description": "Marks the field as required."
         },
         "size": {
           "type": "string",
@@ -20132,7 +20137,7 @@
       "properties": {
         "label": {
           "type": "string",
-          "description": "Accessible name for the property number; provide it when the control needs a clear label."
+          "description": "Accessible name of the field."
         },
         "value": {
           "anyOf": [
@@ -20143,27 +20148,27 @@
               "type": "null"
             }
           ],
-          "description": "Controlled value displayed by the property number; provide it when the application owns the current value."
+          "description": "The number, or `null` when empty."
         },
         "suffix": {
           "type": "string",
-          "description": "Unit or symbol after the number in property number; provide it when values have a unit."
+          "description": "Unit or symbol after the number."
         },
         "min": {
           "type": "number",
-          "description": "Lower allowed value for property number; set it when the domain has a minimum."
+          "description": "Lowest value allowed."
         },
         "max": {
           "type": "number",
-          "description": "Upper allowed value for property number; set it when the domain has a maximum."
+          "description": "Highest value allowed."
         },
         "step": {
           "type": "number",
-          "description": "Increment used by property number controls; set it to match the value precision."
+          "description": "Amount one step changes the value."
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the property number; use it when the action is unavailable."
+          "description": "Turns the field off."
         },
         "size": {
           "type": "string",
@@ -20248,7 +20253,8 @@
         },
         "noneLabel": {
           "type": "string",
-          "description": "Text for the none control in the property select; customize it for the surrounding action."
+          "description": "Text of the empty choice.",
+          "default": "None"
         },
         "placeholder": {
           "type": "string",
@@ -20318,7 +20324,7 @@
         "selectionMode": {
           "anyOf": [
             {
-              "$ref": "#/definitions/shared21"
+              "$ref": "#/definitions/shared16"
             },
             {
               "type": "string",
@@ -20330,10 +20336,10 @@
         "value": {
           "anyOf": [
             {
-              "$ref": "#/definitions/shared22"
+              "$ref": "#/definitions/shared17"
             },
             {
-              "$ref": "#/definitions/shared23"
+              "$ref": "#/definitions/shared18"
             }
           ]
         }
@@ -20349,10 +20355,10 @@
           "type": "object",
           "properties": {
             "selectionMode": {
-              "$ref": "#/definitions/shared21"
+              "$ref": "#/definitions/shared16"
             },
             "value": {
-              "$ref": "#/definitions/shared22"
+              "$ref": "#/definitions/shared17"
             }
           },
           "required": [
@@ -20370,7 +20376,7 @@
               "const": "multiple"
             },
             "value": {
-              "$ref": "#/definitions/shared23"
+              "$ref": "#/definitions/shared18"
             }
           },
           "required": [
@@ -20385,21 +20391,13 @@
       "definitions": {
         "shared2": {
           "type": "string",
-          "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+          "description": "Stable identifier, used for selection, links and accessibility."
         },
         "shared3": {
           "type": "string",
-          "description": "Accessible name for the option; provide it when the control needs a clear label."
-        },
-        "shared4": {
-          "type": "string",
-          "description": "Supporting description below the option title; provide it when the title needs context."
-        },
-        "shared5": {
-          "type": "string",
           "description": "Compact list-only metadata, such as a person's project or organization role."
         },
-        "shared8": {
+        "shared6": {
           "type": "string",
           "enum": [
             "bell",
@@ -20432,7 +20430,7 @@
             "revido-assistant"
           ]
         },
-        "shared9": {
+        "shared7": {
           "type": "string",
           "enum": [
             "danger",
@@ -20445,7 +20443,7 @@
             "warning"
           ]
         },
-        "shared7": {
+        "shared5": {
           "type": "object",
           "properties": {
             "kind": {
@@ -20453,10 +20451,10 @@
               "const": "icon"
             },
             "icon": {
-              "$ref": "#/definitions/shared8"
+              "$ref": "#/definitions/shared6"
             },
             "tone": {
-              "$ref": "#/definitions/shared9"
+              "$ref": "#/definitions/shared7"
             }
           },
           "required": [
@@ -20465,7 +20463,7 @@
           ],
           "additionalProperties": false
         },
-        "shared11": {
+        "shared9": {
           "type": "string",
           "enum": [
             "backlog",
@@ -20477,7 +20475,7 @@
             "todo"
           ]
         },
-        "shared10": {
+        "shared8": {
           "type": "object",
           "properties": {
             "kind": {
@@ -20485,7 +20483,7 @@
               "const": "status"
             },
             "category": {
-              "$ref": "#/definitions/shared11"
+              "$ref": "#/definitions/shared9"
             },
             "color": {
               "type": "string"
@@ -20500,7 +20498,7 @@
           ],
           "additionalProperties": false
         },
-        "shared12": {
+        "shared10": {
           "type": "object",
           "properties": {
             "kind": {
@@ -20527,7 +20525,7 @@
           ],
           "additionalProperties": false
         },
-        "shared13": {
+        "shared11": {
           "type": "object",
           "properties": {
             "kind": {
@@ -20544,7 +20542,7 @@
           ],
           "additionalProperties": false
         },
-        "shared14": {
+        "shared12": {
           "type": "object",
           "properties": {
             "kind": {
@@ -20561,7 +20559,7 @@
           ],
           "additionalProperties": false
         },
-        "shared15": {
+        "shared13": {
           "type": "object",
           "properties": {
             "kind": {
@@ -20585,55 +20583,40 @@
           ],
           "additionalProperties": false
         },
-        "shared6": {
+        "shared4": {
           "oneOf": [
             {
-              "$ref": "#/definitions/shared7"
+              "$ref": "#/definitions/shared5"
+            },
+            {
+              "$ref": "#/definitions/shared8"
             },
             {
               "$ref": "#/definitions/shared10"
+            },
+            {
+              "$ref": "#/definitions/shared11"
             },
             {
               "$ref": "#/definitions/shared12"
             },
             {
               "$ref": "#/definitions/shared13"
-            },
-            {
-              "$ref": "#/definitions/shared14"
-            },
-            {
-              "$ref": "#/definitions/shared15"
             }
           ],
-          "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar, status or other visual before the label."
         },
-        "shared16": {
+        "shared14": {
           "type": "string",
-          "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
         },
-        "shared17": {
-          "type": "boolean",
-          "description": "Disable interaction with the option; use it when the action is unavailable."
-        },
-        "shared18": {
-          "type": "string",
-          "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
-        },
-        "shared19": {
+        "shared15": {
           "type": "string",
           "enum": [
             "default",
             "danger"
           ],
-          "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
-        },
-        "shared20": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Extra search terms for option; provide them when users may search by synonyms."
+          "description": "Colour by intent: `danger` for a destructive action."
         },
         "shared1": {
           "type": "object",
@@ -20642,31 +20625,39 @@
               "$ref": "#/definitions/shared2"
             },
             "label": {
-              "$ref": "#/definitions/shared3"
+              "type": "string",
+              "description": "Visible text of the option, and its accessible name."
             },
             "description": {
-              "$ref": "#/definitions/shared4"
+              "type": "string",
+              "description": "Supporting line, for a label that needs context."
             },
             "meta": {
-              "$ref": "#/definitions/shared5"
+              "$ref": "#/definitions/shared3"
             },
             "leading": {
-              "$ref": "#/definitions/shared6"
+              "$ref": "#/definitions/shared4"
             },
             "shortcut": {
-              "$ref": "#/definitions/shared16"
+              "$ref": "#/definitions/shared14"
             },
             "isDisabled": {
-              "$ref": "#/definitions/shared17"
+              "type": "boolean",
+              "description": "The option cannot be chosen now."
             },
             "disabledReason": {
-              "$ref": "#/definitions/shared18"
+              "type": "string",
+              "description": "With `isDisabled`, why the option cannot be chosen."
             },
             "tone": {
-              "$ref": "#/definitions/shared19"
+              "$ref": "#/definitions/shared15"
             },
             "keywords": {
-              "$ref": "#/definitions/shared20"
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Extra search terms, such as synonyms."
             }
           },
           "required": [
@@ -20675,13 +20666,13 @@
           ],
           "additionalProperties": false
         },
-        "shared21": {
+        "shared16": {
           "type": "string",
           "const": "single",
           "description": "single picks one value; multiple toggles values and keeps the popover open.",
           "default": "single"
         },
-        "shared22": {
+        "shared17": {
           "anyOf": [
             {
               "type": "string"
@@ -20692,7 +20683,7 @@
           ],
           "description": "Selected id or null in single mode; string[] in multiple mode."
         },
-        "shared23": {
+        "shared18": {
           "type": "array",
           "items": {
             "type": "string"
@@ -20707,7 +20698,7 @@
       "properties": {
         "label": {
           "type": "string",
-          "description": "Accessible name for the property toggle; provide it when the control needs a clear label."
+          "description": "Visible label of a chip; accessible name of a switch."
         },
         "icon": {
           "x-kit": "node",
@@ -20724,12 +20715,12 @@
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the property toggle; use it when the action is unavailable.",
+          "description": "Turns the control off.",
           "default": false
         },
         "disabledReason": {
           "type": "string",
-          "description": "Explain why the property toggle cannot be used; provide it when disabling an available-looking action."
+          "description": "With `isDisabled`, why it cannot be changed; the control stays focusable."
         },
         "layout": {
           "type": "string",
@@ -20771,7 +20762,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the property value; provide it when composing its body or slots."
+          "description": "The value."
         },
         "unit": {
           "x-kit": "node",
@@ -20779,7 +20770,7 @@
         },
         "icon": {
           "x-kit": "node",
-          "description": "Icon shown by property value; choose it when the item needs a recognizable visual cue."
+          "description": "Icon before the value."
         },
         "leading": {
           "oneOf": [
@@ -21605,7 +21596,7 @@
             "fields"
           ],
           "additionalProperties": false,
-          "description": "Summary data rendered by record card; provide it when the record has been loaded."
+          "description": "The loaded record."
         },
         "density": {
           "type": "string",
@@ -21671,24 +21662,24 @@
         },
         "displayId": {
           "type": "string",
-          "description": "Human-readable record ID shown by record chip; provide it when the record has an external reference."
+          "description": "Readable record ID, such as `ENG-123`."
         },
         "href": {
           "type": "string",
-          "description": "Navigation destination used by record chip; set it when the item should open a route or resource."
+          "description": "Where the chip links to."
         },
         "loading": {
           "type": "boolean",
-          "description": "Show the record chip loading state; set it while data is being fetched.",
+          "description": "Shows the loading state.",
           "default": false
         },
         "preview": {
           "x-kit": "node",
-          "description": "Preview content shown by record chip; provide it when hovering should reveal record context."
+          "description": "Record preview shown on hover or focus."
         },
         "avatarUrl": {
           "type": "string",
-          "description": "Avatar image URL shown by record chip; provide it when the record has an owner or person image."
+          "description": "Picture of the person or company."
         }
       },
       "additionalProperties": false,
@@ -21957,7 +21948,7 @@
       "properties": {
         "message": {
           "x-kit": "node",
-          "description": "Main message shown by record decision bar; provide it when communicating the current state."
+          "description": "What has to be decided, or why."
         },
         "tone": {
           "type": "string",
@@ -21965,7 +21956,7 @@
             "info",
             "warning"
           ],
-          "description": "Semantic colour treatment for the record decision bar; choose it to convey status or action intent.",
+          "description": "Colour by meaning; `success` once every checklist item is done.",
           "default": "info"
         },
         "primary": {
@@ -21998,7 +21989,7 @@
             "label"
           ],
           "additionalProperties": false,
-          "description": "Primary action shown by record decision bar; provide it when users can complete the main next step."
+          "description": "The main decision."
         },
         "secondary": {
           "type": "object",
@@ -22030,7 +22021,7 @@
             "label"
           ],
           "additionalProperties": false,
-          "description": "Secondary action in record decision bar; provide it when an alternative next step is available."
+          "description": "The alternative decision."
         },
         "checklist": {
           "type": "array",
@@ -22073,7 +22064,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Requirement items shown by record decision bar; provide them when a decision depends on completion."
+          "description": "What has to be done before deciding."
         }
       },
       "additionalProperties": false,
@@ -22112,7 +22103,7 @@
       "properties": {
         "isOpen": {
           "type": "boolean",
-          "description": "Controlled open for the record drawer; provide it when the application owns this state."
+          "description": "Open state."
         },
         "embedded": {
           "type": "boolean",
@@ -22121,7 +22112,7 @@
         },
         "recordType": {
           "type": "string",
-          "description": "Human-readable record type shown in the header and announcements; set it for the opened record."
+          "description": "Readable record type for the header and announcements."
         },
         "size": {
           "type": "string",
@@ -22139,7 +22130,7 @@
             "view",
             "create"
           ],
-          "description": "View or create mode of record drawer; set it to match the record workflow.",
+          "description": "`create` puts focus in the title, `view` on the heading.",
           "default": "view"
         },
         "breadcrumb": {
@@ -22165,7 +22156,7 @@
         },
         "title": {
           "x-kit": "node",
-          "description": "Record title shown in the drawer header; set it for every opened record."
+          "description": "Record title in the header."
         },
         "actions": {
           "type": "array",
@@ -22216,7 +22207,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Header actions for this record; provide them when users can operate on the open record."
+          "description": "Actions on this record, in the header."
         },
         "navigation": {
           "type": "object",
@@ -22233,15 +22224,15 @@
             "total"
           ],
           "additionalProperties": false,
-          "description": "Previous and next record controls; provide them when the drawer sits in a result set."
+          "description": "Previous and next record, also with J/K and the arrow keys."
         },
         "expanded": {
           "type": "boolean",
-          "description": "Whether record drawer uses its expanded layout; set it from the owning expansion state."
+          "description": "Expanded layout, when the app controls it."
         },
         "banner": {
           "x-kit": "node",
-          "description": "Optional full-width status or warning above the record content; use it for record-level context."
+          "description": "Full-width status or warning above the record content."
         },
         "propertyBar": {
           "x-kit": "node",
@@ -22253,7 +22244,7 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the record drawer; provide it when composing its body or slots."
+          "description": "The record's main content."
         },
         "rail": {
           "x-kit": "node",
@@ -22261,7 +22252,7 @@
         },
         "footer": {
           "x-kit": "node",
-          "description": "Actions or summary below the record content; use it when the drawer needs a persistent footer."
+          "description": "Actions or summary that stay below the content."
         }
       },
       "additionalProperties": false,
@@ -22312,7 +22303,7 @@
             "label"
           ],
           "additionalProperties": false,
-          "description": "Primary action shown by record footer; provide it when users can complete the main next step."
+          "description": "The main action, such as saving."
         },
         "cancel": {
           "type": "object",
@@ -22322,7 +22313,7 @@
             }
           },
           "additionalProperties": false,
-          "description": "Cancel action in record footer; provide it when users can leave the edit flow."
+          "description": "Cancel button; asks first when there are unsaved edits."
         },
         "leading": {
           "type": "object",
@@ -22354,7 +22345,7 @@
             "label"
           ],
           "additionalProperties": false,
-          "description": "Content placed before the main label in record footer; use it for an icon, avatar or other identifier."
+          "description": "Action at the start of the footer, such as deleting."
         },
         "hint": {
           "x-kit": "node",
@@ -22413,7 +22404,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Record references rendered by record list; provide them when the list should resolve a set of records."
+          "description": "The records to load and show."
         },
         "results": {
           "type": "array",
@@ -22634,7 +22625,7 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name for the record list; provide it when the control needs a clear label."
+          "description": "Accessible name of the list."
         },
         "className": {
           "type": "string",
@@ -22863,11 +22854,11 @@
               "type": "null"
             }
           ],
-          "description": "Summary data rendered by record peek; provide it when the record has been loaded."
+          "description": "The record to show; `null` closes the panel."
         },
         "loadDetail": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Asynchronous loader for a record detail; provide it when record peek opens a record preview."
+          "description": "Loads the record's detail."
         },
         "returnToWorkspace": {
           "type": "object",
@@ -22880,7 +22871,7 @@
             "title"
           ],
           "additionalProperties": false,
-          "description": "Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer."
+          "description": "Goes back to the editable drawer this panel replaced."
         }
       },
       "additionalProperties": false,
@@ -23104,11 +23095,11 @@
         },
         "displayId": {
           "type": "string",
-          "description": "Human-readable record ID shown by record preview; provide it when the record has an external reference."
+          "description": "Readable record ID; defaults to the summary's."
         },
         "title": {
           "type": "string",
-          "description": "Visible title of the record preview; provide it when the item needs a named heading."
+          "description": "Record title; defaults to the summary's."
         },
         "status": {
           "type": "object",
@@ -23131,7 +23122,7 @@
             "label"
           ],
           "additionalProperties": false,
-          "description": "Current status shown by record preview; provide it when users need to see the item lifecycle."
+          "description": "Current status; defaults to the summary's."
         },
         "properties": {
           "type": "array",
@@ -23151,20 +23142,20 @@
             ],
             "additionalProperties": false
           },
-          "description": "Labelled record fields shown by record preview; provide them when the preview includes quick facts."
+          "description": "Labelled facts about the record."
         },
         "href": {
           "type": "string",
-          "description": "Navigation destination used by record preview; set it when the item should open a route or resource."
+          "description": "Where the title links to; defaults to the summary's."
         },
         "loading": {
           "type": "boolean",
-          "description": "Show the record preview loading state; set it while data is being fetched.",
+          "description": "Shows the loading state.",
           "default": false
         },
         "error": {
           "type": "string",
-          "description": "Failure message shown by record preview; provide it when loading the preview fails."
+          "description": "Message shown instead when loading failed."
         },
         "className": {
           "type": "string",
@@ -23172,7 +23163,7 @@
         },
         "id": {
           "type": "string",
-          "description": "Stable identifier for record preview; provide it when selection, linking or accessibility needs a persistent key."
+          "description": "Element id, for `aria-describedby`."
         }
       },
       "additionalProperties": false,
@@ -23201,7 +23192,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the record property bar end; provide it when composing its body or slots."
+          "description": "Progress or a compact summary, right after the chips."
         }
       },
       "additionalProperties": false,
@@ -23215,15 +23206,15 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the record provider; provide it when composing its body or slots."
+          "description": "The part of the app that shows records."
         },
         "loadSummaries": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Asynchronous batch loader for record summaries; provide it when record provider renders referenced records."
+          "description": "Loads the summaries of the records on screen, in one batch."
         },
         "loadDetail": {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-          "description": "Asynchronous loader for a record detail; provide it when record provider opens a record preview."
+          "description": "Loads the detail of a record when its preview opens."
         },
         "canAskRev": {
           "type": "boolean",
@@ -23427,7 +23418,7 @@
             "fields"
           ],
           "additionalProperties": false,
-          "description": "Summary data rendered by record row; provide it when the record has been loaded."
+          "description": "The loaded record."
         },
         "density": {
           "type": "string",
@@ -23472,11 +23463,11 @@
       "properties": {
         "title": {
           "x-kit": "node",
-          "description": "Visible title of the disclosure; provide it when the item needs a named heading."
+          "description": "Heading of the section, also its toggle."
         },
         "count": {
           "type": "number",
-          "description": "Numeric total shown by disclosure; provide it when users need the size of the associated set."
+          "description": "Item count after the title; at 0 the section starts closed."
         },
         "actions": {
           "x-kit": "node",
@@ -23522,7 +23513,7 @@
         },
         "isExpanded": {
           "type": "boolean",
-          "description": "Controlled expanded for the disclosure; provide it when the application owns this state."
+          "description": "Expanded state, when the app controls it."
         },
         "inset": {
           "type": "string",
@@ -23547,7 +23538,7 @@
         },
         "id": {
           "type": "string",
-          "description": "Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key."
+          "description": "Element id, to link to the section."
         },
         "placement": {
           "type": "string",
@@ -23633,7 +23624,7 @@
       "properties": {
         "label": {
           "type": "string",
-          "description": "Accessible name for the responsive panel; provide it when the control needs a clear label."
+          "description": "Accessible name of the panel."
         },
         "active": {
           "type": "boolean",
@@ -23654,7 +23645,7 @@
               "const": false
             }
           ],
-          "description": "Breakpoint below which responsive panel becomes a modal; choose it for narrow layouts.",
+          "description": "Width below which the panel is a modal; `false` for never.",
           "default": "sm"
         },
         "children": {
@@ -23897,12 +23888,12 @@
               "$ref": "#/definitions/shared1"
             }
           ],
-          "description": "Element type rendered by reveal; choose it when semantic HTML needs a different tag.",
+          "description": "HTML element to render.",
           "default": "div"
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the reveal; provide it when composing its body or slots."
+          "description": "The content that enters."
         },
         "delay": {
           "type": "string",
@@ -23930,11 +23921,11 @@
       "properties": {
         "context": {
           "x-kit": "node",
-          "description": "Context column of review row; provide it when reviewers need the source of a change."
+          "description": "What is reviewed, with its source."
         },
         "summary": {
           "x-kit": "node",
-          "description": "Summary data rendered by review row; provide it when the record has been loaded."
+          "description": "Facts beside it, such as extracted values."
         },
         "review": {
           "x-kit": "node",
@@ -23942,7 +23933,7 @@
         },
         "selected": {
           "type": "boolean",
-          "description": "Whether review row represents the current selection; set it from selection state."
+          "description": "Marks the current row."
         },
         "children": {
           "x-kit": "node"
@@ -24122,7 +24113,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Items rendered by the review values; provide them when configuring its content."
+          "description": "The labelled values, in order."
         },
         "children": {
           "x-kit": "node"
@@ -24205,7 +24196,7 @@
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected search field input."
+          "description": "Hint shown while the field is empty."
         },
         "id": {
           "type": "string"
@@ -24245,7 +24236,7 @@
       "properties": {
         "value": {
           "type": "string",
-          "description": "Controlled value displayed by the segmented control; provide it when the application owns the current value."
+          "description": "Value of the selected option."
         },
         "options": {
           "type": "array",
@@ -24254,11 +24245,11 @@
             "properties": {
               "label": {
                 "type": "string",
-                "description": "Accessible name for the option; provide it when the control needs a clear label."
+                "description": "Visible text of the option, and its accessible name."
               },
               "description": {
                 "type": "string",
-                "description": "Supporting description below the option title; provide it when the title needs context."
+                "description": "Supporting line, for a label that needs context."
               },
               "meta": {
                 "type": "string",
@@ -24444,19 +24435,19 @@
                     "additionalProperties": false
                   }
                 ],
-                "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                "description": "Icon, avatar, status or other visual before the label."
               },
               "shortcut": {
                 "type": "string",
-                "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+                "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
               },
               "isDisabled": {
                 "type": "boolean",
-                "description": "Disable interaction with the option; use it when the action is unavailable."
+                "description": "The option cannot be chosen now."
               },
               "disabledReason": {
                 "type": "string",
-                "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+                "description": "With `isDisabled`, why the option cannot be chosen."
               },
               "tone": {
                 "type": "string",
@@ -24464,14 +24455,14 @@
                   "default",
                   "danger"
                 ],
-                "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+                "description": "Colour by intent: `danger` for a destructive action."
               },
               "keywords": {
                 "type": "array",
                 "items": {
                   "type": "string"
                 },
-                "description": "Extra search terms for option; provide them when users may search by synonyms."
+                "description": "Extra search terms, such as synonyms."
               },
               "value": {
                 "type": "string"
@@ -24483,7 +24474,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Options rendered by the segmented control; provide them when configuring its content."
+          "description": "The choices, in order."
         },
         "size": {
           "type": "string",
@@ -24506,7 +24497,7 @@
         },
         "iconOnly": {
           "type": "boolean",
-          "description": "Show only option icons in segmented control; use it when an accessible label is still provided.",
+          "description": "Shows only the icons; each label becomes the accessible name and a tooltip.",
           "default": false
         },
         "hideLabelsBelow": {
@@ -24619,7 +24610,7 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+                          "description": "Stable identifier, used for selection, links and accessibility."
                         },
                         "label": {
                           "$ref": "#/definitions/shared2"
@@ -24637,16 +24628,17 @@
                           "$ref": "#/definitions/shared15"
                         },
                         "isDisabled": {
-                          "$ref": "#/definitions/shared16"
+                          "type": "boolean",
+                          "description": "The option cannot be chosen now."
                         },
                         "disabledReason": {
-                          "$ref": "#/definitions/shared17"
+                          "$ref": "#/definitions/shared16"
                         },
                         "tone": {
-                          "$ref": "#/definitions/shared18"
+                          "$ref": "#/definitions/shared17"
                         },
                         "keywords": {
-                          "$ref": "#/definitions/shared19"
+                          "$ref": "#/definitions/shared18"
                         }
                       },
                       "required": [
@@ -24762,11 +24754,11 @@
       "definitions": {
         "shared2": {
           "type": "string",
-          "description": "Accessible name for the option; provide it when the control needs a clear label."
+          "description": "Visible text of the option, and its accessible name."
         },
         "shared3": {
           "type": "string",
-          "description": "Supporting description below the option title; provide it when the title needs context."
+          "description": "Supporting line, for a label that needs context."
         },
         "shared4": {
           "type": "string",
@@ -24979,34 +24971,30 @@
               "$ref": "#/definitions/shared14"
             }
           ],
-          "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar, status or other visual before the label."
         },
         "shared15": {
           "type": "string",
-          "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
         },
         "shared16": {
-          "type": "boolean",
-          "description": "Disable interaction with the option; use it when the action is unavailable."
+          "type": "string",
+          "description": "With `isDisabled`, why the option cannot be chosen."
         },
         "shared17": {
-          "type": "string",
-          "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
-        },
-        "shared18": {
           "type": "string",
           "enum": [
             "default",
             "danger"
           ],
-          "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+          "description": "Colour by intent: `danger` for a destructive action."
         },
-        "shared19": {
+        "shared18": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "Extra search terms for option; provide them when users may search by synonyms."
+          "description": "Extra search terms, such as synonyms."
         },
         "shared1": {
           "type": "object",
@@ -25027,16 +25015,17 @@
               "$ref": "#/definitions/shared15"
             },
             "isDisabled": {
-              "$ref": "#/definitions/shared16"
+              "type": "boolean",
+              "description": "The option cannot be chosen now."
             },
             "disabledReason": {
-              "$ref": "#/definitions/shared17"
+              "$ref": "#/definitions/shared16"
             },
             "tone": {
-              "$ref": "#/definitions/shared18"
+              "$ref": "#/definitions/shared17"
             },
             "keywords": {
-              "$ref": "#/definitions/shared19"
+              "$ref": "#/definitions/shared18"
             },
             "id": {
               "anyOf": [
@@ -25067,11 +25056,11 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the select item; provide it when composing its body or slots."
+          "description": "Text of the option."
         },
         "description": {
           "x-kit": "node",
-          "description": "Supporting description below the select item title; provide it when the title needs context."
+          "description": "Supporting line below the text."
         },
         "meta": {
           "type": "string",
@@ -25257,15 +25246,15 @@
               "additionalProperties": false
             }
           ],
-          "description": "Content placed before the main label in select item; use it for an icon, avatar or other identifier."
+          "description": "Icon, avatar, status or other visual before the text."
         },
         "shortcut": {
           "type": "string",
-          "description": "Keyboard shortcut displayed by select item; set it when the same action also has a registered shortcut."
+          "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
         },
         "disabledReason": {
           "type": "string",
-          "description": "Explain why the select item cannot be used; provide it when disabling an available-looking action."
+          "description": "With `isDisabled`, why the option cannot be chosen."
         },
         "tone": {
           "type": "string",
@@ -25273,7 +25262,7 @@
             "default",
             "danger"
           ],
-          "description": "Semantic colour treatment for the select item; choose it to convey status or action intent."
+          "description": "Colour by intent: `danger` for a destructive choice."
         },
         "href": {
           "type": "string"
@@ -25317,7 +25306,7 @@
               "type": "number"
             }
           ],
-          "description": "Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key."
+          "description": "Stable key of the section."
         },
         "title": {
           "x-kit": "node",
@@ -25325,7 +25314,7 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the select section; provide it when composing its body or slots."
+          "description": "The section's `SelectItem`s."
         },
         "className": {
           "type": "string",
@@ -25508,7 +25497,7 @@
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
             }
           ],
-          "description": "Content rendered inside the sheet; provide it when composing its body or slots."
+          "description": "The sheet's parts: header, body and footer."
         },
         "side": {
           "type": "string",
@@ -25552,7 +25541,7 @@
         },
         "defaultOpen": {
           "type": "boolean",
-          "description": "Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes."
+          "description": "Starts open, when uncontrolled."
         },
         "initialFocusRef": {
           "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
@@ -25916,6 +25905,15 @@
     "SidebarContent": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "Item height: `lg` uses the list row height.",
+          "default": "md"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -26022,7 +26020,7 @@
         },
         "trailingLabel": {
           "type": "string",
-          "description": "Text for the trailing control in the sidebar item; customize it for the surrounding action."
+          "description": "Accessible name of `trailing`."
         },
         "isDisabled": {
           "type": "boolean",
@@ -26031,7 +26029,7 @@
         },
         "disabledReason": {
           "type": "string",
-          "description": "Explain why the sidebar item cannot be used; provide it when disabling an available-looking action."
+          "description": "With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip."
         },
         "count": {
           "type": "number",
@@ -26068,7 +26066,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the sidebar provider; provide it when composing its body or slots."
+          "description": "The app: the `Sidebar` and the page beside it."
         },
         "collapsed": {
           "type": "boolean",
@@ -26076,16 +26074,16 @@
         },
         "defaultCollapsed": {
           "type": "boolean",
-          "description": "Initial uncontrolled collapsed state of sidebar provider; set it when the sidebar should start closed.",
+          "description": "Starts as the icon rail, when uncontrolled.",
           "default": false
         },
         "mobileOpen": {
           "type": "boolean",
-          "description": "Controlled mobile drawer state of sidebar provider; provide it when the app owns that drawer."
+          "description": "Phone sheet open state, when the app controls it."
         },
         "defaultMobileOpen": {
           "type": "boolean",
-          "description": "Initial uncontrolled mobile drawer state of sidebar provider; set it when it should start open.",
+          "description": "Phone sheet starts open, when uncontrolled.",
           "default": false
         }
       },
@@ -26100,11 +26098,11 @@
       "properties": {
         "icon": {
           "x-kit": "node",
-          "description": "Icon shown by sidebar section; choose it when the item needs a recognizable visual cue."
+          "description": "Leading icon; the only visible part in the rail."
         },
         "label": {
           "type": "string",
-          "description": "Accessible name for the sidebar section; provide it when the control needs a clear label."
+          "description": "Visible name of the section; its accessible name in the rail."
         },
         "isActive": {
           "type": "boolean",
@@ -26116,7 +26114,7 @@
         },
         "defaultExpanded": {
           "type": "boolean",
-          "description": "Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes.",
+          "description": "Starts expanded, when uncontrolled.",
           "default": false
         },
         "children": {
@@ -26155,7 +26153,8 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name for the sidebar trigger; provide it when the control needs a clear label."
+          "description": "Accessible name of the button.",
+          "default": "Open navigation"
         }
       },
       "additionalProperties": false,
@@ -26243,7 +26242,7 @@
               }
             }
           ],
-          "description": "Initial uncontrolled value for the slider; use it when the application does not control subsequent changes."
+          "description": "Starting value, when uncontrolled."
         },
         "min": {
           "type": "number",
@@ -26308,15 +26307,15 @@
             "properties": {
               "id": {
                 "type": "string",
-                "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+                "description": "Stable identifier, used for selection, links and accessibility."
               },
               "label": {
                 "type": "string",
-                "description": "Accessible name for the option; provide it when the control needs a clear label."
+                "description": "Visible text of the option, and its accessible name."
               },
               "description": {
                 "type": "string",
-                "description": "Supporting description below the option title; provide it when the title needs context."
+                "description": "Supporting line, for a label that needs context."
               },
               "meta": {
                 "type": "string",
@@ -26502,19 +26501,19 @@
                     "additionalProperties": false
                   }
                 ],
-                "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                "description": "Icon, avatar, status or other visual before the label."
               },
               "shortcut": {
                 "type": "string",
-                "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+                "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
               },
               "isDisabled": {
                 "type": "boolean",
-                "description": "Disable interaction with the option; use it when the action is unavailable."
+                "description": "The option cannot be chosen now."
               },
               "disabledReason": {
                 "type": "string",
-                "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+                "description": "With `isDisabled`, why the option cannot be chosen."
               },
               "tone": {
                 "type": "string",
@@ -26522,14 +26521,14 @@
                   "default",
                   "danger"
                 ],
-                "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+                "description": "Colour by intent: `danger` for a destructive action."
               },
               "keywords": {
                 "type": "array",
                 "items": {
                   "type": "string"
                 },
-                "description": "Extra search terms for option; provide them when users may search by synonyms."
+                "description": "Extra search terms, such as synonyms."
               },
               "directionLabels": {
                 "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
@@ -26542,7 +26541,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Options rendered by the sort menu; provide them when configuring its content."
+          "description": "The fields people can sort by."
         },
         "value": {
           "type": "object",
@@ -26563,7 +26562,7 @@
             "direction"
           ],
           "additionalProperties": false,
-          "description": "Controlled value displayed by the sort menu; provide it when the application owns the current value."
+          "description": "The current field and direction."
         },
         "defaultValue": {
           "type": "object",
@@ -26588,7 +26587,8 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name for the sort menu; provide it when the control needs a clear label."
+          "description": "Text of the trigger.",
+          "default": "Sort"
         },
         "size": {
           "anyOf": [
@@ -26945,7 +26945,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "Content rendered inside the stat card action; provide it when composing its body or slots."
+          "description": "Text or icon of the action."
         },
         "href": {
           "type": "string",
@@ -26957,7 +26957,7 @@
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the stat card action; use it when the action is unavailable."
+          "description": "Turns the action off."
         }
       },
       "additionalProperties": false,
@@ -27005,7 +27005,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Items rendered by the stat group; provide them when configuring its content."
+          "description": "The stats, in the order they are shown."
         },
         "layout": {
           "type": "string",
@@ -27048,7 +27048,7 @@
             "in-review",
             "todo"
           ],
-          "description": "Category that selects the matching visual and label for status icon; set it from the item status."
+          "description": "Status category; sets the glyph and its colour."
         },
         "color": {
           "type": "string",
@@ -27111,7 +27111,7 @@
             "in-review",
             "todo"
           ],
-          "description": "Category that selects the matching visual and label for status label; set it from the item status."
+          "description": "Status category; sets the glyph and its colour."
         },
         "color": {
           "type": "string",
@@ -28286,7 +28286,7 @@
         },
         "placeholder": {
           "type": "string",
-          "description": "Hint shown before a value is entered; use it to suggest the expected text field input."
+          "description": "Hint shown while the field is empty."
         },
         "multiline": {
           "type": "boolean",
@@ -28404,7 +28404,7 @@
       "properties": {
         "label": {
           "type": "string",
-          "description": "Accessible name for the tier stepper; provide it when the control needs a clear label."
+          "description": "Visible label and accessible name."
         },
         "options": {
           "type": "array",
@@ -28431,7 +28431,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Options rendered by the tier stepper; provide them when configuring its content."
+          "description": "The tiers, from low to high."
         },
         "value": {
           "anyOf": [
@@ -28442,7 +28442,7 @@
               "type": "number"
             }
           ],
-          "description": "Controlled value displayed by the tier stepper; provide it when the application owns the current value."
+          "description": "Value of the current tier."
         },
         "minReason": {
           "type": "string",
@@ -28464,7 +28464,7 @@
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the tier stepper; use it when the action is unavailable.",
+          "description": "Turns the control off.",
           "default": false
         },
         "className": {
@@ -28730,7 +28730,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "Items rendered by the timeline; provide them when configuring its content."
+          "description": "The events, in the order they are shown."
         },
         "now": {
           "x-kit-unsupported": "Date is a runtime object, not a JSON object.",
@@ -28738,7 +28738,7 @@
         },
         "limit": {
           "type": "number",
-          "description": "Maximum events shown by timeline; set it when older activity should be collapsed.",
+          "description": "Events shown before \"Show more\".",
           "default": 5
         },
         "density": {
@@ -28950,7 +28950,7 @@
             "action"
           ],
           "additionalProperties": false,
-          "description": "Timeline event rendered by timeline item; provide it when showing activity history."
+          "description": "The event to show."
         },
         "as": {
           "type": "string",
@@ -28958,7 +28958,7 @@
             "li",
             "div"
           ],
-          "description": "Element type rendered by timeline item; choose it when semantic HTML needs a different tag.",
+          "description": "HTML element: `div` outside a list.",
           "default": "li"
         },
         "now": {
@@ -29147,15 +29147,15 @@
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disable interaction with the tooltip; use it when the action is unavailable."
+          "description": "Never shows the tooltip."
         },
         "isOpen": {
           "type": "boolean",
-          "description": "Controlled open for the tooltip; provide it when the application owns this state."
+          "description": "Open state, when the app controls it."
         },
         "defaultOpen": {
           "type": "boolean",
-          "description": "Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes."
+          "description": "Starts open, when uncontrolled."
         },
         "className": {
           "type": "string",
@@ -29363,7 +29363,7 @@
         },
         "displayId": {
           "x-kit": "node",
-          "description": "Human-readable record ID shown by work item kanban card; provide it when the record has an external reference."
+          "description": "Readable record ID, such as `ENG-123`."
         },
         "menu": {
           "x-kit": "node",
@@ -29371,7 +29371,7 @@
         },
         "title": {
           "x-kit": "node",
-          "description": "Visible title of the work item kanban card; provide it when the item needs a named heading."
+          "description": "Title of the work item."
         },
         "priority": {
           "x-kit": "node",
@@ -29440,7 +29440,7 @@
       "properties": {
         "item": {
           "x-kit-unsupported": "Unresolved generic T requires an app binding.",
-          "description": "Work item rendered by work item row; provide it when the row represents a particular task."
+          "description": "The work item to show."
         },
         "identifier": {
           "x-kit": "node",
@@ -29637,7 +29637,7 @@
         },
         "reviewer": {
           "x-kit": "node",
-          "description": "Reviewer content shown by work item row; provide it when the work item has an assigned reviewer."
+          "description": "The assigned reviewer, such as an avatar."
         },
         "actions": {
           "x-kit": "node",

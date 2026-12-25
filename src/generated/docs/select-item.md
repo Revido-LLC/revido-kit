@@ -28,14 +28,14 @@ One shared option row in a Select, ComboBox or custom ListBox.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | `ReactNode` |  | Content rendered inside the select item; provide it when composing its body or slots. |
+| `children` | `ReactNode` |  | Text of the option. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `description` | `ReactNode` |  | Supporting description below the select item title; provide it when the title needs context. |
-| `disabledReason` | `string` |  | Explain why the select item cannot be used; provide it when disabling an available-looking action. |
-| `leading` | `OptionLeading` |  | Content placed before the main label in select item; use it for an icon, avatar or other identifier. |
+| `description` | `ReactNode` |  | Supporting line below the text. |
+| `disabledReason` | `string` |  | With `isDisabled`, why the option cannot be chosen. |
+| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual before the text. |
 | `meta` | `string` |  | Compact neutral metadata, rendered only in the option list. |
-| `shortcut` | `string` |  | Keyboard shortcut displayed by select item; set it when the same action also has a registered shortcut. |
-| `tone` | `"default" \| "danger"` |  | Semantic colour treatment for the select item; choose it to convey status or action intent. |
+| `shortcut` | `string` |  | Shows a keyboard shortcut; the app registers the shortcut itself. |
+| `tone` | `"default" \| "danger"` |  | Colour by intent: `danger` for a destructive choice. |
 | `download` | `boolean \| string` |  | Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download). |
 | `href` | `string` |  | A URL to link to. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href). |
 | `hrefLang` | `string` |  | Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang). |
@@ -105,11 +105,11 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the select item; provide it when composing its body or slots."
+      "description": "Text of the option."
     },
     "description": {
       "x-kit": "node",
-      "description": "Supporting description below the select item title; provide it when the title needs context."
+      "description": "Supporting line below the text."
     },
     "meta": {
       "type": "string",
@@ -295,15 +295,15 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Content placed before the main label in select item; use it for an icon, avatar or other identifier."
+      "description": "Icon, avatar, status or other visual before the text."
     },
     "shortcut": {
       "type": "string",
-      "description": "Keyboard shortcut displayed by select item; set it when the same action also has a registered shortcut."
+      "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
     },
     "disabledReason": {
       "type": "string",
-      "description": "Explain why the select item cannot be used; provide it when disabling an available-looking action."
+      "description": "With `isDisabled`, why the option cannot be chosen."
     },
     "tone": {
       "type": "string",
@@ -311,7 +311,7 @@ Usage fragment · Supply the application values shown below.
         "default",
         "danger"
       ],
-      "description": "Semantic colour treatment for the select item; choose it to convey status or action intent."
+      "description": "Colour by intent: `danger` for a destructive choice."
     },
     "href": {
       "type": "string"

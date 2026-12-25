@@ -27,13 +27,13 @@ Read-only record panel on RecordDrawer; host drawer handover uses returnToWorksp
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `loadDetail` (required) | `(ref: RecordRef) => Promise<RecordDetailResult>` |  | Asynchronous loader for a record detail; provide it when record peek opens a record preview. |
-| `onClose` (required) | `() => void` |  | Handle close from the record peek; provide it when the application needs to respond to that interaction. |
-| `summary` (required) | `RecordSummary \| null` |  | Summary data rendered by record peek; provide it when the record has been loaded. |
-| `onAskRev` | `((summary: RecordSummary) => void)` |  | Handle ask Rev from the record peek; provide it when the application needs to respond to that interaction. |
-| `onOpenPage` | `((summary: RecordSummary) => void)` |  | Handle open Page from the record peek; provide it when the application needs to respond to that interaction. |
-| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Handle open Workspace Issue from the record peek; provide it when the application needs to respond to that interaction. |
-| `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer. |
+| `loadDetail` (required) | `(ref: RecordRef) => Promise<RecordDetailResult>` |  | Loads the record's detail. |
+| `onClose` (required) | `() => void` |  | Called when the panel closes. |
+| `summary` (required) | `RecordSummary \| null` |  | The record to show; `null` closes the panel. |
+| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. |
+| `onOpenPage` | `((summary: RecordSummary) => void)` |  | Called for "Open page"; without it the record's `href` opens. |
+| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Called for a related record; return `true` to open it in the app's own drawer. |
+| `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Goes back to the editable drawer this panel replaced. |
 
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
@@ -258,11 +258,11 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Summary data rendered by record peek; provide it when the record has been loaded."
+      "description": "The record to show; `null` closes the panel."
     },
     "loadDetail": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Asynchronous loader for a record detail; provide it when record peek opens a record preview."
+      "description": "Loads the record's detail."
     },
     "returnToWorkspace": {
       "type": "object",
@@ -275,7 +275,7 @@ Usage fragment · Supply the application values shown below.
         "title"
       ],
       "additionalProperties": false,
-      "description": "Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer."
+      "description": "Goes back to the editable drawer this panel replaced."
     }
   },
   "additionalProperties": false,

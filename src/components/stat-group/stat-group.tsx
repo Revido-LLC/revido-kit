@@ -22,7 +22,7 @@ export interface StatGroupItem {
 /** Props for equal-width metrics on a single divided surface. */
 export interface StatGroupProps extends HTMLAttributes<HTMLDListElement> {
   ref?: Ref<HTMLDListElement>;
-  /** Items rendered by the stat group; provide them when configuring its content. */
+  /** The stats, in the order they are shown. */
   items: readonly StatGroupItem[];
   /** Render each metric as a rail property row. The default divided tile surface is unchanged. */
   layout?: "tiles" | "rows";

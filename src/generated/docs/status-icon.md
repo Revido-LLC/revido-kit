@@ -33,7 +33,7 @@ labelled status use StatusLabel; for non-status chips use Badge.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `category` (required) | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` |  | Category that selects the matching visual and label for status icon; set it from the item status. |
+| `category` (required) | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` |  | Status category; sets the glyph and its colour. |
 | `color` | `string` |  | Any CSS colour or `var(--token)`. Defaults to the category's token colour. |
 | `label` | `string` |  | Accessible name. Omit when visible text names the status (decorative). |
 | `progress` | `number` |  | Filled fraction (0–1) within an active category, in workflow position order. May also be inherited from --status-progress on a containing board lane. |
@@ -124,7 +124,7 @@ Usage fragment · Supply the application values shown below.
         "in-review",
         "todo"
       ],
-      "description": "Category that selects the matching visual and label for status icon; set it from the item status."
+      "description": "Status category; sets the glyph and its colour."
     },
     "color": {
       "type": "string",

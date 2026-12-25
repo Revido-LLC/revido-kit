@@ -27,10 +27,10 @@ Single-record answer with up to three summary fields. Boards should keep KanbanC
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `summary` (required) | `RecordSummary` |  | Summary data rendered by record card; provide it when the record has been loaded. |
+| `summary` (required) | `RecordSummary` |  | The loaded record. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record card; use compact in dense lists and default or comfortable where space allows. |
-| `onOpen` | `((summary: RecordSummary) => void)` |  | Handle open from the record card; provide it when the application needs to respond to that interaction. |
+| `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when the card is pressed. |
 
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
@@ -248,7 +248,7 @@ Usage fragment · Supply the application values shown below.
         "fields"
       ],
       "additionalProperties": false,
-      "description": "Summary data rendered by record card; provide it when the record has been loaded."
+      "description": "The loaded record."
     },
     "density": {
       "type": "string",

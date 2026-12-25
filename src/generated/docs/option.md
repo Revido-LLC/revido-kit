@@ -29,16 +29,16 @@ One choice or action. Its visual meaning is independent of the control.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `id` (required) | `string` |  | Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key. |
-| `label` (required) | `string` |  | Accessible name for the option; provide it when the control needs a clear label. |
-| `description` | `string` |  | Supporting description below the option title; provide it when the title needs context. |
-| `disabledReason` | `string` |  | Explain why the option cannot be used; provide it when disabling an available-looking action. |
-| `isDisabled` | `boolean` |  | Disable interaction with the option; use it when the action is unavailable. |
-| `keywords` | `string[]` |  | Extra search terms for option; provide them when users may search by synonyms. |
-| `leading` | `OptionLeading` |  | Content placed before the main label in option; use it for an icon, avatar or other identifier. |
+| `id` (required) | `string` |  | Stable identifier, used for selection, links and accessibility. |
+| `label` (required) | `string` |  | Visible text of the option, and its accessible name. |
+| `description` | `string` |  | Supporting line, for a label that needs context. |
+| `disabledReason` | `string` |  | With `isDisabled`, why the option cannot be chosen. |
+| `isDisabled` | `boolean` |  | The option cannot be chosen now. |
+| `keywords` | `string[]` |  | Extra search terms, such as synonyms. |
+| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual before the label. |
 | `meta` | `string` |  | Compact list-only metadata, such as a person's project or organization role. |
-| `shortcut` | `string` |  | Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut. |
-| `tone` | `"default" \| "danger"` |  | Semantic colour treatment for the option; choose it to convey status or action intent. |
+| `shortcut` | `string` |  | Shows a keyboard shortcut; the app registers the shortcut itself. |
+| `tone` | `"default" \| "danger"` |  | Colour by intent: `danger` for a destructive action. |
 
 ## Examples
 
@@ -141,15 +141,15 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "id": {
       "type": "string",
-      "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+      "description": "Stable identifier, used for selection, links and accessibility."
     },
     "label": {
       "type": "string",
-      "description": "Accessible name for the option; provide it when the control needs a clear label."
+      "description": "Visible text of the option, and its accessible name."
     },
     "description": {
       "type": "string",
-      "description": "Supporting description below the option title; provide it when the title needs context."
+      "description": "Supporting line, for a label that needs context."
     },
     "meta": {
       "type": "string",
@@ -335,19 +335,19 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+      "description": "Icon, avatar, status or other visual before the label."
     },
     "shortcut": {
       "type": "string",
-      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+      "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the option; use it when the action is unavailable."
+      "description": "The option cannot be chosen now."
     },
     "disabledReason": {
       "type": "string",
-      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+      "description": "With `isDisabled`, why the option cannot be chosen."
     },
     "tone": {
       "type": "string",
@@ -355,14 +355,14 @@ Usage fragment · Supply the application values shown below.
         "default",
         "danger"
       ],
-      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+      "description": "Colour by intent: `danger` for a destructive action."
     },
     "keywords": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Extra search terms for option; provide them when users may search by synonyms."
+      "description": "Extra search terms, such as synonyms."
     }
   },
   "additionalProperties": false,

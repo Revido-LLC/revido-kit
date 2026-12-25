@@ -36,7 +36,7 @@ export interface BreakdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "ch
   ref?: Ref<HTMLDivElement>;
   /** Names the calculation for assistive technology (on the group that wraps the list). */
   "aria-label": string;
-  /** Lines rendered by the breakdown; provide them when configuring its content. */
+  /** The lines, in the order they are shown. */
   lines: readonly BreakdownLine[];
   /** The result, under a rule, in semibold; spoken with "equals". */
   result?: Omit<BreakdownLine, "operator" | "level">;

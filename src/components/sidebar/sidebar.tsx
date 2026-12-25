@@ -62,19 +62,19 @@ export function useSidebar(): SidebarContextValue {
 }
 
 export interface SidebarProviderProps {
-  /** Content rendered inside the sidebar provider; provide it when composing its body or slots. */
+  /** The app: the `Sidebar` and the page beside it. */
   children: ReactNode;
   /** Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load). */
   collapsed?: boolean;
-  /** Initial uncontrolled collapsed state of sidebar provider; set it when the sidebar should start closed. */
+  /** Starts as the icon rail, when uncontrolled. */
   defaultCollapsed?: boolean;
-  /** Handle collapsed Change from the sidebar provider; provide it when the application needs to respond to that interaction. */
+  /** Called when it collapses or expands; save the choice here. */
   onCollapsedChange?: (collapsed: boolean) => void;
-  /** Controlled mobile drawer state of sidebar provider; provide it when the app owns that drawer. */
+  /** Phone sheet open state, when the app controls it. */
   mobileOpen?: boolean;
-  /** Initial uncontrolled mobile drawer state of sidebar provider; set it when it should start open. */
+  /** Phone sheet starts open, when uncontrolled. */
   defaultMobileOpen?: boolean;
-  /** Handle mobile Open Change from the sidebar provider; provide it when the application needs to respond to that interaction. */
+  /** Called when the phone sheet opens or closes. */
   onMobileOpenChange?: (open: boolean) => void;
 }
 
@@ -425,11 +425,11 @@ export interface SidebarItemProps {
   badgeLabel?: string;
   /** Non-interactive trailing visual. Give it a label when it conveys information. */
   trailing?: ReactNode;
-  /** Text for the trailing control in the sidebar item; customize it for the surrounding action. */
+  /** Accessible name of `trailing`. */
   trailingLabel?: string;
   /** Disable navigation or the action while retaining its reason. */
   isDisabled?: boolean;
-  /** Explain why the sidebar item cannot be used; provide it when disabling an available-looking action. */
+  /** With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip. */
   disabledReason?: string;
   /** Needs-attention count; inline when expanded and positioned on the item corner in a rail. */
   count?: number;
@@ -526,17 +526,17 @@ function withRailTooltip(trigger: ReactElement, label: string | undefined, isRai
 }
 
 export interface SidebarSectionProps {
-  /** Icon shown by sidebar section; choose it when the item needs a recognizable visual cue. */
+  /** Leading icon; the only visible part in the rail. */
   icon?: ReactNode;
-  /** Accessible name for the sidebar section; provide it when the control needs a clear label. */
+  /** Visible name of the section; its accessible name in the rail. */
   label: string;
   /** Highlights the header (e.g. the current page is inside the section). */
   isActive?: boolean;
   /** Controlled expanded state. */
   expanded?: boolean;
-  /** Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes. */
+  /** Starts expanded, when uncontrolled. */
   defaultExpanded?: boolean;
-  /** Receive expanded changes from the sidebar section; use it to synchronize controlled state. */
+  /** Called when the section expands or collapses. */
   onExpandedChange?: (expanded: boolean) => void;
   /** Nested items (28px rows, 14px icons), shown indented under the header when expanded. */
   children: ReactNode;
@@ -679,7 +679,7 @@ export function SidebarToggle({ className }: { className?: string }) {
 
 /** Opens the sidebar's mobile sheet from an app header below the md breakpoint. */
 export function SidebarTrigger({ className, label: labelMessageOverride }: { className?: string;
-  /** Accessible name for the sidebar trigger; provide it when the control needs a clear label. */
+  /** Accessible name of the button. @default "Open navigation" */
   label?: string }) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Open navigation") : labelMessageOverride;

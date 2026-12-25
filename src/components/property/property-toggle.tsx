@@ -10,7 +10,7 @@ import { Switch } from "../switch/switch";
 import { PropertyControlContext, PropertyRailContext } from "./property-field";
 
 export interface PropertyToggleProps {
-  /** Accessible name for the property toggle; provide it when the control needs a clear label. */
+  /** Visible label of a chip; accessible name of a switch. */
   label: string;
   /** Decorative property icon; stays visible in both pressed states. */
   icon?: ReactNode;
@@ -18,11 +18,11 @@ export interface PropertyToggleProps {
   isSelected?: boolean;
   /** Initial pressed state when uncontrolled. @default false */
   defaultPressed?: boolean;
-  /** Receive changes from the property toggle; use it to update controlled application state. */
+  /** Called with the new state. */
   onChange?: (selected: boolean) => void;
-  /** Disable interaction with the property toggle; use it when the action is unavailable. */
+  /** Turns the control off. */
   isDisabled?: boolean;
-  /** Explain why the property toggle cannot be used; provide it when disabling an available-looking action. */
+  /** With `isDisabled`, why it cannot be changed; the control stays focusable. */
   disabledReason?: string;
   /** Bordered chip, or a Switch rail value; inferred inside PropertyField. */
   layout?: "chip" | "field";

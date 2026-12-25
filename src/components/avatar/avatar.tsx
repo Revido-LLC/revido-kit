@@ -205,9 +205,9 @@ export interface AvatarGroupProps extends ComponentProps<"div"> {
   max?: number;
   /** Size for every Avatar in the group (an Avatar's own `size` wins). Default `md`. */
   size?: AvatarSize;
-  /** Avatar outline shape in avatar group; choose it to match the identity treatment. */
+  /** `person` for circles, `company` for rounded squares. */
   shape?: AvatarShape;
-  /** Content rendered inside the avatar group; provide it when composing its body or slots. */
+  /** The `Avatar`s. */
   children: ReactNode;
 }
 

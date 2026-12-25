@@ -31,16 +31,16 @@ clearing the input returns null. Use text input for IDs and phone numbers.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  | Accessible name for the property number; provide it when the control needs a clear label. |
-| `onChange` (required) | `(value: number \| null) => void` |  | Receive changes from the property number; use it to update controlled application state. |
-| `value` (required) | `number \| null` |  | Controlled value displayed by the property number; provide it when the application owns the current value. |
-| `isDisabled` | `boolean` |  | Disable interaction with the property number; use it when the action is unavailable. |
+| `label` (required) | `string` |  | Accessible name of the field. |
+| `onChange` (required) | `(value: number \| null) => void` |  | Called with the new number, or `null` when cleared. |
+| `value` (required) | `number \| null` |  | The number, or `null` when empty. |
+| `isDisabled` | `boolean` |  | Turns the field off. |
 | `locale` | `string` |  | Defaults to the locale supplied by KitProvider. |
-| `max` | `number` |  | Upper allowed value for property number; set it when the domain has a maximum. |
-| `min` | `number` |  | Lower allowed value for property number; set it when the domain has a minimum. |
+| `max` | `number` |  | Highest value allowed. |
+| `min` | `number` |  | Lowest value allowed. |
 | `size` | `ControlSize` | `"sm"` | Control size for the property number; choose a compact size in dense layouts or a larger size for touch targets. |
-| `step` | `number` |  | Increment used by property number controls; set it to match the value precision. |
-| `suffix` | `string` |  | Unit or symbol after the number in property number; provide it when values have a unit. |
+| `step` | `number` |  | Amount one step changes the value. |
+| `suffix` | `string` |  | Unit or symbol after the number. |
 | `variant` | `ControlVariant` |  | Visual treatment for the property number; choose the variant that matches its context and emphasis. |
 
 ## Examples
@@ -200,7 +200,7 @@ export default function HoursLogged() {
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for the property number; provide it when the control needs a clear label."
+      "description": "Accessible name of the field."
     },
     "value": {
       "anyOf": [
@@ -211,27 +211,27 @@ export default function HoursLogged() {
           "type": "null"
         }
       ],
-      "description": "Controlled value displayed by the property number; provide it when the application owns the current value."
+      "description": "The number, or `null` when empty."
     },
     "suffix": {
       "type": "string",
-      "description": "Unit or symbol after the number in property number; provide it when values have a unit."
+      "description": "Unit or symbol after the number."
     },
     "min": {
       "type": "number",
-      "description": "Lower allowed value for property number; set it when the domain has a minimum."
+      "description": "Lowest value allowed."
     },
     "max": {
       "type": "number",
-      "description": "Upper allowed value for property number; set it when the domain has a maximum."
+      "description": "Highest value allowed."
     },
     "step": {
       "type": "number",
-      "description": "Increment used by property number controls; set it to match the value precision."
+      "description": "Amount one step changes the value."
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the property number; use it when the action is unavailable."
+      "description": "Turns the field off."
     },
     "size": {
       "type": "string",

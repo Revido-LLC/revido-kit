@@ -32,14 +32,14 @@ Use Checkbox for form submission and Switch for standalone settings.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  | Accessible name for the property toggle; provide it when the control needs a clear label. |
+| `label` (required) | `string` |  | Visible label of a chip; accessible name of a switch. |
 | `defaultPressed` | `boolean` | `false` | Initial pressed state when uncontrolled. |
-| `disabledReason` | `string` |  | Explain why the property toggle cannot be used; provide it when disabling an available-looking action. |
+| `disabledReason` | `string` |  | With `isDisabled`, why it cannot be changed; the control stays focusable. |
 | `icon` | `ReactNode` |  | Decorative property icon; stays visible in both pressed states. |
-| `isDisabled` | `boolean` | `false` | Disable interaction with the property toggle; use it when the action is unavailable. |
+| `isDisabled` | `boolean` | `false` | Turns the control off. |
 | `isSelected` | `boolean` |  | Controlled pressed state. Omit it (with `defaultPressed`) to let the toggle own its state. |
 | `layout` | `"chip" \| "field"` |  | Bordered chip, or a Switch rail value; inferred inside PropertyField. |
-| `onChange` | `((selected: boolean) => void)` |  | Receive changes from the property toggle; use it to update controlled application state. |
+| `onChange` | `((selected: boolean) => void)` |  | Called with the new state. |
 | `size` | `ControlSize` | `"sm"` | Control size for the property toggle; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` |  | Visual treatment for the property toggle; choose the variant that matches its context and emphasis. |
 
@@ -183,7 +183,7 @@ export default function ClientVisibility() {
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for the property toggle; provide it when the control needs a clear label."
+      "description": "Visible label of a chip; accessible name of a switch."
     },
     "icon": {
       "x-kit": "node",
@@ -200,12 +200,12 @@ export default function ClientVisibility() {
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the property toggle; use it when the action is unavailable.",
+      "description": "Turns the control off.",
       "default": false
     },
     "disabledReason": {
       "type": "string",
-      "description": "Explain why the property toggle cannot be used; provide it when disabling an available-looking action."
+      "description": "With `isDisabled`, why it cannot be changed; the control stays focusable."
     },
     "layout": {
       "type": "string",

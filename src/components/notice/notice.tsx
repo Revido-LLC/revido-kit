@@ -32,13 +32,13 @@ const STRONG_TONES = {
 /** A short notice and optional action, without a separate title/body hierarchy. */
 export interface NoticeProps extends Omit<HTMLAttributes<HTMLDivElement>, "role"> {
   ref?: Ref<HTMLDivElement>;
-  /** Semantic colour treatment for the notice; choose it to convey status or action intent. */
+  /** Colour and icon by meaning. */
   tone?: NoticeTone;
-  /** Action control displayed by notice; provide it when users can act on the shown state. */
+  /** Button or link beside the text. */
   action?: { label: string; onPress?: ButtonProps["onPress"]; href?: string; autoFocus?: boolean; variant?: ButtonProps["variant"] };
   /** Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable. */
   actionLayout?: "surface" | "separate";
-  /** Controls whether the notice icon is shown or enabled; set it when that state applies. */
+  /** Shows the tone's icon. @default true */
   showIcon?: boolean;
   /** `quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says). */
   emphasis?: "quiet" | "strong";

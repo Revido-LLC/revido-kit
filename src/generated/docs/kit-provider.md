@@ -29,7 +29,7 @@ Also provides motion for the Kit's animated components (see `motion`).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the kit provider; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode` |  | The app. |
 | `locale` | `string` |  | BCP 47 locale for dates, numbers and calendars (e.g. "nl-NL"). Defaults to the browser locale. |
 | `messages` | `Partial<Record<"(opens in a new tab)" \| "{action} {label}" \| "{actor} suggests" \| "{actor} suggests {description}" \| "{actor} suggests an edit" \| "{amount} c…` |  | Kit-owned visible and accessible copy; partial catalogs retain English defaults. |
 | `motion` | `boolean` | `true` | Sets up motion: `LazyMotion` with lazily loaded features, and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and Disclosure animate with motion's `m` components, which only move inside LazyMotion; without it a Sheet stays off-screen. Default `true`. Pass `false` only when the app already wraps the Kit in its own LazyMotion (the Revido ERP does). |
@@ -69,7 +69,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the kit provider; provide it when composing its body or slots."
+      "description": "The app."
     },
     "navigate": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",

@@ -137,7 +137,7 @@ const SIZES = {
 export type DialogSize = keyof typeof SIZES;
 
 export interface DialogProps {
-  /** Content rendered inside the dialog; provide it when composing its body or slots. */
+  /** The dialog's parts: header, body and footer. */
   children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
   /** Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding). */
   size?: DialogSize;
@@ -151,9 +151,9 @@ export interface DialogProps {
   isKeyboardDismissDisabled?: boolean;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the dialog; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Element to focus when the surface opens instead of the first tabbable element. */
   initialFocusRef?: RefObject<HTMLElement | null>;

@@ -38,7 +38,7 @@ picking one record from a known set (use ComboBox) and not for the global
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected search field input. |
+| `placeholder` | `string` |  | Hint shown while the field is empty. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for toolbars. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the search field; choose the variant that matches its context and emphasis. |
@@ -200,7 +200,7 @@ Usage fragment · Supply the application values shown below.
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected search field input."
+      "description": "Hint shown while the field is empty."
     },
     "id": {
       "type": "string"

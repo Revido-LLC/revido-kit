@@ -8,21 +8,21 @@ import { NumberField } from "../number-field/number-field";
 import { PropertyControlContext } from "./property-field";
 
 export interface PropertyNumberProps {
-  /** Accessible name for the property number; provide it when the control needs a clear label. */
+  /** Accessible name of the field. */
   label: string;
-  /** Controlled value displayed by the property number; provide it when the application owns the current value. */
+  /** The number, or `null` when empty. */
   value: number | null;
-  /** Receive changes from the property number; use it to update controlled application state. */
+  /** Called with the new number, or `null` when cleared. */
   onChange: (value: number | null) => void;
-  /** Unit or symbol after the number in property number; provide it when values have a unit. */
+  /** Unit or symbol after the number. */
   suffix?: string;
-  /** Lower allowed value for property number; set it when the domain has a minimum. */
+  /** Lowest value allowed. */
   min?: number;
-  /** Upper allowed value for property number; set it when the domain has a maximum. */
+  /** Highest value allowed. */
   max?: number;
-  /** Increment used by property number controls; set it to match the value precision. */
+  /** Amount one step changes the value. */
   step?: number;
-  /** Disable interaction with the property number; use it when the action is unavailable. */
+  /** Turns the field off. */
   isDisabled?: boolean;
   /** Control size for the property number; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;

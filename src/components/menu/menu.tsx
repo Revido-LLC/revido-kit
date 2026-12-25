@@ -113,7 +113,7 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
 
 export interface MenuItemProps<T extends object = object> extends Omit<AriaMenuItemProps<T>, "children" | "className"> {
   ref?: Ref<HTMLDivElement>;
-  /** Content rendered inside the menu item; provide it when composing its body or slots. */
+  /** Text of the item. */
   children?: ReactNode;
   /** Semantic leading visual, also used in selected controls. */
   leading?: OptionLeading;
@@ -244,7 +244,7 @@ export function useContextMenu(): UseContextMenuResult {
 export interface ContextMenuProps<T extends object = object> extends Omit<AriaMenuProps<T>, "className" | "onClose"> {
   /** Where to open (from `useContextMenu().menuProps`); `null` = closed. */
   position: Point | null;
-  /** Handle close from the context menu; provide it when the application needs to respond to that interaction. */
+  /** Called when the menu closes. */
   onClose: () => void;
   className?: string;
 }

@@ -32,7 +32,7 @@ or trailing check (single) when the menu has a `selectionMode`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | `ReactNode` |  | Content rendered inside the menu item; provide it when composing its body or slots. |
+| `children` | `ReactNode` |  | Text of the item. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | Secondary line under the label. |
 | `disabledReason` | `string` |  | Explains why this item cannot be selected. |
@@ -101,7 +101,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the menu item; provide it when composing its body or slots."
+      "description": "Text of the item."
     },
     "leading": {
       "oneOf": [

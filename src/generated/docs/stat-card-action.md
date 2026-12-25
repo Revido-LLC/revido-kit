@@ -27,11 +27,11 @@ Prefer this over `Button variant="link"` inside metric cards.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the stat card action; provide it when composing its body or slots. |
-| `aria-label` | `string` |  | Accessible name for the stat card action; provide it when the control needs a clear label. |
+| `children` (required) | `ReactNode` |  | Text or icon of the action. |
+| `aria-label` | `string` |  | Accessible name, needed for an icon alone. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `href` | `string` |  | Navigate through the Kit router when set. |
-| `isDisabled` | `boolean` |  | Disable interaction with the stat card action; use it when the action is unavailable. |
+| `isDisabled` | `boolean` |  | Turns the action off. |
 | `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
 
 See [StatCard](https://kit.revido.co/components/stat-card.md) for the complete composition.
@@ -86,7 +86,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the stat card action; provide it when composing its body or slots."
+      "description": "Text or icon of the action."
     },
     "href": {
       "type": "string",
@@ -98,7 +98,7 @@ Usage fragment · Supply the application values shown below.
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the stat card action; use it when the action is unavailable."
+      "description": "Turns the action off."
     }
   },
   "additionalProperties": false,

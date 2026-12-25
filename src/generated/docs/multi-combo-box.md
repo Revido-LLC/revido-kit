@@ -36,23 +36,23 @@ label/empty-state props still take precedence. The complete catalog is in
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `createLabel` | `string` |  | Text for the create control in the multi combo box; customize it for the surrounding action. |
-| `defaultSelectedKeys` | `string[]` | `[]` | Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes. |
+| `createLabel` | `string` | `"Create"` | Text of the create action, before what was typed. |
+| `defaultSelectedKeys` | `string[]` | `[]` | Ids selected at first, when uncontrolled. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
-| `emptyState` | `string` |  | Content shown by multi combo box when there are no results; provide it to explain the next step. |
+| `emptyState` | `string` | `"No results"` | Text without results. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
-| `inputValue` | `string` |  | Controlled input Value for the multi combo box; provide it when the application owns this state. |
-| `isLoading` | `boolean` | `false` | Show the multi combo box loading state; set it while data is being fetched. |
+| `inputValue` | `string` |  | Search text, when the app controls it. |
+| `isLoading` | `boolean` | `false` | Shows the loading state. |
 | `items` | `MultiComboBoxOption[]` | `[]` | Include selected options here to preserve their labels across remote searches. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `loadError` | `string` |  | External async error; pair with onRetry when the application owns fetching. |
 | `loadOptions` | `((query: string, signal: AbortSignal) => Promise<MultiComboBoxOption[]>)` |  | Server search. Stale requests are aborted and ignored, including after unmount. |
 | `onCreate` | `((query: string) => void)` |  | Footer action. The application creates the record and updates the selection. |
-| `onInputChange` | `((query: string) => void)` |  | Receive input changes from the multi combo box; use it to synchronize controlled state. |
-| `onRetry` | `(() => void)` |  | Handle retry from the multi combo box; provide it when the application needs to respond to that interaction. |
-| `onSelectionChange` | `((keys: string[]) => void)` |  | Receive selection changes from the multi combo box; use it to synchronize controlled state. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected multi combo box input. |
-| `selectedKeys` | `string[]` |  | Controlled selected Keys for the multi combo box; provide it when the application owns this state. |
+| `onInputChange` | `((query: string) => void)` |  | Called with the search text as the person types. |
+| `onRetry` | `(() => void)` |  | Called when the person tries again after `loadError`. |
+| `onSelectionChange` | `((keys: string[]) => void)` |  | Called with the ids of all selected options. |
+| `placeholder` | `string` |  | Hint shown while the field is empty. |
+| `selectedKeys` | `string[]` |  | Ids of the selected options, when the app controls them. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame. |
 | `size` | `ControlSize` | `"md"` | Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. |
@@ -209,19 +209,19 @@ Usage fragment · Supply the application values shown below.
       "items": {
         "type": "string"
       },
-      "description": "Controlled selected Keys for the multi combo box; provide it when the application owns this state."
+      "description": "Ids of the selected options, when the app controls them."
     },
     "defaultSelectedKeys": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes.",
+      "description": "Ids selected at first, when uncontrolled.",
       "default": []
     },
     "inputValue": {
       "type": "string",
-      "description": "Controlled input Value for the multi combo box; provide it when the application owns this state."
+      "description": "Search text, when the app controls it."
     },
     "loadOptions": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -229,7 +229,7 @@ Usage fragment · Supply the application values shown below.
     },
     "isLoading": {
       "type": "boolean",
-      "description": "Show the multi combo box loading state; set it while data is being fetched.",
+      "description": "Shows the loading state.",
       "default": false
     },
     "loadError": {
@@ -238,11 +238,12 @@ Usage fragment · Supply the application values shown below.
     },
     "createLabel": {
       "type": "string",
-      "description": "Text for the create control in the multi combo box; customize it for the surrounding action."
+      "description": "Text of the create action, before what was typed.",
+      "default": "Create"
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected multi combo box input."
+      "description": "Hint shown while the field is empty."
     },
     "size": {
       "type": "string",
@@ -277,7 +278,8 @@ Usage fragment · Supply the application values shown below.
     },
     "emptyState": {
       "type": "string",
-      "description": "Content shown by multi combo box when there are no results; provide it to explain the next step."
+      "description": "Text without results.",
+      "default": "No results"
     },
     "id": {
       "type": "string"

@@ -35,15 +35,15 @@ unknown, and use Spinner for indeterminate work. Invalid or overflowing values t
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  | Accessible name for the meter; provide it when the control needs a clear label. |
-| `value` (required) | `number` |  | Controlled value displayed by the meter; provide it when the application owns the current value. |
+| `label` (required) | `string` |  | Visible label and accessible name. |
+| `value` (required) | `number` |  | The measured amount. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `details` | `ReactNode` |  | Secondary details displayed by meter; provide them when the main text needs more context. |
+| `details` | `ReactNode` |  | Secondary line below the track. |
 | `markers` | `readonly MeterMark[]` |  | Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique. |
 | `max` | `number` | `100` | Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to the largest of target, value, segment total and markers, so progress past the target never throws. An explicit max still throws on overflow. |
 | `projectedLabel` | `string` | `"projected"` | Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs. |
 | `remainderLabel` | `string` | `"Not started"` | Name of the unfilled part; "Remaining" when `target` is set. |
-| `segments` | `readonly MeterSegment[]` |  | Segments rendered by the meter; provide them when configuring its content. |
+| `segments` | `readonly MeterSegment[]` |  | Parts of the bar, each with its own label and tone. |
 | `showHeader` | `boolean` | `true` | Show the label and summary above the track. |
 | `showLegend` | `boolean` | `true` | Show a neutral-text legend with token swatches. |
 | `showMarkLabels` | `boolean` | `false` | Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend. A label that would overlap another at the current width is hidden (target first, then scale order); its tick stays, and every mark is still named in the tooltip, the legend (when shown) and accessible text. |
@@ -51,7 +51,7 @@ unknown, and use Spinner for indeterminate work. Invalid or overflowing values t
 | `size` | `"sm" \| "md"` | `"md"` | Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall. |
 | `target` | `MeterMark` |  | Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%. |
 | `tooltip` | `boolean` | `true` | Hover, keyboard and tap breakdown. |
-| `trailing` | `ReactNode` |  | Content placed after the main label in meter; use it for metadata or a secondary control. |
+| `trailing` | `ReactNode` |  | Content at the end of the line below the track. |
 | `valueFormat` | `((value: number) => string)` | `KitProvider locale number format, up to 6 fraction digits` | Formats every number in the tooltip, legend and accessible text. |
 | `valueOfLabel` | `((value: string, total: string) => string)` | `` (value, total) => `${value} of ${total}` `` | Joins an amount and the total it is measured against, both already formatted. Pass a translation for non-English UIs. |
 | `valueText` | `string` |  | Summary shared by the visible header and assistive technology. |
@@ -190,11 +190,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for the meter; provide it when the control needs a clear label."
+      "description": "Visible label and accessible name."
     },
     "value": {
       "type": "number",
-      "description": "Controlled value displayed by the meter; provide it when the application owns the current value."
+      "description": "The measured amount."
     },
     "max": {
       "type": "number",
@@ -327,7 +327,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Segments rendered by the meter; provide them when configuring its content."
+      "description": "Parts of the bar, each with its own label and tone."
     },
     "showLegend": {
       "type": "boolean",
@@ -336,11 +336,11 @@ Usage fragment · Supply the application values shown below.
     },
     "details": {
       "x-kit": "node",
-      "description": "Secondary details displayed by meter; provide them when the main text needs more context."
+      "description": "Secondary line below the track."
     },
     "trailing": {
       "x-kit": "node",
-      "description": "Content placed after the main label in meter; use it for metadata or a secondary control."
+      "description": "Content at the end of the line below the track."
     },
     "size": {
       "type": "string",

@@ -5,7 +5,7 @@ import { cn } from "../../lib/cn";
 import { PageGutterProvider, usePageGutter } from "./page-gutter";
 
 export interface PageProps extends ComponentProps<"div"> {
-  /** Content rendered inside the page; provide it when composing its body or slots. */
+  /** The page's header and content. */
   children: ReactNode;
   /**
    * `full` (default): use all available width inside the shell gutter.
@@ -76,7 +76,7 @@ export function Page({ children, width = "full", bleed = false, fill = false, cl
  * wrapper. Kanban boards break out on their own; use PageInset inside for a readable pane.
  */
 export function PageEdge({ children, className }: {
-  /** Content rendered inside the page edge; provide it when composing its body or slots. */
+  /** Content that runs to the page's edges. */
   children: ReactNode; className?: string }) {
   const breakout = usePageGutter()?.edge ?? false;
   return (
@@ -93,7 +93,7 @@ export function PageEdge({ children, className }: {
  * Never use it as a direct child of a Page — the page already has the padding.
  */
 export function PageInset({ children, className }: {
-  /** Content rendered inside the page inset; provide it when composing its body or slots. */
+  /** Content inside the page's side padding. */
   children: ReactNode; className?: string }) {
   return <div data-slot="page-inset" className={cn("min-w-0 px-4 md:px-6", className)}><PageGutterProvider available inset>{children}</PageGutterProvider></div>;
 }
@@ -104,7 +104,7 @@ export function PageInset({ children, className }: {
  * their own outer padding or scroll container.
  */
 export function PageContent({ children, className }: {
-  /** Content rendered inside the page content; provide it when composing its body or slots. */
+  /** The route's `Page`. */
   children: ReactNode; className?: string }) {
   return (
     <div
@@ -139,7 +139,7 @@ const VALUE_TONE = {
  * count badge next to the title) and not for KPIs that need a card.
  */
 export function PageSummary({ items, className }: {
-  /** Items rendered by the page summary; provide them when configuring its content. */
+  /** The facts, in the order they are shown. */
   items: PageSummaryItem[]; className?: string }) {
   if (items.length === 0) return null;
   return (

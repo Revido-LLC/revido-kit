@@ -91,17 +91,17 @@ export interface EditorHandle {
 }
 /** Channel-aware rich text; variants choose the surface and profile chooses its vocabulary. */
 export interface EditorProps {
-  /** Controlled RichDoc content; provide it when the application owns document state. */
+  /** The document, when the app controls it. */
   value?: RichDoc;
-  /** Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied. */
+  /** Starting text as Markdown, when uncontrolled. */
   defaultMarkdown?: string;
-  /** Receive both RichDoc JSON and Markdown after edits; use it to persist editor content. */
+  /** Called after each edit with the document as JSON and as Markdown; save it here. */
   onChange?: (value: { json: RichDoc; markdown: string }) => void;
   /** Visual treatment for the editor; choose the variant that matches its context and emphasis. */
   variant?: "inline" | "document" | "composer";
-  /** Prevent editing the editor while keeping its content visible; use it for view-only contexts. */
+  /** The content can be read, not edited. */
   readOnly?: boolean;
-  /** Hint shown before a value is entered; use it to suggest the expected editor input. */
+  /** Hint shown while the editor is empty. */
   placeholder?: string;
   /** Create-only template headings: protect their text and show a guidance line under each. Read at mount. */
   templateHeadings?: readonly TemplateHeading[] | null;
@@ -116,7 +116,7 @@ export interface EditorProps {
   menuAnchorRef?: RefObject<HTMLElement | null>;
   /** Keep the built-in formatting / menu in editors that use it. @default true */
   slashCommands?: boolean;
-  /** Comment ranges and selection callbacks; provide them when the document supports anchored discussion. */
+  /** Comment ranges, with callbacks for selected text and a pressed range. */
   commentAnchors?: {
     anchors: { id: string; from: number; to: number }[];
     onCommentSelection?: (anchor: {
@@ -126,13 +126,13 @@ export interface EditorProps {
     }) => void;
     onAnchorClick?: (id: string) => void;
   };
-  /** Upload inserted images and return their URL; provide it when image insertion is enabled. */
+  /** Uploads an inserted image and returns its URL. */
   onUploadImage?: MediaUploader;
-  /** Upload inserted videos and return their URL; provide it when video insertion is enabled. */
+  /** Uploads an inserted video and returns its URL. */
   onUploadVideo?: MediaUploader;
   /** Overrides the provider's display resolver without changing saved media identities. */
   resolveMediaSrc?: MediaSrcResolver;
-  /** Additional app-specific slash commands; provide them to extend the editor command menu. */
+  /** The app's own slash commands, added to the Kit's. */
   extraSlashCommands?: SlashCommand[];
   /** Keyboard submission receives the original key event, including shiftKey. */
   onSubmit?: (event: KeyboardEvent) => void;
@@ -158,7 +158,7 @@ export interface EditorProps {
   submitOnModEnter?: boolean;
   /** Opt into the mounted agent bridge for this app-authorized record field. */
   agent?: EditorAgentConfig;
-  /** Accessible name for the editor; provide it when the control needs a clear label. */
+  /** Accessible name of the editor. */
   "aria-label": string;
   className?: string;
 }

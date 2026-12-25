@@ -70,9 +70,9 @@ function previousDayKey(key: string) {
 
 /** Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list. */
 export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", timeUnavailableLabel: timeUnavailableLabelMessageOverride }: {
-  /** Timeline event rendered by timeline item; provide it when showing activity history. */
+  /** The event to show. */
   event: TimelineEvent;
-  /** Element type rendered by timeline item; choose it when semantic HTML needs a different tag. */
+  /** HTML element: `div` outside a list. @default "li" */
   as?: "li" | "div";
   /** Reference time used by timeline item for relative labels; provide it for deterministic rendering or tests. */
   now?: Date;
@@ -112,11 +112,11 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
 
 /** A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream. */
 export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": labelMessageOverride, earlierLabel: earlierLabelMessageOverride, showMoreLabel: showMoreLabelMessageOverride, showLessLabel: showLessLabelMessageOverride, timeUnavailableLabel, className }: {
-  /** Items rendered by the timeline; provide them when configuring its content. */
+  /** The events, in the order they are shown. */
   items: readonly TimelineEvent[];
   /** Reference time used by timeline for relative labels; provide it for deterministic rendering or tests. */
   now?: Date;
-  /** Maximum events shown by timeline; set it when older activity should be collapsed. */
+  /** Events shown before "Show more". @default 5 */
   limit?: number;
   /** Row spacing for the timeline; use compact in dense lists and default or comfortable where space allows. */
   density?: "default" | "compact";
@@ -124,7 +124,7 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   timeZone?: string;
   /** "relative" ("3 hours ago"), "time" (time of day; the day heading already carries the date, for histories reviewed after the fact) or "dateTime" (date and time of day on each item, for logs where an item is read on its own). @default "relative" */
   timeFormat?: "relative" | "time" | "dateTime";
-  /** Accessible name for the timeline; provide it when the control needs a clear label. */
+  /** Accessible name of the list. */
   "aria-label"?: string;
   /** Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Earlier" */
   earlierLabel?: string;

@@ -33,7 +33,7 @@ interface PropertySelectBaseProps {
   /** Offer a neutral None choice. Clearing returns null (single) or [] (multiple). @default false */
   allowNone?: boolean;
   /** @default "None" */
-  /** Text for the none control in the property select; customize it for the surrounding action. */
+  /** Text of the empty choice. @default "None" */
   noneLabel?: string;
   /** Empty text when allowNone is off. @default "Select…" */
   placeholder?: string;

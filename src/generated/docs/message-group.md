@@ -29,7 +29,7 @@ after a user turn or model notice. Do not wrap a user message in it.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the message group; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode` |  | The `Message`s of the group. |
 | `copyLabel` | `string` | `"Copy answer"` | Use "Copy" for a single-message group. |
 | `copyText` | `string \| (() => string)` |  | Markdown for the whole group, in reading order; record labels are resolved by the application. |
 | `copyTexts` | `readonly (string \| (() => string))[]` |  | Text of each message in reading order, already resolved to the application's record labels. Cards and work steps can be omitted. |
@@ -95,7 +95,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the message group; provide it when composing its body or slots."
+      "description": "The `Message`s of the group."
     },
     "copyText": {
       "anyOf": [

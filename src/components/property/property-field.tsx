@@ -14,9 +14,9 @@ export const PropertyGridContext = createContext(false);
 export const PropertyControlContext = createContext<string | undefined>(undefined);
 
 export interface PropertyGridProps {
-  /** Column layout of property grid; choose it according to the available width and field count. */
+  /** One or two columns; a drawer rail always has one. @default 1 */
   columns?: 1 | 2;
-  /** Content rendered inside the property grid; provide it when composing its body or slots. */
+  /** The `PropertyField`s. */
   children: ReactNode;
   className?: string;
 }
@@ -33,11 +33,11 @@ export function PropertyGrid({ columns = 1, children, className }: PropertyGridP
 }
 
 export interface PropertyFieldProps {
-  /** Accessible name for the property field; provide it when the control needs a clear label. */
+  /** Visible label, linked to the control. */
   label: string;
   /** Decorative property icon beside the label; value visuals belong to the child control. */
   icon?: ReactNode;
-  /** Content rendered inside the property field; provide it when composing its body or slots. */
+  /** The property's control or value. */
   children: ReactNode;
   /** Span both columns in a form grid; rail placement always keeps a single row column. */
   span?: 1 | 2;
@@ -45,7 +45,7 @@ export interface PropertyFieldProps {
   layout?: "stacked" | "row";
   /** Explicit id for a control outside the property family. */
   htmlFor?: string;
-  /** Content beside the field label in property field; use it for a required marker or hint. */
+  /** Required marker or hint after the label. */
   labelAdornment?: ReactNode;
   /** Mark an app-supplied date, credential or inline action as empty. The Kit applies the rail placeholder tone. */
   isEmpty?: boolean;

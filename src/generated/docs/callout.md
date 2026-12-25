@@ -35,20 +35,20 @@ when an explicit decision must interrupt the flow.
 | `actions` | `ReactNode` |  | Kit Buttons, ordered secondary first and primary last. |
 | `collapseLabel` | `string` | `"Hide details"` | Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs. |
 | `collapsible` | `boolean` |  | Collapse long supporting content into a single header. |
-| `defaultExpanded` | `boolean` |  | Initial uncontrolled expanded for the callout; use it when the application does not control subsequent changes. |
+| `defaultExpanded` | `boolean` |  | Starts expanded, when uncontrolled. |
 | `density` | `"default" \| "compact"` |  | Row spacing for the callout; use compact in dense lists and default or comfortable where space allows. |
-| `description` | `ReactNode` |  | Supporting description below the callout title; provide it when the title needs context. |
+| `description` | `ReactNode` |  | Text below the title. |
 | `dismissLabel` | `string` | `"Dismiss message"` | Accessible name of the dismiss button. Pass a translation for non-English UIs. |
 | `expandLabel` | `string` | `"Show details"` | Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs. |
 | `icon` | `LucideIcon` |  | Override the tone's glyph, or pass null for a quiet message. |
-| `isExpanded` | `boolean` |  | Controlled expanded for the callout; provide it when the application owns this state. |
+| `isExpanded` | `boolean` |  | Expanded state, when the app controls it. |
 | `layout` | `CalloutLayout` | `"stack"` | `stack` (default): the title takes the free width and the details sit below the whole header. `banner`: one centred row for page-level notices: icon, title and summary together at the start, actions and the details/dismiss buttons grouped at the end, details aligned with the title. |
-| `onDismiss` | `(() => void)` |  | Handle dismiss from the callout; provide it when the application needs to respond to that interaction. |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the callout; use it to synchronize controlled state. |
+| `onDismiss` | `(() => void)` |  | Shows a close button; called when it is pressed. |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when it expands or collapses. |
 | `persistenceKey` | `string` |  | Viewer-scoped key supplied by the app; storage denial never blocks disclosure. |
 | `summary` | `ReactNode \| ((state: { isExpanded: boolean; setExpanded: (expanded: boolean) => void; }) => ReactNode)` |  | Header content beside the title: progress, compact chips, or other concise context. |
-| `title` | `ReactNode` |  | Visible title of the callout; provide it when the item needs a named heading. |
-| `tone` | `CalloutTone` |  | Semantic colour treatment for the callout; choose it to convey status or action intent. |
+| `title` | `ReactNode` |  | Heading of the callout. |
+| `tone` | `CalloutTone` |  | Colour and icon by meaning. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -214,7 +214,7 @@ Usage fragment · Supply the application values shown below.
         "warning",
         "danger"
       ],
-      "description": "Semantic colour treatment for the callout; choose it to convey status or action intent."
+      "description": "Colour and icon by meaning."
     },
     "icon": {
       "anyOf": [
@@ -229,11 +229,11 @@ Usage fragment · Supply the application values shown below.
     },
     "title": {
       "x-kit": "node",
-      "description": "Visible title of the callout; provide it when the item needs a named heading."
+      "description": "Heading of the callout."
     },
     "description": {
       "x-kit": "node",
-      "description": "Supporting description below the callout title; provide it when the title needs context."
+      "description": "Text below the title."
     },
     "actions": {
       "x-kit": "node",
@@ -260,11 +260,11 @@ Usage fragment · Supply the application values shown below.
     },
     "defaultExpanded": {
       "type": "boolean",
-      "description": "Initial uncontrolled expanded for the callout; use it when the application does not control subsequent changes."
+      "description": "Starts expanded, when uncontrolled."
     },
     "isExpanded": {
       "type": "boolean",
-      "description": "Controlled expanded for the callout; provide it when the application owns this state."
+      "description": "Expanded state, when the app controls it."
     },
     "persistenceKey": {
       "type": "string",

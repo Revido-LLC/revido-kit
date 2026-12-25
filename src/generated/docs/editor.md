@@ -54,24 +54,24 @@ extra slash commands and errors remain app owned. See `@revido/kit/docs/localiza
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-label` (required) | `string` |  | Accessible name for the editor; provide it when the control needs a clear label. |
+| `aria-label` (required) | `string` |  | Accessible name of the editor. |
 | `agent` | `EditorAgentConfig` |  | Opt into the mounted agent bridge for this app-authorized record field. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges and selection callbacks; provide them when the document supports anchored discussion. |
-| `defaultMarkdown` | `string` |  | Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied. |
-| `extraSlashCommands` | `SlashCommand[]` |  | Additional app-specific slash commands; provide them to extend the editor command menu. |
+| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges, with callbacks for selected text and a pressed range. |
+| `defaultMarkdown` | `string` |  | Starting text as Markdown, when uncontrolled. |
+| `extraSlashCommands` | `SlashCommand[]` |  | The app's own slash commands, added to the Kit's. |
 | `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
 | `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
 | `menuAnchorRef` | `RefObject<HTMLElement>` |  | Composer shell used as the top edge when a suggestion menu opens above it. |
 | `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable. |
-| `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  | Receive both RichDoc JSON and Markdown after edits; use it to persist editor content. |
+| `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  | Called after each edit with the document as JSON and as Markdown; save it here. |
 | `onPaste` | `((event: ClipboardEvent) => boolean \| void)` |  | Return true or preventDefault to handle paste; otherwise the profile policy runs. |
 | `onSubmit` | `((event: KeyboardEvent) => void)` |  | Keyboard submission receives the original key event, including shiftKey. |
-| `onUploadImage` | `MediaUploader` |  | Upload inserted images and return their URL; provide it when image insertion is enabled. |
-| `onUploadVideo` | `MediaUploader` |  | Upload inserted videos and return their URL; provide it when video insertion is enabled. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected editor input. |
+| `onUploadImage` | `MediaUploader` |  | Uploads an inserted image and returns its URL. |
+| `onUploadVideo` | `MediaUploader` |  | Uploads an inserted video and returns its URL. |
+| `placeholder` | `string` |  | Hint shown while the editor is empty. |
 | `profile` | `EditorProfileInput` |  | Built-in channel or custom allowlists. Omit for the complete editor vocabulary. |
-| `readOnly` | `boolean` |  | Prevent editing the editor while keeping its content visible; use it for view-only contexts. |
+| `readOnly` | `boolean` |  | The content can be read, not edited. |
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Overrides the provider's display resolver without changing saved media identities. |
 | `slashCommands` | `boolean` | `true` | Keep the built-in formatting / menu in editors that use it. |
 | `sources` | `ReferenceSource<unknown>[]` |  | Extends EditorProvider sources, overriding an existing source with the same id. |
@@ -82,7 +82,7 @@ extra slash commands and errors remain app owned. See `@revido/kit/docs/localiza
 | `textboxClassName` | `string` |  | Applied to the contenteditable textbox; className continues to style the surface. |
 | `toolbar` | `boolean` |  | Show a fixed, keyboard-accessible formatting toolbar. Default false. |
 | `triggerMenus` | `Record<string, ReferenceTriggerMenu>` |  | Menu copy and optional type filters, keyed by trigger character. |
-| `value` | `RichDoc` |  | Controlled RichDoc content; provide it when the application owns document state. |
+| `value` | `RichDoc` |  | The document, when the app controls it. |
 | `variant` | `"inline" \| "document" \| "composer"` |  | Visual treatment for the editor; choose the variant that matches its context and emphasis. |
 
 ## Examples
@@ -512,7 +512,7 @@ import { EditorReadOnly } from "@revido/kit/editor";
     },
     "defaultMarkdown": {
       "type": "string",
-      "description": "Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied."
+      "description": "Starting text as Markdown, when uncontrolled."
     },
     "variant": {
       "type": "string",
@@ -525,11 +525,11 @@ import { EditorReadOnly } from "@revido/kit/editor";
     },
     "readOnly": {
       "type": "boolean",
-      "description": "Prevent editing the editor while keeping its content visible; use it for view-only contexts."
+      "description": "The content can be read, not edited."
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected editor input."
+      "description": "Hint shown while the editor is empty."
     },
     "templateHeadings": {
       "anyOf": [
@@ -747,7 +747,7 @@ import { EditorReadOnly } from "@revido/kit/editor";
         "anchors"
       ],
       "additionalProperties": false,
-      "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
+      "description": "Comment ranges, with callbacks for selected text and a pressed range."
     },
     "resolveMediaSrc": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -801,7 +801,7 @@ import { EditorReadOnly } from "@revido/kit/editor";
         ],
         "additionalProperties": false
       },
-      "description": "Additional app-specific slash commands; provide them to extend the editor command menu."
+      "description": "The app's own slash commands, added to the Kit's."
     },
     "submitShortcut": {
       "type": "string",

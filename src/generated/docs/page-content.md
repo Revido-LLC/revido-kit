@@ -28,7 +28,7 @@ their own outer padding or scroll container.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the page content; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode` |  | The route's `Page`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 See [Page](https://kit.revido.co/components/page.md) for the complete composition.
@@ -94,7 +94,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the page content; provide it when composing its body or slots."
+      "description": "The route's `Page`."
     },
     "className": {
       "type": "string",

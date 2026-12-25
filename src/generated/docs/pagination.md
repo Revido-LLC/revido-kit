@@ -38,8 +38,8 @@ Buttons and the size Select support Tab, Enter / Space and arrow keys.
 | `compact` | `boolean` | `false` | Always use ‹ page / count ›; otherwise compact at narrow container widths. |
 | `defaultPage` | `number` | `1` | Initial page when uncontrolled. |
 | `itemLabel` | `string` | `"rows"` | Plural noun used in the range summary. |
-| `onClearSelection` | `(() => void)` |  | Handle clear Selection from the pagination; provide it when the application needs to respond to that interaction. |
-| `onPageChange` | `((page: number) => void)` |  | Handle page Change from the pagination; provide it when the application needs to respond to that interaction. |
+| `onClearSelection` | `(() => void)` |  | Shows "Clear" beside the selection count; called when it is pressed. |
+| `onPageChange` | `((page: number) => void)` |  | Called with the new page number. |
 | `onPageSizeChange` | `((pageSize: number) => void)` |  | Called before onPageChange(1) when the size changes. |
 | `onPaginationChange` | `((pagination: { page: number; pageSize: number; }) => void)` |  | Atomic page/size update for URL state. Use instead of separate callbacks. |
 | `page` | `number` |  | Current page, starting at one (controlled). |

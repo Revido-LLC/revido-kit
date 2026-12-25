@@ -521,11 +521,11 @@ function FilterChip({
 /* ------------------------------------------------------------------------- */
 
 export interface FilterControlProps {
-  /** Fields rendered by the filter bar; provide them when configuring its content. */
+  /** The fields people can filter by. */
   fields: readonly FilterField[];
   /** Active filters (controlled). Keep it in the URL so views are shareable. */
   value: FilterValue;
-  /** Receive changes from the filter bar; use it to update controlled application state. */
+  /** Called with the new filters. */
   onChange: (next: FilterValue) => void;
   /** Disable every trigger, chip and open picker while a query/mutation is pending. */
   isDisabled?: boolean;
@@ -546,7 +546,7 @@ export function FilterButton({
   size = "sm",
   className,
 }: FilterControlProps & {
-  /** Accessible name for the filter button; provide it when the control needs a clear label. */
+  /** Text of the button. @default "Filter" */
   label?: string;
   /** Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it. */
   size?: ButtonProps["size"] }) {

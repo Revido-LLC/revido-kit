@@ -1,13 +1,13 @@
 # CommandGroup
 
-> A titled group of items (`heading` renders small uppercase).
+> A titled group of items (`heading` renders as a small label).
 
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandGroup } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/command-group
 
-A titled group of items (`heading` renders small uppercase).
+A titled group of items (`heading` renders as a small label).
 
 ## When to use
 

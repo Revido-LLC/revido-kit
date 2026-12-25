@@ -858,7 +858,7 @@ export const manifest: KitManifest = {
           "isConfirmDisabled": {"type":"boolean","description":"Block confirmation for validation/stale previews while Cancel and body controls remain usable.","default":false},
           "closeOnConfirm": {"type":"boolean","description":"Close after onConfirm resolves. Set false when the app closes only after a successful save.","default":true},
           "isOpen": {"type":"boolean","description":"Controlled open state (only when not inside a `DialogTrigger`)."},
-          "defaultOpen": {"type":"boolean","description":"Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes."},
+          "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -1879,8 +1879,8 @@ export const manifest: KitManifest = {
             "description": "Size for every Avatar in the group (an Avatar's own `size` wins). Default `md`.",
             "default": "md"
           },
-          "shape": {"type":"string","enum":["person","company"],"description":"Avatar outline shape in avatar group; choose it to match the identity treatment."},
-          "children": {"x-kit":"node","description":"Content rendered inside the avatar group; provide it when composing its body or slots."},
+          "shape": {"type":"string","enum":["person","company"],"description":"`person` for circles, `company` for rounded squares."},
+          "children": {"x-kit":"node","description":"The `Avatar`s."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -2165,7 +2165,7 @@ export const manifest: KitManifest = {
               "required": ["label"],
               "additionalProperties": false
             },
-            "description": "Items rendered by the breadcrumbs; provide them when configuring its content."
+            "description": "The trail, from the top level to the current page."
           },
           "maxItems": {
             "type": "number",
@@ -2243,7 +2243,7 @@ export const manifest: KitManifest = {
               "required": ["id","label","value"],
               "additionalProperties": false
             },
-            "description": "Lines rendered by the breakdown; provide them when configuring its content."
+            "description": "The lines, in the order they are shown."
           },
           "result": {
             "type": "object",
@@ -2779,14 +2779,10 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "tone": {
-            "type": "string",
-            "enum": ["neutral","info","success","warning","danger"],
-            "description": "Semantic colour treatment for the callout; choose it to convey status or action intent."
-          },
+          "tone": {"type":"string","enum":["neutral","info","success","warning","danger"],"description":"Colour and icon by meaning."},
           "icon": {"anyOf":[{"$ref":"#/definitions/shared1"},{"type":"null"}],"description":"Override the tone's glyph, or pass null for a quiet message."},
-          "title": {"x-kit":"node","description":"Visible title of the callout; provide it when the item needs a named heading."},
-          "description": {"x-kit":"node","description":"Supporting description below the callout title; provide it when the title needs context."},
+          "title": {"x-kit":"node","description":"Heading of the callout."},
+          "description": {"x-kit":"node","description":"Text below the title."},
           "actions": {"x-kit":"node","description":"Kit Buttons, ordered secondary first and primary last."},
           "dismissLabel": {"type":"string","description":"Accessible name of the dismiss button. Pass a translation for non-English UIs.","default":"Dismiss message"},
           "collapsible": {"type":"boolean","description":"Collapse long supporting content into a single header."},
@@ -2800,8 +2796,8 @@ export const manifest: KitManifest = {
             "description": "Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs.",
             "default": "Hide details"
           },
-          "defaultExpanded": {"type":"boolean","description":"Initial uncontrolled expanded for the callout; use it when the application does not control subsequent changes."},
-          "isExpanded": {"type":"boolean","description":"Controlled expanded for the callout; provide it when the application owns this state."},
+          "defaultExpanded": {"type":"boolean","description":"Starts expanded, when uncontrolled."},
+          "isExpanded": {"type":"boolean","description":"Expanded state, when the app controls it."},
           "persistenceKey": {"type":"string","description":"Viewer-scoped key supplied by the app; storage denial never blocks disclosure."},
           "summary": {
             "anyOf": [{"x-kit":"node"},{"$ref":"#/definitions/shared1"}],
@@ -2834,11 +2830,7 @@ export const manifest: KitManifest = {
       "slots": ["title","description","actions","summary","children"],
       "events": [{"name":"onDismiss","payload":{"type":"object","properties":{},"additionalProperties":false}},{"name":"onExpandedChange","payload":{"type":"boolean"}}],
       "actions": [],
-      "state": {
-        "type": "object",
-        "properties": {"isExpanded":{"type":"boolean","description":"Controlled expanded for the callout; provide it when the application owns this state."}},
-        "additionalProperties": false
-      },
+      "state": {"type":"object","properties":{"isExpanded":{"type":"boolean","description":"Expanded state, when the app controls it."}},"additionalProperties":false},
       "candidates": [
         {
           "id": "callout/tones",
@@ -4709,7 +4701,7 @@ export const manifest: KitManifest = {
               "required": ["id","label","state"],
               "additionalProperties": false
             },
-            "description": "Items rendered by the checklist; provide them when configuring its content."
+            "description": "The requirements and their state."
           },
           "variant": {
             "type": "string",
@@ -4722,7 +4714,7 @@ export const manifest: KitManifest = {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
             "description": "Render progress alongside the group title. Containers can also use getChecklistSummary."
           },
-          "maxVisible": {"type":"number","description":"Maximum requirement items shown before expansion in checklist; set it for a compact summary.","default":3},
+          "maxVisible": {"type":"number","description":"Missing items shown as chips before \"+N\".","default":3},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -4785,8 +4777,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "done": {"type":"number","description":"Number of required items already complete; use it to show progress toward readiness."},
-          "total": {"type":"number","description":"Total required items; use it with done to show the completion ratio."}
+          "done": {"type":"number","description":"Number of required items that are complete."},
+          "total": {"type":"number","description":"Number of required items."}
         },
         "additionalProperties": false,
         "required": ["done","total"]
@@ -4822,8 +4814,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "number": {"type":"number","description":"Citation index displayed by citation marker; provide it to match the source list."},
-          "title": {"type":"string","description":"Visible title of the citation marker; provide it when the item needs a named heading."},
+          "number": {"type":"number","description":"Number of the source in the source list."},
+          "title": {"type":"string","description":"Title of the source."},
           "passage": {"type":"string","description":"Quoted source passage in citation marker; provide it so readers can inspect the citation."},
           "locator": {"type":"string","description":"Optional source location included in the accessible name."},
           "className": {
@@ -5019,19 +5011,16 @@ export const manifest: KitManifest = {
                       "items": {
                         "type": "object",
                         "properties": {
-                          "id": {
-                            "type": "string",
-                            "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
-                          },
+                          "id": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
                           "label": {"$ref":"#/definitions/shared2"},
                           "description": {"$ref":"#/definitions/shared3"},
                           "meta": {"$ref":"#/definitions/shared4"},
                           "leading": {"$ref":"#/definitions/shared5"},
                           "shortcut": {"$ref":"#/definitions/shared15"},
-                          "isDisabled": {"$ref":"#/definitions/shared16"},
-                          "disabledReason": {"$ref":"#/definitions/shared17"},
-                          "tone": {"$ref":"#/definitions/shared18"},
-                          "keywords": {"$ref":"#/definitions/shared19"}
+                          "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+                          "disabledReason": {"$ref":"#/definitions/shared16"},
+                          "tone": {"$ref":"#/definitions/shared17"},
+                          "keywords": {"$ref":"#/definitions/shared18"}
                         },
                         "required": ["id","label"],
                         "additionalProperties": false
@@ -5055,7 +5044,7 @@ export const manifest: KitManifest = {
           "defaultSelectedKey": {"anyOf":[{"type":"string"},{"type":"number"},{"type":"null"}],"description":"The initially selected option id (uncontrolled)."},
           "isLoading": {"type":"boolean","description":"Shows a spinner in the input while async results load.","default":false},
           "emptyState": {"x-kit":"node","description":"Shown in the popover when nothing matches.","default":"No results"},
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected combo box input."},
+          "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
           "size": {"type":"string","enum":["sm","md","lg","compact"],"description":"`md` 32px (default) or `compact` 28px.","default":"md"},
           "variant": {
             "type": "string",
@@ -5086,8 +5075,8 @@ export const manifest: KitManifest = {
         "x-kit-aria": true,
         "required": ["items"],
         "definitions": {
-          "shared2": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-          "shared3": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
+          "shared2": {"type":"string","description":"Visible text of the option, and its accessible name."},
+          "shared3": {"type":"string","description":"Supporting line, for a label that needs context."},
           "shared4": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
           "shared7": {
             "type": "string",
@@ -5169,13 +5158,12 @@ export const manifest: KitManifest = {
               {"$ref":"#/definitions/shared13"},
               {"$ref":"#/definitions/shared14"}
             ],
-            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the label."
           },
-          "shared15": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-          "shared16": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-          "shared17": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-          "shared18": {"type":"string","enum":["default","danger"],"description":"Semantic colour treatment for the option; choose it to convey status or action intent."},
-          "shared19": {"type":"array","items":{"type":"string"},"description":"Extra search terms for option; provide them when users may search by synonyms."},
+          "shared15": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+          "shared16": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+          "shared17": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
+          "shared18": {"type":"array","items":{"type":"string"},"description":"Extra search terms, such as synonyms."},
           "shared1": {
             "type": "object",
             "properties": {
@@ -5184,10 +5172,10 @@ export const manifest: KitManifest = {
               "meta": {"$ref":"#/definitions/shared4"},
               "leading": {"$ref":"#/definitions/shared5"},
               "shortcut": {"$ref":"#/definitions/shared15"},
-              "isDisabled": {"$ref":"#/definitions/shared16"},
-              "disabledReason": {"$ref":"#/definitions/shared17"},
-              "tone": {"$ref":"#/definitions/shared18"},
-              "keywords": {"$ref":"#/definitions/shared19"},
+              "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+              "disabledReason": {"$ref":"#/definitions/shared16"},
+              "tone": {"$ref":"#/definitions/shared17"},
+              "keywords": {"$ref":"#/definitions/shared18"},
               "id": {"anyOf":[{"type":"string"},{"type":"number"}]}
             },
             "required": ["label","id"],
@@ -5446,9 +5434,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the command dialog; provide it when composing its body or slots."},
-          "isOpen": {"type":"boolean","description":"Controlled open for the command dialog; provide it when the application owns this state."},
-          "defaultOpen": {"type":"boolean","description":"Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes."},
+          "children": {"x-kit":"node","description":"The `Command` content: input, list and groups."},
+          "isOpen": {"type":"boolean","description":"Open state, when the app controls it."},
+          "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
           "label": {"type":"string","description":"Accessible name of the dialog and the search. Default \"Command palette\"."},
           "size": {
             "type": "string",
@@ -5477,10 +5465,7 @@ export const manifest: KitManifest = {
       "actions": [],
       "state": {
         "type": "object",
-        "properties": {
-          "value": {"type":"string"},
-          "isOpen": {"type":"boolean","description":"Controlled open for the command dialog; provide it when the application owns this state."}
-        },
+        "properties": {"value":{"type":"string"},"isOpen":{"type":"boolean","description":"Open state, when the app controls it."}},
         "additionalProperties": false
       },
       "candidates": [
@@ -5608,7 +5593,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "navigation",
       "import": "@revido/kit",
-      "description": "A titled group of items (`heading` renders small uppercase).",
+      "description": "A titled group of items (`heading` renders as a small label).",
       "whenToUse": ["Use CommandGroup in Command."],
       "whenNotToUse": ["Use Command for the full pattern."],
       "props": {
@@ -5801,7 +5786,7 @@ export const manifest: KitManifest = {
             "description": "Inside `CommandDialog`: close the palette after `onSelect` runs (default\ntrue, like every ⌘K palette). Pass `false` for an item that drills into\nmore choices.",
             "default": true
           },
-          "description": {"x-kit":"node","description":"Supporting description below the command item title; provide it when the title needs context."},
+          "description": {"x-kit":"node","description":"Supporting line below the text."},
           "leading": {
             "oneOf": [
               {
@@ -5887,21 +5872,13 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Content placed before the main label in command item; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the text."
           },
-          "disabledReason": {"type":"string","description":"Explain why the command item cannot be used; provide it when disabling an available-looking action."},
-          "tone": {
-            "type": "string",
-            "enum": ["default","danger"],
-            "description": "Semantic colour treatment for the command item; choose it to convey status or action intent."
-          },
-          "selectionMode": {
-            "type": "string",
-            "enum": ["none","single","multiple"],
-            "description": "Single or multiple selection treatment for command item; set it to match the owning picker."
-          },
-          "isSelected": {"type":"boolean","description":"Controlled selected for the command item; provide it when the application owns this state."},
-          "trailing": {"x-kit":"node","description":"Content placed after the main label in command item; use it for metadata or a secondary control."},
+          "disabledReason": {"type":"string","description":"Why the option cannot be chosen; shown below the text."},
+          "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
+          "selectionMode": {"type":"string","enum":["none","single","multiple"],"description":"Selection mark that matches the owning picker."},
+          "isSelected": {"type":"boolean","description":"Shows the option as selected."},
+          "trailing": {"x-kit":"node","description":"Metadata or a control after the text."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -5925,10 +5902,7 @@ export const manifest: KitManifest = {
       "actions": [],
       "state": {
         "type": "object",
-        "properties": {
-          "value": {"type":"string"},
-          "isSelected": {"type":"boolean","description":"Controlled selected for the command item; provide it when the application owns this state."}
-        },
+        "properties": {"value":{"type":"string"},"isSelected":{"type":"boolean","description":"Shows the option as selected."}},
         "additionalProperties": false
       },
       "candidates": [
@@ -6286,8 +6260,8 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
           },
-          "label": {"type":"string","description":"Accessible name for the command trigger; provide it when the control needs a clear label."},
-          "shortcut": {"type":"string","description":"Keyboard shortcut displayed by command trigger; set it when the same action also has a registered shortcut."},
+          "label": {"type":"string","description":"Visible text and accessible name."},
+          "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -6355,9 +6329,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "isInternal": {"type":"boolean","description":"Controls whether the comment visibility badge internal is shown or enabled; set it when that state applies."},
+          "isInternal": {"type":"boolean","description":"The comment is internal, not shared with the client."},
           "inherited": {"type":"boolean","description":"Replies inherit their internal parent's visibility and cannot change it.","default":false},
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the comment visibility badge; use it when the action is unavailable."}
+          "isDisabled": {"type":"boolean","description":"Turns the button off."}
         },
         "additionalProperties": false,
         "required": ["isInternal"]
@@ -7121,7 +7095,7 @@ export const manifest: KitManifest = {
           "controlClassName": {"type":"string","description":"Classes for the bordered control."},
           "isLoading": {"type":"boolean","description":"Shows a spinner in the input while async results load."},
           "emptyState": {"x-kit":"node","description":"Shown in the popover when nothing matches.","default":"No results"},
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected combo box input."},
+          "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
           "size": {"type":"string","enum":["sm","md","lg","compact"],"description":"`md` 32px (default) or `compact` 28px."},
           "variant": {
             "type": "string",
@@ -7385,12 +7359,12 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "hasPrevious": {"type":"boolean","description":"Controls whether the cursor pagination previous is shown or enabled; set it when that state applies."},
-          "hasNext": {"type":"boolean","description":"Controls whether the cursor pagination next is shown or enabled; set it when that state applies."},
+          "hasPrevious": {"type":"boolean","description":"There is an earlier page; turns the previous button on."},
+          "hasNext": {"type":"boolean","description":"There is a later page; turns the next button on."},
           "isPending": {"type":"boolean","description":"Disable navigation while the next result window is loading.","default":false},
           "summary": {"x-kit":"node","description":"App-owned window summary; no total or page count is inferred."},
-          "previousLabel": {"type":"string","description":"Text for the previous control in the cursor pagination; customize it for the surrounding action."},
-          "nextLabel": {"type":"string","description":"Text for the next control in the cursor pagination; customize it for the surrounding action."},
+          "previousLabel": {"type":"string","description":"Accessible name of the previous button.","default":"Previous results"},
+          "nextLabel": {"type":"string","description":"Accessible name of the next button.","default":"Next results"},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -7558,12 +7532,12 @@ export const manifest: KitManifest = {
                 }
               ]
             },
-            "description": "Column definitions, including cell rendering and editing; provide them when configuring the grid."
+            "description": "The columns: header, cell rendering and editing."
           },
-          "isReadOnly": {"type":"boolean","description":"Prevent editing the data grid while keeping its content visible; use it for view-only contexts.","default":false},
-          "readOnlyReason": {"$ref":"#/definitions/shared9"},
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the data grid; use it when the action is unavailable.","default":false},
-          "disabledReason": {"$ref":"#/definitions/shared9"},
+          "isReadOnly": {"type":"boolean","description":"Cells can be read, not edited.","default":false},
+          "readOnlyReason": {"type":"string","description":"With `isReadOnly`, why the cells cannot be edited."},
+          "isDisabled": {"type":"boolean","description":"Turns the grid off.","default":false},
+          "disabledReason": {"type":"string","description":"With `isDisabled`, why the grid cannot be used."},
           "columnVisibility": {"type":"object","properties":{},"additionalProperties":{"type":"boolean"},"description":"Omitted entries are visible. Controlled when provided."},
           "columnWidths": {
             "type": "object",
@@ -7578,8 +7552,8 @@ export const manifest: KitManifest = {
           "overscan": {"type":"number","description":"Extra mounted rows above and below the viewport.","default":5},
           "selectable": {"type":"boolean","description":"Enable row selection controls; use when the grid offers bulk actions.","default":false},
           "selectedRowIds": {"type":"array","items":{"type":"string"},"description":"Controlled selected row IDs; provide with onRowSelectionChange when the app owns selection."},
-          "loading": {"type":"boolean","description":"Show the data grid loading state; set it while data is being fetched.","default":false},
-          "emptyState": {"x-kit":"node","description":"Content shown when there are no rows; provide it to explain how to add or find data."},
+          "loading": {"type":"boolean","description":"Shows the loading state.","default":false},
+          "emptyState": {"x-kit":"node","description":"Shown without rows: say how to add or find data."},
           "showColumnControls": {"type":"boolean","description":"Include a column visibility toolbar.","default":true},
           "children": {"x-kit":"node"},
           "className": {
@@ -7635,8 +7609,7 @@ export const manifest: KitManifest = {
             },
             "required": ["id","header","kind","getValue","options"],
             "additionalProperties": false
-          },
-          "shared9": {"type":"string","description":"Explain why the data grid cannot be used; provide it when disabling an available-looking action."}
+          }
         }
       },
       "aria": true,
@@ -8179,7 +8152,7 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           },
-          "controlClassName": {"type":"string","description":"Placement classes for the control in date range picker; use them when the surrounding layout needs a width."},
+          "controlClassName": {"type":"string","description":"Placement classes for the control, such as a width."},
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
@@ -8395,7 +8368,7 @@ export const manifest: KitManifest = {
         "properties": {
           "children": {
             "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
-            "description": "Content rendered inside the dialog; provide it when composing its body or slots."
+            "description": "The dialog's parts: header, body and footer."
           },
           "size": {
             "type": "string",
@@ -8413,7 +8386,7 @@ export const manifest: KitManifest = {
           "isDismissable": {"type":"boolean","description":"Close when the backdrop is clicked. Default true.","default":true},
           "isKeyboardDismissDisabled": {"type":"boolean","description":"Disable closing with Escape."},
           "isOpen": {"type":"boolean","description":"Controlled open state (only when not inside a `DialogTrigger`)."},
-          "defaultOpen": {"type":"boolean","description":"Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes."},
+          "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
           "initialFocusRef": {
             "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
             "description": "Element to focus when the surface opens instead of the first tabbable element."
@@ -9009,8 +8982,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "title": {"x-kit":"node","description":"Visible title of the disclosure; provide it when the item needs a named heading."},
-          "count": {"type":"number","description":"Numeric total shown by disclosure; provide it when users need the size of the associated set."},
+          "title": {"x-kit":"node","description":"Heading of the section, also its toggle."},
+          "count": {"type":"number","description":"Item count after the title; at 0 the section starts closed."},
           "actions": {"x-kit":"node","description":"Independent header actions; pressing them never toggles the panel."},
           "headerActions": {"x-kit":"node","description":"Extra independent header controls, alongside the standard list add action."},
           "addAction": {
@@ -9026,7 +8999,7 @@ export const manifest: KitManifest = {
             "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
           },
           "defaultExpanded": {"type":"boolean","description":"Defaults to open without a count, otherwise count > 0. Explicit values always win."},
-          "isExpanded": {"type":"boolean","description":"Controlled expanded for the disclosure; provide it when the application owns this state."},
+          "isExpanded": {"type":"boolean","description":"Expanded state, when the app controls it."},
           "density": {"type":"string","enum":["default","compact"],"description":"Main sections use default; property rail groups use compact.","default":"default"},
           "inset": {
             "type": "string",
@@ -9043,7 +9016,7 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           },
-          "id": {"type":"string","description":"Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key."}
+          "id": {"type":"string","description":"Element id, to link to the section."}
         },
         "additionalProperties": false,
         "required": ["title","children"]
@@ -9060,11 +9033,7 @@ export const manifest: KitManifest = {
           "describe": "Expand or collapse this record section. Supply expanded for an explicit state, or omit it to toggle the current state."
         }
       ],
-      "state": {
-        "type": "object",
-        "properties": {"isExpanded":{"type":"boolean","description":"Controlled expanded for the disclosure; provide it when the application owns this state."}},
-        "additionalProperties": false
-      },
+      "state": {"type":"object","properties":{"isExpanded":{"type":"boolean","description":"Expanded state, when the app controls it."}},"additionalProperties":false},
       "candidates": [
         {
           "id": "disclosure/questions-for-the-client",
@@ -9157,7 +9126,7 @@ export const manifest: KitManifest = {
             },
             "required": ["properties"],
             "additionalProperties": false,
-            "description": "Controlled value displayed by the display options; provide it when the application owns the current value."
+            "description": "The current view settings."
           },
           "defaultValue": {
             "type": "object",
@@ -9174,7 +9143,7 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "The view's defaults: the button shows a dot when customised, and \"Reset\" returns here."
           },
-          "label": {"type":"string","description":"Accessible name for the display options; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Text of the trigger.","default":"Display"},
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
             "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar.",
@@ -9192,9 +9161,9 @@ export const manifest: KitManifest = {
             "type": "boolean",
             "description": "Orderings only: `false` when the choice already fixes the order (\"Manual\norder\", \"Priority\") — no direction button then. Default `true`."
           },
-          "shared3": {"type":"string","description":"Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."},
-          "shared4": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-          "shared5": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
+          "shared3": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
+          "shared4": {"type":"string","description":"Visible text of the option, and its accessible name."},
+          "shared5": {"type":"string","description":"Supporting line, for a label that needs context."},
           "shared6": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
           "shared9": {
             "type": "string",
@@ -9277,13 +9246,13 @@ export const manifest: KitManifest = {
               {"$ref":"#/definitions/shared15"},
               {"$ref":"#/definitions/shared16"}
             ],
-            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the label."
           },
-          "shared18": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-          "shared19": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-          "shared20": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-          "shared21": {"type":"string","enum":["default","danger"],"description":"Semantic colour treatment for the option; choose it to convey status or action intent."},
-          "shared22": {"type":"array","items":{"type":"string"},"description":"Extra search terms for option; provide them when users may search by synonyms."},
+          "shared18": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+          "shared19": {"type":"boolean","description":"The option cannot be chosen now."},
+          "shared20": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+          "shared21": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
+          "shared22": {"type":"array","items":{"type":"string"},"description":"Extra search terms, such as synonyms."},
           "shared1": {
             "type": "object",
             "properties": {
@@ -9363,7 +9332,7 @@ export const manifest: KitManifest = {
             },
             "required": ["properties"],
             "additionalProperties": false,
-            "description": "Controlled value displayed by the display options; provide it when the application owns the current value."
+            "description": "The current view settings."
           }
         },
         "additionalProperties": false
@@ -9493,16 +9462,16 @@ export const manifest: KitManifest = {
           },
           "maxRows": {"type":"number","description":"Maximum visible lines while a focused input grows; longer text scrolls. Input mode only.","default":1},
           "truncate": {"type":"boolean","description":"Show a one-line ellipsis while blurred; focus reveals the full editable value.","default":false},
-          "value": {"type":"string","description":"Controlled value displayed by the editable title; provide it when the application owns the current value."},
+          "value": {"type":"string","description":"The title."},
           "commitMode": {
             "type": "string",
             "enum": ["change","blur"],
             "description": "In click-to-edit, emit changes on Enter or blur instead of on each keystroke.",
             "default": "change"
           },
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected editable title input."},
-          "disabled": {"type":"boolean","description":"Disable interaction with the editable title; use it when the action is unavailable."},
-          "autoFocus": {"type":"boolean","description":"Focus editable title when it mounts; use it when editing should begin immediately."},
+          "placeholder": {"type":"string","description":"Hint shown while the title is empty."},
+          "disabled": {"type":"boolean","description":"Turns editing off."},
+          "autoFocus": {"type":"boolean","description":"Focuses the title when it appears."},
           "inputRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app.","description":"Optional external ref to the textarea."},
           "className": {
             "type": "string",
@@ -9522,11 +9491,7 @@ export const manifest: KitManifest = {
         {"name":"onKeyDown","payload":{"x-kit-unsupported":"KeyboardEvent<HTMLTextAreaElement> contains browser objects; bind the event in the app."}}
       ],
       "actions": [],
-      "state": {
-        "type": "object",
-        "properties": {"value":{"type":"string","description":"Controlled value displayed by the editable title; provide it when the application owns the current value."}},
-        "additionalProperties": false
-      },
+      "state": {"type":"object","properties":{"value":{"type":"string","description":"The title."}},"additionalProperties":false},
       "candidates": [
         {
           "id": "editable-title/record-drawer/rename-in-place",
@@ -9589,14 +9554,14 @@ export const manifest: KitManifest = {
             },
             "x-kit-codec": "richDoc"
           },
-          "defaultMarkdown": {"type":"string","description":"Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied."},
+          "defaultMarkdown": {"type":"string","description":"Starting text as Markdown, when uncontrolled."},
           "variant": {
             "type": "string",
             "enum": ["inline","document","composer"],
             "description": "Visual treatment for the editor; choose the variant that matches its context and emphasis."
           },
-          "readOnly": {"type":"boolean","description":"Prevent editing the editor while keeping its content visible; use it for view-only contexts."},
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected editor input."},
+          "readOnly": {"type":"boolean","description":"The content can be read, not edited."},
+          "placeholder": {"type":"string","description":"Hint shown while the editor is empty."},
           "templateHeadings": {
             "anyOf": [
               {
@@ -9709,7 +9674,7 @@ export const manifest: KitManifest = {
             },
             "required": ["anchors"],
             "additionalProperties": false,
-            "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
+            "description": "Comment ranges, with callbacks for selected text and a pressed range."
           },
           "resolveMediaSrc": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -9732,7 +9697,7 @@ export const manifest: KitManifest = {
               "required": ["id","label","run"],
               "additionalProperties": false
             },
-            "description": "Additional app-specific slash commands; provide them to extend the editor command menu."
+            "description": "The app's own slash commands, added to the Kit's."
           },
           "submitShortcut": {
             "type": "string",
@@ -11006,14 +10971,14 @@ export const manifest: KitManifest = {
             },
             "x-kit-codec": "richDoc"
           },
-          "defaultMarkdown": {"type":"string","description":"Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied."},
+          "defaultMarkdown": {"type":"string","description":"Starting text as Markdown, when uncontrolled."},
           "variant": {
             "type": "string",
             "enum": ["inline","document","composer"],
             "description": "Visual treatment for the editor; choose the variant that matches its context and emphasis."
           },
-          "readOnly": {"type":"boolean","description":"Prevent editing the editor while keeping its content visible; use it for view-only contexts."},
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected editor input."},
+          "readOnly": {"type":"boolean","description":"The content can be read, not edited."},
+          "placeholder": {"type":"string","description":"Hint shown while the editor is empty."},
           "templateHeadings": {
             "anyOf": [
               {
@@ -11126,7 +11091,7 @@ export const manifest: KitManifest = {
             },
             "required": ["anchors"],
             "additionalProperties": false,
-            "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
+            "description": "Comment ranges, with callbacks for selected text and a pressed range."
           },
           "resolveMediaSrc": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -11149,7 +11114,7 @@ export const manifest: KitManifest = {
               "required": ["id","label","run"],
               "additionalProperties": false
             },
-            "description": "Additional app-specific slash commands; provide them to extend the editor command menu."
+            "description": "The app's own slash commands, added to the Kit's."
           },
           "submitShortcut": {
             "type": "string",
@@ -11624,13 +11589,13 @@ export const manifest: KitManifest = {
               "required": ["id","label","search"],
               "additionalProperties": false
             },
-            "description": "Reference sources available to editor provider; provide them when mentions or linked records can be inserted."
+            "description": "Sources that find and resolve mentions and linked records."
           },
           "resolveMediaSrc": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Resolver for private media URLs in editor provider; provide it when stored paths need signed display URLs."
+            "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
           },
-          "children": {"x-kit":"node","description":"Content rendered inside the editor provider; provide it when composing its body or slots."}
+          "children": {"x-kit":"node","description":"The editors that share these sources."}
         },
         "additionalProperties": false,
         "required": ["children"],
@@ -11697,7 +11662,7 @@ export const manifest: KitManifest = {
             },
             "x-kit-codec": "richDoc"
           },
-          "markdown": {"type":"string","description":"Markdown document rendered by editor read only; provide it when rich JSON content is unavailable.","default":""},
+          "markdown": {"type":"string","description":"Markdown to show when there is no `value`.","default":""},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -11717,7 +11682,7 @@ export const manifest: KitManifest = {
             },
             "required": ["anchors"],
             "additionalProperties": false,
-            "description": "Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback."
+            "description": "Text ranges with comments, and what happens when one is opened."
           },
           "sources": {
             "type": "array",
@@ -11748,11 +11713,11 @@ export const manifest: KitManifest = {
               "required": ["id","label","search"],
               "additionalProperties": false
             },
-            "description": "Reference sources available to editor read only; provide them when mentions or linked records can be inserted."
+            "description": "Sources that resolve mentions and linked records."
           },
           "resolveMediaSrc": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs."
+            "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
           }
         },
         "additionalProperties": false,
@@ -12055,7 +12020,7 @@ export const manifest: KitManifest = {
             "default": "primary"
           },
           "isActionDisabled": {"type":"boolean","description":"Disabled actions remain focusable so their explanation can be read.","default":false},
-          "actionDisabledReason": {"type":"string","description":"Explain why the empty state cannot be used; provide it when disabling an available-looking action."},
+          "actionDisabledReason": {"type":"string","description":"Why the action cannot be used, for assistive technology."},
           "density": {
             "type": "string",
             "enum": ["default","compact","inline"],
@@ -12254,7 +12219,7 @@ export const manifest: KitManifest = {
           "accept": {"type":"array","items":{"type":"string"},"description":"MIME types, wildcard MIME families, or extensions (for example image/*, .pdf).","default":[]},
           "maxSize": {"type":"number","description":"Maximum bytes per file."},
           "multiple": {"type":"boolean","description":"Allow several files in file drop zone; enable it when the upload accepts a batch.","default":true},
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the file drop zone; use it when the action is unavailable.","default":false},
+          "isDisabled": {"type":"boolean","description":"Turns the drop zone off.","default":false},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -12454,8 +12419,8 @@ export const manifest: KitManifest = {
                       "value": {"type":"string"},
                       "count": {"type":"number","description":"How many records match — shown right-aligned."},
                       "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms."},
-                      "label": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-                      "description": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
+                      "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
+                      "description": {"type":"string","description":"Supporting line, for a label that needs context."},
                       "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
                       "leading": {
                         "oneOf": [
@@ -12542,16 +12507,12 @@ export const manifest: KitManifest = {
                             "additionalProperties": false
                           }
                         ],
-                        "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                        "description": "Icon, avatar, status or other visual before the label."
                       },
-                      "shortcut": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-                      "isDisabled": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-                      "disabledReason": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-                      "tone": {
-                        "type": "string",
-                        "enum": ["default","danger"],
-                        "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
-                      }
+                      "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+                      "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+                      "disabledReason": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+                      "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."}
                     },
                     "required": ["value","label"],
                     "additionalProperties": false
@@ -12587,7 +12548,7 @@ export const manifest: KitManifest = {
               "required": ["id","label","options"],
               "additionalProperties": false
             },
-            "description": "Fields rendered by the filter bar; provide them when configuring its content."
+            "description": "The fields people can filter by."
           },
           "value": {
             "type": "object",
@@ -12697,8 +12658,8 @@ export const manifest: KitManifest = {
                       "value": {"type":"string"},
                       "count": {"type":"number","description":"How many records match — shown right-aligned."},
                       "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms."},
-                      "label": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-                      "description": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
+                      "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
+                      "description": {"type":"string","description":"Supporting line, for a label that needs context."},
                       "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
                       "leading": {
                         "oneOf": [
@@ -12785,16 +12746,12 @@ export const manifest: KitManifest = {
                             "additionalProperties": false
                           }
                         ],
-                        "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                        "description": "Icon, avatar, status or other visual before the label."
                       },
-                      "shortcut": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-                      "isDisabled": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-                      "disabledReason": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-                      "tone": {
-                        "type": "string",
-                        "enum": ["default","danger"],
-                        "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
-                      }
+                      "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+                      "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+                      "disabledReason": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+                      "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."}
                     },
                     "required": ["value","label"],
                     "additionalProperties": false
@@ -12830,7 +12787,7 @@ export const manifest: KitManifest = {
               "required": ["id","label","options"],
               "additionalProperties": false
             },
-            "description": "Fields rendered by the filter bar; provide them when configuring its content."
+            "description": "The fields people can filter by."
           },
           "value": {
             "type": "object",
@@ -12848,7 +12805,7 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           },
-          "label": {"type":"string","description":"Accessible name for the filter button; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Text of the button.","default":"Filter"},
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
             "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it.",
@@ -12942,8 +12899,8 @@ export const manifest: KitManifest = {
                       "value": {"type":"string"},
                       "count": {"type":"number","description":"How many records match — shown right-aligned."},
                       "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms."},
-                      "label": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-                      "description": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
+                      "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
+                      "description": {"type":"string","description":"Supporting line, for a label that needs context."},
                       "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
                       "leading": {
                         "oneOf": [
@@ -13030,16 +12987,12 @@ export const manifest: KitManifest = {
                             "additionalProperties": false
                           }
                         ],
-                        "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                        "description": "Icon, avatar, status or other visual before the label."
                       },
-                      "shortcut": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-                      "isDisabled": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-                      "disabledReason": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-                      "tone": {
-                        "type": "string",
-                        "enum": ["default","danger"],
-                        "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
-                      }
+                      "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+                      "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+                      "disabledReason": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+                      "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."}
                     },
                     "required": ["value","label"],
                     "additionalProperties": false
@@ -13075,7 +13028,7 @@ export const manifest: KitManifest = {
               "required": ["id","label","options"],
               "additionalProperties": false
             },
-            "description": "Fields rendered by the filter bar; provide them when configuring its content."
+            "description": "The fields people can filter by."
           },
           "value": {
             "type": "object",
@@ -13313,7 +13266,7 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Screen-reader instruction, linked with `aria-describedby`. Default:\n\"Press and hold for 1.2 seconds to confirm.\" Translate it when you localise."
           },
-          "children": {"x-kit":"node","description":"Content rendered inside the hold to confirm button; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"Button text."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -13383,14 +13336,10 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "trigger": {"x-kit":"node","description":"Element that opens hover card; provide it so hover and focus can reveal the preview."},
-          "children": {"x-kit":"node","description":"Content rendered inside the hover card; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The preview."},
           "mention": {"type":"boolean","description":"Treat the trigger as a mention when its loaded preview describes the linked entity.","default":false},
           "triggerOpensDialog": {"type":"boolean","description":"Whether activating a mention trigger opens a dialog; set false for a hover-only preview.","default":true},
-          "loaded": {
-            "type": "boolean",
-            "description": "Whether preview content has finished loading; set it when hover card can expose its full description.",
-            "default": true
-          },
+          "loaded": {"type":"boolean","description":"The preview has loaded, so with `mention` it can describe the trigger.","default":true},
           "delay": {"type":"number","description":"Milliseconds before opening on hover; use the 400 ms default for record previews.","default":400},
           "className": {
             "type": "string",
@@ -13803,8 +13752,8 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"type":"string","description":"Visible ghost-row action and accessible field label, e.g. \"Add task\"."},
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected inline add row input."},
-          "fullFormLabel": {"type":"string","description":"Text for the full Form control in the inline add row; customize it for the surrounding action."},
+          "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
+          "fullFormLabel": {"type":"string","description":"Accessible name of the full form button.","default":"Open full form"},
           "compact": {"type":"boolean","description":"Use the denser presentation of inline add row; enable it in narrow or information-dense layouts.","default":false},
           "className": {
             "type": "string",
@@ -13903,14 +13852,11 @@ export const manifest: KitManifest = {
           "tone": {
             "type": "string",
             "enum": ["neutral","primary","success","warning","danger","info"],
-            "description": "Semantic colour treatment for the inline status; choose it to convey status or action intent.",
+            "description": "Colour and default icon by meaning.",
             "default": "neutral"
           },
-          "icon": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Icon shown by inline status; choose it when the item needs a recognizable visual cue."
-          },
-          "tooltip": {"type":"string","description":"Accessible explanatory tooltip for inline status; provide it when its label alone is unclear."},
+          "icon": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Replaces the tone's icon."},
+          "tooltip": {"type":"string","description":"Explains the status on hover, focus or press."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -14359,7 +14305,7 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
           },
-          "label": {"type":"string","description":"Accessible name for the kanban card menu button; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Accessible name of the menu button."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -14616,15 +14562,12 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "name": {"type":"string","description":"Visible name shown by kanban column; provide it to identify the column or item."},
-          "count": {
-            "anyOf": [{"type":"number"},{"type":"string"}],
-            "description": "Numeric total shown by kanban column; provide it when users need the size of the associated set."
-          },
+          "name": {"type":"string","description":"Column name, shown as its heading."},
+          "count": {"anyOf":[{"type":"number"},{"type":"string"}],"description":"Number of cards, shown after the name."},
           "statusIcon": {
             "type": "string",
             "enum": ["backlog","blocked","cancelled","done","in-progress","in-review","todo"],
-            "description": "Status glyph shown by kanban column; provide it when the column status has a known icon.",
+            "description": "Status glyph before the name.",
             "default": "todo"
           },
           "statusColor": {"type":"string","description":"A workflow colour token, e.g. var(--status-in-progress)."},
@@ -14635,22 +14578,22 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "A different measure; its label is available to assistive tech and in a tooltip."
           },
-          "tooltip": {"type":"string","description":"Accessible explanatory tooltip for kanban column; provide it when its label alone is unclear."},
-          "trailing": {"x-kit":"node","description":"Content placed after the main label in kanban column; use it for metadata or a secondary control."},
+          "tooltip": {"type":"string","description":"Explains the column in a tooltip on an info button beside the name."},
+          "trailing": {"x-kit":"node","description":"Extra control or metadata at the end of the header."},
           "addAction": {
             "type": "object",
             "properties": {"label":{"type":"string"}},
             "required": ["label"],
             "additionalProperties": false,
-            "description": "Creation control in kanban column; provide it when users can add a card to this column."
+            "description": "Shows a + button that adds a card to this column."
           },
           "setNodeRef": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
             "description": "Attach the app's droppable ref to the column body."
           },
-          "isOver": {"type":"boolean","description":"Controls whether the kanban column over is shown or enabled; set it when that state applies.","default":false},
-          "bodyClassName": {"type":"string","description":"Layout classes for the body of kanban column; use them when a board requires a different width or placement."},
-          "children": {"x-kit":"node","description":"Content rendered inside the kanban column; provide it when composing its body or slots."},
+          "isOver": {"type":"boolean","description":"A card is dragged over the column: highlights its body.","default":false},
+          "bodyClassName": {"type":"string","description":"Placement classes for the column's body."},
+          "children": {"x-kit":"node","description":"The cards, or a `KanbanEmptyState`."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -14720,9 +14663,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "isOver": {"type":"boolean","description":"Controls whether the kanban empty state over is shown or enabled; set it when that state applies.","default":false},
-          "message": {"type":"string","description":"Main message shown by kanban empty state; provide it when communicating the current state."},
-          "actionLabel": {"type":"string","description":"Text for the action control in the kanban empty state; customize it for the surrounding action."}
+          "isOver": {"type":"boolean","description":"A card is dragged over the column: shows \"Drop here\" instead of the message.","default":false},
+          "message": {"type":"string","description":"Text for a column without cards."},
+          "actionLabel": {"type":"string","description":"Text of the add button.","default":"Add item"}
         },
         "additionalProperties": false,
         "required": ["message"]
@@ -14874,7 +14817,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the kit provider; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The app."},
           "navigate": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
             "description": "Client-side navigation for every Kit link and `href` button.\nFramework-agnostic: pass your router's push (Next: use NextKitProvider)."
@@ -15106,7 +15049,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the link; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"Link text."},
           "variant": {
             "type": "string",
             "enum": ["default","subtle"],
@@ -15283,7 +15226,7 @@ export const manifest: KitManifest = {
             ],
             "description": "Semantic leading visual (status, priority, avatar, icon)."
           },
-          "children": {"x-kit":"node","description":"Content rendered inside the list row; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The row's content."},
           "href": {"type":"string"},
           "target": {"type":"string"},
           "rel": {"type":"string"},
@@ -15378,21 +15321,21 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
           },
-          "data-slot": {"type":"string","description":"Stable slot marker on list row button; set it only when integrating with Kit-owned slot styling."},
-          "title": {"x-kit":"node","description":"Visible title of the list row button; provide it when the item needs a named heading."},
-          "description": {"x-kit":"node","description":"Supporting description below the list row button title; provide it when the title needs context."},
-          "meta": {"x-kit":"node","description":"Metadata shown by list row button; provide it when the row needs a date, owner or status."},
-          "leading": {"x-kit":"node","description":"Content placed before the main label in list row button; use it for an icon, avatar or other identifier."},
-          "trailing": {"x-kit":"node","description":"Content placed after the main label in list row button; use it for metadata or a secondary control."},
-          "supporting": {"x-kit":"node","description":"Supporting text in list row button; provide it when the primary label needs a second line."},
+          "data-slot": {"type":"string","description":"Replaces the `data-slot` marker, for Kit slot styling only."},
+          "title": {"x-kit":"node","description":"First line of the row."},
+          "description": {"x-kit":"node","description":"Line below the title."},
+          "meta": {"x-kit":"node","description":"Date, owner or status at the end of the first line."},
+          "leading": {"x-kit":"node","description":"Icon, avatar or other visual before the text."},
+          "trailing": {"x-kit":"node","description":"Metadata or status after the text."},
+          "supporting": {"x-kit":"node","description":"Extra line below the description."},
           "density": {
             "type": "string",
             "enum": ["compact","comfortable"],
             "description": "Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows.",
             "default": "compact"
           },
-          "selected": {"type":"boolean","description":"Whether list row button represents the current selection; set it from selection state."},
-          "unread": {"type":"boolean","description":"Mark list row button as unread; set it when the item has not been seen."},
+          "selected": {"type":"boolean","description":"Marks the current row."},
+          "unread": {"type":"boolean","description":"Makes the title bold for something not seen yet."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -15520,7 +15463,7 @@ export const manifest: KitManifest = {
           },
           "children": {
             "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
-            "description": "Content rendered inside the list view; provide it when composing its body or slots."
+            "description": "The `ListRow`s, or a function that renders one per item."
           },
           "density": {"type":"string","enum":["default","compact"],"description":"Dense 36px rows (default) matching DESIGN.md list density.","default":"default"},
           "divided": {
@@ -16327,7 +16270,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the menu item; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"Text of the item."},
           "leading": {
             "oneOf": [
               {
@@ -16514,7 +16457,7 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "children": {"x-kit":"node","description":"Static `MenuItem`s (for dynamic lists, map them yourself)."},
-          "title": {"x-kit":"node","description":"Small uppercase heading for the group."},
+          "title": {"x-kit":"node","description":"Small heading for the group."},
           "selectionMode": {"type":"string","enum":["none","single","multiple"]},
           "selectedKeys": {"$ref":"#/definitions/shared1"},
           "defaultSelectedKeys": {"$ref":"#/definitions/shared1"},
@@ -17050,7 +16993,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the message group; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The `Message`s of the group."},
           "copyText": {
             "anyOf": [{"type":"string"},{"$ref":"#/definitions/shared1"}],
             "description": "Markdown for the whole group, in reading order; record labels are resolved by the application."
@@ -17297,8 +17240,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"type":"string","description":"Accessible name for the meter; provide it when the control needs a clear label."},
-          "value": {"type":"number","description":"Controlled value displayed by the meter; provide it when the application owns the current value."},
+          "label": {"type":"string","description":"Visible label and accessible name."},
+          "value": {"type":"number","description":"The measured amount."},
           "max": {
             "type": "number",
             "description": "Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to\nthe largest of target, value, segment total and markers, so progress past the target never throws.\nAn explicit max still throws on overflow.",
@@ -17368,11 +17311,11 @@ export const manifest: KitManifest = {
               "required": ["id","label","value","tone"],
               "additionalProperties": false
             },
-            "description": "Segments rendered by the meter; provide them when configuring its content."
+            "description": "Parts of the bar, each with its own label and tone."
           },
           "showLegend": {"type":"boolean","description":"Show a neutral-text legend with token swatches.","default":true},
-          "details": {"x-kit":"node","description":"Secondary details displayed by meter; provide them when the main text needs more context."},
-          "trailing": {"x-kit":"node","description":"Content placed after the main label in meter; use it for metadata or a secondary control."},
+          "details": {"x-kit":"node","description":"Secondary line below the track."},
+          "trailing": {"x-kit":"node","description":"Content at the end of the line below the track."},
           "size": {"type":"string","enum":["sm","md"],"description":"Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall.","default":"md"},
           "showHeader": {"type":"boolean","description":"Show the label and summary above the track.","default":true},
           "tooltip": {"type":"boolean","description":"Hover, keyboard and tap breakdown.","default":true},
@@ -17392,11 +17335,7 @@ export const manifest: KitManifest = {
       "slots": ["details","trailing"],
       "events": [],
       "actions": [],
-      "state": {
-        "type": "object",
-        "properties": {"value":{"type":"number","description":"Controlled value displayed by the meter; provide it when the application owns the current value."}},
-        "additionalProperties": false
-      },
+      "state": {"type":"object","properties":{"value":{"type":"number","description":"The measured amount."}},"additionalProperties":false},
       "candidates": [
         {
           "id": "meter/threshold-with-a-percentage-scale",
@@ -17658,26 +17597,17 @@ export const manifest: KitManifest = {
             "description": "Include selected options here to preserve their labels across remote searches.",
             "default": []
           },
-          "selectedKeys": {
-            "type": "array",
-            "items": {"type":"string"},
-            "description": "Controlled selected Keys for the multi combo box; provide it when the application owns this state."
-          },
-          "defaultSelectedKeys": {
-            "type": "array",
-            "items": {"type":"string"},
-            "description": "Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes.",
-            "default": []
-          },
-          "inputValue": {"type":"string","description":"Controlled input Value for the multi combo box; provide it when the application owns this state."},
+          "selectedKeys": {"type":"array","items":{"type":"string"},"description":"Ids of the selected options, when the app controls them."},
+          "defaultSelectedKeys": {"type":"array","items":{"type":"string"},"description":"Ids selected at first, when uncontrolled.","default":[]},
+          "inputValue": {"type":"string","description":"Search text, when the app controls it."},
           "loadOptions": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
             "description": "Server search. Stale requests are aborted and ignored, including after unmount."
           },
-          "isLoading": {"type":"boolean","description":"Show the multi combo box loading state; set it while data is being fetched.","default":false},
+          "isLoading": {"type":"boolean","description":"Shows the loading state.","default":false},
           "loadError": {"type":"string","description":"External async error; pair with onRetry when the application owns fetching."},
-          "createLabel": {"type":"string","description":"Text for the create control in the multi combo box; customize it for the surrounding action."},
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected multi combo box input."},
+          "createLabel": {"type":"string","description":"Text of the create action, before what was typed.","default":"Create"},
+          "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
@@ -17696,7 +17626,7 @@ export const manifest: KitManifest = {
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame.",
             "default": "control"
           },
-          "emptyState": {"type":"string","description":"Content shown by multi combo box when there are no results; provide it to explain the next step."},
+          "emptyState": {"type":"string","description":"Text without results.","default":"No results"},
           "id": {"type":"string"},
           "name": {"type":"string"},
           "form": {"type":"string"},
@@ -17736,11 +17666,7 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "selectedKey": {"anyOf":[{"type":"string"},{"type":"number"},{"type":"null"}]},
-          "selectedKeys": {
-            "type": "array",
-            "items": {"type":"string"},
-            "description": "Controlled selected Keys for the multi combo box; provide it when the application owns this state."
-          }
+          "selectedKeys": {"type":"array","items":{"type":"string"},"description":"Ids of the selected options, when the app controls them."}
         },
         "additionalProperties": false
       },
@@ -17787,12 +17713,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "tone": {
-            "type": "string",
-            "enum": ["neutral","primary","info","success","warning","danger"],
-            "description": "Semantic colour treatment for the notice; choose it to convey status or action intent.",
-            "default": "neutral"
-          },
+          "tone": {"type":"string","enum":["neutral","primary","info","success","warning","danger"],"description":"Colour and icon by meaning.","default":"neutral"},
           "action": {
             "type": "object",
             "properties": {
@@ -17803,7 +17724,7 @@ export const manifest: KitManifest = {
             },
             "required": ["label"],
             "additionalProperties": false,
-            "description": "Action control displayed by notice; provide it when users can act on the shown state."
+            "description": "Button or link beside the text."
           },
           "actionLayout": {
             "type": "string",
@@ -17811,7 +17732,7 @@ export const manifest: KitManifest = {
             "description": "Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable.",
             "default": "surface"
           },
-          "showIcon": {"type":"boolean","description":"Controls whether the notice icon is shown or enabled; set it when that state applies.","default":true},
+          "showIcon": {"type":"boolean","description":"Shows the tone's icon.","default":true},
           "emphasis": {
             "type": "string",
             "enum": ["quiet","strong"],
@@ -18062,9 +17983,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "id": {"type":"string","description":"Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."},
-          "label": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-          "description": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
+          "id": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
+          "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
+          "description": {"type":"string","description":"Supporting line, for a label that needs context."},
           "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
           "leading": {
             "oneOf": [
@@ -18151,13 +18072,13 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the label."
           },
-          "shortcut": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-          "disabledReason": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-          "tone": {"type":"string","enum":["default","danger"],"description":"Semantic colour treatment for the option; choose it to convey status or action intent."},
-          "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms for option; provide them when users may search by synonyms."}
+          "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+          "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+          "disabledReason": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+          "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
+          "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms, such as synonyms."}
         },
         "additionalProperties": false,
         "required": ["id","label"]
@@ -18194,8 +18115,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"x-kit":"node","description":"Accessible name for the option item content; provide it when the control needs a clear label."},
-          "description": {"x-kit":"node","description":"Supporting description below the command item title; provide it when the title needs context."},
+          "label": {"x-kit":"node","description":"Text of the option."},
+          "description": {"x-kit":"node","description":"Supporting line below the text."},
           "meta": {"type":"string","description":"Neutral role/category chip, shown beside the name in lists only."},
           "leading": {
             "oneOf": [
@@ -18282,31 +18203,21 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Content placed before the main label in command item; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the text."
           },
-          "shortcut": {"type":"string","description":"Keyboard shortcut displayed by option item content; set it when the same action also has a registered shortcut."},
-          "disabledReason": {"type":"string","description":"Explain why the command item cannot be used; provide it when disabling an available-looking action."},
-          "tone": {
-            "type": "string",
-            "enum": ["default","danger"],
-            "description": "Semantic colour treatment for the command item; choose it to convey status or action intent.",
-            "default": "default"
-          },
-          "selectionMode": {
-            "type": "string",
-            "enum": ["none","single","multiple"],
-            "description": "Single or multiple selection treatment for command item; set it to match the owning picker.",
-            "default": "none"
-          },
-          "isSelected": {"type":"boolean","description":"Controlled selected for the command item; provide it when the application owns this state.","default":false},
+          "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+          "disabledReason": {"type":"string","description":"Why the option cannot be chosen; shown below the text."},
+          "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action.","default":"default"},
+          "selectionMode": {"type":"string","enum":["none","single","multiple"],"description":"Selection mark that matches the owning picker.","default":"none"},
+          "isSelected": {"type":"boolean","description":"Shows the option as selected.","default":false},
           "presentation": {"type":"string","enum":["list","value"],"description":"Closed controls omit description, shortcut and selection chrome.","default":"list"},
           "textSlots": {"type":"boolean","description":"RAC list primitives associate Text slots with their accessible labels.","default":false},
-          "labelClassName": {"type":"string","description":"Layout classes for the label in option item content; use them only when the parent layout requires placement."},
-          "descriptionId": {"type":"string","description":"ID of supporting description text for option item content; provide it to connect the option to accessible help."},
-          "hideLabel": {"type":"boolean","description":"Text for the hide control in the option item content; customize it for the surrounding action.","default":false},
+          "labelClassName": {"type":"string","description":"Placement classes for the label."},
+          "descriptionId": {"type":"string","description":"Element id of the description, for `aria-describedby`."},
+          "hideLabel": {"type":"boolean","description":"Leaves the text out, for an icon-only control that has its own accessible name.","default":false},
           "inheritIconColor": {"type":"boolean","description":"Match a selected control's foreground instead of the icon's default muted tone."},
-          "hasSubmenu": {"type":"boolean","description":"Controls whether the option item content submenu is shown or enabled; set it when that state applies."},
-          "trailing": {"x-kit":"node","description":"Content placed after the main label in command item; use it for metadata or a secondary control."}
+          "hasSubmenu": {"type":"boolean","description":"Shows the arrow of an item that opens a submenu."},
+          "trailing": {"x-kit":"node","description":"Metadata or a control after the text."}
         },
         "additionalProperties": false,
         "required": ["label"]
@@ -18316,9 +18227,7 @@ export const manifest: KitManifest = {
       "actions": [],
       "state": {
         "type": "object",
-        "properties": {
-          "isSelected": {"type":"boolean","description":"Controlled selected for the command item; provide it when the application owns this state.","default":false}
-        },
+        "properties": {"isSelected":{"type":"boolean","description":"Shows the option as selected.","default":false}},
         "additionalProperties": false
       },
       "candidates": [
@@ -18434,7 +18343,7 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Content placed before the main label in option leading content; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual."
           },
           "inheritColor": {
             "type": "boolean",
@@ -18473,7 +18382,7 @@ export const manifest: KitManifest = {
       "whenNotToUse": ["Kit Dialog and Sheet already manage their own overlay boundary."],
       "props": {
         "type": "object",
-        "properties": {"children":{"x-kit":"node","description":"Content rendered inside the overlay host; provide it when composing its body or slots."}},
+        "properties": {"children":{"x-kit":"node","description":"The part of the app whose overlays open in this host."}},
         "additionalProperties": false,
         "required": ["children"]
       },
@@ -18511,7 +18420,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the page; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The page's header and content."},
           "width": {
             "type": "string",
             "enum": ["full","narrow"],
@@ -18694,7 +18603,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the page content; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The route's `Page`."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -18757,8 +18666,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "count": {"type":"number","description":"Numeric total shown by page count; provide it when users need the size of the associated set."},
-          "title": {"type":"string","description":"Visible title of the page count; provide it when the item needs a named heading."}
+          "count": {"type":"number","description":"The number to show."},
+          "title": {"type":"string","description":"What is counted, for the accessible name: \"12 projects\"."}
         },
         "additionalProperties": false,
         "required": ["count","title"]
@@ -18796,7 +18705,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the page edge; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"Content that runs to the page's edges."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -18964,7 +18873,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the page inset; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"Content inside the page's side padding."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -19026,7 +18935,7 @@ export const manifest: KitManifest = {
       "whenNotToUse": ["Use Page for the full pattern."],
       "props": {
         "type": "object",
-        "properties": {"children":{"x-kit":"node","description":"Content rendered inside the page provider; provide it when composing its body or slots."}},
+        "properties": {"children":{"x-kit":"node","description":"The app or page: its bar and headers."}},
         "additionalProperties": false,
         "required": ["children"]
       },
@@ -19102,7 +19011,7 @@ export const manifest: KitManifest = {
               "required": ["value","label"],
               "additionalProperties": false
             },
-            "description": "Items rendered by the page summary; provide them when configuring its content."
+            "description": "The facts, in the order they are shown."
           },
           "className": {
             "type": "string",
@@ -19166,9 +19075,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "title": {"type":"string","description":"Visible title of the page title; provide it when the item needs a named heading."},
-          "count": {"type":"number","description":"Numeric total shown by page title; provide it when users need the size of the associated set."},
-          "accessory": {"x-kit":"node","description":"Content beside the title in page title; use it for a status or compact supporting control."},
+          "title": {"type":"string","description":"Page title."},
+          "count": {"type":"number","description":"Item count, shown after the title."},
+          "accessory": {"x-kit":"node","description":"Status or small control beside the title."},
           "accessoryPlacement": {"type":"string","enum":["below","inline"],"description":"Keep title and accessory on one row, including in compact page bars.","default":"below"},
           "ancestors": {
             "type": "array",
@@ -19285,9 +19194,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the peek; provide it when composing its body or slots."},
-          "isOpen": {"type":"boolean","description":"Controlled open for the peek; provide it when the application owns this state."},
-          "defaultOpen": {"type":"boolean","description":"Initial uncontrolled open for the peek; use it when the application does not control subsequent changes."},
+          "children": {"x-kit":"node","description":"The panel's content."},
+          "isOpen": {"type":"boolean","description":"Open state, when the app controls it."},
+          "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
           "widthCookie": {
             "type": "string",
             "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
@@ -19299,11 +19208,7 @@ export const manifest: KitManifest = {
             "default": "default"
           },
           "expanded": {"type":"boolean","description":"Controlled expanded (full-width) state."},
-          "defaultExpanded": {
-            "type": "boolean",
-            "description": "Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes.",
-            "default": false
-          },
+          "defaultExpanded": {"type":"boolean","description":"Starts expanded, when uncontrolled.","default":false},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -19321,11 +19226,7 @@ export const manifest: KitManifest = {
         {"name":"onExpandedChange","payload":{"type":"boolean"}}
       ],
       "actions": [],
-      "state": {
-        "type": "object",
-        "properties": {"isOpen":{"type":"boolean","description":"Controlled open for the peek; provide it when the application owns this state."}},
-        "additionalProperties": false
-      },
+      "state": {"type":"object","properties":{"isOpen":{"type":"boolean","description":"Open state, when the app controls it."}},"additionalProperties":false},
       "candidates": [
         {
           "id": "peek/client-summary",
@@ -19937,7 +19838,7 @@ export const manifest: KitManifest = {
           },
           "children": {
             "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
-            "description": "Content rendered inside the popover; provide it when composing its body or slots."
+            "description": "The popover's content."
           },
           "preview": {"type":"boolean","description":"Non-interactive preview: keep trigger focus and let React Aria label the popover itself.","default":false},
           "className": {
@@ -20069,9 +19970,7 @@ export const manifest: KitManifest = {
       "whenNotToUse": ["Use Option for the full pattern."],
       "props": {
         "type": "object",
-        "properties": {
-          "level": {"type":"string","enum":["none","low","medium","high","urgent"],"description":"Priority level shown by priority icon; set it from the item priority."}
-        },
+        "properties": {"level":{"type":"string","enum":["none","low","medium","high","urgent"],"description":"Priority to show."}},
         "additionalProperties": false,
         "required": ["level"]
       },
@@ -20103,15 +20002,10 @@ export const manifest: KitManifest = {
         "properties": {
           "value": {"type":"number","description":"Progress from 0 to 100; out-of-range values are clamped."},
           "label": {"type":"string","description":"Accessible name.","default":"Progress"},
-          "detail": {"x-kit":"node","description":"Supporting detail shown by progress pill; provide it when the main value needs clarification."},
+          "detail": {"x-kit":"node","description":"Detail shown in a tooltip on hover or focus."},
           "valueText": {"type":"string","description":"Visible and accessible completion text, e.g. \"11% of items\"."},
           "tooltip": {"type":"boolean","description":"Reveal detail or descriptive valueText on hover/focus. Defaults on for detail or text longer than the percentage."},
-          "tone": {
-            "type": "string",
-            "enum": ["primary","success","warning"],
-            "description": "Semantic colour treatment for the progress pill; choose it to convey status or action intent.",
-            "default": "primary"
-          },
+          "tone": {"type":"string","enum":["primary","success","warning"],"description":"Colour of the bar by meaning.","default":"primary"},
           "variant": {"type":"string","enum":["outline","ghost"],"description":"Bordered bar chip, or a chip-less ghost track inside a rail value.","default":"outline"},
           "className": {
             "type": "string",
@@ -20262,8 +20156,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "title": {"x-kit":"node","description":"Visible title of the project card; provide it when the item needs a named heading."},
-          "subtitle": {"x-kit":"node","description":"Secondary line beneath the title in project card; provide it when a project needs context."},
+          "title": {"x-kit":"node","description":"Project name."},
+          "subtitle": {"x-kit":"node","description":"Line below the title, such as the client."},
           "status": {"x-kit":"node","description":"A Badge or another concise status indicator, when explicitly known."},
           "leading": {"x-kit":"node","description":"Optional project icon, avatar or colour marker supplied by the caller."},
           "metric": {
@@ -20387,9 +20281,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"type":"string","description":"Accessible name for the property field; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Visible label, linked to the control."},
           "icon": {"x-kit":"node","description":"Decorative property icon beside the label; value visuals belong to the child control."},
-          "children": {"x-kit":"node","description":"Content rendered inside the property field; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The property's control or value."},
           "span": {"type":"number","enum":[1,2],"description":"Span both columns in a form grid; rail placement always keeps a single row column.","default":1},
           "layout": {
             "type": "string",
@@ -20398,7 +20292,7 @@ export const manifest: KitManifest = {
             "default": "row"
           },
           "htmlFor": {"type":"string","description":"Explicit id for a control outside the property family."},
-          "labelAdornment": {"x-kit":"node","description":"Content beside the field label in property field; use it for a required marker or hint."},
+          "labelAdornment": {"x-kit":"node","description":"Required marker or hint after the label."},
           "isEmpty": {
             "type": "boolean",
             "description": "Mark an app-supplied date, credential or inline action as empty. The Kit applies the rail placeholder tone.",
@@ -20441,8 +20335,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "columns": {"type":"number","enum":[1,2],"description":"Column layout of property grid; choose it according to the available width and field count.","default":1},
-          "children": {"x-kit":"node","description":"Content rendered inside the property grid; provide it when composing its body or slots."},
+          "columns": {"type":"number","enum":[1,2],"description":"One or two columns; a drawer rail always has one.","default":1},
+          "children": {"x-kit":"node","description":"The `PropertyField`s."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -20484,12 +20378,12 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"type":"string","description":"Accessible name for the property link; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Accessible name of the field and its edit button."},
           "value": {"type":"string","description":"A URL or a short reference such as a branch name."},
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected property link input."},
-          "emptyLabel": {"type":"string","description":"Text for the empty control in the property link; customize it for the surrounding action."},
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the property link; use it when the action is unavailable."},
-          "isRequired": {"type":"boolean","description":"Controls whether the property link required is shown or enabled; set it when that state applies."},
+          "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
+          "emptyLabel": {"type":"string","description":"Button text without a link.","default":"Add link"},
+          "isDisabled": {"type":"boolean","description":"Turns the field off."},
+          "isRequired": {"type":"boolean","description":"Marks the field as required."},
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
@@ -20539,16 +20433,13 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"type":"string","description":"Accessible name for the property number; provide it when the control needs a clear label."},
-          "value": {
-            "anyOf": [{"type":"number"},{"type":"null"}],
-            "description": "Controlled value displayed by the property number; provide it when the application owns the current value."
-          },
-          "suffix": {"type":"string","description":"Unit or symbol after the number in property number; provide it when values have a unit."},
-          "min": {"type":"number","description":"Lower allowed value for property number; set it when the domain has a minimum."},
-          "max": {"type":"number","description":"Upper allowed value for property number; set it when the domain has a maximum."},
-          "step": {"type":"number","description":"Increment used by property number controls; set it to match the value precision."},
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the property number; use it when the action is unavailable."},
+          "label": {"type":"string","description":"Accessible name of the field."},
+          "value": {"anyOf":[{"type":"number"},{"type":"null"}],"description":"The number, or `null` when empty."},
+          "suffix": {"type":"string","description":"Unit or symbol after the number."},
+          "min": {"type":"number","description":"Lowest value allowed."},
+          "max": {"type":"number","description":"Highest value allowed."},
+          "step": {"type":"number","description":"Amount one step changes the value."},
+          "isDisabled": {"type":"boolean","description":"Turns the field off."},
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
@@ -20579,12 +20470,7 @@ export const manifest: KitManifest = {
       ],
       "state": {
         "type": "object",
-        "properties": {
-          "value": {
-            "anyOf": [{"type":"number"},{"type":"null"}],
-            "description": "Controlled value displayed by the property number; provide it when the application owns the current value."
-          }
-        },
+        "properties": {"value":{"anyOf":[{"type":"number"},{"type":"null"}],"description":"The number, or `null` when empty."}},
         "additionalProperties": false
       },
       "candidates": [
@@ -20642,7 +20528,7 @@ export const manifest: KitManifest = {
             "description": "Each option's leading is its value visual, shared by the closed chip and list."
           },
           "allowNone": {"type":"boolean","description":"Offer a neutral None choice. Clearing returns null (single) or [] (multiple).","default":false},
-          "noneLabel": {"type":"string","description":"Text for the none control in the property select; customize it for the surrounding action."},
+          "noneLabel": {"type":"string","description":"Text of the empty choice.","default":"None"},
           "placeholder": {"type":"string","description":"Empty text when allowNone is off.","default":"Select…"},
           "isDisabled": {"type":"boolean","description":"Block changes while keeping the explanation focusable.","default":false},
           "disabledReason": {"type":"string","description":"Tooltip and accessible explanation while disabled."},
@@ -20669,31 +20555,29 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           },
-          "selectionMode": {"anyOf":[{"$ref":"#/definitions/shared21"},{"type":"string","const":"multiple"}],"default":"single"},
-          "value": {"anyOf":[{"$ref":"#/definitions/shared22"},{"$ref":"#/definitions/shared23"}]}
+          "selectionMode": {"anyOf":[{"$ref":"#/definitions/shared16"},{"type":"string","const":"multiple"}],"default":"single"},
+          "value": {"anyOf":[{"$ref":"#/definitions/shared17"},{"$ref":"#/definitions/shared18"}]}
         },
         "additionalProperties": false,
         "required": ["label","options","value"],
         "anyOf": [
           {
             "type": "object",
-            "properties": {"selectionMode":{"$ref":"#/definitions/shared21"},"value":{"$ref":"#/definitions/shared22"}},
+            "properties": {"selectionMode":{"$ref":"#/definitions/shared16"},"value":{"$ref":"#/definitions/shared17"}},
             "required": ["label","options","value"],
             "additionalProperties": true
           },
           {
             "type": "object",
-            "properties": {"selectionMode":{"type":"string","const":"multiple"},"value":{"$ref":"#/definitions/shared23"}},
+            "properties": {"selectionMode":{"type":"string","const":"multiple"},"value":{"$ref":"#/definitions/shared18"}},
             "required": ["label","options","selectionMode","value"],
             "additionalProperties": true
           }
         ],
         "definitions": {
-          "shared2": {"type":"string","description":"Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."},
-          "shared3": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-          "shared4": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
-          "shared5": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
-          "shared8": {
+          "shared2": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
+          "shared3": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
+          "shared6": {
             "type": "string",
             "enum": [
               "bell",
@@ -20726,80 +20610,77 @@ export const manifest: KitManifest = {
               "revido-assistant"
             ]
           },
-          "shared9": {"type":"string","enum":["danger","default","info","primary","secondary","success","tertiary","warning"]},
-          "shared7": {
+          "shared7": {"type":"string","enum":["danger","default","info","primary","secondary","success","tertiary","warning"]},
+          "shared5": {
             "type": "object",
-            "properties": {"kind":{"type":"string","const":"icon"},"icon":{"$ref":"#/definitions/shared8"},"tone":{"$ref":"#/definitions/shared9"}},
+            "properties": {"kind":{"type":"string","const":"icon"},"icon":{"$ref":"#/definitions/shared6"},"tone":{"$ref":"#/definitions/shared7"}},
             "required": ["kind","icon"],
             "additionalProperties": false
           },
-          "shared11": {"type":"string","enum":["backlog","blocked","cancelled","done","in-progress","in-review","todo"]},
-          "shared10": {
+          "shared9": {"type":"string","enum":["backlog","blocked","cancelled","done","in-progress","in-review","todo"]},
+          "shared8": {
             "type": "object",
-            "properties": {"kind":{"type":"string","const":"status"},"category":{"$ref":"#/definitions/shared11"},"color":{"type":"string"},"progress":{"type":"number"}},
+            "properties": {"kind":{"type":"string","const":"status"},"category":{"$ref":"#/definitions/shared9"},"color":{"type":"string"},"progress":{"type":"number"}},
             "required": ["kind","category"],
             "additionalProperties": false
           },
-          "shared12": {
+          "shared10": {
             "type": "object",
             "properties": {"kind":{"type":"string","const":"avatar"},"name":{"type":"string"},"src":{"type":"string"},"shape":{"type":"string","enum":["person","company"]}},
             "required": ["kind","name"],
             "additionalProperties": false
           },
-          "shared13": {
+          "shared11": {
             "type": "object",
             "properties": {"kind":{"type":"string","const":"color"},"color":{"type":"string"}},
             "required": ["kind","color"],
             "additionalProperties": false
           },
-          "shared14": {
+          "shared12": {
             "type": "object",
             "properties": {"kind":{"type":"string","const":"flag"},"country":{"type":"string"}},
             "required": ["kind","country"],
             "additionalProperties": false
           },
-          "shared15": {
+          "shared13": {
             "type": "object",
             "properties": {"kind":{"type":"string","const":"priority"},"level":{"type":"string","enum":["none","low","medium","high","urgent"]}},
             "required": ["kind","level"],
             "additionalProperties": false
           },
-          "shared6": {
+          "shared4": {
             "oneOf": [
-              {"$ref":"#/definitions/shared7"},
+              {"$ref":"#/definitions/shared5"},
+              {"$ref":"#/definitions/shared8"},
               {"$ref":"#/definitions/shared10"},
+              {"$ref":"#/definitions/shared11"},
               {"$ref":"#/definitions/shared12"},
-              {"$ref":"#/definitions/shared13"},
-              {"$ref":"#/definitions/shared14"},
-              {"$ref":"#/definitions/shared15"}
+              {"$ref":"#/definitions/shared13"}
             ],
-            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the label."
           },
-          "shared16": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-          "shared17": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-          "shared18": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-          "shared19": {"type":"string","enum":["default","danger"],"description":"Semantic colour treatment for the option; choose it to convey status or action intent."},
-          "shared20": {"type":"array","items":{"type":"string"},"description":"Extra search terms for option; provide them when users may search by synonyms."},
+          "shared14": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+          "shared15": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
           "shared1": {
             "type": "object",
             "properties": {
               "id": {"$ref":"#/definitions/shared2"},
-              "label": {"$ref":"#/definitions/shared3"},
-              "description": {"$ref":"#/definitions/shared4"},
-              "meta": {"$ref":"#/definitions/shared5"},
-              "leading": {"$ref":"#/definitions/shared6"},
-              "shortcut": {"$ref":"#/definitions/shared16"},
-              "isDisabled": {"$ref":"#/definitions/shared17"},
-              "disabledReason": {"$ref":"#/definitions/shared18"},
-              "tone": {"$ref":"#/definitions/shared19"},
-              "keywords": {"$ref":"#/definitions/shared20"}
+              "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
+              "description": {"type":"string","description":"Supporting line, for a label that needs context."},
+              "meta": {"$ref":"#/definitions/shared3"},
+              "leading": {"$ref":"#/definitions/shared4"},
+              "shortcut": {"$ref":"#/definitions/shared14"},
+              "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+              "disabledReason": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+              "tone": {"$ref":"#/definitions/shared15"},
+              "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms, such as synonyms."}
             },
             "required": ["id","label"],
             "additionalProperties": false
           },
-          "shared21": {"type":"string","const":"single","description":"single picks one value; multiple toggles values and keeps the popover open.","default":"single"},
-          "shared22": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Selected id or null in single mode; string[] in multiple mode."},
-          "shared23": {"type":"array","items":{"type":"string"},"description":"Selected ids in display order; the chip shows the first value and +N overflow."}
+          "shared16": {"type":"string","const":"single","description":"single picks one value; multiple toggles values and keeps the popover open.","default":"single"},
+          "shared17": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Selected id or null in single mode; string[] in multiple mode."},
+          "shared18": {"type":"array","items":{"type":"string"},"description":"Selected ids in display order; the chip shows the first value and +N overflow."}
         }
       },
       "slots": ["icon"],
@@ -20857,12 +20738,12 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"type":"string","description":"Accessible name for the property toggle; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Visible label of a chip; accessible name of a switch."},
           "icon": {"x-kit":"node","description":"Decorative property icon; stays visible in both pressed states."},
           "isSelected": {"type":"boolean","description":"Controlled pressed state. Omit it (with `defaultPressed`) to let the toggle own its state."},
           "defaultPressed": {"type":"boolean","description":"Initial pressed state when uncontrolled.","default":false},
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the property toggle; use it when the action is unavailable.","default":false},
-          "disabledReason": {"type":"string","description":"Explain why the property toggle cannot be used; provide it when disabling an available-looking action."},
+          "isDisabled": {"type":"boolean","description":"Turns the control off.","default":false},
+          "disabledReason": {"type":"string","description":"With `isDisabled`, why it cannot be changed; the control stays focusable."},
           "layout": {"type":"string","enum":["chip","field"],"description":"Bordered chip, or a Switch rail value; inferred inside PropertyField."},
           "size": {
             "type": "string",
@@ -20913,9 +20794,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the property value; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The value."},
           "unit": {"x-kit":"node","description":"Inline unit for a computed fact, e.g. 7 SP."},
-          "icon": {"x-kit":"node","description":"Icon shown by property value; choose it when the item needs a recognizable visual cue."},
+          "icon": {"x-kit":"node","description":"Icon before the value."},
           "leading": {
             "oneOf": [
               {
@@ -21689,7 +21570,7 @@ export const manifest: KitManifest = {
             },
             "required": ["type","id","title","leading","fields"],
             "additionalProperties": false,
-            "description": "Summary data rendered by record card; provide it when the record has been loaded."
+            "description": "The loaded record."
           },
           "density": {
             "type": "string",
@@ -21801,11 +21682,11 @@ export const manifest: KitManifest = {
             "description": "One of the 11 supported record types."
           },
           "label": {"type":"string","description":"Resolved display label, or the saved label while loading. Omit the mention prefix."},
-          "displayId": {"type":"string","description":"Human-readable record ID shown by record chip; provide it when the record has an external reference."},
-          "href": {"type":"string","description":"Navigation destination used by record chip; set it when the item should open a route or resource."},
-          "loading": {"type":"boolean","description":"Show the record chip loading state; set it while data is being fetched.","default":false},
-          "preview": {"x-kit":"node","description":"Preview content shown by record chip; provide it when hovering should reveal record context."},
-          "avatarUrl": {"type":"string","description":"Avatar image URL shown by record chip; provide it when the record has an owner or person image."}
+          "displayId": {"type":"string","description":"Readable record ID, such as `ENG-123`."},
+          "href": {"type":"string","description":"Where the chip links to."},
+          "loading": {"type":"boolean","description":"Shows the loading state.","default":false},
+          "preview": {"x-kit":"node","description":"Record preview shown on hover or focus."},
+          "avatarUrl": {"type":"string","description":"Picture of the person or company."}
         },
         "additionalProperties": false,
         "required": ["type","label"]
@@ -22027,13 +21908,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "message": {"x-kit":"node","description":"Main message shown by record decision bar; provide it when communicating the current state."},
-          "tone": {
-            "type": "string",
-            "enum": ["info","warning"],
-            "description": "Semantic colour treatment for the record decision bar; choose it to convey status or action intent.",
-            "default": "info"
-          },
+          "message": {"x-kit":"node","description":"What has to be decided, or why."},
+          "tone": {"type":"string","enum":["info","warning"],"description":"Colour by meaning; `success` once every checklist item is done.","default":"info"},
           "primary": {
             "type": "object",
             "properties": {
@@ -22046,7 +21922,7 @@ export const manifest: KitManifest = {
             },
             "required": ["label"],
             "additionalProperties": false,
-            "description": "Primary action shown by record decision bar; provide it when users can complete the main next step."
+            "description": "The main decision."
           },
           "secondary": {
             "type": "object",
@@ -22060,7 +21936,7 @@ export const manifest: KitManifest = {
             },
             "required": ["label"],
             "additionalProperties": false,
-            "description": "Secondary action in record decision bar; provide it when an alternative next step is available."
+            "description": "The alternative decision."
           },
           "checklist": {
             "type": "array",
@@ -22078,7 +21954,7 @@ export const manifest: KitManifest = {
               "required": ["id","label","state"],
               "additionalProperties": false
             },
-            "description": "Requirement items shown by record decision bar; provide them when a decision depends on completion."
+            "description": "What has to be done before deciding."
           }
         },
         "additionalProperties": false,
@@ -22146,16 +22022,16 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "isOpen": {"type":"boolean","description":"Controlled open for the record drawer; provide it when the application owns this state."},
+          "isOpen": {"type":"boolean","description":"Open state."},
           "embedded": {"type":"boolean","description":"Render inside an existing overlay; the host owns focus, scrolling and keyboard events.","default":false},
-          "recordType": {"type":"string","description":"Human-readable record type shown in the header and announcements; set it for the opened record."},
+          "recordType": {"type":"string","description":"Readable record type for the header and announcements."},
           "size": {
             "type": "string",
             "enum": ["record","md","sm"],
             "description": "Control size for the record drawer; choose a compact size in dense layouts or a larger size for touch targets.",
             "default": "record"
           },
-          "mode": {"type":"string","enum":["view","create"],"description":"View or create mode of record drawer; set it to match the record workflow.","default":"view"},
+          "mode": {"type":"string","enum":["view","create"],"description":"`create` puts focus in the title, `view` on the heading.","default":"view"},
           "breadcrumb": {"x-kit":"node","description":"Parent trail ending in the record ID. The breadcrumb owns identity."},
           "recordId": {
             "type": "object",
@@ -22164,7 +22040,7 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID."
           },
-          "title": {"x-kit":"node","description":"Record title shown in the drawer header; set it for every opened record."},
+          "title": {"x-kit":"node","description":"Record title in the header."},
           "actions": {
             "type": "array",
             "items": {
@@ -22187,22 +22063,22 @@ export const manifest: KitManifest = {
               "required": ["id","label","icon"],
               "additionalProperties": false
             },
-            "description": "Header actions for this record; provide them when users can operate on the open record."
+            "description": "Actions on this record, in the header."
           },
           "navigation": {
             "type": "object",
             "properties": {"index":{"type":"number"},"total":{"type":"number"}},
             "required": ["index","total"],
             "additionalProperties": false,
-            "description": "Previous and next record controls; provide them when the drawer sits in a result set."
+            "description": "Previous and next record, also with J/K and the arrow keys."
           },
-          "expanded": {"type":"boolean","description":"Whether record drawer uses its expanded layout; set it from the owning expansion state."},
-          "banner": {"x-kit":"node","description":"Optional full-width status or warning above the record content; use it for record-level context."},
+          "expanded": {"type":"boolean","description":"Expanded layout, when the app controls it."},
+          "banner": {"x-kit":"node","description":"Full-width status or warning above the record content."},
           "propertyBar": {"x-kit":"node","description":"Compact, wrapping chips at the top of the main column; progress stays inline."},
           "comments": {"x-kit":"node","description":"Chronological activity after the content sections; the composer follows the newest entry."},
-          "children": {"x-kit":"node","description":"Content rendered inside the record drawer; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The record's main content."},
           "rail": {"x-kit":"node","description":"Independently scrolling canvas rail aligned with the main column below the header."},
-          "footer": {"x-kit":"node","description":"Actions or summary below the record content; use it when the drawer needs a persistent footer."}
+          "footer": {"x-kit":"node","description":"Actions or summary that stay below the content."}
         },
         "additionalProperties": false,
         "x-kit-aria": true,
@@ -22243,11 +22119,7 @@ export const manifest: KitManifest = {
           "describe": "Close the mounted record drawer after its pending edit guard finishes. Unsaved drafts remain if leaving is blocked."
         }
       ],
-      "state": {
-        "type": "object",
-        "properties": {"isOpen":{"type":"boolean","description":"Controlled open for the record drawer; provide it when the application owns this state."}},
-        "additionalProperties": false
-      },
+      "state": {"type":"object","properties":{"isOpen":{"type":"boolean","description":"Open state."}},"additionalProperties":false},
       "candidates": [
         {
           "id": "record-drawer/record-inside-another-panel",
@@ -22301,13 +22173,13 @@ export const manifest: KitManifest = {
             },
             "required": ["label"],
             "additionalProperties": false,
-            "description": "Primary action shown by record footer; provide it when users can complete the main next step."
+            "description": "The main action, such as saving."
           },
           "cancel": {
             "type": "object",
             "properties": {"label":{"type":"string"}},
             "additionalProperties": false,
-            "description": "Cancel action in record footer; provide it when users can leave the edit flow."
+            "description": "Cancel button; asks first when there are unsaved edits."
           },
           "leading": {
             "type": "object",
@@ -22321,7 +22193,7 @@ export const manifest: KitManifest = {
             },
             "required": ["label"],
             "additionalProperties": false,
-            "description": "Content placed before the main label in record footer; use it for an icon, avatar or other identifier."
+            "description": "Action at the start of the footer, such as deleting."
           },
           "hint": {"x-kit":"node","description":"Supporting hint beside record footer actions; provide it for validation or disabled-action reasons."}
         },
@@ -22384,7 +22256,7 @@ export const manifest: KitManifest = {
               "required": ["type","id"],
               "additionalProperties": false
             },
-            "description": "Record references rendered by record list; provide them when the list should resolve a set of records."
+            "description": "The records to load and show."
           },
           "results": {
             "type": "array",
@@ -22490,7 +22362,7 @@ export const manifest: KitManifest = {
             "description": "Row spacing for the record list; use compact in dense lists and default or comfortable where space allows.",
             "default": "compact"
           },
-          "label": {"type":"string","description":"Accessible name for the record list; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Accessible name of the list."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -22673,18 +22545,15 @@ export const manifest: KitManifest = {
               },
               {"type":"null"}
             ],
-            "description": "Summary data rendered by record peek; provide it when the record has been loaded."
+            "description": "The record to show; `null` closes the panel."
           },
-          "loadDetail": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Asynchronous loader for a record detail; provide it when record peek opens a record preview."
-          },
+          "loadDetail": {"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding.","description":"Loads the record's detail."},
           "returnToWorkspace": {
             "type": "object",
             "properties": {"title":{"type":"string"}},
             "required": ["title"],
             "additionalProperties": false,
-            "description": "Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer."
+            "description": "Goes back to the editable drawer this panel replaced."
           }
         },
         "additionalProperties": false,
@@ -22995,28 +22864,28 @@ export const manifest: KitManifest = {
             "enum": ["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"],
             "description": "Record or file type used by record preview; provide it so the correct preview and label can be chosen."
           },
-          "displayId": {"type":"string","description":"Human-readable record ID shown by record preview; provide it when the record has an external reference."},
-          "title": {"type":"string","description":"Visible title of the record preview; provide it when the item needs a named heading."},
+          "displayId": {"type":"string","description":"Readable record ID; defaults to the summary's."},
+          "title": {"type":"string","description":"Record title; defaults to the summary's."},
           "status": {
             "type": "object",
             "properties": {"label":{"type":"string"},"tone":{"type":"string","enum":["neutral","success","warning","danger","info"]}},
             "required": ["label"],
             "additionalProperties": false,
-            "description": "Current status shown by record preview; provide it when users need to see the item lifecycle."
+            "description": "Current status; defaults to the summary's."
           },
           "properties": {
             "type": "array",
             "items": {"type":"object","properties":{"label":{"type":"string"},"value":{"x-kit":"node"}},"required":["label","value"],"additionalProperties":false},
-            "description": "Labelled record fields shown by record preview; provide them when the preview includes quick facts."
+            "description": "Labelled facts about the record."
           },
-          "href": {"type":"string","description":"Navigation destination used by record preview; set it when the item should open a route or resource."},
-          "loading": {"type":"boolean","description":"Show the record preview loading state; set it while data is being fetched.","default":false},
-          "error": {"type":"string","description":"Failure message shown by record preview; provide it when loading the preview fails."},
+          "href": {"type":"string","description":"Where the title links to; defaults to the summary's."},
+          "loading": {"type":"boolean","description":"Shows the loading state.","default":false},
+          "error": {"type":"string","description":"Message shown instead when loading failed."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           },
-          "id": {"type":"string","description":"Stable identifier for record preview; provide it when selection, linking or accessibility needs a persistent key."}
+          "id": {"type":"string","description":"Element id, for `aria-describedby`."}
         },
         "additionalProperties": false,
         "definitions": {
@@ -23049,7 +22918,7 @@ export const manifest: KitManifest = {
       "whenNotToUse": ["Use RecordDrawer for the full pattern."],
       "props": {
         "type": "object",
-        "properties": {"children":{"x-kit":"node","description":"Content rendered inside the record property bar end; provide it when composing its body or slots."}},
+        "properties": {"children":{"x-kit":"node","description":"Progress or a compact summary, right after the chips."}},
         "additionalProperties": false,
         "required": ["children"]
       },
@@ -23089,14 +22958,14 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the record provider; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The part of the app that shows records."},
           "loadSummaries": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Asynchronous batch loader for record summaries; provide it when record provider renders referenced records."
+            "description": "Loads the summaries of the records on screen, in one batch."
           },
           "loadDetail": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-            "description": "Asynchronous loader for a record detail; provide it when record provider opens a record preview."
+            "description": "Loads the detail of a record when its preview opens."
           },
           "canAskRev": {"type":"boolean","description":"Whether the current reader can use Rev; controls the panel action.","default":true},
           "returnToWorkspace": {
@@ -23403,7 +23272,7 @@ export const manifest: KitManifest = {
             },
             "required": ["type","id","title","leading","fields"],
             "additionalProperties": false,
-            "description": "Summary data rendered by record row; provide it when the record has been loaded."
+            "description": "The loaded record."
           },
           "density": {
             "type": "string",
@@ -23513,8 +23382,8 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "title": {"x-kit":"node","description":"Visible title of the disclosure; provide it when the item needs a named heading."},
-          "count": {"type":"number","description":"Numeric total shown by disclosure; provide it when users need the size of the associated set."},
+          "title": {"x-kit":"node","description":"Heading of the section, also its toggle."},
+          "count": {"type":"number","description":"Item count after the title; at 0 the section starts closed."},
           "actions": {"x-kit":"node","description":"Independent header actions; pressing them never toggles the panel."},
           "headerActions": {"x-kit":"node","description":"Extra independent header controls, alongside the standard list add action."},
           "addAction": {
@@ -23530,7 +23399,7 @@ export const manifest: KitManifest = {
             "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
           },
           "defaultExpanded": {"type":"boolean","description":"Defaults to open without a count, otherwise count > 0. Explicit values always win."},
-          "isExpanded": {"type":"boolean","description":"Controlled expanded for the disclosure; provide it when the application owns this state."},
+          "isExpanded": {"type":"boolean","description":"Expanded state, when the app controls it."},
           "inset": {
             "type": "string",
             "enum": ["section","none"],
@@ -23546,7 +23415,7 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           },
-          "id": {"type":"string","description":"Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key."},
+          "id": {"type":"string","description":"Element id, to link to the section."},
           "placement": {
             "type": "string",
             "enum": ["main","rail"],
@@ -23559,11 +23428,7 @@ export const manifest: KitManifest = {
       "slots": ["title","actions","headerActions","emptyState","description","children"],
       "events": [{"name":"onExpandedChange","payload":{"type":"boolean"}}],
       "actions": [],
-      "state": {
-        "type": "object",
-        "properties": {"isExpanded":{"type":"boolean","description":"Controlled expanded for the disclosure; provide it when the application owns this state."}},
-        "additionalProperties": false
-      },
+      "state": {"type":"object","properties":{"isExpanded":{"type":"boolean","description":"Expanded state, when the app controls it."}},"additionalProperties":false},
       "candidates": [
         {
           "id": "record-section/expanded-empty-main",
@@ -23824,11 +23689,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"type":"string","description":"Accessible name for the responsive panel; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Accessible name of the panel."},
           "active": {"type":"boolean","description":"Open content becomes a modal on small screens; desktop remains in the document layout.","default":true},
           "modalBelow": {
             "anyOf": [{"type":"string","enum":["sm","md"]},{"type":"boolean","const":false}],
-            "description": "Breakpoint below which responsive panel becomes a modal; choose it for narrow layouts.",
+            "description": "Width below which the panel is a modal; `false` for never.",
             "default": "sm"
           },
           "children": {"x-kit":"node"},
@@ -24083,10 +23948,10 @@ export const manifest: KitManifest = {
               },
               {"$ref":"#/definitions/shared1"}
             ],
-            "description": "Element type rendered by reveal; choose it when semantic HTML needs a different tag.",
+            "description": "HTML element to render.",
             "default": "div"
           },
-          "children": {"x-kit":"node","description":"Content rendered inside the reveal; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The content that enters."},
           "delay": {"type":"string","description":"CSS entrance delay; use with `animate-enter-stagger` on a parent for a sequence."},
           "className": {
             "type": "string",
@@ -24138,10 +24003,10 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "context": {"x-kit":"node","description":"Context column of review row; provide it when reviewers need the source of a change."},
-          "summary": {"x-kit":"node","description":"Summary data rendered by review row; provide it when the record has been loaded."},
+          "context": {"x-kit":"node","description":"What is reviewed, with its source."},
+          "summary": {"x-kit":"node","description":"Facts beside it, such as extracted values."},
           "review": {"x-kit":"node","description":"Review content shown by review row; provide it for the proposed change being inspected."},
-          "selected": {"type":"boolean","description":"Whether review row represents the current selection; set it from selection state."},
+          "selected": {"type":"boolean","description":"Marks the current row."},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -24294,7 +24159,7 @@ export const manifest: KitManifest = {
               "required": ["label","value"],
               "additionalProperties": false
             },
-            "description": "Items rendered by the review values; provide them when configuring its content."
+            "description": "The labelled values, in order."
           },
           "children": {"x-kit":"node"},
           "className": {
@@ -24369,7 +24234,7 @@ export const manifest: KitManifest = {
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected search field input."},
+          "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
           "id": {"type":"string"},
           "name": {"type":"string"},
           "form": {"type":"string"},
@@ -24437,14 +24302,14 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "value": {"type":"string","description":"Controlled value displayed by the segmented control; provide it when the application owns the current value."},
+          "value": {"type":"string","description":"Value of the selected option."},
           "options": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "label": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-                "description": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
+                "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
+                "description": {"type":"string","description":"Supporting line, for a label that needs context."},
                 "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
                 "leading": {
                   "oneOf": [
@@ -24531,23 +24396,19 @@ export const manifest: KitManifest = {
                       "additionalProperties": false
                     }
                   ],
-                  "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                  "description": "Icon, avatar, status or other visual before the label."
                 },
-                "shortcut": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-                "isDisabled": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-                "disabledReason": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-                "tone": {
-                  "type": "string",
-                  "enum": ["default","danger"],
-                  "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
-                },
-                "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms for option; provide them when users may search by synonyms."},
+                "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+                "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+                "disabledReason": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+                "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
+                "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms, such as synonyms."},
                 "value": {"type":"string"}
               },
               "required": ["label","value"],
               "additionalProperties": false
             },
-            "description": "Options rendered by the segmented control; provide them when configuring its content."
+            "description": "The choices, in order."
           },
           "size": {
             "type": "string",
@@ -24561,7 +24422,7 @@ export const manifest: KitManifest = {
             "description": "Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment.",
             "default": "neutral"
           },
-          "iconOnly": {"type":"boolean","description":"Show only option icons in segmented control; use it when an accessible label is still provided.","default":false},
+          "iconOnly": {"type":"boolean","description":"Shows only the icons; each label becomes the accessible name and a tooltip.","default":false},
           "hideLabelsBelow": {
             "type": "string",
             "enum": ["sm","md"],
@@ -24581,11 +24442,7 @@ export const manifest: KitManifest = {
       "slots": [],
       "events": [{"name":"onChange","payload":{"type":"string"}}],
       "actions": [],
-      "state": {
-        "type": "object",
-        "properties": {"value":{"type":"string","description":"Controlled value displayed by the segmented control; provide it when the application owns the current value."}},
-        "additionalProperties": false
-      },
+      "state": {"type":"object","properties":{"value":{"type":"string","description":"Value of the selected option."}},"additionalProperties":false},
       "candidates": [
         {
           "id": "segmented-control/list-or-board",
@@ -24648,19 +24505,16 @@ export const manifest: KitManifest = {
                       "items": {
                         "type": "object",
                         "properties": {
-                          "id": {
-                            "type": "string",
-                            "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
-                          },
+                          "id": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
                           "label": {"$ref":"#/definitions/shared2"},
                           "description": {"$ref":"#/definitions/shared3"},
                           "meta": {"$ref":"#/definitions/shared4"},
                           "leading": {"$ref":"#/definitions/shared5"},
                           "shortcut": {"$ref":"#/definitions/shared15"},
-                          "isDisabled": {"$ref":"#/definitions/shared16"},
-                          "disabledReason": {"$ref":"#/definitions/shared17"},
-                          "tone": {"$ref":"#/definitions/shared18"},
-                          "keywords": {"$ref":"#/definitions/shared19"}
+                          "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+                          "disabledReason": {"$ref":"#/definitions/shared16"},
+                          "tone": {"$ref":"#/definitions/shared17"},
+                          "keywords": {"$ref":"#/definitions/shared18"}
                         },
                         "required": ["id","label"],
                         "additionalProperties": false
@@ -24707,8 +24561,8 @@ export const manifest: KitManifest = {
         "additionalProperties": false,
         "x-kit-aria": true,
         "definitions": {
-          "shared2": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-          "shared3": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
+          "shared2": {"type":"string","description":"Visible text of the option, and its accessible name."},
+          "shared3": {"type":"string","description":"Supporting line, for a label that needs context."},
           "shared4": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
           "shared7": {
             "type": "string",
@@ -24790,13 +24644,12 @@ export const manifest: KitManifest = {
               {"$ref":"#/definitions/shared13"},
               {"$ref":"#/definitions/shared14"}
             ],
-            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the label."
           },
-          "shared15": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-          "shared16": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-          "shared17": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-          "shared18": {"type":"string","enum":["default","danger"],"description":"Semantic colour treatment for the option; choose it to convey status or action intent."},
-          "shared19": {"type":"array","items":{"type":"string"},"description":"Extra search terms for option; provide them when users may search by synonyms."},
+          "shared15": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+          "shared16": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+          "shared17": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
+          "shared18": {"type":"array","items":{"type":"string"},"description":"Extra search terms, such as synonyms."},
           "shared1": {
             "type": "object",
             "properties": {
@@ -24805,10 +24658,10 @@ export const manifest: KitManifest = {
               "meta": {"$ref":"#/definitions/shared4"},
               "leading": {"$ref":"#/definitions/shared5"},
               "shortcut": {"$ref":"#/definitions/shared15"},
-              "isDisabled": {"$ref":"#/definitions/shared16"},
-              "disabledReason": {"$ref":"#/definitions/shared17"},
-              "tone": {"$ref":"#/definitions/shared18"},
-              "keywords": {"$ref":"#/definitions/shared19"},
+              "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+              "disabledReason": {"$ref":"#/definitions/shared16"},
+              "tone": {"$ref":"#/definitions/shared17"},
+              "keywords": {"$ref":"#/definitions/shared18"},
               "id": {"anyOf":[{"type":"string"},{"type":"number"}]}
             },
             "required": ["label","id"],
@@ -24883,8 +24736,8 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           },
-          "children": {"x-kit":"node","description":"Content rendered inside the select item; provide it when composing its body or slots."},
-          "description": {"x-kit":"node","description":"Supporting description below the select item title; provide it when the title needs context."},
+          "children": {"x-kit":"node","description":"Text of the option."},
+          "description": {"x-kit":"node","description":"Supporting line below the text."},
           "meta": {"type":"string","description":"Compact neutral metadata, rendered only in the option list."},
           "leading": {
             "oneOf": [
@@ -24971,15 +24824,11 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Content placed before the main label in select item; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the text."
           },
-          "shortcut": {"type":"string","description":"Keyboard shortcut displayed by select item; set it when the same action also has a registered shortcut."},
-          "disabledReason": {"type":"string","description":"Explain why the select item cannot be used; provide it when disabling an available-looking action."},
-          "tone": {
-            "type": "string",
-            "enum": ["default","danger"],
-            "description": "Semantic colour treatment for the select item; choose it to convey status or action intent."
-          },
+          "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+          "disabledReason": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+          "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive choice."},
           "href": {"type":"string"},
           "target": {"type":"string"},
           "rel": {"type":"string"},
@@ -25040,12 +24889,9 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "id": {
-            "anyOf": [{"type":"string"},{"type":"number"}],
-            "description": "Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key."
-          },
+          "id": {"anyOf":[{"type":"string"},{"type":"number"}],"description":"Stable key of the section."},
           "title": {"x-kit":"node","description":"Small heading above the group."},
-          "children": {"x-kit":"node","description":"Content rendered inside the select section; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The section's `SelectItem`s."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -25287,7 +25133,7 @@ export const manifest: KitManifest = {
         "properties": {
           "children": {
             "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function/render prop requires application code; it is not a literal or binding."}],
-            "description": "Content rendered inside the sheet; provide it when composing its body or slots."
+            "description": "The sheet's parts: header, body and footer."
           },
           "side": {"type":"string","enum":["bottom","left","right"],"description":"Edge it slides in from. Default `right`.","default":"right"},
           "size": {
@@ -25304,7 +25150,7 @@ export const manifest: KitManifest = {
           "isDismissable": {"type":"boolean","description":"Close on a click outside (backdrop). Default true when modal, false when not."},
           "isKeyboardDismissDisabled": {"type":"boolean","description":"Disable closing with Escape.","default":false},
           "isOpen": {"type":"boolean","description":"Controlled open state (only when not inside a `DialogTrigger`)."},
-          "defaultOpen": {"type":"boolean","description":"Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes."},
+          "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
           "initialFocusRef": {
             "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
             "description": "Element to focus when the surface opens instead of the first tabbable element."
@@ -26251,6 +26097,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "size": {"type":"string","enum":["md","lg"],"description":"Item height: `lg` uses the list row height.","default":"md"},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -26583,9 +26430,9 @@ export const manifest: KitManifest = {
           "badge": {"x-kit":"node","description":"Trailing count or status, hidden in the rail."},
           "badgeLabel": {"type":"string","description":"Accessible text for an icon-only badge, such as \"Pinned\"."},
           "trailing": {"x-kit":"node","description":"Non-interactive trailing visual. Give it a label when it conveys information."},
-          "trailingLabel": {"type":"string","description":"Text for the trailing control in the sidebar item; customize it for the surrounding action."},
+          "trailingLabel": {"type":"string","description":"Accessible name of `trailing`."},
           "isDisabled": {"type":"boolean","description":"Disable navigation or the action while retaining its reason.","default":false},
-          "disabledReason": {"type":"string","description":"Explain why the sidebar item cannot be used; provide it when disabling an available-looking action."},
+          "disabledReason": {"type":"string","description":"With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip."},
           "count": {"type":"number","description":"Needs-attention count; inline when expanded and positioned on the item corner in a rail."},
           "tooltip": {"type":"string","description":"Plain-text label for the rail tooltip when `children` isn't a string."},
           "asChild": {
@@ -26666,15 +26513,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the sidebar provider; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"The app: the `Sidebar` and the page beside it."},
           "collapsed": {"type":"boolean","description":"Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load)."},
-          "defaultCollapsed": {
-            "type": "boolean",
-            "description": "Initial uncontrolled collapsed state of sidebar provider; set it when the sidebar should start closed.",
-            "default": false
-          },
-          "mobileOpen": {"type":"boolean","description":"Controlled mobile drawer state of sidebar provider; provide it when the app owns that drawer."},
-          "defaultMobileOpen": {"type":"boolean","description":"Initial uncontrolled mobile drawer state of sidebar provider; set it when it should start open.","default":false}
+          "defaultCollapsed": {"type":"boolean","description":"Starts as the icon rail, when uncontrolled.","default":false},
+          "mobileOpen": {"type":"boolean","description":"Phone sheet open state, when the app controls it."},
+          "defaultMobileOpen": {"type":"boolean","description":"Phone sheet starts open, when uncontrolled.","default":false}
         },
         "additionalProperties": false,
         "required": ["children"]
@@ -26746,15 +26589,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "icon": {"x-kit":"node","description":"Icon shown by sidebar section; choose it when the item needs a recognizable visual cue."},
-          "label": {"type":"string","description":"Accessible name for the sidebar section; provide it when the control needs a clear label."},
+          "icon": {"x-kit":"node","description":"Leading icon; the only visible part in the rail."},
+          "label": {"type":"string","description":"Visible name of the section; its accessible name in the rail."},
           "isActive": {"type":"boolean","description":"Highlights the header (e.g. the current page is inside the section)."},
           "expanded": {"type":"boolean","description":"Controlled expanded state."},
-          "defaultExpanded": {
-            "type": "boolean",
-            "description": "Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes.",
-            "default": false
-          },
+          "defaultExpanded": {"type":"boolean","description":"Starts expanded, when uncontrolled.","default":false},
           "children": {"x-kit":"node","description":"Nested items (28px rows, 14px icons), shown indented under the header when expanded."},
           "className": {
             "type": "string",
@@ -26903,7 +26742,7 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           },
-          "label": {"type":"string","description":"Accessible name for the sidebar trigger; provide it when the control needs a clear label."}
+          "label": {"type":"string","description":"Accessible name of the button.","default":"Open navigation"}
         },
         "additionalProperties": false
       },
@@ -27041,10 +26880,7 @@ export const manifest: KitManifest = {
             "anyOf": [{"type":"number"},{"type":"array","items":{"type":"number"}}],
             "description": "A number for one thumb, an array for one thumb per entry (a range)."
           },
-          "defaultValue": {
-            "anyOf": [{"type":"number"},{"type":"array","items":{"type":"number"}}],
-            "description": "Initial uncontrolled value for the slider; use it when the application does not control subsequent changes."
-          },
+          "defaultValue": {"anyOf":[{"type":"number"},{"type":"array","items":{"type":"number"}}],"description":"Starting value, when uncontrolled."},
           "min": {"type":"number","description":"Lowest value.","default":0},
           "max": {"type":"number","description":"Highest value.","default":100},
           "disabled": {"type":"boolean","description":"Radix compatibility: prefer `isDisabled`."},
@@ -27168,9 +27004,9 @@ export const manifest: KitManifest = {
             "items": {
               "type": "object",
               "properties": {
-                "id": {"type":"string","description":"Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."},
-                "label": {"type":"string","description":"Accessible name for the option; provide it when the control needs a clear label."},
-                "description": {"type":"string","description":"Supporting description below the option title; provide it when the title needs context."},
+                "id": {"type":"string","description":"Stable identifier, used for selection, links and accessibility."},
+                "label": {"type":"string","description":"Visible text of the option, and its accessible name."},
+                "description": {"type":"string","description":"Supporting line, for a label that needs context."},
                 "meta": {"type":"string","description":"Compact list-only metadata, such as a person's project or organization role."},
                 "leading": {
                   "oneOf": [
@@ -27257,17 +27093,13 @@ export const manifest: KitManifest = {
                       "additionalProperties": false
                     }
                   ],
-                  "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                  "description": "Icon, avatar, status or other visual before the label."
                 },
-                "shortcut": {"type":"string","description":"Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."},
-                "isDisabled": {"type":"boolean","description":"Disable interaction with the option; use it when the action is unavailable."},
-                "disabledReason": {"type":"string","description":"Explain why the option cannot be used; provide it when disabling an available-looking action."},
-                "tone": {
-                  "type": "string",
-                  "enum": ["default","danger"],
-                  "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
-                },
-                "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms for option; provide them when users may search by synonyms."},
+                "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
+                "isDisabled": {"type":"boolean","description":"The option cannot be chosen now."},
+                "disabledReason": {"type":"string","description":"With `isDisabled`, why the option cannot be chosen."},
+                "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
+                "keywords": {"type":"array","items":{"type":"string"},"description":"Extra search terms, such as synonyms."},
                 "directionLabels": {
                   "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
                   "description": "Direction words for this field, e.g. [\"Oldest first\", \"Newest first\"]. Default ascending / descending."
@@ -27276,14 +27108,14 @@ export const manifest: KitManifest = {
               "required": ["id","label"],
               "additionalProperties": false
             },
-            "description": "Options rendered by the sort menu; provide them when configuring its content."
+            "description": "The fields people can sort by."
           },
           "value": {
             "type": "object",
             "properties": {"field":{"type":"string"},"direction":{"type":"string","enum":["asc","desc"]}},
             "required": ["field","direction"],
             "additionalProperties": false,
-            "description": "Controlled value displayed by the sort menu; provide it when the application owns the current value."
+            "description": "The current field and direction."
           },
           "defaultValue": {
             "type": "object",
@@ -27292,7 +27124,7 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "The view's default order: the button shows the sort only when it differs, and \"Reset\" returns here."
           },
-          "label": {"type":"string","description":"Accessible name for the sort menu; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Text of the trigger.","default":"Sort"},
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
             "description": "Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it.",
@@ -27327,7 +27159,7 @@ export const manifest: KitManifest = {
             "properties": {"field":{"type":"string"},"direction":{"type":"string","enum":["asc","desc"]}},
             "required": ["field","direction"],
             "additionalProperties": false,
-            "description": "Controlled value displayed by the sort menu; provide it when the application owns the current value."
+            "description": "The current field and direction."
           }
         },
         "additionalProperties": false
@@ -27728,13 +27560,13 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "children": {"x-kit":"node","description":"Content rendered inside the stat card action; provide it when composing its body or slots."},
+          "children": {"x-kit":"node","description":"Text or icon of the action."},
           "href": {"type":"string","description":"Navigate through the Kit router when set."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
           },
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the stat card action; use it when the action is unavailable."}
+          "isDisabled": {"type":"boolean","description":"Turns the action off."}
         },
         "additionalProperties": false,
         "x-kit-aria": true,
@@ -27786,7 +27618,7 @@ export const manifest: KitManifest = {
               "required": ["label","value"],
               "additionalProperties": false
             },
-            "description": "Items rendered by the stat group; provide them when configuring its content."
+            "description": "The stats, in the order they are shown."
           },
           "layout": {
             "type": "string",
@@ -27888,7 +27720,7 @@ export const manifest: KitManifest = {
           "category": {
             "type": "string",
             "enum": ["backlog","blocked","cancelled","done","in-progress","in-review","todo"],
-            "description": "Category that selects the matching visual and label for status icon; set it from the item status."
+            "description": "Status category; sets the glyph and its colour."
           },
           "color": {"type":"string","description":"Any CSS colour or `var(--token)`. Defaults to the category's token colour."},
           "progress": {
@@ -27949,7 +27781,7 @@ export const manifest: KitManifest = {
           "category": {
             "type": "string",
             "enum": ["backlog","blocked","cancelled","done","in-progress","in-review","todo"],
-            "description": "Category that selects the matching visual and label for status label; set it from the item status."
+            "description": "Status category; sets the glyph and its colour."
           },
           "color": {"type":"string","description":"Icon colour (any CSS colour or `var(--token)`); the text stays neutral."},
           "progress": {"type":"number","description":"Filled fraction (0–1) within an active category."},
@@ -29708,7 +29540,7 @@ export const manifest: KitManifest = {
             "anyOf": [{"x-kit":"node"},{"$ref":"#/definitions/shared1"}],
             "description": "Shown when the field is invalid; defaults to the browser/validator message."
           },
-          "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected text field input."},
+          "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
           "multiline": {"type":"boolean","description":"Render a multi-line TextArea instead of an input.","default":false},
           "inputClassName": {"type":"string","description":"Classes for the input/textarea element (className styles the wrapper)."},
           "size": {
@@ -29828,7 +29660,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"type":"string","description":"Accessible name for the tier stepper; provide it when the control needs a clear label."},
+          "label": {"type":"string","description":"Visible label and accessible name."},
           "options": {
             "type": "array",
             "items": {
@@ -29837,17 +29669,14 @@ export const manifest: KitManifest = {
               "required": ["value","label"],
               "additionalProperties": false
             },
-            "description": "Options rendered by the tier stepper; provide them when configuring its content."
+            "description": "The tiers, from low to high."
           },
-          "value": {
-            "anyOf": [{"type":"string"},{"type":"number"}],
-            "description": "Controlled value displayed by the tier stepper; provide it when the application owns the current value."
-          },
+          "value": {"anyOf":[{"type":"string"},{"type":"number"}],"description":"Value of the current tier."},
           "minReason": {"type":"string","description":"Text shown when decrement is unavailable."},
           "maxReason": {"type":"string","description":"Text shown when increment is unavailable."},
           "description": {"type":"string","description":"Supporting text, such as `was Medium · Changed`, read with the spinbutton."},
           "size": {"type":"string","const":"lg","description":"The decision-page control size.","default":"lg"},
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the tier stepper; use it when the action is unavailable.","default":false},
+          "isDisabled": {"type":"boolean","description":"Turns the control off.","default":false},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -29861,12 +29690,7 @@ export const manifest: KitManifest = {
       "actions": [],
       "state": {
         "type": "object",
-        "properties": {
-          "value": {
-            "anyOf": [{"type":"string"},{"type":"number"}],
-            "description": "Controlled value displayed by the tier stepper; provide it when the application owns the current value."
-          }
-        },
+        "properties": {"value":{"anyOf":[{"type":"string"},{"type":"number"}],"description":"Value of the current tier."}},
         "additionalProperties": false
       },
       "candidates": [
@@ -30060,13 +29884,13 @@ export const manifest: KitManifest = {
               "required": ["id","createdAt","action"],
               "additionalProperties": false
             },
-            "description": "Items rendered by the timeline; provide them when configuring its content."
+            "description": "The events, in the order they are shown."
           },
           "now": {
             "x-kit-unsupported": "Date is a runtime object, not a JSON object.",
             "description": "Reference time used by timeline for relative labels; provide it for deterministic rendering or tests."
           },
-          "limit": {"type":"number","description":"Maximum events shown by timeline; set it when older activity should be collapsed.","default":5},
+          "limit": {"type":"number","description":"Events shown before \"Show more\".","default":5},
           "density": {
             "type": "string",
             "enum": ["default","compact"],
@@ -30240,14 +30064,9 @@ export const manifest: KitManifest = {
             },
             "required": ["id","createdAt","action"],
             "additionalProperties": false,
-            "description": "Timeline event rendered by timeline item; provide it when showing activity history."
+            "description": "The event to show."
           },
-          "as": {
-            "type": "string",
-            "enum": ["li","div"],
-            "description": "Element type rendered by timeline item; choose it when semantic HTML needs a different tag.",
-            "default": "li"
-          },
+          "as": {"type":"string","enum":["li","div"],"description":"HTML element: `div` outside a list.","default":"li"},
           "now": {
             "x-kit-unsupported": "Date is a runtime object, not a JSON object.",
             "description": "Reference time used by timeline item for relative labels; provide it for deterministic rendering or tests."
@@ -30502,9 +30321,9 @@ export const manifest: KitManifest = {
           "crossOffset": {"type":"number","description":"Shift the tooltip along the trigger's cross axis, in CSS pixels."},
           "delay": {"type":"number","description":"Hover delay before opening, ms. Default 500 (keyboard focus opens immediately).","default":500},
           "closeDelay": {"type":"number","description":"Delay before closing, ms. Default 0.","default":0},
-          "isDisabled": {"type":"boolean","description":"Disable interaction with the tooltip; use it when the action is unavailable."},
-          "isOpen": {"type":"boolean","description":"Controlled open for the tooltip; provide it when the application owns this state."},
-          "defaultOpen": {"type":"boolean","description":"Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes."},
+          "isDisabled": {"type":"boolean","description":"Never shows the tooltip."},
+          "isOpen": {"type":"boolean","description":"Open state, when the app controls it."},
+          "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
@@ -30516,11 +30335,7 @@ export const manifest: KitManifest = {
       "slots": ["children","content"],
       "events": [{"name":"onOpenChange","payload":{"type":"boolean"}}],
       "actions": [],
-      "state": {
-        "type": "object",
-        "properties": {"isOpen":{"type":"boolean","description":"Controlled open for the tooltip; provide it when the application owns this state."}},
-        "additionalProperties": false
-      },
+      "state": {"type":"object","properties":{"isOpen":{"type":"boolean","description":"Open state, when the app controls it."}},"additionalProperties":false},
       "candidates": [
         {
           "id": "tooltip/what-a-button-will-do",
@@ -30739,9 +30554,9 @@ export const manifest: KitManifest = {
             "description": "Optional app drag ref; standard React ref is also supported."
           },
           "isOverlay": {"type":"boolean","description":"Card is the floating drag preview."},
-          "displayId": {"x-kit":"node","description":"Human-readable record ID shown by work item kanban card; provide it when the record has an external reference."},
+          "displayId": {"x-kit":"node","description":"Readable record ID, such as `ENG-123`."},
           "menu": {"x-kit":"node","description":"Right side of the header row (usually a `KanbanCardMenuButton`)."},
-          "title": {"x-kit":"node","description":"Visible title of the work item kanban card; provide it when the item needs a named heading."},
+          "title": {"x-kit":"node","description":"Title of the work item."},
           "priority": {"x-kit":"node","description":"Priority badge — capitalised via `formatPriorityLabel` by the caller's badge."},
           "tags": {"x-kit":"node","description":"Outline tags, e.g. `<KanbanCardTag>Bug</KanbanCardTag>`."},
           "children": {"x-kit":"node","description":"Extra rows between the tags and the footer (progress, expanded content)."},
@@ -30867,10 +30682,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "item": {
-            "x-kit-unsupported": "Unresolved generic T requires an app binding.",
-            "description": "Work item rendered by work item row; provide it when the row represents a particular task."
-          },
+          "item": {"x-kit-unsupported":"Unresolved generic T requires an app binding.","description":"The work item to show."},
           "identifier": {"x-kit":"node","description":"Muted, tabular record identifier; kept separate from the title."},
           "leading": {
             "anyOf": [
@@ -30961,7 +30773,7 @@ export const manifest: KitManifest = {
             "description": "Status, priority, type glyphs or icon pickers; siblings of the open button."
           },
           "metadata": {"x-kit":"node","description":"Quiet progress, story points, avatars and read-only status."},
-          "reviewer": {"x-kit":"node","description":"Reviewer content shown by work item row; provide it when the work item has an assigned reviewer."},
+          "reviewer": {"x-kit":"node","description":"The assigned reviewer, such as an avatar."},
           "actions": {"x-kit":"node","description":"Quick controls. Use icon PropertySelect controls and actionsAlwaysVisible in compact rows."},
           "actionsAlwaysVisible": {"type":"boolean","description":"Touch always reveals controls, regardless of this desktop override.","default":false},
           "compact": {"type":"boolean","description":"Use the denser presentation of work item row; enable it in narrow or information-dense layouts."},

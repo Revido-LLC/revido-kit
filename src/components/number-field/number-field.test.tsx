@@ -343,6 +343,12 @@ describe("NumberField reading and stepping", () => {
       { start: undefined, steps: [["insertText", "1,23"], ["insertText", "1,234"], ["historyUndo", "1,23"], ["historyRedo", "1,234"]], number: 1234 },
       { start: 1234, steps: [["insertFromAutoComplete", ""], ["insertText", "1,23"], ["historyUndo", ""], ["historyUndo", "1,234"], ["historyRedo", ""], ["historyRedo", "1,23"]], number: 1.23 },
       { start: 1234.5, steps: [["deleteContentBackward", ""], ["insertText", "1,23"], ["historyUndo", "1,234.5"]], number: 1234.5 },
+      // The same text twice: 123 left by Backspace, then 1.23 typed over it.
+      { start: 1234, steps: [["deleteContentBackward", "1,23"], ["insertText", "1,234"], ["insertText", "1,23"], ["historyUndo", "1,234"], ["historyUndo", "1,23"]], number: 123 },
+      { start: 1234, steps: [["deleteContentBackward", "1,23"], ["insertText", "1,234"], ["insertText", "1,23"], ["historyUndo", "1,234"], ["historyUndo", "1,23"], ["historyRedo", "1,234"], ["historyRedo", "1,23"]], number: 1.23 },
+      { start: undefined, steps: [["insertText", "1,23"], ["insertText", "1,234"], ["deleteContentBackward", "1,23"], ["insertText", "1,235"], ["historyUndo", "1,23"], ["historyUndo", "1,234"], ["historyUndo", "1,23"]], number: 1.23 },
+      // An edit after an undo: what was undone is gone.
+      { start: undefined, steps: [["insertText", "1,23"], ["historyUndo", ""], ["insertText", "1"], ["insertText", "1,234"], ["deleteContentBackward", "1,23"]], number: 123 },
     ] as const) {
       const onChange = show({ defaultValue: start });
       for (const [inputType, text] of steps) {
@@ -354,6 +360,19 @@ describe("NumberField reading and stepping", () => {
       else expect(onChange).toHaveBeenLastCalledWith(number);
       cleanup();
     }
+  });
+
+  it("brings back a replaced amount after leaving the field", () => {
+    show({ defaultValue: 250.5 });
+    const edit = (inputType: string, value: string) => fireEvent.input(field(), { target: { value }, inputType });
+    edit("deleteContentBackward", "");
+    edit("insertText", "1,250.5");
+    // The field writes the same text, so the browser can still undo.
+    fireEvent.blur(field());
+    edit("historyUndo", "250.5");
+    expect(field()).toHaveValue("250.5");
+    edit("historyRedo", "1,250.5");
+    expect(field()).toHaveValue("1,250.5");
   });
 
   it("does not bring back an amount it refused", () => {

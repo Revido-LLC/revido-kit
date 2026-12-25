@@ -29,6 +29,7 @@ export const isChoice = (value: ThemeValue): value is ChoiceValue => 'options' i
 
 const PAGE_STEPS = ['0', '25', '50'] as const;
 const SURFACES = ['page', 'canvas', 'raised', 'sunken', 'brand'] as const;
+const SURFACE_HINT = 'Canvas is the app shell, raised is like a card, sunken is below the page';
 const strength = (path: string, label: string, max: number): NumberValue => ({path, label, min: 0, max, step: 0.1, base: 1, perMode: true});
 const surface = (path: string, label: string, base: (typeof SURFACES)[number]): ChoiceValue => ({path, label, options: SURFACES, base, perMode: true});
 
@@ -50,19 +51,19 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
     strength('border.strong', 'Strong', 3),
     strength('border.input', 'Fields', 3),
   ]},
-  {label: 'Messages', values: [
+  {label: 'Messages', hint: SURFACE_HINT, values: [
     surface('chat.surface', 'Background', 'canvas'),
     surface('chat.incoming', 'Received', 'raised'),
     surface('chat.outgoing', 'Sent', 'brand'),
     strength('chat.border', 'Bubble line', 3),
-    {path: 'chat.radius', label: 'Bubble corners', min: 0, max: 28, step: 1, base: 10, follows: 'radius.dialog'},
+    {path: 'chat.radius', label: 'Bubble corners, pixels', min: 0, max: 28, step: 1, base: 10, follows: 'radius.dialog'},
   ]},
-  {label: 'Sidebar', values: [
+  {label: 'Sidebar', hint: SURFACE_HINT, values: [
     surface('sidebar.surface', 'Background', 'canvas'),
     {path: 'sidebar.current', label: 'Current item', options: ['neutral', 'brand'], base: 'neutral'},
-    {path: 'sidebar.marker', label: 'Marker', min: 0, max: 6, step: 1, base: 0},
+    {path: 'sidebar.marker', label: 'Current item marker, pixels', min: 0, max: 6, step: 1, base: 0},
   ]},
-  {label: 'Page, labels and size', values: [
+  {label: 'Page, labels and size', hint: 'Page and app shell: a higher number is a darker gray', values: [
     {path: 'surface.page', label: 'Page, light mode', options: PAGE_STEPS, base: '25'},
     {path: 'surface.canvas', label: 'App shell, light mode', options: [...PAGE_STEPS, '75', '100'], base: '75'},
     {path: 'font.labels', label: 'Group labels', options: ['uppercase', 'sentence'], base: 'uppercase'},
@@ -90,7 +91,7 @@ export interface PlaygroundState {
 }
 
 /** What opens by default: one real screen, then the parts a look changes most. */
-export const DEFAULT_SHOW = ['invoice-review', 'button', 'badge', 'segmented-control', 'text-field', 'select', 'card', 'sidebar', 'calendar', 'callout', 'filter-bar'] as const;
+export const DEFAULT_SHOW = ['invoice-review', 'button', 'badge', 'segmented-control', 'text-field', 'select', 'card', 'chat-thread', 'sidebar', 'calendar', 'callout', 'filter-bar'] as const;
 export const DEFAULT_STATE: PlaygroundState = {look: {}, show: DEFAULT_SHOW, mode: 'light', compare: true, examples: false, bare: false};
 
 /** Two places to start from. They only fill in values; there is no soft or sharp kit behind them. */
@@ -129,16 +130,22 @@ export function readValue(path: string, raw: string): string | number | undefine
   return undefined;
 }
 
-/** What a value is in one mode. For both modes at once it is the light value when the two differ. */
-export function valueOf(look: Look, path: string, scope: Scope = 'both'): string | number | undefined {
-  const own = look[`${path}.${scope === 'both' ? 'light' : scope}`] ?? look[path];
-  if (own !== undefined) return own;
+/** What the theme uses for a value that is not set. */
+function unset(look: Look, path: string): string | number | undefined {
   const value = VALUES.get(path);
   return value && !isChoice(value) && value.follows ? valueOf(look, value.follows) : value?.base;
 }
 
+/** What a value is in one mode. For both modes at once it is the light value when the two differ. */
+export function valueOf(look: Look, path: string, scope: Scope = 'both'): string | number | undefined {
+  return look[`${path}.${scope === 'both' ? 'light' : scope}`] ?? look[path] ?? unset(look, path);
+}
+
 /** True when light and dark have their own value. */
 export const differs = (look: Look, path: string) => valueOf(look, path, 'light') !== valueOf(look, path, 'dark');
+
+/** True when the theme does not use the Kit default for a value. */
+export const isChanged = (look: Look, path: string) => differs(look, path) || valueOf(look, path) !== unset(look, path);
 
 /** Sets one value, or drops it when it is what the theme would use anyway. */
 export function withValue(look: Look, path: string, value: string | number | undefined, scope: Scope = 'both'): Look {
@@ -146,9 +153,9 @@ export function withValue(look: Look, path: string, value: string | number | und
   const key = scope === 'both' ? path : `${path}.${scope}`;
   if (scope === 'both') for (const mode of MODES) delete next[`${path}.${mode}`];
   delete next[key];
-  const otherwise = scope === 'both' ? valueOf(next, path) : next[path] ?? VALUES.get(path)?.base;
-  if (value !== undefined && value !== otherwise) next[key] = value;
-  return next;
+  if (value !== undefined && value !== (next[path] ?? unset(next, path))) next[key] = value;
+  // Two modes that end up the same are one value again, so a theme has one address.
+  return scope === 'both' || differs(next, path) ? next : withValue(next, path, valueOf(next, path));
 }
 
 const PATHS = [...[...VALUES.values()].flatMap(({path, perMode}) => perMode ? [path, `${path}.light`, `${path}.dark`] : [path]), ...COLORS];
@@ -223,13 +230,8 @@ function nested(look: Look): ThemeValues {
     else values[group] = {...(values[group] as Record<string, Entry> | undefined), [key]: group === 'surface' ? Number(entry) : entry};
   };
   for (const {path, base} of VALUES.values()) {
-    if (differs(look, path)) {
-      const modes = MODES.map(mode => [mode, valueOf(look, path, mode)!] as const).filter(([, value]) => value !== base);
-      put(path, Object.fromEntries(modes));
-    } else if (look[path] !== undefined || look[`${path}.light`] !== undefined) {
-      const value = valueOf(look, path, 'light')!;
-      if (value !== base || look[path] === base) put(path, value);
-    }
+    if (differs(look, path)) put(path, Object.fromEntries(MODES.map(mode => [mode, valueOf(look, path, mode)!] as const).filter(([, value]) => value !== base)));
+    else if (isChanged(look, path)) put(path, valueOf(look, path)!);
   }
   for (const path of COLORS) if (look[path] !== undefined) put(path, look[path]);
   return values;

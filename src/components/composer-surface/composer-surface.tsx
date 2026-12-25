@@ -2,6 +2,7 @@
 
 import { Fragment, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import { touchText } from "../../lib/control-styles";
 import { richTextClassName } from "../../lib/rich-text-styles";
 import { composerStyle as look } from "../../lib/thread-styles";
 
@@ -79,7 +80,7 @@ export function ComposerSurface({ children, elevation = "flat", header, footer, 
   return (
     <ComposerShell {...props} data-slot="composer-surface" elevation={elevation} header={header} footer={footer}>
       <div data-slot="composer-surface-text" className={cn("min-w-0 overflow-y-auto scrollbar-subtle", raised && look.inset)} style={composerTextHeight(minHeight, maxHeight)}>
-        <div dir="auto" className={cn(richTextClassName, raised && look.readingText)}>{typeof children === "string" ? <Paragraphs text={children} /> : children}</div>
+        <div dir="auto" className={cn(richTextClassName, touchText, raised && look.readingText)}>{typeof children === "string" ? <Paragraphs text={children} /> : children}</div>
       </div>
     </ComposerShell>
   );

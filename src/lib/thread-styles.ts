@@ -45,7 +45,7 @@ export const composerStyle = {
   raised: "composer-raised p-3",
   inset: "px-2 pt-1",
   footer: "pt-3 [&>*]:min-h-control-height-md",
-  readingText: "text-reading leading-6 composer-glyphs",
+  readingText: "text-reading leading-6 composer-glyphs pointer-coarse:text-base pointer-coarse:leading-6",
   /** The same, for the text inside the editor. */
-  editorReadingText: "[&_.tiptap]:text-reading [&_.tiptap]:leading-6 [&_.tiptap]:composer-glyphs",
+  editorReadingText: "[&_.tiptap]:text-reading [&_.tiptap]:leading-6 [&_.tiptap]:composer-glyphs pointer-coarse:[&_.tiptap]:text-base pointer-coarse:[&_.tiptap]:leading-6",
 } as const;

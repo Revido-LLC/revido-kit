@@ -1,6 +1,6 @@
 "use client";
 
-import { controlVariants, type ControlShape, type ControlSize } from "../../lib/control-styles";
+import { controlVariants, touchText, type ControlShape, type ControlSize } from "../../lib/control-styles";
 import type { ReactNode } from "react";
 import {
   FieldError as AriaFieldError,
@@ -35,9 +35,10 @@ export const fieldStyles = {
  * The input-like frame shared by text-entry controls (NumberField, SearchField,
  * ComboBox, DateField/DatePicker) and the Select trigger: 32px tall (28 compact),
  * 6px radius (`shape="button"` for the corners of the theme's buttons), `border-input` on `background-control`, cobalt focus-visible halo.
+ * On touch screens its text is 16px at every size, also in a Select, so fields beside each other match.
  */
 export const fieldControlVariants = ({ size, variant, shape }: { size?: ControlSize; variant?: "default" | "subtle" | "ghost"; shape?: ControlShape } = {}) =>
-  `flex w-full items-center gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 ${controlVariants({ size, variant, shape })}`;
+  `flex w-full items-center gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 ${controlVariants({ size, variant, shape })} ${touchText}`;
 
 /** Classes for the bare `<input>` inside a field frame. */
 export const fieldInputClassName =

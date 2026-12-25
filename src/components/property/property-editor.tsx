@@ -23,7 +23,7 @@ export function PropertyEditor({ className, ref, size = "sm", variant = "ghost",
     "min-w-0 flex-1 overflow-y-auto px-2 leading-4 scrollbar-subtle",
     size === "sm" || size === "compact" ? "text-xs" : size === "lg" ? "text-sm" : "text-body",
     // Unlayered ProseMirror prose rules need explicit overrides to align the first control line.
-    "[&_.tiptap]:gap-0 [&_.tiptap]:py-1.5 [&_.tiptap]:leading-4 [&_[data-slot=editor]_p]:leading-4!",
+    "[&_.tiptap]:gap-0 [&_.tiptap]:py-1.5 [&_.tiptap]:leading-4 [&_[data-slot=editor]_p]:leading-4! pointer-coarse:[&_.tiptap]:text-base",
     size === "sm" || size === "compact" ? "[&_.tiptap]:min-h-control-height-sm [&_.tiptap]:text-xs" : size === "lg" ? "[&_.tiptap]:min-h-control-height-lg [&_.tiptap]:text-sm" : "[&_.tiptap]:min-h-control-height-md [&_.tiptap]:text-body",
     className,
   )} {...props} />;

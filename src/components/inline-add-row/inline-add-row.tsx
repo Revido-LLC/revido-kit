@@ -90,7 +90,7 @@ export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, ful
       >
         {editing && onCreate ? <>
           <Icon as={Plus} size="sm" tone="tertiary" />
-          <TextField aria-label={label} placeholder={placeholder ?? `${label}…`} value={draft} onChange={setDraft} isReadOnly={pending} aria-busy={pending || undefined} className="min-w-0 flex-1" inputClassName="h-auto min-h-0 px-1.5 py-0 text-body" onKeyDown={(event) => {
+          <TextField aria-label={label} enterKeyHint="done" placeholder={placeholder ?? `${label}…`} value={draft} onChange={setDraft} isReadOnly={pending} aria-busy={pending || undefined} className="min-w-0 flex-1" inputClassName="h-auto min-h-0 px-1.5 py-0 text-body" onKeyDown={(event) => {
             if (event.key === "Enter") { event.preventDefault(); void submit(); }
             else if (event.key === "Escape" && !saving.current) { event.preventDefault(); setDraft(""); setError(null); restoreFocus.current = true; changeOpen(false); }
           }} />

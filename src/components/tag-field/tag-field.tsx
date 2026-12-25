@@ -150,6 +150,8 @@ export function TagField({
           id={inputId}
           name={name}
           type="text"
+          // Without it Android offers "Next", which leaves the field instead of adding the tag.
+          enterKeyHint="enter"
           value={draft}
           disabled={isDisabled}
           placeholder={value.length === 0 ? placeholder : undefined}

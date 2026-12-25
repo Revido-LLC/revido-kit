@@ -172,6 +172,7 @@ export function EditableTitle({
         data-slot="editable-title"
         data-mode={mode}
         rows={1}
+        enterKeyHint="done"
         value={inputValue}
         title={truncate && value ? value : undefined}
         disabled={disabled}

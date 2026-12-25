@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useId, useMemo, type ComponentP
 import { mergeRefs } from "react-aria";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { touchText } from "../../lib/control-styles";
 import { surfaceTier } from "../../lib/surface-styles";
 import { OptionItemContent, type OptionItemContentProps } from "../option/option-item-content";
 import { Dialog } from "../dialog/dialog";
@@ -82,6 +83,7 @@ export function CommandInput({ className, autoFocus, ref, ...props }: CommandInp
         ref={inputRef}
         className={cn(
           "h-full min-w-0 flex-1 appearance-none border-0! bg-transparent text-body text-foreground shadow-none! ring-0 outline-none!",
+            touchText,
           "placeholder:text-foreground-tertiary disabled:opacity-50",
           "focus:border-0! focus:shadow-none! focus:ring-0 focus:outline-none!",
           "focus-visible:border-0! focus-visible:shadow-none! focus-visible:ring-0 focus-visible:outline-none!",

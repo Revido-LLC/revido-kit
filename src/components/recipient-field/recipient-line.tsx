@@ -7,7 +7,7 @@ import {
 } from "react-aria-components";
 import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
-import { controlMultilineVariants } from "../../lib/control-styles";
+import { controlMultilineVariants, touchText } from "../../lib/control-styles";
 import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
 import { useClipboard } from "../../lib/use-clipboard";
 import { useKitMessages } from "../../providers/kit-messages";
@@ -409,7 +409,7 @@ export function RecipientLine({
               setDraft("");
               nextFocus.current = editing.index;
             } : undefined}
-            className={cn("h-(--size-step-7) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed pointer-coarse:text-base", !plain && (items.length ? "pe-2" : "px-2"), draft ? "min-w-(--size-step-32)" : "min-w-px", editedIndex >= 0 && "order-1")}
+            className={cn("h-(--size-step-7) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed", touchText, !plain && (items.length ? "pe-2" : "px-2"), draft ? "min-w-(--size-step-32)" : "min-w-px", editedIndex >= 0 && "order-1")}
           />
           <Popover {...placementProps} offset={4} triggerRef={frameRef} style={kitLayerStyle} className={listBoxPopoverClassName}>
             <ListBox<Option> className={listBoxClassName}>{renderSelectItems}</ListBox>

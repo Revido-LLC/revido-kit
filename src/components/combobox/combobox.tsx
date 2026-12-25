@@ -63,7 +63,8 @@ function ComboBoxInput({ placeholder, picksFirst }: { placeholder: string | unde
     // Not setSelectedKey: for the option that is already selected that changes nothing and leaves the list open.
     state.selectionManager.select(first);
   };
-  return <Input placeholder={placeholder} className={fieldInputClassName} onKeyDownCapture={pickFirst} />;
+  // Without the hint Android offers "Next", which leaves the field instead of picking the option.
+  return <Input placeholder={placeholder} enterKeyHint="done" className={fieldInputClassName} onKeyDownCapture={pickFirst} />;
 }
 
 /**

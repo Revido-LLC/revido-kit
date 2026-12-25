@@ -61,7 +61,7 @@ export interface OneTimeCodeFieldProps
 const boxSize = {
   sm: "w-(--control-height-sm) text-sm",
   md: "w-(--control-height-md) text-base",
-  lg: "w-(--control-height-lg) text-xl",
+  lg: "w-(--control-height-lg) text-xl pointer-coarse:text-xl",
 } as const;
 
 /**

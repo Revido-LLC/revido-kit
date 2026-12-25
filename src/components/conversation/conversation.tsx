@@ -125,7 +125,7 @@ export function Conversation({
         // position-exception: outline, jump control and fade overlay the log
         "absolute end-3 top-3 z-raised hidden @[42rem]/conversation:flex"
       } /> : null}
-      <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("grid min-h-0 flex-1 justify-items-center overflow-y-auto scrollbar-subtle pt-10 pb-6 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", width === "wide" ? threadColumn.gutter : "px-4 md:px-6", scrollClassName)}>
+      <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("grid min-h-0 flex-1 justify-items-center overflow-y-auto scrollbar-subtle pt-10 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", footer ? "pb-12" : "pb-6", width === "wide" ? threadColumn.gutter : "px-4 md:px-6", scrollClassName)}>
         <div ref={contentRef} data-slot="conversation-content" className={cn("flex w-full min-w-0 flex-col", width === "readable" && "max-w-(--conversation-width)", width === "wide" && threadColumn.text, density === "compact" ? "gap-9" : "gap-10")}>
           {children}
         </div>

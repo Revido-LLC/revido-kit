@@ -1,4 +1,4 @@
-import {createTheme, type Theme} from '@revido/kit/tokens';
+import {createTheme, type Mode, type SurfaceName, type Theme} from '@revido/kit/tokens';
 
 /**
  * The playground's whole state lives in its address, so a person can share a view and an agent can open one without
@@ -14,14 +14,9 @@ interface ValueBase {
   /** Also takes one value per mode, as `path.light` and `path.dark`. */
   perMode?: boolean;
 }
-export interface NumberValue extends ValueBase {
-  min: number; max: number; step: number; base: number;
-  pill?: boolean;
-  /** Takes the value of this other path until it has its own. */
-  follows?: string;
-}
-/** A value picked from a list. `base` is what `createTheme()` uses when it is left out. */
-export interface ChoiceValue extends ValueBase {options: readonly string[]; base: string}
+export interface NumberValue extends ValueBase {min: number; max: number; step: number; pill?: boolean}
+/** A value picked from a list. */
+export interface ChoiceValue extends ValueBase {options: readonly string[]}
 export type ThemeValue = NumberValue | ChoiceValue;
 export interface ValueGroup {label: string; hint?: string; values: readonly ThemeValue[]}
 
@@ -30,20 +25,23 @@ export const isChoice = (value: ThemeValue): value is ChoiceValue => 'options' i
 const PAGE_STEPS = ['0', '25', '50'] as const;
 const SURFACES = ['page', 'canvas', 'raised', 'sunken', 'brand'] as const;
 const SURFACE_HINT = 'Canvas is the app shell, raised is like a card, sunken is below the page';
-const strength = (path: string, label: string, max: number): NumberValue => ({path, label, min: 0, max, step: 0.1, base: 1, perMode: true});
-const surface = (path: string, label: string, base: (typeof SURFACES)[number]): ChoiceValue => ({path, label, options: SURFACES, base, perMode: true});
+const strength = (path: string, label: string, max: number): NumberValue => ({path, label, min: 0, max, step: 0.1, perMode: true});
+const pixels = (path: string, label: string, max: number): NumberValue => ({path, label, min: 0, max, step: 1});
+const choice = (path: string, label: string, options: readonly string[]): ChoiceValue => ({path, label, options, perMode: true});
 
+/** Every look value of `createTheme()`, without its default: that is read from the Kit itself. */
 export const VALUE_GROUPS: readonly ValueGroup[] = [
   {label: 'Corners', hint: 'Pixels', values: [
-    {path: 'radius.button', label: 'Buttons and tabs', min: 0, max: 24, step: 1, base: PILL, pill: true},
-    {path: 'radius.badge', label: 'Badges and chips', min: 0, max: 16, step: 1, base: PILL, pill: true},
-    {path: 'radius.control', label: 'Fields', min: 0, max: 16, step: 1, base: 6},
-    {path: 'radius.card', label: 'Cards', min: 0, max: 24, step: 1, base: 8},
-    {path: 'radius.dialog', label: 'Dialogs', min: 0, max: 28, step: 1, base: 10},
+    {...pixels('radius.button', 'Buttons and tabs', 24), pill: true},
+    {...pixels('radius.badge', 'Badges and chips', 16), pill: true},
+    pixels('radius.control', 'Fields', 16),
+    pixels('radius.card', 'Cards', 24),
+    pixels('radius.dialog', 'Dialogs', 28),
   ]},
-  {label: 'Shadows', hint: '1 is the Revido look, 0 is flat', values: [
-    {path: 'shadow.card', label: 'Cards, light mode', min: 0, max: 2, step: 0.1, base: 1},
+  {label: 'Shadows', hint: '0 is flat, 1 is full depth', values: [
+    {path: 'shadow.card', label: 'Cards, light mode', min: 0, max: 2, step: 0.1},
     strength('shadow.hover', 'Hover', 2),
+    strength('shadow.button', 'Primary buttons', 2),
   ]},
   {label: 'Lines', hint: '1 is the Revido look, 0.5 is half as strong', values: [
     strength('border.subtle', 'Quiet', 3),
@@ -51,27 +49,42 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
     strength('border.strong', 'Strong', 3),
     strength('border.input', 'Fields', 3),
   ]},
+  {label: 'App frame', hint: 'Pixels. With room around it, the page is a raised sheet', values: [
+    pixels('frame.inset', 'Room around the page', 24),
+    pixels('frame.radius', 'Corners of the sheet', 28),
+  ]},
   {label: 'Messages', hint: SURFACE_HINT, values: [
-    surface('chat.surface', 'Background', 'canvas'),
-    surface('chat.incoming', 'Received', 'raised'),
-    surface('chat.outgoing', 'Sent', 'brand'),
+    choice('chat.surface', 'Background', SURFACES),
+    choice('chat.incoming', 'Received', SURFACES),
+    choice('chat.outgoing', 'Sent', [...SURFACES, 'brand-solid']),
     strength('chat.border', 'Bubble line', 3),
-    {path: 'chat.radius', label: 'Bubble corners, pixels', min: 0, max: 28, step: 1, base: 10, follows: 'radius.dialog'},
+    pixels('chat.radius', 'Bubble corners, pixels', 28),
   ]},
   {label: 'Sidebar', hint: SURFACE_HINT, values: [
-    surface('sidebar.surface', 'Background', 'canvas'),
-    {path: 'sidebar.current', label: 'Current item', options: ['neutral', 'brand'], base: 'neutral'},
-    {path: 'sidebar.marker', label: 'Current item marker, pixels', min: 0, max: 6, step: 1, base: 0},
+    choice('sidebar.surface', 'Background', SURFACES),
+    choice('sidebar.current', 'Current item', ['neutral', 'brand', 'raised']),
+    pixels('sidebar.marker', 'Current item marker, pixels', 6),
   ]},
-  {label: 'Page, labels and size', hint: 'Page and app shell: a higher number is a darker gray', values: [
-    {path: 'surface.page', label: 'Page, light mode', options: PAGE_STEPS, base: '25'},
-    {path: 'surface.canvas', label: 'App shell, light mode', options: [...PAGE_STEPS, '75', '100'], base: '75'},
-    {path: 'font.labels', label: 'Group labels', options: ['uppercase', 'sentence'], base: 'uppercase'},
-    {path: 'density', label: 'Density', options: ['compact', 'balanced', 'comfortable'], base: 'balanced'},
+  {label: 'Page and details', hint: 'Page and app shell: a higher number is a darker gray', values: [
+    {path: 'surface.page', label: 'Page, light mode', options: PAGE_STEPS},
+    {path: 'surface.canvas', label: 'App shell, light mode', options: [...PAGE_STEPS, '75', '100']},
+    {path: 'font.labels', label: 'Group labels', options: ['uppercase', 'sentence']},
+    choice('avatar.color', 'Initials without a photo', ['neutral', 'auto']),
+    {path: 'density', label: 'Density', options: ['compact', 'balanced', 'comfortable']},
   ]},
 ];
 const VALUES = new Map(VALUE_GROUPS.flatMap(group => group.values).map(value => [value.path, value]));
-export const COLORS = ['colors.brand', 'colors.gray'] as const;
+export const CATEGORIES = 'colors.categories';
+/** Main colors, with the Kit default as the hex a color picker starts from. */
+export const MAIN_COLORS = [
+  {path: 'colors.brand', label: 'Brand color', base: '#4460E6'},
+  {path: 'colors.gray', label: 'Tint of the grays', base: '#83807B'},
+  {path: 'colors.success', label: 'Success', base: '#137738'},
+  {path: 'colors.warning', label: 'Warning', base: '#8A5600'},
+  {path: 'colors.error', label: 'Error', base: '#BE2323'},
+  {path: 'colors.info', label: 'Info', base: '#006EAE'},
+] as const;
+const COLORS: readonly string[] = [...MAIN_COLORS.map(color => color.path), CATEGORIES];
 
 /** Changed values only, by their `createTheme()` path; one that differs per mode is under `path.light` or `path.dark`. */
 export type Look = Readonly<Record<string, string | number>>;
@@ -88,18 +101,22 @@ export interface PlaygroundState {
   examples: boolean;
   /** Only the components: no site header, controls or footer. For screenshots. */
   bare: boolean;
+  /** Only the first one, in this theme, filling the window like the real app: no box, name or padding. */
+  screen: boolean;
 }
 
 /** What opens by default: one real screen, then the parts a look changes most. */
 export const DEFAULT_SHOW = ['inbox', 'invoice-review', 'button', 'badge', 'segmented-control', 'text-field', 'select', 'card', 'chat-thread', 'sidebar', 'calendar', 'callout', 'filter-bar'] as const;
-export const DEFAULT_STATE: PlaygroundState = {look: {}, show: DEFAULT_SHOW, mode: 'light', compare: true, examples: false, bare: false};
+export const DEFAULT_STATE: PlaygroundState = {look: {}, show: DEFAULT_SHOW, mode: 'light', compare: true, examples: false, bare: false, screen: false};
 
-/** Two places to start from. They only fill in values; there is no soft or sharp kit behind them. */
+/** Places to start from. They only fill in values; there is no soft or sharp kit behind them. */
 export const STARTING_POINTS: readonly {label: string; look: Look}[] = [
   {label: 'Softer', look: {'radius.button': 8, 'radius.badge': 6, 'shadow.card': 0, 'shadow.hover': 0, 'border.strong': 0.6, 'surface.page': '0'}},
   {label: 'Sharper', look: {'radius.button': 2, 'radius.badge': 2, 'radius.control': 2, 'radius.card': 2, 'radius.dialog': 4, 'shadow.card': 0, 'border.default': 1.6, 'border.input': 1.8}},
+  {label: 'Raised sheet', look: {'radius.button': 11, 'shadow.button': 1, 'frame.inset': 8, 'sidebar.current': 'raised', 'surface.page': '0', 'surface.canvas': '100', 'avatar.color': 'auto', 'colors.gray': '#7A818D'}},
 ];
 
+const MAX_CATEGORIES = 8;
 const HEX = /^#?([0-9a-f]{6})$/i;
 
 const MODES = ['light', 'dark'] as const;
@@ -123,43 +140,60 @@ export function readValue(path: string, raw: string): string | number | undefine
     if (!Number.isFinite(number) || number < 0) return undefined;
     return value.pill ? Math.min(number, PILL) : number;
   }
-  if ((COLORS as readonly string[]).includes(path)) {
-    const hex = HEX.exec(raw.trim());
-    return hex ? `#${hex[1]!.toUpperCase()}` : undefined;
-  }
-  return undefined;
+  if (!COLORS.includes(path)) return undefined;
+  const colors = raw.split(',').map(color => HEX.exec(color.trim())?.[1]!.toUpperCase());
+  if (colors.length > (path === CATEGORIES ? MAX_CATEGORIES : 1) || colors.includes(undefined)) return undefined;
+  return colors.map(color => `#${color}`).join();
 }
 
-/** What the theme uses for a value that is not set. */
-function unset(look: Look, path: string): string | number | undefined {
-  const value = VALUES.get(path);
-  return value && !isChoice(value) && value.follows ? valueOf(look, value.follows) : value?.base;
+const KIT = createTheme({name: 'kit'});
+
+/** What the theme uses in one mode for a value that is not set. */
+function unset(look: Look, path: string, mode: Mode): string | number | undefined {
+  if (!VALUES.has(path)) return undefined;
+  // Received bubbles fit the surface behind them, so ask the Kit which one that is.
+  const theme = path !== 'chat.incoming' ? KIT
+    : createTheme({name: 'kit', chat: {surface: valueOf(look, 'chat.surface', mode) as SurfaceName}});
+  const [group, key] = path.split('.') as [string, string | undefined];
+  const set = (theme as unknown as Record<string, Record<string, unknown>>)[group]!;
+  const value = key ? set[key] : set;
+  const own = typeof value === 'object' ? (value as Record<Mode, string | number>)[mode] : value as string | number;
+  // The gray steps are a list here, so they are text.
+  return isChoice(VALUES.get(path)!) ? String(own) : own;
 }
 
 /** What a value is in one mode. For both modes at once it is the light value when the two differ. */
 export function valueOf(look: Look, path: string, scope: Scope = 'both'): string | number | undefined {
-  return look[`${path}.${scope === 'both' ? 'light' : scope}`] ?? look[path] ?? unset(look, path);
+  const mode = scope === 'both' ? 'light' : scope;
+  return look[`${path}.${mode}`] ?? look[path] ?? unset(look, path, mode);
 }
 
 /** True when light and dark have their own value. */
 export const differs = (look: Look, path: string) => valueOf(look, path, 'light') !== valueOf(look, path, 'dark');
 
 /** True when the theme does not use the Kit default for a value. */
-export const isChanged = (look: Look, path: string) => differs(look, path) || valueOf(look, path) !== unset(look, path);
+export const isChanged = (look: Look, path: string) => MODES.some(mode => valueOf(look, path, mode) !== unset(look, path, mode));
 
-/** Sets one value, or drops it when it is what the theme would use anyway. */
+/**
+ * Sets one value, or drops it with `undefined`. Each theme has one look: a value for both modes, or one for each mode
+ * that is not the Kit default.
+ */
 export function withValue(look: Look, path: string, value: string | number | undefined, scope: Scope = 'both'): Look {
   const next: Record<string, string | number> = {...look};
-  const key = scope === 'both' ? path : `${path}.${scope}`;
-  if (scope === 'both') for (const mode of MODES) delete next[`${path}.${mode}`];
-  delete next[key];
-  if (value !== undefined && value !== (next[path] ?? unset(next, path))) next[key] = value;
-  // Two modes that end up the same are one value again, so a theme has one address.
-  return scope === 'both' || differs(next, path) ? next : withValue(next, path, valueOf(next, path));
+  for (const key of [path, ...MODES.map(mode => `${path}.${mode}`)]) delete next[key];
+  const [light, dark] = MODES.map(mode => ({
+    key: `${path}.${mode}`, base: unset(next, path, mode),
+    value: scope === 'both' || scope === mode ? value ?? unset(next, path, mode) : valueOf(look, path, mode),
+  })) as [Entry, Entry];
+  const changed = [light, dark].filter(each => each.value !== each.base);
+  if (changed.length > 0 && light.value === dark.value) next[path] = light.value!;
+  else for (const each of changed) next[each.key] = each.value!;
+  return next;
 }
+interface Entry {key: string; base?: string | number; value?: string | number}
 
 const PATHS = [...[...VALUES.values()].flatMap(({path, perMode}) => perMode ? [path, `${path}.light`, `${path}.dark`] : [path]), ...COLORS];
-const SETTINGS = new Set(['show', 'mode', 'compare', 'examples', 'bare']);
+const SETTINGS = new Set(['show', 'mode', 'compare', 'examples', 'bare', 'screen']);
 
 /** Reads an address. Anything it cannot use is listed in `ignored`, so a typo never looks like a result. */
 export function parsePlayground(search: string, known: ReadonlySet<string>): {state: PlaygroundState; ignored: string[]} {
@@ -197,6 +231,7 @@ export function parsePlayground(search: string, known: ReadonlySet<string>): {st
       compare: flag('compare', true),
       examples: flag('examples', false),
       bare: flag('bare', false),
+      screen: flag('screen', false),
     },
     ignored,
   };
@@ -209,31 +244,30 @@ export function serializePlayground(state: PlaygroundState): string {
   for (const path of PATHS) {
     const value = state.look[path];
     if (value === undefined) continue;
-    parts.push(`${path}=${value === PILL ? 'pill' : String(value).replace('#', '')}`);
+    parts.push(`${path}=${value === PILL ? 'pill' : String(value).replaceAll('#', '')}`);
   }
   if (state.mode !== 'light') parts.push(`mode=${state.mode}`);
   if (!state.compare) parts.push('compare=0');
   if (state.examples) parts.push('examples=1');
   if (state.bare) parts.push('bare=1');
+  if (state.screen) parts.push('screen=1');
   return parts.length > 0 ? `?${parts.join('&')}` : '';
 }
 
-type Entry = string | number | {light?: string | number; dark?: string | number};
-type ThemeValues = Record<string, Record<string, Entry> | string>;
+type ThemeValues = Record<string, unknown>;
 
-/** The changed values nested the way `createTheme()` takes them. */
+/** The changed values nested the way `createTheme()` takes them: `border.strong.light` is `{border: {strong: {light}}}`. */
 function nested(look: Look): ThemeValues {
   const values: ThemeValues = {};
-  const put = (path: string, entry: Entry) => {
-    const [group, key] = path.split('.') as [string, string | undefined];
-    if (!key) values[group] = String(entry);
-    else values[group] = {...(values[group] as Record<string, Entry> | undefined), [key]: group === 'surface' ? Number(entry) : entry};
-  };
-  for (const {path, base} of VALUES.values()) {
-    if (differs(look, path)) put(path, Object.fromEntries(MODES.map(mode => [mode, valueOf(look, path, mode)!] as const).filter(([, value]) => value !== base)));
-    else if (isChanged(look, path)) put(path, valueOf(look, path)!);
+  for (const path of PATHS) {
+    const value = look[path];
+    if (value === undefined) continue;
+    const keys = path.split('.');
+    const last = keys.pop()!;
+    let group = values;
+    for (const key of keys) group = (group[key] ??= {}) as ThemeValues;
+    group[last] = path === CATEGORIES ? String(value).split(',') : keys[0] === 'surface' ? Number(value) : value;
   }
-  for (const path of COLORS) if (look[path] !== undefined) put(path, look[path]);
   return values;
 }
 
@@ -244,7 +278,7 @@ export function themeFromLook(look: Look): Theme {
 
 /** The `createTheme()` call for a look: what to paste into an app. */
 export function themeCode(look: Look): string {
-  const written = (value: object | string | number): string => typeof value === 'object'
+  const written = (value: unknown): string => Array.isArray(value) ? `[${value.map(written).join(', ')}]` : typeof value === 'object' && value !== null
     ? `{ ${Object.entries(value).map(([key, entry]) => `${key}: ${written(entry)}`).join(', ')} }`
     : JSON.stringify(value);
   const lines = Object.entries(nested(look)).map(([group, value]) => `  ${group}: ${written(value)},`);

@@ -37,7 +37,7 @@ const replies: Record<string, string> = {
 
 const channelIcon = {chat: MessageCircle, email: Mail};
 const channelName = {chat: 'Chat', email: 'Email'};
-const Person = ({item, size = 'xl'}: {item: Item; size?: 'xl' | '2xl'}) => <Avatar size={size} name={item.name} shape={item.company ? 'company' : 'person'}
+const Person = ({item, size = 'xl'}: {item: Item; size?: 'xl' | '2xl'}) => <Avatar size={size} name={item.name}
   badge={<span className={`flex size-full items-center justify-center ${item.channel === 'chat' ? 'bg-success text-success-foreground' : 'bg-primary text-primary-foreground'}`}><Icon as={channelIcon[item.channel]} size="xs" tone="inherit" /></span>} badgeLabel={channelName[item.channel]} />;
 
 function AppSidebar() {
@@ -65,7 +65,8 @@ function InboxList({selected, onSelect}: {selected: string; onSelect: (id: strin
   return <>
     <div className="flex h-(--size-step-16) shrink-0 items-center gap-2 px-4"><SidebarTrigger /><h2 className="shrink-0 text-base font-semibold">Inbox</h2><SearchField aria-label="Search the inbox" placeholder="Search" value={query} onChange={setQuery} className="ms-auto w-full max-w-(--size-step-48)" /></div>
     <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
-      <ListView aria-label="Conversations" selectionMode="single" disallowEmptySelection selectedKeys={[selected]} onSelectionChange={keys => {const [key] = [...keys]; if (key != null) onSelect(String(key));}} renderEmptyState={() => <p className="p-4 text-body text-foreground-tertiary">Nothing found.</p>}>
+      {/* Pressing the open row clears the selection. On a phone that row must open again, so an empty selection keeps the current one. */}
+      <ListView aria-label="Conversations" selectionMode="single" selectedKeys={[selected]} onSelectionChange={keys => onSelect(String([...keys][0] ?? selected))} renderEmptyState={() => <p className="p-4 text-body text-foreground-tertiary">Nothing found.</p>}>
         {shown.map(item => <ConversationRow key={item.id} id={item.id} leading={<Person item={item} />} title={item.name} time={item.time} preview={item.preview} isUnread={item.unread}
           labels={item.label && <Badge size="sm" tone={item.label[1]}>{item.label[0]}</Badge>}
           reply={item.reply && {icon: <PencilLine />, ...item.reply}}
@@ -77,7 +78,7 @@ function InboxList({selected, onSelect}: {selected: string; onSelect: (id: strin
 }
 
 function ChatMessages({sent}: {sent: readonly string[]}) {
-  return <>
+  return <div className="flex flex-col gap-4">
     <ChatDaySeparator>Yesterday</ChatDaySeparator>
     <ChatMessageGroup direction="in" sender="Hanna Vos" showSender={false}>
       <ChatBubble messageId="1" sender="Hanna Vos" direction="in" position="first" time="16:20" text="Hello, I brought my bike in this morning. The chain keeps slipping in the highest gears." />
@@ -94,7 +95,7 @@ function ChatMessages({sent}: {sent: readonly string[]}) {
     {sent.length > 0 && <ChatMessageGroup direction="out" sender="Milan Peters" showSender={false}>
       {sent.map((text, index) => <ChatBubble key={index} messageId={`sent-${index}`} sender="Milan Peters" direction="out" time="10:40" status="sent" text={text} position={sent.length === 1 ? 'single' : index === 0 ? 'first' : index === sent.length - 1 ? 'last' : 'middle'} />)}
     </ChatMessageGroup>}
-  </>;
+  </div>;
 }
 
 const replyTo = (name: string) => <Button variant="quiet" size="icon-sm" aria-label={`Reply to ${name}`}><Icon as={Reply} tone="inherit" className="rtl:-scale-x-100" /></Button>;
@@ -141,8 +142,8 @@ export function InboxDemo(): ReactNode {
   const [sent, setSent] = useState<Record<string, string[]>>({});
   const item = items.find(({id}) => id === selected)!;
   const own = sent[item.id] ?? [];
-  return <SidebarProvider>
-    <AppFrame contentAs="div" className="h-(--inbox-height,52rem) min-h-(--size-step-160)" sidebar={<AppSidebar />}>
+  return <SidebarProvider><div className="flex h-(--screen-height,52rem) min-h-(--size-step-160) min-w-0">
+    <AppFrame contentAs="div" sidebar={<AppSidebar />}>
       <div className="@container/inbox flex min-h-0 min-w-0 flex-1">
         <section aria-label="Inbox" className={`min-h-0 w-full shrink-0 flex-col border-border-subtle @min-[44rem]/inbox:flex @min-[44rem]/inbox:w-(--size-step-80) @min-[44rem]/inbox:border-e @min-[64rem]/inbox:w-(--size-step-96) ${showsThread ? 'hidden' : 'flex'}`}>
           <InboxList selected={selected} onSelect={id => {setSelected(id); setShowsThread(true);}} />
@@ -154,12 +155,12 @@ export function InboxDemo(): ReactNode {
           </>} />
           <Conversation key={item.id} width="wide" aria-label="Messages" footer={<ReplyArea item={item} onSend={text => setSent(current => ({...current, [item.id]: [...own, text]}))} />}>
             {item.id === 'hanna' ? <ChatMessages sent={own} /> : item.id === 'club' ? <EmailMessages sent={own} /> : item.channel === 'chat'
-              ? <><ChatDaySeparator>{item.time.includes(':') ? 'Today' : item.time}</ChatDaySeparator><ChatMessageGroup direction="in" sender={item.name} showSender={false}><ChatBubble messageId="only" sender={item.name} direction="in" position="single" time={item.time} text={item.preview} /></ChatMessageGroup>{own.map((text, index) => <ChatBubble key={index} messageId={`own-${index}`} sender="You" direction="out" time="Now" status="sent" text={text} />)}</>
+              ? <div className="flex flex-col gap-4"><ChatDaySeparator>{item.time.includes(':') ? 'Today' : item.time}</ChatDaySeparator><ChatMessageGroup direction="in" sender={item.name} showSender={false}><ChatBubble messageId="only" sender={item.name} direction="in" position="single" time={item.time} text={item.preview} /></ChatMessageGroup>{own.map((text, index) => <ChatBubble key={index} messageId={`own-${index}`} sender="You" direction="out" time="Now" status="sent" text={text} />)}</div>
               : <EmailThread subject={item.preview}><EmailMessage sender={item.name} email={item.address} to={[workshop]} time={item.time} text={`Hello,\n\n${item.preview}\n\nKind regards,\n${item.name}`} />{own.map((text, index) => <EmailMessage key={index} defaultExpanded sender="You" to={[{name: item.name, email: item.address}]} time="Now" status="sent" text={text} />)}</EmailThread>}
           </Conversation>
         </section>
         <CustomerPanel item={item} />
       </div>
     </AppFrame>
-  </SidebarProvider>;
+  </div></SidebarProvider>;
 }

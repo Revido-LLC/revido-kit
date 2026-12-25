@@ -35,9 +35,10 @@ export const rowPadding = {
 /**
  * Row interactive surface states with explicit native :hover/:active guards for [data-rac] elements. An explicit `:hover`
  * keeps the `(hover: hover)` condition Tailwind adds to `hover:`, or it would stay on after a tap on a touch screen.
+ * A selected row keeps its colour under the pointer, so it is always clear which one is open.
  */
 export const rowState =
-  "hover:bg-background-hover [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:bg-background-hover focus-visible:bg-background-hover pressed:bg-background-active active:bg-background-active [&:active:not(:disabled):not([data-disabled])]:bg-background-active selected:bg-background-selected data-selected:bg-background-selected";
+  "hover:bg-background-hover [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled]):not([data-selected])]:bg-background-hover focus-visible:bg-background-hover pressed:bg-background-active active:bg-background-active [&:active:not(:disabled):not([data-disabled])]:bg-background-active selected:bg-background-selected data-selected:bg-background-selected";
 
 /** Complete interactive row primitive: motion + hover/active/selected + focus ring + disabled suppression. */
 export const interactiveRow = [

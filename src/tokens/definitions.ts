@@ -564,9 +564,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   // at their primitive step without changing JSON, email, or contrast checks.
   const refs = new Map(scaleEntries(theme).map(({ name, value }) => [value, name]));
   for (const token of tokens) {
-    if (token.type !== "color" || token.ref) continue;
-    const light = refs.get(token.light);
-    const dark = token.dark === undefined ? undefined : refs.get(token.dark);
+    if (token.type !== "color") continue;
+    // A token can follow another one in a single mode; the other mode still gets its step.
+    const light = token.ref?.light ?? refs.get(token.light);
+    const dark = token.ref?.dark ?? (token.dark === undefined ? undefined : refs.get(token.dark));
     if (light || dark) token.ref = { light, dark };
   }
   return tokens;

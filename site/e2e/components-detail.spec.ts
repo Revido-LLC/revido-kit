@@ -71,7 +71,7 @@ test.describe('component examples',()=>{
    const canvas=block(page,0).locator('.example-canvas');
    const scroller=canvas.locator('[data-slot="example-matrix"]');
    const matrix=scroller.getByRole('table',{name:'Button variants and sizes'});
-   await expect(matrix.getByRole('cell')).toHaveCount(28);
+   await expect(matrix.getByRole('cell')).toHaveCount(32);
    await expect(canvas).toHaveCSS('background-image','none');
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    await scroller.evaluate((el,direction)=>{el.scrollLeft=el.scrollWidth*(direction==='rtl'?-1:1)},dir);

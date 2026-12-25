@@ -458,14 +458,14 @@ function FilterChip({
       role="group"
       aria-label={t("{label} {operator} {values}", { label: field.label, operator: opText, values: summary(field, clause.values) })}
       data-slot="filter-chip"
-      className={cn(choiceFrame, chipSurface.selected, "h-control-height-sm max-w-(--size-step-80) pe-1")}
+      className={cn(choiceFrame, chipSurface.selected, "h-control-height-sm min-w-0 max-w-[min(100%,var(--size-step-80))] pe-1")}
     >
-      <span className={cn(segment, "ps-2.5 pe-1 [&_svg]:size-(--size-step-3-5)")}>
+      <span className={cn(segment, "ps-2.5 pe-1 [&_svg]:size-(--size-step-3-5)", isDisabled && "opacity-50")}>
         {field.icon}
         {field.label}
       </span>
       {field.negatable === false ? (
-        <span className={cn(segment, "px-1.5 font-normal")}>{opText}</span>
+        <span className={cn(segment, "px-1.5 font-normal", isDisabled && "opacity-50")}>{opText}</span>
       ) : (
         <MenuTrigger>
           <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segmentButton, "font-normal")}>
@@ -507,7 +507,7 @@ function FilterChip({
         disabled={isDisabled}
         aria-label={t("Remove {label} filter", { label: field.label })}
         onClick={onRemove}
-        className={cn(chipRemoveButton, "text-primary-text", isDisabled && "opacity-50")}
+        className={cn(chipRemoveButton, "text-primary-text")}
       >
         <X aria-hidden />
       </button>

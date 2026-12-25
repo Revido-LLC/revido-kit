@@ -10,9 +10,10 @@ import {
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
-import { chipDot, chipSurface, chipText, chipTone, thingBody, thingFrame, thingSize } from "../../lib/chip-styles";
+import { chipSurface, chipText, thingBody, thingFrame, thingSize } from "../../lib/chip-styles";
 import { chipRemoveButton, focusRing } from "../../lib/surface-styles";
 import { Badge, type BadgeTone } from "../badge/badge";
+import { BadgeDot } from "../badge/badge-dot";
 import { FieldHelp, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, type FieldChromeProps } from "../field/field";
 import { listBoxClassName, listBoxPopoverClassName } from "../select/select";
 import { useRemoteOptions } from "../option/use-remote-options";
@@ -60,9 +61,9 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
   createLabel?: string;
   /** Hint shown while the field is empty. */
   placeholder?: string;
-  /** Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. */
+  /** Control height; `sm` for dense layouts. */
   size?: ControlSize;
-  /** Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. */
+  /** Look of the field frame. */
   variant?: ControlVariant;
   /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame. */
   shape?: ControlShape;
@@ -122,7 +123,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
     }}
     isDisabled={isDisabled} isReadOnly={isReadOnly} allowsEmptyCollection disabledKeys={[...(disabledKeys ?? []), ...options.filter((item) => item.isDisabled).map((item) => item.id)]}>
     {label ? <FieldLabel>{label}</FieldLabel> : null}
-    <Group className={cn(fieldControlVariants({ size, variant, shape }), "h-auto py-px", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
+    <Group className={cn(fieldControlVariants({ size, variant, shape }), "h-auto py-px has-[[role=row]]:ps-0.5", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
       {/* Only the chips and the input wrap, so the arrow keeps its place at the end. */}
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
         {selected.length ? <ComboBoxValue>{() => <TagGroup aria-label={t("Selected values")} onRemove={locked ? undefined : (removed) => change(keys.filter((key) => !removed.has(key)))}>
@@ -130,7 +131,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
             {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
               className={cn(thingFrame, thingSize[size === "sm" || size === "compact" ? "sm" : "md"], chipSurface.ring, focusRing, locked && "opacity-60")}>
               <span className={cn(thingBody, !locked && "pe-1")}>
-                {item.tone ? <span aria-hidden className={cn(chipDot, chipTone[item.tone].dot)} /> : null}
+                {item.tone ? <BadgeDot tone={item.tone} /> : null}
                 <span className={chipText}>{item.label}</span>
               </span>
               {!locked ? <span className="flex shrink-0 pe-0.75"><AriaButton slot="remove" aria-label={t("Remove")} className={chipRemoveButton}><X aria-hidden /></AriaButton></span> : null}

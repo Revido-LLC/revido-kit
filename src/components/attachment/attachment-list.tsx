@@ -16,17 +16,17 @@ export interface AttachmentListProps extends HTMLAttributes<HTMLDivElement> {
   onRetry?: (id: string) => void;
   /** Open any item in an application-owned preview. */
   onOpen?: (item: AttachmentItem) => void;
-  /** Accessible open name for each item. Pass a translation for non-English UIs. @default (item) => `Open ${item.name}` */
+  /** Accessible open name for each item. @default (item) => `Open ${item.name}` */
   openLabel?: (item: AttachmentItem) => string;
   /** Sent messages use cards; composer drafts keep compact chips. @default "chip" */
   variant?: "chip" | "card";
   /** Maximum visible cards before the count chip. Chip lists show all items. */
   maxVisible?: number;
-  /** Accessible list name. Pass a translation for non-English UIs. @default "Attachments" */
+  /** Accessible list name. @default "Attachments" */
   "aria-label"?: string;
-  /** Remaining-count chip. Pass a translation for non-English UIs. @default (count) => `+${count} more` */
+  /** Remaining-count chip. @default (count) => `+${count} more` */
   moreLabel?: (count: number) => string;
-  /** File kind for cards. Pass a translation for non-English UIs. @default derived from the MIME type and extension */
+  /** File kind for cards. @default derived from the MIME type and extension */
   typeLabel?: (item: AttachmentItem) => string;
   /** Ref to the wrapping row. */
   ref?: Ref<HTMLDivElement>;

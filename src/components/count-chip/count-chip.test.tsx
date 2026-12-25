@@ -11,7 +11,7 @@ describe("CountChip", () => {
     const { container } = render(<CountChip count={128} tone="attention" />);
     const chip = container.firstElementChild!;
     expect(chip).toHaveTextContent("99+");
-    expect(chip).toHaveClass("bg-primary", "text-primary-foreground", "text-2xs");
+    expect(chip).toHaveClass("bg-primary", "text-primary-foreground", "text-xs");
     expect(chip).toHaveAttribute("aria-hidden", "true");
   });
   it("shows a quiet total as plain text with the padding of a chip, so a column of counts stays aligned", () => {

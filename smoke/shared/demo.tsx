@@ -103,7 +103,7 @@ export function Demo() {
           {BADGE_TONES.map((tone) => (
             <Button key={tone} variant="ghost" size="icon-sm" className="relative" aria-label={`${tone} notifications (62 unread)`}>
               <Bell aria-hidden />
-              <Badge tone={tone} size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
+              <Badge tone={tone} variant="soft" size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
             </Button>
           ))}
         </div>

@@ -30,6 +30,9 @@ export const chipFrame = "inline-flex max-w-full items-center whitespace-nowrap 
 /** Frame of a label. The caller adds a size, corners come from `radius.badge`. */
 export const labelFrame = `${chipFrame} w-fit shrink-0 gap-1.5 rounded-badge`;
 
+/** A label that is only text: a block, because a flex box cannot end its own text in an ellipsis. */
+export const labelTextOnly = { sm: "inline-block truncate text-center align-middle leading-4.5", md: "inline-block truncate text-center align-middle leading-5.5" } as const;
+
 /** Things: 28px, and 24px inside a small field. */
 export const thingSize = { sm: "h-(--size-step-6)", md: "h-(--size-step-7)" } as const;
 
@@ -78,9 +81,13 @@ export const thingLeading =
 /** A pressable part fills the frame around it, so hover, press and focus show on the whole chip. */
 export const pressableFrame = [
   interactiveMotion,
-  "has-[>[data-press][data-hovered]]:bg-secondary has-[>[data-press][data-pressed]]:bg-secondary-hover",
   "has-[>[data-press][data-focus-visible]]:ring-2 has-[>[data-press][data-focus-visible]]:ring-ring",
 ].join(" ");
+/** Hover and press: grey while off. While on, the brand fill stays and its edge gets stronger. */
+export const pressableFill = {
+  off: "has-[>[data-press][data-hovered]]:bg-secondary has-[>[data-press][data-pressed]]:bg-secondary-hover",
+  on: "has-[>[data-press][data-hovered]]:border-primary/70 has-[>[data-press][data-pressed]]:border-primary",
+} as const;
 
 export type ChipStatusTone = "neutral" | "primary" | "success" | "warning" | "danger" | "info";
 export type ChipCategoryTone = `category-${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`;

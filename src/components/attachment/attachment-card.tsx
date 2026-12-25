@@ -14,11 +14,11 @@ import { FileText, FileTile, useFilePicture } from "./file-body";
 export interface AttachmentCardProps extends Omit<HTMLAttributes<Element>, "children"> {
   /** Sent file represented by this card or thumbnail. */
   item: AttachmentItem;
-  /** File kind shown alongside the size. Pass a translation for non-English UIs. @default derived from the MIME type and extension */
+  /** File kind shown alongside the size. @default derived from the MIME type and extension */
   typeLabel?: string;
   /** Open this file in an application-owned preview. */
   onOpen?: (item: AttachmentItem) => void;
-  /** Accessible action name. Pass a translation for non-English UIs. @default `Open ${item.name}` */
+  /** Accessible action name. @default `Open ${item.name}` */
   openLabel?: string;
   /** Ref to the card's link or focusable text root. */
   ref?: Ref<HTMLElement>;

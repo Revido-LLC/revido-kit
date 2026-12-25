@@ -21,7 +21,7 @@ export interface Option {
   label: string;
   /** Supporting line, for a label that needs context. */
   description?: string;
-  /** Compact list-only metadata, such as a person's project or organization role. */
+  /** Short extra text in lists, such as a person's role. */
   meta?: string;
   /** Icon, avatar, status or other visual before the label. */
   leading?: OptionLeading;

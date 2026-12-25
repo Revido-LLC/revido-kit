@@ -5,6 +5,7 @@ import { mergeProps, mergeRefs, useDrop, useFilter, useLocale } from "react-aria
 import {
   ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, Popover, TagGroup, TagList, Text, type Key,
 } from "react-aria-components";
+import { useAfterPress } from "../../hooks/use-after-press";
 import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants } from "../../lib/control-styles";
@@ -153,6 +154,8 @@ export function RecipientLine({
       else focusChip(value.length - 1);
     },
   });
+
+  const afterPress = useAfterPress();
 
   const query = draft.trim();
   const latestSearch = useRef(onSearch);
@@ -335,7 +338,7 @@ export function RecipientLine({
     </TagGroup>
   ) : null;
 
-  const rowPadding = plain ? "pt-1.5 pb-1.25" : "p-px";
+  const rowPadding = plain ? "pt-1.5 pb-1.25" : "p-0.5";
   const helpText = notice && notice !== error ? notice : error ? undefined : description;
   const describedBy = [error && `${id}-error`, helpText && `${id}-help`].filter(Boolean).join(" ") || undefined;
 
@@ -373,12 +376,13 @@ export function RecipientLine({
       className={cn(
         plain ? "text-body" : cn(controlMultilineVariants(), error && "border-destructive"),
         "flex min-w-0 flex-1 items-start gap-1.5",
-        !plain && "p-px",
+        !plain && "p-0",
         plain && isDisabled && "opacity-50",
         isDropTarget && "rounded-control bg-background-selected",
       )}
     >
-      <div ref={scrollRef} className={cn("flex max-h-(--size-step-48) min-w-0 flex-1 flex-wrap items-center gap-1 overflow-y-auto scrollbar-subtle", rowPadding)}>
+      {/* The padding keeps the edge and the focus ring of a chip as wide as the row inside the part that scrolls. */}
+      <div ref={scrollRef} className={cn("flex max-h-(--size-step-48) min-w-0 flex-1 flex-wrap items-center gap-1 overflow-y-auto scrollbar-subtle", rowPadding, "px-0.5")}>
         {chipList}
         {/* Apart from the chips: React Aria would read those as options of the list. */}
         <AriaComboBox<Option, "multiple">
@@ -400,7 +404,7 @@ export function RecipientLine({
           isRequired={isRequired && !value.length}
           isInvalid={!!error}
           onBlur={(event) => {
-            if (editing && !draft.trim() && event.target.ownerDocument.activeElement !== event.target) finishEmptyEdit();
+            if (editing && !draft.trim() && event.target.ownerDocument.activeElement !== event.target) afterPress(finishEmptyEdit);
             onBlur(event);
           }}
         >

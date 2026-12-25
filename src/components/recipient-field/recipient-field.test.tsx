@@ -71,6 +71,15 @@ describe("typing", () => {
     act(() => input().blur());
     expect(emails()).toEqual(["mark@example.com"]);
   });
+  it("waits for the mouse button to go up, so a button under the field does not move away from the click", () => {
+    render(<One />);
+    type("mark@example.com");
+    fireEvent.pointerDown(document.body);
+    act(() => input().blur());
+    expect(last).toEqual([]);
+    fireEvent.pointerUp(document.body);
+    expect(emails()).toEqual(["mark@example.com"]);
+  });
   it("lets an empty Tab and Shift+Tab go on", () => {
     render(<One />);
     focus(input());

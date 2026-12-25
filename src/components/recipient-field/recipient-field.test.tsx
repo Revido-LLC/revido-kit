@@ -118,7 +118,7 @@ describe("suggestions", () => {
     press("Tab");
     expect(emails()).toEqual(["lisa@example.com", "amir@example.org"]);
   });
-  it("adds a typed address as typed, with the known name", () => {
+  it("adds a known person when their address is typed", () => {
     render(<One suggestions={[MARK, { name: "Ann", email: "x.mark@example.com" }]} />);
     type("MARK@example.com");
     press("Enter");

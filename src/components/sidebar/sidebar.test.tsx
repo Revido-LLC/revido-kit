@@ -587,7 +587,10 @@ describe("SidebarItem as a trigger", () => {
     </Sidebar>
   );
   const row = (name: RegExp) => screen.getByRole("button", { name });
-  const escape = () => { fireEvent.keyDown(document.activeElement!, { key: "Escape" }); fireEvent.keyUp(document.activeElement!, { key: "Escape" }); };
+  const escape = async () => {
+    if (screen.queryByRole("dialog")) await waitFor(() => expect(screen.getByRole("dialog")).toContainElement(document.activeElement as HTMLElement));
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" }); fireEvent.keyUp(document.activeElement!, { key: "Escape" });
+  };
 
   it.each([false, true])("opens its popover, says so and gets the focus back (rail: %s)", async (collapsed) => {
     render(<KitProvider><SidebarProvider defaultCollapsed={collapsed}>{nav}</SidebarProvider></KitProvider>);
@@ -600,7 +603,7 @@ describe("SidebarItem as a trigger", () => {
     fireEvent.click(trigger);
     expect(await screen.findByRole("dialog", { name: "Notifications" })).toBeInTheDocument();
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    escape();
+    await escape();
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(trigger).toHaveFocus());
   });
@@ -628,10 +631,10 @@ describe("SidebarItem as a trigger", () => {
     await screen.findByRole("dialog", { name: "Notifications" });
     fireEvent.pointerDown(document.body);
     expect(sidebar()).toHaveAttribute("data-peeking");
-    escape();
+    await escape();
     await waitFor(() => expect(row(/^Notifications/)).toHaveFocus());
     expect(sidebar()).toHaveAttribute("data-peeking");
-    escape();
+    await escape();
     expect(sidebar()).not.toHaveAttribute("data-peeking");
   });
 

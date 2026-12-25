@@ -5,11 +5,11 @@ export interface AppFrameProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
   /** App navigation at the starting side, normally a `Sidebar`. */
   sidebar?: ReactNode;
-  /** The page, in a column. It scrolls here, unless a `flex-1` child such as PageContent scrolls itself. */
+  /** The page. It scrolls here, unless a child such as PageContent scrolls itself. */
   children: ReactNode;
-  /** `main` (default), or `div` inside a page that already has a main landmark. */
+  /** `div` inside a page that already has a main landmark. */
   contentAs?: "main" | "div";
-  /** Ref of the scrolling content, to restore or follow its scroll position. */
+  /** Ref of the scrolling content. */
   contentRef?: Ref<HTMLElement>;
   /** The content's `id`, for a skip link. */
   contentId?: string;

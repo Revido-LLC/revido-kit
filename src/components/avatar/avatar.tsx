@@ -99,13 +99,13 @@ export interface AvatarProps extends Omit<ComponentProps<"span">, "color"> {
   size?: AvatarSize;
   /** `person` (circle, default) or `company` (rounded square). */
   shape?: AvatarShape;
-  /** Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself. */
+  /** Image URL. The initials show without it. */
   src?: string | null;
-  /** Person or company name: initials fallback, image alt and accessible name. */
+  /** Person or company: the initials and the accessible name. */
   name?: string | null;
   /** Color of the initials; `auto` is always the same for a name. Default: the theme's `avatar.color`. */
   color?: AvatarColor;
-  /** Small mark at the bottom end corner: a logo, icon or status. Not shown in an AvatarGroup. */
+  /** Small mark at the bottom end corner. Not shown in an AvatarGroup. */
   badge?: ReactNode;
   /** What the badge says; without it the badge is decorative. */
   badgeLabel?: string;
@@ -196,7 +196,7 @@ export function Avatar({ size, shape, src, name, color, badge, badgeLabel, class
 }
 
 export interface AvatarImageProps extends ComponentProps<"img"> {
-  /** Address of the picture. While it loads, or if it fails, the fallback shows. */
+  /** Image URL. The fallback shows while it loads or if it fails. */
   src?: string;
   /** Called as the image moves through loading → loaded/error (Radix-compatible). */
   onLoadingStatusChange?: (status: AvatarImageStatus) => void;
@@ -250,7 +250,7 @@ export function AvatarImage({ src, className, onLoadingStatusChange, referrerPol
 }
 
 export interface AvatarFallbackProps extends ComponentProps<"span"> {
-  /** Wait this long before showing the fallback, to avoid a flash on fast image loads (Radix-compatible). */
+  /** Wait this long before showing the fallback, to avoid a flash. */
   delayMs?: number;
 }
 

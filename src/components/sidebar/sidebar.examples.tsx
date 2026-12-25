@@ -184,7 +184,7 @@ export const { meta, examples } = defineExamples(
     description: "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",
     whenToUse: [
       "The primary navigation of an app shell (one per app).",
-      "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load.",
+      "Let people collapse it to the rail, and keep their choice in a cookie.",
     ],
     whenNotToUse: [
       "In-page navigation between views of one record — use segmented Tabs.",
@@ -386,7 +386,7 @@ export const { meta, examples } = defineExamples(
 </SidebarFooter>`,
     },
 
-    { name: "Rev current, pinned, disabled and empty", description: "A pinned row, a disabled row with its reason, and more rows on request.", render: () => (
+    { name: "Row states", description: "Pinned and disabled rows, and more on request.", render: () => (
       <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row">
         <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2 md:hidden"><SidebarTrigger /><span className="text-body font-semibold">Rev</span></div>
         <SidebarColumn><Sidebar aria-label="Rev"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarItem icon={<Home />} isActive>Overview</SidebarItem><SidebarItem icon={<FolderKanban />} isDisabled disabledReason="Reports are paused while the workspace reconnects">Reports</SidebarItem></SidebarGroup><SidebarGroup label="Recents"><SidebarItem icon={<Pin />} badge="Pinned" badgeLabel="Pinned" trailing={<span className="text-2xs">Today</span>} trailingLabel="Updated today" isActive>Portal access overview</SidebarItem><SidebarItem onPress={() => {}}>View more</SidebarItem></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarColumn>

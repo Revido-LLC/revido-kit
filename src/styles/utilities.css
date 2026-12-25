@@ -65,6 +65,51 @@
   }
 }
 
+/*
+ * A row's actions (ConversationRow): hidden at rest where a mouse can hover, shown while the row is hovered,
+ * focused from the keyboard, selected or has a menu open. On touch neither state applies: they simply show.
+ * The hidden actions stay in the page, so the keyboard and screen readers always reach them.
+ */
+@custom-variant row-actions-idle {
+  @media (hover: hover) and (pointer: fine) {
+    &:is([data-slot="conversation-row"]:not(:hover, :focus-visible, [data-focus-visible], [data-selected]):not(:has(:focus-visible, [aria-expanded="true"])) *) {
+      @slot;
+    }
+  }
+}
+@custom-variant row-actions-shown {
+  @media (hover: hover) and (pointer: fine) {
+    &:is([data-slot="conversation-row"]:is(:hover, :focus-visible, [data-focus-visible], [data-selected]) *, [data-slot="conversation-row"]:has(:focus-visible, [aria-expanded="true"]) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Letters on the raised composer. The editor turns ligatures off, to place the caret between letters, and
+ * with that the theme's own letter shapes; the same settings on both keep every word in its place when editing starts.
+ * Important, because the editor adds its own unlayered styles.
+ */
+@utility composer-glyphs {
+  font-variant-ligatures: none !important;
+  font-feature-settings: var(--font-features) !important;
+}
+
+/* The floating composer: a soft ring and a wide, low shadow; dark needs the depth, as a shadow barely shows there. */
+@utility composer-raised {
+  --composer-ring: var(--border);
+  --composer-shadow: 0 1px 2px -1px rgb(0 0 0 / 0.05), 0 12px 32px -12px rgb(0 0 0 / 0.14);
+  border-radius: calc(var(--radius-dialog) * 1.8);
+  box-shadow: 0 0 0 1px var(--composer-ring), var(--composer-shadow);
+  &:is(.dark *) {
+    --composer-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.6);
+  }
+  /* Only while writing: the buttons on the sheet have their own focus ring. */
+  &:has(:is([contenteditable="true"], input, textarea):focus) {
+    --composer-ring: var(--ring);
+  }
+}
+
 /* Chat widths apply to the article, so text, media and metadata share one limit. */
 /* Small group labels, in the case the theme sets with font.labels. */
 @utility label-case {

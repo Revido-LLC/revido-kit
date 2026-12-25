@@ -10,7 +10,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
-      "font-size": ["text-2xs", "text-body"],
+      "font-size": ["text-2xs", "text-body", "text-reading"],
       rounded: ["rounded-control", "rounded-card", "rounded-dialog", "rounded-pill", "rounded-button", "rounded-button-inner", "rounded-button-outer", "rounded-badge", "rounded-bubble"],
       shadow: ["shadow-card", "shadow-control-hover", "shadow-control-active", "shadow-control-focus", "shadow-popover", "shadow-dialog"],
       h: ["h-control", "h-control-compact", "h-control-height-sm", "h-control-height-md", "h-control-height-lg", "h-row"],

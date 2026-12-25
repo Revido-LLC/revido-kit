@@ -1,2 +1,2 @@
 export * from "./option";
-export * from "./option-item-content";
+export { OptionItemContent, OptionLeadingContent, PriorityIcon, type OptionItemContentProps } from "./option-item-content";

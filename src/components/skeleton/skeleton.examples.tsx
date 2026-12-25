@@ -25,10 +25,10 @@ export const { meta, examples } = defineExamples(
     tokens: ["background-active", "radius-control"],
     related: ["Spinner", "Card"],
     controls: {
-      variant: { type: "select", options: ["list", "table", "card", "stat"], default: "list" },
+      variant: { type: "select", options: ["list", "conversations", "table", "card", "stat"], default: "list" },
       rows: { type: "number", default: 3, min: 1, max: 8 },
     },
-    playground: ({ variant, rows }) => <div role="status" aria-label="Loading content" className="w-(--size-step-96) max-w-full"><Skeleton variant={variant as "list" | "table" | "card" | "stat"} rows={rows} /></div>,
+    playground: ({ variant, rows }) => <div role="status" aria-label="Loading content" className="w-(--size-step-96) max-w-full"><Skeleton variant={variant as "list" | "conversations" | "table" | "card" | "stat"} rows={rows} /></div>,
   },
   [
     {
@@ -37,6 +37,14 @@ export const { meta, examples } = defineExamples(
       render: () => <div role="status" aria-label="Loading tasks" className="w-(--size-step-96) max-w-full"><Skeleton variant="list" rows={3} /></div>,
       code: `<div role="status" aria-label="Loading tasks">
   <Skeleton variant="list" rows={3} />
+</div>`,
+    },
+    {
+      name: "Conversations",
+      description: "Stands in for ConversationRow while an inbox loads, with the same height, avatar and spacing.",
+      render: () => <div role="status" aria-label="Loading conversations" className="w-(--size-step-96) max-w-full"><Skeleton variant="conversations" rows={3} /></div>,
+      code: `<div role="status" aria-label="Loading conversations">
+  <Skeleton variant="conversations" rows={6} />
 </div>`,
     },
     {

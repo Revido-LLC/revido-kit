@@ -8,6 +8,7 @@ import { Button } from "../components/button/button";
 import { Switch } from "../components/switch/switch";
 import { ModelPicker } from "../components/model-picker/model-picker";
 import { ContextMeter } from "../components/context-meter/context-meter";
+import { DraftStatus } from "../components/draft-status/draft-status";
 import { defineExamples } from "../lib/examples";
 import {
   Editor,
@@ -459,6 +460,14 @@ const editorExamples = defineExamples(
       description: "A page-level composer with a Kit card shadow and a built-in send action.",
       render: () => <EditorComposer size="default" elevation="raised" aria-label="Message" defaultMarkdown="Ready to send." sendAction={{ onPress: () => {} }} />,
       code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />',
+    },
+    {
+      name: "Prepared reply",
+      description: "Say above the text that a reply is ready and not sent, with quiet tools at the end, and label the send button.",
+      render: () => <EditorComposer elevation="raised" aria-label="Reply" defaultMarkdown="Your bike is ready. You can collect it today until 18:00." header={
+        <div className="flex items-center gap-2"><DraftStatus status="ready" className="flex-1" /><Button variant="quiet" size="sm">Discard</Button></div>
+      } attachAction={{ onFiles: () => {} }} sendAction={{ onPress: () => {}, label: "Send", showLabel: true }} />,
+      code: 'import { EditorComposer } from "@revido/kit/editor";\nimport { Button, DraftStatus } from "@revido/kit";\n<EditorComposer elevation="raised" aria-label="Reply" value={draft} onChange={({ json }) => setDraft(json)} header={<div className="flex items-center gap-2"><DraftStatus status="ready" className="flex-1" /><Button variant="quiet" size="sm" onPress={discard}>Discard</Button></div>} sendAction={{ onPress: send, label: "Send", showLabel: true }} />',
     },
     {
       name: "Composer with attachments",

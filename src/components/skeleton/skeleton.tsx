@@ -1,10 +1,11 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
+import { conversationRowStyle } from "../../lib/thread-styles";
 
 export interface SkeletonProps extends ComponentProps<"div"> {
   /** Shape matching the loaded content. @default "block" */
-  variant?: "block" | "list" | "table" | "card" | "stat";
-  /** Number of placeholder rows for list/table presets. @default 3 */
+  variant?: "block" | "list" | "conversations" | "table" | "card" | "stat";
+  /** Number of placeholder rows for list, conversations and table presets. @default 3 */
   rows?: number;
   /** Number of equally sized cells for the table preset. @default 4 */
   columns?: number;
@@ -13,7 +14,7 @@ export interface SkeletonProps extends ComponentProps<"div"> {
 /**
  * A layout-shaped loading placeholder (pulsing sunken block; the pulse stops
  * under reduced motion). Size it with className to match the content it
- * stands in for, or use a list, table, card or stat preset. Presets are hidden
+ * stands in for, or use a list, conversations, table, card or stat preset. Presets are hidden
  * from assistive technology: label the enclosing loading region once.
  *
  * Use for page and panel loading together with the top progress bar. Don't
@@ -27,11 +28,18 @@ export function Skeleton({ className, variant = "block", rows = 3, columns = 4, 
     return <div {...props} aria-hidden data-slot="skeleton" data-variant={variant} className={cn(
       "min-w-0",
       variant === "list" && "flex flex-col",
+      variant === "conversations" && conversationRowStyle.list,
       variant === "table" && "overflow-hidden rounded-card border border-border",
       (variant === "card" || variant === "stat") && "flex flex-col gap-3 rounded-card border border-border bg-background-raised p-4",
       className,
     )}>
-      {variant === "list" ? Array.from({ length: rowCount }, (_, index) => <div key={index} data-slot="skeleton-row" className="flex h-row items-center gap-3">
+      {variant === "conversations" ? Array.from({ length: rowCount }, (_, index) => <div key={index} data-slot="skeleton-row" className={conversationRowStyle.row}>
+        <Skeleton className="size-(--size-step-10) shrink-0 rounded-pill" />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className={cn("flex items-center justify-between gap-3", conversationRowStyle.line)}><Skeleton className="h-(--size-step-3) w-2/5" /><Skeleton className="h-(--size-step-2-5) w-(--size-step-8)" /></div>
+          <div className={cn("flex items-center", conversationRowStyle.line)}><Skeleton className="h-(--size-step-3) w-4/5" /></div>
+        </div>
+      </div>) : variant === "list" ? Array.from({ length: rowCount }, (_, index) => <div key={index} data-slot="skeleton-row" className="flex h-row items-center gap-3">
         <Skeleton className="size-(--size-step-5) shrink-0 rounded-pill" />
         <Skeleton className="h-(--size-step-3-5) flex-1" />
         <Skeleton className="h-(--size-step-3-5) w-(--size-step-16)" />

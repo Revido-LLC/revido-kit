@@ -3,25 +3,25 @@ import type { ReactNode } from "react";
 import { Button, type ButtonProps } from "../button/button";
 import { cn } from "../../lib/cn";
 export interface ListRowButtonProps extends Omit<ButtonProps, "children" | "title"> {
- /** Stable slot marker on list row button; set it only when integrating with Kit-owned slot styling. */
+ /** Slot marker, for Kit-owned styling only. */
  "data-slot"?: string;
- /** Visible title of the list row button; provide it when the item needs a named heading. */
+ /** First line. */
  title: ReactNode;
- /** Supporting description below the list row button title; provide it when the title needs context. */
+ /** Second line; it truncates. */
  description?: ReactNode;
- /** Metadata shown by list row button; provide it when the row needs a date, owner or status. */
+ /** Date, owner or status at the end of the first line. */
  meta?: ReactNode;
- /** Content placed before the main label in list row button; use it for an icon, avatar or other identifier. */
+ /** Icon or avatar before the text. */
  leading?: ReactNode;
- /** Content placed after the main label in list row button; use it for metadata or a secondary control. */
+ /** Content after the text. */
  trailing?: ReactNode;
- /** Supporting text in list row button; provide it when the primary label needs a second line. */
+ /** Extra line below the description. */
  supporting?: ReactNode;
- /** Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows. */
+ /** `comfortable` uses larger text. @default "compact" */
  density?: "compact" | "comfortable";
- /** Whether list row button represents the current selection; set it from selection state. */
+ /** Marks the open item. */
  selected?: boolean;
- /** Mark list row button as unread; set it when the item has not been seen. */
+ /** Bold title for an item nobody has opened. */
  unread?: boolean;
 }
 /** An accessible list row opener with consistent wrapping and optional metadata. Separate actions belong beside it. */

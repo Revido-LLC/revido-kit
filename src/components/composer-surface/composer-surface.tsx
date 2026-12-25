@@ -1,0 +1,87 @@
+"use client";
+
+import { Fragment, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { cn } from "../../lib/cn";
+import { richTextClassName } from "../../lib/rich-text-styles";
+import { composerStyle as look } from "../../lib/thread-styles";
+
+export interface ComposerSurfaceProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  ref?: Ref<HTMLDivElement>;
+  /** The text. A string becomes paragraphs at each empty line, as in the editor. */
+  children: ReactNode;
+  /** `raised` floats below a thread or on a page. @default "flat" */
+  elevation?: "flat" | "raised";
+  /** Above the text: a status line, then up to three rows such as recipients. */
+  header?: ReactNode;
+  /** Quiet tools at the start and actions, such as Edit and Send, at the end. */
+  footer?: { left?: ReactNode; right?: ReactNode };
+  /** Minimum text height in CSS pixels. Give EditorComposer the same. @default 64 */
+  minHeight?: number;
+  /** Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same. @default 480 */
+  maxHeight?: number;
+}
+
+interface ComposerShellProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  ref?: Ref<HTMLDivElement>;
+  "data-slot": string;
+  elevation: "flat" | "raised";
+  isCompact?: boolean;
+  /** Overlays on the sheet: the resize grip and the drop message. */
+  overlays?: ReactNode;
+  header?: ReactNode;
+  /** The text region, with anything that belongs right above it. */
+  children: ReactNode;
+  footer?: { left?: ReactNode; right?: ReactNode };
+}
+
+/** The sheet itself, shared by ComposerSurface and EditorComposer. Internal. */
+export function ComposerShell({ "data-slot": slot, elevation, isCompact = false, overlays, header, children, footer, className, ref, ...props }: ComposerShellProps) {
+  const raised = elevation === "raised";
+  return (
+    <div {...props} ref={ref} data-slot={slot} data-elevation={elevation} className={cn(look.shell, isCompact ? look.compact : look.roomy, raised ? look.raised : look.flat, className)}>
+      {overlays}
+      {header != null ? (
+        <div data-slot={`${slot}-header`} className={cn("flex min-w-0 flex-col", raised ? "pb-2" : "pb-3")}>
+          {/* Rows wrap and grow; past this height they scroll, so the text below stays in reach on a phone. */}
+          <div className={cn("flex max-h-[min(10rem,30dvh)] min-w-0 flex-col gap-2 overflow-y-auto scrollbar-subtle pb-3", raised && look.inset)}>{header}</div>
+          <div aria-hidden className={raised ? "px-2" : undefined}><div className="border-t border-border-subtle" /></div>
+        </div>
+      ) : null}
+      {children}
+      {footer ? (
+        <div data-slot={`${slot}-footer`} className={cn("flex items-center gap-1", raised && look.footer)}>
+          <div className="flex min-w-0 items-center gap-1">{footer.left}</div>
+          <div className="flex flex-1 shrink-0 items-center justify-end gap-1">{footer.right}</div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Height of the text region: it grows with its text between these two. */
+export function composerTextHeight(minHeight: number, maxHeight: number): CSSProperties {
+  return { minHeight, maxHeight };
+}
+
+/** Text as the editor lays it out: a paragraph at each empty line, a break at each new line. */
+function Paragraphs({ text }: { text: string }) {
+  return text.split(/\n{2,}/).map((paragraph, index) => (
+    <p key={index} className="whitespace-break-spaces">{paragraph.split("\n").map((line, at) => <Fragment key={at}>{at > 0 ? <br /> : null}{line}</Fragment>)}</p>
+  ));
+}
+
+/**
+ * The composer's sheet without an editor: a prepared reply as plain text, with Edit and Send. Put an
+ * `EditorComposer` with the same `elevation`, `header` and heights in its place to edit it; with
+ * `elevation="raised"` nothing moves. It never loads the editor.
+ */
+export function ComposerSurface({ children, elevation = "flat", header, footer, minHeight = 64, maxHeight = 480, ...props }: ComposerSurfaceProps) {
+  const raised = elevation === "raised";
+  return (
+    <ComposerShell {...props} data-slot="composer-surface" elevation={elevation} header={header} footer={footer}>
+      <div data-slot="composer-surface-text" className={cn("min-w-0 overflow-y-auto scrollbar-subtle", raised && look.inset)} style={composerTextHeight(minHeight, maxHeight)}>
+        <div dir="auto" className={cn(richTextClassName, raised && look.readingText)}>{typeof children === "string" ? <Paragraphs text={children} /> : children}</div>
+      </div>
+    </ComposerShell>
+  );
+}

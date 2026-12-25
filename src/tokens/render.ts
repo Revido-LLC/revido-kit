@@ -111,11 +111,14 @@ ${colors.join("\n")}
   /* v1 heading family (Space Grotesk) → Inter. Deprecated: use font-sans. */
   --font-heading: var(--font-sans);
 
-  /* Type: 11 · 12 · 13 · 14 · 16 · 20 · 24 (2xs, xs, body, sm, base, xl, 2xl). 11px is the floor. */
+  /* Type: 11 · 12 · 13 · 14 · 15 · 16 · 20 · 24 (2xs, xs, body, sm, reading, base, xl, 2xl). 11px is the floor. */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
   --text-body: 0.8125rem;
   --text-body--line-height: 1.25rem;
+  /* Text people read rather than scan: messages, emails and the reply being written. */
+  --text-reading: 0.9375rem;
+  --text-reading--line-height: 1.5rem;
 
   --spacing-control: var(--size-control);
   --spacing-control-compact: var(--size-control-compact);

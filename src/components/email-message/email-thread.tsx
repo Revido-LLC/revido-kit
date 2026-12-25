@@ -9,6 +9,7 @@ import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
 import type { EmailMessageProps } from "./email-message";
+import type { AvatarShape } from "../avatar/avatar";
 import { EmailRow, EmailThreadContext, isSurfaceClick, useExpansion } from "./email-row";
 
 export interface EmailThreadProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
@@ -24,6 +25,8 @@ export interface EmailThreadProps extends Omit<HTMLAttributes<HTMLElement>, "chi
   sender?: string;
   /** Picture of that sender. */
   avatarSrc?: string;
+  /** `company` is a square with round corners. */
+  avatarShape?: AvatarShape;
   /** Last activity, formatted by the app. */
   time?: string;
   /** ISO timestamp for `time`. */
@@ -58,7 +61,7 @@ function firstPinned(items: readonly Item[]): number {
  * ones folded into one quiet line. With an expansion prop the thread itself closes to one row, for a list of threads.
  * Put EmailMessage elements in it. For chat, WhatsApp and SMS use ChatThread; both can alternate in one timeline.
  */
-export function EmailThread({ subject, meta, count, sender, avatarSrc, time, dateTime, unread = false, children, visibleCount = 3, isExpanded, defaultExpanded, onExpandedChange, className, onClick, ref, ...props }: EmailThreadProps) {
+export function EmailThread({ subject, meta, count, sender, avatarSrc, avatarShape, time, dateTime, unread = false, children, visibleCount = 3, isExpanded, defaultExpanded, onExpandedChange, className, onClick, ref, ...props }: EmailThreadProps) {
   const t = useKitMessages();
   const id = useId();
   const headerRef = useRef<HTMLDivElement>(null);
@@ -104,7 +107,7 @@ export function EmailThread({ subject, meta, count, sender, avatarSrc, time, dat
       size={expanded ? "lg" : "sm"}
       title={subject}
       strong={unread}
-      avatar={expanded ? undefined : { name: sender ?? subject, src: avatarSrc }}
+      avatar={expanded ? undefined : { name: sender ?? subject, src: avatarSrc, shape: avatarShape }}
       className={cn("rounded-card px-4 outline-none", expanded ? "py-3" : "py-2.5", collapsible && "cursor-pointer transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none", collapsible && !expanded && "hover:bg-background-hover [@media(hover:hover)]:[&:hover]:bg-background-hover")}
       toggle={collapsible ? { expanded, onPress: expansion.toggle, controls: expansion.mounted ? `${id}-emails` : undefined } : undefined}
       before={unread && !expanded ? <span className="flex shrink-0"><span aria-hidden className="size-(--size-step-2) rounded-pill bg-primary" /><span className="sr-only">{t("Unread")}</span></span> : null}

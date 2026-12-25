@@ -15,7 +15,7 @@ const LOOKS: readonly Look[] = [
   {},
   ...STARTING_POINTS.map(point => point.look),
   {'radius.button': 32, 'shadow.card': 2.5},
-  {'radius.control': 0, 'colors.brand': '#136F53', 'colors.gray': '#EEE4D7', 'colors.error': '#AA0000', 'surface.canvas': '100', density: 'compact'},
+  {'radius.control': 0, 'colors.brand': '#136F53', 'colors.gray': '#EEE4D7', 'colors.error': '#AA0000', 'surface.canvas.light': '100', 'surface.page.dark': '925', density: 'compact'},
   {'colors.categories': '#7C3AED,#0D9488,#DB2777'},
   {'border.strong.light': 0.6},
   {'border.strong.light': 0.6, 'border.strong.dark': 1.5, 'shadow.hover.dark': 0, 'shadow.button': 1},
@@ -34,10 +34,10 @@ describe('playground address', () => {
   });
 
   it('takes theme values by their createTheme path', () => {
-    const {state, ignored} = read('?show=button,badge&radius.button=8&radius.badge=pill&shadow.card=0&surface.page=0&density=compact&colors.brand=16a34a&mode=both&compare=0&examples=1&bare=1&screen=1');
+    const {state, ignored} = read('?show=button,badge&radius.button=8&radius.badge=pill&shadow.card=0&surface.page.light=0&density=compact&colors.brand=16a34a&mode=both&compare=0&examples=1&bare=1&screen=1');
     expect(ignored).toEqual([]);
     expect(state).toEqual({
-      look: {'radius.button': 8, 'shadow.card': 0, 'surface.page': '0', density: 'compact', 'colors.brand': '#16A34A'},
+      look: {'radius.button': 8, 'shadow.card': 0, 'surface.page.light': '0', density: 'compact', 'colors.brand': '#16A34A'},
       show: ['button', 'badge'], mode: 'both', compare: false, examples: true, bare: true, screen: true,
     });
   });
@@ -53,15 +53,15 @@ describe('playground address', () => {
   });
 
   it('names what it could not use instead of quietly showing something else', () => {
-    const {state, ignored} = read('?show=button,buton&radius.buttons=8&radius.button=soft&radius.card=-4&shadow.card=&surface.page=10&colors.brand=green&mode=night&constructor=1&examples=true&screen=yes&colors.categories=7c3aed,teal&chat.outgoing=solid');
-    expect(ignored).toEqual(['radius.buttons=8', 'radius.button=soft', 'radius.card=-4', 'shadow.card=', 'surface.page=10', 'colors.brand=green', 'constructor=1', 'colors.categories=7c3aed,teal', 'chat.outgoing=solid', 'show=buton', 'mode=night', 'examples=true', 'screen=yes']);
+    const {state, ignored} = read('?show=button,buton&radius.buttons=8&radius.button=soft&radius.card=-4&shadow.card=&surface.page.light=10&colors.brand=green&mode=night&constructor=1&examples=true&screen=yes&colors.categories=7c3aed,teal&chat.outgoing=solid');
+    expect(ignored).toEqual(['radius.buttons=8', 'radius.button=soft', 'radius.card=-4', 'shadow.card=', 'surface.page.light=10', 'colors.brand=green', 'constructor=1', 'colors.categories=7c3aed,teal', 'chat.outgoing=solid', 'show=buton', 'mode=night', 'examples=true', 'screen=yes']);
     expect(state.look).toEqual({});
     expect(state.show).toEqual(['button']);
   });
 
   it('takes one value per mode only where the theme does', () => {
     expect(read('?border.strong.light=0.6&chat.incoming.dark=brand&sidebar.surface.dark=page&sidebar.current.dark=brand&avatar.color.light=auto').ignored).toEqual([]);
-    const wrong = ['radius.button.dark=8', 'shadow.card.dark=1', 'surface.page.light=0', 'frame.inset.dark=8', 'chat.radius.light=6', 'border.strong.night=1', 'border.strong.dark=thin', 'chat.incoming=blue', 'chat.incoming.light=blue', 'sidebar.marker=-1', 'font.labels=title'];
+    const wrong = ['radius.button.dark=8', 'shadow.card.dark=1', 'surface.page=0', 'surface.page.dark=25', 'frame.inset.dark=8', 'chat.radius.light=6', 'border.strong.night=1', 'border.strong.dark=thin', 'chat.incoming=blue', 'chat.incoming.light=blue', 'sidebar.marker=-1', 'font.labels=title'];
     expect(read(`?${wrong.join('&')}`)).toEqual({state: DEFAULT_STATE, ignored: wrong});
   });
 
@@ -169,7 +169,7 @@ describe('playground theme', () => {
   radius: { button: 8, badge: 6 },
   shadow: { card: 0, hover: 0 },
   border: { strong: 0.6 },
-  surface: { page: 0 },
+  surface: { page: { light: 0 } },
 });`);
   });
 

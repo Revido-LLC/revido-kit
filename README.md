@@ -452,8 +452,8 @@ component follows, so nothing needs a class or a CSS override.
 | `shadow.hover` | `1` | Lift and halo of hovered fields, checkboxes, switches and clickable cards |
 | `shadow.button` | `0` | Depth of primary buttons: `1` is a light top edge and a small brand shadow |
 | `border.subtle`, `.default`, `.strong`, `.input` | `1` | Line strength: `0.5` is half as strong, `2` twice; `input` is the field border |
-| `surface.page` | `25` | Light-mode page and dialog gray: `0` (white), `25` or `50` |
-| `surface.canvas` | `75` | Light-mode gray behind the app shell: `0`, `25`, `50`, `75` or `100` |
+| `surface.page` | `{ light: 25, dark: 950 }` | Page gray. Light, also for dialogs: `0` (white), `25` or `50`. Dark: `925` (lighter) or `950` |
+| `surface.canvas` | `{ light: 75, dark: 975 }` | Gray behind the app shell. Light: `0`, `25`, `50`, `75` or `100`. Dark: `925`, `950`, `975` or `1000` (darkest) |
 | `frame.inset` | `0` | Room (px) around the page in `AppFrame`: `0` is edge to edge, `8` makes the page a raised sheet. Drawers keep the same distance from the window |
 | `frame.radius` | `16` | Corners (px) of that sheet |
 | `chat.surface` | `"page"` | Background behind the messages of a conversation |
@@ -482,7 +482,7 @@ createTheme({
 createTheme({
   name: "acme",
   colors: { gray: { hue: 262, chroma: 0.02 } },
-  surface: { page: 0, canvas: 100 },
+  surface: { page: { light: 0, dark: 925 }, canvas: { light: 100 } },
   frame: { inset: 8, radius: 16 },
   sidebar: { current: "raised" },
   avatar: { color: "auto" },
@@ -509,8 +509,11 @@ createTheme({
 });
 ```
 
+`surface.page` and `surface.canvas` have their own steps in each mode, so one number, as in `page: 0`, is
+the light one.
+
 Menus and dialogs keep their shadow because they float over other content. In dark
-mode the page shade is fixed and field borders never get weaker, so contrast holds.
+mode field borders never get weaker, so contrast holds.
 Avatars, counts, switches, sliders and calendar days stay round in every theme. For
 a field beside buttons in a toolbar, set `shape="button"`: it follows `radius.button`.
 

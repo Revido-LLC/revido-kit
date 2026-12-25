@@ -66,6 +66,10 @@ export type OutgoingName = SurfaceName | "brand-solid";
 export type PageStep = 0 | 25 | 50;
 /** Light-mode gray steps for the shell behind the page. */
 export type SurfaceStep = PageStep | 75 | 100;
+/** Dark-mode gray steps for the page: 925 is one step lighter than the Revido look, so a raised page stands out more. */
+export type DarkPageStep = 925 | 950;
+/** Dark-mode gray steps for the shell behind the page. 1000 is the darkest. */
+export type DarkSurfaceStep = DarkPageStep | 975 | 1000;
 
 /** How the current item of the sidebar stands out. */
 export type CurrentItemLook = "neutral" | "brand" | "raised";
@@ -107,10 +111,11 @@ export interface ThemeInput {
    */
   border?: { subtle?: Strength; default?: Strength; strong?: Strength; input?: Strength };
   /**
-   * Light-mode gray step behind the content (`page`, also dialogs) and behind
-   * the app shell (`canvas`, also the sidebar). 0 is white.
+   * Gray step behind the content (`page`, in light mode also dialogs) and behind
+   * the app shell (`canvas`, also the sidebar). Each mode has its own steps: one
+   * number is the light one, where 0 is white; `{ light, dark }` sets both.
    */
-  surface?: { page?: PageStep; canvas?: SurfaceStep };
+  surface?: { page?: PageStep | { light?: PageStep; dark?: DarkPageStep }; canvas?: SurfaceStep | { light?: SurfaceStep; dark?: DarkSurfaceStep } };
   /**
    * The app layout of `AppFrame`, in px. With an `inset` the content is a raised
    * sheet with that much room around it and corners of `radius`; 0, the default,
@@ -147,7 +152,7 @@ export interface Theme extends ThemeInput {
   radius: Required<ThemeInput["radius"]>;
   shadow: Required<NonNullable<ThemeInput["shadow"]>>;
   border: Required<NonNullable<ThemeInput["border"]>>;
-  surface: Required<NonNullable<ThemeInput["surface"]>>;
+  surface: { page: { light: PageStep; dark: DarkPageStep }; canvas: { light: SurfaceStep; dark: DarkSurfaceStep } };
   chat: Required<NonNullable<ThemeInput["chat"]>>;
   frame: Required<NonNullable<ThemeInput["frame"]>>;
   sidebar: Required<NonNullable<ThemeInput["sidebar"]>>;

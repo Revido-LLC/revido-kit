@@ -23,6 +23,7 @@ export interface ValueGroup {label: string; hint?: string; values: readonly Them
 export const isChoice = (value: ThemeValue): value is ChoiceValue => 'options' in value;
 
 const PAGE_STEPS = ['0', '25', '50'] as const;
+const DARK_PAGE_STEPS = ['925', '950'] as const;
 const SURFACES = ['page', 'canvas', 'raised', 'sunken', 'brand'] as const;
 const SURFACE_HINT = 'Canvas is the app shell, raised is like a card, sunken is below the page';
 const strength = (path: string, label: string, max: number): NumberValue => ({path, label, min: 0, max, step: 0.1, perMode: true});
@@ -66,8 +67,11 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
     pixels('sidebar.marker', 'Current item marker, pixels', 6),
   ]},
   {label: 'Page and details', hint: 'Page and app shell: a higher number is a darker gray', values: [
-    {path: 'surface.page', label: 'Page, light mode', options: PAGE_STEPS},
-    {path: 'surface.canvas', label: 'App shell, light mode', options: [...PAGE_STEPS, '75', '100']},
+    // Each mode has its own steps, so these are separate values.
+    {path: 'surface.page.light', label: 'Page, light mode', options: PAGE_STEPS},
+    {path: 'surface.page.dark', label: 'Page, dark mode', options: DARK_PAGE_STEPS},
+    {path: 'surface.canvas.light', label: 'App shell, light mode', options: [...PAGE_STEPS, '75', '100']},
+    {path: 'surface.canvas.dark', label: 'App shell, dark mode', options: [...DARK_PAGE_STEPS, '975', '1000']},
     {path: 'font.labels', label: 'Group labels', options: ['uppercase', 'sentence']},
     choice('avatar.color', 'Initials without a photo', ['neutral', 'auto']),
     {path: 'density', label: 'Density', options: ['compact', 'balanced', 'comfortable']},
@@ -111,9 +115,9 @@ export const DEFAULT_STATE: PlaygroundState = {look: {}, show: DEFAULT_SHOW, mod
 
 /** Places to start from. They only fill in values; there is no soft or sharp kit behind them. */
 export const STARTING_POINTS: readonly {label: string; look: Look}[] = [
-  {label: 'Softer', look: {'radius.button': 8, 'radius.badge': 6, 'shadow.card': 0, 'shadow.hover': 0, 'border.strong': 0.6, 'surface.page': '0'}},
+  {label: 'Softer', look: {'radius.button': 8, 'radius.badge': 6, 'shadow.card': 0, 'shadow.hover': 0, 'border.strong': 0.6, 'surface.page.light': '0'}},
   {label: 'Sharper', look: {'radius.button': 2, 'radius.badge': 2, 'radius.control': 2, 'radius.card': 2, 'radius.dialog': 4, 'shadow.card': 0, 'border.default': 1.6, 'border.input': 1.8}},
-  {label: 'Raised sheet', look: {'radius.button': 11, 'shadow.button': 1, 'frame.inset': 8, 'sidebar.current': 'raised', 'surface.page': '0', 'surface.canvas': '100', 'avatar.color': 'auto', 'colors.gray': '#7A818D'}},
+  {label: 'Raised sheet', look: {'radius.button': 11, 'shadow.button': 1, 'frame.inset': 8, 'sidebar.current': 'raised', 'surface.page.light': '0', 'surface.page.dark': '925', 'surface.canvas.light': '100', 'avatar.color': 'auto', 'colors.gray': '#7A818D'}},
 ];
 
 const MAX_CATEGORIES = 8;
@@ -154,9 +158,7 @@ function unset(look: Look, path: string, mode: Mode): string | number | undefine
   // Received bubbles fit the surface behind them, so ask the Kit which one that is.
   const theme = path !== 'chat.incoming' ? KIT
     : createTheme({name: 'kit', chat: {surface: valueOf(look, 'chat.surface', mode) as SurfaceName}});
-  const [group, key] = path.split('.') as [string, string | undefined];
-  const set = (theme as unknown as Record<string, Record<string, unknown>>)[group]!;
-  const value = key ? set[key] : set;
+  const value = path.split('.').reduce<unknown>((set, key) => (set as Record<string, unknown>)[key], theme);
   const own = typeof value === 'object' ? (value as Record<Mode, string | number>)[mode] : value as string | number;
   // The gray steps are a list here, so they are text.
   return isChoice(VALUES.get(path)!) ? String(own) : own;

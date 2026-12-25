@@ -89,9 +89,32 @@ describe("theme look values", () => {
     expect(shell.raw("background-canvas")).toBe(shell.raw("background-input-subtle"));
     expect(shell.raw("background")).toBe(resolver(revidoTheme, "light").raw("background"));
 
+    // One number is the light step.
     const dark = themeVariables(createTheme({ name: "revido", surface: { page: 0, canvas: 0 } }), "dark");
     expect(dark["--background"]).toBe(themeVariables(revidoTheme, "dark")["--background"]);
     expect(dark["--background-canvas"]).toBe(themeVariables(revidoTheme, "dark")["--background-canvas"]);
+  });
+
+  it("sets the dark page and shell on their own, and everything drawn on them follows", () => {
+    const theme = createTheme({ name: "acme", surface: { page: { dark: 925 }, canvas: { light: 100, dark: 1000 } } });
+    expect(theme.surface).toEqual({ page: { light: 25, dark: 925 }, canvas: { light: 100, dark: 1000 } });
+    expect(createTheme(theme)).toEqual(theme);
+    const [own, base] = [theme, revidoTheme].map((each) => resolver(each, "dark"));
+    expect(own!.raw("background")).not.toBe(base!.raw("background"));
+    expect(own!.raw("sidebar")).toBe(own!.raw("background-canvas"));
+    expect(own!.raw("badge-neutral")).toContain(own!.raw("background"));
+    expect(resolver(theme, "light").raw("background")).toBe(resolver(revidoTheme, "light").raw("background"));
+  });
+
+  it.each([[925, 950], [925, 975], [925, 1000], [950, 1000]] as const)("keeps text readable on a dark page at gray %i in a shell at gray %i", (page, canvas) => {
+    for (const brand of [undefined, "#16A34A", "#1D4ED8"]) {
+      const theme = createTheme({ name: "acme", surface: { page: { dark: page }, canvas: { dark: canvas } }, ...(brand ? { colors: { brand } } : {}) });
+      expect(wcagAaFailures(theme, "dark"), String(brand)).toEqual([]);
+      const { solid } = resolver(theme, "dark");
+      for (const surface of ["background", "background-canvas", "background-dialog"]) {
+        expect(contrastRatio(solid("foreground-tertiary"), solid(surface)), `${brand} ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 
   it.each([[0, 0], [25, 25], [50, 50], [50, 75], [50, 100]] as const)("keeps text readable on a page at gray %i in a shell at gray %i", (page, canvas) => {
@@ -111,8 +134,10 @@ describe("theme look values", () => {
     expect(() => createTheme({ name: "acme", radius: { button: -4 } })).toThrow('Kit theme "acme": radius.button must be a number of 0 or more, not -4.');
     expect(() => createTheme({ name: "acme", border: { input: Number.NaN } })).toThrow("border.input must be a number of 0 or more");
     // A theme read from JSON has no types to stop it.
-    expect(() => createTheme({ name: "acme", surface: { page: 75 as 50 } })).toThrow("surface.page must be 0, 25, 50, not 75.");
-    expect(() => createTheme({ name: "acme", surface: { canvas: 30 as 50 } })).toThrow("surface.canvas must be 0, 25, 50, 75, 100, not 30.");
+    expect(() => createTheme({ name: "acme", surface: { page: 75 as 50 } })).toThrow("surface.page.light must be 0, 25, 50, not 75.");
+    expect(() => createTheme({ name: "acme", surface: { canvas: 30 as 50 } })).toThrow("surface.canvas.light must be 0, 25, 50, 75, 100, not 30.");
+    expect(() => createTheme({ name: "acme", surface: { page: { dark: 25 as 925 } } })).toThrow("surface.page.dark must be 925, 950, not 25.");
+    expect(() => createTheme({ name: "acme", surface: { page: { night: 925 } as never } })).toThrow("surface.page must be one light step or { light, dark }");
   });
 
   it("restates flat shadows in dark mode, so they also hold in a nested dark region", () => {

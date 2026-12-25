@@ -165,7 +165,7 @@ export const { meta, examples } = defineExamples(
     ],
     tokens: ["foreground", "foreground-tertiary", "border-subtle", "background-hover", "background-brand", "primary"],
     subcomponents: ["EmailThread"],
-    subcomponentPreviews: { EmailThread: "Thread" },
+    subcomponentPreviews: { EmailThread: "List of threads" },
     related: ["ChatBubble", "ChatThread", "MessagePreview", "AttachmentList", "DescriptionList"],
     preview: () => <div className="w-full max-w-sm"><EmailMessage sender={mark.name} email={mark.email} to={[support]} time="09:12" text="Friday works, but only before noon: the fitters start at 12:30." /></div>,
     controls: {

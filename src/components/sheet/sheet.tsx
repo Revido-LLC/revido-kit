@@ -50,8 +50,9 @@ const SIDES = {
   left:
   // direction-exception: sheet side names describe physical screen edges
   "inset-y-(--drawer-inset) left-(--drawer-inset) overflow-clip rounded-dialog border",
-  // The fill below the edge shows when the sheet is pulled up past its place.
-  bottom: "inset-x-0 bottom-0 w-full rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-10 after:bg-inherit",
+  bottom:
+  // position-exception: the fill below the edge shows when the sheet is pulled up past its place
+  "inset-x-0 bottom-0 w-full rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-(--size-step-10) after:bg-inherit",
 } as const;
 
 const WIDTHS = {
@@ -250,8 +251,9 @@ function SheetGrabber(props: HTMLAttributes<HTMLDivElement>) {
     <div
       data-slot="sheet-grabber"
       aria-hidden="true"
-      // The area above the panel belongs to the grabber too, so a thumb has 44px.
-      className="group/sheet-grabber relative flex h-(--size-step-7) shrink-0 cursor-grab touch-none items-center justify-center before:absolute before:inset-x-0 before:-top-4 before:bottom-0 active:cursor-grabbing"
+      className={
+      // position-exception: the area above the panel belongs to the grabber too, so a thumb has 44px
+      "group/sheet-grabber relative flex h-(--size-step-7) shrink-0 cursor-grab touch-none items-center justify-center before:absolute before:inset-x-0 before:-top-4 before:bottom-0 active:cursor-grabbing"}
       {...props}
     >
       <span className="h-(--size-step-1) w-(--size-step-9) rounded-full bg-foreground-tertiary transition-colors duration-(--duration-fast) ease-standard hover:bg-border-strong active:bg-foreground-tertiary group-hover/sheet-grabber:bg-border-strong group-active/sheet-grabber:bg-foreground-tertiary motion-reduce:transition-none" />

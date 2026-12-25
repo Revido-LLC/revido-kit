@@ -60,7 +60,7 @@ test.describe("a bottom sheet dragged by its grabber", () => {
         fire("pointermove", y + distance);
       }
       fire("pointerup", y + 40);
-    }, quick);
+    }, { x: quick.x, y: quick.y });
     await expect(quick.panel).toHaveCount(0);
   });
 
@@ -173,16 +173,16 @@ test("no hover look is left without a mouse", async ({ page }) => {
     const walk = (rules: CSSRuleList, hover: boolean, parent: string) => {
       for (const rule of rules) {
         const gated = hover || (rule instanceof CSSMediaRule && /hover:\s*hover/.test(rule.conditionText));
-        const selector = rule instanceof CSSStyleRule ? rule.selectorText : parent;
+        const path = rule instanceof CSSStyleRule ? `${parent} ${rule.selectorText}` : parent;
         // Declarations straight in a rule, or nested ones after a media query.
         const declares = (rule instanceof CSSStyleRule && rule.style.length > 0) || rule.constructor.name === "CSSNestedDeclarations";
-        if (declares && !gated && /:hover/.test(selector + (parent.includes(":hover") ? parent : ""))) found.push(`${parent} ${selector}`);
-        if ("cssRules" in rule) walk(rule.cssRules as CSSRuleList, gated, selector);
+        if (declares && !gated && path.includes(":hover")) found.push(path);
+        if ("cssRules" in rule) walk(rule.cssRules as CSSRuleList, gated, path);
       }
     };
     for (const sheet of document.styleSheets) walk(sheet.cssRules, false, "");
     return found;
   });
-  // The scrollbar is only drawn for a mouse.
-  expect(loose.filter((selector) => !selector.includes("scrollbar-subtle"))).toEqual([]);
+  // The scrollbar is only drawn for a mouse, and Sonner brings its own styles for the close button.
+  expect(loose.filter((path) => !/scrollbar-subtle|data-sonner/.test(path))).toEqual([]);
 });

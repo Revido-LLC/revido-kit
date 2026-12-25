@@ -86,8 +86,9 @@ export function EmailThread({ subject, meta, count, sender, avatarSrc, time, dat
     listRef.current?.querySelector<HTMLElement>('[data-slot="email-toggle"]')?.focus();
   }, [folded]);
 
-  const newest = items.findLastIndex(({ props: item }) => item.status !== "draft");
-  const total = count ?? items.filter(({ props: item }) => item.status !== "draft").length;
+  const sent = items.filter(({ props: item }) => item.status !== "draft");
+  const newest = sent.at(-1);
+  const total = count ?? sent.length;
   const totalLabel = total === 1 ? t("1 message") : t("{count} messages", { count: total });
   const toggleFromSurface = (event: MouseEvent<HTMLElement>) => {
     onClick?.(event);
@@ -121,7 +122,7 @@ export function EmailThread({ subject, meta, count, sender, avatarSrc, time, dat
       {items.slice(folded).map((item, index, shown) => <div key={item.key} data-slot="email-thread-item" className="flex min-w-0 flex-col">
         {/* The hairline lines up with the subject and the avatars. The frame of a draft is its own separation. */}
         {index > 0 && item.props.status !== "draft" && shown[index - 1]!.props.status !== "draft" ? <div aria-hidden className="flex px-4 before:h-px before:flex-1 before:bg-border-subtle" /> : null}
-        <EmailThreadContext.Provider value={{ isNewest: index + folded === newest, subject }}>{item}</EmailThreadContext.Provider>
+        <EmailThreadContext.Provider value={{ isNewest: item === newest, subject }}>{item}</EmailThreadContext.Provider>
       </div>)}
     </div> : null}
     </div>

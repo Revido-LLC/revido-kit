@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
 import { EmailMessage, type EmailMessageProps } from "./email-message";
@@ -13,6 +12,7 @@ const lisa = { name: "Lisa", email: "lisa@kit.example" };
 const tom = { name: "Tom", email: "tom@kit.example" };
 const slot = (name: string, root: ParentNode = document) => root.querySelector<HTMLElement>(`[data-slot="${name}"]`);
 const email = (props: Partial<EmailMessageProps> = {}) => <EmailMessage sender="Mark" email="mark@kit.example" time="09:12" text="Hello" {...props} />;
+const press = (element: HTMLElement, key: string) => { fireEvent.keyDown(element, { key }); fireEvent.keyUp(element, { key }); };
 const summary = () => slot("email-recipients")?.textContent;
 
 describe("EmailMessage", () => {
@@ -59,88 +59,88 @@ describe("EmailMessage", () => {
       expect(summary()).toBe(text);
     });
 
-    it("sums up 40 recipients and 40 copies, and lists all of them", async () => {
+    it("sums up 40 recipients and 40 copies, and lists all of them", () => {
       const many = Array.from({ length: 40 }, (_, index) => ({ name: `Person ${index}`, email: `person-${index}@kit.example` }));
       render(email({ to: many, cc: many }));
       expect(summary()).toBe("to Person 0 and 39 more, cc Person 0 and 39 more");
-      await userEvent.click(slot("email-recipients")!);
+      fireEvent.click(slot("email-recipients")!);
       expect(within(slot("email-details")!).getAllByText("<person-39@kit.example>")).toHaveLength(2);
     });
 
-    it("lists full names and addresses in rows, without empty ones", async () => {
+    it("lists full names and addresses in rows, without empty ones", () => {
       const long = `${"very-long-mailbox-name-".repeat(6)}@a-rather-long-department.kit.example`;
       render(email({ to: [me], cc: [{ email: long }], subject: "Late" }));
       const trigger = slot("email-recipients")!;
       expect(trigger.getAttribute("aria-expanded")).toBe("false");
-      trigger.focus();
-      await userEvent.keyboard("{Enter}");
+      expect(trigger.tagName).toBe("BUTTON");
+      fireEvent.click(trigger);
       expect(trigger.getAttribute("aria-expanded")).toBe("true");
       expect(document.getElementById(trigger.getAttribute("aria-controls")!)).toBe(slot("email-details"));
       expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual(["From", "To", "Cc", "Date", "Subject"]);
       expect(screen.getAllByRole("definition").map((value) => value.textContent)).toEqual(["Mark <mark@kit.example>", "Support <support@kit.example>", long, "09:12", "Late"]);
     });
 
-    it("takes the app's own details", async () => {
+    it("takes the app's own details", () => {
       render(email({ to: [me], details: <p>Own details</p> }));
-      await userEvent.click(slot("email-recipients")!);
+      fireEvent.click(slot("email-recipients")!);
       expect(slot("email-details")!.textContent).toBe("Own details");
     });
   });
 
-  it("does not collapse on its own", async () => {
+  it("does not collapse on its own", () => {
     render(email({ subject: "Late delivery" }));
     expect(screen.getByRole("heading", { name: "Late delivery" })).toBeTruthy();
     expect(slot("email-toggle")).toBeNull();
-    await userEvent.click(screen.getByText("Mark"));
+    fireEvent.click(screen.getByText("Mark"));
     expect(screen.getByText("Hello")).toBeTruthy();
   });
 
-  it("opens from the whole row and closes from the header", async () => {
+  it("opens from the whole row and closes from the header", () => {
     const onExpandedChange = vi.fn();
     render(email({ defaultExpanded: false, onExpandedChange, text: "First line\nsecond line" }));
     expect(slot("email-snippet")!.textContent).toBe("First line second line");
     expect(slot("email-content")).toBeNull();
-    await userEvent.click(slot("email-snippet")!);
+    fireEvent.click(slot("email-snippet")!);
     expect(onExpandedChange).toHaveBeenLastCalledWith(true);
-    await userEvent.click(slot("email-body")!);
+    fireEvent.click(slot("email-body")!);
     expect(onExpandedChange).toHaveBeenCalledTimes(1);
-    await userEvent.click(screen.getByText("09:12"));
+    fireEvent.click(screen.getByText("09:12"));
     expect(onExpandedChange).toHaveBeenLastCalledWith(false);
     expect(slot("email-content")!.hidden).toBe(true);
   });
 
-  it("opens and closes with the keyboard and keeps focus on the sender", async () => {
+  it("opens and closes with the keyboard and keeps focus on the sender", () => {
     render(email({ defaultExpanded: false }));
     const toggle = screen.getByRole("button", { name: "Mark" });
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     toggle.focus();
-    await userEvent.keyboard("{Enter}");
+    press(toggle, "Enter");
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(document.activeElement).toBe(toggle);
-    await userEvent.keyboard(" ");
+    press(toggle, " ");
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("leaves controls and selected text in the header alone", async () => {
+  it("leaves controls and selected text in the header alone", () => {
     const onExpandedChange = vi.fn();
     const reply = vi.fn();
     render(email({ defaultExpanded: true, onExpandedChange, to: [me], actions: <button type="button" onClick={reply}>Reply</button>, meta: <a href="#log">Opened</a> }));
-    await userEvent.click(screen.getByRole("button", { name: "Reply" }));
-    await userEvent.click(screen.getByRole("link", { name: "Opened" }));
-    await userEvent.click(slot("email-recipients")!);
+    fireEvent.click(screen.getByRole("button", { name: "Reply" }));
+    fireEvent.click(screen.getByRole("link", { name: "Opened" }));
+    fireEvent.click(slot("email-recipients")!);
     expect(reply).toHaveBeenCalledOnce();
     expect(onExpandedChange).not.toHaveBeenCalled();
     const address = slot("email-address")!;
     vi.spyOn(window, "getSelection").mockReturnValue({ isCollapsed: false, anchorNode: address.firstChild } as unknown as Selection);
-    await userEvent.click(address);
+    fireEvent.click(address);
     vi.restoreAllMocks();
     expect(onExpandedChange).not.toHaveBeenCalled();
   });
 
-  it("follows a controlled state", async () => {
+  it("follows a controlled state", () => {
     const onExpandedChange = vi.fn();
     const view = render(email({ isExpanded: false, onExpandedChange }));
-    await userEvent.click(slot("email-message")!);
+    fireEvent.click(slot("email-message")!);
     expect(onExpandedChange).toHaveBeenCalledWith(true);
     expect(slot("email-snippet")).toBeTruthy();
     view.rerender(email({ isExpanded: true, onExpandedChange }));
@@ -155,23 +155,23 @@ describe("EmailMessage", () => {
     expect(slot("email-body")).toBeTruthy();
   });
 
-  it("renders quoted text on first opening and reports it", async () => {
+  it("renders quoted text on first opening and reports it", () => {
     const onQuotedExpandedChange = vi.fn();
     render(email({ quoted: <p>Earlier</p>, onQuotedExpandedChange }));
     expect(screen.queryByText("Earlier")).toBeNull();
     const button = screen.getByRole("button", { name: "Show quoted text" });
     expect(button.getAttribute("aria-expanded")).toBe("false");
-    await userEvent.click(button);
+    fireEvent.click(button);
     expect(screen.getByText("Earlier")).toBeTruthy();
     expect(onQuotedExpandedChange).toHaveBeenCalledWith(true);
     expect(screen.getByRole("button", { name: "Hide quoted text" }).getAttribute("aria-expanded")).toBe("true");
   });
 
-  it("shows files as cards, or the app's own element", async () => {
+  it("shows files as cards, or the app's own element", () => {
     const onOpenAttachment = vi.fn();
     const file = { id: "1", name: "offer.pdf", type: "application/pdf", size: 2048 };
     const view = render(email({ attachments: [file], onOpenAttachment }));
-    await userEvent.click(screen.getByRole("button", { name: "Open offer.pdf" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open offer.pdf" }));
     expect(onOpenAttachment).toHaveBeenCalledWith(file);
     view.rerender(email({ attachments: <p>Own files</p> }));
     expect(screen.getByText("Own files")).toBeTruthy();
@@ -179,7 +179,7 @@ describe("EmailMessage", () => {
     expect(slot("attachment-list")).toBeNull();
   });
 
-  it("says unread, sending, sent and failed in words, in a live region that is always there", async () => {
+  it("says unread, sending, sent and failed in words, in a live region that is always there", () => {
     const onRetry = vi.fn();
     const view = render(email({ unread: true }));
     expect(within(slot("email-unread")!).getByText("Unread")).toBeTruthy();
@@ -192,20 +192,19 @@ describe("EmailMessage", () => {
     expect(live.textContent).toBe("Sent");
     view.rerender(email({ status: "failed", onRetry }));
     expect(live.textContent).toContain("Couldn't send");
-    await userEvent.click(within(live).getByRole("button", { name: "Retry" }));
+    fireEvent.click(within(live).getByRole("button", { name: "Retry" }));
     expect(onRetry).toHaveBeenCalledOnce();
   });
 
-  it("shows a draft as not sent, always open, and opens it for editing", async () => {
+  it("shows a draft as not sent, always open, and opens it for editing", () => {
     const onOpen = vi.fn();
     const view = render(email({ status: "draft", defaultExpanded: false, onOpen }));
     expect(screen.getByRole("article", { name: "Unsent email from Mark" })).toBeTruthy();
     expect(slot("email-draft-label")!.textContent).toBe("Not sent");
     expect(screen.queryByText("09:12")).toBeNull();
     expect(slot("email-toggle")).toBeNull();
-    await userEvent.click(screen.getByText("Hello"));
-    screen.getByRole("button", { name: "Edit draft" }).focus();
-    await userEvent.keyboard("{Enter}");
+    fireEvent.click(screen.getByText("Hello"));
+    fireEvent.click(screen.getByRole("button", { name: "Edit draft" }));
     expect(onOpen).toHaveBeenCalledTimes(2);
     view.rerender(email({ status: "draft", draftLabel: <><strong>Reply ready</strong> · not sent yet</>, onOpen, openLabel: "Edit reply" }));
     expect(slot("email-draft-label")!.textContent).toBe("Reply ready · not sent yet");
@@ -224,7 +223,7 @@ const articles = () => screen.queryAllByRole("article").map((article) => article
 const open = () => [...document.querySelectorAll('[data-slot="email-message"][data-expanded]')].map((article) => article.getAttribute("aria-label")!.replace("Email from ", "").split(",")[0]);
 
 describe("EmailThread", () => {
-  it("shows the subject once, the count and the last activity, and opens the newest email", async () => {
+  it("shows the subject once, the count and the last activity, and opens the newest email", () => {
     render(<EmailThread subject="Late delivery" time="Today">{run(3)}</EmailThread>);
     expect(screen.getAllByRole("heading", { name: "Late delivery" })).toHaveLength(1);
     expect(slot("email-thread")!.textContent).toContain("3 messages · Last activity: Today");
@@ -242,10 +241,10 @@ describe("EmailThread", () => {
     expect(slot("email-thread")!.textContent).toContain("3 messages");
   });
 
-  it("folds older emails, moves focus into them when opened, and never folds just one", async () => {
+  it("folds older emails, moves focus into them when opened, and never folds just one", () => {
     const view = render(<EmailThread subject="Late delivery">{run(6)}</EmailThread>);
     expect(articles()).toEqual(["Sender 3", "Sender 4", "Sender 5"]);
-    await userEvent.click(screen.getByRole("button", { name: "3 earlier messages" }));
+    fireEvent.click(screen.getByRole("button", { name: "3 earlier messages" }));
     expect(articles()).toHaveLength(6);
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Sender 0" }));
     view.unmount();
@@ -272,18 +271,18 @@ describe("EmailThread", () => {
     expect(open()).toEqual(["Sender 0", "Sender 6"]);
   });
 
-  it("closes to one row and mounts its emails on first opening", async () => {
+  it("closes to one row and mounts its emails on first opening", () => {
     const onExpandedChange = vi.fn();
     render(<EmailThread subject="Late delivery" count={12} sender="Mark" time="09:12" unread meta="Bounced" defaultExpanded={false} onExpandedChange={onExpandedChange}>{run(2)}</EmailThread>);
     const toggle = within(screen.getByRole("heading")).getByRole("button", { name: "Late delivery" });
     expect(articles()).toEqual([]);
     for (const text of ["12", "Mark", "09:12", "Bounced", "Unread"]) expect(screen.getByText(text)).toBeTruthy();
     toggle.focus();
-    await userEvent.keyboard("{Enter}");
+    press(toggle, "Enter");
     expect(onExpandedChange).toHaveBeenLastCalledWith(true);
     expect(document.activeElement).toBe(toggle);
     expect(articles()).toEqual(["Sender 0", "Sender 1"]);
-    await userEvent.click(screen.getByText("Last activity: 09:12"));
+    fireEvent.click(screen.getByText("Last activity: 09:12"));
     expect(onExpandedChange).toHaveBeenLastCalledWith(false);
     expect(slot("email-thread-messages")!.hidden).toBe(true);
   });

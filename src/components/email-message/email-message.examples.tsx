@@ -134,13 +134,13 @@ function SendingStates() {
 function MixedTimeline() {
   return <div className="flex min-w-0 flex-col gap-4">
     <ChatDaySeparator>Today</ChatDaySeparator>
-    <ChatMessageGroup direction="in" sender={mark.name} className="px-4">
+    <div className="px-4"><ChatMessageGroup direction="in" sender={mark.name}>
       <ChatBubble messageId="chat-1" sender={mark.name} time="08:58" direction="in" text="Morning! Did you see my email about Friday?" />
-    </ChatMessageGroup>
+    </ChatMessageGroup></div>
     <EmailMessage subject="Friday, before noon please" sender={mark.name} email={mark.email} to={[support]} time="09:12" dateTime="2026-10-21T09:12+02:00" text={"Hi Anna,\n\nFriday works, but only before noon: the fitters start at 12:30 and they need the worktop on site."} actions={<HeaderActions name={mark.name} />} />
-    <ChatMessageGroup direction="out" sender={anna.name} className="px-4">
+    <div className="px-4"><ChatMessageGroup direction="out" sender={anna.name}>
       <ChatBubble messageId="chat-2" sender={anna.name} time="09:20" direction="out" status="read" text="Got it. The driver comes between 09:00 and 11:00." />
-    </ChatMessageGroup>
+    </ChatMessageGroup></div>
   </div>;
 }
 

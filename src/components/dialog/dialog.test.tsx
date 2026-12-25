@@ -66,18 +66,20 @@ describe("Dialog", () => {
     expect(overlay?.className).toContain("bg-overlay");
   });
 
-  // Regression: React Aria keeps a closing overlay mounted until the animations running at close settle. An enter
-  // animation keyed on data-entering/data-exiting could be cancelled mid-close, never settle, and leave an invisible
-  // overlay intercepting every click. jsdom has no Web Animations, so this pins the class contract instead.
-  it("never ties its animations to the entering or exiting state", () => {
+  // Regression: React Aria keeps a closing overlay mounted until what runs at close has settled. A keyframe animation
+  // keyed on data-entering could be cancelled mid-close, never settle, and leave an invisible overlay intercepting every
+  // click. jsdom has no Web Animations: this pins the classes, e2e/overlay-motion.spec.ts opens and closes for real.
+  it("moves with transitions only, and lets clicks through while it closes", () => {
     render(<Example />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     const overlay = document.querySelector('[data-slot="dialog-overlay"]');
     const modal = overlay?.firstElementChild;
     for (const element of [overlay, modal]) {
-      expect(element?.className).toContain("animate-in");
-      expect(element?.className).not.toMatch(/(^|\s)(data-)?(entering|exiting):/);
+      expect(element?.className).not.toContain("animate-");
+      expect(element?.className).toContain("motion-reduce:transition-none");
+      expect(element).toHaveClass("exiting:pointer-events-none");
     }
+    expect(screen.getByRole("dialog")).toHaveClass("in-data-exiting:pointer-events-none");
   });
 
   it("closes on Escape", async () => {

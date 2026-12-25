@@ -1,8 +1,12 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useId, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { useDisclosure } from "react-aria";
+import { useDisclosureState } from "react-stately";
 import { cn } from "../../lib/cn";
+import { collapsiblePanel } from "../../lib/collapsible-panel";
+import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -39,13 +43,13 @@ export interface CollapsibleCardProps extends Omit<HTMLAttributes<HTMLDivElement
   titleSize?: "default" | "large";
   /** Renders a hairline divider between header and content when expanded. @default true */
   divided?: boolean;
-  /** Body content rendered inside `CardContent` when expanded; unmounted when collapsed. */
+  /** Body content rendered inside `CardContent` when expanded; unmounted once collapsed. */
   children: ReactNode;
 }
 
 /**
  * A Card whose body can be expanded or collapsed from a trailing header chevron.
- * When collapsed, the body unmounts so hidden controls are removed from the tab order.
+ * It opens and closes with a smooth height. Once collapsed, the body unmounts, so its state starts fresh next time.
  */
 export function CollapsibleCard(props: CollapsibleCardProps) {
   return <CollapsibleCardRegion key={props.persistenceKey} {...props} />;
@@ -71,7 +75,6 @@ function CollapsibleCardRegion({
   const t = useKitMessages();
   const expandLabel = expandLabelOverride === undefined ? t("Show details") : expandLabelOverride;
   const collapseLabel = collapseLabelOverride === undefined ? t("Hide details") : collapseLabelOverride;
-  const panelId = useId();
 
   const [localExpanded, setLocalExpanded] = useState(() => {
     try {
@@ -99,6 +102,23 @@ function CollapsibleCardRegion({
     }
   }
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  const { panelProps } = useDisclosure({ isExpanded: expanded }, useDisclosureState({ isExpanded: expanded }), panelRef);
+  // The body stays until the panel has closed.
+  const [hasBody, setHasBody] = useState(expanded);
+  if (expanded && !hasBody) setHasBody(true);
+  // Runs after React Aria's own effect, which starts the closing transition.
+  useIsomorphicLayoutEffect(() => {
+    if (expanded) return;
+    const closing = panelRef.current?.getAnimations?.() ?? [];
+    if (closing.length === 0) return setHasBody(false);
+    let isCurrent = true;
+    void Promise.allSettled(closing.map((animation) => animation.finished)).then(() => {
+      if (isCurrent) setHasBody(false);
+    });
+    return () => { isCurrent = false; };
+  }, [expanded]);
+
   return (
     <Card
       ref={ref}
@@ -107,7 +127,7 @@ function CollapsibleCardRegion({
       className={className}
       {...props}
     >
-      <CardHeader className={cn(!expanded && "pb-6")}>
+      <CardHeader className={cn("transition-[padding] duration-(--duration-slow) ease-emphasized motion-reduce:transition-none", !expanded && "pb-6")}>
         <CardTitle size={titleSize}>{title}</CardTitle>
         {description !== undefined && description !== null && (
           <CardDescription>{description}</CardDescription>
@@ -118,7 +138,7 @@ function CollapsibleCardRegion({
             variant="ghost"
             size="icon-xs"
             aria-expanded={expanded}
-            aria-controls={panelId}
+            aria-controls={panelProps.id}
             aria-label={expanded ? collapseLabel : expandLabel}
             onPress={() => setExpanded(!expanded)}
           >
@@ -133,14 +153,14 @@ function CollapsibleCardRegion({
           </Button>
         </CardAction>
       </CardHeader>
-      {expanded && (
-        <CardContent
-          id={panelId}
-          className={cn(divided && "border-t border-border-subtle pt-4")}
-        >
-          {children}
-        </CardContent>
-      )}
+      {/* No group role: the panel would be named after its toggle, "Hide details". */}
+      <div ref={panelRef} id={panelProps.id} hidden={panelProps.hidden} aria-hidden={panelProps["aria-hidden"]} data-slot="collapsible-card-panel" className={collapsiblePanel}>
+        {hasBody && (
+          <CardContent className={cn(divided && "border-t border-border-subtle pt-4")}>
+            {children}
+          </CardContent>
+        )}
+      </div>
     </Card>
   );
 }

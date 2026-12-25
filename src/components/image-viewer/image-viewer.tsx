@@ -18,9 +18,11 @@ import {
 import { useControllableState } from "../../hooks/use-controllable-state";
 import { cn } from "../../lib/cn";
 import { createKitContext } from "../../lib/create-kit-context";
+import { stillUntilReady } from "../../lib/overlay";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
+import { FocusTargets } from "../dialog/dialog";
 
 /** One image in an {@link ImageViewer}: the source, its alternative text and an optional caption. */
 export interface ImageViewerItem {
@@ -146,16 +148,22 @@ export function ImageViewer({
           data-slot="image-viewer-overlay"
           className={cn(
             "pointer-events-auto fixed inset-0 z-modal flex items-center justify-center overflow-y-auto bg-overlay p-4",
-            "animate-in fade-in-0 duration-(--duration-base) ease-standard motion-reduce:animate-none",
+            // Same motion as Dialog; a closing viewer lets every click through.
+            "transition-opacity duration-(--duration-base) ease-standard entering:opacity-0 motion-reduce:transition-none",
+            "exiting:pointer-events-none exiting:opacity-0 exiting:duration-(--duration-fast)",
+            stillUntilReady,
           )}
         >
           <Modal
             ref={setPortalHost}
             className={cn(
               "pointer-events-auto relative z-modal flex max-h-full w-full max-w-(--dialog-width-xl) justify-center outline-none",
-              "animate-in fade-in-0 zoom-in-95 duration-(--duration-base) ease-emphasized motion-reduce:animate-none",
+              "transition-[scale] duration-(--duration-base) ease-emphasized entering:scale-95 motion-reduce:transition-none",
+              "exiting:pointer-events-none exiting:scale-95 exiting:duration-(--duration-fast)",
+              stillUntilReady,
             )}
           >
+            <FocusTargets panel={portalHost} />
             <ModalPortalProvider panel={portalHost}>
               <AriaDialog
                 aria-label={t("Image")}

@@ -16,6 +16,7 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { collapsiblePanel } from "../../lib/collapsible-panel";
 import { createStyleContext } from "../../lib/create-style-context";
 
 type AccordionStyleVariants = {
@@ -227,8 +228,9 @@ export interface AccordionContentProps extends Omit<DisclosurePanelProps, "class
 
 /**
  * The panel of an {@link AccordionItem}, built on React Aria's
- * DisclosurePanel. It stays mounted while collapsed (hidden by React Aria), so
- * drafts and scroll state survive a toggle. Visibility and the button link are
+ * DisclosurePanel. It opens and closes with a smooth height and stays mounted
+ * while collapsed (hidden by React Aria), so drafts and scroll state survive a
+ * toggle. `className` goes to the padded body. Visibility and the button link are
  * wired by React Aria from the surrounding Disclosure.
  */
 export function AccordionContent({ className, children, ...props }: AccordionContentProps) {
@@ -239,9 +241,9 @@ export function AccordionContent({ className, children, ...props }: AccordionCon
     <DisclosurePanel
       {...props}
       data-slot="accordion-content"
-      className={cn("outline-none", compact ? "px-3 pb-3" : "px-4 pb-4", className)}
+      className={collapsiblePanel}
     >
-      {children}
+      <div className={cn(compact ? "px-3 pb-3" : "px-4 pb-4", className)}>{children}</div>
     </DisclosurePanel>
   );
 }

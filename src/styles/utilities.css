@@ -339,9 +339,8 @@
 @utility chat-highlight {
   animation: kit-chat-highlight 1.5s ease-out;
   @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    outline: 2px solid var(--bubble-flash, var(--primary));
-    outline-offset: 2px;
+    /* The ring holds still, then is gone. */
+    animation-timing-function: steps(1, end);
   }
 }
 @keyframes kit-chat-highlight {
@@ -354,9 +353,12 @@
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
 
-/* Server-rendered entrances end visibly even when hydration never runs. */
+/*
+ * Server-rendered entrances end visibly even when hydration never runs. `backwards`, not `both`: a transform kept after
+ * the end would hold every fixed element inside.
+ */
 @utility animate-enter {
-  animation: kit-enter var(--duration-base) var(--ease-emphasized) both;
+  animation: kit-enter var(--duration-base) var(--ease-emphasized) backwards;
   animation-delay: var(--enter-delay, 0ms);
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -373,7 +375,7 @@
   & > :nth-child(5) { --enter-index: 4; }
   & > :nth-child(6) { --enter-index: 5; }
   & > :nth-child(7) { --enter-index: 6; }
-  & > :nth-child(8) { --enter-index: 7; }
+  & > :nth-child(n + 8) { --enter-index: 7; }
 }
 
 @keyframes kit-enter {

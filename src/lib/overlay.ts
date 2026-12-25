@@ -3,30 +3,37 @@ import { cn } from "./cn";
 import { surfaceTier } from "./surface-styles";
 
 /**
- * The short fade and zoom of every floating layer. Reduced motion is switched off per state: a plain
- * `motion-reduce:animate-none` loses to `entering:animate-in`, which also carries an attribute selector.
+ * No transition while React Aria still hides an opening layer with `clip-path`. When it shows the layer it cancels what
+ * runs, so a layer closed before that (a quick double tap) would wait for ever for a transition that never ends.
+ * @internal
+ */
+export const stillUntilReady = "[&[style*=clip-path]]:transition-none";
+
+/**
+ * The short fade and zoom of every floating layer. Transitions, not keyframes: a layer closed while it is still
+ * opening turns around from where it is.
  * @internal
  */
 export const popoverMotion = cn(
-  "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
-  "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
+  "transition-[opacity,scale,translate] ease-standard motion-reduce:transition-none",
+  "entering:opacity-0 entering:scale-95 exiting:opacity-0 exiting:scale-95",
+  stillUntilReady,
   // Grow from the trigger, not from the layer's own centre. React Aria sets the point; without it the centre is used.
   "origin-(--trigger-anchor-point)",
-  "motion-reduce:entering:animate-none motion-reduce:exiting:animate-none",
 );
 
 /**
  * Shared surface for floating layers (Popover, Menu, ContextMenu, Breadcrumb
  * overflow): popover background, 6px radius, popover shadow, `z-popover`, and
- * a short CSS fade/zoom that slides away from the trigger.
+ * a short fade and zoom that slides away from the trigger.
  * @internal
  */
 export const popoverSurface = cn(
   `z-popover rounded-control border border-border ${surfaceTier.popover} text-body text-popover-foreground shadow-popover outline-none`,
   popoverMotion,
-  "placement-bottom:slide-in-from-top-1 placement-top:slide-in-from-bottom-1",
-  "placement-left:slide-in-from-right-1 placement-right:slide-in-from-left-1",
-  "duration-(--duration-base) ease-standard",
+  "placement-bottom:entering:-translate-y-1 placement-top:entering:translate-y-1",
+  "placement-left:entering:translate-x-1 placement-right:entering:-translate-x-1",
+  "duration-(--duration-base)",
 );
 
 /**

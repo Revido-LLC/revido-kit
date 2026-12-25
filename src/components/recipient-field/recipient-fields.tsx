@@ -118,7 +118,8 @@ export function RecipientFields({
       role="group"
       aria-label={ariaLabel ?? t("Recipients")}
       data-slot="recipient-fields"
-      onFocus={() => onFocus()}
+      // The folded line opens on its click. Focus comes before that, and would take the button away from under it.
+      onFocus={isFolded ? undefined : () => onFocus()}
       onBlur={onBlur}
       className={cn("flex min-w-0 flex-col", !plain && "gap-3", className)}
     >

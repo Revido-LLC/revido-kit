@@ -65,6 +65,9 @@ test("the keyboard walks, edits, moves and removes chips", async ({ page }) => {
   await page.keyboard.press("Backspace");
   await expect(chip(page, /Amir/)).toBeFocused();
   await expect(page.getByRole("tooltip")).toHaveText("Amir Haddad 3 <person3@example.com>");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+  await expect(chip(page, /Amir/)).toBeFocused();
   await page.keyboard.press("Backspace");
   await expect(field(page)).toBeFocused();
   expect(await emails(page)).toEqual(["person1@example.com", "person2@example.com"]);

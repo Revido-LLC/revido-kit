@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect, useId, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useId, useMemo, useReducer, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { mergeProps, mergeRefs, useDrop, useFilter, useLocale } from "react-aria";
 import {
   ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, Popover, TagGroup, TagList, Text, type Key,
@@ -94,6 +94,7 @@ export function RecipientLine({
   const pointer = useRef("");
   // Where focus goes once the value and the menu have changed: a chip, or the input behind the last one.
   const nextFocus = useRef<number | null>(null);
+  const [settling, settle] = useReducer((count: number) => count + 1, 0);
 
   const editedIndex = editing && value[editing.index] === editing.original ? editing.index : -1;
   const others = editedIndex < 0 ? value : value.filter((_, index) => index !== editedIndex);
@@ -190,12 +191,18 @@ export function RecipientLine({
   function focusChip(index: number) {
     (chips()[index] ?? inputRef.current)?.focus();
   }
-  // Runs after the effects of the tag list, in which React Aria moves focus when a chip goes away.
+  const settledBy = useRef(0);
   useEffect(() => {
     if (nextFocus.current === null || menuIndex !== null) return;
+    const toInput = nextFocus.current >= items.length;
+    // React Aria shows a changed list of chips one render later, so a chip has to wait; a few renders at most. The
+    // input must not wait: the focus of a chip that disappears would go to the chip next to it.
+    if (!toInput && chips().length !== items.length && settling < settledBy.current + 5) return settle();
+    settledBy.current = settling;
     const index = nextFocus.current;
     nextFocus.current = null;
-    focusChip(index);
+    if (toInput) inputRef.current?.focus();
+    else focusChip(index);
   });
 
   // A tall list scrolls inside the field: the input, behind the last chip, stays in view.

@@ -315,14 +315,10 @@ describe("chips", () => {
     act(() => input().blur());
     expect(last).toEqual([LISA]);
   });
-  it("names the whole address on the chip and shows it on keyboard focus", () => {
+  // That keyboard focus shows it too is in e2e/recipients.spec.ts: jsdom does not know :focus-visible.
+  it("names the whole address on the chip", () => {
     render(<One initial={[MARK]} />);
     expect(chips()).toEqual(["Mark Visser, mark@example.com"]);
-    focus(input());
-    press("ArrowLeft");
-    expect(screen.getByRole("tooltip")).toHaveTextContent("Mark Visser <mark@example.com>");
-    press("Escape");
-    expect(screen.queryByRole("tooltip")).toBeNull();
   });
   it("shows the whole address on hover", () => {
     vi.useFakeTimers();
@@ -449,6 +445,8 @@ describe("RecipientFields", () => {
   it("folds to one line that still counts Bcc, and opens again", () => {
     render(<Group isCollapsible initial={{ to: [MARK, LISA, AMIR], cc: [{ email: "sofia@example.net" }], bcc: [{ email: "x@example.net" }] }} />);
     const line = screen.getByRole("button", { name: /Mark, Lisa and 2 more · 1 in Bcc/ });
+    // A mouse focuses the button before it clicks: the line must still be there for the click.
+    focus(line);
     expect(screen.queryByRole("combobox")).toBeNull();
     fireEvent.click(line);
     expect(input("To")).toHaveFocus();

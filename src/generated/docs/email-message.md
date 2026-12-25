@@ -35,6 +35,7 @@ The Kit does not parse or sanitise email HTML: pass clean content as `children`.
 | `sender` (required) | `string` |  | Name of the sender, also for an email from the own team. |
 | `actions` | `ReactNode` |  | Icon buttons at the end of the open header, such as reply and more. |
 | `attachments` | `readonly AttachmentItem[] \| ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | Files for the Kit's cards, or one element that shows them. |
+| `avatarShape` | `AvatarShape` |  | `company` is a square with round corners. |
 | `avatarSrc` | `string` |  | Picture of the sender; initials without one. |
 | `bcc` | `readonly EmailContact[]` | `[]` | Blind copy recipients, for an email from the app. |
 | `cc` | `readonly EmailContact[]` | `[]` | Copy recipients; the summary always mentions them. |
@@ -177,6 +178,14 @@ Usage fragment · Supply the application values shown below.
     "avatarSrc": {
       "type": "string",
       "description": "Picture of the sender; initials without one."
+    },
+    "avatarShape": {
+      "type": "string",
+      "enum": [
+        "person",
+        "company"
+      ],
+      "description": "`company` is a square with round corners."
     },
     "senderLabel": {
       "x-kit": "node",

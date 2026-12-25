@@ -8,7 +8,7 @@
 - Live docs: https://kit.revido.co/components/collapsible-card
 
 A Card whose body can be expanded or collapsed from a trailing header chevron.
-When collapsed, the body unmounts so hidden controls are removed from the tab order.
+It opens and closes with a smooth height. Once collapsed, the body unmounts, so its state starts fresh next time.
 
 ## When to use
 
@@ -29,7 +29,7 @@ When collapsed, the body unmounts so hidden controls are removed from the tab or
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Body content rendered inside `CardContent` when expanded; unmounted when collapsed. |
+| `children` (required) | `ReactNode` |  | Body content rendered inside `CardContent` when expanded; unmounted once collapsed. |
 | `title` (required) | `ReactNode` |  | Visible heading rendered in the card header. |
 | `collapseLabel` | `string` | `"Hide details"` | Accessible name of the toggle button while expanded. |
 | `defaultExpanded` | `boolean` | `true` | Initial uncontrolled expanded state. |
@@ -181,7 +181,7 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Body content rendered inside `CardContent` when expanded; unmounted when collapsed."
+      "description": "Body content rendered inside `CardContent` when expanded; unmounted once collapsed."
     },
     "className": {
       "type": "string",

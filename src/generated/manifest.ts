@@ -4855,7 +4855,7 @@ export const manifest: KitManifest = {
           "collapseLabel": {"type":"string","description":"Accessible name of the toggle button while expanded.","default":"Hide details"},
           "titleSize": {"type":"string","enum":["default","large"],"description":"Heading size forwarded to `CardTitle`.","default":"default"},
           "divided": {"type":"boolean","description":"Renders a hairline divider between header and content when expanded.","default":true},
-          "children": {"x-kit":"node","description":"Body content rendered inside `CardContent` when expanded; unmounted when collapsed."},
+          "children": {"x-kit":"node","description":"Body content rendered inside `CardContent` when expanded; unmounted once collapsed."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -11983,6 +11983,7 @@ export const manifest: KitManifest = {
           "sender": {"type":"string","description":"Name of the sender, also for an email from the own team."},
           "email": {"type":"string","description":"Email address of the sender."},
           "avatarSrc": {"type":"string","description":"Picture of the sender; initials without one."},
+          "avatarShape": {"type":"string","enum":["person","company"],"description":"`company` is a square with round corners."},
           "senderLabel": {"x-kit":"node","description":"Role beside the name, for example \"Team\". Text becomes a Badge."},
           "to": {
             "type": "array",
@@ -12179,6 +12180,7 @@ export const manifest: KitManifest = {
           "count": {"type":"number","description":"Number of emails."},
           "sender": {"type":"string","description":"Who wrote last, shown while the thread is collapsed."},
           "avatarSrc": {"type":"string","description":"Picture of that sender."},
+          "avatarShape": {"type":"string","enum":["person","company"],"description":"`company` is a square with round corners."},
           "time": {"type":"string","description":"Last activity, formatted by the app."},
           "dateTime": {"type":"string","description":"ISO timestamp for `time`."},
           "unread": {"type":"boolean","description":"The collapsed thread has emails that are not read yet.","default":false},
@@ -26110,6 +26112,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "itemSize": {"type":"string","enum":["md","lg"],"description":"Item height in the whole sidebar: `lg` uses the list row height.","default":"md"},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -26286,7 +26289,6 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "size": {"type":"string","enum":["md","lg"],"description":"Item height: `lg` uses the list row height.","default":"md"},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",

@@ -8,9 +8,8 @@
 - Live docs: https://kit.revido.co/components/dialog
 
 Modal dialog: a focused task or decision that blocks the page until done.
-10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:
-none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
-so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
+10px radius, popover surface, dimmed backdrop, a short fade and zoom both ways (reduced motion:
+none). The page takes clicks again the moment it closes, while the dialog still fades. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
 `DialogBody` and `DialogFooter`; `DialogClose` closes it.
 
 Put it inside a `DialogTrigger` next to its trigger button, or control it with

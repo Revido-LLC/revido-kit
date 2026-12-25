@@ -669,8 +669,9 @@ DisclosurePanel.
 - Live docs: https://kit.revido.co/components/accordion-content
 
 The panel of an {@link AccordionItem}, built on React Aria's
-DisclosurePanel. It stays mounted while collapsed (hidden by React Aria), so
-drafts and scroll state survive a toggle. Visibility and the button link are
+DisclosurePanel. It opens and closes with a smooth height and stays mounted
+while collapsed (hidden by React Aria), so drafts and scroll state survive a
+toggle. `className` goes to the padded body. Visibility and the button link are
 wired by React Aria from the surrounding Disclosure.
 
 ## When to use
@@ -11928,7 +11929,7 @@ Usage fragment · Supply the application values shown below.
 - Live docs: https://kit.revido.co/components/collapsible-card
 
 A Card whose body can be expanded or collapsed from a trailing header chevron.
-When collapsed, the body unmounts so hidden controls are removed from the tab order.
+It opens and closes with a smooth height. Once collapsed, the body unmounts, so its state starts fresh next time.
 
 ## When to use
 
@@ -11949,7 +11950,7 @@ When collapsed, the body unmounts so hidden controls are removed from the tab or
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Body content rendered inside `CardContent` when expanded; unmounted when collapsed. |
+| `children` (required) | `ReactNode` |  | Body content rendered inside `CardContent` when expanded; unmounted once collapsed. |
 | `title` (required) | `ReactNode` |  | Visible heading rendered in the card header. |
 | `collapseLabel` | `string` | `"Hide details"` | Accessible name of the toggle button while expanded. |
 | `defaultExpanded` | `boolean` | `true` | Initial uncontrolled expanded state. |
@@ -12101,7 +12102,7 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Body content rendered inside `CardContent` when expanded; unmounted when collapsed."
+      "description": "Body content rendered inside `CardContent` when expanded; unmounted once collapsed."
     },
     "className": {
       "type": "string",
@@ -20876,9 +20877,8 @@ Usage fragment · Supply the application values shown below.
 - Live docs: https://kit.revido.co/components/dialog
 
 Modal dialog: a focused task or decision that blocks the page until done.
-10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:
-none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
-so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
+10px radius, popover surface, dimmed backdrop, a short fade and zoom both ways (reduced motion:
+none). The page takes clicks again the moment it closes, while the dialog still fades. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
 `DialogBody` and `DialogFooter`; `DialogClose` closes it.
 
 Put it inside a `DialogTrigger` next to its trigger button, or control it with
@@ -22103,7 +22103,7 @@ Section inset pads the header and panel for a section at the panel edge; use
 inset="none" when the disclosure sits inside padded content or inside another
 disclosure, so the container owns the inline padding and levels do not stack.
 The chevron aligns to the title's first line, so a wrapped title keeps it at the top.
-Height motion runs under KitProvider's LazyMotion and respects reduced motion.
+It opens and closes with a smooth height, and at once under reduced motion.
 Count zero starts collapsed unless defaultExpanded/isExpanded is supplied.
 An untouched, implicitly collapsed empty section opens when its first item arrives;
 user toggles and controlled state always win. Adding to an empty section opens
@@ -30517,6 +30517,7 @@ The Kit does not parse or sanitise email HTML: pass clean content as `children`.
 | `sender` (required) | `string` |  | Name of the sender, also for an email from the own team. |
 | `actions` | `ReactNode` |  | Icon buttons at the end of the open header, such as reply and more. |
 | `attachments` | `readonly AttachmentItem[] \| ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | Files for the Kit's cards, or one element that shows them. |
+| `avatarShape` | `AvatarShape` |  | `company` is a square with round corners. |
 | `avatarSrc` | `string` |  | Picture of the sender; initials without one. |
 | `bcc` | `readonly EmailContact[]` | `[]` | Blind copy recipients, for an email from the app. |
 | `cc` | `readonly EmailContact[]` | `[]` | Copy recipients; the summary always mentions them. |
@@ -30659,6 +30660,14 @@ Usage fragment · Supply the application values shown below.
     "avatarSrc": {
       "type": "string",
       "description": "Picture of the sender; initials without one."
+    },
+    "avatarShape": {
+      "type": "string",
+      "enum": [
+        "person",
+        "company"
+      ],
+      "description": "`company` is a square with round corners."
     },
     "senderLabel": {
       "x-kit": "node",
@@ -31019,6 +31028,7 @@ Put EmailMessage elements in it. For chat, WhatsApp and SMS use ChatThread; both
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `avatarShape` | `AvatarShape` |  | `company` is a square with round corners. |
 | `avatarSrc` | `string` |  | Picture of that sender. |
 | `children` | `ReactNode` |  | EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around EmailMessage, repeat `unread`, `status` and `highlighted` on it: the thread reads them there. |
 | `count` | `number` | `the emails given, without drafts` | Number of emails. |
@@ -31036,18 +31046,20 @@ Put EmailMessage elements in it. For chat, WhatsApp and SMS use ChatThread; both
 
 ## Examples
 
-### Thread
+### List of threads
 
-The newest and unread emails are open, the others are one row each, and older ones fold into one line.
+Each thread is one row and opens in place. The content is rendered on first opening, so a component in it can load the body and show a skeleton or an error.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EmailThread subject="Delivery is late" time="Today, 09:12">
-  <EmailMessage sender="Anna Visser" senderLabel="Team" email="anna@example.com" time="Yesterday" text="The new delivery is confirmed for Friday." />
-  <EmailMessage unread sender="Mark de Boer" email="mark@example.com"
-    to={[{ email: "support@example.com", isMe: true }]} cc={[{ email: "tom@example.com", name: "Tom" }]}
-    time="Today, 09:12" text="Friday works, but only before noon." />
+<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} unread={thread.unread} meta={<Badge size="sm" tone="danger">Bounced</Badge>} defaultExpanded={false}>
+  {thread.emails.map((email) => (
+    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} unread={email.unread}
+      quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>
+      <EmailBody id={email.id} />
+    </EmailMessage>
+  ))}
 </EmailThread>
 ```
 
@@ -31101,6 +31113,14 @@ Usage fragment · Supply the application values shown below.
     "avatarSrc": {
       "type": "string",
       "description": "Picture of that sender."
+    },
+    "avatarShape": {
+      "type": "string",
+      "enum": [
+        "person",
+        "company"
+      ],
+      "description": "`company` is a square with round corners."
     },
     "time": {
       "type": "string",
@@ -67079,6 +67099,7 @@ navigation — use Tabs or a list.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `itemSize` | `"md" \| "lg"` | `"md"` | Item height in the whole sidebar: `lg` uses the list row height. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -67252,6 +67273,15 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "itemSize": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg"
+      ],
+      "description": "Item height in the whole sidebar: `lg` uses the list row height.",
+      "default": "md"
+    },
     "children": {
       "x-kit": "node"
     },
@@ -67595,7 +67625,6 @@ Scrollable middle: groups 24px apart (12px with a hairline in the rail).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `"md" \| "lg"` | `"md"` | Item height: `lg` uses the list row height. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -67654,15 +67683,6 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
-    "size": {
-      "type": "string",
-      "enum": [
-        "md",
-        "lg"
-      ],
-      "description": "Item height: `lg` uses the list row height.",
-      "default": "md"
-    },
     "children": {
       "x-kit": "node"
     },

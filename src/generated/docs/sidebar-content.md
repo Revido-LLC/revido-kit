@@ -27,7 +27,6 @@ Scrollable middle: groups 24px apart (12px with a hairline in the rail).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `"md" \| "lg"` | `"md"` | Item height: `lg` uses the list row height. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -86,15 +85,6 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
-    "size": {
-      "type": "string",
-      "enum": [
-        "md",
-        "lg"
-      ],
-      "description": "Item height: `lg` uses the list row height.",
-      "default": "md"
-    },
     "children": {
       "x-kit": "node"
     },

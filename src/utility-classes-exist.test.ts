@@ -109,7 +109,8 @@ describe("every Kit utility class resolves to real CSS", () => {
       }
     }
     expect(unknown.sort()).toEqual([]);
-  });
+    // One Tailwind build per class: a few seconds, and more on a busy machine.
+  }, 30_000);
 
   it("only references CSS variables that the tokens define", () => {
     const defined = new Set(

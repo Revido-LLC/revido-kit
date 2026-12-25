@@ -41,6 +41,7 @@ navigation — use Tabs or a list.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `itemSize` | `"md" \| "lg"` | `"md"` | Item height in the whole sidebar: `lg` uses the list row height. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -214,6 +215,15 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "itemSize": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg"
+      ],
+      "description": "Item height in the whole sidebar: `lg` uses the list row height.",
+      "default": "md"
+    },
     "children": {
       "x-kit": "node"
     },

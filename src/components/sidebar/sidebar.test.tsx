@@ -396,6 +396,31 @@ describe("SidebarContent sliding indicator", () => {
     expect(screen.getByRole("link", { name: "Home" })).toHaveClass("bg-sidebar-accent");
   });
 
+  it("marks a view switched on the same page as the current item, not the current page", () => {
+    render(
+      <SidebarProvider>
+        <Sidebar aria-label="Mail">
+          <SidebarContent>
+            <SidebarItem aria-current="true" onPress={() => {}}>Inbox</SidebarItem>
+            <SidebarItem asChild><a href="/sent" aria-current="true">Sent</a></SidebarItem>
+            <SidebarItem isActive aria-current="true" onPress={() => {}}>Drafts</SidebarItem>
+            <SidebarItem isActive={false} aria-current="true" onPress={() => {}}>Spam</SidebarItem>
+            <SidebarItem isActive onPress={() => {}}>Archive</SidebarItem>
+            <SidebarItem asChild><a href="/bin" aria-current="false">Bin</a></SidebarItem>
+          </SidebarContent>
+        </Sidebar>
+      </SidebarProvider>,
+    );
+    const item = (name: string) => screen.getByText(name).closest("[data-slot=sidebar-item]")!;
+    for (const name of ["Inbox", "Sent", "Drafts"]) {
+      expect(item(name), name).toHaveAttribute("aria-current", "true");
+      expect(item(name), name).toHaveAttribute("data-active");
+    }
+    expect(item("Archive")).toHaveAttribute("aria-current", "page");
+    for (const name of ["Spam", "Bin"]) expect(item(name), name).not.toHaveAttribute("data-active");
+    expect(item("Spam")).not.toHaveAttribute("aria-current");
+  });
+
   it("tracks aria-current supplied by a router on either the item or its child link", async () => {
     setup();
     const current = (active: "Home" | "Inbox") => (

@@ -1,5 +1,6 @@
 import { hexToOklch } from "./color";
 import { accent, hued, neutral, oklch, scale, scaleEntries, SCALE_STEPS, type ScaleName, type ScaleStep } from "./ramp";
+import { createTheme } from "./theme";
 import type { ThemeInput, TokenDef } from "./types";
 
 /**
@@ -35,6 +36,11 @@ const DENSITY = {
 const INTERNAL_SIZE_STEPS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 6.5, 7, 8, 8.5, 9, 10, 11, 12, 14, 16, 20, 24, 28, 30, 32, 36, 40, 44, 45, 48, 52, 55, 56, 60, 64, 69, 72, 80, 96, 120, 128, 130, 136, 144, 160, 192] as const;
 
 const px = (n: number) => `${n / 16}rem`;
+/** A corner in px; 9999 and up is a full pill. */
+const corner = (n: number) => (n >= 9999 ? "9999px" : px(n));
+
+/** No shadow. `none` is not allowed in a list, so it would also remove a ring drawn beside it. */
+const FLAT_SHADOW = "0 0 #0000";
 
 /** Legacy and shadcn-compatible names still spell out their semantic surface role. */
 const ROLE_TIERS: Record<string, string> = {
@@ -78,16 +84,18 @@ function color(
   return { name, path, type: "color", light, dark, description: ROLE_TIERS[name] ? `Role: ${ROLE_TIERS[name]}. ${description}` : description, deprecated };
 }
 
-function shadow(theme: ThemeInput, layers: Array<[number, number, number, number, number]>): string {
+function shadow(theme: ThemeInput, layers: Array<[number, number, number, number, number]>, strength = 1): string {
+  if (strength <= 0) return FLAT_SHADOW;
   // [y, blur, spread, lightness, alpha%] — tinted with the neutral hue.
   const gray = theme.colors.gray;
   const hue = typeof gray === "string" ? hexToOklch(gray).h : gray.hue;
   return layers
-    .map(([y, blur, spread, l, a]) => `0 ${y}px ${blur}px ${spread}px ${oklch(l, 0.02, hue, a / 100)}`)
+    .map(([y, blur, spread, l, a]) => `0 ${y}px ${blur}px ${spread}px ${oklch(l, 0.02, hue, Math.min((a * strength) / 100, 1))}`)
     .join(", ");
 }
 
 export function defineTokens(theme: ThemeInput): TokenDef[] {
+  const { radius, shadow: elevation, border, surface } = createTheme(theme);
   const n = (step: Parameters<typeof neutral>[1], alpha?: number) => neutral(theme, step, alpha);
   const a = (step: Parameters<typeof accent>[1], alpha?: number) => accent(theme, step, alpha);
   const brand = theme.colors.brand;
@@ -107,19 +115,23 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   /** Translucent neutral layers; the argument is a percentage. */
   const ink = (pct: number) => n(1000, pct / 100);
   const white = (pct: number) => n(0, pct / 100);
+  /** A line at its Revido percentage times the theme's strength for it. */
+  const line = (pct: number, strength: number, paint = ink) => paint(Math.min(Math.max(pct * strength, 0), 100));
   const d = DENSITY[theme.density];
+  const page = n(surface.page);
+  const canvas = n(surface.canvas);
 
   const tokens: TokenDef[] = [
     // ── Surfaces ───────────────────────────────────────────────────────────
-    color("background", "color.background.default", n(25), n(950),
+    color("background", "color.background.default", page, n(950),
       "Main content surface (the inset panel). Default page background."),
-    color("background-canvas", "color.background.canvas", n(75), n(975),
+    color("background-canvas", "color.background.canvas", canvas, n(975),
       "App shell behind the inset panel: sidebar and outer frame."),
     color("background-raised", "color.background.raised", n(0), n(900),
       "Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border."),
     color("background-control", "color.background.control", n(0), n(900),
       "Resting background of every input-like control"),
-    color("background-dialog", "color.background.dialog", n(25), n(850),
+    color("background-dialog", "color.background.dialog", page, n(850),
       "Dialog, Sheet, RecordDrawer and Peek surface."),
     color("background-sunken", "color.background.sunken", n(100), n(975),
       "Recessed areas inside a surface: table headers, wells, code blocks."),
@@ -162,12 +174,12 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "shadcn alias of foreground-tertiary — the most-used secondary text colour."),
 
     // ── Lines ──────────────────────────────────────────────────────────────
-    color("border", "color.border.default", ink(9), white(8), "Default hairline: dividers, card and input borders."),
-    color("border-subtle", "color.border.subtle", ink(6), white(5.5), "Quiet separators inside a surface."),
-    color("border-strong", "color.border.strong", ink(26), white(24), "Emphasised separators: hovered cards, split views."),
+    color("border", "color.border.default", line(9, border.default), line(8, border.default, white), "Default hairline: dividers, card and input borders."),
+    color("border-subtle", "color.border.subtle", line(6, border.subtle), line(5.5, border.subtle, white), "Quiet separators inside a surface."),
+    color("border-strong", "color.border.strong", line(26, border.strong), line(24, border.strong, white), "Emphasised separators: hovered cards, split views."),
     color("border-graphic", "color.border.graphic", n(500), n(600),
       "Lines that carry meaning on their own, with no text beside them (outline ticks, markers): 3:1 on the page and canvas surfaces (WCAG 1.4.11). Decorative hairlines use border."),
-    color("input", "color.input.default", ink(15), white(42), "Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11)."),
+    color("input", "color.input.default", line(15, border.input), line(42, Math.max(border.input, 1), white), "Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11)."),
     color("input-hover", "color.input.hover", brandAlpha(0.45), a(400, 0.8), "Border of a hovered form control. Dark: 3:1 or better on every surface."),
     color("input-active", "color.input.active", brandAlpha(0.75), a(400), "Border of a pressed form control. Dark: 3:1 or better on every surface."),
     color("ring", "color.ring.default", lightRing, a(400),
@@ -185,11 +197,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     // Badges can overlap glyphs (notification counts). Keep the soft tint but
     // composite it over the page surface so the glyph cannot show through.
     color("badge-neutral", "color.badge.neutral",
-      `color-mix(in srgb, ${n(1000)} 11%, ${n(25)})`,
+      `color-mix(in srgb, ${n(1000)} 11%, ${page})`,
       `color-mix(in srgb, ${n(0)} 14%, ${n(950)})`,
       "Opaque neutral soft badge surface, including overlaid counts."),
     color("badge-primary", "color.badge.primary",
-      `color-mix(in srgb, ${a(500)} 10%, ${n(25)})`,
+      `color-mix(in srgb, ${a(500)} 10%, ${page})`,
       `color-mix(in srgb, ${a(500)} 20%, ${n(950)})`,
       "Opaque primary soft badge surface, including notification counts."),
   ];
@@ -212,7 +224,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       color(`${role}-foreground`, `color.${role}.foreground`, n(0), n(1000),
         `Text on a solid ${role} fill.`),
       color(`badge-${role === "destructive" ? "danger" : role}`, `color.badge.${role === "destructive" ? "danger" : role}`,
-        `color-mix(in srgb, ${hued(0.6, 0.15, spec.hue)} 10%, ${n(25)})`,
+        `color-mix(in srgb, ${hued(0.6, 0.15, spec.hue)} 10%, ${page})`,
         `color-mix(in srgb, ${hued(0.65, 0.15, spec.hue)} 18%, ${n(950)})`,
         `Opaque ${role} soft badge surface, including overlaid counts.`),
     );
@@ -230,7 +242,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       color(`category-${n1}`, `color.category.${n1}.default`, hued(0.5, 0.15, hue), hued(0.78, 0.13, hue),
         `Category ${n1} text and dot on a Badge or the page (AA). Says what KIND a chip is, never a status.`),
       color(`badge-category-${n1}`, `color.badge.category.${n1}`,
-        `color-mix(in srgb, ${hued(0.6, 0.15, hue)} 10%, ${n(25)})`,
+        `color-mix(in srgb, ${hued(0.6, 0.15, hue)} 10%, ${page})`,
         `color-mix(in srgb, ${hued(0.65, 0.15, hue)} 18%, ${n(950)})`,
         `Opaque category ${n1} soft badge surface.`),
     );
@@ -250,11 +262,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("overlay-heavy", "color.overlay.heavy", ink(60), n(1000, 0.72), "Backdrop for lightboxes and focus modes."),
 
     // ── Shell (shadcn sidebar contract) ─────────────────────────────────────
-    color("sidebar", "color.sidebar.default", n(75), n(975), "Sidebar background (= background-canvas)."),
+    color("sidebar", "color.sidebar.default", canvas, n(975), "Sidebar background (= background-canvas)."),
     color("sidebar-foreground", "color.sidebar.foreground", n(700), n(300), "Sidebar item text."),
     color("sidebar-accent", "color.sidebar.accent", ink(11), white(14), "Active sidebar item."),
     color("sidebar-accent-foreground", "color.sidebar.accent-foreground", n(950), n(100), "Active sidebar item text."),
-    color("sidebar-border", "color.sidebar.border", ink(6), white(5.5), "Sidebar separators."),
+    color("sidebar-border", "color.sidebar.border", line(6, border.subtle), line(5.5, border.subtle, white), "Sidebar separators."),
     color("sidebar-ring", "color.sidebar.ring", lightRing, a(400), "Sidebar focus ring."),
 
     // ── Charts: cobalt shades first, categorical only for > 4 series ────────
@@ -277,24 +289,29 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   );
 
   // ── Non-colour tokens (mode-independent) ──────────────────────────────────
-  const r = theme.radius;
+  const faded = (alpha: number) => Math.min(alpha * elevation.hover, 1);
+  const lift = (value: string) => (elevation.hover <= 0 ? FLAT_SHADOW : value);
   tokens.push(
-    { name: "radius-control", path: "radius.control", type: "dimension", light: px(r.control),
+    { name: "radius-control", path: "radius.control", type: "dimension", light: corner(radius.control),
       description: "Inputs, selects, menus items and other non-button controls." },
-    { name: "radius-card", path: "radius.card", type: "dimension", light: px(r.card), description: "Cards and panels." },
-    { name: "radius-dialog", path: "radius.dialog", type: "dimension", light: px(r.dialog), description: "Dialogs and sheets." },
-    { name: "radius", path: "radius.base", type: "dimension", light: px(r.card),
+    { name: "radius-card", path: "radius.card", type: "dimension", light: corner(radius.card), description: "Cards and panels." },
+    { name: "radius-dialog", path: "radius.dialog", type: "dimension", light: corner(radius.dialog), description: "Dialogs and sheets." },
+    { name: "radius", path: "radius.base", type: "dimension", light: corner(radius.card),
       description: "shadcn base radius, kept for third-party snippets and v1 CSS. Prefer the semantic radii." },
     { name: "radius-pill", path: "radius.pill", type: "dimension", light: "9999px",
-      description: "Buttons, chips, badges and segmented tabs (always pills)." },
+      description: "Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars." },
+    { name: "radius-button", path: "radius.button", type: "dimension", light: corner(radius.button),
+      description: "Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button." },
+    { name: "radius-badge", path: "radius.badge", type: "dimension", light: corner(radius.badge),
+      description: "Badges, tags and chips. A full pill unless the theme sets radius.badge." },
 
     { name: "shadow-card", path: "shadow.card", type: "shadow",
-      light: shadow(theme, [[1, 2, 0, 0.25, 6], [1, 3, 0, 0.25, 8]]), dark: "none",
-      description: "Card elevation. Light only — dark cards separate by lightness + border." },
+      light: shadow(theme, [[1, 2, 0, 0.25, 6], [1, 3, 0, 0.25, 8]], elevation.card), dark: FLAT_SHADOW,
+      description: "Card elevation, scaled by the theme's shadow.card. Light only — dark cards separate by lightness + border." },
     { name: "shadow-control-hover", path: "shadow.control.hover", type: "shadow",
-      light: `0 1px 2px 0 ${a(500, 0.1)}, 0 0 0 2px ${a(500, 0.14)}`,
-      dark: `0 1px 2px 0 oklch(0 0 0 / 32%), 0 0 0 2px ${a(400, 0.22)}`,
-      description: "Primary-tinted subtle lift and soft halo for hovered input-like controls." },
+      light: lift(`0 1px 2px 0 ${a(500, faded(0.1))}, 0 0 0 2px ${a(500, faded(0.14))}`),
+      dark: lift(`0 1px 2px 0 ${oklch(0, 0, 0, faded(0.32))}, 0 0 0 2px ${a(400, faded(0.22))}`),
+      description: "Primary-tinted subtle lift and soft halo for hovered input-like controls, scaled by the theme's shadow.hover." },
     { name: "shadow-control-active", path: "shadow.control.active", type: "shadow",
       light: `inset 0 1px 2px 0 ${a(600, 0.14)}, 0 0 0 2px ${a(500, 0.24)}`,
       dark: `inset 0 1px 2px 0 oklch(0 0 0 / 45%), 0 0 0 2px ${a(400, 0.34)}`,

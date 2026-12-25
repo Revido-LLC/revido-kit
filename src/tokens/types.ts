@@ -43,6 +43,11 @@ export interface TokenDef {
 /** A main color: hex ("#4460E6") or exact OKLCH. Its full scale is generated; the color sits at step 500. */
 export type MainColor = string | { l: number; c: number; h: number };
 
+/** Light-mode gray steps for the page, light enough to keep status text readable on a tint of it. 0 is white. */
+export type PageStep = 0 | 25 | 50;
+/** Light-mode gray steps for the shell behind the page. */
+export type SurfaceStep = PageStep | 75 | 100;
+
 export interface ThemeInput {
   /** Theme id, used for the `[data-kit-theme]` selector of non-default themes. */
   name: string;
@@ -55,8 +60,28 @@ export interface ThemeInput {
     success: MainColor;
     info: MainColor;
   };
-  /** Corner radii in px. Buttons, chips and segmented tabs are always pills. */
-  radius: { control: number; card: number; dialog: number };
+  /**
+   * Corner radii in px. `button` also rounds segmented tabs, toolbars and icon
+   * buttons; `badge` also rounds chips. Both default to 9999, a full pill.
+   */
+  radius: { control: number; card: number; dialog: number; button?: number; badge?: number };
+  /**
+   * Shadow strength: 1 is the Revido look, 0 is flat, 0.5 is half as dark.
+   * `card` lifts cards, `hover` lifts a hovered input. Menus and dialogs keep
+   * their shadow, because they float over other content.
+   */
+  shadow?: { card?: number; hover?: number };
+  /**
+   * Line strength, on the same scale as `shadow`: 1 is the Revido look, 0.5 is
+   * half as strong, 2 twice as strong. `input` is the border of form fields;
+   * in dark mode it never drops below 1, where it carries the 3:1 contrast.
+   */
+  border?: { subtle?: number; default?: number; strong?: number; input?: number };
+  /**
+   * Light-mode gray step behind the content (`page`, also dialogs) and behind
+   * the app shell (`canvas`, also the sidebar). 0 is white.
+   */
+  surface?: { page?: PageStep; canvas?: SurfaceStep };
   /** Control height and list-row height. */
   density: "compact" | "balanced" | "comfortable";
   /**
@@ -64,4 +89,12 @@ export interface ThemeInput {
    * the sans font (`"normal"` for fonts without Inter's cv11/ss01).
    */
   font: { sans: string; mono: string; features: string };
+}
+
+/** A theme with every look value filled in: what `createTheme()` returns. */
+export interface Theme extends ThemeInput {
+  radius: Required<ThemeInput["radius"]>;
+  shadow: Required<NonNullable<ThemeInput["shadow"]>>;
+  border: Required<NonNullable<ThemeInput["border"]>>;
+  surface: Required<NonNullable<ThemeInput["surface"]>>;
 }

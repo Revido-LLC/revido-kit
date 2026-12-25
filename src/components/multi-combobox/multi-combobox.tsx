@@ -62,7 +62,7 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
   size?: ControlSize;
   /** Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame. */
   shape?: ControlShape;
   /** Content shown by multi combo box when there are no results; provide it to explain the next step. */
   emptyState?: string;
@@ -136,22 +136,25 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
     }}
     isDisabled={isDisabled} isReadOnly={isReadOnly} allowsEmptyCollection disabledKeys={[...(disabledKeys ?? []), ...options.filter((item) => item.isDisabled).map((item) => item.id)]}>
     {label ? <FieldLabel>{label}</FieldLabel> : null}
-    <Group className={cn(fieldControlVariants({ size, variant, shape }), "h-auto flex-wrap py-1", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
-      {selected.length ? <ComboBoxValue>{() => <TagGroup aria-label={t("Selected values")} onRemove={locked ? undefined : (removed) => change(keys.filter((key) => !removed.has(key)))}>
-        <TagList items={selected} className="flex flex-wrap gap-1">
-          {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
-            className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-2 focus-visible:ring-ring", locked && "opacity-60")}>
-            <span>{item.label}</span>
-            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={chipRemoveButton}><X aria-hidden /></AriaButton> : null}
-          </Tag>}
-        </TagList>
-      </TagGroup>}</ComboBoxValue> : null}
-      <Input ref={inputRef} placeholder={placeholder} className={cn(fieldInputClassName, "min-w-(--size-step-16) flex-1")}
-        onKeyDown={(event) => {
-          if (event.key === "Backspace" && !query && keys.length && !locked) {
-            event.preventDefault(); change(keys.slice(0, -1));
-          }
-        }} />
+    <Group className={cn(fieldControlVariants({ size, variant, shape }), "h-auto py-1", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
+      {/* Only the chips and the input wrap, so the arrow keeps its place at the end. */}
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+        {selected.length ? <ComboBoxValue>{() => <TagGroup aria-label={t("Selected values")} onRemove={locked ? undefined : (removed) => change(keys.filter((key) => !removed.has(key)))}>
+          <TagList items={selected} className="flex flex-wrap gap-1">
+            {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
+              className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-2 focus-visible:ring-ring", locked && "opacity-60")}>
+              <span>{item.label}</span>
+              {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={chipRemoveButton}><X aria-hidden /></AriaButton> : null}
+            </Tag>}
+          </TagList>
+        </TagGroup>}</ComboBoxValue> : null}
+        <Input ref={inputRef} placeholder={placeholder} className={cn(fieldInputClassName, "min-w-(--size-step-16) flex-1")}
+          onKeyDown={(event) => {
+            if (event.key === "Backspace" && !query && keys.length && !locked) {
+              event.preventDefault(); change(keys.slice(0, -1));
+            }
+          }} />
+      </div>
       {loading ? <Spinner size="sm" label={t("Loading options")} /> : null}
       <AriaButton aria-label={t("Show options")} className={controlAffordanceVariants({ size, shape })}><ChevronDown aria-hidden /></AriaButton>
     </Group>
@@ -175,7 +178,7 @@ function LoadFailure({ message, isDisabled, onRetry }: { message: string; isDisa
   const t = useKitMessages();
   return <div role="alert" className="flex items-center gap-2 text-xs text-destructive">{message}
     <AriaButton slot={null} isDisabled={isDisabled} onPress={onRetry}
-      className="rounded-pill px-1.5 underline outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">{t("Retry")}</AriaButton>
+      className="rounded-button px-1.5 underline outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">{t("Retry")}</AriaButton>
   </div>;
 }
 

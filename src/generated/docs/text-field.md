@@ -40,7 +40,7 @@ owns the label and error rendering.
 | `multiline` | `boolean` | `false` | Render a multi-line TextArea instead of an input. |
 | `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected text field input. |
 | `prefix` | `string` |  | Flush leading segment separated by a divider inside the field frame, such as `"https://"`. Single-line only; JSON-composable. |
-| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar. |
+| `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Multiline stays `control`. |
 | `size` | `ControlSize` | `"md"` | Control size for the text field; choose a compact size in dense layouts or a larger size for touch targets. |
 | `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only. |
 | `suffix` | `string` |  | Flush trailing segment separated by a divider inside the field frame, such as `".revido.co"`. Single-line only; JSON-composable. |
@@ -189,9 +189,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Multiline stays `control`.",
       "default": "control"
     },
     "startAdornment": {

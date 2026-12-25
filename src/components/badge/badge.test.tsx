@@ -12,7 +12,7 @@ describe("Badge", () => {
     expect(badge.getAttribute("data-slot")).toBe("badge");
     expect(badge.getAttribute("data-variant")).toBe("soft");
     expect(badge.getAttribute("data-tone")).toBe("neutral");
-    expect(badge.className).toContain("rounded-pill");
+    expect(badge.className).toContain("rounded-badge");
     expect(badge.className).toContain("bg-badge-neutral");
   });
 
@@ -47,7 +47,7 @@ describe("Badge", () => {
   it.each(BADGE_TONES)("uses an opaque %s surface when a count overlaps an icon", (tone) => {
     render(<Badge tone={tone} size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>);
     const badge = screen.getByText("62");
-    expect(badge).toHaveClass(`bg-badge-${tone}`, "absolute", "rounded-pill");
+    expect(badge).toHaveClass(`bg-badge-${tone}`, "absolute", "rounded-badge");
     expect(badge).toHaveAttribute("aria-hidden", "true");
     expect(badgeVariants({ tone, variant: "outline" })).not.toContain("bg-badge-");
     expect(badgeVariants({ tone, variant: "dot" })).not.toContain("bg-badge-");

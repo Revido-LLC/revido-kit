@@ -41,7 +41,7 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   size?: ControlSize;
   /** Visual treatment for the text field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Multiline stays `control`. */
   shape?: ControlShape;
   /** Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only. */
   startAdornment?: ReactNode;

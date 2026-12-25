@@ -403,10 +403,13 @@ export interface SidebarItemProps {
   href?: string;
   /** Action instead of navigation. */
   onPress?: () => void;
-  /** Current page: tinted row, `aria-current="page"`. */
+  /** Current item: tinted row, `aria-current="page"` unless `aria-current` says otherwise. */
   isActive?: boolean;
-  /** Router-provided current page; also selects the row when `isActive` is omitted. */
-  "aria-current"?: "page";
+  /**
+   * What the current row stands for: `page` (default) for a destination, `true` for a view, mailbox or filter
+   * switched on the same page. Also selects the row when `isActive` is omitted, so a router can provide it.
+   */
+  "aria-current"?: "page" | "true";
   /** Trailing count or status, hidden in the rail. */
   badge?: ReactNode;
   /** Accessible text for an icon-only badge, such as "Pinned". */
@@ -438,8 +441,9 @@ export interface SidebarItemProps {
  */
 export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
   const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
-  const child = asChild && isValidElement<{ "aria-current"?: "page"; children?: ReactNode }>(children) ? children : null;
-  const active = isActive ?? (ariaCurrent === "page" || child?.props["aria-current"] === "page");
+  const child = asChild && isValidElement<{ "aria-current"?: unknown; children?: ReactNode }>(children) ? children : null;
+  const current = [ariaCurrent, child?.props["aria-current"]].find((value) => value === "page" || value === "true") as "page" | "true" | undefined;
+  const active = isActive ?? current !== undefined;
   const closeAfterPress = () => {
     setPeeking(false);
     if (isMobile) setMobileOpen(false);
@@ -448,7 +452,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
     "data-slot": "sidebar-item",
     "data-active": active || undefined,
     "data-selected": active ? "true" : undefined,
-    "aria-current": active ? ("page" as const) : undefined,
+    "aria-current": active ? (current ?? ("page" as const)) : undefined,
     "aria-description": isDisabled ? disabledReason : undefined,
     "aria-disabled": isDisabled || undefined,
   };

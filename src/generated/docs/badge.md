@@ -1,13 +1,14 @@
 # Badge
 
-> Pill-shaped label: a soft tint plus text for a category, count or state.
+> Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { Badge } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/badge
 
-A pill-shaped label: tint + text for a category, count or state.
+A small label: tint + text for a category, count or state. Corners follow
+the theme's `radius.badge` (a pill unless the theme changes it).
 
 Use one Badge for every chip-like label instead of local `*Badge` stylings.
 For work-item status use StatusLabel (icon + text); never communicate
@@ -130,7 +131,7 @@ Usage fragment · Supply the application values shown below.
 - `--category-2` — Category 2 text and dot on a Badge or the page (AA). Says what KIND a chip is, never a status. (oklch(0.5 0.0863 190) / dark oklch(0.78 0.13 190))
 - `--category-3` — Category 3 text and dot on a Badge or the page (AA). Says what KIND a chip is, never a status. (oklch(0.5 0.15 350) / dark oklch(0.78 0.13 350))
 - `--category-4` — Category 4 text and dot on a Badge or the page (AA). Says what KIND a chip is, never a status. (oklch(0.5 0.1429 45) / dark oklch(0.78 0.13 45))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-badge` — Badges, tags and chips. A full pill unless the theme sets radius.badge. (9999px)
 
 ## Related
 

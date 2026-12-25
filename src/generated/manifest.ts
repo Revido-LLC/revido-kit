@@ -1982,7 +1982,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "Pill-shaped label: a soft tint plus text for a category, count or state.",
+      "description": "Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme.",
       "whenToUse": [
         "Categories, tags and counts next to a title or in a table cell.",
         "Colour-coding kinds of chips (delivery type, destination, option) with a category tone: status tones mean state, category tones mean kind.",
@@ -2362,10 +2362,11 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "actions",
       "import": "@revido/kit",
-      "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
+      "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Primary, quieter and soft-tint danger intents; corners follow the theme's radius.button, a pill in the Revido theme. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
       "whenToUse": [
         "The main action of a view or dialog (one primary per area).",
         "Secondary actions next to a primary one (secondary, outline or ghost).",
+        "The same main action repeated on every row or card, beside one filled primary (primary-outline).",
         "Navigation that should look like an action — pass `href`.",
         "A target that must be a real page load (an API route that sets a cookie and redirects, a download, a sign-out) — pass `href` with `reloadDocument`."
       ],
@@ -2378,19 +2379,19 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "variant": {
-            "anyOf": [{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}],
-            "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+            "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
+            "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
             "default": "primary"
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
-            "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+            "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons.",
             "default": "md"
           },
           "shape": {
-            "anyOf": [{"type":"string","enum":["pill","control"]},{"type":"null"}],
-            "description": "Pill by default. Use control to align shape with form and toolbar controls.",
-            "default": "pill"
+            "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
+            "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round.",
+            "default": "button"
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.","default":false},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -2593,10 +2594,14 @@ export const manifest: KitManifest = {
           "size": {"type":"string","enum":["lg","md","sm","xs"],"description":"Control size shared with the buttons through {@link useButtonGroupStyle}."},
           "variant": {
             "type": "string",
-            "enum": ["danger","ghost","outline","primary","quiet","secondary"],
+            "enum": ["danger","ghost","outline","primary","primary-outline","quiet","secondary"],
             "description": "Action priority shared with the buttons through {@link useButtonGroupStyle}."
           },
-          "shape": {"type":"string","enum":["control","pill"],"description":"Pill (default) or control corners for the group's outer edge."},
+          "shape": {
+            "type": "string",
+            "enum": ["button","control","pill"],
+            "description": "Corners of the group's outer edge: `button` (default) follows the theme's buttons, `control` the fields, `pill` is always fully round."
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -5060,8 +5065,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
@@ -6252,16 +6257,16 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "variant": {
-            "anyOf": [{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}],
-            "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
+            "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
+            "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones."
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
-            "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+            "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
           },
           "shape": {
-            "anyOf": [{"type":"string","enum":["pill","control"]},{"type":"null"}],
-            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+            "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
+            "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -7125,8 +7130,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar."
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round."
           },
           "value": {
             "anyOf": [{"type":"string"},{"type":"null"}],
@@ -7292,8 +7297,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame: `control` (default) for forms, `pill` for toolbars.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
           "align": {"type":"string","enum":["start","end"],"description":"Aligns the amount; `end` for columns of amounts.","default":"start"}
@@ -8066,8 +8071,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Ignored by the ghost variant.",
             "default": "control"
           },
           "emptyLabel": {"type":"string","description":"Empty ghost trigger text; typing is available inside the popover."},
@@ -8189,8 +8194,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Ignored by the ghost variant.",
             "default": "control"
           },
           "emptyLabel": {"type":"string","description":"Empty ghost trigger text; typing is available inside the popover."},
@@ -8561,17 +8566,17 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "variant": {
-            "anyOf": [{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}],
-            "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+            "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
+            "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
             "default": "secondary"
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
-            "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+            "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
           },
           "shape": {
-            "anyOf": [{"type":"string","enum":["pill","control"]},{"type":"null"}],
-            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+            "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
+            "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -12045,7 +12050,7 @@ export const manifest: KitManifest = {
           "description": {"x-kit":"node","description":"One supporting sentence."},
           "actionLabel": {"type":"string","description":"Label for the optional primary action. Requires `onAction`."},
           "actionVariant": {
-            "anyOf": [{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}],
+            "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
             "description": "Quiet secondary actions suit record sections; pages default to primary.",
             "default": "primary"
           },
@@ -13275,16 +13280,16 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "variant": {
-            "anyOf": [{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}],
-            "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
+            "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
+            "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones."
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
-            "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+            "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
           },
           "shape": {
-            "anyOf": [{"type":"string","enum":["pill","control"]},{"type":"null"}],
-            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+            "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
+            "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
           "reloadDocument": {
             "type": "boolean",
@@ -13969,8 +13974,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
           "children": {"x-kit":"node"},
@@ -14333,8 +14338,8 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "shape": {
-            "anyOf": [{"type":"string","enum":["pill","control"]},{"type":"null"}],
-            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+            "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
+            "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -15344,16 +15349,16 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "variant": {
-            "anyOf": [{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}],
-            "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
+            "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
+            "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones."
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
-            "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+            "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
           },
           "shape": {
-            "anyOf": [{"type":"string","enum":["pill","control"]},{"type":"null"}],
-            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+            "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
+            "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -17687,8 +17692,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame.",
             "default": "control"
           },
           "emptyState": {"type":"string","description":"Content shown by multi combo box when there are no results; provide it to explain the next step."},
@@ -17794,7 +17799,7 @@ export const manifest: KitManifest = {
               "label": {"type":"string"},
               "href": {"type":"string"},
               "autoFocus": {"type":"boolean"},
-              "variant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}]}
+              "variant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}]}
             },
             "required": ["label"],
             "additionalProperties": false,
@@ -17922,8 +17927,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
           "showStepper": {
@@ -19430,17 +19435,17 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "variant": {
-            "anyOf": [{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}],
-            "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+            "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
+            "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
             "default": "secondary"
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
-            "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+            "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
           },
           "shape": {
-            "anyOf": [{"type":"string","enum":["pill","control"]},{"type":"null"}],
-            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+            "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
+            "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -24187,16 +24192,16 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "variant": {
-            "anyOf": [{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}],
-            "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
+            "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
+            "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones."
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
-            "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+            "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
           },
           "shape": {
-            "anyOf": [{"type":"string","enum":["pill","control"]},{"type":"null"}],
-            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+            "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
+            "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -24360,8 +24365,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
           "placeholder": {"type":"string","description":"Hint shown before a value is entered; use it to suggest the expected search field input."},
@@ -24687,8 +24692,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
           "id": {"type":"string"},
@@ -25522,17 +25527,17 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "variant": {
-            "anyOf": [{"type":"string","enum":["primary","secondary","outline","ghost","quiet","danger","link"]},{"type":"null"}],
-            "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+            "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
+            "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
             "default": "secondary"
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
-            "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+            "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons."
           },
           "shape": {
-            "anyOf": [{"type":"string","enum":["pill","control"]},{"type":"null"}],
-            "description": "Pill by default. Use control to align shape with form and toolbar controls."
+            "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
+            "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -26574,7 +26579,7 @@ export const manifest: KitManifest = {
           "icon": {"x-kit":"node","description":"Leading 16px icon (required for a readable rail)."},
           "children": {"x-kit":"node","description":"The label; with `asChild`, the child element's own children."},
           "href": {"type":"string","description":"Destination (routed through KitProvider's navigate)."},
-          "isActive": {"type":"boolean","description":"Current page: tinted row, `aria-current=\"page\"`."},
+          "isActive": {"type":"boolean","description":"Current item: tinted row, `aria-current=\"page\"` unless `aria-current` says otherwise."},
           "badge": {"x-kit":"node","description":"Trailing count or status, hidden in the rail."},
           "badgeLabel": {"type":"string","description":"Accessible text for an icon-only badge, such as \"Pinned\"."},
           "trailing": {"x-kit":"node","description":"Non-interactive trailing visual. Give it a label when it conveys information."},
@@ -26594,7 +26599,7 @@ export const manifest: KitManifest = {
         },
         "additionalProperties": false,
         "x-kit-aria": true,
-        "patternProperties": {"^aria-(current)$":{"type":"string","const":"page"}}
+        "patternProperties": {"^aria-(current)$":{"type":"string","enum":["page","true"]}}
       },
       "aria": true,
       "slots": ["icon","children","badge","trailing"],
@@ -27415,7 +27420,7 @@ export const manifest: KitManifest = {
       "status": "beta",
       "category": "actions",
       "import": "@revido/kit",
-      "description": "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.",
+      "description": "Primary action plus alternatives in one button: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.",
       "whenToUse": [
         "A frequent primary action with related alternatives: Save and close, export formats, or creation from a template.",
         "Async actions that need pending, success and error feedback without changing the control's width.",
@@ -29720,8 +29725,8 @@ export const manifest: KitManifest = {
           },
           "shape": {
             "type": "string",
-            "enum": ["control","pill"],
-            "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
+            "enum": ["control","button","pill"],
+            "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Multiline stays `control`.",
             "default": "control"
           },
           "startAdornment": {"x-kit":"node","description":"Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only."},

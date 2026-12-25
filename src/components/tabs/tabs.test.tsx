@@ -64,7 +64,7 @@ describe("TabList overflow", () => {
     const more = within(screen.getByRole("tablist")).getByRole("tab", { name: "More sections" });
     expect(more).toHaveAttribute("aria-haspopup", "menu");
     expect(more).toHaveAttribute("aria-selected", "false");
-    expect(more).toHaveClass("rounded-pill", "h-control-height-md", "focus-visible:ring-2");
+    expect(more).toHaveClass("rounded-button-inner", "h-control-height-md", "focus-visible:ring-2");
     expect(more.querySelector('[data-slot="tab-overflow-badge"]')).toHaveClass("bg-primary");
   });
 
@@ -261,7 +261,7 @@ describe("Tabs", () => {
   it("renders a segmented tablist with the selected tab raised", () => {
     render(<Example />);
     const list = screen.getByRole("tablist", { name: "Project" });
-    expect(list.className).toContain("rounded-pill");
+    expect(list.className).toContain("rounded-button");
     expect(list.className).toContain("bg-background-sunken");
     const overview = screen.getByRole("tab", { name: "Overview" });
     expect(overview).toHaveAttribute("aria-selected", "true");
@@ -345,7 +345,7 @@ describe("Tabs", () => {
       await settle();
       const list = screen.getByRole("tablist", { name: "Sub-sections" });
       expect(list).toHaveClass("border-b", "border-border-subtle");
-      expect(list).not.toHaveClass("rounded-pill");
+      expect(list).not.toHaveClass("rounded-button");
       expect(list).not.toHaveClass("bg-background-sunken");
       const overview = screen.getByRole("tab", { name: "Overview" });
       expect(overview).toHaveAttribute("aria-selected", "true");

@@ -63,14 +63,14 @@ const touchHeight = "pointer-coarse:h-(--size-step-11)";
 const touchSquare = "pointer-coarse:size-(--size-step-11)";
 
 const iconButtonBase = cn(
-  "inline-flex size-(--size-step-7) cursor-pointer items-center justify-center rounded-pill text-foreground-tertiary outline-none",
+  "inline-flex size-(--size-step-7) cursor-pointer items-center justify-center rounded-button text-foreground-tertiary outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
   "focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
 );
 
 const captionBase = cn(
-  "inline-flex h-control-compact cursor-pointer items-center gap-1.5 rounded-pill px-2 text-body font-semibold text-foreground outline-none",
+  "inline-flex h-control-compact cursor-pointer items-center gap-1.5 rounded-button px-2 text-body font-semibold text-foreground outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring",
   "aria-expanded:bg-background-hover",
@@ -432,7 +432,7 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
 // ── Footer and presets ──────────────────────────────────────────────────────
 
 const footerButtonBase = cn(
-  "inline-flex h-control-compact cursor-pointer items-center rounded-pill px-2.5 text-xs font-medium text-foreground-secondary outline-none",
+  "inline-flex h-control-compact cursor-pointer items-center rounded-button px-2.5 text-xs font-medium text-foreground-secondary outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring",
   "disabled:cursor-not-allowed disabled:opacity-50",

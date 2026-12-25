@@ -33,7 +33,7 @@ export const { meta, examples } = defineExamples(
     component: "SplitButton",
     category: "actions",
     status: "beta",
-    description: "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.",
+    description: "Primary action plus alternatives in one button: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.",
     whenToUse: [
       "A frequent primary action with related alternatives: Save and close, export formats, or creation from a template.",
       "Async actions that need pending, success and error feedback without changing the control's width.",
@@ -51,7 +51,7 @@ export const { meta, examples } = defineExamples(
       "ArrowUp / ArrowDown in the menu — move between items",
       "Escape — close the menu and return focus to the chevron",
     ],
-    tokens: ["primary", "primary-hover", "primary-foreground", "secondary", "border", "input", "popover", "ring", "radius-pill", "size-control"],
+    tokens: ["primary", "primary-hover", "primary-foreground", "secondary", "border", "input", "popover", "ring", "radius-button", "size-control"],
     related: ["Button", "Menu", "Toaster"],
     controls: {
       label: { type: "text", default: "Save" },

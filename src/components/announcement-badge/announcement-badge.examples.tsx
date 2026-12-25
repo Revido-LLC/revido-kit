@@ -26,7 +26,7 @@ export const { meta, examples } = defineExamples(
       "Tab — move focus when `href` is set.",
       "Enter — follow the link when `href` is set.",
     ],
-    tokens: ["background-raised", "background-hover", "border", "border-strong", "badge-primary", "primary-text", "ring", "radius-pill"],
+    tokens: ["background-raised", "background-hover", "border", "border-strong", "badge-primary", "primary-text", "ring", "radius-badge"],
     related: ["Badge", "Notice", "Icon", "Link"],
     controls: {
       variant: { type: "select", options: VARIANTS, default: "surface" },

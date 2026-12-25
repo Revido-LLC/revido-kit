@@ -205,7 +205,7 @@ export interface SelectProps
   size?: FieldSize;
   /** Visual treatment for the select; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the trigger, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
 }
 

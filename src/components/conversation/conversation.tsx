@@ -137,7 +137,7 @@ export function Conversation({
         {showJump ? <div className={
           // position-exception: outline, jump control and fade overlay the log
           "pointer-events-none absolute inset-x-0 bottom-full flex h-(--size-step-12) items-center justify-center"
-        }><Button size="sm" variant="secondary" className="pointer-events-auto rounded-pill shadow-popover" onPress={jumpToLatest}><ArrowDown aria-hidden />{jumpToLatestLabel}</Button></div> : null}
+        }><Button size="sm" variant="secondary" className="pointer-events-auto shadow-popover" onPress={jumpToLatest}><ArrowDown aria-hidden />{jumpToLatestLabel}</Button></div> : null}
         <div className={cn("relative w-full min-w-0", width === "readable" && "max-w-(--conversation-width)")}>{footer}</div>
       </div> : null}
       {showJump && !footer ? (
@@ -145,7 +145,7 @@ export function Conversation({
           // position-exception: outline, jump control and fade overlay the log
           "pointer-events-none absolute inset-x-0 bottom-3 flex justify-center"
         }>
-          <Button size="sm" variant="secondary" className="pointer-events-auto rounded-pill shadow-popover" onPress={jumpToLatest}>
+          <Button size="sm" variant="secondary" className="pointer-events-auto shadow-popover" onPress={jumpToLatest}>
             <ArrowDown aria-hidden />{jumpToLatestLabel}
           </Button>
         </div>

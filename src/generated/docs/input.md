@@ -35,7 +35,7 @@ TextField (label, description and validation wired by React Aria).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
+| `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize \| number` | `"md"` | `"sm"`, `"md"` (default), or `"lg"`, matching Button, Select and SearchField. Deprecated: a number is the native `size` attribute (width in characters); pass `size` as `"md" \| "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the input; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
@@ -195,9 +195,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
       "default": "control"
     },
     "children": {

@@ -137,11 +137,11 @@ describe("buildManifest", () => {
     expect(getComponent("Button", manifest)?.candidates.some((entry) => entry.id === "button/variants#primary" && !entry.unsupported)).toBe(true);
     expect(getComponent("Button", manifest)?.candidates.every((entry) => !entry.unsupported)).toBe(true);
     // Literal order follows the source (cva variants: the config's key order), never the checker's type-id order.
-    expect(getComponent("Button", manifest)?.props.properties?.variant).toEqual({ anyOf: [{ type: "string", enum: ["primary", "secondary", "outline", "ghost", "quiet", "danger", "link"] }, { type: "null" }], default: "primary", description: expect.stringContaining("Visual action priority") });
+    expect(getComponent("Button", manifest)?.props.properties?.variant).toEqual({ anyOf: [{ type: "string", enum: ["primary", "secondary", "outline", "primary-outline", "ghost", "quiet", "danger", "link"] }, { type: "null" }], default: "primary", description: expect.stringContaining("Action priority") });
     expect(getComponent("Button", manifest)?.props.properties?.shape).toEqual({
-      anyOf: [{ type: "string", enum: ["pill", "control"] }, { type: "null" }],
-      default: "pill",
-      description: expect.stringContaining("toolbar controls"),
+      anyOf: [{ type: "string", enum: ["button", "pill", "control"] }, { type: "null" }],
+      default: "button",
+      description: expect.stringContaining("radius.button"),
     });
     const leading = getComponent("Option", manifest)?.props.properties?.leading;
     expect(leading?.oneOf?.map((entry) => entry.properties?.kind?.const)).toEqual(["icon", "status", "avatar", "color", "flag", "priority"]);

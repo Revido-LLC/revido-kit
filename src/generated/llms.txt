@@ -6,6 +6,8 @@ Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style wi
 
 Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: https://kit.revido.co/docs.
 
+Theme: one Kit, adjusted through `createTheme` from "@revido/kit/tokens", never by restyling components. Besides colors, font and density it takes independent look values: `radius` {control, card, dialog, button, badge} in px, `shadow` {card, hover} 0 to 1, `border` {subtle, default, strong, input} strength (1 = default), `surface` light-mode gray steps {page: 0|25|50, canvas: 0|25|50|75|100}. A field beside buttons takes `shape="button"` to follow `radius.button`. Softer look: `radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 }`. Apply to a whole app: write `renderTokensCss([theme], clampToSrgb)` to a CSS file imported after `@revido/kit/css`. See a theme on any component before using it: `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both&bare=1` (parameters are the `createTheme` paths; wait for `[data-playground][data-ready=true]`).
+
 Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido/kit/docs/localization.md`.
 
 ## Verify the UI
@@ -24,7 +26,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - Colors: Semantic colour roles for surfaces, text, lines, accent, feedback and charts — light and dark.
 - Typography: Inter type scale (11px floor, 13px body), weights and tabular numerals.
 - Spacing & sizes: Control and row heights, layout sizes and the 4px spacing grid.
-- Radius: Pills for buttons and chips, 6px controls, 8px cards, 10px dialogs.
+- Radius: Pill buttons and badges, 6px controls, 8px cards, 10px dialogs; a theme can change each one.
 - Elevation: Card, popover and dialog shadows; dark mode separates by lightness + border.
 - Motion: Durations, easings and spring presets; reduced motion respected.
 - Z-index: Overlay tiers: drawer < dialog < lightbox < confirmation < popover < toast.
@@ -35,14 +37,14 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 ### Actions
 
 - [BulkActionBar](https://kit.revido.co/components/bulk-action-bar.md) [beta]: Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu.
-- [Button](https://kit.revido.co/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
+- [Button](https://kit.revido.co/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Primary, quieter and soft-tint danger intents; corners follow the theme's radius.button, a pill in the Revido theme. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
 - [ButtonGroup](https://kit.revido.co/components/button-group.md) [beta]: Arranges related Buttons in one row or column, optionally attached into a single segmented control.
 - [ChatMessageActions](https://kit.revido.co/components/chat-message-actions.md) [beta]: Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press.
 - [HoldToConfirmButton](https://kit.revido.co/components/hold-to-confirm-button.md): A button that only fires `onConfirm` after being pressed and held, with a
 fill that grows across the button while you hold.
 - [InlineAddRow](https://kit.revido.co/components/inline-add-row.md): Inline creation at the end of a related-item list, with retained drafts and an optional full form.
 - [LauncherButton](https://kit.revido.co/components/launcher-button.md): Floating pill that opens an assistant or composer: leading mark, prompt with a hint line, and its shortcut.
-- [SplitButton](https://kit.revido.co/components/split-button.md) [beta]: Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.
+- [SplitButton](https://kit.revido.co/components/split-button.md) [beta]: Primary action plus alternatives in one button: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.
 - [Toolbar](https://kit.revido.co/components/toolbar.md): A row of controls that is one tab stop with arrow-key navigation — filter and display bars.
 - [ToolbarSeparator](https://kit.revido.co/components/toolbar-separator.md): A thin divider between groups of toolbar controls (orientation follows the toolbar).
 
@@ -116,7 +118,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [AvatarFallback](https://kit.revido.co/components/avatar-fallback.md): Initials (or an icon) shown while the image loads, or when there is none.
 - [AvatarGroup](https://kit.revido.co/components/avatar-group.md): Overlapping stack of Avatars with a `+N` overflow chip.
 - [AvatarImage](https://kit.revido.co/components/avatar-image.md): The Avatar's image.
-- [Badge](https://kit.revido.co/components/badge.md): Pill-shaped label: a soft tint plus text for a category, count or state.
+- [Badge](https://kit.revido.co/components/badge.md): Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme.
 - [BarChart](https://kit.revido.co/components/bar-chart.md): Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.
 - [Breakdown](https://kit.revido.co/components/breakdown.md) [beta]: How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
 - [ChatBubble](https://kit.revido.co/components/chat-bubble.md) [beta]: One accessible chat article with grouped corners, media, reply and delivery metadata.

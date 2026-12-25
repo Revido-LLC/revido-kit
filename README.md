@@ -437,6 +437,81 @@ tokens reference scale steps separately for light and dark mode. Components
 must use semantic tokens; raw scale steps are reserved for charts and
 illustrations. Tests enforce the WCAG AA contrast matrix for any brand.
 
+### Look
+
+Corners, shadows, lines and page shade are separate values with the Revido look
+as their defaults. Change one, or combine them for a softer or sharper look; every
+component follows, so nothing needs a class or a CSS override.
+
+| Value | Default | Changes |
+|---|---|---|
+| `radius.button` | `9999` (pill) | Buttons, icon buttons, segmented tabs, button toolbars |
+| `radius.badge` | `9999` (pill) | Badges, tags and chips |
+| `radius.control`, `.card`, `.dialog` | `6`, `8`, `10` | Fields and menu items, cards, dialogs (px) |
+| `shadow.card` | `1` | Card shadow: `0` is flat, `0.5` half as dark |
+| `shadow.hover` | `1` | Lift and halo of a hovered field |
+| `border.subtle`, `.default`, `.strong`, `.input` | `1` | Line strength: `0.5` is half as strong, `2` twice; `input` is the field border |
+| `surface.page` | `25` | Light-mode page and dialog gray: `0` (white), `25` or `50` |
+| `surface.canvas` | `75` | Gray behind the app shell and sidebar: `0`, `25`, `50`, `75` or `100` |
+
+```ts
+// A softer look: rounded rectangles, flat cards, light lines, a white page.
+createTheme({
+  name: "acme",
+  radius: { button: 8, badge: 6 },
+  shadow: { card: 0, hover: 0 },
+  border: { strong: 0.6 },
+  surface: { page: 0 },
+});
+```
+
+Menus and dialogs keep their shadow because they float over other content. In dark
+mode the page shade is fixed and field borders never get weaker, so contrast holds.
+Avatars, counts, switches, sliders and calendar days stay round in every theme. For
+a field beside buttons in a toolbar, set `shape="button"`: it follows `radius.button`.
+
+### Apply a theme to the whole app
+
+Write the theme to a CSS file and import it after the Kit:
+
+```js
+// scripts/kit-theme.mjs, run with `node scripts/kit-theme.mjs` after a theme or Kit change
+import { writeFileSync } from "node:fs";
+import { clampToSrgb, createTheme, renderTokensCss } from "@revido/kit/tokens";
+
+const theme = createTheme({ name: "acme", colors: { brand: "#16A34A" }, radius: { button: 8 } });
+writeFileSync("src/kit-theme.css", renderTokensCss([theme], clampToSrgb));
+```
+
+```css
+@import "tailwindcss";
+@import "@revido/kit/css";
+@import "./kit-theme.css"; /* after the Kit, so its values win */
+```
+
+### See a theme
+
+[kit.revido.co/playground](https://kit.revido.co/playground) shows any component in
+your theme beside the default, in light and dark, and gives you the theme code. The
+address holds the whole view, with each value under its `createTheme` name, so a link
+opens exactly what you saw and an agent can open one without clicking:
+
+`https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both`
+
+| Parameter | Value |
+|---|---|
+| `show` | Component slugs such as `button,date-picker`, or a screen such as `invoice-review` |
+| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `density`, `colors.brand`, `colors.gray` | Theme values; colors as six hex digits, `radius.button=pill` for a full pill |
+| `mode` | `light`, `dark` or `both` |
+| `compare` | `0` hides the unchanged Kit |
+| `examples` | `1` shows every documented example |
+| `bare` | `1` shows only the components, for a screenshot |
+
+The page names anything in the address it could not use. For a script, wait for
+`[data-playground][data-ready=true]`, then capture each `[data-specimen]`.
+
+### Apply a theme to one region
+
 Use a theme snapshot when a preview, embedded app, or downloadable project
 needs to keep its theme across portalled overlays:
 

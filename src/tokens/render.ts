@@ -48,9 +48,13 @@ export function themeVariables(theme: ThemeInput, mode: Mode, transform: ColorTr
   return variables;
 }
 
-/** CSS custom properties per theme × mode. The default theme owns :root. */
+/**
+ * CSS custom properties per theme × mode. The first theme owns `:root`, so an
+ * app writes `renderTokensCss([theme], clampToSrgb)` to a file and imports it
+ * after `@revido/kit/css` to restyle the whole app.
+ */
 export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform = (c) => c): string {
-  let out = HEADER("CSS custom properties for every Revido Kit token, per theme and colour mode.");
+  let out = "/* GENERATED from a Kit theme by renderTokensCss() — do not edit. Change the theme, then render this file again. */\n";
   for (const [i, theme] of themes.entries()) {
     const tokens = transformed(defineTokens(theme), transform);
     const base = i === 0 ? ":root, .light" : `[data-kit-theme="${theme.name}"]`;
@@ -80,6 +84,11 @@ ${colors.join("\n")}
   --radius-card: var(--radius-card);
   --radius-dialog: var(--radius-dialog);
   --radius-pill: var(--radius-pill);
+  --radius-button: var(--radius-button);
+  /* One 2px inset in or out, so a selected tab fits its track and a toolbar fits the buttons it holds. */
+  --radius-button-inner: calc(var(--radius-button) - 0.125rem);
+  --radius-button-outer: calc(var(--radius-button) + 0.125rem);
+  --radius-badge: var(--radius-badge);
   --radius-sm: calc(var(--radius-control) - 0.125rem);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-card);

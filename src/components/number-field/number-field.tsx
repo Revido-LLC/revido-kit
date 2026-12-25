@@ -61,7 +61,7 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
   size?: FieldSize;
   /** Visual treatment for the number field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
   /**
    * Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's

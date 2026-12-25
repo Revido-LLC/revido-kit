@@ -15,13 +15,13 @@ export interface KitThemeScopeProps {
   className?: string;
 }
 
-/** Snapshots saved before these variables existed follow their own primary colour, not the page around them. */
-function withControlBorders({ mode, variables }: KitThemeSnapshot): KitThemeSnapshot["variables"] {
+/** Snapshots saved before these variables existed keep their own look instead of taking it from the page around them. */
+function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnapshot["variables"] {
   const primary = variables["--primary"];
   if (!primary) return variables;
   const [hover, active] = mode === "dark" ? [80, 100] : [45, 75];
   const tint = (percent: number) => `color-mix(in oklab, ${primary} ${percent}%, transparent)`;
-  return { "--input-hover": tint(hover), "--input-active": tint(active), ...variables };
+  return { "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px", ...variables };
 }
 
 /**
@@ -35,7 +35,7 @@ export function KitThemeScope({ theme, children, className }: KitThemeScopeProps
   const modal = useModalPortalContainer();
   const getContainer = useCallback(() => host, [host]);
   useEffect(() => setMounted(true), []);
-  const style = { ...withControlBorders(theme), colorScheme: theme.mode } as CSSProperties;
+  const style = { ...withLaterVariables(theme), colorScheme: theme.mode } as CSSProperties;
   const dark = theme.mode === "dark" ? "dark" : undefined;
 
   return (

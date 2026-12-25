@@ -31,7 +31,8 @@ map package, and no type it publishes may need Google's types. Its examples run 
   Use React Aria hooks (`react-aria`) when you need a native element (see Button).
 - **Style with Kit tokens only**: `bg-background-raised`, `text-foreground-tertiary`,
   `border-input`, `rounded-control` (6px), `rounded-card` (8px), `rounded-dialog`
-  (10px), `rounded-pill`, `shadow-popover`, `h-control` (32), `h-control-compact` (28),
+  (10px), `rounded-button` and `rounded-badge` (pills unless the theme changes them),
+  `rounded-pill` (parts that are round in every theme), `shadow-popover`, `h-control` (32), `h-control-compact` (28),
   `text-body` (13), `text-xs`, `text-2xs` (11 = floor). No palette colours, no hex,
   no arbitrary px values, no `dark:` variants (tokens already switch per mode).
 - **Space with gaps, then container padding.** Use `flex` or `grid` with `gap-*`

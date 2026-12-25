@@ -103,7 +103,7 @@ export interface CurrencyFieldProps {
   size?: Exclude<FieldSize, "compact">;
   /** Visual treatment; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the frame: `control` (default) for forms, `pill` for toolbars. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
   /** Aligns the amount; `end` for columns of amounts. */
   align?: "start" | "end";

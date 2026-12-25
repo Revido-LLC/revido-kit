@@ -23,17 +23,94 @@ const acme = createTheme({
   utilities such as `bg-brand-500`.
 - Set `font.features: "normal"` when the client typeface lacks Inter's
   `cv11`/`ss01`.
-- Contrast tests enforce the WCAG AA matrix for any brand color.
+- Contrast tests enforce the WCAG AA matrix for any brand color and page shade.
+
+## Look
+
+Corners, shadows, lines and page shade are separate values with the Revido look
+as their defaults. Change one, or combine them for a softer or sharper look; every
+component follows, so nothing needs a class or a CSS override.
+
+| Value | Default | Changes |
+|---|---|---|
+| `radius.button` | `9999` (pill) | Buttons, icon buttons, segmented tabs, button toolbars |
+| `radius.badge` | `9999` (pill) | Badges, tags and chips |
+| `radius.control`, `.card`, `.dialog` | `6`, `8`, `10` | Fields and menu items, cards, dialogs (px) |
+| `shadow.card` | `1` | Card shadow: `0` is flat, `0.5` half as dark |
+| `shadow.hover` | `1` | Lift and halo of a hovered field |
+| `border.subtle`, `.default`, `.strong`, `.input` | `1` | Line strength: `0.5` is half as strong, `2` twice; `input` is the field border |
+| `surface.page` | `25` | Light-mode page and dialog gray: `0` (white), `25` or `50` |
+| `surface.canvas` | `75` | Gray behind the app shell and sidebar: `0`, `25`, `50`, `75` or `100` |
+
+```ts
+// A softer look: rounded rectangles, flat cards, light lines, a white page.
+createTheme({
+  name: "acme",
+  radius: { button: 8, badge: 6 },
+  shadow: { card: 0, hover: 0 },
+  border: { strong: 0.6 },
+  surface: { page: 0 },
+});
+```
+
+Menus and dialogs keep their shadow because they float over other content. In dark
+mode the page shade is fixed and field borders never get weaker, so contrast holds.
+Avatars, counts, switches, sliders and calendar days stay round in every theme. For
+a field beside buttons in a toolbar, set `shape="button"`: it follows `radius.button`.
+
+When someone asks for a softer, flatter, sharper or squarer look, change these
+values. Do not add `rounded-*`, `shadow-*` or border classes to Kit components,
+do not override `--radius-*` or `--shadow-*` in app CSS, and do not set `shape`
+on every Button; `shape` on a Button is for one that must differ from the theme.
+
+## See a theme before you use it
+
+[kit.revido.co/playground](https://kit.revido.co/playground) shows any component in
+your theme beside the default, in light and dark, and gives you the theme code. The
+address holds the whole view, with each value under its `createTheme` name, so a link
+opens exactly what you saw and an agent can open one without clicking:
+
+`https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both`
+
+| Parameter | Value |
+|---|---|
+| `show` | Component slugs such as `button,date-picker`, or a screen such as `invoice-review` |
+| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `density`, `colors.brand`, `colors.gray` | Theme values; colors as six hex digits, `radius.button=pill` for a full pill |
+| `mode` | `light`, `dark` or `both` |
+| `compare` | `0` hides the unchanged Kit |
+| `examples` | `1` shows every documented example |
+| `bare` | `1` shows only the components, for a screenshot |
+
+The page names anything in the address it could not use. For a script, wait for
+`[data-playground][data-ready=true]`, then capture each `[data-specimen]`.
+
+Look at the result before you hand a theme over: open that address with your browser
+tool, or take a screenshot, in both modes.
 
 ## Applying a theme
 
-- **Whole app:** build the token/theme CSS from the theme and import
-  `@revido/kit/css` (tokens, theme, plugins, class scanning). Dark mode is the
+- **Whole app:** write the theme to a CSS file and import it after
+  `@revido/kit/css` (tokens, theme, plugins, class scanning), as shown below. Dark mode is the
   `.dark` class on an ancestor; render `<ThemeScript />` (or inline
   `getColorModeScript()`) from `@revido/kit/next/theme-script` inside `<head>`
   for FOUC-free `light | dark | system` hydration sync.
 - **A subtree or preview:** use a snapshot and `KitThemeScope` so portalled
   overlays keep the scoped theme.
+
+```js
+// scripts/kit-theme.mjs, run with `node scripts/kit-theme.mjs` after a theme or Kit change
+import { writeFileSync } from "node:fs";
+import { clampToSrgb, createTheme, renderTokensCss } from "@revido/kit/tokens";
+
+const theme = createTheme({ name: "acme", colors: { brand: "#16A34A" }, radius: { button: 8 } });
+writeFileSync("src/kit-theme.css", renderTokensCss([theme], clampToSrgb));
+```
+
+```css
+@import "tailwindcss";
+@import "@revido/kit/css";
+@import "./kit-theme.css"; /* after the Kit, so its values win */
+```
 
 ```tsx
 import { KitThemeScope } from "@revido/kit";

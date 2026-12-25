@@ -30,6 +30,27 @@ function SidebarColumn({ children }: { children: ReactNode }) {
   return <div className={collapsed ? "w-(--sidebar-width-collapsed) shrink-0 max-md:hidden" : "w-(--sidebar-width) shrink-0 max-md:hidden"}>{children}</div>;
 }
 
+const VIEWS = [["inbox", "Inbox", Inbox], ["pinned", "Pinned", Pin], ["team", "Team", Users]] as const;
+
+function ViewSwitch() {
+  const [view, setView] = useState<string>("inbox");
+  return (
+    <Frame>
+      <SidebarProvider>
+        <SidebarColumn><Sidebar aria-label="Mailboxes">
+          <SidebarContent>
+            <SidebarGroup label="Mailboxes">
+              {VIEWS.map(([id, label, Glyph]) => (
+                <SidebarItem key={id} icon={<Glyph />} aria-current={view === id ? "true" : undefined} onPress={() => setView(id)}>{label}</SidebarItem>
+              ))}
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar></SidebarColumn>
+      </SidebarProvider>
+    </Frame>
+  );
+}
+
 function Brand() {
   const { isRail } = useSidebar();
   return (
@@ -292,6 +313,14 @@ export const { meta, examples } = defineExamples(
       code: `// Link = your router's link component (Next, React Router, …)
 <SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith("/projects")}>
   <Link href="/projects">Projects</Link>
+</SidebarItem>`,
+    },
+    {
+      name: "Views on one page",
+      description: "Rows that switch a mailbox, view or filter without leaving the page: aria-current=\"true\" selects the row and announces it as the current item, not the current page.",
+      render: () => <ViewSwitch />,
+      code: `<SidebarItem icon={<Inbox />} aria-current={view === "inbox" ? "true" : undefined} onPress={() => setView("inbox")}>
+  Inbox
 </SidebarItem>`,
     },
     {

@@ -65,16 +65,16 @@ function textOf(item: BreadcrumbItem) {
 
 /**
  * Where the current page sits in the hierarchy, for the 44px page top bar:
- * ancestors are ghost-pill links (hover and press backgrounds), the last item is the
+ * ancestors are ghost-button links (hover and press backgrounds), the last item is the
  * current page. Long trails collapse their middle into a "…" menu.
  *
  * Navigates through the Kit router (RouterProvider), or acts in place through
  * an item's onAction when it has no href. Not for steps in a flow
  * (use a stepper) or sibling views (use `Tabs`).
  */
-/** Ghost-pill crumb: hover and press backgrounds like a ghost button; the current page stays plain. */
+/** Ghost-button crumb: hover and press backgrounds like a ghost button; the current page stays plain. */
 const CRUMB = cn(
-  "inline-flex min-w-0 cursor-pointer items-center truncate rounded-pill text-foreground-tertiary outline-none",
+  "inline-flex min-w-0 cursor-pointer items-center truncate rounded-button text-foreground-tertiary outline-none",
   "transition-[background-color,color] duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active pressed:text-foreground",
   "focus-visible:ring-2 focus-visible:ring-ring",

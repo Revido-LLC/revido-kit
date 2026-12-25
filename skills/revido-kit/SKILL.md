@@ -27,7 +27,7 @@ When a screen needs colour, space, size or direction, resolve in this order and 
 
 1. **Kit component semantic props** - `variant`, `tone`, `size`, `shape`, `prefix`/`suffix`/`copyable`. A prop beats any class.
 2. **Kit layout and semantic token utilities** - `flex`/`grid` with `gap-*` for spacing, `bg-background-*`, `text-foreground-*`, `border-*`, `rounded-*`.
-3. **Theme tokens** - `createTheme` for a client accent or typeface, `KitThemeScope` for a scoped snapshot, and the theme CSS (`@revido/kit/css`, `.dark` for dark mode).
+3. **Theme tokens** - `createTheme` for a client accent, typeface or look (corners, shadows, lines, page shade: see [references/theming.md](references/theming.md)), `KitThemeScope` for a scoped snapshot, and the theme CSS (`@revido/kit/css`, `.dark` for dark mode).
 4. **Documented exception comment** - only when none of the above can express it, and only with an adjacent `// direction-exception: <reason>` or `// position-exception: <reason>`.
 
 ## Component Selection Recipe

@@ -3,13 +3,14 @@
   "name": "badge",
   "type": "registry:ui",
   "title": "Badge",
-  "description": "Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme.",
+  "description": "Small read-only label: a colored dot for what kind, a soft tint for what state.",
   "dependencies": [
     "@revido/kit"
   ],
   "registryDependencies": [
-    "status-label",
-    "kbd"
+    "chip",
+    "count-chip",
+    "status-label"
   ],
   "files": [
     {

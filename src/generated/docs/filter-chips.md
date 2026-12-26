@@ -30,10 +30,10 @@ plus **Clear filters**. Renders nothing when no filter applies.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `fields` (required) | `readonly FilterField[]` |  | Fields rendered by the filter bar; provide them when configuring its content. |
-| `onChange` (required) | `(next: FilterValue) => void` |  | Receive changes from the filter bar; use it to update controlled application state. |
+| `fields` (required) | `readonly FilterField[]` |  | The fields people can filter by. |
+| `onChange` (required) | `(next: FilterValue) => void` |  | Called with the new filters. |
 | `value` (required) | `FilterValue` |  | Active filters (controlled). Keep it in the URL so views are shareable. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
 
 See [FilterBar](https://kit.revido.co/components/filter-bar.md) for the complete composition.
@@ -123,15 +123,15 @@ Usage fragment · Supply the application values shown below.
                 },
                 "label": {
                   "type": "string",
-                  "description": "Accessible name for the option; provide it when the control needs a clear label."
+                  "description": "Visible text of the option, and its accessible name."
                 },
                 "description": {
                   "type": "string",
-                  "description": "Supporting description below the option title; provide it when the title needs context."
+                  "description": "Supporting line, for a label that needs context."
                 },
                 "meta": {
                   "type": "string",
-                  "description": "Compact list-only metadata, such as a person's project or organization role."
+                  "description": "Short extra text in lists, such as a person's role."
                 },
                 "leading": {
                   "oneOf": [
@@ -313,19 +313,19 @@ Usage fragment · Supply the application values shown below.
                       "additionalProperties": false
                     }
                   ],
-                  "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+                  "description": "Icon, avatar, status or other visual before the label."
                 },
                 "shortcut": {
                   "type": "string",
-                  "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+                  "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
                 },
                 "isDisabled": {
                   "type": "boolean",
-                  "description": "Disable interaction with the option; use it when the action is unavailable."
+                  "description": "The option cannot be chosen now."
                 },
                 "disabledReason": {
                   "type": "string",
-                  "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+                  "description": "With `isDisabled`, why the option cannot be chosen."
                 },
                 "tone": {
                   "type": "string",
@@ -333,7 +333,7 @@ Usage fragment · Supply the application values shown below.
                     "default",
                     "danger"
                   ],
-                  "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+                  "description": "Colour by intent: `danger` for a destructive action."
                 }
               },
               "required": [
@@ -385,11 +385,11 @@ Usage fragment · Supply the application values shown below.
             "description": "Remote results come in pages."
           },
           "renderValueControl": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
           },
           "formatValue": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Label for a value that isn't one of `options` (free values, remote ids)."
           },
           "defaultValues": {
@@ -407,7 +407,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Fields rendered by the filter bar; provide them when configuring its content."
+      "description": "The fields people can filter by."
     },
     "value": {
       "type": "object",
@@ -444,7 +444,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -498,9 +498,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `fields[].onSearchChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `fields[].pagination.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
-- `fields[].pagination.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
-- `fields[].renderValueControl` — Function/render prop requires application code; it is not a literal or binding.
-- `fields[].formatValue` — Function/render prop requires application code; it is not a literal or binding.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].onSearchChange` — Event handler; use component events/actions with an app binding.
+- `fields[].pagination.onNext` — Event handler; use component events/actions with an app binding.
+- `fields[].pagination.onPrevious` — Event handler; use component events/actions with an app binding.
+- `fields[].renderValueControl` — Function or render prop; needs app code.
+- `fields[].formatValue` — Function or render prop; needs app code.
+- `onChange` — Event handler; use component events/actions with an app binding.

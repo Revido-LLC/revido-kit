@@ -14,15 +14,16 @@ input removes the last tag. Tags are trimmed, duplicates are ignored without
 looking at case, `maxTags` caps the list and `validate` can refuse a tag with
 a message. The value is a plain `string[]`.
 
-Use for open-ended keywords, labels or e-mail recipients. When the choices
-come from a fixed list use MultiComboBox; for one value use TextField.
+Use for open-ended keywords or labels. For people with an e-mail address use
+RecipientField, for choices from a fixed list MultiComboBox, for one value TextField.
 
 ## When to use
 
-- Keywords, labels or recipients the person types freely.
+- Keywords or labels the person types freely.
 
 ## When not to use
 
+- E-mail recipients — use RecipientField.
 - Choosing from a fixed list — use MultiComboBox.
 - One value — use TextField.
 
@@ -39,7 +40,7 @@ come from a fixed list use MultiComboBox; for one value use TextField.
 | `onChange` (required) | `(value: string[]) => void` |  | Called with the next list whenever a tag is added or removed. |
 | `value` (required) | `string[]` |  | The tags, in order. |
 | `aria-label` | `string` |  | Accessible name when there is no visible `label`. |
-| `className` | `string` |  | Classes for the field root. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the field root. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | One short sentence of help under the field. |
 | `errorMessage` | `string` |  | Error from the form. Shown instead of the description, and wins over a `validate` message. |
 | `id` | `string` |  | Id of the text input; the label points at it. |
@@ -71,7 +72,7 @@ Usage fragment · Supply the application values shown below.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TagField label="Recipients" value={value} onChange={setValue} maxTags={3} validate={(tag) => (isEmail(tag) ? null : "Enter a valid email address.")} />
+<TagField label="Hashtags" value={value} onChange={setValue} maxTags={3} validate={(tag) => (/^#\w+$/.test(tag) ? null : "Start a hashtag with #, without spaces.")} />
 ```
 
 ## Tokens
@@ -83,6 +84,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
+- [RecipientField](https://kit.revido.co/components/recipient-field.md)
 - [MultiComboBox](https://kit.revido.co/components/multi-combo-box.md)
 - [TextField](https://kit.revido.co/components/text-field.md)
 - [Badge](https://kit.revido.co/components/badge.md)
@@ -136,7 +138,7 @@ Usage fragment · Supply the application values shown below.
       "description": "No more than this many tags; further ones are ignored."
     },
     "validate": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine."
     },
     "placeholder": {
@@ -161,7 +163,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the field root. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the field root. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -199,6 +201,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `validate` — Function/render prop requires application code; it is not a literal or binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `validate` — Function or render prop; needs app code.

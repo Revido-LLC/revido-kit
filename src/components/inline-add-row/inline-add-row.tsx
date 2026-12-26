@@ -12,20 +12,20 @@ import { TextField } from "../input/text-field";
 export interface InlineAddRowProps {
   /** Visible ghost-row action and accessible field label, e.g. "Add task". */
   label: string;
-  /** Hint shown before a value is entered; use it to suggest the expected inline add row input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
   /** Creates by name. Reject to keep the draft for retry. */
   onCreate?: (name: string) => void | Promise<void>;
   /** Optional canonical form for details beyond the name. */
   onOpenFullForm?: () => void;
-  /** Text for the full Form control in the inline add row; customize it for the surrounding action. */
+  /** Accessible name of the full form button. @default "Open full form" */
   fullFormLabel?: string;
   /** Use the denser presentation of inline add row; enable it in narrow or information-dense layouts. */
   compact?: boolean;
   className?: string;
   /** Controlled editor state, for a collection's section-header add action. */
   isOpen?: boolean;
-  /** Receive open changes from the inline add row; use it to synchronize controlled state. */
+  /** Called when the row opens or closes. */
   onOpenChange?: (open: boolean) => void;
   /** A section can own the trigger while this component owns the draft. */
   hideTrigger?: boolean;
@@ -90,14 +90,14 @@ export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, ful
       >
         {editing && onCreate ? <>
           <Icon as={Plus} size="sm" tone="tertiary" />
-          <TextField aria-label={label} placeholder={placeholder ?? `${label}…`} value={draft} onChange={setDraft} isReadOnly={pending} aria-busy={pending || undefined} className="min-w-0 flex-1" inputClassName="h-auto min-h-0 px-1.5 py-0 text-body" onKeyDown={(event) => {
+          <TextField aria-label={label} enterKeyHint="done" placeholder={placeholder ?? `${label}…`} value={draft} onChange={setDraft} isReadOnly={pending} aria-busy={pending || undefined} className="min-w-0 flex-1" inputClassName="h-auto min-h-0 px-1.5 py-0 text-body" onKeyDown={(event) => {
             if (event.key === "Enter") { event.preventDefault(); void submit(); }
             else if (event.key === "Escape" && !saving.current) { event.preventDefault(); setDraft(""); setError(null); restoreFocus.current = true; changeOpen(false); }
           }} />
         </> : <Button ref={triggerRef} variant="ghost" disabled={!onCreate && !onOpenFullForm} className="h-auto min-h-0 min-w-0 flex-1 justify-start gap-2 rounded-control px-0 py-0 text-body font-normal text-foreground-tertiary hover:bg-transparent hover:text-foreground active:bg-transparent pressed:bg-transparent" onPress={() => { if (onCreate) changeOpen(true); else onOpenFullForm?.(); }}><Icon as={Plus} size="sm" /><span className="truncate">{label}</span></Button>}
         {onOpenFullForm && onCreate && <Button variant="ghost" size="icon-sm" aria-label={fullFormLabel} title={fullFormLabel} disabled={pending} onPress={onOpenFullForm}><Icon as={PanelRightOpen} size="sm" tone="tertiary" /></Button>}
       </div>
-      {error && <p role="alert" className="px-3 py-1 text-xs text-destructive">{error}</p>}
+      {error && <p role="alert" className="m-0 px-3 py-1 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

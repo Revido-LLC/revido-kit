@@ -32,6 +32,54 @@ describe("EditorComposer", () => {
     expect(shell).toHaveClass("rounded-dialog", "bg-background-raised", "shadow-card");
     expect(screen.getByRole("button", { name: "Send comment" })).not.toHaveAttribute("aria-disabled");
   });
+  it("puts the header above attachments and text, and scrolls it when it grows too tall", () => {
+    const { container } = render(<EditorComposer aria-label="Message" header={<><p>Reply ready</p><p>To Hanna</p><p>Cc Tom</p></>} attachments={{ items: [{ id: "f", name: "notes.md", type: "text/markdown", size: 12 }] }} sendAction={{ onPress: vi.fn() }} />);
+    const header = container.querySelector('[data-slot="editor-composer-header"]')!;
+    expect(header).toHaveTextContent("Reply readyTo HannaCc Tom");
+    expect(header.firstElementChild!.firstElementChild).toHaveClass("overflow-y-auto", "max-h-[min(12rem,30dvh)]");
+    const chips = container.querySelector('[data-slot="attachment-list"]')!;
+    expect(header.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // The grip stays first, on the top edge.
+    expect(container.querySelector('[data-slot="editor-composer"]')!.firstElementChild).toHaveAttribute("role", "separator");
+  });
+  it("hides the header of a collapsed compact composer until it is used", () => {
+    render(<EditorComposer size="compact" aria-label="Message" header={<p>Reply ready</p>} />);
+    expect(screen.getByText("Reply ready")).not.toBeVisible();
+    act(() => screen.getByRole("textbox", { name: "Message" }).focus());
+    expect(screen.getByText("Reply ready")).toBeVisible();
+  });
+  it("shows the send label as text only when asked, with one name", () => {
+    const onPress = vi.fn();
+    const { rerender } = render(<EditorComposer aria-label="Message" defaultMarkdown="Hello" sendAction={{ onPress, label: "Send" }} />);
+    expect(screen.getByRole("button", { name: "Send" })).toHaveTextContent("");
+    rerender(<EditorComposer aria-label="Message" defaultMarkdown="Hello" sendAction={{ onPress, label: "Send", showLabel: true }} />);
+    // Its corners are the theme's button corners, not a fixed pill.
+    expect(screen.getByRole("button", { name: "Send" })).toHaveClass("rounded-button");
+    const send = screen.getByRole("button", { name: "Send" });
+    expect(send).toHaveTextContent("Send");
+    expect(send).not.toHaveAttribute("aria-label");
+    expect(send).toHaveAttribute("data-variant", "primary");
+    expect(send.querySelector("svg")).toHaveClass("lucide-arrow-up");
+    fireEvent.click(send);
+    expect(onPress).toHaveBeenCalledOnce();
+  });
+  it("blocks a labelled send while empty or busy, and stop still replaces it", () => {
+    const onPress = vi.fn();
+    const { rerender } = render(<EditorComposer aria-label="Message" sendAction={{ onPress, label: "Send", showLabel: true }} />);
+    expect(screen.getByRole("button", { name: "Send" })).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(onPress).not.toHaveBeenCalled();
+    rerender(<EditorComposer aria-label="Message" sendAction={{ onPress, label: "Send", showLabel: true }} stopAction={{ onPress: vi.fn() }} />);
+    expect(screen.queryByRole("button", { name: "Send" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
+  });
+  it("floats when raised, with one calm focus ring and reading-size text", () => {
+    const { container } = render(<EditorComposer elevation="raised" aria-label="Message" />);
+    const shell = container.querySelector('[data-slot="editor-composer"]')!;
+    expect(shell).toHaveClass("composer-raised", "bg-background-raised");
+    expect(shell.className).not.toMatch(/border-border|focus-within:ring-2|shadow-card/);
+    expect(container.querySelector('[data-slot="editor"]')?.className ?? container.innerHTML).toContain("text-reading");
+  });
   it("draws no send button of its own without sendAction, so custom footers never show two", () => {
     render(<EditorComposer aria-label="Comment" footer={{ right: <button type="button">Send comment</button> }} />);
     expect(screen.getAllByRole("button", { name: /send/i })).toHaveLength(1);

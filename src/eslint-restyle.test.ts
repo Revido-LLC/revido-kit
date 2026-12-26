@@ -7,7 +7,7 @@ describe("classifyClass", () => {
     ["text-left", "placement"], ["sr-only", "placement"], ["truncate", "placement"], ["absolute", "placement"],
     ["text-muted-foreground", "color"], ["hover:text-foreground", "color"], ["bg-card", "color"],
     ["border-border", "color"], ["border-t-primary", "color"], ["opacity-50", "color"],
-    ["text-xs", "type"], ["text-2xs", "type"], ["text-body", "type"], ["font-medium", "type"], ["uppercase", "type"],
+    ["text-xs", "type"], ["text-2xs", "type"], ["text-body", "type"], ["text-reading", "type"], ["font-medium", "type"], ["uppercase", "type"],
     ["p-4", "spacing"], ["!p-0", "spacing"], ["gap-1.5", "spacing"], ["space-y-3", "spacing"],
     ["h-7", "size"], ["size-5", "size"], ["[&_svg]:size-4", "size"], ["min-h-8", "size"],
     ["min-h-0", "placement"], ["md:min-h-0", "placement"],

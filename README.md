@@ -21,7 +21,7 @@ For a working Next.js project, use the [public starter template](https://github.
 It includes a projects table, an edit drawer, and a repo-local guide for coding agents.
 The [quickstart](https://kit.revido.co/docs) covers CSS, fonts, and providers for existing apps.
 
-Peers are React 19, `lucide-react`, `motion` 14 or 15 and Tailwind CSS v4. Next.js is optional
+Peers are React 19, `lucide-react`, `motion` 14.14.0 or later and Tailwind CSS v4. Next.js is optional
 and needed only for `/next`. TipTap is optional: `/editor` needs it, and so do `/examples`
 and the `/examples/*` paths that show the editor or a component built on it (Editor,
 Conversation, Message, ModelPicker, PageHeader, PropertyEditor, the RecordDrawer family
@@ -435,7 +435,10 @@ a 12-step scale for each color (20 steps for gray), emitted as CSS variables
 such as `--brand-500` and Tailwind utilities such as `bg-brand-500`. Semantic
 tokens reference scale steps separately for light and dark mode. Components
 must use semantic tokens; raw scale steps are reserved for charts and
-illustrations. Tests enforce the WCAG AA contrast matrix for any brand.
+illustrations. The Kit picks white or dark text on the brand, and keeps text, focus
+rings and dots readable. A very light brand, such as amber, still makes a button that
+is faint against the page: `contrastReport(theme)` lists each pair that falls short of
+WCAG AA, so check it for a new brand.
 
 ### Look
 
@@ -448,11 +451,24 @@ component follows, so nothing needs a class or a CSS override.
 | `radius.button` | `9999` (pill) | Buttons, icon buttons, segmented tabs, button toolbars |
 | `radius.badge` | `9999` (pill) | Badges, tags and chips |
 | `radius.control`, `.card`, `.dialog` | `6`, `8`, `10` | Fields and menu items, cards, dialogs (px) |
+| `radius.composer` | `18` | Sheet of a raised composer (px) |
 | `shadow.card` | `1` | Card shadow: `0` is flat, `0.5` half as dark |
 | `shadow.hover` | `1` | Lift and halo of hovered fields, checkboxes, switches and clickable cards |
+| `shadow.button` | `0` | Depth of primary buttons: `1` is a light top edge and a small brand shadow |
 | `border.subtle`, `.default`, `.strong`, `.input` | `1` | Line strength: `0.5` is half as strong, `2` twice; `input` is the field border |
-| `surface.page` | `25` | Light-mode page and dialog gray: `0` (white), `25` or `50` |
-| `surface.canvas` | `75` | Gray behind the app shell and sidebar: `0`, `25`, `50`, `75` or `100` |
+| `surface.page` | `{ light: 25, dark: 950 }` | Page gray. Light, also for dialogs: `0` (white), `25` or `50`. Dark: `925` (lighter) or `950` |
+| `surface.canvas` | `{ light: 75, dark: 975 }` | Gray behind the app shell. Light: `0`, `25`, `50`, `75` or `100`. Dark: `925`, `950`, `975` or `1000` (darkest) |
+| `frame.inset` | `0` | Room (px) around the page in `AppFrame`: `0` is edge to edge, `8` makes the page a raised sheet. Drawers keep the same distance from the window |
+| `frame.radius` | `16` | Corners (px) of that sheet |
+| `chat.surface` | `"page"` | Background behind the messages of a conversation |
+| `chat.incoming` | fits the surface | Received bubbles: soft gray on the page, white on a tinted surface |
+| `chat.outgoing` | `"brand-solid"` | Sent bubbles: the full brand color with white or dark text, whichever reads better. `"brand"` is a soft tint |
+| `chat.border`, `chat.radius` | `0`, `20` | Strength of a line around bubbles, bubble corners (px) |
+| `sidebar.surface` | `"canvas"` | Sidebar background |
+| `sidebar.current` | `"neutral"` | The current item: a `"neutral"` or `"brand"` tint, or `"raised"`, a lifted surface with a brand icon |
+| `sidebar.marker` | `0` | Width (px) of a brand bar on the outer edge beside the current item, 8 at most |
+| `avatar.color` | `"neutral"` | Initials without a photo: `"neutral"` gray, or `"auto"` for a soft color picked from the name |
+| `font.labels` | `"uppercase"` | Small group labels in menus, lists and the sidebar: `"uppercase"` or `"sentence"` |
 
 ```ts
 // A softer look: rounded rectangles, flat cards, light lines, a white page.
@@ -465,8 +481,43 @@ createTheme({
 });
 ```
 
+```ts
+// An app shell with depth from surfaces instead of lines: a white sheet on a cool gray frame.
+createTheme({
+  name: "acme",
+  colors: { gray: { hue: 262, chroma: 0.02 } },
+  surface: { page: { light: 0, dark: 925 }, canvas: { light: 100 } },
+  frame: { inset: 8, radius: 16 },
+  sidebar: { current: "raised" },
+  avatar: { color: "auto" },
+  shadow: { button: 1 },
+});
+```
+
+`frame` needs the page inside `AppFrame`, which fills a flex parent with a height (`<div className="flex h-dvh">`); the other values work everywhere.
+
+Backgrounds of a part go by role, so they fit both modes and text on them stays
+readable: `"page"`, `"canvas"`, `"raised"` (like a card), `"sunken"` or `"brand"`
+(a light tint of the brand color). `chat.outgoing` also takes `"brand-solid"`.
+
+**Per mode.** `shadow.hover`, `shadow.button`, every `border` value, `chat.surface`,
+`.incoming`, `.outgoing`, `.border`, `sidebar.surface`, `sidebar.current` and
+`avatar.color` take one value for both modes, or one each. A mode you leave out keeps its default:
+
+```ts
+createTheme({
+  name: "acme",
+  border: { strong: { light: 0.6 } }, // dark mode keeps its lines
+  chat: { surface: "canvas", outgoing: { light: "brand" }, radius: 12 }, // dark mode keeps the full brand color
+  sidebar: { surface: "brand", current: "brand", marker: 3 },
+});
+```
+
+`surface.page` and `surface.canvas` have their own steps in each mode, so one number, as in `page: 0`, is
+the light one.
+
 Menus and dialogs keep their shadow because they float over other content. In dark
-mode the page shade is fixed and field borders never get weaker, so contrast holds.
+mode field borders never get weaker, so contrast holds.
 Avatars, counts, switches, sliders and calendar days stay round in every theme. For
 a field beside buttons in a toolbar, set `shape="button"`: it follows `radius.button`.
 
@@ -500,12 +551,13 @@ opens exactly what you saw and an agent can open one without clicking:
 
 | Parameter | Value |
 |---|---|
-| `show` | Component slugs such as `button,date-picker`, or a screen such as `invoice-review` |
-| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `density`, `colors.brand`, `colors.gray` | Theme values; colors as six hex digits, `radius.button=pill` for a full pill |
+| `show` | Component slugs such as `button,date-picker`, or a screen such as `inbox` or `invoice-review` |
+| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `frame.*`, `chat.*`, `sidebar.*`, `avatar.color`, `font.labels`, `density`, `colors.*` | Theme values; colors as six hex digits, `colors.categories=7C3AED,0D9488` for a list, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode, `surface.page=0` for the light step |
 | `mode` | `light`, `dark` or `both` |
 | `compare` | `0` hides the unchanged Kit |
 | `examples` | `1` shows every documented example |
 | `bare` | `1` shows only the components, for a screenshot |
+| `screen` | `1` shows the first one alone and fills the window with it, like the real app: `?show=inbox&screen=1` |
 
 The page names anything in the address it could not use. For a script, wait for
 `[data-playground][data-ready=true]`, then capture each `[data-specimen]`.
@@ -538,6 +590,7 @@ downloaded app.
 |---|---|
 | `scrollbar-subtle` | Thin, token-coloured scrollbar on large scroll areas (boards, columns, long panels). |
 | `scroll-fade-x` | Fades the edge of a horizontally scrolling row (tab bars, chip rows) where more content is hidden; no fade when it fits. Pair it with a hidden scrollbar. Pure CSS (scroll-driven animation); browsers without scroll timelines show no fade. |
+| `scroll-fade-y` | The same for a region that scrolls up and down, such as a list with a maximum height. |
 
 ## Developing the Kit
 
@@ -564,13 +617,24 @@ offline recovery and app-owned version conflicts. The editor remains immediately
 editable while the initial server load fences writes. See [draft persistence](./CHAT.md#draft-persistence)
 for load/save contracts, late-load merging, flush and English/Dutch status copy.
 
+## Email
+
+To show an email someone received or sent, use `EmailMessage`, and `EmailThread` for a conversation with one subject.
+To send one, use `renderEmail` from `@revido/kit/email`; to write one, use the editor with `profile="email"`.
+
+- The body is `text`, or `children` for HTML the app has sanitised, in `<Prose density="compact">`. A wide table scrolls inside the email.
+- `to`, `cc` and `bcc` are lists of `{ email, name?, isMe? }`. The line under the sender always mentions a copy.
+- In an `EmailThread` the newest and unread emails start open and older ones fold. A body mounts on first opening, so a component in it can load it.
+- Give the thread `defaultExpanded={false}` for a list of threads that open in place.
+- `status="draft"` is a prepared email that has not been sent.
+
 ## Message review and shell controls
 
 Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view. Its default neutral treatment is unchanged. `CommandTrigger` opens an app-owned command palette; it is a button, with optional `onSearchText` for type-to-search.
 
-`MessagePreview` separates editable prepared prose from an always-visible `supporting` slot (for example a calculated quote), with independent `details`, `notice` and `actions` slots. It never parses prices or initiates sending. `ListRowButton` is the button counterpart of the GridList-backed `ListRow`, for ordinary lists that do not need grid selection.
+`MessagePreview` separates editable prepared prose from an always-visible `supporting` slot (for example a calculated quote), with independent `details`, `notice` and `actions` slots. It never parses prices or initiates sending. It is the bubble of `ChatBubble status="draft"` on its own: use that one between other messages. `ListRowButton` is the button counterpart of the GridList-backed `ListRow`, for ordinary lists that do not need grid selection.
 
-`ChatBubble` accepts semantic outgoing `tone`, a single `accent`, and `header`, `media` and `footer` slots. Consumers must sanitize rich HTML before passing children; Kit does not parse email or choose recipients. `Notice actionLayout="separate"` keeps Undo/Retry as a distinct focusable button; its message is not an action. All draft, quote approval and delivery state stays with the application.
+`ChatBubble` accepts semantic outgoing `tone`, a single `accent`, and `header`, `media` and `footer` slots. Bubbles look the same for every channel; show an icon and name for the channel in your own header. Inside a sent bubble the Kit's text, link, border and layer colors mean the bubble's own colors, so Kit content reads on any brand; put status colors in a `Badge`. Consumers must sanitize rich HTML before passing children; Kit does not parse email or choose recipients. `Notice actionLayout="separate"` keeps Undo/Retry as a distinct focusable button; its message is not an action. All draft, quote approval and delivery state stays with the application.
 
 `ResponsivePanel` keeps inline content in the document on larger screens and owns focus containment, restoration and the named dialog on phones. The application decides whether dismissal is allowed and retains its controlled draft. Use the existing `ChatComposerShell` for editor/action layout inside it; use `Sheet` for content that is always modal.
 

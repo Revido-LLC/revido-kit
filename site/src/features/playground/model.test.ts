@@ -1,11 +1,30 @@
 import registry from '@revido/kit/registry.json';
-import {createTheme} from '@revido/kit/tokens';
+import {createTheme, type Theme} from '@revido/kit/tokens';
 import {describe, expect, it} from 'vitest';
 import {workflowExamples} from '../examples/workflow-examples';
-import {CHOICES, DEFAULT_SHOW, DEFAULT_STATE, PILL, STARTING_POINTS, VALUE_GROUPS, parsePlayground, serializePlayground, themeCode, themeFromLook, withValue, type Look, type PlaygroundState} from './model';
+import {CATEGORIES, DEFAULT_SHOW, DEFAULT_STATE, MAIN_COLORS, STARTING_POINTS, VALUE_GROUPS, differs, isChanged, isChoice, parsePlayground, serializePlayground, themeCode, themeFromLook, valueOf, withValue, type Look, type PlaygroundState} from './model';
 
 const known = new Set<string>([...registry.components.map(entry => entry.slug), ...workflowExamples.map(entry => entry.slug)]);
 const read = (search: string) => parsePlayground(search, known);
+const lookOf = (search: string) => read(`?${search}`).state.look;
+const VALUES = VALUE_GROUPS.flatMap(group => group.values);
+/** A look value of a theme by its path, as the Kit resolves it. */
+const inTheme = (theme: Theme, path: string): unknown => path.split('.').reduce<unknown>((at, key) => (at as Record<string, unknown>)[key], theme);
+/** One look per kind of difference: shared, one mode, both modes, a list, a list of colors, and a default that depends on another value. */
+const LOOKS: readonly Look[] = [
+  {},
+  ...STARTING_POINTS.map(point => point.look),
+  {'radius.button': 32, 'shadow.card': 2.5},
+  {'radius.control': 0, 'colors.brand': '#136F53', 'colors.gray': '#EEE4D7', 'colors.error': '#AA0000', 'surface.canvas.light': '100', 'surface.page.dark': '925', density: 'compact'},
+  {'colors.categories': '#7C3AED,#0D9488,#DB2777'},
+  {'border.strong.light': 0.6},
+  {'border.strong.light': 0.6, 'border.strong.dark': 1.5, 'shadow.hover.dark': 0, 'shadow.button': 1},
+  {'chat.surface': 'canvas'},
+  {'chat.surface.light': 'canvas', 'chat.incoming.light': 'sunken'},
+  {'chat.incoming': 'sunken', 'chat.outgoing.light': 'raised', 'chat.outgoing.dark': 'brand', 'chat.border': 1, 'chat.radius': 6},
+  {'frame.inset': 12, 'frame.radius': 8, 'sidebar.current.dark': 'raised', 'avatar.color.light': 'auto'},
+  {'sidebar.surface.dark': 'brand', 'sidebar.current': 'brand', 'sidebar.marker': 3, 'font.labels': 'sentence'},
+];
 
 describe('playground address', () => {
   it('opens the default view without parameters, and every default exists', () => {
@@ -15,11 +34,11 @@ describe('playground address', () => {
   });
 
   it('takes theme values by their createTheme path', () => {
-    const {state, ignored} = read('?show=button,badge&radius.button=8&radius.badge=pill&shadow.card=0&surface.page=0&density=compact&colors.brand=16a34a&mode=both&compare=0&examples=1&bare=1');
+    const {state, ignored} = read('?show=button,badge&radius.button=8&radius.badge=pill&shadow.card=0&surface.page.light=0&density=compact&colors.brand=16a34a&mode=both&compare=0&examples=1&bare=1&screen=1');
     expect(ignored).toEqual([]);
     expect(state).toEqual({
-      look: {'radius.button': 8, 'shadow.card': 0, 'surface.page': '0', density: 'compact', 'colors.brand': '#16A34A'},
-      show: ['button', 'badge'], mode: 'both', compare: false, examples: true, bare: true,
+      look: {'radius.button': 8, 'shadow.card': 0, 'surface.page.light': '0', density: 'compact', 'colors.brand': '#16A34A'},
+      show: ['button', 'badge'], mode: 'both', compare: false, examples: true, bare: true, screen: true,
     });
   });
 
@@ -27,46 +46,149 @@ describe('playground address', () => {
     const states: PlaygroundState[] = [
       DEFAULT_STATE,
       {...DEFAULT_STATE, show: []},
-      ...STARTING_POINTS.map(({look}): PlaygroundState => ({look, show: ['tabs'], mode: 'dark', compare: false, examples: true, bare: false})),
-      {...DEFAULT_STATE, look: {'radius.button': 32, 'shadow.card': 2.5}},
-      {...DEFAULT_STATE, look: {'radius.control': 0, 'colors.gray': '#EEE4D7', 'surface.canvas': '100'}, bare: true},
+      ...LOOKS.map((look): PlaygroundState => ({look, show: ['tabs'], mode: 'dark', compare: false, examples: true, bare: false, screen: false})),
+      {...DEFAULT_STATE, look: LOOKS[1]!, mode: 'both', bare: true, screen: true},
     ];
     for (const state of states) expect(read(serializePlayground(state)), serializePlayground(state)).toEqual({state, ignored: []});
   });
 
   it('names what it could not use instead of quietly showing something else', () => {
-    const {state, ignored} = read('?show=button,buton&radius.buttons=8&radius.button=soft&radius.card=-4&shadow.card=&surface.page=10&colors.brand=green&mode=night&constructor=1&examples=true');
-    expect(ignored).toEqual(['radius.buttons=8', 'radius.button=soft', 'radius.card=-4', 'shadow.card=', 'surface.page=10', 'colors.brand=green', 'constructor=1', 'show=buton', 'mode=night', 'examples=true']);
+    const {state, ignored} = read('?show=button,buton&radius.buttons=8&radius.button=soft&radius.card=-4&shadow.card=&surface.page.light=10&colors.brand=green&mode=night&constructor=1&examples=true&screen=yes&colors.categories=7c3aed,teal&chat.outgoing=solid');
+    expect(ignored).toEqual(['radius.buttons=8', 'radius.button=soft', 'radius.card=-4', 'shadow.card=', 'surface.page.light=10', 'colors.brand=green', 'constructor=1', 'colors.categories=7c3aed,teal', 'chat.outgoing=solid', 'show=buton', 'mode=night', 'examples=true', 'screen=yes']);
     expect(state.look).toEqual({});
     expect(state.show).toEqual(['button']);
+  });
+
+  it('takes a gray step without a mode as the light one, like createTheme', () => {
+    expect(read('?surface.page=0&surface.canvas=100')).toEqual({state: {...DEFAULT_STATE, look: {'surface.page.light': '0', 'surface.canvas.light': '100'}}, ignored: []});
+    expect(read('?surface.page=50&surface.page.light=0').state.look).toEqual({'surface.page.light': '0'});
+  });
+
+  it('takes one value per mode only where the theme does', () => {
+    expect(read('?border.strong.light=0.6&chat.incoming.dark=brand&sidebar.surface.dark=page&sidebar.current.dark=brand&avatar.color.light=auto').ignored).toEqual([]);
+    const wrong = ['radius.button.dark=8', 'shadow.card.dark=1', 'surface.page=10', 'surface.page.dark=25', 'frame.inset.dark=8', 'chat.radius.light=6', 'border.strong.night=1', 'border.strong.dark=thin', 'chat.incoming=blue', 'chat.incoming.light=blue', 'sidebar.marker=-1', 'font.labels=title'];
+    expect(read(`?${wrong.join('&')}`)).toEqual({state: DEFAULT_STATE, ignored: wrong});
+  });
+
+  it('has one address per theme, whatever the order or the way it was written', () => {
+    const look = {'border.strong.light': 0.6};
+    for (const search of ['border.strong.light=0.6', 'border.strong=0.6&border.strong.dark=1', 'border.strong.dark=1&border.strong=0.6']) expect(lookOf(search), search).toEqual(look);
+    expect([valueOf(look, 'border.strong', 'light'), valueOf(look, 'border.strong', 'dark')]).toEqual([0.6, 1]);
+  });
+
+  it('takes a list of category colors, with or without #', () => {
+    const look = {'colors.categories': '#7C3AED,#0D9488'};
+    expect(lookOf('colors.categories=7c3aed,%230d9488')).toEqual(look);
+    expect(serializePlayground({...DEFAULT_STATE, look})).toBe('?colors.categories=7C3AED,0D9488');
+    expect(themeCode(look)).toContain('colors: { categories: ["#7C3AED", "#0D9488"] }');
+    const nine = `colors.categories=${Array(9).fill('7c3aed').join()}`;
+    expect(read(`?${nine}`).ignored).toEqual([nine]);
+  });
+});
+
+/** Theme settings without a control here, and why. */
+const ELSEWHERE = ['name', 'font.sans', 'font.mono', 'font.features']; // A name is not a look, and a font has to be loaded by the app.
+/** Settings a theme may leave out, so the Kit's own theme does not show them. The type check fails when one is added or removed. */
+type Optional<T> = {[K in keyof T]-?: undefined extends T[K] ? K : never}[keyof T];
+type OptionalPath = {[G in keyof Theme]-?: NonNullable<Theme[G]> extends string ? never : `${G}.${Optional<NonNullable<Theme[G]>> & string}`}[keyof Theme] | Optional<Theme>;
+const OPTIONAL: Record<OptionalPath, true> = {'colors.categories': true};
+
+describe('playground settings', () => {
+  const kit = createTheme({name: 'kit'});
+  const refuses = (path: string, value: unknown): string | undefined => {
+    const values = path.split('.').reduceRight<unknown>((inner, key) => ({[key]: inner}), value) as object;
+    try { createTheme({name: 'x', ...values} as Parameters<typeof createTheme>[0]); } catch (error) { return (error as Error).message; }
+    return undefined;
+  };
+
+  it('has every setting of the theme, and none that the theme lost', () => {
+    const paths = Object.entries(kit).flatMap(([group, set]) => typeof set !== 'object' ? [group]
+      // The gray steps of light and dark mode differ, so each mode is a setting of its own.
+      : Object.keys(set).flatMap(key => group === 'surface' ? [`${group}.${key}.light`, `${group}.${key}.dark`] : [`${group}.${key}`]));
+    const here = [...VALUES.map(value => value.path), ...MAIN_COLORS.map(color => color.path), CATEGORIES];
+    expect([...here, ...ELSEWHERE].sort()).toEqual([...new Set([...paths, ...Object.keys(OPTIONAL)])].sort());
+  });
+
+  it('offers the same options and modes as the theme', () => {
+    for (const value of VALUES) {
+      // The Kit does not check its density, the type does.
+      if (value.path === 'density') continue;
+      expect(refuses(value.path, {light: undefined}) === undefined, `${value.path} per mode`).toBe(value.perMode === true);
+      if (isChoice(value)) expect(/ must be (.*), not /.exec(refuses(value.path, '?')!)![1]!.split(', ').sort(), value.path).toEqual([...value.options].sort());
+    }
   });
 });
 
 describe('playground theme', () => {
   it('knows the Kit defaults, so a value put back disappears', () => {
-    const base = createTheme({name: 'base'}) as unknown as Record<string, Record<string, unknown>>;
-    for (const {path, base: value} of VALUE_GROUPS.flatMap(group => group.values)) {
-      const [group, key] = path.split('.') as [string, string];
-      expect(base[group]![key], path).toBe(value);
-      expect(withValue({[path]: 3}, path, value)).toEqual({});
+    for (const value of VALUES) {
+      const {path, perMode} = value;
+      const other = isChoice(value) ? value.options.find(option => option !== valueOf({}, path, 'light') && option !== valueOf({}, path, 'dark'))! : 3;
+      expect(isChanged(withValue({}, path, other), path), path).toBe(true);
+      expect(withValue({[path]: other}, path, undefined), path).toEqual({});
+      if (!perMode) { expect(withValue({[path]: other}, path, valueOf({}, path)), path).toEqual({}); continue; }
+      for (const mode of ['light', 'dark'] as const) expect(withValue({[`${path}.${mode}`]: other}, path, valueOf({}, path, mode), mode), path).toEqual({});
     }
-    expect(String(base.surface!.page)).toBe(CHOICES['surface.page']!.base);
-    expect(String(base.surface!.canvas)).toBe(CHOICES['surface.canvas']!.base);
-    expect(base.density).toBe(CHOICES.density!.base);
+    expect(lookOf('border.strong=1&border.strong.dark=1&chat.surface.light=page&chat.incoming.dark=raised&font.labels=uppercase&radius.button=pill')).toEqual({});
+  });
+
+  it('starts received bubbles from the surface behind them', () => {
+    const received = (look: Look) => [valueOf(look, 'chat.incoming', 'light'), valueOf(look, 'chat.incoming', 'dark')];
+    expect(received({})).toEqual(['sunken', 'raised']);
+    expect(received({'chat.surface': 'canvas'})).toEqual(['raised', 'raised']);
+    expect(isChanged({'chat.surface': 'canvas'}, 'chat.incoming')).toBe(false);
+    // Raised is a change on the page and the default on the app shell.
+    expect(withValue({}, 'chat.incoming', 'raised')).toEqual({'chat.incoming': 'raised'});
+    expect(withValue({'chat.surface': 'canvas'}, 'chat.incoming', 'raised')).toEqual({'chat.surface': 'canvas'});
+  });
+
+  it('changes one mode and leaves the other alone, or sets both', () => {
+    const dark = withValue({}, 'border.strong', 0.4, 'dark');
+    expect(dark).toEqual({'border.strong.dark': 0.4});
+    const mixed = withValue(dark, 'border.strong', 0.6, 'light');
+    expect([valueOf(mixed, 'border.strong', 'light'), valueOf(mixed, 'border.strong', 'dark'), differs(mixed, 'border.strong')]).toEqual([0.6, 0.4, true]);
+    // For both modes at once: the light value is a new shared value here, not "no change".
+    expect(withValue(mixed, 'border.strong', 0.6)).toEqual({'border.strong': 0.6});
+    // Back to the Kit default in one mode.
+    expect(withValue({'border.strong': 0.6}, 'border.strong', 1, 'dark')).toEqual({'border.strong.light': 0.6});
+  });
+
+  it('is one value again once both modes are the same, however it was set', () => {
+    expect(withValue({'border.strong.light': 0.6}, 'border.strong', 0.6, 'dark')).toEqual({'border.strong': 0.6});
+    expect(withValue({'border.strong.light': 0.6}, 'border.strong', 1, 'light')).toEqual({});
+    expect(lookOf('border.strong.dark=0.6&border.strong.light=0.6')).toEqual({'border.strong': 0.6});
   });
 
   it('builds the theme that the copied code describes', () => {
-    for (const {look} of [...STARTING_POINTS, {look: {'radius.button': PILL, 'colors.brand': '#136F53', density: 'compact'}}, {look: {} as Look}]) {
+    for (const look of LOOKS) {
       const code = themeCode(look);
       const copied = new Function('createTheme', `return ${code}`)(createTheme) as ReturnType<typeof createTheme>;
-      expect({...copied, name: 'playground'}).toEqual(themeFromLook(look));
+      expect({...copied, name: 'playground'}, code).toEqual(themeFromLook(look));
+      // Every value is what the control for it shows, in both modes.
+      for (const {path} of VALUES) for (const mode of ['light', 'dark'] as const) {
+        const set = inTheme(copied, path);
+        const shown = typeof set === 'object' ? (set as Record<string, unknown>)[mode] ?? valueOf({}, path, mode) : set;
+        expect(String(shown), `${path} ${mode} in ${code}`).toBe(String(valueOf(look, path, mode)));
+      }
     }
     expect(themeCode(STARTING_POINTS[0]!.look)).toBe(`createTheme({
   name: "my-theme",
   radius: { button: 8, badge: 6 },
   shadow: { card: 0, hover: 0 },
   border: { strong: 0.6 },
-  surface: { page: 0 },
+  surface: { page: { light: 0 } },
+});`);
+  });
+
+  it('writes only what differs from the Kit', () => {
+    expect(themeCode({})).toBe('createTheme({\n  name: "my-theme",\n});');
+    expect(themeCode({'border.strong.light': 0.6, 'chat.surface': 'canvas', 'chat.incoming.light': 'sunken', 'sidebar.marker': 3, 'font.labels': 'sentence', density: 'compact'})).toBe(`createTheme({
+  name: "my-theme",
+  border: { strong: { light: 0.6 } },
+  chat: { surface: "canvas", incoming: { light: "sunken" } },
+  sidebar: { marker: 3 },
+  font: { labels: "sentence" },
+  density: "compact",
 });`);
   });
 });

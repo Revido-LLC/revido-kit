@@ -113,7 +113,7 @@ Usage fragment · Supply the application values shown below.
             "x-kit-unsupported": "Recursive type requires a bounded app schema."
           },
           "render": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            "x-kit-unsupported": "Function or render prop; needs app code."
           },
           "event": {
             "type": "object",
@@ -394,6 +394,6 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 ## Unsupported props
 
 - `items[].replies` — Recursive type requires a bounded app schema.
-- `items[].render` — Function/render prop requires application code; it is not a literal or binding.
-- `items[].event.leading.icon` — Function/render prop requires application code; it is not a literal or binding.
-- `onFilterChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `items[].render` — Function or render prop; needs app code.
+- `items[].event.leading.icon` — Function or render prop; needs app code.
+- `onFilterChange` — Event handler; use component events/actions with an app binding.

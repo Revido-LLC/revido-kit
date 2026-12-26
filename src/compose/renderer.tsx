@@ -54,8 +54,8 @@ function Placeholder({ type, messages }: { type: string; messages: string[] }) {
   const custom = useContext(PlaceholderContext);
   if (custom) return custom(type, messages);
   return <div role="status" data-slot="kit-renderer-placeholder" className="rounded-card border border-border bg-background-raised p-3 text-body text-foreground-secondary">
-    <p className="font-medium">{t("Can't render {type}", { type })}</p>
-    {messages.map((message, index) => <p key={index} className="mt-1 text-xs">{message}</p>)}
+    <p className="m-0 font-medium">{t("Can't render {type}", { type })}</p>
+    {messages.map((message, index) => <p key={index} className="m-0 mt-1 text-xs">{message}</p>)}
   </div>;
 }
 

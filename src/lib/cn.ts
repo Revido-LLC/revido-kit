@@ -7,17 +7,20 @@ import { extendTailwindMerge } from "tailwind-merge";
  * tailwind-merge would treat `text-2xs` as a colour and drop it next to
  * `text-foreground`, or keep two radii side by side.
  */
-const twMerge = extendTailwindMerge({
+const twMerge = extendTailwindMerge<"avatar-tint">({
   extend: {
     classGroups: {
-      "font-size": ["text-2xs", "text-body"],
-      rounded: ["rounded-control", "rounded-card", "rounded-dialog", "rounded-pill", "rounded-button", "rounded-button-inner", "rounded-button-outer", "rounded-badge"],
-      shadow: ["shadow-card", "shadow-control-hover", "shadow-control-active", "shadow-control-focus", "shadow-popover", "shadow-dialog"],
+      "font-size": ["text-2xs", "text-body", "chat-text", "text-reading"],
+      rounded: ["rounded-control", "rounded-card", "rounded-dialog", "rounded-pill", "rounded-button", "rounded-button-inner", "rounded-button-outer", "rounded-badge", "rounded-bubble", "rounded-frame", "chat-inset"],
+      shadow: ["shadow-card", "shadow-bubble", "shadow-track", "shadow-composer", "shadow-control-hover", "shadow-control-active", "shadow-control-focus", "shadow-button", "shadow-frame", "shadow-sidebar-accent", "shadow-popover", "shadow-dialog"],
       h: ["h-control", "h-control-compact", "h-control-height-sm", "h-control-height-md", "h-control-height-lg", "h-row"],
       "min-h": ["min-h-control", "min-h-control-compact", "min-h-control-height-sm", "min-h-control-height-md", "min-h-control-height-lg", "min-h-row"],
       size: ["size-control", "size-control-compact", "size-control-height-sm", "size-control-height-md", "size-control-height-lg"],
       z: ["z-raised", "z-sticky", "z-sticky-header", "z-sticky-corner", "z-popover", "z-overlay", "z-modal", "z-toast", "z-tooltip"],
+      "avatar-tint": ["avatar-tint"],
     },
+    // The tint of initials paints a background and a text color, so either one from a caller replaces it.
+    conflictingClassGroups: { "bg-color": ["avatar-tint"], "bg-image": ["avatar-tint"], "text-color": ["avatar-tint"] },
   },
 });
 

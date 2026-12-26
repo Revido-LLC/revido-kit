@@ -6,6 +6,9 @@
   :where(.preview-stage>.flex:not([data-slot],.flex-col)){justify-content:safe center}
 }
 *{box-sizing:border-box}body{margin:0;font-family:var(--font-sans),sans-serif}button,a{-webkit-tap-highlight-color:transparent}a:not([data-slot]){color:inherit;text-decoration:none}
+/* The display font until it arrives, on devices without a font named Arial (see the Kit's base.css). */
+@font-face{font-family:"Display Fallback";src:local("Liberation Sans"),local("Arimo");size-adjust:106.4%;ascent-override:87.4%;descent-override:25.38%;line-gap-override:0%}
+@font-face{font-family:"Display Fallback Roboto";src:local("Roboto");size-adjust:106.8%;ascent-override:87.08%;descent-override:25.28%;line-gap-override:0%}
 /* Public site identity, derived from the active Kit token palette. */
 :root {
   --site-display-font: var(--site-brand-heading, var(--font-landing-display), var(--font-sans), sans-serif);
@@ -102,7 +105,8 @@
 .full-preview-header h1{font:690 clamp(18px,2.2vw,28px)/1.1 var(--site-display-font);letter-spacing:-.03em}
 .doc-preview{border:1px solid var(--site-brand-border);border-radius:var(--radius-dialog);background:var(--background-raised)}
 .preview-label{padding:13px 18px;border-block-end:1px solid var(--site-brand-border);border-start-start-radius:inherit;border-start-end-radius:inherit;background:var(--site-brand-paper);font-size:11px;letter-spacing:.08em;color:var(--site-muted);font-weight:650}
-.preview-content{min-block-size:160px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:clamp(16px,2vw,32px)}
+/* --preview-height: the known height of a tall preview (preview-heights.ts), kept free while it loads. */
+.preview-content{--preview-pad:clamp(16px,2vw,32px);min-block-size:max(160px,calc(var(--preview-height,0px) + 2*var(--preview-pad)));display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:var(--preview-pad)}
 /* Every live preview sits in this box (see preview-stage.tsx). Inline components are centred on the line and blocks keep
    their natural width, never less than the floor. Two kinds of part have no natural width: one that measures its container
    (Tailwind's @container) and one drawn along a track (a slider, meter, progress bar or resize handle). A preview holding
@@ -227,8 +231,8 @@
 .thumbnail-fallback{padding:14px;font-size:12px;line-height:1.5;color:var(--site-muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 /* The playground has no sidebar shell, so it owns its frame. */
 .playground-page{max-inline-size:var(--site-frame-width);margin-inline:auto;padding:clamp(28px,4vw,52px) clamp(16px,2vw,24px)}
-.playground-page:has([data-playground=bare]){max-inline-size:none;padding:0}
+.playground-page:has([data-playground=bare],[data-playground=screen]){max-inline-size:none;padding:0}
 .playground-page .code-block{margin:0;padding:14px 16px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--background-raised);font-family:var(--font-mono);font-size:13px;line-height:1.7}
 @media(min-width:1024px){.playground-values{max-block-size:calc(100dvh - 7rem)}}
-/* A bare playground link shows only the components, for screenshots. */
-body:has([data-playground=bare]) :is(.nav,.site-footer,.components-intro){display:none}
+/* A bare or screen link shows only the components, for screenshots. */
+body:has([data-playground=bare],[data-playground=screen]) :is(.nav,.site-footer,.components-intro){display:none}

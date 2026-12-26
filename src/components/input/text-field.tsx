@@ -14,6 +14,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlInputVariants, controlMultilineVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { inputHints, type AutoCapitalizeProps } from "../../lib/input-hints";
 import { useClipboard } from "../../lib/use-clipboard";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
@@ -22,7 +23,7 @@ import { Icon } from "../icon/icon";
 import { Label } from "../label/label";
 import { singleLineStyles } from "./input";
 
-export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
+export interface TextFieldProps extends Omit<AriaTextFieldProps, "children">, AutoCapitalizeProps {
   /** Visible label. Without one, pass `aria-label`. */
   label?: ReactNode;
   /** Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). */
@@ -31,7 +32,7 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   description?: ReactNode;
   /** Shown when the field is invalid; defaults to the browser/validator message. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
-  /** Hint shown before a value is entered; use it to suggest the expected text field input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
   /** Render a multi-line TextArea instead of an input. */
   multiline?: boolean;
@@ -116,6 +117,7 @@ export function TextField({
     <AriaTextField
       data-slot="text-field"
       className={cn("flex flex-col gap-1.5", className)}
+      {...inputHints(props.type)}
       {...props}
       onChange={(nextValue) => {
         if (props.value === undefined) setUncontrolledValue(nextValue);

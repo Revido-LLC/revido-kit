@@ -40,7 +40,7 @@ show an amount use Amount. Works in native forms (`name`) and with React Hook Fo
 | `align` | `"start" \| "end"` | `"start"` | Aligns the amount; `end` for columns of amounts. |
 | `aria-label` | `string` |  | Accessible name of the input when there is no visible label. |
 | `autoFocus` | `boolean` |  | Moves focus to the input on mount. |
-| `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `currency` | `string` |  | ISO 4217 code such as `"EUR"`. Shows its symbol on the side the locale writes it and sets the number of decimals. |
 | `decimals` | `number` |  | Digits after the decimal separator; `0` for whole amounts. Default: what the currency uses, else 0. |
@@ -155,7 +155,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",
@@ -175,7 +175,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages."
@@ -411,10 +411,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `errorMessage` — Function or render prop; needs app code.
+- `onChange` — Event handler; use component events/actions with an app binding.
 - `onFocus.payload` — FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app.
-- `onFocus` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onFocus` — Event handler; use component events/actions with an app binding.
 - `onBlur.payload` — FocusEvent<HTMLInputElement, Element> contains browser objects; bind the event in the app.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onBlur` — Event handler; use component events/actions with an app binding.

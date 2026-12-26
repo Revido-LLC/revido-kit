@@ -29,9 +29,9 @@ Use a regular form layout for long data-entry forms.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the property grid; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `columns` | `1 \| 2` | `1` | Column layout of property grid; choose it according to the available width and field count. |
+| `children` (required) | `ReactNode` |  | The `PropertyField`s. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `columns` | `1 \| 2` | `1` | One or two columns; a drawer rail always has one. |
 
 ## Examples
 
@@ -128,16 +128,16 @@ export default function TaskEstimate() {
         1,
         2
       ],
-      "description": "Column layout of property grid; choose it according to the available width and field count.",
+      "description": "One or two columns; a drawer rail always has one.",
       "default": 1
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the property grid; provide it when composing its body or slots."
+      "description": "The `PropertyField`s."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

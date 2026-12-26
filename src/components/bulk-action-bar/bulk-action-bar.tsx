@@ -7,11 +7,11 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Menu, MenuTrigger } from "../menu/menu";
 
-/** CSS variable the open bar writes on the document root: its current height. */
+/** CSS variable the open bar writes on the document root: the height it covers, with the room around it. */
 export const BULK_ACTION_BAR_HEIGHT_VAR = "--bulk-action-bar-height";
 
-/** How long the exit animation keeps the bar mounted. */
-const EXIT_MS = 160;
+/** How long the bar stays mounted while it leaves: `--duration-base`. */
+const EXIT_MS = 180;
 
 /**
  * Style for the scroll container above a `BulkActionBar`: reserves the bar's
@@ -69,7 +69,7 @@ export function BulkActionBar({ ref, count, onClear, actions, overflowActions, i
     const node = innerRef.current;
     if (!mounted || !open || !node) return;
     const root = document.documentElement;
-    const publish = () => root.style.setProperty(BULK_ACTION_BAR_HEIGHT_VAR, `${node.offsetHeight}px`);
+    const publish = () => root.style.setProperty(BULK_ACTION_BAR_HEIGHT_VAR, `${node.parentElement!.offsetHeight}px`);
     publish();
     const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(publish);
     observer?.observe(node);
@@ -86,7 +86,7 @@ export function BulkActionBar({ ref, count, onClear, actions, overflowActions, i
     <div
       ref={ref}
       data-slot="bulk-action-bar-layer"
-      className={cn("pointer-events-none fixed inset-x-0 bottom-0 z-sticky-header flex justify-center p-3", className)}
+      className={cn("screen-insets pointer-events-none fixed inset-x-0 bottom-0 z-sticky-header flex justify-center p-3 pb-[max(0.75rem,var(--safe-bottom))]", className)}
     >
       <div
         ref={innerRef}
@@ -96,8 +96,8 @@ export function BulkActionBar({ ref, count, onClear, actions, overflowActions, i
         data-state={open ? "open" : "closed"}
         className={cn(
           "pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-card border border-border bg-background-raised p-2 shadow-popover",
-          "duration-(--duration-base) motion-reduce:animate-none",
-          open ? "animate-in fade-in-0 slide-in-from-bottom-2" : "animate-out fade-out-0 slide-out-to-bottom-2",
+          "transition-[opacity,translate] duration-(--duration-base) ease-standard starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none",
+          !open && "translate-y-2 opacity-0",
         )}
       >
         <span data-slot="bulk-action-bar-count" role="status" className="px-1 text-body font-medium text-foreground tabular-nums">

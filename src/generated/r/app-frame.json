@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-frame",
+  "type": "registry:ui",
+  "title": "AppFrame",
+  "description": "The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "sidebar",
+    "page",
+    "auth-layout"
+  ],
+  "files": [
+    {
+      "path": "components/app-frame.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/app-frame\n// Supply your own: crumbs, children\nimport { AppFrame, SidebarProvider, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/app-frame",
+    "import": "import { AppFrame } from \"@revido/kit\";"
+  }
+}

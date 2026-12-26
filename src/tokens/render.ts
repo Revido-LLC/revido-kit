@@ -27,7 +27,7 @@ function block(selector: string, scheme: "light" | "dark", lines: string[]): str
 }
 
 function tokenValue(t: TokenDef, value: string, mode: Mode): string {
-  return t.ref?.[mode] ? `var(--${t.ref[mode]})` : value;
+  return t.css?.[mode] ?? (t.ref?.[mode] ? `var(--${t.ref[mode]})` : value);
 }
 
 function declaration(t: TokenDef, value: string, mode: Mode): string {
@@ -58,7 +58,7 @@ export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform 
   for (const [i, theme] of themes.entries()) {
     const tokens = transformed(defineTokens(theme), transform);
     const base = i === 0 ? ":root, .light" : `[data-kit-theme="${theme.name}"]`;
-    const dark = i === 0 ? ".dark" : `.dark [data-kit-theme="${theme.name}"], [data-kit-theme="${theme.name}"].dark`;
+    const dark = i === 0 ? ".dark" : `.dark [data-kit-theme="${theme.name}"]:not(.light), [data-kit-theme="${theme.name}"].dark`;
     out += `\n/* ── ${theme.name} ── */\n`;
     const primitives = scaleEntries(theme).map(({ name, value }) => `  --${name}: ${transform(value)};`);
     out += block(base, "light", [...primitives, ...tokens.map((t) => declaration(t, t.light, "light"))]);
@@ -90,6 +90,8 @@ ${colors.join("\n")}
   --radius-button-inner: calc(var(--radius-button) - 0.125rem);
   --radius-button-outer: calc(var(--radius-button) + 0.125rem);
   --radius-badge: var(--radius-badge);
+  --radius-bubble: var(--radius-bubble);
+  --radius-frame: var(--radius-frame);
   --radius-sm: calc(var(--radius-control) - 0.125rem);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-card);
@@ -99,9 +101,15 @@ ${colors.join("\n")}
   --radius-4xl: 1.5rem;
 
   --shadow-card: var(--shadow-card);
+  --shadow-bubble: var(--shadow-bubble);
+  --shadow-track: var(--shadow-track);
+  --shadow-composer: var(--shadow-composer);
   --shadow-control-hover: var(--shadow-control-hover);
   --shadow-control-active: var(--shadow-control-active);
   --shadow-control-focus: var(--shadow-control-focus);
+  --shadow-button: var(--shadow-button);
+  --shadow-frame: var(--shadow-frame);
+  --shadow-sidebar-accent: var(--shadow-sidebar-accent);
   --shadow-popover: var(--shadow-popover);
   --shadow-dialog: var(--shadow-dialog);
 
@@ -110,11 +118,14 @@ ${colors.join("\n")}
   /* v1 heading family (Space Grotesk) → Inter. Deprecated: use font-sans. */
   --font-heading: var(--font-sans);
 
-  /* Type: 11 · 12 · 13 · 14 · 16 · 20 · 24 (2xs, xs, body, sm, base, xl, 2xl). 11px is the floor. */
+  /* Type: 11 · 12 · 13 · 14 · 15 · 16 · 20 · 24 (2xs, xs, body, sm, reading, base, xl, 2xl). 11px is the floor. */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
   --text-body: 0.8125rem;
   --text-body--line-height: 1.25rem;
+  /* Text people read rather than scan: messages, emails and the reply being written. */
+  --text-reading: 0.9375rem;
+  --text-reading--line-height: 1.5rem;
 
   --spacing-control: var(--size-control);
   --spacing-control-compact: var(--size-control-compact);

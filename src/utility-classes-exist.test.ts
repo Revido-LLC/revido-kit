@@ -109,15 +109,16 @@ describe("every Kit utility class resolves to real CSS", () => {
       }
     }
     expect(unknown.sort()).toEqual([]);
-  });
+    // One Tailwind build per class: a few seconds, and more on a busy machine.
+  }, 30_000);
 
   it("only references CSS variables that the tokens define", () => {
     const defined = new Set(
       [readFileSync(join(SRC, "generated/tokens.css"), "utf8"), readFileSync(join(SRC, "generated/theme.css"), "utf8"), readFileSync(join(SRC, "styles/base.css"), "utf8"), readFileSync(join(SRC, "styles/utilities.css"), "utf8")]
         .flatMap((css) => [...css.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1])),
     );
-    // React Aria sets these on overlays at runtime.
-    for (const v of ["--trigger-width", "--trigger-anchor-point", "--visual-viewport-height", "--page-height"]) defined.add(v);
+    // React Aria sets these on overlays and disclosure panels at runtime.
+    for (const v of ["--trigger-width", "--trigger-anchor-point", "--visual-viewport-height", "--page-height", "--disclosure-panel-height"]) defined.add(v);
     for (const m of readFileSync(require.resolve("tailwindcss/theme.css"), "utf8").matchAll(/(--[a-z0-9-]+)\s*:/gi)) defined.add(m[1]);
     // Component-scoped variables set at runtime: style={{ "--card-accent": … }} or [--x:…] arbitrary properties.
     for (const file of files(SRC)) {

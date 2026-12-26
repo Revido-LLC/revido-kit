@@ -27,10 +27,10 @@ Empty lane hint or creation action; drop feedback takes precedence over the acti
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `message` (required) | `string` |  | Main message shown by kanban empty state; provide it when communicating the current state. |
-| `actionLabel` | `string` |  | Text for the action control in the kanban empty state; customize it for the surrounding action. |
-| `isOver` | `boolean` | `false` | Controls whether the kanban empty state over is shown or enabled; set it when that state applies. |
-| `onAction` | `(() => void)` |  | Handle action from the kanban empty state; provide it when the application needs to respond to that interaction. |
+| `message` (required) | `string` |  | Text for a column without cards. |
+| `actionLabel` | `string` | `"Add item"` | Text of the add button. |
+| `isOver` | `boolean` | `false` | A card is dragged over the column: shows "Drop here" instead of the message. |
+| `onAction` | `(() => void)` |  | Shows an add button instead of the message. |
 
 See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the complete composition.
 
@@ -78,16 +78,17 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "isOver": {
       "type": "boolean",
-      "description": "Controls whether the kanban empty state over is shown or enabled; set it when that state applies.",
+      "description": "A card is dragged over the column: shows \"Drop here\" instead of the message.",
       "default": false
     },
     "message": {
       "type": "string",
-      "description": "Main message shown by kanban empty state; provide it when communicating the current state."
+      "description": "Text for a column without cards."
     },
     "actionLabel": {
       "type": "string",
-      "description": "Text for the action control in the kanban empty state; customize it for the surrounding action."
+      "description": "Text of the add button.",
+      "default": "Add item"
     }
   },
   "additionalProperties": false,
@@ -118,4 +119,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onAction` — Event handler; use component events/actions with an app binding.

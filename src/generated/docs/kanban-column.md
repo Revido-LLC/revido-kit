@@ -30,19 +30,19 @@ column's width utility. App drag/drop refs and state are optional.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `count` (required) | `number \| string` |  | Numeric total shown by kanban column; provide it when users need the size of the associated set. |
-| `name` (required) | `string` |  | Visible name shown by kanban column; provide it to identify the column or item. |
-| `addAction` | `KanbanColumnAddAction` |  | Creation control in kanban column; provide it when users can add a card to this column. |
-| `bodyClassName` | `string` |  | Layout classes for the body of kanban column; use them when a board requires a different width or placement. |
-| `children` | `ReactNode` |  | Content rendered inside the kanban column; provide it when composing its body or slots. |
-| `isOver` | `boolean` | `false` | Controls whether the kanban column over is shown or enabled; set it when that state applies. |
+| `count` (required) | `number \| string` |  | Number of cards, shown after the name. |
+| `name` (required) | `string` |  | Column name, shown as its heading. |
+| `addAction` | `KanbanColumnAddAction` |  | Shows a + button that adds a card to this column. |
+| `bodyClassName` | `string` |  | Placement classes for the column's body. |
+| `children` | `ReactNode` |  | The cards, or a `KanbanEmptyState`. |
+| `isOver` | `boolean` | `false` | A card is dragged over the column: highlights its body. |
 | `secondaryCount` | `{ value: number \| string; label: string; }` |  | A different measure; its label is available to assistive tech and in a tooltip. |
 | `setNodeRef` | `((node: HTMLElement) => void)` |  | Attach the app's droppable ref to the column body. |
 | `statusColor` | `string` |  | A workflow colour token, e.g. var(--status-in-progress). |
-| `statusIcon` | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` | `"todo"` | Status glyph shown by kanban column; provide it when the column status has a known icon. |
-| `tooltip` | `string` |  | Accessible explanatory tooltip for kanban column; provide it when its label alone is unclear. |
-| `trailing` | `ReactNode` |  | Content placed after the main label in kanban column; use it for metadata or a secondary control. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `statusIcon` | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` | `"todo"` | Status glyph before the name. |
+| `tooltip` | `string` |  | Explains the column in a tooltip on an info button beside the name. |
+| `trailing` | `ReactNode` |  | Extra control or metadata at the end of the header. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the complete composition.
 
@@ -96,7 +96,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "name": {
       "type": "string",
-      "description": "Visible name shown by kanban column; provide it to identify the column or item."
+      "description": "Column name, shown as its heading."
     },
     "count": {
       "anyOf": [
@@ -107,7 +107,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         }
       ],
-      "description": "Numeric total shown by kanban column; provide it when users need the size of the associated set."
+      "description": "Number of cards, shown after the name."
     },
     "statusIcon": {
       "type": "string",
@@ -120,7 +120,7 @@ Usage fragment · Supply the application values shown below.
         "in-review",
         "todo"
       ],
-      "description": "Status glyph shown by kanban column; provide it when the column status has a known icon.",
+      "description": "Status glyph before the name.",
       "default": "todo"
     },
     "statusColor": {
@@ -153,11 +153,11 @@ Usage fragment · Supply the application values shown below.
     },
     "tooltip": {
       "type": "string",
-      "description": "Accessible explanatory tooltip for kanban column; provide it when its label alone is unclear."
+      "description": "Explains the column in a tooltip on an info button beside the name."
     },
     "trailing": {
       "x-kit": "node",
-      "description": "Content placed after the main label in kanban column; use it for metadata or a secondary control."
+      "description": "Extra control or metadata at the end of the header."
     },
     "addAction": {
       "type": "object",
@@ -170,28 +170,28 @@ Usage fragment · Supply the application values shown below.
         "label"
       ],
       "additionalProperties": false,
-      "description": "Creation control in kanban column; provide it when users can add a card to this column."
+      "description": "Shows a + button that adds a card to this column."
     },
     "setNodeRef": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Attach the app's droppable ref to the column body."
     },
     "isOver": {
       "type": "boolean",
-      "description": "Controls whether the kanban column over is shown or enabled; set it when that state applies.",
+      "description": "A card is dragged over the column: highlights its body.",
       "default": false
     },
     "bodyClassName": {
       "type": "string",
-      "description": "Layout classes for the body of kanban column; use them when a board requires a different width or placement."
+      "description": "Placement classes for the column's body."
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the kanban column; provide it when composing its body or slots."
+      "description": "The cards, or a `KanbanEmptyState`."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -212,6 +212,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `setNodeRef` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `addAction.onPress` — Event handler; use component events/actions with an app binding.
+- `setNodeRef` — Function or render prop; needs app code.

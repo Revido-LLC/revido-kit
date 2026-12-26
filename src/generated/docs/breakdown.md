@@ -33,12 +33,12 @@ properties and StatGroup for unrelated metrics.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` (required) | `string` |  | Names the calculation for assistive technology (on the group that wraps the list). |
-| `lines` (required) | `readonly BreakdownLine[]` |  | Lines rendered by the breakdown; provide them when configuring its content. |
+| `lines` (required) | `readonly BreakdownLine[]` |  | The lines, in the order they are shown. |
 | `density` | `"default" \| "compact"` | `"default"` | Row spacing for the breakdown; use compact in dense lists and default or comfortable where space allows. |
 | `operatorLabels` | `Partial<Record<BreakdownOperator \| "result", string>>` | `{ plus: "plus", minus: "minus", times: "times", divide: "divided by", result: "equals" }` | Spoken operator words. |
 | `result` | `Omit<BreakdownLine, "operator" \| "level">` |  | The result, under a rule, in semibold; spoken with "equals". |
 | `subtotalAfter` | `readonly string[]` |  | Intermediate results: line ids after which a hairline subtotal rule is drawn. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -157,7 +157,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Lines rendered by the breakdown; provide them when configuring its content."
+      "description": "The lines, in the order they are shown."
     },
     "result": {
       "type": "object",
@@ -235,7 +235,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -271,5 +271,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.

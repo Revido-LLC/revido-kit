@@ -23,6 +23,11 @@ const loadEveryPreview=async(page:Page)=>{
  }),{timeout:90000,intervals:[100]}).toBe(0);
 };
 
+// The first preview appears only after the page has hydrated, applied the filter from its URL and fetched that preview's
+// code. Against `next dev` on a busy machine that takes longer than the default 5 s, so wait for it separately and leave
+// the default timeout to what a test is really checking.
+const firstPreview=(page:Page)=>expect(page.locator('[data-thumbnail="ready"]').first()).toBeAttached({timeout:60000});
+
 test.describe('components index',()=>{
  test('lists the real components by default and the parts on request',async({page})=>{
   await page.goto('/components');
@@ -76,11 +81,12 @@ test.describe('components index',()=>{
  });
 
  test('re-themes the previews from the toolbar without losing the filter or the scroll position, and persists',async({page})=>{
+  test.setTimeout(120000);
   // The toolbar stays in view (sticky) from 1440px wide, which is what lets someone re-theme mid-scroll.
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/components');
   await jobChip(page,/^Input \d+/).click();
-  await expect.poll(async()=>(await page.locator('[data-thumbnail="ready"]').count())).toBeGreaterThan(0);
+  await firstPreview(page);
   const before=await primary(page);
   expect(before).toBeTruthy();
   await page.evaluate(()=>window.scrollTo(0,700));
@@ -97,6 +103,7 @@ test.describe('components index',()=>{
   expect(y).toBeGreaterThan(400);
   const themed=await primary(page);
   await page.reload();
+  await firstPreview(page);
   await expect.poll(()=>primary(page)).toBe(themed);
   await page.getByRole('button',{name:'Kit default'}).click();
   await expect.poll(()=>primary(page)).toBe(before);

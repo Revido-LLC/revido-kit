@@ -138,6 +138,7 @@
   overflow: hidden;
   box-shadow: var(--shadow-card);
 }
+.workflowWide { inline-size: 100%; }
 .workflowBar {
   display: flex;
   flex-wrap: wrap;

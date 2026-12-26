@@ -3,7 +3,7 @@
   "name": "avatar",
   "type": "registry:ui",
   "title": "Avatar",
-  "description": "Picture of a person (circle) or company (rounded square) with an initials fallback.",
+  "description": "Picture of a person (circle) or company (rounded square) with an initials fallback, and an optional badge.",
   "dependencies": [
     "@revido/kit"
   ],

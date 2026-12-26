@@ -8,11 +8,11 @@ import { RecordEditsContext } from "./use-pending-edits";
 
 /** Record create/edit footer: leading danger action, then cancel and primary. Stacks on phones. */
 export function RecordFooter({ primary, cancel, leading, hint }: {
-  /** Primary action shown by record footer; provide it when users can complete the main next step. */
+  /** The main action, such as saving. */
   primary: RecordCta;
-  /** Cancel action in record footer; provide it when users can leave the edit flow. */
+  /** Cancel button; asks first when there are unsaved edits. */
   cancel?: { label?: string; onPress: () => void };
-  /** Content placed before the main label in record footer; use it for an icon, avatar or other identifier. */
+  /** Action at the start of the footer, such as deleting. */
   leading?: RecordCta;
   /** Supporting hint beside record footer actions; provide it for validation or disabled-action reasons. */
   hint?: ReactNode;
@@ -24,7 +24,7 @@ export function RecordFooter({ primary, cancel, leading, hint }: {
   return <div data-slot="record-footer" className="@container px-6 py-4">
     <div data-slot="record-footer-row" className="flex flex-col gap-2 @sm:flex-row @sm:items-center">
       {leading ? <div className="order-2 @sm:order-1 @sm:shrink-0"><RecordCtaButton cta={leading} variant="secondary" /></div> : null}
-      {reason ? <p id={reasonId} title={typeof reason === "string" ? reason : undefined} className="order-1 min-w-0 text-xs text-foreground-tertiary @sm:order-2 @sm:flex-1 @sm:truncate">{reason}</p> : null}
+      {reason ? <p id={reasonId} title={typeof reason === "string" ? reason : undefined} className="m-0 order-1 min-w-0 text-xs text-foreground-tertiary @sm:order-2 @sm:flex-1 @sm:truncate">{reason}</p> : null}
       <div className="order-3 flex flex-col gap-2 @sm:self-end @sm:shrink-0 @sm:flex-row">
         {cancel ? <Button variant="secondary" onPress={() => { if (edits) void edits.requestLeave(cancel.onPress); else cancel.onPress(); }}>{cancel.label ?? t("Cancel")}</Button> : null}
         <RecordCtaButton cta={primary} reasonId={reason && primary.disabledReason ? reasonId : undefined} />

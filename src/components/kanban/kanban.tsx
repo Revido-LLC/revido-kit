@@ -107,29 +107,29 @@ export interface KanbanColumnAddAction {
 }
 
 export interface KanbanColumnProps extends Omit<ComponentProps<"section">, "children"> {
-  /** Visible name shown by kanban column; provide it to identify the column or item. */
+  /** Column name, shown as its heading. */
   name: string;
-  /** Numeric total shown by kanban column; provide it when users need the size of the associated set. */
+  /** Number of cards, shown after the name. */
   count: number | string;
-  /** Status glyph shown by kanban column; provide it when the column status has a known icon. */
+  /** Status glyph before the name. @default "todo" */
   statusIcon?: StatusCategory;
   /** A workflow colour token, e.g. var(--status-in-progress). */
   statusColor?: string;
   /** A different measure; its label is available to assistive tech and in a tooltip. */
   secondaryCount?: { value: number | string; label: string };
-  /** Accessible explanatory tooltip for kanban column; provide it when its label alone is unclear. */
+  /** Explains the column in a tooltip on an info button beside the name. */
   tooltip?: string;
-  /** Content placed after the main label in kanban column; use it for metadata or a secondary control. */
+  /** Extra control or metadata at the end of the header. */
   trailing?: ReactNode;
-  /** Creation control in kanban column; provide it when users can add a card to this column. */
+  /** Shows a + button that adds a card to this column. */
   addAction?: KanbanColumnAddAction;
   /** Attach the app's droppable ref to the column body. */
   setNodeRef?: (node: HTMLElement | null) => void;
-  /** Controls whether the kanban column over is shown or enabled; set it when that state applies. */
+  /** A card is dragged over the column: highlights its body. */
   isOver?: boolean;
-  /** Layout classes for the body of kanban column; use them when a board requires a different width or placement. */
+  /** Placement classes for the column's body. */
   bodyClassName?: string;
-  /** Content rendered inside the kanban column; provide it when composing its body or slots. */
+  /** The cards, or a `KanbanEmptyState`. */
   children?: ReactNode;
 }
 
@@ -175,13 +175,13 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
 
 /** Empty lane hint or creation action; drop feedback takes precedence over the action. */
 export function KanbanEmptyState({ isOver = false, message, onAction, actionLabel: actionLabelMessageOverride }: {
-  /** Controls whether the kanban empty state over is shown or enabled; set it when that state applies. */
+  /** A card is dragged over the column: shows "Drop here" instead of the message. */
   isOver?: boolean;
-  /** Main message shown by kanban empty state; provide it when communicating the current state. */
+  /** Text for a column without cards. */
   message: string;
-  /** Handle action from the kanban empty state; provide it when the application needs to respond to that interaction. */
+  /** Shows an add button instead of the message. */
   onAction?: () => void;
-  /** Text for the action control in the kanban empty state; customize it for the surrounding action. */
+  /** Text of the add button. @default "Add item" */
   actionLabel?: string;
 }) {
   const t = useKitMessages();

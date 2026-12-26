@@ -27,9 +27,9 @@
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` (required) | `BreadcrumbItem[]` |  | Items rendered by the breadcrumbs; provide them when configuring its content. |
+| `items` (required) | `BreadcrumbItem[]` |  | The trail, from the top level to the current page. |
 | `aria-label` | `string` |  | Accessible name of the navigation landmark. Default "Breadcrumbs". |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `endsAtCurrent` | `boolean` | `true` | The last item is the current page (default). Pass false when the trail holds only ancestors and the page renders its own title (PageBar): every item stays a link and a chevron follows the last one. |
 | `maxItems` | `number` | `4` | Most items shown before the middle collapses into a "…" menu. Default 4: with more, it shows the first item, "…", and the last two. |
 | `size` | `BreadcrumbsSize` | `"default"` | Type of the trail. `large` matches a large page title (PageBar `titleSize="large"`). Default `"default"`. |
@@ -135,7 +135,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Items rendered by the breadcrumbs; provide them when configuring its content."
+      "description": "The trail, from the top level to the current page."
     },
     "maxItems": {
       "type": "number",
@@ -158,7 +158,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -180,4 +180,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `items[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `items[].onAction` — Event handler; use component events/actions with an app binding.

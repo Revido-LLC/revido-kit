@@ -40,7 +40,7 @@ async function load(slug: string, parent: string | undefined, examples: boolean)
 }
 
 /** One component, drawn once per theme variant from the same live example, so any difference is the theme. */
-export const Specimen = memo(function Specimen({slug, name, parent, variants, examples, onSettled}: {slug: string; name: string; parent?: string; variants: readonly Variant[]; examples: boolean; onSettled: Settle}) {
+export const Specimen = memo(function Specimen({slug, name, parent, variants, examples, onSettled, screen = false}: {slug: string; name: string; parent?: string; variants: readonly Variant[]; examples: boolean; onSettled: Settle; /** Fills the window with the first example in the first variant. */ screen?: boolean}) {
   const [result, setResult] = useState<{key: string; loaded: Loaded} | null>(null);
   const key = previewKey(slug, examples);
   const loaded = result?.key === key ? result.loaded : null;
@@ -56,6 +56,12 @@ export const Specimen = memo(function Specimen({slug, name, parent, variants, ex
     onSettled(slug, shown ? key : null);
     return () => onSettled(slug, null);
   }, [slug, key, shown, onSettled]);
+
+  if (screen && loaded && !('problem' in loaded)) return <section data-specimen={slug} data-look={variants[0]!.id} aria-label={name}>
+    <KitThemeScope theme={variants[0]!.theme}><div className="min-h-dvh bg-background text-body text-foreground [--screen-height:100dvh]"><KitProvider>
+      <PreviewBoundary fallback={<span data-problem>This preview could not be drawn.</span>}>{loaded.pieces[0]!.render()}</PreviewBoundary>
+    </KitProvider></div></KitThemeScope>
+  </section>;
 
   return <section data-specimen={slug} data-loading={loaded ? undefined : ''} aria-label={name} className="flex min-w-0 flex-col gap-3">
     <h2 className="text-sm font-semibold"><Link variant="subtle" href={screenOf(slug) ? `/examples/${slug}` : `/components/${slug}`}>{name}</Link></h2>

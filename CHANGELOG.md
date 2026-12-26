@@ -1,5 +1,164 @@
 # @revido/kit
 
+## 0.37.0
+
+### Minor Changes
+
+- 3c07168: `AppFrame` lays out an app: the sidebar beside the page. The theme's `frame: { inset, radius }` decides how it looks. The default is edge to edge; `inset: 8` makes the page one raised sheet with its own corners, a soft ring and a shadow. Below `md` the page always fills the screen.
+
+  `sidebar.current: "raised"` lifts the current sidebar item off the background and gives its icon the brand color. It also takes one value per mode. `SidebarItem` has a `countTone`: `quiet` shows a plain total as text that becomes a solid chip on the current row. `count` alone still means "needs attention". `CountChip` has the matching `quiet` tone.
+
+  A `SidebarItem` can be the button of a `PopoverTrigger` or `MenuTrigger`, such as a notifications row. The mobile sheet and a peeking sidebar then stay open. Escape now also closes a peeking sidebar while one of its rows has focus.
+
+  `Avatar` has a `badge` with a `badgeLabel`: a small mark at the bottom end corner, in a gap that is cut out of the picture, so it fits any background. `color` gives initials a soft color: `auto` picks one that is always the same for a name, and the theme's `avatar.color` sets it for the whole app. The new `2xl` size is 64px, for a details panel.
+
+  `shadow.button` gives primary buttons a light top edge and a small brand shadow. It is 0, flat, by default. A theme part that is not an object, such as `frame: 8`, is now refused with a clear error.
+
+- 556d7c1: `Avatar` shows a person or company icon for a name without letters, such as a phone number, and for no name. Its picture loads when it comes near the screen; `loading="eager"` on `AvatarImage` loads it at once. `isDecorative` keeps it silent beside a visible name.
+
+  Headings, paragraphs and lists inside Kit components no longer take a margin from the browser or from an app's own base styles, so they also keep their place in an app without Tailwind's Preflight.
+
+- 7b3ce9c: Chat bubbles have a new look that fits every messaging channel. Sent messages have the full brand color with white or dark text, whichever reads better; received ones are soft gray on the page. Corners are 20px, tight where the messages of a run meet. Text is 15px, messages stay in a centred column, and the avatar of a group stands beside its last message. Photos reach almost to the edge of the bubble, and without a caption they carry the time.
+
+  In the theme, `chat.outgoing` takes `"brand-solid"`, the new default; `"brand"` gives the soft tint. `chat.surface` is now the page, `chat.incoming` follows the surface, `chat.border` is `0` and `chat.radius` is `20` and no longer follows the dialog corner. Bubbles you place on a background of your own need one that received bubbles show on: `bg-chat`, or the page. To keep the earlier colors: `chat: { surface: "canvas", outgoing: "brand", border: 1, radius: 10 }`.
+
+  `ChatBubble` has a `draft` status for a prepared message that was not sent, with `draftLabel`, `onOpen` and `openLabel`; `footer` holds its actions, below the bubble. `MessagePreview` shows the same bubble: its actions moved below it, and it says "Not sent" when it has no `heading`. `time` is optional on `ChatBubble`, for drafts. A failed message says so below the bubble, also without `onRetry`.
+
+  New messages to translate: "Not sent" and "{sender}: {text}, {status}".
+
+- a96dafe: Chips in three families that look different at a glance: labels say what kind or state something is, things are people, tags and files, and controls are filters and choices. All of them now share one set of styles.
+
+  New `Chip`: a person, tag or picked value with `leading` (an Avatar, picture or icon), `onRemove`, `onPress`, `isSelected`, `isInvalid` and `isDisabled`.
+
+  `Badge` has an `icon` prop, a `plain` variant (dot and text without a ring, for dense lists) and eight category tones instead of four. `createTheme({ colors: { categories: [...] } })` sets your own colors, up to eight; the Kit makes a readable dot, text and tint from each, in both modes.
+
+  What looks different without a change in your code:
+
+  - `Badge` with a category tone shows a colored dot, a ring and neutral text. `variant="soft"` keeps the former tint. `badgeVariants()` draws no dot, so it still returns the tint.
+  - The `dot` variant has a surface fill and primary text, and a small Badge or CountChip has 12px text instead of 11px. Long text ends in an ellipsis; beside a dot or `icon` the text is in its own element inside the Badge.
+  - `KanbanCardTag` with a category tone uses the dot look.
+  - `TagField`, `MultiComboBox` and `RecordChip` show their values with a ring instead of a gray or colored fill, at 28px in a field. A `tone` in `MultiComboBox` is a dot. Remove buttons react within 24px, and 44px on touch.
+  - `AttachmentChip` and `AttachmentCard` have a 36px tile in the color of the file kind and larger corners, 1.5 times `radius.card`. A failed upload shows its reason.
+  - An active filter in `FilterBar` has the brand fill and the corners of a button (`radius.button`), like the Filter button beside it.
+
+- 240a54e: `EmailMessage` and `EmailThread` show received, sent and prepared email the way an inbox does, instead of in a chat bubble: sender with address, a "to me, cc Tom" line that opens all recipients, the body, quoted text behind a "…" button, files and actions. A thread has one subject, opens the newest and unread emails, folds older ones and can close to one row in a list. `avatarShape="company"` gives a sender that is a company a square picture. Received email cannot hide who sent it: the details always open to the real address, and a name with an "@" gives way to it. The docs have a recipe for cleaning HTML from outside. To send email, keep using `renderEmail`.
+
+  `DescriptionList` has `layout="inline"`: terms in one column, values aligned in the next.
+
+- ae7db58: Parts for an inbox. `ConversationRow` is a row for conversations, tickets and emails in a `ListView`: avatar, title, time, preview, labels, a prepared reply with an amount, an owner, and actions that appear on hover and keyboard focus and are always visible on touch. `Skeleton variant="conversations"` has the same measurements.
+
+  `ThreadHeader` is the top of a conversation or record pane: avatar, title, one quiet line, labels, actions and an optional back button.
+
+  `EditorComposer` has a `header` above the text, `sendAction.showLabel` for a send button with text, and a finer `elevation="raised"`: a soft ring, a wide shadow, rounder corners and reading-size text. `DraftStatus status="ready"` says that a reply is ready and not sent yet.
+
+  `ComposerSurface` is the same sheet without an editor: a prepared reply with Edit and Send. It is in the main entry and does not load the editor. With `elevation="raised"` nothing moves when an `EditorComposer` takes its place.
+
+  `ConversationRow` has a `notice` line for what must stay in view with its button, such as "Sending" with Undo or "Price needed".
+
+  `EditorComposer` and `ComposerSurface` take a CSS length for `maxHeight`, such as `"36dvh"`. By default the text now takes at most 40% of the window's height, so a long reply leaves the conversation in view.
+
+  A composer `header` that is taller than its maximum fades out where it scrolls. The new `scroll-fade-y` utility does the same for any region that scrolls up and down.
+
+  `Conversation width="wide"` centres messages and composer in a 784px column. New `text-reading` size (15px on a 24px line) for text people read: messages, emails and replies.
+
+- c9ee729: Motion and touch. A bottom sheet follows the finger from its grabber: the backdrop fades with it, a flick closes it, and it can be caught again while it moves. Before, it stayed still and closed only after a slow swipe of 72px.
+
+  `CommandDialog` opens and closes at once, without fade or zoom. Popovers, menus, selects, date pickers and tooltips grow from their trigger instead of from their own center. Fields, rows, chips, cards and links no longer keep the hover look after a tap on a touch screen.
+
+  Popovers, menus, dialogs and images turn around from where they are when they are closed while still opening, instead of flashing to full first. Dialogs now fade out as well. A layer that is closed the moment it opens no longer stays behind, invisible and in the way of every tap. Layers that are closing let clicks through: the page answers the first click after closing a sheet.
+
+  A sheet without a backdrop gives focus back to the button that opened it. Sheets and dialogs that are opened again while they close take focus back.
+
+  `Disclosure`, `Accordion` and `CollapsibleCard` open and close at the same smooth height and can be turned around halfway. `CollapsibleCard` still removes its content once it is closed, now after the movement. The `className` of `AccordionContent` goes on the padded content inside the moving panel.
+
+  Holding an arrow key no longer makes a calendar flicker, and tabs follow the keyboard without a delay. `BulkActionBar` turns around when a selection changes while it moves. `TopProgressBar` starts again from the left on a new load instead of running backwards. A pinned `Reveal` no longer moves from its place after its entrance, and in a staggered entrance the items after the eighth no longer come first. With reduced motion, the ring around a highlighted chat message stands still and then goes away.
+
+  The lowest supported `motion` is now 14.14.0. From 14.2 the browser moves sheets and side panels by itself, so they stay smooth on a busy page, and 14.14.0 has the fixes that followed. Version 15 still works.
+
+  A `Dialog` or `Sheet` that is closing takes no more keys, so a quick second Enter does not save or delete twice. `finalFocusRef` leaves the focus alone when someone already went on into a field. A bottom sheet that closes while its grabber is held can be dragged again the next time. The panels of `Accordion`, `Disclosure` and `CollapsibleCard` clip only while they move.
+
+- 3188e0d: Better on phones, and with very long or missing content. On a desktop nothing changes when the content fits.
+
+  Typing:
+
+  - Every field has 16px text on touch screens, so an iPhone no longer zooms in when you tap it. This also covers the editor, the composer, tag fields, dates, codes and names you edit in place.
+  - Fields ask for a fitting keyboard. `type="email"`, `"url"` and `"tel"` bring theirs, without capitals or autocorrect in addresses. Search fields, tag fields, `CommandInput`, `ComboBox`, `EditableTitle` and `InlineAddRow` name the Enter key after what it does. Your own `inputMode`, `enterKeyHint` and `autoCapitalize` win; `TextField` and `SearchField` now accept `autoCapitalize`.
+
+  Layers:
+
+  - `Sheet`, `Dialog`, `Peek`, `ResponsivePanel`, `ImageViewer`, `RecordDrawer`, `BulkActionBar`, toasts and the chat composer keep clear of the notch and the home bar on a page with `viewport-fit=cover`. `Sheet` and `Dialog` also stay above the on-screen keyboard. A bottom sheet is at most `95dvh` high by default.
+  - A scroll that reaches the end of a dialog, sheet or panel no longer moves the page behind it.
+
+  Touch:
+
+  - Toast buttons, table headers and small buttons in fields have 44px to press in height. In a `DataTable` the whole cell ticks its checkbox. The dots of `StepDots` stand further apart on touch, so a tap reaches the right one.
+  - Two quick taps on a button are two presses instead of a zoom, and a long press does not select its text.
+
+  Content:
+
+  - An email address, link or long compound breaks inside its box instead of running out of it, in every component: `body` has `overflow-wrap: break-word`.
+  - A name keeps its room in `ConversationRow`, `ThreadHeader`, `EmailMessage` and `EmailThread`. Long labels and dates end in an ellipsis or go to the next line, and so do the actions of a `ThreadHeader` on a small phone.
+  - Long labels no longer push other parts out of `FilterBar` chips, `SidebarItem`, `SidebarSection`, `SidebarGroup`, `StatCard`, `ListRowGroup`, `DataTable` headers and records in an editor. The buttons under a `ComposerSurface` and `EditorComposer` take two rows when one is too short.
+  - `Avatar` takes whole characters for initials, so an emoji is no longer cut in half.
+  - Hidden text for screen readers in a wide `DataTable` or `DataGrid` no longer makes the page scroll sideways.
+  - The boxes of a long `OneTimeCodeField` get narrower on a small phone instead of leaving the screen.
+  - A long word in the label of a field, `Checkbox`, `Switch` or `RadioGroupItem` breaks instead of leaving a small screen.
+  - With `revidoFont`, text on Android and Linux has the width of Inter before Inter arrives, so fewer lines break again. It needs `@revido/kit/css` or `css/base.css`.
+  - `PageBar` puts its controls closer together and to the edge on phones, so more of the title fits.
+  - A bottom `Sheet` and a `Dialog` keep clear of the notch of a phone on its side.
+  - A compact `EditorComposer` keeps its `header`, and what was typed in it, while it is closed.
+  - A sidebar that peeked over the page closes after the menu of one of its rows.
+
+- e732888: `RecipientFields` takes the To, Cc and Bcc of a message, `RecipientField` one line of people. People show as chips with their name; typing filters your own list (`suggestions`) or a search (`onSearch`), and any other address can be typed or pasted, also as `Name <a@b.c>` or a whole list.
+
+  No address gets lost: a wrong one stays as an error chip that can be edited, a double one is named with the line that has it, and what does not fit `maxRecipients` stays in the input. Chips can be edited, copied, moved to another line and removed with the keyboard, a mouse or a finger. `variant="plain"` gives rows without a frame for the header of a composer, and `isCollapsible` folds them to one line such as "Mark, Lisa and 3 more" that still counts Bcc and keeps Cc and Bcc one press away.
+
+  `parseRecipients`, `formatRecipient` and `isEmailAddress` do the same work outside the field.
+
+  `TagField` now also splits on a comma from the on-screen keyboard of a phone, pastes at the cursor, and keeps your text when you switch to another window.
+
+  `parseRecipients` also reads the list Outlook copies (`Visser, Mark <mark@example.com>; …`, divided by semicolons or new lines), copied `mailto:` links, also with several addresses, and wide commas, and takes invisible characters out of an address. `isEmailAddress` refuses those characters.
+
+- e3c4cc4: Set the look in the theme. `createTheme` now takes independent values for corners (`radius.button`, `radius.badge`), shadows (`shadow.card`, `shadow.hover`), lines (`border.subtle`, `.default`, `.strong`, `.input`) and page shade (`surface.page`, `surface.canvas`). Page and shell shades also take `{ light, dark }`: dark mode has steps of its own, `925` or `950` for the page and `925` to `1000` for the shell. `radius.composer` sets the corners of a raised composer on their own. Every component follows them, and the defaults are the current Revido look. New `rounded-button` and `rounded-badge` utilities follow the same values.
+
+  `shape="button"` gives a field the corners of the theme's buttons, so a toolbar of fields and buttons always matches. `Button` and `ButtonGroup` use the same name for their default.
+
+  `Button` has a `primary-outline` variant for a main action repeated on every row beside one filled primary. `SidebarItem` accepts `aria-current="true"` for rows that switch a view on the same page.
+
+  `MultiComboBox` keeps its arrow at the end of the field when the chips wrap onto more lines, and a placeholder that does not fit ends in "…".
+
+  The track of `Tabs` and `SegmentedControl` has a thin line in dark mode, where it was hard to see.
+
+  Cards keep their focus and selection rings in dark mode: the flat dark `--shadow-card` was `none`, which made the browser drop the whole shadow list.
+
+  `createTheme` names what is wrong instead of failing later or doing nothing: an unknown name such as `radius.buton`, a color that is not one, an unknown `density` or an empty font (`font.features` takes `"normal"` for none). A theme with a typo that was ignored until now throws.
+
+  Text on a brand color is white or dark by measured contrast. That changes the button text of a few full colors, such as the red `#DC2626`, from dark to white, where dark was too faint. Dots of categories stay visible on a selected row in every brand.
+
+  Render your theme file again after this update (`renderTokensCss`), so the new values are in it.
+
+- f281024: Theme values per mode and per part. Line strengths, `shadow.hover` and the backgrounds below take one value for both modes, or `{ light, dark }`; a mode left out keeps its default.
+
+  `chat` sets conversations on their own: `surface`, `incoming` and `outgoing` backgrounds, `border` strength and bubble `radius`. `sidebar` sets the navigation: `surface`, the color of the `current` item and a brand `marker` beside it. Backgrounds go by role (`page`, `canvas`, `raised`, `sunken`, `brand`), so they fit both modes and keep text readable. `font.labels: "sentence"` turns off the uppercase of small group labels.
+
+  `Sidebar` has an `itemSize`: `lg` gives its items the list row height, in the footer too. `bg-background-brand` is an opaque brand tint for a selected row or panel that covers other content.
+
+### Patch Changes
+
+- 9cd7ba6: A selected row in lists and tables (`ListView`, `ConversationRow`, `RecordRow`, `Table`, `DataTable`) keeps its selected color under the pointer. It turned gray, as if it was no longer selected.
+
+  `Conversation` leaves room under the last message when it has a `footer`, so the fade above the composer no longer covers attachments.
+
+- f44094c: `NumberField` saves the number it shows after every edit. Deleting a digit too many brings back the number that was there (`1,23`, a 4, Backspace: 1.23, no longer 123), a comma that is taken back leaves the number as it was, and a second amount typed after the decimals of the first is no longer joined to it: the field sends an empty value until the text is a number again, and shows the first amount again when it is left. A number typed or pasted over another starts afresh, a separator you type counts as yours also next to one the field wrote, and typing over a part of a number reads like deleting that part first. Undo and redo only bring back what the field showed, so they no longer mix an old text into a formatted one. An empty percentage sends an empty value with its form, not 0, and reads `,5` like every other field. Ctrl+Backspace and other deletions of a word or a line work, and `1,250` can be pasted over the 250 of `250.5`.
+
+  `CurrencyField` refuses a second decimal separator typed into an amount that has one, instead of joining the two: `,853` after `95,00` was saved as 9500853 and an Arabic decimal sign typed into `152,015` as 152015. It also accepts `1,250` pasted over the whole digits of `250.50`.
+
+  A `NumberField` nobody edited sends and keeps its exact value, also when the format shows fewer decimals.
+
+- 48c1ed2: Tabs: a press on a tab before the page is interactive now also counts when that tab folds into More as the strip is first measured. The tab is selected, or its link followed, once.
+
+- A text made to be slow can no longer freeze the page: links with thousands of punctuation marks in a `ChatBubble` or an `EmailMessage`, and brackets or other marks that never close in `fromMarkdown`. Ordinary text reads the same as before.
+
 ## 0.36.2
 
 ### Patch Changes

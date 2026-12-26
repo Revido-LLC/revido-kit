@@ -38,20 +38,20 @@ it while an inline draft is open. Use headerActions for independent controls.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content stays mounted while collapsed, preserving draft edits. |
-| `title` (required) | `ReactNode` |  | Visible title of the disclosure; provide it when the item needs a named heading. |
+| `title` (required) | `ReactNode` |  | Heading of the section, also its toggle. |
 | `actions` | `ReactNode` |  | Independent header actions; pressing them never toggles the panel. |
 | `addAction` | `DisclosureAddAction` |  | Icon add action in the header; also the EmptyState button when empty. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `count` | `number` |  | Numeric total shown by disclosure; provide it when users need the size of the associated set. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `count` | `number` |  | Item count after the title; at 0 the section starts closed. |
 | `defaultExpanded` | `boolean` |  | Defaults to open without a count, otherwise count > 0. Explicit values always win. |
 | `description` | `ReactNode` |  | One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays visible while collapsed. It sits outside the trigger, which it describes without changing its name. |
 | `emptyIcon` | `LucideIcon` |  | Icon for the compact count-zero EmptyState. Defaults to Inbox. |
 | `emptyState` | `ReactNode` |  | Compact count-zero message. Defaults to "No {title} yet"; null suppresses it for an inline draft. |
 | `headerActions` | `ReactNode` |  | Extra independent header controls, alongside the standard list add action. |
-| `id` | `string` |  | Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key. |
+| `id` | `string` |  | Element id, to link to the section. |
 | `inset` | `"section" \| "none"` | `"section"` | Inline padding of the header and panel. `section` (default) pads them for a section that touches the panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside padded content or nested in another one. Vertical rhythm is the same either way. |
-| `isExpanded` | `boolean` |  | Controlled expanded for the disclosure; provide it when the application owns this state. |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the disclosure; use it to synchronize controlled state. |
+| `isExpanded` | `boolean` |  | Expanded state, when the app controls it. |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when the section expands or collapses. |
 | `placement` | `"main" \| "rail"` |  | Main or rail placement outside RecordDrawer; inside the drawer it is inferred from the column. |
 
 ## Examples
@@ -134,11 +134,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "title": {
       "x-kit": "node",
-      "description": "Visible title of the disclosure; provide it when the item needs a named heading."
+      "description": "Heading of the section, also its toggle."
     },
     "count": {
       "type": "number",
-      "description": "Numeric total shown by disclosure; provide it when users need the size of the associated set."
+      "description": "Item count after the title; at 0 the section starts closed."
     },
     "actions": {
       "x-kit": "node",
@@ -175,7 +175,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."
     },
     "emptyIcon": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
     },
     "defaultExpanded": {
@@ -184,7 +184,7 @@ Usage fragment · Supply the application values shown below.
     },
     "isExpanded": {
       "type": "boolean",
-      "description": "Controlled expanded for the disclosure; provide it when the application owns this state."
+      "description": "Expanded state, when the app controls it."
     },
     "inset": {
       "type": "string",
@@ -205,11 +205,11 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string",
-      "description": "Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key."
+      "description": "Element id, to link to the section."
     },
     "placement": {
       "type": "string",
@@ -248,6 +248,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `emptyIcon` — Function/render prop requires application code; it is not a literal or binding.
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `addAction.onPress` — Event handler; use component events/actions with an app binding.
+- `emptyIcon` — Function or render prop; needs app code.
+- `onExpandedChange` — Event handler; use component events/actions with an app binding.

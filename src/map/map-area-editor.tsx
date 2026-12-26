@@ -509,7 +509,7 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], d
       <div className="grid text-xs text-foreground-secondary">
         {/* Every line this place can hold keeps its room, so a change of text never resizes the map. */}
         {Object.values(lines).map((text) => <span key={text} aria-hidden className={`${place} invisible`}>{text}</span>)}
-        <p role="status" data-slot="map-area-editor-hint" className={cn(place, line === "crossing" && "font-medium text-destructive")}>{line && lines[line]}</p>
+        <p role="status" data-slot="map-area-editor-hint" className={cn("m-0", place, line === "crossing" && "font-medium text-destructive")}>{line && lines[line]}</p>
       </div>
       <div data-slot="map-area-editor-actions" className="flex flex-wrap gap-2">
         {/* These two stay focusable without anything to do: a button that is switched off under the focus loses it. */}

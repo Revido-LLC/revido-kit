@@ -63,7 +63,8 @@ function ComboBoxInput({ placeholder, picksFirst }: { placeholder: string | unde
     // Not setSelectedKey: for the option that is already selected that changes nothing and leaves the list open.
     state.selectionManager.select(first);
   };
-  return <Input placeholder={placeholder} className={fieldInputClassName} onKeyDownCapture={pickFirst} />;
+  // Without the hint Android offers "Next", which leaves the field instead of picking the option.
+  return <Input placeholder={placeholder} enterKeyHint="done" className={fieldInputClassName} onKeyDownCapture={pickFirst} />;
 }
 
 /**
@@ -147,7 +148,7 @@ export interface ComboBoxProps
   isLoading?: boolean;
   /** Shown in the popover when nothing matches. @default "No results" */
   emptyState?: ReactNode;
-  /** Hint shown before a value is entered; use it to suggest the expected combo box input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
   /** `md` 32px (default) or `compact` 28px. */
   size?: FieldSize;

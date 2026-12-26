@@ -36,7 +36,7 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 |---|---|---|---|
 | `icon` (required) | `LucideIcon \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "fold…` |  | Leading Lucide icon in a muted circle. |
 | `title` (required) | `ReactNode` |  | Short headline (one line). |
-| `actionDisabledReason` | `string` |  | Explain why the empty state cannot be used; provide it when disabling an available-looking action. |
+| `actionDisabledReason` | `string` |  | Why the action cannot be used, for assistive technology. |
 | `actionLabel` | `string` |  | Label for the optional primary action. Requires `onAction`. |
 | `actionVariant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` | Quiet secondary actions suit record sections; pages default to primary. |
 | `density` | `EmptyStateDensity` | `"default"` | `inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. |
@@ -44,7 +44,7 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 | `isActionDisabled` | `boolean` | `false` | Disabled actions remain focusable so their explanation can be read. |
 | `onAction` | `(() => void)` |  | Called when the action button is pressed. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -213,7 +213,7 @@ Usage fragment · Supply the application values shown below.
     },
     "actionDisabledReason": {
       "type": "string",
-      "description": "Explain why the empty state cannot be used; provide it when disabling an available-looking action."
+      "description": "Why the action cannot be used, for assistive technology."
     },
     "density": {
       "type": "string",
@@ -230,7 +230,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -266,6 +266,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onAction` — Event handler; use component events/actions with an app binding.

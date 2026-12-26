@@ -29,7 +29,7 @@ one (a layout's header under a page's header). Wrap the app shell once.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the page provider; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode` |  | The app or page: its bar and headers. |
 
 See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
@@ -94,7 +94,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the page provider; provide it when composing its body or slots."
+      "description": "The app or page: its bar and headers."
     }
   },
   "additionalProperties": false,

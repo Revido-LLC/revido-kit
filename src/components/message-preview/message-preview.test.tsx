@@ -15,7 +15,11 @@ it("renders consumer-owned pending/error states and never invents actions", () =
  render(<MessagePreview text="" heading={<span role="status">Writing</span>} notice={<span role="alert">Try again</span>} />);
  expect(screen.getByRole("status")).toHaveTextContent("Writing"); expect(screen.getByRole("alert")).toHaveTextContent("Try again"); expect(screen.queryByRole("button")).toBeNull();
 });
+it("says it was not sent until the app gives its own heading", () => {
+ const {rerender}=render(<MessagePreview text="Reply" />); expect(screen.getByText("Not sent")).toBeVisible();
+ rerender(<MessagePreview text="Reply" heading="Reply ready" />); expect(screen.queryByText("Not sent")).toBeNull();
+});
 it("blocks opening when disabled, preserves literal untrusted text, and uses semantic tone", () => {
  const open=vi.fn(); const {container}=render(<MessagePreview text="<script>alert(1)</script>" tone="success" isDisabled onOpen={open} openLabel="Edit" />);
- fireEvent.click(screen.getByRole("button",{name:"Edit"})); expect(open).not.toHaveBeenCalled(); expect(container.querySelector("script")).toBeNull(); expect(container.firstElementChild).toHaveClass("bg-success-subtle");
+ fireEvent.click(screen.getByRole("button",{name:"Edit"})); expect(open).not.toHaveBeenCalled(); expect(container.querySelector("script")).toBeNull(); expect(container.querySelector('[data-bubble="draft"]')).toHaveAttribute("data-tone","success");
 });

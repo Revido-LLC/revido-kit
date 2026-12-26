@@ -28,9 +28,9 @@ A titled group of SelectItems.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the select section; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `id` | `Key` |  | Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key. |
+| `children` (required) | `ReactNode` |  | The section's `SelectItem`s. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `id` | `Key` |  | Stable key of the section. |
 | `title` | `ReactNode` |  | Small heading above the group. |
 
 See [Select](https://kit.revido.co/components/select.md) for the complete composition.
@@ -90,7 +90,7 @@ Usage fragment · Supply the application values shown below.
           "type": "number"
         }
       ],
-      "description": "Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key."
+      "description": "Stable key of the section."
     },
     "title": {
       "x-kit": "node",
@@ -98,11 +98,11 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the select section; provide it when composing its body or slots."
+      "description": "The section's `SelectItem`s."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

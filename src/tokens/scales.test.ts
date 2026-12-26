@@ -178,11 +178,13 @@ describe("scale emission and semantic refs", () => {
   });
   it("keeps JSON resolved and references every opaque scale-derived semantic token", () => {
     const entries = new Map(scaleEntries(revidoTheme).map(({ name, value }) => [value, name]));
+    const steps = new Set(entries.values());
     for (const token of defineTokens(revidoTheme).filter((token) => token.type === "color")) {
       for (const mode of MODES) {
         const value = mode === "dark" ? token.dark! : token.light;
         if (entries.has(value)) expect(token.ref?.[mode], `${token.name} ${mode}`).toBeDefined();
-        if (value.includes(" / ")) expect(token.ref?.[mode], `${token.name} ${mode}`).toBeUndefined();
+        // A scale step has no opacity; a translucent token may follow another token, never a step.
+        if (value.includes(" / ")) expect(steps.has(token.ref?.[mode] ?? ""), `${token.name} ${mode}`).toBe(false);
       }
     }
     const json = JSON.parse(renderTokensJson(revidoTheme, clampColors));

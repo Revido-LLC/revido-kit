@@ -26,7 +26,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **CurrencyField**: Prices, totals, budgets and wages a person types or pastes. Not for: Quantities with − / + buttons, hours or percentages — use NumberField.
 - **DatePicker**: Dates in forms and filters (due date, invoice date). Not for: An always-visible month — use Calendar.
 - **EditableTitle**: Record names in peek / sheet headers. Not for: Ordinary form fields — use TextField.
-- **Editor** (`@revido/kit/editor`): Record descriptions, documents, and comment composers. Not for: Single-line names (TextField or EditableTitle).
+- **Editor** (`@revido/kit/editor`): Record descriptions, documents, and comment composers. Not for: Showing an email someone received or sent: use EmailMessage. The email profile is for writing one.
 - **FieldLabel**: Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields. Not for: Section titles or headings — use a heading.
 - **FileDropZone**: Collect attachments or import files before application-owned upload. Not for: Upload progress and existing attachments need a separate file list.
 - **Input**: New forms: TextField (label, description, error wired by React Aria). Not for: Numbers with steppers or currency — use NumberField.
@@ -46,11 +46,12 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **PropertyToggle**: Boolean property-bar chips; use PropertyField to render a rail Switch. Not for: Form submission — use Checkbox.
 - **RadioCard**: Choosing one option that needs a logo, a description or a price: carrier, plan, delivery method. Not for: Short text-only options — use RadioGroup.
 - **RadioGroup**: 2–5 mutually exclusive options that should all be visible (rule type, destination). Not for: More options or tight space — use Select.
+- **RecipientFields**: The recipients of an e-mail or a shared document. Not for: Keywords — use TagField.
 - **SearchField**: Filtering a list or table in place. Not for: Picking one record from a set — use ComboBox.
 - **Select**: Choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections. Not for: 2–5 options that should all be visible — use RadioGroup or segmented Tabs.
 - **Slider**: Approximate values where position matters more than the exact number (zoom, thresholds, filter ranges). Not for: Exact amounts, money or hours — use NumberField.
 - **Switch**: Preferences and feature toggles that save on change (record calls, notifications). Not for: Form answers submitted with a Save button — use Checkbox.
-- **TagField**: Keywords, labels or recipients the person types freely. Not for: Choosing from a fixed list — use MultiComboBox.
+- **TagField**: Keywords or labels the person types freely. Not for: E-mail recipients — use RecipientField.
 - **Textarea**: Notes, descriptions and comments — free text longer than one line. Not for: Rich text (mentions, formatting) — use the document editor.
 - **TierStepper**: Size and complexity tiers in a decision estimate. Not for: Numeric quantities or currency — use NumberField.
 - **TimeField**: A clock time in a form: opening hours, an appointment, a reminder. Not for: A date with a time — use DatePicker with `granularity`.
@@ -62,20 +63,23 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **AttachmentCard**: Show a sent file below message text. Not for: Draft uploads that need progress, retry or remove controls — use AttachmentChip.
 - **AttachmentChip**: Show queued files beside a draft or cards below a sent message. Not for: Use a full preview when inspecting the file contents.
 - **Avatar**: Assignees, authors, attendees and owners — `shape="person"`. Not for: Generic icons or status — use an icon or StatusIcon.
-- **Badge**: Categories, tags and counts next to a title or in a table cell. Not for: Work-item status (todo, in progress, done) — use StatusLabel (icon + text).
+- **Badge**: What kind something is, with a category tone (dot). Not for: Work-item status: use StatusLabel.
 - **BarChart**: Compare categories in workflow order or values over a short sequence. Not for: Repeating headline numbers already shown in StatCard.
 - **Breakdown**: Totals that people must be able to check: invoices, proposals, statements. Not for: Many comparable rows — use DataTable with a footer.
 - **ChatReplyPreview**: Place in ChatComposerShell.top while replying or editing. Not for: Message quotes use ChatBubble.quote.
-- **ChatThread**: Messaging and WhatsApp conversations with distinct incoming/outgoing messages. Not for: Audit events: use Timeline.
+- **ChatThread**: Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it. Not for: Audit events: use Timeline.
+- **Chip**: People or values in a list that can be removed. Not for: A read-only label: use Badge.
 - **CitationMarker**: Show a numbered source beside a decision reason or agent contribution. Not for: Uncited claims — label them as an assumption.
 - **ComboChart**: Compare volume bars against a trend or target line on a shared scale. Not for: A single non-negative bar series — use BarChart.
 - **ContextMeter**: Show remaining context beside a chat model choice. Not for: A full progress summary is needed; use Meter.
 - **Conversation**: Show the messages of one conversation in order, newest last. Not for: Use ConversationEmpty before a thread has messages.
+- **ConversationRow**: Lists of conversations, tickets or emails. Not for: Tasks and records with properties: use ListRow.
 - **CountChip**: Counts beside a label (tabs, nav, section headers). Not for: Status or category labels — use Badge.
 - **CountryFlag**: Next to a country name in a table, a card or a summary line. Not for: Picking a country: use CountrySelect, which shows the flag on every option and on the selected value.
 - **DataGrid**: Spreadsheet-style bulk editing of records with application-owned persistence. Not for: Read-only reports or sortable lists — use DataTable.
 - **DataTable**: Admin lists, reports and dense tabular data. Not for: Work-item lists with inline property pickers — use ListView.
 - **DescriptionList**: Facts on a settings or summary card: connection status, account details, billing contacts. Not for: Editable properties of a record — use PropertyGrid with PropertyField in a RecordDrawer.
+- **EmailMessage**: Show received, sent or prepared email in a record, an inbox or a customer timeline. Not for: Chat, WhatsApp and SMS: use ChatBubble in a ChatThread.
 - **FilePreview**: Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app. Not for: Attachment lists and thumbnails — use an attachment chip that opens this previewer.
 - **GroupedBarChart**: Compare two related measures across the same categories. Not for: A single series — use BarChart.
 - **Icon**: Icon beside text, in a labelled action, or as a standalone labelled image. Not for: Actions without a Button — these display primitives have no keyboard interaction.
@@ -159,9 +163,11 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 ## Layout
 
 - **Accordion**: Secondary detail that can hide: settings groups, filters, FAQs, property sections. Not for: Switching between views of the same object — use Tabs.
+- **AppFrame**: Once per app, around every signed-in page. Not for: A panel inside a page: use Card.
 - **AuthLayout**: Sign-in, account recovery and workspace setup outside the application shell. Not for: Authenticated pages inside a sidebar shell — use Page.
 - **Card**: Dashboard widgets, settings sections and summary panels. Not for: Lists of work items — use rows, not a card per item.
 - **CollapsibleCard**: Dashboard or detail sections that start open but can be tucked away to reduce vertical scroll. Not for: Inline text disclosure without a card surface — use Disclosure.
+- **ComposerSurface**: A prepared reply with Edit and Send. Not for: Writing: use EditorComposer.
 - **Disclosure**: Child lists: pass count including zero and addAction for creation. Not for: Switching sibling views — use Tabs.
 - **KanbanBoard**: Workflow boards with a status lane per column, inside Page bleed fill. Not for: Tables or grouped task lists.
 - **KitProvider**: Wrap the application once before rendering Kit controls. Not for: Individual controls should consume the existing provider instead of creating another root.
@@ -175,4 +181,5 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **ResponsivePanel**: Keep the same editor or detail content on desktop and phone. Not for: Always-modal forms: use Sheet or Dialog.
 - **Separator**: Between sections inside a card, panel or menu. Not for: Page-level structure — use spacing and surfaces.
 - **Slot**: Use when a Kit wrapper must pass its props to one existing child without adding another element. Not for: Multiple siblings or ordinary layout containers need a real parent element.
+- **ThreadHeader**: Above a thread, email or record beside a list. Not for: The page itself: use PageHeader.
 - **ViewToolbar**: Every list or board page — the view switch then sits in the same place everywhere. Not for: Page actions like “New deal” — they belong in the top bar.

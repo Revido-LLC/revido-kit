@@ -25,16 +25,16 @@ Read-only record preview body; its parent chooses the width.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `displayId` | `string` | `summary?.identifier` | Human-readable record ID shown by record preview; provide it when the record has an external reference. |
-| `error` | `string` |  | Failure message shown by record preview; provide it when loading the preview fails. |
-| `href` | `string` | `summary?.href` | Navigation destination used by record preview; set it when the item should open a route or resource. |
-| `id` | `string` |  | Stable identifier for record preview; provide it when selection, linking or accessibility needs a persistent key. |
-| `loading` | `boolean` | `false` | Show the record preview loading state; set it while data is being fetched. |
-| `properties` | `{ label: string; value: ReactNode; }[]` |  | Labelled record fields shown by record preview; provide them when the preview includes quick facts. |
-| `status` | `{ label: string; tone?: "neutral" \| "success" \| "warning" \| "danger" \| "info"; }` |  | Current status shown by record preview; provide it when users need to see the item lifecycle. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `displayId` | `string` | `summary?.identifier` | Readable record ID; defaults to the summary's. |
+| `error` | `string` |  | Message shown instead when loading failed. |
+| `href` | `string` | `summary?.href` | Where the title links to; defaults to the summary's. |
+| `id` | `string` |  | Element id, for `aria-describedby`. |
+| `loading` | `boolean` | `false` | Shows the loading state. |
+| `properties` | `{ label: string; value: ReactNode; }[]` |  | Labelled facts about the record. |
+| `status` | `{ label: string; tone?: "neutral" \| "success" \| "warning" \| "danger" \| "info"; }` |  | Current status; defaults to the summary's. |
 | `summary` | `RecordSummary` |  | Existing record views may pass their complete summary. |
-| `title` | `string` | `summary?.title` | Visible title of the record preview; provide it when the item needs a named heading. |
+| `title` | `string` | `summary?.title` | Record title; defaults to the summary's. |
 | `type` | `RecordType` | `summary?.type` | Record or file type used by record preview; provide it so the correct preview and label can be chosen. |
 
 ## Examples
@@ -277,11 +277,11 @@ Usage fragment · Supply the application values shown below.
     },
     "displayId": {
       "type": "string",
-      "description": "Human-readable record ID shown by record preview; provide it when the record has an external reference."
+      "description": "Readable record ID; defaults to the summary's."
     },
     "title": {
       "type": "string",
-      "description": "Visible title of the record preview; provide it when the item needs a named heading."
+      "description": "Record title; defaults to the summary's."
     },
     "status": {
       "type": "object",
@@ -304,7 +304,7 @@ Usage fragment · Supply the application values shown below.
         "label"
       ],
       "additionalProperties": false,
-      "description": "Current status shown by record preview; provide it when users need to see the item lifecycle."
+      "description": "Current status; defaults to the summary's."
     },
     "properties": {
       "type": "array",
@@ -324,28 +324,28 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Labelled record fields shown by record preview; provide them when the preview includes quick facts."
+      "description": "Labelled facts about the record."
     },
     "href": {
       "type": "string",
-      "description": "Navigation destination used by record preview; set it when the item should open a route or resource."
+      "description": "Where the title links to; defaults to the summary's."
     },
     "loading": {
       "type": "boolean",
-      "description": "Show the record preview loading state; set it while data is being fetched.",
+      "description": "Shows the loading state.",
       "default": false
     },
     "error": {
       "type": "string",
-      "description": "Failure message shown by record preview; provide it when loading the preview fails."
+      "description": "Message shown instead when loading failed."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string",
-      "description": "Stable identifier for record preview; provide it when selection, linking or accessibility needs a persistent key."
+      "description": "Element id, for `aria-describedby`."
     }
   },
   "additionalProperties": false,
@@ -376,4 +376,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `summary.fields[].key` — DOM escape hatch or mounted reference; not settable.

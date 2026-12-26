@@ -24,7 +24,7 @@ navigation — use Tabs or a list.
 ## When to use
 
 - The primary navigation of an app shell (one per app).
-- Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load.
+- Let people collapse it to the rail, and keep their choice in a cookie.
 
 ## When not to use
 
@@ -41,8 +41,9 @@ navigation — use Tabs or a list.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `itemSize` | `"md" \| "lg"` | `"md"` | Item height in the whole sidebar: `lg` uses the list row height. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -116,6 +117,21 @@ Usage fragment · Supply the application values shown below.
 </SidebarItem>
 ```
 
+### Totals and attention
+
+A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<SidebarItem icon={<Inbox />} count={12} countTone="quiet" isActive>New</SidebarItem>
+<SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>
+<PopoverTrigger>
+  <SidebarItem icon={<Bell />} count={2} badgeLabel="2 unread">Notifications</SidebarItem>
+  <Popover aria-label="Notifications">…</Popover>
+</PopoverTrigger>
+```
+
 ### Primary action
 
 The app's one main action above the first group: a full-width primary button, an icon button in the rail.
@@ -146,15 +162,15 @@ Usage fragment · Supply the application values shown below.
 </SidebarFooter>
 ```
 
-### Rev current, pinned, disabled and empty
+### Row states
 
-A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+Pinned and disabled rows.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ### Rev empty recents
@@ -169,10 +185,11 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--sidebar-marker` — Width of the brand marker beside the active sidebar item; 0 hides it. Theme: sidebar.marker. (0rem)
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
 - `--size-control` — Default control height. (2rem)
@@ -180,7 +197,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [AppFrame](https://kit.revido.co/components/app-frame.md)
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 - [Tabs](https://kit.revido.co/components/tabs.md)
 
@@ -198,12 +215,21 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "itemSize": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg"
+      ],
+      "description": "Item height in the whole sidebar: `lg` uses the list row height.",
+      "default": "md"
+    },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -216,9 +242,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+- `sidebar/row-states` — Pinned and disabled rows.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.

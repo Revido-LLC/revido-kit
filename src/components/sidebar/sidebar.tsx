@@ -20,7 +20,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { Button as AriaButton, Focusable, Link as AriaLink } from "react-aria-components";
+import { Button as AriaButton, Focusable, Link as AriaLink, PopoverContext, useSlottedContext, type PressEvent } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Avatar } from "../avatar/avatar";
 import { Button } from "../button/button";
@@ -62,19 +62,19 @@ export function useSidebar(): SidebarContextValue {
 }
 
 export interface SidebarProviderProps {
-  /** Content rendered inside the sidebar provider; provide it when composing its body or slots. */
+  /** The app: the `Sidebar` and the page beside it. */
   children: ReactNode;
-  /** Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load). */
+  /** Controlled collapsed state. Keep it in a cookie to avoid a flash on load. */
   collapsed?: boolean;
-  /** Initial uncontrolled collapsed state of sidebar provider; set it when the sidebar should start closed. */
+  /** Starts as the icon rail, when uncontrolled. */
   defaultCollapsed?: boolean;
-  /** Handle collapsed Change from the sidebar provider; provide it when the application needs to respond to that interaction. */
+  /** Called when it collapses or expands; save the choice here. */
   onCollapsedChange?: (collapsed: boolean) => void;
-  /** Controlled mobile drawer state of sidebar provider; provide it when the app owns that drawer. */
+  /** Phone sheet open state, when the app controls it. */
   mobileOpen?: boolean;
-  /** Initial uncontrolled mobile drawer state of sidebar provider; set it when it should start open. */
+  /** Phone sheet starts open, when uncontrolled. */
   defaultMobileOpen?: boolean;
-  /** Handle mobile Open Change from the sidebar provider; provide it when the application needs to respond to that interaction. */
+  /** Called when the phone sheet opens or closes. */
   onMobileOpenChange?: (open: boolean) => void;
 }
 
@@ -149,6 +149,8 @@ export function SidebarProvider({
 /* ------------------------------------------------------------------------- */
 
 export interface SidebarProps extends HTMLAttributes<HTMLElement> {
+  /** Item height in the whole sidebar: `lg` uses the list row height. */
+  itemSize?: "md" | "lg";
   ref?: Ref<HTMLElement>;
 }
 
@@ -167,7 +169,7 @@ export interface SidebarProps extends HTMLAttributes<HTMLElement> {
  * grid column). Not for in-page section
  * navigation — use Tabs or a list.
  */
-export function Sidebar({ className, children, ...props }: SidebarProps) {
+export function Sidebar({ itemSize = "md", className, children, ...props }: SidebarProps) {
   const value = useSidebar();
   const { collapsed, peeking, isRail, setPeeking, mobileOpen, setMobileOpen } = value;
   const panelRef = useRef<HTMLDivElement>(null);
@@ -181,21 +183,36 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
   // While peeking: Escape anywhere and a press outside the panel close it.
   // (Document-level, because the control that opened the peek is replaced
   // when the rail expands, so focus may no longer be inside the panel.)
+  // Not while a row's own menu or popover is open: that sits outside the panel, and is anchored to it.
+  const endPeek = useCallback(() => {
+    if (!panelRef.current?.querySelector('[aria-haspopup][aria-expanded="true"]')) setPeeking(false);
+  }, [setPeeking]);
   useEffect(() => {
     if (!peeking) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPeeking(false);
+      if (event.key === "Escape") endPeek();
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (!panelRef.current?.contains(event.target as Node)) setPeeking(false);
+      if (!panelRef.current?.contains(event.target as Node)) endPeek();
     };
-    document.addEventListener("keydown", onKeyDown);
+    // While capturing: a focused row with a tooltip keeps its key presses to itself.
+    document.addEventListener("keydown", onKeyDown, true);
     document.addEventListener("pointerdown", onPointerDown);
+    // A row's menu kept it open. Once that closes, someone who is no longer in the sidebar has left it.
+    const menus = new MutationObserver((changes) => {
+      if (!changes.some(({ target }) => target instanceof Element && target.matches('[aria-haspopup]:not([aria-expanded="true"])'))) return;
+      cancelClose();
+      closeTimer.current = setTimeout(() => {
+        if (!panelRef.current?.querySelector(":focus-visible") && !panelRef.current?.matches(":hover")) endPeek();
+      }, 200);
+    });
+    if (panelRef.current) menus.observe(panelRef.current, { subtree: true, attributeFilter: ["aria-expanded"] });
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
+      menus.disconnect();
+      document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [peeking, setPeeking]);
+  }, [peeking, endPeek]);
 
   return (
     <>
@@ -215,11 +232,12 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
         ref={panelRef}
         data-slot="sidebar-panel"
         data-rail={isRail || undefined}
+        data-item-size={itemSize}
         onMouseEnter={cancelClose}
         onMouseLeave={() => {
           if (!peeking) return;
           cancelClose();
-          closeTimer.current = setTimeout(() => setPeeking(false), 200);
+          closeTimer.current = setTimeout(endPeek, 200);
         }}
         className={cn(
           "group/sidebar relative flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground",
@@ -236,7 +254,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
     </aside>
     <Sheet side="left" size="xs" isOpen={mobileOpen} onOpenChange={setMobileOpen} aria-label={props["aria-label"]}>
       <SidebarContext.Provider value={{ ...value, collapsed: false, peeking: false, isRail: false, isMobile: true }}>
-        <div data-slot="sidebar-panel" data-mobile className="group/sidebar flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground">
+        <div data-slot="sidebar-panel" data-mobile data-item-size={itemSize} className="group/sidebar flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground">
           {children}
         </div>
       </SidebarContext.Provider>
@@ -260,6 +278,11 @@ export function SidebarHeader({ className, ...props }: HTMLAttributes<HTMLDivEle
   );
 }
 
+/** The theme's brand marker beside the current item, on the outer edge of the sidebar's 8px padding. */
+const markerClass =
+  // position-exception: marker stands in the sidebar's own padding, beside the item
+  "before:absolute before:inset-y-1 before:-start-2 before:w-(--sidebar-marker) before:rounded-pill before:bg-primary before:content-['']";
+
 /** Scrollable middle: groups 24px apart (12px with a hairline in the rail). */
 export function SidebarContent({ className, children, ...props }: HTMLAttributes<HTMLElement>) {
   const trackRef = useRef<HTMLElement>(null);
@@ -278,7 +301,7 @@ export function SidebarContent({ className, children, ...props }: HTMLAttributes
       {...props}
     >
       {/* Anchor to the scrolling content so the surface travels with its row. */}
-      <SegmentIndicator box={box} animated={animated} slot="sidebar-indicator" className="rounded-control bg-sidebar-accent shadow-none" />
+      <SegmentIndicator box={box} animated={animated} slot="sidebar-indicator" className={cn("rounded-control bg-sidebar-accent shadow-sidebar-accent", markerClass)} />
       {children}
     </nav>
   );
@@ -290,7 +313,7 @@ export function SidebarFooter({ className, ...props }: HTMLAttributes<HTMLDivEle
 }
 
 export interface SidebarGroupProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
-  /** Small group heading; becomes a hairline in the rail (still named for screen readers). */
+  /** Small group heading; a hairline in the rail. */
   label?: ReactNode;
 }
 
@@ -310,7 +333,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
         <>
           <h2
             id={labelId}
-            className="relative z-raised px-2 text-2xs font-semibold tracking-wide text-foreground-tertiary uppercase group-data-rail/sidebar:sr-only"
+            className="m-0 relative z-raised truncate px-2 label-case text-2xs font-semibold text-foreground-tertiary group-data-rail/sidebar:sr-only"
           >
             {label}
           </h2>
@@ -334,9 +357,9 @@ const itemClass = (isActive: boolean | undefined) =>
   cn(
     "group/item relative z-raised flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-body font-medium pointer-coarse:min-h-(--size-step-11)",
     "outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring",
-    "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
+    "group-data-[item-size=lg]/sidebar:h-row group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
-      ? "bg-sidebar-accent text-sidebar-accent-foreground group-data-pill/sidebar-nav:bg-transparent"
+      ? cn("bg-sidebar-accent text-sidebar-accent-foreground shadow-sidebar-accent group-data-pill/sidebar-nav:bg-transparent group-data-pill/sidebar-nav:shadow-none group-data-pill/sidebar-nav:before:hidden", markerClass)
       : "text-sidebar-foreground hover:bg-background-hover hover:text-foreground aria-disabled:hover:bg-transparent aria-disabled:hover:text-sidebar-foreground",
   );
 
@@ -346,13 +369,14 @@ function ItemContent({
   badge,
   badgeLabel,
   isActive,
-  trailing, trailingLabel, count, wrapLabel,
+  trailing, trailingLabel, count, countTone = "attention", wrapLabel,
 }: {
   icon?: ReactNode;
   label: ReactNode;
   badge?: ReactNode;
   badgeLabel?: string;
   count?: number;
+  countTone?: SidebarItemProps["countTone"];
   isActive?: boolean;
   trailing?: ReactNode;
   trailingLabel?: string;
@@ -360,6 +384,7 @@ function ItemContent({
   wrapLabel?: boolean;
 }) {
   const { isRail } = useSidebar();
+  const isTotal = countTone === "quiet";
   return (
     <>
       {icon ? (
@@ -367,20 +392,23 @@ function ItemContent({
           aria-hidden
           className={cn(
             "flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)",
-            isActive ? "text-foreground" : "text-foreground-tertiary group-hover/item:text-foreground",
+            // A section header is not the current item itself, so its icon keeps the text color.
+            isActive ? (wrapLabel ? "text-sidebar-accent-foreground" : "text-sidebar-accent-icon") : "text-foreground-tertiary group-hover/item:text-foreground",
           )}
         >
           {icon}
         </span>
       ) : null}
       <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "break-words" : "truncate")}>{label}</span>
-      {count != null ? <CountChip count={count} tone="attention" overlay={isRail} /> : null}
+      {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal && !isActive ? "quiet" : "attention"} overlay={isRail} announce={isTotal}
+        // The fill of the current item is see-through: its ring lies on an opaque one, or the icon would show through.
+        className={isRail ? (isActive ? "ring-0 [box-shadow:0_0_0_2px_var(--sidebar-accent),0_0_0_2px_var(--sidebar)]" : "ring-sidebar") : undefined} /> : null}
       {badge != null ? (
         <span
           className={cn(
             "shrink-0 group-data-rail/sidebar:hidden",
             typeof badge === "string" || typeof badge === "number"
-              ? "text-xs text-foreground-tertiary tabular-nums"
+              ? "max-w-1/2 truncate text-xs text-foreground-tertiary tabular-nums"
               : undefined,
           )}
         >
@@ -403,7 +431,7 @@ export interface SidebarItemProps {
   href?: string;
   /** Action instead of navigation. */
   onPress?: () => void;
-  /** Current item: tinted row, `aria-current="page"` unless `aria-current` says otherwise. */
+  /** Current item; also sets `aria-current`. */
   isActive?: boolean;
   /**
    * What the current row stands for: `page` (default) for a destination, `true` for a view, mailbox or filter
@@ -414,21 +442,23 @@ export interface SidebarItemProps {
   badge?: ReactNode;
   /** Accessible text for an icon-only badge, such as "Pinned". */
   badgeLabel?: string;
-  /** Non-interactive trailing visual. Give it a label when it conveys information. */
+  /** Trailing visual, not a control. */
   trailing?: ReactNode;
-  /** Text for the trailing control in the sidebar item; customize it for the surrounding action. */
+  /** Accessible name of `trailing`. */
   trailingLabel?: string;
-  /** Disable navigation or the action while retaining its reason. */
+  /** Not available now. */
   isDisabled?: boolean;
-  /** Explain why the sidebar item cannot be used; provide it when disabling an available-looking action. */
+  /** With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip. */
   disabledReason?: string;
-  /** Needs-attention count; inline when expanded and positioned on the item corner in a rail. */
+  /** What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as "8 ready". */
   count?: number;
-  /** Plain-text label for the rail tooltip when `children` isn't a string. */
+  /** `quiet` is a plain total: text, solid on the current row, not in the rail. */
+  countTone?: "attention" | "quiet";
+  /** Rail tooltip when `children` isn't text. */
   tooltip?: string;
   /**
-   * Render your own link (e.g. Next's `<Link>` for prefetching) with item
-   * styles: `<SidebarItem asChild icon={…}><Link href="/x">Projects</Link></SidebarItem>`.
+   * Style your own router link as the item:
+   * `<SidebarItem asChild icon={…}><Link href="/x">Projects</Link></SidebarItem>`.
    */
   asChild?: boolean;
   className?: string;
@@ -437,16 +467,22 @@ export interface SidebarItemProps {
 /**
  * One navigation row: icon + label, 32px, tinted when active. In the rail it
  * shows the icon only, with the label as a right-hand tooltip and still in
- * the accessible name. Navigating closes a peeking sidebar.
+ * the accessible name. Navigating closes a peeking sidebar and the mobile sheet.
+ *
+ * Also works as the button of a `PopoverTrigger` or `MenuTrigger`: it opens that and the sidebar stays.
  */
-export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
+export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, countTone, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
   const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
   const child = asChild && isValidElement<{ "aria-current"?: unknown; children?: ReactNode }>(children) ? children : null;
   const current = [ariaCurrent, child?.props["aria-current"]]
     .map((value) => (value === true ? "true" : value))
     .find((value): value is "page" | "true" => value === "page" || value === "true");
   const active = isActive ?? current !== undefined;
-  const closeAfterPress = () => {
+  // Set by the trigger around this row. The ref is the element it anchors to, so a trigger further out does not count.
+  const popup = useSlottedContext(PopoverContext);
+  const isTrigger = !href && !asChild && (popup?.trigger === "DialogTrigger" || popup?.trigger === "MenuTrigger");
+  const closeAfterPress = (event?: PressEvent) => {
+    if (isTrigger && popup?.triggerRef?.current === event?.target) return;
     setPeeking(false);
     if (isMobile) setMobileOpen(false);
   };
@@ -461,7 +497,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
 
   if (isDisabled && disabledReason) {
     const label = child?.props.children ?? children;
-    return <Button {...shared} variant="ghost" size="sm" disabled disabledReason={disabledReason} className={cn(itemClass(active), "cursor-not-allowed text-foreground-tertiary", className)}><ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} /></Button>;
+    return <Button {...shared} variant="ghost" size="sm" disabled disabledReason={disabledReason} className={cn(itemClass(active), "cursor-not-allowed text-foreground-tertiary", className)}><ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} /></Button>;
   }
 
   let trigger: ReactElement;
@@ -480,13 +516,13 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
             element.props.onClick?.(event);
             closeAfterPress();
           },
-          children: <ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} />,
+          children: <ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} />,
         } as Record<string, unknown>) as ComponentProps<typeof Focusable>["children"];
     trigger = <Focusable>{linkElement}</Focusable>;
     return withRailTooltip(trigger, tooltip ?? (typeof label === "string" ? label : undefined), isRail, isDisabled ? disabledReason : undefined);
   }
 
-  const content = <ItemContent icon={icon} label={children} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} />;
+  const content = <ItemContent icon={icon} label={children} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} />;
   trigger = href ? (
     <AriaLink {...shared} href={href} isDisabled={isDisabled} onPress={closeAfterPress} className={cn(itemClass(active), isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}>
       {content}
@@ -495,11 +531,13 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
     <AriaButton
       {...shared}
       isDisabled={isDisabled}
-      onPress={() => {
+      // React Aria sets this itself for a menu, and only for a menu.
+      aria-haspopup={popup?.trigger === "DialogTrigger" ? "dialog" : undefined}
+      onPress={(event) => {
         onPress?.();
-        closeAfterPress();
+        closeAfterPress(event);
       }}
-      className={cn(itemClass(active), isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}
+      className={cn(itemClass(active), isTrigger && !active && "pressed:bg-background-active pressed:text-foreground", isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}
     >
       {content}
     </AriaButton>
@@ -517,19 +555,19 @@ function withRailTooltip(trigger: ReactElement, label: string | undefined, isRai
 }
 
 export interface SidebarSectionProps {
-  /** Icon shown by sidebar section; choose it when the item needs a recognizable visual cue. */
+  /** Leading icon; the only visible part in the rail. */
   icon?: ReactNode;
-  /** Accessible name for the sidebar section; provide it when the control needs a clear label. */
+  /** Visible name of the section; its accessible name in the rail. */
   label: string;
-  /** Highlights the header (e.g. the current page is inside the section). */
+  /** The current page is inside the section. */
   isActive?: boolean;
   /** Controlled expanded state. */
   expanded?: boolean;
-  /** Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes. */
+  /** Starts expanded, when uncontrolled. */
   defaultExpanded?: boolean;
-  /** Receive expanded changes from the sidebar section; use it to synchronize controlled state. */
+  /** Called when the section expands or collapses. */
   onExpandedChange?: (expanded: boolean) => void;
-  /** Nested items (28px rows, 14px icons), shown indented under the header when expanded. */
+  /** Nested items, shown when expanded. */
   children: ReactNode;
   className?: string;
 }
@@ -606,7 +644,8 @@ export function SidebarSection({
         aria-expanded={expanded}
         aria-controls={panelId}
         onPress={() => setExpanded(!expanded)}
-        className={cn(itemClass(false), isActive && "text-foreground")}
+        // Its label wraps, so the header grows with it.
+        className={cn(itemClass(false), "h-auto min-h-control py-1 group-data-[item-size=lg]/sidebar:h-auto group-data-[item-size=lg]/sidebar:min-h-row", isActive && "text-foreground")}
       >
         <ItemContent
           icon={icon}
@@ -670,7 +709,7 @@ export function SidebarToggle({ className }: { className?: string }) {
 
 /** Opens the sidebar's mobile sheet from an app header below the md breakpoint. */
 export function SidebarTrigger({ className, label: labelMessageOverride }: { className?: string;
-  /** Accessible name for the sidebar trigger; provide it when the control needs a clear label. */
+  /** Accessible name of the button. @default "Open navigation" */
   label?: string }) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Open navigation") : labelMessageOverride;
@@ -683,7 +722,7 @@ export function SidebarTrigger({ className, label: labelMessageOverride }: { cla
 }
 
 export interface SidebarAccountProps {
-  /** The signed-in person: initials, the visible name and the tooltip in the rail. */
+  /** The signed-in person. */
   name: string;
   /** Optional second line under the name (company, role, email). */
   description?: ReactNode;
@@ -691,9 +730,9 @@ export interface SidebarAccountProps {
   avatarSrc?: string | null;
   /** The `Menu` the row opens, above it (`placement="top start"` by default). */
   menu: ReactElement;
-  /** Accessible name of the row, such as "Account menu for Ada". Defaults to the name. */
+  /** Such as "Account menu for Ada". Defaults to the name. */
   "aria-label"?: string;
-  /** Something the menu started is on its way (sign-out): the row shows a spinner and is busy. */
+  /** A menu action such as sign-out is running: shows a spinner. */
   isPending?: boolean;
   className?: string;
 }
@@ -704,8 +743,7 @@ export interface SidebarAccountProps {
  * rail it is the avatar alone, with the name in a tooltip. Put it last in `SidebarFooter`.
  *
  * Use it for the signed-in person's menu (switch account, language, sign out). Not for
- * navigation: that is `SidebarItem`. Not a `SidebarItem` itself, because an item closes the
- * mobile sheet on press, and that would close the menu it opens.
+ * navigation: that is `SidebarItem`.
  */
 export function SidebarAccount({ name, description, avatarSrc, menu, "aria-label": ariaLabel, isPending = false, className }: SidebarAccountProps) {
   const { isRail } = useSidebar();

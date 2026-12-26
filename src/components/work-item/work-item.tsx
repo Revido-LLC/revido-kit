@@ -93,7 +93,7 @@ export interface WorkItem {
 
 export interface WorkItemRowProps<T extends WorkItem = WorkItem> extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   ref?: Ref<HTMLDivElement>;
-  /** Work item rendered by work item row; provide it when the row represents a particular task. */
+  /** The work item to show. */
   item: T;
   /** Omit for a read-only summary without record-button semantics. */
   onOpen?: (item: T) => void;
@@ -105,7 +105,7 @@ export interface WorkItemRowProps<T extends WorkItem = WorkItem> extends Omit<HT
   leading?: ReactNode | OptionLeading;
   /** Quiet progress, story points, avatars and read-only status. */
   metadata?: ReactNode;
-  /** Reviewer content shown by work item row; provide it when the work item has an assigned reviewer. */
+  /** The assigned reviewer, such as an avatar. */
   reviewer?: ReactNode;
   /** Quick controls. Use icon PropertySelect controls and actionsAlwaysVisible in compact rows. */
   actions?: ReactNode;
@@ -254,7 +254,7 @@ export function WorkItemRow<T extends WorkItem>({ item, onOpen, onNameChange, id
         </div>}
         {children}
       </div>
-      {error && <p role="alert" className="px-1 py-1 text-xs text-destructive">{error}</p>}
+      {error && <p role="alert" className="m-0 px-1 py-1 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

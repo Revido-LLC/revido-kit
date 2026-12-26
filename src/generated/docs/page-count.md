@@ -25,8 +25,8 @@ A list page's item count after its title — the same badge on every page.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `count` (required) | `number` |  | Numeric total shown by page count; provide it when users need the size of the associated set. |
-| `title` (required) | `string` |  | Visible title of the page count; provide it when the item needs a named heading. |
+| `count` (required) | `number` |  | The number to show. |
+| `title` (required) | `string` |  | What is counted, for the accessible name: "12 projects". |
 
 See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
@@ -69,11 +69,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "count": {
       "type": "number",
-      "description": "Numeric total shown by page count; provide it when users need the size of the associated set."
+      "description": "The number to show."
     },
     "title": {
       "type": "string",
-      "description": "Visible title of the page count; provide it when the item needs a named heading."
+      "description": "What is counted, for the accessible name: \"12 projects\"."
     }
   },
   "additionalProperties": false,

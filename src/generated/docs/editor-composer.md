@@ -35,37 +35,38 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-label` (required) | `string` |  | Accessible name for the editor; provide it when the control needs a clear label. |
+| `aria-label` (required) | `string` |  | Accessible name of the editor. |
 | `agent` | `EditorAgentConfig` |  | Opt into the mounted agent bridge for this app-authorized record field. |
 | `attachAction` | `{ onFiles: (files: File[]) => void; accept?: string; multiple?: boolean; label?: string; isDisabled?: boolean; }` |  | Shows a Plus button in the footer that opens a file picker; `accept` is passed to the input. |
 | `attachments` | `{ items: readonly AttachmentItem[]; onRemove?: ((id: string) => void); onRetry?: ((id: string) => void); }` |  | Files attached to the draft, shown above the editor. Removing one calls `onRemove`. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges and selection callbacks; provide them when the document supports anchored discussion. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges, with callbacks for selected text and a pressed range. |
 | `containerRef` | `Ref<HTMLDivElement>` |  | Ref to the composer shell element. `ref` itself reaches the editor handle. |
-| `defaultMarkdown` | `string` |  | Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied. |
+| `defaultMarkdown` | `string` |  | Starting text as Markdown, when uncontrolled. |
 | `dropLabel` | `string` | `"Drop files to attach"` | Polite drag overlay. Pass a translation for non-English UIs. |
-| `elevation` | `"flat" \| "raised"` | `"flat"` | `raised` deepens the resting shadow for a full-page composer. |
-| `extraSlashCommands` | `SlashCommand[]` |  | Additional app-specific slash commands; provide them to extend the editor command menu. |
+| `elevation` | `"flat" \| "raised"` | `"flat"` | `raised` floats below a thread or on a page: soft ring, wide shadow, rounder corners and reading-size text. |
+| `extraSlashCommands` | `SlashCommand[]` |  | The app's own slash commands, added to the Kit's. |
 | `footer` | `{ left?: ReactNode; right?: ReactNode; }` |  | Toolbar slots for model choice and context usage. |
 | `hasDraft` | `boolean` | `false` | Keep the compact editor expanded for a draft outside the document. |
+| `header` | `ReactNode` |  | Above the text: a status line, then up to three rows such as recipients. They wrap, and scroll when they grow too tall. |
 | `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
 | `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
-| `maxHeight` | `number` | `480` | Maximum expanded editor height in CSS pixels. |
+| `maxHeight` | `number \| string` | `480 pixels, and at most 40% of the window's height` | Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `"36dvh"`. |
 | `menuAnchorRef` | `RefObject<HTMLElement>` |  | Composer shell used as the top edge when a suggestion menu opens above it. |
-| `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable. |
+| `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Side on which menus open. |
 | `minHeight` | `number` | `64` | Minimum expanded editor height in CSS pixels. |
-| `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  | Receive both RichDoc JSON and Markdown after edits; use it to persist editor content. |
+| `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  | Called after each edit with the document as JSON and as Markdown; save it here. |
 | `onOpenAttachment` | `((item: AttachmentItem) => void)` |  | Open a draft file in an application-owned preview. |
 | `onPaste` | `((event: ClipboardEvent) => boolean \| void)` |  | Return true or preventDefault to handle paste; otherwise the profile policy runs. |
 | `onSubmit` | `((event: KeyboardEvent) => void)` |  | Keyboard submission receives the original key event, including shiftKey. |
-| `onUploadImage` | `MediaUploader` |  | Upload inserted images and return their URL; provide it when image insertion is enabled. |
-| `onUploadVideo` | `MediaUploader` |  | Upload inserted videos and return their URL; provide it when video insertion is enabled. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected editor input. |
+| `onUploadImage` | `MediaUploader` |  | Uploads an inserted image and returns its URL. |
+| `onUploadVideo` | `MediaUploader` |  | Uploads an inserted video and returns its URL. |
+| `placeholder` | `string` |  | Hint shown while the editor is empty. |
 | `profile` | `EditorProfileInput` |  | Built-in channel or custom allowlists. Omit for the complete editor vocabulary. |
-| `readOnly` | `boolean` |  | Prevent editing the editor while keeping its content visible; use it for view-only contexts. |
+| `readOnly` | `boolean` |  | The content can be read, not edited. |
 | `resizeLabel` | `string` | `"Resize composer"` | Resize handle name. Pass a translation for non-English UIs. |
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Overrides the provider's display resolver without changing saved media identities. |
-| `sendAction` | `{ onPress: () => void; isDisabled?: boolean; loading?: boolean; label?: string; describedBy?: string; }` |  | Send action. The button also calls `onSubmit` when this is omitted. |
+| `sendAction` | `{ onPress: () => void; isDisabled?: boolean; loading?: boolean; label?: string; showLabel?: boolean; describedBy?: string; }` |  | Send action. The button also calls `onSubmit` when this is omitted. |
 | `sendLabel` | `string` | `"Send comment"` | Accessible send name. Pass a translation for non-English UIs. |
 | `size` | `"default" \| "compact"` | `"default"` | Compact uses smaller padding and a 28px send button. |
 | `slashCommands` | `boolean` | `true` | Keep the built-in formatting / menu in editors that use it. |
@@ -79,8 +80,8 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 | `textboxClassName` | `string` |  | Applied to the contenteditable textbox; className continues to style the surface. |
 | `toolbar` | `boolean` |  | Show a fixed, keyboard-accessible formatting toolbar. Default false. |
 | `triggerMenus` | `Record<string, ReferenceTriggerMenu>` |  | Menu copy and optional type filters, keyed by trigger character. |
-| `value` | `RichDoc` |  | Controlled RichDoc content; provide it when the application owns document state. |
-| `variant` | `"inline" \| "document" \| "composer"` |  | Visual treatment for the editor; choose the variant that matches its context and emphasis. |
+| `value` | `RichDoc` |  | The document, when the app controls it. |
+| `variant` | `"inline" \| "document" \| "composer"` |  | Surface: bare, document or composer. |
 
 ## Examples
 
@@ -155,12 +156,18 @@ export default function ProjectComment() {
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/editor`
 
+- Slots: `header`
+
 ### Props schema
 
 ```json
 {
   "type": "object",
   "properties": {
+    "header": {
+      "x-kit": "node",
+      "description": "Above the text: a status line, then up to three rows such as recipients. They wrap, and scroll when they grow too tall."
+    },
     "footer": {
       "type": "object",
       "properties": {
@@ -185,6 +192,9 @@ export default function ProjectComment() {
         },
         "label": {
           "type": "string"
+        },
+        "showLabel": {
+          "type": "boolean"
         },
         "describedBy": {
           "type": "string"
@@ -311,7 +321,7 @@ export default function ProjectComment() {
         "flat",
         "raised"
       ],
-      "description": "`raised` deepens the resting shadow for a full-page composer.",
+      "description": "`raised` floats below a thread or on a page: soft ring, wide shadow, rounder corners and reading-size text.",
       "default": "flat"
     },
     "hasDraft": {
@@ -329,8 +339,15 @@ export default function ProjectComment() {
       "default": 64
     },
     "maxHeight": {
-      "type": "number",
-      "description": "Maximum expanded editor height in CSS pixels.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`.",
       "default": 480
     },
     "sendLabel": {
@@ -383,7 +400,7 @@ export default function ProjectComment() {
     },
     "defaultMarkdown": {
       "type": "string",
-      "description": "Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied."
+      "description": "Starting text as Markdown, when uncontrolled."
     },
     "variant": {
       "type": "string",
@@ -392,15 +409,15 @@ export default function ProjectComment() {
         "document",
         "composer"
       ],
-      "description": "Visual treatment for the editor; choose the variant that matches its context and emphasis."
+      "description": "Surface: bare, document or composer."
     },
     "readOnly": {
       "type": "boolean",
-      "description": "Prevent editing the editor while keeping its content visible; use it for view-only contexts."
+      "description": "The content can be read, not edited."
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected editor input."
+      "description": "Hint shown while the editor is empty."
     },
     "templateHeadings": {
       "anyOf": [
@@ -465,7 +482,7 @@ export default function ProjectComment() {
             "$ref": "#/definitions/shared3"
           },
           "canOpen": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Override the menu's opening rule for this source."
           },
           "renderItem": {
@@ -475,7 +492,7 @@ export default function ProjectComment() {
             "$ref": "#/definitions/shared3"
           },
           "renderPreview": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
@@ -576,7 +593,7 @@ export default function ProjectComment() {
         "top",
         "bottom"
       ],
-      "description": "Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable."
+      "description": "Side on which menus open."
     },
     "menuAnchorRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
@@ -618,10 +635,10 @@ export default function ProjectComment() {
         "anchors"
       ],
       "additionalProperties": false,
-      "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
+      "description": "Comment ranges, with callbacks for selected text and a pressed range."
     },
     "resolveMediaSrc": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Overrides the provider's display resolver without changing saved media identities."
     },
     "extraSlashCommands": {
@@ -672,7 +689,7 @@ export default function ProjectComment() {
         ],
         "additionalProperties": false
       },
-      "description": "Additional app-specific slash commands; provide them to extend the editor command menu."
+      "description": "The app's own slash commands, added to the Kit's."
     },
     "submitShortcut": {
       "type": "string",
@@ -824,7 +841,7 @@ export default function ProjectComment() {
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -879,7 +896,7 @@ export default function ProjectComment() {
       }
     },
     "shared3": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function or render prop; needs app code."
     },
     "shared4": {
       "type": "object",
@@ -1674,42 +1691,42 @@ export default function ProjectComment() {
 
 ## Unsupported props
 
-- `sendAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `stopAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachments.onRemove` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachments.onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenAttachment` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachAction.onFiles` — Event handlers are not settable props; use component events/actions with an app binding.
+- `sendAction.onPress` — Event handler; use component events/actions with an app binding.
+- `stopAction.onPress` — Event handler; use component events/actions with an app binding.
+- `attachments.onRemove` — Event handler; use component events/actions with an app binding.
+- `attachments.onRetry` — Event handler; use component events/actions with an app binding.
+- `onOpenAttachment` — Event handler; use component events/actions with an app binding.
+- `attachAction.onFiles` — Event handler; use component events/actions with an app binding.
 - `containerRef` — React refs point to mounted objects; wire them in the app.
 - `onChange.payload.json.content[].attrs.*` — unknown has no JSON value contract.
 - `onChange.payload.json.content[].content` — Recursive type requires a bounded app schema.
 - `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
-- `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `sources[].search` — Function or render prop; needs app code.
+- `sources[].canOpen` — Function or render prop; needs app code.
+- `sources[].renderItem` — Function or render prop; needs app code.
+- `sources[].renderChip` — Function or render prop; needs app code.
+- `sources[].renderPreview` — Function or render prop; needs app code.
+- `sources[].href` — Function or render prop; needs app code.
+- `sources[].toMarkdown` — Function or render prop; needs app code.
+- `triggerMenus.*.emptyAction.onAction` — Event handler; use component events/actions with an app binding.
 - `menuAnchorRef` — React refs point to mounted objects; wire them in the app.
-- `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
-- `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
+- `commentAnchors.onCommentSelection` — Event handler; use component events/actions with an app binding.
+- `commentAnchors.onAnchorClick` — Event handler; use component events/actions with an app binding.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.
-- `onUploadImage.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage.ctx.onProgress` — Event handler; use component events/actions with an app binding.
 - `onUploadImage.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
-- `onUploadImage` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage` — Event handler; use component events/actions with an app binding.
 - `onUploadVideo.file` — File is a runtime object, not a JSON object.
-- `onUploadVideo.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadVideo.ctx.onProgress` — Event handler; use component events/actions with an app binding.
 - `onUploadVideo.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
-- `onUploadVideo` — Event handlers are not settable props; use component events/actions with an app binding.
-- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
-- `extraSlashCommands[].run` — Function/render prop requires application code; it is not a literal or binding.
+- `onUploadVideo` — Event handler; use component events/actions with an app binding.
+- `resolveMediaSrc` — Function or render prop; needs app code.
+- `extraSlashCommands[].run` — Function or render prop; needs app code.
 - `onSubmit.payload` — KeyboardEvent contains browser objects; bind the event in the app.
-- `onSubmit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onSubmit` — Event handler; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `onPaste.payload` — ClipboardEvent contains browser objects; bind the event in the app.
-- `onPaste` — Event handlers are not settable props; use component events/actions with an app binding.
-- `agent.onComment` — Event handlers are not settable props; use component events/actions with an app binding.
-- `agent.onProposalDecision` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPaste` — Event handler; use component events/actions with an app binding.
+- `agent.onComment` — Event handler; use component events/actions with an app binding.
+- `agent.onProposalDecision` — Event handler; use component events/actions with an app binding.

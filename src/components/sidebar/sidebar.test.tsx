@@ -3,6 +3,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { forwardRef, type AnchorHTMLAttributes } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
+import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { Popover, PopoverTrigger } from "../popover/popover";
 import { examples, meta } from "./sidebar.examples";
 import {
   Sidebar,
@@ -134,6 +136,15 @@ describe("Sidebar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
     expect(screen.getAllByTestId("desktop-probe")).toHaveLength(2);
     expect(within(screen.getByRole("dialog", { name: "Main" })).getByTestId("mobile-probe")).toHaveTextContent("true");
+  });
+
+  it("sets the item height for the whole sidebar, footer included", () => {
+    const { container, rerender } = render(<SidebarProvider><Sidebar><SidebarFooter><SidebarItem href="/home">Home</SidebarItem></SidebarFooter></Sidebar></SidebarProvider>);
+    const panel = container.querySelector("[data-slot=sidebar-panel]");
+    expect(panel).toHaveAttribute("data-item-size", "md");
+    rerender(<SidebarProvider><Sidebar itemSize="lg"><SidebarFooter><SidebarItem href="/home">Home</SidebarItem></SidebarFooter></Sidebar></SidebarProvider>);
+    expect(panel).toHaveAttribute("data-item-size", "lg");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("h-control", "group-data-[item-size=lg]/sidebar:h-row");
   });
 
   it("renders labelled groups and marks the current page", () => {
@@ -296,13 +307,13 @@ describe("SidebarContent sliding indicator", () => {
     const pill = indicator();
     expect(document.querySelectorAll('[data-slot="sidebar-indicator"]')).toHaveLength(1);
     expect(pill).toHaveAttribute("aria-hidden", "true");
-    expect(pill).toHaveClass("pointer-events-none", "absolute", "rounded-control", "bg-sidebar-accent", "shadow-none");
+    expect(pill).toHaveClass("pointer-events-none", "absolute", "rounded-control", "bg-sidebar-accent", "shadow-sidebar-accent");
     expect(pill?.style.width).toBe("204px");
     expect(pill?.style.height).toBe("32px");
     expect(pill?.style.transform).toBe("translate(8px, 28px)");
     expect(pill?.className).not.toContain("transition-");
     expect(document.querySelector('[data-slot="sidebar-content"]')).toHaveAttribute("data-pill");
-    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("relative", "z-raised", "group-data-pill/sidebar-nav:bg-transparent");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("relative", "z-raised", "shadow-sidebar-accent", "group-data-pill/sidebar-nav:bg-transparent", "group-data-pill/sidebar-nav:shadow-none");
     expect(screen.getByRole("link", { name: "Inbox" })).toHaveClass("hover:bg-background-hover");
     expect(screen.getByRole("link", { name: "Inbox" })).not.toHaveClass("transition-colors");
   });
@@ -387,6 +398,18 @@ describe("SidebarContent sliding indicator", () => {
     nav.scrollTop = 100;
     fireEvent.scroll(nav);
     expect(indicator()?.style.transform).toBe("translate(8px, 198px)");
+  });
+
+  it("draws the theme's marker once: on the moving surface, or on the current item until that is measured", () => {
+    const marker = "before:w-(--sidebar-marker)";
+    const { unmount } = render(<MotionShell />);
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass(marker);
+    expect(screen.getByRole("link", { name: "Inbox" })).not.toHaveClass(marker);
+    unmount();
+    setup();
+    render(<MotionShell />);
+    expect(indicator()).toHaveClass(marker);
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("group-data-pill/sidebar-nav:before:hidden");
   });
 
   it("keeps the static active surface when layout is unavailable", () => {
@@ -506,6 +529,43 @@ it("positions a count on the rail item without replacing its icon",()=>{
  const count=container.querySelector('[data-slot="count-chip"]');expect(count).toHaveTextContent("8");expect(count).toHaveClass("absolute");expect(screen.getByRole("button",{name:"Inbox, 8 ready"})).toHaveTextContent("Icon");
 });
 
+describe("SidebarItem counts and icon", () => {
+  const chip = (name: RegExp) => screen.getByRole("link", { name }).querySelector('[data-slot="count-chip"]');
+  const Counts = ({ collapsed = false }: { collapsed?: boolean }) => (
+    <SidebarProvider collapsed={collapsed}>
+      <Sidebar aria-label="Main">
+        <SidebarContent>
+          <SidebarItem href="/orders" icon={<svg />} count={12} countTone="quiet" isActive>Orders</SidebarItem>
+          <SidebarItem href="/drafts" icon={<svg />} count={4} countTone="quiet">Drafts</SidebarItem>
+          <SidebarItem href="/issues" icon={<svg />} count={3}>Issues</SidebarItem>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+
+  it("shows a total as quiet text and as a solid chip on the current row; a needs-attention count stays solid everywhere", () => {
+    render(<Counts />);
+    expect(chip(/Orders/)).toHaveAttribute("data-tone", "attention");
+    expect(chip(/Drafts/)).toHaveAttribute("data-tone", "quiet");
+    expect(chip(/Issues/)).toHaveAttribute("data-tone", "attention");
+    // A total says something the label does not, so it is read with it.
+    expect(screen.getByRole("link", { name: /^Drafts ?4$/ })).toBeInTheDocument();
+  });
+
+  it("leaves totals out of the rail, where only a needs-attention count marks an icon", () => {
+    render(<Counts collapsed />);
+    expect(chip(/Orders/)).toBeNull();
+    expect(chip(/Drafts/)).toBeNull();
+    expect(chip(/Issues/)).toHaveClass("absolute");
+  });
+
+  it("gives the icon of the current row its own color, and a section header's icon the color of its text", () => {
+    render(<MotionShell active="Users" />);
+    expect(screen.getByRole("link", { name: "Users" }).querySelector("svg")!.parentElement).toHaveClass("text-sidebar-accent-icon");
+    expect(screen.getByRole("button", { name: "Admin" }).querySelector("svg")!.parentElement).toHaveClass("text-sidebar-accent-foreground");
+  });
+});
+
 describe("SidebarSection header label", () => {
   // A long section name must wrap onto a second line instead of ending in an ellipsis; item labels keep truncating.
   it("wraps a long section label rather than truncating it", () => {
@@ -526,5 +586,86 @@ describe("SidebarSection header label", () => {
     const label = within(header).getByText("Give feedback and status");
     expect(label).toHaveClass("break-words");
     expect(label).not.toHaveClass("truncate");
+  });
+});
+
+describe("SidebarItem as a trigger", () => {
+  const nav = (
+    <Sidebar aria-label="Main">
+      <SidebarContent>
+        <SidebarSection icon={<svg />} label="Setup"><SidebarItem href="/team">Team</SidebarItem></SidebarSection>
+      </SidebarContent>
+      <SidebarFooter>
+        <PopoverTrigger>
+          <SidebarItem icon={<svg />} count={3} badgeLabel="3 unread">Notifications</SidebarItem>
+          <Popover aria-label="Notifications"><button>Mark all read</button></Popover>
+        </PopoverTrigger>
+        <MenuTrigger>
+          <SidebarItem icon={<svg />}>Help</SidebarItem>
+          <Menu><MenuItem id="keys">Shortcuts</MenuItem></Menu>
+        </MenuTrigger>
+      </SidebarFooter>
+    </Sidebar>
+  );
+  const row = (name: RegExp) => screen.getByRole("button", { name });
+  const escape = async () => {
+    if (screen.queryByRole("dialog")) await waitFor(() => expect(screen.getByRole("dialog")).toContainElement(document.activeElement as HTMLElement));
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" }); fireEvent.keyUp(document.activeElement!, { key: "Escape" });
+  };
+
+  it.each([false, true])("opens its popover, says so and gets the focus back (rail: %s)", async (collapsed) => {
+    render(<KitProvider><SidebarProvider defaultCollapsed={collapsed}>{nav}</SidebarProvider></KitProvider>);
+    const trigger = row(/^Notifications/);
+    expect(trigger).toHaveAccessibleName(/^Notifications ?3 unread$/);
+    expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(within(trigger).getByText("3")).toHaveAttribute("data-slot", "count-chip");
+    act(() => trigger.focus());
+    fireEvent.click(trigger);
+    expect(await screen.findByRole("dialog", { name: "Notifications" })).toBeInTheDocument();
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await escape();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("opens a menu", async () => {
+    render(<KitProvider><SidebarProvider>{nav}</SidebarProvider></KitProvider>);
+    expect(row(/^Help/)).toHaveAttribute("aria-haspopup", "true");
+    fireEvent.click(row(/^Help/));
+    expect(await screen.findByRole("menuitem", { name: "Shortcuts" })).toBeInTheDocument();
+  });
+
+  it("leaves the mobile sheet open", async () => {
+    render(<KitProvider><SidebarProvider defaultMobileOpen>{nav}</SidebarProvider></KitProvider>);
+    fireEvent.click(within(screen.getByRole("dialog", { name: "Main" })).getByRole("button", { name: /^Notifications/ }));
+    expect(await screen.findByRole("button", { name: "Mark all read" })).toBeInTheDocument();
+    expect(document.querySelector("[data-mobile]")).toBeInTheDocument();
+  });
+
+  it("holds a peeking sidebar open until the popover is closed", async () => {
+    render(<KitProvider><SidebarProvider defaultCollapsed>{nav}</SidebarProvider></KitProvider>);
+    fireEvent.click(row(/^Setup/));
+    expect(sidebar()).toHaveAttribute("data-peeking");
+    act(() => row(/^Notifications/).focus());
+    fireEvent.click(row(/^Notifications/));
+    await screen.findByRole("dialog", { name: "Notifications" });
+    fireEvent.pointerDown(document.body);
+    expect(sidebar()).toHaveAttribute("data-peeking");
+    await escape();
+    await waitFor(() => expect(row(/^Notifications/)).toHaveFocus());
+    expect(sidebar()).toHaveAttribute("data-peeking");
+    await escape();
+    expect(sidebar()).not.toHaveAttribute("data-peeking");
+  });
+
+  it("still closes the sheet for a row that is no trigger", () => {
+    const onPress = vi.fn();
+    render(<KitProvider><SidebarProvider defaultMobileOpen><Sidebar aria-label="Main"><SidebarItem onPress={onPress}>Refresh</SidebarItem></Sidebar></SidebarProvider></KitProvider>);
+    const item = within(screen.getByRole("dialog", { name: "Main" })).getByRole("button", { name: "Refresh" });
+    expect(item).not.toHaveAttribute("aria-haspopup");
+    fireEvent.click(item);
+    expect(onPress).toHaveBeenCalledOnce();
+    expect(document.querySelector("[data-mobile]")).not.toBeInTheDocument();
   });
 });

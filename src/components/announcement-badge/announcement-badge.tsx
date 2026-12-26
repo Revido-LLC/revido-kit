@@ -3,23 +3,15 @@
 import { ChevronRight } from "lucide-react";
 import type { HTMLAttributes, ReactElement, Ref } from "react";
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components";
+import { chipFrame, chipSurface, chipText, chipTone, labelFrame, labelSize } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
 import { isSafeHref } from "../../lib/safe-href";
-import { interactiveChip, interactiveMotion } from "../../lib/surface-styles";
+import { disabledState, focusRing, interactiveMotion } from "../../lib/surface-styles";
 import { Badge, type BadgeStatusTone } from "../badge/badge";
 import { Icon } from "../icon/icon";
 import type { IconName } from "../icon/icon-registry";
 
 export type AnnouncementBadgeVariant = "surface" | "soft";
-
-const SOFT_SURFACE: Record<BadgeStatusTone, string> = {
-  neutral: "bg-badge-neutral text-foreground-secondary",
-  primary: "bg-badge-primary text-primary-text",
-  success: "bg-badge-success text-success",
-  warning: "bg-badge-warning text-warning",
-  danger: "bg-badge-danger text-destructive",
-  info: "bg-badge-info text-info",
-};
 
 const SOFT_LINK_HOVER: Record<BadgeStatusTone, string> = {
   neutral: "hover:bg-background-active",
@@ -65,12 +57,13 @@ export function AnnouncementBadge({
   const safeHref = isSafeHref(href) ? href : undefined;
 
   const classes = cn(
-    "inline-flex min-w-0 max-w-full items-center rounded-badge border py-1 ps-1 pe-2.5 text-xs font-medium",
-    safeHref ? interactiveChip : interactiveMotion,
-    "gap-2 rounded-badge",
+    chipFrame,
+    "min-w-0 gap-2 rounded-badge py-0.75 ps-0.75 pe-2.5 text-xs",
+    interactiveMotion,
+    safeHref && [focusRing, disabledState],
     variant === "surface"
-      ? "border-border bg-background-raised text-foreground"
-      : cn("border-transparent", SOFT_SURFACE[tone], safeHref && SOFT_LINK_HOVER[tone]),
+      ? [chipSurface.ring, safeHref && "hover:bg-secondary"]
+      : ["border-transparent", chipTone[tone].tint, safeHref && SOFT_LINK_HOVER[tone]],
     className,
   );
 
@@ -88,13 +81,13 @@ export function AnnouncementBadge({
       ) : (
         <span
           data-slot="announcement-badge-lead"
-          className="inline-flex h-(--size-step-5) shrink-0 items-center gap-1 rounded-badge bg-background-raised px-2 text-2xs font-medium text-foreground"
+          className={cn(labelFrame, labelSize.sm, "gap-1 border-transparent bg-background-raised text-foreground")}
         >
           {leadIcon}
           {lead}
         </span>
       )}
-      <span data-slot="announcement-badge-title" className="min-w-0 truncate">
+      <span data-slot="announcement-badge-title" className={chipText}>
         {title}
       </span>
       {safeHref ? <Icon as={ChevronRight} size="xs" tone={variant === "surface" ? "tertiary" : undefined} className="shrink-0 rtl:rotate-180" /> : null}

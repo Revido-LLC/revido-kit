@@ -45,12 +45,12 @@ function Example(props: { modal?: boolean; side?: "left" | "right" | "bottom" })
 }
 
 describe("Sheet", () => {
-  it("shows a bottom grabber, uses 95vh by default, and lets a consumer veto swipe close", async () => {
+  it("shows a bottom grabber, uses 95dvh by default, and lets a consumer veto swipe close", async () => {
     const onRequestClose = vi.fn(() => false);
     const onOpenChange = vi.fn();
     render(<Motion><Sheet side="bottom" isOpen onOpenChange={onOpenChange} onRequestClose={onRequestClose} aria-label="Decision"><SheetBody>Decision body</SheetBody></Sheet></Motion>);
     const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
-    expect(panel.style.maxHeight).toBe("95vh");
+    expect(panel.style.maxHeight).toContain("95dvh");
     const grabber = document.querySelector('[data-slot="sheet-grabber"]')!;
     expect(grabber).toHaveClass("cursor-grab", "active:cursor-grabbing");
     expect(grabber.firstElementChild).toHaveClass("hover:bg-border-strong", "active:bg-foreground-tertiary", "transition-colors", "duration-(--duration-fast)");
@@ -65,12 +65,32 @@ describe("Sheet", () => {
     const onRequestClose = vi.fn(() => true);
     const onOpenChange = vi.fn();
     render(<Motion><Sheet side="bottom" isOpen onOpenChange={onOpenChange} onRequestClose={onRequestClose} maxHeight="70vh" aria-label="Decision">Body</Sheet></Motion>);
-    expect((document.querySelector('[data-slot="sheet-panel"]') as HTMLElement).style.maxHeight).toBe("70vh");
+    expect((document.querySelector('[data-slot="sheet-panel"]') as HTMLElement).style.maxHeight).toMatch(/^min\(70vh, /);
     const grabber = document.querySelector('[data-slot="sheet-grabber"]')!;
     fireEvent.pointerDown(grabber, { pointerId: 1, clientX: 100, clientY: 40 });
     fireEvent.pointerUp(grabber, { pointerId: 1, clientX: 100, clientY: 140 });
     expect(onRequestClose).toHaveBeenCalledOnce();
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("keeps the sheet when the finger stops short, goes back up or is taken over by the browser", () => {
+    const onRequestClose = vi.fn();
+    render(<Motion><Sheet side="bottom" isOpen onRequestClose={onRequestClose} aria-label="Decision">Body</Sheet></Motion>);
+    const grabber = document.querySelector('[data-slot="sheet-grabber"]')!;
+    const panel = document.querySelector<HTMLElement>('[data-slot="sheet-panel"]')!;
+    fireEvent.pointerDown(grabber, { pointerId: 1, clientY: 40 });
+    fireEvent.pointerMove(grabber, { pointerId: 1, clientY: 50 });
+    expect(panel.style.translate).toBe("0 10px");
+    // A second finger changes nothing.
+    fireEvent.pointerMove(grabber, { pointerId: 2, clientY: 400 });
+    expect(panel.style.translate).toBe("0 10px");
+    fireEvent.pointerUp(grabber, { pointerId: 1, clientY: 50 });
+    expect(panel.style.translate).toBe("");
+    fireEvent.pointerDown(grabber, { pointerId: 1, clientY: 40 });
+    fireEvent.pointerMove(grabber, { pointerId: 1, clientY: 300 });
+    fireEvent.pointerCancel(grabber, { pointerId: 1 });
+    expect(panel.style.translate).toBe("");
+    expect(onRequestClose).not.toHaveBeenCalled();
   });
 
   it("keeps its footer outside the scrolling body with safe area padding", () => {
@@ -79,7 +99,9 @@ describe("Sheet", () => {
     const footer = document.querySelector('[data-slot="sheet-footer"]')!;
     expect(body).toHaveClass("overflow-y-auto");
     expect(body.contains(footer)).toBe(false);
-    expect(footer).toHaveClass("shrink-0", "pb-[calc(0.75rem+env(safe-area-inset-bottom))]");
+    expect(footer).toHaveClass("shrink-0")
+    // The panel owns the room for the home bar, so a sheet without a footer has it too.
+    expect(document.querySelector('[data-slot="sheet-panel"]')).toHaveClass("pb-(--safe-bottom)");
   });
   it.each([["left", "border"], ["right", "border"], ["bottom", "border-t"]] as const)("uses the shared border and drawer layer on the %s side", (side, border) => {
     render(<Example side={side} />);
@@ -96,7 +118,7 @@ describe("Sheet", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
     // Inset on top, bottom and its own edge (token gap), at every size, rather than flush full-bleed.
-    expect(panel).toHaveClass("inset-y-(--drawer-inset)", `${side}-(--drawer-inset)`, "rounded-dialog", "border", "shadow-dialog");
+    expect(panel).toHaveClass("top-[max(var(--drawer-inset),var(--safe-top))]", `${side}-[max(var(--drawer-inset),var(--safe-${side}))]`, "rounded-dialog", "border", "shadow-dialog");
     expect(panel).not.toHaveClass("inset-y-0", "h-full");
     expect(panel.style.maxWidth).toContain("--drawer-inset");
   });
@@ -105,7 +127,7 @@ describe("Sheet", () => {
     render(<Example side="bottom" />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
-    expect(panel).toHaveClass("inset-x-0", "bottom-0", "rounded-t-dialog");
+    expect(panel).toHaveClass("inset-x-0", "bottom-(--keyboard)", "rounded-t-dialog");
   });
 
   it("opens as a modal dialog on the drawer layer with the token width", () => {

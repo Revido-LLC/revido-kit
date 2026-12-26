@@ -110,7 +110,7 @@ export function BarChart({
       {/* Keep the summary separate: role=img would hide focusable descendants. */}
       <div role="img" aria-label={`${name}. ${data.map(({ label, value }) => `${label}: ${format(value)}`).join("; ")}`} className="sr-only" />
       {maximum === 0 ? (
-        <p data-slot="bar-chart-empty" className="py-8 text-center text-body text-foreground-tertiary">{t("No data to display")}</p>
+        <p data-slot="bar-chart-empty" className="m-0 py-8 text-center text-body text-foreground-tertiary">{t("No data to display")}</p>
       ) : vertical ? (
         <div className="flex gap-2 pt-5">
           <div aria-hidden data-slot="bar-chart-axis" className={

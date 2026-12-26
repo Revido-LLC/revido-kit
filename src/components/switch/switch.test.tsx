@@ -32,7 +32,7 @@ describe("Switch", () => {
     const { container, rerender } = render(<Switch size="sm" onChange={onChange}>Billable</Switch>);
     expect(container.querySelector('[data-slot="switch-track"]')).toHaveClass("h-(--size-step-4)", "w-(--size-step-7)");
     expect(container.querySelector('[data-slot="switch-thumb"]')).toHaveClass("size-(--size-step-3)");
-    expect(container.querySelector('[data-slot="switch"]')).toHaveClass("h-control-height-sm", "text-xs");
+    expect(container.querySelector('[data-slot="switch"]')).toHaveClass("min-h-control-height-sm", "text-xs");
     fireEvent.click(screen.getByRole("switch", { name: "Billable" }));
     expect(onChange).toHaveBeenCalledWith(true);
     expect(container.querySelector('[data-slot="switch-thumb"]')).toHaveClass("translate-x-3");

@@ -31,14 +31,14 @@ navigation without editing and TextField for conventional forms.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  | Accessible name for the property link; provide it when the control needs a clear label. |
-| `onChange` (required) | `(value: string) => void` |  | Receive changes from the property link; use it to update controlled application state. |
+| `label` (required) | `string` |  | Accessible name of the field and its edit button. |
+| `onChange` (required) | `(value: string) => void` |  | Called with the text as the person types. |
 | `value` (required) | `string` |  | A URL or a short reference such as a branch name. |
-| `emptyLabel` | `string` |  | Text for the empty control in the property link; customize it for the surrounding action. |
-| `isDisabled` | `boolean` |  | Disable interaction with the property link; use it when the action is unavailable. |
-| `isRequired` | `boolean` |  | Controls whether the property link required is shown or enabled; set it when that state applies. |
+| `emptyLabel` | `string` | `"Add link"` | Button text without a link. |
+| `isDisabled` | `boolean` |  | Turns the field off. |
+| `isRequired` | `boolean` |  | Marks the field as required. |
 | `onBlur` | `(() => void)` |  | Existing auto-save consumers can commit on editor blur. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected property link input. |
+| `placeholder` | `string` |  | Hint shown while the field is empty. |
 | `size` | `ControlSize` | `"sm"` | Control size for the property link; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"ghost"` | Visual treatment for the property link; choose the variant that matches its context and emphasis. |
 
@@ -100,7 +100,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for the property link; provide it when the control needs a clear label."
+      "description": "Accessible name of the field and its edit button."
     },
     "value": {
       "type": "string",
@@ -108,19 +108,20 @@ Usage fragment · Supply the application values shown below.
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected property link input."
+      "description": "Hint shown while the field is empty."
     },
     "emptyLabel": {
       "type": "string",
-      "description": "Text for the empty control in the property link; customize it for the surrounding action."
+      "description": "Button text without a link.",
+      "default": "Add link"
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the property link; use it when the action is unavailable."
+      "description": "Turns the field off."
     },
     "isRequired": {
       "type": "boolean",
-      "description": "Controls whether the property link required is shown or enabled; set it when that state applies."
+      "description": "Marks the field as required."
     },
     "size": {
       "type": "string",
@@ -179,5 +180,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `onBlur` — Event handler; use component events/actions with an app binding.

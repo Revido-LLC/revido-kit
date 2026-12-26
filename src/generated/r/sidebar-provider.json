@@ -8,7 +8,7 @@
     "@revido/kit"
   ],
   "registryDependencies": [
-    "tooltip",
+    "app-frame",
     "breadcrumbs",
     "tabs"
   ],
@@ -16,7 +16,7 @@
     {
       "path": "components/sidebar-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-provider\nimport { SidebarProvider, Sidebar, PageProvider, PageBar, SidebarTrigger, PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-provider\n// Supply your own: crumbs, children\nimport { SidebarProvider, AppFrame, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
     }
   ],
   "meta": {

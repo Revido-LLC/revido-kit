@@ -65,9 +65,9 @@ export function AuthLayout({
           className="flex w-full min-w-0 max-w-md flex-col gap-3"
         >
           {eyebrow ? (
-            <p className="text-xs font-medium text-primary-text">{eyebrow}</p>
+            <p className="m-0 text-xs font-medium text-primary-text">{eyebrow}</p>
           ) : null}
-          <Heading className="break-words text-2xl font-semibold leading-tight tracking-tight">
+          <Heading className="m-0 break-words text-2xl font-semibold leading-tight tracking-tight">
             {title}
           </Heading>
           {description ? (

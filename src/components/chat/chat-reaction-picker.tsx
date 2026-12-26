@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
+import { inputHints } from "../../lib/input-hints";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -43,11 +44,11 @@ function ReactionOptions({ value, onChange, emojis, emojiList }: Pick<ChatReacti
         <Button variant="ghost" size="icon" aria-label={t("More emoji")}><Icon as={Plus} /></Button>
         <Popover aria-label={t("Emoji results")} placement="bottom end" size="compact" className="overflow-y-auto p-2">
           <div className="flex min-w-0 flex-col gap-2">
-            <Input aria-label={t("Search emoji")} placeholder={t("Search emoji")} value={query} onChange={(event) => setQuery(event.target.value)} />
+            <Input {...inputHints("search")} aria-label={t("Search emoji")} placeholder={t("Search emoji")} value={query} onChange={(event) => setQuery(event.target.value)} />
             <div role="group" aria-label={t("Emoji results")} className="grid max-h-(--size-step-48) grid-cols-7 gap-1 overflow-y-auto">
               {filtered.map((entry) => pick(entry.emoji))}
             </div>
-            {!filtered.length ? <p role="status" className="p-2 text-xs text-foreground-secondary">{t("No emoji found")}</p> : null}
+            {!filtered.length ? <p role="status" className="m-0 p-2 text-xs text-foreground-secondary">{t("No emoji found")}</p> : null}
           </div>
         </Popover>
       </PopoverTrigger>

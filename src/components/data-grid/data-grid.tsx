@@ -66,17 +66,17 @@ export interface DataGridProps<T extends { id: string }> extends Omit<HTMLAttrib
   "aria-label": string;
   /** Rows shown by the grid; replace them after loading or committing an edit. */
   data: T[];
-  /** Column definitions, including cell rendering and editing; provide them when configuring the grid. */
+  /** The columns: header, cell rendering and editing. */
   columns: DataGridColumn<T>[];
   /** Persist an edited cell; return a promise so the grid can show pending and failure states. */
   onCellCommit: (change: DataGridCellCommit) => Promise<void>;
-  /** Prevent editing the data grid while keeping its content visible; use it for view-only contexts. */
+  /** Cells can be read, not edited. */
   isReadOnly?: boolean;
-  /** Explain why the data grid cannot be used; provide it when disabling an available-looking action. */
+  /** With `isReadOnly`, why the cells cannot be edited. */
   readOnlyReason?: string;
-  /** Disable interaction with the data grid; use it when the action is unavailable. */
+  /** Turns the grid off. */
   isDisabled?: boolean;
-  /** Explain why the data grid cannot be used; provide it when disabling an available-looking action. */
+  /** With `isDisabled`, why the grid cannot be used. */
   disabledReason?: string;
   /** Omitted entries are visible. Controlled when provided. */
   columnVisibility?: Record<string, boolean>;
@@ -104,9 +104,9 @@ export interface DataGridProps<T extends { id: string }> extends Omit<HTMLAttrib
   onRowSelectionChange?: (ids: string[]) => void;
   /** Visible record action and Ctrl/Cmd+Enter from an active cell. */
   onRowOpen?: (row: T) => void;
-  /** Show the data grid loading state; set it while data is being fetched. */
+  /** Shows the loading state. */
   loading?: boolean;
-  /** Content shown when there are no rows; provide it to explain how to add or find data. */
+  /** Shown without rows: say how to add or find data. */
   emptyState?: ReactNode;
   /** Include a column visibility toolbar. @default true */
   showColumnControls?: boolean;
@@ -393,12 +393,12 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
     onColumnWidthsChange?.(updated);
   }
   return <div {...props} ref={rootRef} data-slot="data-grid" className={cn("flex min-w-0 flex-col gap-2 text-foreground", className)}>
-    <p id={`${id}-instructions`} className="sr-only">{t("Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.")}</p>
+    <p id={`${id}-instructions`} className="m-0 sr-only">{t("Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.")}</p>
     <span role="status" aria-live="polite" className="sr-only">{loading ? t("Loading {label}", { label }) : announcement}</span>
     {showColumnControls ? <div role="group" aria-label={t("{label} columns", { label })} className="flex flex-wrap gap-3">{columns.map((column) =>
       <Checkbox key={column.id} isDisabled={!!editing || isDisabled || (visible.length === 1 && currentVisibility[column.id] !== false)} isSelected={currentVisibility[column.id] !== false}
         onChange={(checked) => { const next = { ...currentVisibility, [column.id]: checked }; if (columnVisibility === undefined) setVisibility(next); onColumnVisibilityChange?.(next); }}>{column.header}</Checkbox>)}</div> : null}
-    <div ref={scrollRef} data-slot="data-grid-scroll" style={{ height: safeHeight }} onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)} className="isolate overflow-auto rounded-card border border-border scrollbar-subtle">
+    <div ref={scrollRef} data-slot="data-grid-scroll" style={{ height: safeHeight }} onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)} className="relative isolate overflow-auto rounded-card border border-border scrollbar-subtle">
       <div role="grid" aria-label={label} aria-describedby={`${id}-instructions`} aria-rowcount={loading ? 6 : Math.max(2, rows.length + 1)} aria-colcount={Math.max(1, visible.length + (selectable ? 1 : 0) + (onRowOpen ? 1 : 0))}
         aria-readonly={isReadOnly || undefined} aria-disabled={isDisabled || undefined} aria-busy={loading || undefined} aria-multiselectable={selectable || undefined} style={{ minWidth: totalWidth }}>
         <div role="row" aria-rowindex={1} className={cn("sticky top-0 z-sticky-header grid", tableStyle.header)} style={{ ...layout, height: safeRowHeight }}>

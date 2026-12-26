@@ -292,7 +292,7 @@ export interface DateRangePickerProps<T extends DateValue>
     FieldChromeProps {
   ref?: Ref<HTMLDivElement>;
   className?: string;
-  /** Placement classes for the control in date range picker; use them when the surrounding layout needs a width. */
+  /** Placement classes for the control, such as a width. */
   controlClassName?: string;
   /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. */
   size?: FieldSize;

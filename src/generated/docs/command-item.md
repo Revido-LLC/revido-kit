@@ -30,16 +30,16 @@ One result. `onSelect` runs on click or Enter; `keywords` widen matching.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `closeOnSelect` | `boolean` | `true` | Inside `CommandDialog`: close the palette after `onSelect` runs (default true, like every ⌘K palette). Pass `false` for an item that drills into more choices. |
-| `description` | `ReactNode` |  | Supporting description below the command item title; provide it when the title needs context. |
-| `disabledReason` | `string` |  | Explain why the command item cannot be used; provide it when disabling an available-looking action. |
-| `isSelected` | `boolean` |  | Controlled selected for the command item; provide it when the application owns this state. |
-| `leading` | `OptionLeading` |  | Content placed before the main label in command item; use it for an icon, avatar or other identifier. |
-| `selectionMode` | `"none" \| "single" \| "multiple"` |  | Single or multiple selection treatment for command item; set it to match the owning picker. |
+| `description` | `ReactNode` |  | Supporting line below the text. |
+| `disabledReason` | `string` |  | Why the option cannot be chosen; shown below the text. |
+| `isSelected` | `boolean` |  | Shows the option as selected. |
+| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual before the text. |
+| `selectionMode` | `"none" \| "single" \| "multiple"` |  | Selection mark that matches the owning picker. |
 | `shortcut` | `string` |  | Trailing shortcut hint, e.g. "G P" or `formatShortcut("mod+n")`. Display only — bind the key yourself. |
-| `tone` | `"default" \| "danger"` |  | Semantic colour treatment for the command item; choose it to convey status or action intent. |
-| `trailing` | `ReactNode` |  | Content placed after the main label in command item; use it for metadata or a secondary control. |
+| `tone` | `"default" \| "danger"` |  | Colour by intent: `danger` for a destructive action. |
+| `trailing` | `ReactNode` |  | Metadata or a control after the text. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Command](https://kit.revido.co/components/command.md) for the complete composition.
 
@@ -109,7 +109,7 @@ Usage fragment · Supply the application values shown below.
     },
     "description": {
       "x-kit": "node",
-      "description": "Supporting description below the command item title; provide it when the title needs context."
+      "description": "Supporting line below the text."
     },
     "leading": {
       "oneOf": [
@@ -291,11 +291,11 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Content placed before the main label in command item; use it for an icon, avatar or other identifier."
+      "description": "Icon, avatar, status or other visual before the text."
     },
     "disabledReason": {
       "type": "string",
-      "description": "Explain why the command item cannot be used; provide it when disabling an available-looking action."
+      "description": "Why the option cannot be chosen; shown below the text."
     },
     "tone": {
       "type": "string",
@@ -303,7 +303,7 @@ Usage fragment · Supply the application values shown below.
         "default",
         "danger"
       ],
-      "description": "Semantic colour treatment for the command item; choose it to convey status or action intent."
+      "description": "Colour by intent: `danger` for a destructive action."
     },
     "selectionMode": {
       "type": "string",
@@ -312,22 +312,22 @@ Usage fragment · Supply the application values shown below.
         "single",
         "multiple"
       ],
-      "description": "Single or multiple selection treatment for command item; set it to match the owning picker."
+      "description": "Selection mark that matches the owning picker."
     },
     "isSelected": {
       "type": "boolean",
-      "description": "Controlled selected for the command item; provide it when the application owns this state."
+      "description": "Shows the option as selected."
     },
     "trailing": {
       "x-kit": "node",
-      "description": "Content placed after the main label in command item; use it for metadata or a secondary control."
+      "description": "Metadata or a control after the text."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -351,4 +351,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

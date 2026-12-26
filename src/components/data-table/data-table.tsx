@@ -31,6 +31,7 @@ import {
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { touchTarget } from "../../lib/control-styles";
 import { rowState, tableStyle } from "../../lib/surface-styles";
 import { checkboxBoxClassName, CheckboxIndicator } from "../checkbox/checkbox";
 import { Pagination } from "../pagination/pagination";
@@ -276,6 +277,10 @@ function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly
 }
 
 const endAlignClassName = "text-end tabular-nums";
+/** On touch the whole cell presses the checkbox: 44px would reach into the rows above and below. The cell is `relative`. */
+const selectionBox =
+// position-exception: invisible touch target that fills the checkbox's own cell
+"flex items-center justify-center pointer-coarse:after:absolute pointer-coarse:after:inset-0";
 
 export function DataTable<TData extends { id: string }>({
   data,
@@ -426,7 +431,8 @@ export function DataTable<TData extends { id: string }>({
         data-slot="data-table-scroll"
         style={maxHeight ? { maxHeight } : undefined}
         onScroll={(event) => setScrolled(event.currentTarget.scrollLeft !== 0)}
-        className={cn("isolate overflow-auto rounded-card border border-border scrollbar-subtle", scrollClassName)}
+        // `relative` keeps hidden text for screen readers inside: in a wide table it would make the page itself scroll.
+        className={cn("relative isolate overflow-auto rounded-card border border-border scrollbar-subtle", scrollClassName)}
       >
         <Table
           aria-label={ariaLabel}
@@ -458,9 +464,9 @@ export function DataTable<TData extends { id: string }>({
               <Column
                 key="select"
                 style={selectionStyle}
-                className={cn("h-row w-(--size-step-10) border-b border-border px-2", tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
+                className={cn("relative h-row w-(--size-step-10) border-b border-border px-2", tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
-                <AriaCheckbox slot="selection" isDisabled={loading} className="flex items-center justify-center">
+                <AriaCheckbox slot="selection" isDisabled={loading} className={selectionBox}>
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                     <span
                       className={checkboxBoxClassName({
@@ -482,6 +488,7 @@ export function DataTable<TData extends { id: string }>({
               const canSort = !loading && header.column.getCanSort();
               const sorted = header.column.getIsSorted();
               const end = columnAlign?.[header.column.id] === "end";
+              const headerText = typeof header.column.columnDef.header === "string" ? header.column.columnDef.header : undefined;
               return (
                 <Column
                   key={header.id}
@@ -503,19 +510,19 @@ export function DataTable<TData extends { id: string }>({
                     <AriaButton
                       type="button"
                       slot={null}
-                      className={cn("group/sort inline-flex cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
+                      className={cn(touchTarget, "group/sort relative inline-flex max-w-full cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
                       onPress={(event) => header.column.toggleSorting(undefined, event.shiftKey)}
                     >
-                      <table.FlexRender header={header} />
+                      <span className="min-w-0 truncate" title={headerText}><table.FlexRender header={header} /></span>
                       {sorted === "asc" ? (
-                        <ChevronUp className="size-(--size-step-3-5)" aria-hidden />
+                        <ChevronUp className="size-(--size-step-3-5) shrink-0" aria-hidden />
                       ) : sorted === "desc" ? (
-                        <ChevronDown className="size-(--size-step-3-5)" aria-hidden />
+                        <ChevronDown className="size-(--size-step-3-5) shrink-0" aria-hidden />
                       ) : (
-                        <ChevronsUpDown className="size-(--size-step-3-5) text-foreground-quaternary transition-colors group-hover/sort:text-foreground" aria-hidden />
+                        <ChevronsUpDown className="size-(--size-step-3-5) shrink-0 text-foreground-quaternary transition-colors group-hover/sort:text-foreground" aria-hidden />
                       )}
                     </AriaButton>
-                  ) : (
+                  ) : headerText ? <div className="truncate" title={headerText}>{headerText}</div> : (
                     <table.FlexRender header={header} />
                   )}
                 </Column>
@@ -561,8 +568,8 @@ export function DataTable<TData extends { id: string }>({
                 )}
               >
                 {selectable ? (
-                  <Cell key="select" style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
-                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
+                  <Cell key="select" style={selectionStyle} className={cn("relative w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
+                    <AriaCheckbox slot="selection" className={selectionBox} aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
                           className={checkboxBoxClassName({

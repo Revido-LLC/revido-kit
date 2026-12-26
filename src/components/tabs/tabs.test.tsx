@@ -361,7 +361,8 @@ describe("Tabs", () => {
       expect(overview).toHaveAttribute("aria-selected", "false");
       await waitFor(() => expect(indicator()?.style.width).toBe("60px"));
       expect(indicator()?.style.transform).toBe("translate(74px, 0px)");
-      expect(indicator()).toHaveClass("motion-reduce:transition-none");
+      // From the keyboard the line jumps: with the key held it would trail behind.
+      expect(indicator()?.className).not.toContain("transition-");
     });
 
     it("renders a decorative pill behind the selected tab and hands it the raised surface", async () => {

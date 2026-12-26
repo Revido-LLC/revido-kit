@@ -8,6 +8,7 @@ import * as addressFieldsExamples from "../components/address-fields/address-fie
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as amountExamples from "../components/amount/amount.examples";
 import * as announcementBadgeExamples from "../components/announcement-badge/announcement-badge.examples";
+import * as appFrameExamples from "../components/app-frame/app-frame.examples";
 import * as attachmentCardExamples from "../components/attachment/attachment-card.examples";
 import * as attachmentChipExamples from "../components/attachment/attachment.examples";
 import * as attachmentPreviewExamples from "../components/attachment/attachment-preview.examples";
@@ -28,6 +29,7 @@ import * as chatReactionPickerExamples from "../components/chat/chat-reaction-pi
 import * as chatReplyPreviewExamples from "../components/chat/chat-reply-preview.examples";
 import * as chatThreadExamples from "../components/chat/chat.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
+import * as chipExamples from "../components/chip/chip.examples";
 import * as citationMarkerExamples from "../components/citation-marker/citation-marker.examples";
 import * as collapsibleCardExamples from "../components/card/collapsible-card.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
@@ -35,9 +37,11 @@ import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as comboChartExamples from "../components/combo-chart/combo-chart.examples";
 import * as commandExamples from "../components/command/command.examples";
 import * as commandTriggerExamples from "../components/command/command-trigger.examples";
+import * as composerSurfaceExamples from "../components/composer-surface/composer-surface.examples";
 import * as contextMeterExamples from "../components/context-meter/context-meter.examples";
 import * as conversationExamples from "../components/conversation/conversation.examples";
 import * as conversationEmptyExamples from "../components/conversation-empty/conversation-empty.examples";
+import * as conversationRowExamples from "../components/conversation-row/conversation-row.examples";
 import * as countChipExamples from "../components/count-chip/count-chip.examples";
 import * as countryFlagExamples from "../components/country-flag/country-flag.examples";
 import * as countrySelectExamples from "../components/country-select/country-select.examples";
@@ -52,6 +56,7 @@ import * as displayOptionsExamples from "../components/display-options/display-o
 import * as draftStatusExamples from "../components/draft-status/draft-status.examples";
 import * as editableTitleExamples from "../components/editable-title/editable-title.examples";
 import * as editorExamples from "../editor/editor.examples";
+import * as emailMessageExamples from "../components/email-message/email-message.examples";
 import * as emptyStateExamples from "../components/empty-state/empty-state.examples";
 import * as fieldLabelExamples from "../components/field/field.examples";
 import * as fileDropZoneExamples from "../components/file-drop-zone/file-drop-zone.examples";
@@ -111,6 +116,7 @@ import * as propertyValueExamples from "../components/property/property-value.ex
 import * as proseExamples from "../components/prose/prose.examples";
 import * as radioCardExamples from "../components/radio-card/radio-card.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
+import * as recipientFieldsExamples from "../components/recipient-field/recipient-field.examples";
 import * as recordChipExamples from "../components/records/record-chip.examples";
 import * as recordDrawerExamples from "../components/record-drawer/record-drawer.examples";
 import * as recordPreviewExamples from "../components/records/record-preview.examples";
@@ -144,6 +150,7 @@ import * as tableExamples from "../components/table/table.examples";
 import * as tabsExamples from "../components/tabs/tabs.examples";
 import * as tagFieldExamples from "../components/tag-field/tag-field.examples";
 import * as textareaExamples from "../components/textarea/textarea.examples";
+import * as threadHeaderExamples from "../components/thread-header/thread-header.examples";
 import * as tierStepperExamples from "../components/tier-stepper/tier-stepper.examples";
 import * as timeFieldExamples from "../components/time-field/time-field.examples";
 import * as timelineExamples from "../components/timeline/timeline.examples";
@@ -177,6 +184,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "alert-dialog": alertDialogExamples,
   "amount": amountExamples,
   "announcement-badge": announcementBadgeExamples,
+  "app-frame": appFrameExamples,
   "attachment-card": attachmentCardExamples,
   "attachment-chip": attachmentChipExamples,
   "attachment-list": subcomponentExamples(attachmentChipExamples.meta, attachmentChipExamples.examples, "AttachmentList"),
@@ -219,6 +227,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "checkbox": checkboxExamples,
   "checkbox-group": subcomponentExamples(checkboxExamples.meta, checkboxExamples.examples, "CheckboxGroup"),
   "checkbox-indicator": subcomponentExamples(checkboxExamples.meta, checkboxExamples.examples, "CheckboxIndicator"),
+  "chip": chipExamples,
   "citation-marker": citationMarkerExamples,
   "collapsible-card": collapsibleCardExamples,
   "color-picker": colorPickerExamples,
@@ -234,12 +243,14 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "command-empty": subcomponentExamples(commandExamples.meta, commandExamples.examples, "CommandEmpty"),
   "command-separator": subcomponentExamples(commandExamples.meta, commandExamples.examples, "CommandSeparator"),
   "command-trigger": commandTriggerExamples,
+  "composer-surface": composerSurfaceExamples,
   "context-meter": contextMeterExamples,
   "conversation": conversationExamples,
   "conversation-outline": subcomponentExamples(conversationExamples.meta, conversationExamples.examples, "ConversationOutline"),
   "conversation-outline-menu": subcomponentExamples(conversationExamples.meta, conversationExamples.examples, "ConversationOutlineMenu"),
   "conversation-outline-button": subcomponentExamples(conversationExamples.meta, conversationExamples.examples, "ConversationOutlineButton"),
   "conversation-empty": conversationEmptyExamples,
+  "conversation-row": conversationRowExamples,
   "count-chip": countChipExamples,
   "country-flag": countryFlagExamples,
   "country-select": countrySelectExamples,
@@ -265,6 +276,8 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "editor-composer": subcomponentExamples(editorExamples.meta, editorExamples.examples, "EditorComposer"),
   "editor-read-only": subcomponentExamples(editorExamples.meta, editorExamples.examples, "EditorReadOnly"),
   "editor-provider": subcomponentExamples(editorExamples.meta, editorExamples.examples, "EditorProvider"),
+  "email-message": emailMessageExamples,
+  "email-thread": subcomponentExamples(emailMessageExamples.meta, emailMessageExamples.examples, "EmailThread"),
   "empty-state": emptyStateExamples,
   "field-label": fieldLabelExamples,
   "field-description": subcomponentExamples(fieldLabelExamples.meta, fieldLabelExamples.examples, "FieldDescription"),
@@ -380,6 +393,8 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "radio-group": radioGroupExamples,
   "radio": subcomponentExamples(radioGroupExamples.meta, radioGroupExamples.examples, "Radio"),
   "radio-group-item": subcomponentExamples(radioGroupExamples.meta, radioGroupExamples.examples, "RadioGroupItem"),
+  "recipient-fields": recipientFieldsExamples,
+  "recipient-field": subcomponentExamples(recipientFieldsExamples.meta, recipientFieldsExamples.examples, "RecipientField"),
   "record-chip": recordChipExamples,
   "record-drawer": recordDrawerExamples,
   "record-property-bar-end": subcomponentExamples(recordDrawerExamples.meta, recordDrawerExamples.examples, "RecordPropertyBarEnd"),
@@ -456,6 +471,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "tab-panel": subcomponentExamples(tabsExamples.meta, tabsExamples.examples, "TabPanel"),
   "tag-field": tagFieldExamples,
   "textarea": textareaExamples,
+  "thread-header": threadHeaderExamples,
   "tier-stepper": tierStepperExamples,
   "time-field": timeFieldExamples,
   "timeline": timelineExamples,

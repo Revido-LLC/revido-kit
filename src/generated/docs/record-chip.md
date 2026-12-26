@@ -30,12 +30,12 @@ Read-only inline record reference for message and document prose.
 |---|---|---|---|
 | `label` (required) | `string` |  | Resolved display label, or the saved label while loading. Omit the mention prefix. |
 | `type` (required) | `RecordType` |  | One of the 11 supported record types. |
-| `avatarUrl` | `string` |  | Avatar image URL shown by record chip; provide it when the record has an owner or person image. |
-| `displayId` | `string` |  | Human-readable record ID shown by record chip; provide it when the record has an external reference. |
-| `href` | `string` |  | Navigation destination used by record chip; set it when the item should open a route or resource. |
-| `loading` | `boolean` | `false` | Show the record chip loading state; set it while data is being fetched. |
-| `onOpen` | `((event: { type: RecordType; }) => void)` |  | Handle open from the record chip; provide it when the application needs to respond to that interaction. |
-| `preview` | `ReactNode` |  | Preview content shown by record chip; provide it when hovering should reveal record context. |
+| `avatarUrl` | `string` |  | Picture of the person or company. |
+| `displayId` | `string` |  | Readable record ID, such as `ENG-123`. |
+| `href` | `string` |  | Where the chip links to. |
+| `loading` | `boolean` | `false` | Shows the loading state. |
+| `onOpen` | `((event: { type: RecordType; }) => void)` |  | Called on a press, instead of following `href`. |
+| `preview` | `ReactNode` |  | Record preview shown on hover or focus. |
 
 ## Examples
 
@@ -144,24 +144,24 @@ Usage fragment · Supply the application values shown below.
     },
     "displayId": {
       "type": "string",
-      "description": "Human-readable record ID shown by record chip; provide it when the record has an external reference."
+      "description": "Readable record ID, such as `ENG-123`."
     },
     "href": {
       "type": "string",
-      "description": "Navigation destination used by record chip; set it when the item should open a route or resource."
+      "description": "Where the chip links to."
     },
     "loading": {
       "type": "boolean",
-      "description": "Show the record chip loading state; set it while data is being fetched.",
+      "description": "Shows the loading state.",
       "default": false
     },
     "preview": {
       "x-kit": "node",
-      "description": "Preview content shown by record chip; provide it when hovering should reveal record context."
+      "description": "Record preview shown on hover or focus."
     },
     "avatarUrl": {
       "type": "string",
-      "description": "Avatar image URL shown by record chip; provide it when the record has an owner or person image."
+      "description": "Picture of the person or company."
     }
   },
   "additionalProperties": false,
@@ -215,4 +215,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpen` — Event handler; use component events/actions with an app binding.

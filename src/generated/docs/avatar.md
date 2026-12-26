@@ -1,6 +1,6 @@
 # Avatar
 
-> Picture of a person (circle) or company (rounded square) with an initials fallback.
+> Picture of a person (circle) or company (rounded square) with an initials fallback, and an optional badge.
 
 - Status: **stable**
 - Category: Data display
@@ -8,12 +8,14 @@
 - Live docs: https://kit.revido.co/components/avatar
 
 A person's or company's picture with an initials fallback on an opaque neutral
-tint. People are circles, companies rounded squares (`shape="company"`).
+tint or a color picked from the name. People are circles, companies rounded
+squares (`shape="company"`).
 
 Simple form: `<Avatar name="Ada Lovelace" src={url} size="md" />`.
 Compound form (shadcn-compatible): `<Avatar><AvatarImage src alt />
 <AvatarFallback>AL</AvatarFallback></Avatar>`. Stack several with
-AvatarGroup. Not for icons or logos without a fallback — use an icon.
+AvatarGroup. `badge` cuts its own gap out of the picture, so it fits any
+background. Not for icons or logos without a fallback — use an icon.
 
 ## When to use
 
@@ -34,18 +36,22 @@ AvatarGroup. Not for icons or logos without a fallback — use an icon.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `name` | `string` |  | Person or company name: initials fallback, image alt and accessible name. |
+| `badge` | `ReactNode` |  | Small mark at the bottom end corner. Not shown in an AvatarGroup. |
+| `badgeLabel` | `string` |  | What the badge says; without it the badge is decorative. |
+| `color` | `AvatarColor` |  | Color of the initials; `auto` is always the same for a name. Default: the theme's `avatar.color`. |
+| `isDecorative` | `boolean` | `false` | The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read. |
+| `name` | `string` |  | Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon. |
 | `shape` | `AvatarShape` |  | `person` (circle, default) or `company` (rounded square). |
-| `size` | `AvatarSize` |  | 16 · 20 · 24 · 32 · 40 px. Default `lg` (32px, the old shadcn size) or the AvatarGroup's size. |
-| `src` | `string` |  | Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself. |
+| `size` | `AvatarSize` |  | 16 · 20 · 24 · 32 · 40 · 64 px. Default `lg` or the group's size. |
+| `src` | `string` |  | Image URL. The initials show without it. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Sizes and shapes
 
-16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
+People are circles, companies rounded squares.
 
 Usage fragment · Supply the application values shown below.
 
@@ -56,14 +62,37 @@ Usage fragment · Supply the application values shown below.
 
 ### Image with fallback
 
-Initials show while the image loads and when it fails.
+Initials show while the image loads and when it fails; an icon when there are no letters.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Avatar name={user.name} src={user.avatarUrl} />
+// Beside the visible name, so a screen reader does not say it twice:
+<Avatar name={user.name} src={user.avatarUrl} isDecorative />
 // shadcn-compatible compound form:
 <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>
+```
+
+### Badge
+
+A mark in a gap cut out of the picture, so it fits any background. A colored disc gives an icon its own fill.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Avatar name={contact.name} size="xl" badge={<EmailLogo />} badgeLabel="Email" />
+```
+
+### Colored initials
+
+`auto` always gives a name the same color. Set it for a whole app with the theme's `avatar.color`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Avatar name={person.name} color="auto" />
+<Avatar name="Support" color="blue" />
 ```
 
 ### Group
@@ -80,7 +109,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Small project team
 
-List the avatars by hand when the team is small enough to show everyone.
+A team small enough to show everyone.
 
 Usage fragment · Supply the application values shown below.
 
@@ -94,7 +123,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Initials without a photo
 
-Compose the image and fallback parts yourself when you need control over the initials.
+Compose the parts to choose the initials yourself.
 
 Usage fragment · Supply the application values shown below.
 
@@ -111,7 +140,8 @@ Usage fragment · Supply the application values shown below.
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--radius-pill` — Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. (9999px)
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
-- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--avatar-tint` — Share of the color picked from the name in initials that follow the theme: 0% is neutral gray. Theme: avatar.color. (0%)
+- `--avatar-blue` — Start (top left) of the blue gradient behind initials. (oklch(0.945 0.0273 250) / dark oklch(0.4 0.07 250))
 
 ## Related
 
@@ -123,7 +153,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `children`
+- Slots: `badge`, `children`
 
 ### Props schema
 
@@ -138,9 +168,10 @@ Usage fragment · Supply the application values shown below.
         "sm",
         "md",
         "lg",
-        "xl"
+        "xl",
+        "2xl"
       ],
-      "description": "16 · 20 · 24 · 32 · 40 px. Default `lg` (32px, the old shadcn size) or the AvatarGroup's size."
+      "description": "16 · 20 · 24 · 32 · 40 · 64 px. Default `lg` or the group's size."
     },
     "shape": {
       "type": "string",
@@ -159,7 +190,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself."
+      "description": "Image URL. The initials show without it."
     },
     "name": {
       "anyOf": [
@@ -170,14 +201,43 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Person or company name: initials fallback, image alt and accessible name."
+      "description": "Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon."
+    },
+    "isDecorative": {
+      "type": "boolean",
+      "description": "The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read.",
+      "default": false
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "auto",
+        "amber",
+        "blue",
+        "cyan",
+        "green",
+        "lime",
+        "pink",
+        "red",
+        "violet"
+      ],
+      "description": "Color of the initials; `auto` is always the same for a name. Default: the theme's `avatar.color`."
+    },
+    "badge": {
+      "x-kit": "node",
+      "description": "Small mark at the bottom end corner. Not shown in an AvatarGroup."
+    },
+    "badgeLabel": {
+      "type": "string",
+      "description": "What the badge says; without it the badge is decorative."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -190,11 +250,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `avatar/sizes-and-shapes#md` — 16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
-- `avatar/sizes-and-shapes#lg` — 16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
-- `avatar/small-project-team` — List the avatars by hand when the team is small enough to show everyone.
-- `avatar/initials-without-a-photo` — Compose the image and fallback parts yourself when you need control over the initials.
+- `avatar/sizes-and-shapes#md` — People are circles, companies rounded squares.
+- `avatar/sizes-and-shapes#lg` — People are circles, companies rounded squares.
+- `avatar/colored-initials#support` — `auto` always gives a name the same color. Set it for a whole app with the theme's `avatar.color`.
+- `avatar/small-project-team` — A team small enough to show everyone.
+- `avatar/initials-without-a-photo` — Compose the parts to choose the initials yourself.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

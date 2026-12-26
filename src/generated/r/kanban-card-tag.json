@@ -3,7 +3,7 @@
   "name": "kanban-card-tag",
   "type": "registry:ui",
   "title": "KanbanCardTag",
-  "description": "An outline tag chip (\"Bug\", \"Portal\").",
+  "description": "A tag chip (\"Bug\", \"Portal\"): an outline, or the dot look for a category tone.",
   "dependencies": [
     "@revido/kit"
   ],

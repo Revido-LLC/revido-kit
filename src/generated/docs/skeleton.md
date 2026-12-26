@@ -9,7 +9,7 @@
 
 A layout-shaped loading placeholder (pulsing sunken block; the pulse stops
 under reduced motion). Size it with className to match the content it
-stands in for, or use a list, table, card or stat preset. Presets are hidden
+stands in for, or use a list, conversations, table, card or stat preset. Presets are hidden
 from assistive technology: label the enclosing loading region once.
 
 Use for page and panel loading together with the top progress bar. Don't
@@ -34,10 +34,10 @@ empty results — show the empty/error state instead.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `columns` | `number` | `4` | Number of equally sized cells for the table preset. |
-| `rows` | `number` | `3` | Number of placeholder rows for list/table presets. |
-| `variant` | `"block" \| "list" \| "table" \| "card" \| "stat"` | `"block"` | Shape matching the loaded content. |
+| `rows` | `number` | `3` | Number of placeholder rows for list, conversations and table presets. |
+| `variant` | `"block" \| "list" \| "conversations" \| "table" \| "card" \| "stat"` | `"block"` | Shape matching the loaded content. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -50,6 +50,18 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <div role="status" aria-label="Loading tasks">
   <Skeleton variant="list" rows={3} />
+</div>
+```
+
+### Conversations
+
+Stands in for ConversationRow while an inbox loads, with the same height, avatar and spacing.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<div role="status" aria-label="Loading conversations">
+  <Skeleton variant="conversations" rows={6} />
 </div>
 ```
 
@@ -112,6 +124,7 @@ Usage fragment · Supply the application values shown below.
       "enum": [
         "block",
         "list",
+        "conversations",
         "table",
         "card",
         "stat"
@@ -121,7 +134,7 @@ Usage fragment · Supply the application values shown below.
     },
     "rows": {
       "type": "number",
-      "description": "Number of placeholder rows for list/table presets.",
+      "description": "Number of placeholder rows for list, conversations and table presets.",
       "default": 3
     },
     "columns": {
@@ -134,7 +147,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -153,4 +166,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

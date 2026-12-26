@@ -67,6 +67,7 @@ import {
 } from "./extensions/upload-image";
 import { EditorBindings } from "./extensions/editor-bindings";
 import { MediaSessionProvider, useMediaSession } from "./media-session";
+import { touchText } from "../lib/control-styles";
 import { richTextClassName } from "./rich-text-styles";
 import type { EditorProps, ReferenceAttrs, SlashCommand } from "./types";
 import { splitBlock } from "@tiptap/pm/commands";
@@ -287,7 +288,7 @@ export function Editor(props: EditorProps) {
         "aria-multiline": "true",
         "aria-disabled": props.isDisabled ? "true" : "false",
         "data-placeholder": placeholder,
-        class: cn(richTextClassName, "min-h-(--size-step-16)", props.textboxClassName),
+        class: cn(richTextClassName, touchText, "min-h-(--size-step-16)", props.textboxClassName),
       },
       // The browser parses pasted and dropped HTML; the profile then strips what it cannot show from the slice.
       transformPasted: (slice) => profilePastedSlice(slice, resolveEditorProfile(latest.current.profile)),
@@ -566,7 +567,7 @@ export function Editor(props: EditorProps) {
         />
       ) : null}
       {variant === "document" && editor && !readOnly ? (
-        <p className="pt-3 text-xs text-foreground-tertiary" aria-live="off">
+        <p className="m-0 pt-3 text-xs text-foreground-tertiary" aria-live="off">
           {t("{count} words", { count: editor.storage.characterCount.words() })}
         </p>
       ) : null}

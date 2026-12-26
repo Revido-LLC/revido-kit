@@ -54,6 +54,12 @@
         "description": "Compound pill pairing a short lead badge with an announcement message and an optional sanitized link."
       },
       {
+        "name": "app-frame",
+        "type": "registry:ui",
+        "title": "AppFrame",
+        "description": "The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme."
+      },
+      {
         "name": "attachment-card",
         "type": "registry:ui",
         "title": "AttachmentCard",
@@ -87,7 +93,7 @@
         "name": "avatar",
         "type": "registry:ui",
         "title": "Avatar",
-        "description": "Picture of a person (circle) or company (rounded square) with an initials fallback."
+        "description": "Picture of a person (circle) or company (rounded square) with an initials fallback, and an optional badge."
       },
       {
         "name": "avatar-fallback",
@@ -111,7 +117,7 @@
         "name": "badge",
         "type": "registry:ui",
         "title": "Badge",
-        "description": "Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme."
+        "description": "Small read-only label: a colored dot for what kind, a soft tint for what state."
       },
       {
         "name": "bar-chart",
@@ -219,7 +225,7 @@
         "name": "chat-day-separator",
         "type": "registry:ui",
         "title": "ChatDaySeparator",
-        "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band."
+        "description": "Quiet date text that stays in view while its day scrolls."
       },
       {
         "name": "chat-message-actions",
@@ -294,6 +300,12 @@
         "description": "Slim segmented progress for an existing header; use with getChecklistSummary(items)."
       },
       {
+        "name": "chip",
+        "type": "registry:ui",
+        "title": "Chip",
+        "description": "A person, tag or picked value that can be pressed or removed."
+      },
+      {
         "name": "citation-marker",
         "type": "registry:ui",
         "title": "CitationMarker",
@@ -345,7 +357,7 @@
         "name": "command-group",
         "type": "registry:ui",
         "title": "CommandGroup",
-        "description": "A titled group of items (`heading` renders small uppercase)."
+        "description": "A titled group of items (`heading` renders as a small label)."
       },
       {
         "name": "command-input",
@@ -390,6 +402,12 @@
         "description": "One visibility treatment for comments and replies."
       },
       {
+        "name": "composer-surface",
+        "type": "registry:ui",
+        "title": "ComposerSurface",
+        "description": "The composer's sheet without an editor, for a prepared reply shown as text."
+      },
+      {
         "name": "context-menu",
         "type": "registry:ui",
         "title": "ContextMenu",
@@ -430,6 +448,12 @@
         "type": "registry:ui",
         "title": "ConversationOutlineMenu",
         "description": "Your questions as a submenu inside the page's single overflow Menu."
+      },
+      {
+        "name": "conversation-row",
+        "type": "registry:ui",
+        "title": "ConversationRow",
+        "description": "Inbox row for a ListView: who, when, about what, and the reply that waits."
       },
       {
         "name": "count-chip",
@@ -586,6 +610,18 @@
         "type": "registry:ui",
         "title": "EditorReadOnly",
         "description": "Read-only canonical JSON, with Markdown fallback for records awaiting backfill."
+      },
+      {
+        "name": "email-message",
+        "type": "registry:ui",
+        "title": "EmailMessage",
+        "description": "An email someone received or sent, in the reading layout of an inbox, alone or in an EmailThread."
+      },
+      {
+        "name": "email-thread",
+        "type": "registry:ui",
+        "title": "EmailThread",
+        "description": "An email conversation: the subject as a heading, its emails with a hairline between them, and a long run of older\nones folded into one quiet line."
       },
       {
         "name": "empty-state",
@@ -753,7 +789,7 @@
         "name": "kanban-card-tag",
         "type": "registry:ui",
         "title": "KanbanCardTag",
-        "description": "An outline tag chip (\"Bug\", \"Portal\")."
+        "description": "A tag chip (\"Bug\", \"Portal\"): an outline, or the dot look for a category tone."
       },
       {
         "name": "kanban-card-tags",
@@ -1260,6 +1296,18 @@
         "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click)."
       },
       {
+        "name": "recipient-field",
+        "type": "registry:ui",
+        "title": "RecipientField",
+        "description": "One line of people with an e-mail address, as chips."
+      },
+      {
+        "name": "recipient-fields",
+        "type": "registry:ui",
+        "title": "RecipientFields",
+        "description": "To, Cc and Bcc of a message: people as chips, with suggestions, pasted lists and addresses that can be corrected."
+      },
+      {
         "name": "record-card",
         "type": "registry:ui",
         "title": "RecordCard",
@@ -1722,6 +1770,12 @@
         "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria."
       },
       {
+        "name": "thread-header",
+        "type": "registry:ui",
+        "title": "ThreadHeader",
+        "description": "The top of a conversation or record pane: who it is, one quiet line, and its actions."
+      },
+      {
         "name": "tier-stepper",
         "type": "registry:ui",
         "title": "TierStepper",
@@ -2043,6 +2097,34 @@
         "import": "import { AnnouncementBadge } from \"@revido/kit\";"
       }
     },
+    "app-frame": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "app-frame",
+      "type": "registry:ui",
+      "title": "AppFrame",
+      "description": "The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "sidebar",
+        "page",
+        "auth-layout"
+      ],
+      "files": [
+        {
+          "path": "components/app-frame.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/app-frame\n// Supply your own: crumbs, children\nimport { AppFrame, SidebarProvider, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/app-frame",
+        "import": "import { AppFrame } from \"@revido/kit\";"
+      }
+    },
     "attachment-card": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "attachment-card",
@@ -2195,7 +2277,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Picture of a person (circle) or company (rounded square) with an initials fallback.",
+      "description": "Picture of a person (circle) or company (rounded square) with an initials fallback, and an optional badge.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -2232,7 +2314,7 @@
         {
           "path": "components/avatar-fallback.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar-fallback\n// Supply your own: user, url, name\nimport { AvatarFallback, Avatar, AvatarImage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Avatar name={user.name} src={user.avatarUrl} />\n      {/* shadcn-compatible compound form: */}\n      <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar-fallback\n// Supply your own: user, url, name\nimport { AvatarFallback, Avatar, AvatarImage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Avatar name={user.name} src={user.avatarUrl} />\n      {/* Beside the visible name, so a screen reader does not say it twice: */}\n      <Avatar name={user.name} src={user.avatarUrl} isDecorative />\n      {/* shadcn-compatible compound form: */}\n      <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2284,7 +2366,7 @@
         {
           "path": "components/avatar-image.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar-image\n// Supply your own: user, url, name\nimport { AvatarImage, Avatar, AvatarFallback } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Avatar name={user.name} src={user.avatarUrl} />\n      {/* shadcn-compatible compound form: */}\n      <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar-image\n// Supply your own: user, url, name\nimport { AvatarImage, Avatar, AvatarFallback } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Avatar name={user.name} src={user.avatarUrl} />\n      {/* Beside the visible name, so a screen reader does not say it twice: */}\n      <Avatar name={user.name} src={user.avatarUrl} isDecorative />\n      {/* shadcn-compatible compound form: */}\n      <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2299,13 +2381,14 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme.",
+      "description": "Small read-only label: a colored dot for what kind, a soft tint for what state.",
       "dependencies": [
         "@revido/kit"
       ],
       "registryDependencies": [
-        "status-label",
-        "kbd"
+        "chip",
+        "count-chip",
+        "status-label"
       ],
       "files": [
         {
@@ -2802,7 +2885,7 @@
       "name": "chat-day-separator",
       "type": "registry:ui",
       "title": "ChatDaySeparator",
-      "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band.",
+      "description": "Quiet date text that stays in view while its day scrolls.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -2991,7 +3074,7 @@
         {
           "path": "components/chat-thread.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-thread\nimport { ChatThread, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={[\"m1\"]} className=\"h-(--size-step-72)\">\n      <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n    </ChatThread>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chat-thread\nimport { ChatThread, ChatBubble } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={[\"m1\"]} className=\"h-(--size-step-72)\">\n      <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"Your order is on its way.\" status=\"read\" />\n    </ChatThread>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3168,6 +3251,33 @@
         "status": "stable",
         "docs": "https://kit.revido.co/components/checklist-progress",
         "import": "import { ChecklistProgress } from \"@revido/kit\";"
+      }
+    },
+    "chip": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "A person, tag or picked value that can be pressed or removed.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "badge",
+        "tag-field"
+      ],
+      "files": [
+        {
+          "path": "components/chip.tsx",
+          "type": "registry:ui",
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chip\n// Supply your own: remove\nimport { Chip, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Chip leading={<Avatar name=\"Ada Lovelace\" size=\"sm\" />} onRemove={remove}>Ada Lovelace</Chip>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/chip",
+        "import": "import { Chip } from \"@revido/kit\";"
       }
     },
     "citation-marker": {
@@ -3401,7 +3511,7 @@
       "name": "command-group",
       "type": "registry:ui",
       "title": "CommandGroup",
-      "description": "A titled group of items (`heading` renders small uppercase).",
+      "description": "A titled group of items (`heading` renders as a small label).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3627,6 +3737,33 @@
         "import": "import { CommentVisibilityBadge } from \"@revido/kit\";"
       }
     },
+    "composer-surface": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "composer-surface",
+      "type": "registry:ui",
+      "title": "ComposerSurface",
+      "description": "The composer's sheet without an editor, for a prepared reply shown as text.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "editor-composer",
+        "draft-status"
+      ],
+      "files": [
+        {
+          "path": "components/composer-surface.tsx",
+          "type": "registry:ui",
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/composer-surface\n// Supply your own: isEditing, status, draft, setDraft, send, edit, text\nimport { ComposerSurface, Button } from \"@revido/kit\";\nimport { EditorComposer } from \"@revido/kit/editor\";\nimport { ArrowUp } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {isEditing ? (\n        <EditorComposer elevation=\"raised\" aria-label=\"Reply\" header={status} value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send, label: \"Send\", showLabel: true }} />\n      ) : (\n        <ComposerSurface elevation=\"raised\" header={status} footer={{ right: <><Button variant=\"ghost\" onPress={edit}>Edit</Button><Button onPress={send}>Send<ArrowUp aria-hidden /></Button></> }}>\n          {text}\n        </ComposerSurface>\n      )}\n    </>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/composer-surface",
+        "import": "import { ComposerSurface } from \"@revido/kit\";"
+      }
+    },
     "context-menu": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "context-menu",
@@ -3832,6 +3969,34 @@
         "status": "beta",
         "docs": "https://kit.revido.co/components/conversation-outline-menu",
         "import": "import { ConversationOutlineMenu } from \"@revido/kit\";"
+      }
+    },
+    "conversation-row": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "conversation-row",
+      "type": "registry:ui",
+      "title": "ConversationRow",
+      "description": "Inbox row for a ListView: who, when, about what, and the reply that waits.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "list-view",
+        "thread-header",
+        "avatar"
+      ],
+      "files": [
+        {
+          "path": "components/conversation-row.tsx",
+          "type": "registry:ui",
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-row\n// Supply your own: conversations, openId, open, undo, archive\nimport { ConversationRow, ListView, Avatar, Badge, Button } from \"@revido/kit\";\nimport { PencilLine, Archive } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Conversations\" items={conversations} selectedKeys={[openId]} onSelectionChange={open} disallowEmptySelection>\n      {(item) => (\n        <ConversationRow\n          id={item.id}\n          leading={<Avatar size=\"xl\" name={item.name} src={item.photo} />}\n          title={item.name}\n          time={item.time}\n          preview={item.lastMessage}\n          labels={item.isUrgent ? <Badge size=\"sm\" tone=\"warning\">Workshop</Badge> : undefined}\n          reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}\n          owner={<Avatar size=\"sm\" name={item.owner} />}\n          notice={item.isSending ? { text: \"Sending…\", action: <Button variant=\"outline\" size=\"sm\" onPress={() => undo(item.id)}>Undo</Button> } : undefined}\n          actions={<Button variant=\"quiet\" size=\"icon-sm\" aria-label=\"Archive\" onPress={() => archive(item.id)}><Archive /></Button>}\n          isUnread={item.isUnread}\n        />\n      )}\n    </ListView>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/conversation-row",
+        "import": "import { ConversationRow } from \"@revido/kit\";"
       }
     },
     "count-chip": {
@@ -4586,6 +4751,66 @@
         "status": "beta",
         "docs": "https://kit.revido.co/components/editor-read-only",
         "import": "import { EditorReadOnly } from \"@revido/kit/editor\";"
+      }
+    },
+    "email-message": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "email-message",
+      "type": "registry:ui",
+      "title": "EmailMessage",
+      "description": "An email someone received or sent, in the reading layout of an inbox, alone or in an EmailThread.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "chat-bubble",
+        "chat-thread",
+        "message-preview",
+        "attachment-list",
+        "description-list"
+      ],
+      "files": [
+        {
+          "path": "components/email-message.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/email-message\nimport { EmailMessage, EmailThread } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n      <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@example.com\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n      <EmailMessage isUnread sender=\"Mark de Boer\" email=\"mark@example.com\"\n        to={[{ email: \"support@example.com\", isMe: true }]} cc={[{ email: \"tom@example.com\", name: \"Tom\" }]}\n        time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n    </EmailThread>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/email-message",
+        "import": "import { EmailMessage } from \"@revido/kit\";"
+      }
+    },
+    "email-thread": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "email-thread",
+      "type": "registry:ui",
+      "title": "EmailThread",
+      "description": "An email conversation: the subject as a heading, its emails with a hairline between them, and a long run of older\nones folded into one quiet line.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "chat-bubble",
+        "chat-thread",
+        "message-preview",
+        "attachment-list",
+        "description-list"
+      ],
+      "files": [
+        {
+          "path": "components/email-thread.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/email-thread\n// Supply your own: thread, EmailQuote, EmailBody\nimport { EmailThread, Badge, EmailMessage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} isUnread={thread.unread} meta={<Badge size=\"sm\" tone=\"danger\">Bounced</Badge>} defaultExpanded={false}>\n      {thread.emails.map((email) => (\n        <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} isUnread={email.unread}\n          quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>\n          <EmailBody id={email.id} />\n        </EmailMessage>\n      ))}\n    </EmailThread>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/email-thread",
+        "import": "import { EmailThread } from \"@revido/kit\";"
       }
     },
     "empty-state": {
@@ -5361,7 +5586,7 @@
       "name": "kanban-card-tag",
       "type": "registry:ui",
       "title": "KanbanCardTag",
-      "description": "An outline tag chip (\"Bug\", \"Portal\").",
+      "description": "A tag chip (\"Bug\", \"Portal\"): an outline, or the dot look for a category tone.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -6698,7 +6923,7 @@
         {
           "path": "components/page-bar.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-bar\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageBar, PageProvider, SidebarTrigger, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-bar\n// Supply your own: crumbs, children\nimport { PageBar, SidebarProvider, AppFrame, Sidebar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6727,7 +6952,7 @@
         {
           "path": "components/page-content.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-content\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { PageContent, PageProvider, PageBar, SidebarTrigger, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/page-content\n// Supply your own: crumbs, children\nimport { PageContent, SidebarProvider, AppFrame, Sidebar, PageBar, SidebarTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7787,6 +8012,60 @@
         "import": "import { RangeCalendar } from \"@revido/kit\";"
       }
     },
+    "recipient-field": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "recipient-field",
+      "type": "registry:ui",
+      "title": "RecipientField",
+      "description": "One line of people with an e-mail address, as chips.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "tag-field",
+        "multi-combo-box"
+      ],
+      "files": [
+        {
+          "path": "components/recipient-field.tsx",
+          "type": "registry:ui",
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/recipient-field\n// Supply your own: people, setPeople, findContacts\nimport { RecipientField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecipientField\n      label=\"Send the report to\"\n      value={people}\n      onChange={setPeople}\n      onSearch={(text) => findContacts(text)}\n      maxRecipients={5}\n    />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/recipient-field",
+        "import": "import { RecipientField } from \"@revido/kit\";"
+      }
+    },
+    "recipient-fields": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "recipient-fields",
+      "type": "registry:ui",
+      "title": "RecipientFields",
+      "description": "To, Cc and Bcc of a message: people as chips, with suggestions, pasted lists and addresses that can be corrected.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "tag-field",
+        "multi-combo-box"
+      ],
+      "files": [
+        {
+          "path": "components/recipient-fields.tsx",
+          "type": "registry:ui",
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/recipient-fields\n// Supply your own: contacts\nimport { RecipientFields, RecipientFieldsValue } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [people, setPeople] = useState<RecipientFieldsValue>({ to: [] });\n\n  return (\n    <RecipientFields variant=\"plain\" isCollapsible value={people} onChange={setPeople} suggestions={contacts} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/recipient-fields",
+        "import": "import { RecipientFields } from \"@revido/kit\";"
+      }
+    },
     "record-card": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "record-card",
@@ -8597,7 +8876,7 @@
         {
           "path": "components/sheet.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet\n// Supply your own: hasUnsavedEdits\nimport { Sheet, SheetHeader, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet\n// Supply your own: hasUnsavedEdits\nimport { Sheet, SheetHeader, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8625,7 +8904,7 @@
         {
           "path": "components/sheet-body.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-body\n// Supply your own: hasUnsavedEdits\nimport { SheetBody, Sheet, SheetHeader, SheetTitle, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-body\n// Supply your own: hasUnsavedEdits\nimport { SheetBody, Sheet, SheetHeader, SheetTitle, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8709,7 +8988,7 @@
         {
           "path": "components/sheet-footer.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-footer\n// Supply your own: hasUnsavedEdits\nimport { SheetFooter, Sheet, SheetHeader, SheetTitle, SheetBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-footer\n// Supply your own: hasUnsavedEdits\nimport { SheetFooter, Sheet, SheetHeader, SheetTitle, SheetBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8737,7 +9016,7 @@
         {
           "path": "components/sheet-header.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-header\n// Supply your own: hasUnsavedEdits\nimport { SheetHeader, Sheet, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-header\n// Supply your own: hasUnsavedEdits\nimport { SheetHeader, Sheet, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8765,7 +9044,7 @@
         {
           "path": "components/sheet-title.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-title\n// Supply your own: hasUnsavedEdits\nimport { SheetTitle, Sheet, SheetHeader, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-title\n// Supply your own: hasUnsavedEdits\nimport { SheetTitle, Sheet, SheetHeader, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8785,7 +9064,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -8813,7 +9092,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -8841,7 +9120,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -8869,7 +9148,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -8897,7 +9176,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -8925,7 +9204,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -8953,7 +9232,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -8961,7 +9240,7 @@
         {
           "path": "components/sidebar-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-header\nimport { SidebarHeader, SidebarProvider, SidebarTrigger, Sidebar, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-header\nimport { SidebarHeader, SidebarProvider, SidebarTrigger, Sidebar, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8981,7 +9260,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -9009,7 +9288,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -9017,7 +9296,7 @@
         {
           "path": "components/sidebar-provider.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-provider\nimport { SidebarProvider, Sidebar, PageProvider, PageBar, SidebarTrigger, PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-provider\n// Supply your own: crumbs, children\nimport { SidebarProvider, AppFrame, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9037,7 +9316,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -9045,7 +9324,7 @@
         {
           "path": "components/sidebar-section.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-section\nimport { SidebarSection, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-section\nimport { SidebarSection, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9065,7 +9344,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -9073,7 +9352,7 @@
         {
           "path": "components/sidebar-toggle.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-toggle\nimport { SidebarToggle, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-toggle\nimport { SidebarToggle, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9093,7 +9372,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "tooltip",
+        "app-frame",
         "breadcrumbs",
         "tabs"
       ],
@@ -9101,7 +9380,7 @@
         {
           "path": "components/sidebar-trigger.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: crumbsFromRoute, AppControls, children, deals, exportCsv, openNewDeal, fields, filters, setFilters, layouts, orderings, display, defaults, setDisplay, query, setQuery, DealList\nimport { SidebarTrigger, PageProvider, PageBar, PageContent, Page, PageHeader, ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton, PageSummary } from \"@revido/kit\";\nimport { Download } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {/* app shell, once */}\n      <PageProvider>\n        <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n\n      {/* a page */}\n      <Page>\n        <PageHeader\n          title=\"Deals\"\n          count={deals.length}\n          secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n          primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n        />\n        <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n          <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n          <FilterButton fields={fields} value={filters} onChange={setFilters} />\n        </ViewToolbar>\n        <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n        <DealList deals={deals} />\n      </Page>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: crumbs, children\nimport { SidebarTrigger, SidebarProvider, AppFrame, Sidebar, PageBar, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9864,6 +10143,7 @@
         "@revido/kit"
       ],
       "registryDependencies": [
+        "recipient-field",
         "multi-combo-box",
         "text-field",
         "badge"
@@ -9936,6 +10216,34 @@
         "status": "stable",
         "docs": "https://kit.revido.co/components/text-field",
         "import": "import { TextField } from \"@revido/kit\";"
+      }
+    },
+    "thread-header": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "thread-header",
+      "type": "registry:ui",
+      "title": "ThreadHeader",
+      "description": "The top of a conversation or record pane: who it is, one quiet line, and its actions.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "conversation-row",
+        "conversation",
+        "page-header"
+      ],
+      "files": [
+        {
+          "path": "components/thread-header.tsx",
+          "type": "registry:ui",
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/thread-header\n// Supply your own: person, OwnerPicker, ownerId, setOwner, MoreMenu\nimport { ThreadHeader, Avatar, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ThreadHeader\n      leading={<Avatar size=\"xl\" name={person.name} src={person.photo} />}\n      title={person.name}\n      labels={<Badge size=\"sm\" tone=\"warning\">Workshop</Badge>}\n      description={person.email}\n      actions={<><OwnerPicker value={ownerId} onChange={setOwner} /><MoreMenu /></>}\n    />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/thread-header",
+        "import": "import { ThreadHeader } from \"@revido/kit\";"
       }
     },
     "tier-stepper": {

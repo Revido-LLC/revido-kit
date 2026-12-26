@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { controlInputVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { inputHints } from "../../lib/input-hints";
 import type { FieldSize } from "../field/field";
 
 /**
@@ -47,6 +48,7 @@ export function Input({ className, type, size = "md", variant = "default", shape
       data-slot="input"
       data-size={fieldSize}
       className={cn(controlInputVariants({ size: fieldSize, variant, shape }), singleLineStyles, className)}
+      {...inputHints(type)}
       {...props}
     />
   );

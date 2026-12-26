@@ -21,15 +21,15 @@ export interface SortValue {
 }
 
 export interface SortMenuProps {
-  /** Options rendered by the sort menu; provide them when configuring its content. */
+  /** The fields people can sort by. */
   options: readonly SortOption[];
-  /** Controlled value displayed by the sort menu; provide it when the application owns the current value. */
+  /** The current field and direction. */
   value: SortValue;
-  /** Receive changes from the sort menu; use it to update controlled application state. */
+  /** Called with the new field and direction. */
   onChange: (next: SortValue) => void;
   /** The view's default order: the button shows the sort only when it differs, and "Reset" returns here. */
   defaultValue: SortValue;
-  /** Accessible name for the sort menu; provide it when the control needs a clear label. */
+  /** Text of the trigger. @default "Sort" */
   label?: string;
   /** Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields in a toolbar. The icon follows it. */
   size?: ButtonProps["size"];

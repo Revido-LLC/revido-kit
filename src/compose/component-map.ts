@@ -4,6 +4,11 @@ import { Reveal } from "../components/reveal/reveal";
 import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from "../components/table/table";
 import { CommandTrigger } from "../components/command/command-trigger";
 import { MessagePreview } from "../components/message-preview/message-preview";
+import { ComposerSurface } from "../components/composer-surface/composer-surface";
+import { ConversationRow } from "../components/conversation-row/conversation-row";
+import { ThreadHeader } from "../components/thread-header/thread-header";
+import { EmailMessage } from "../components/email-message/email-message";
+import { EmailThread } from "../components/email-message/email-thread";
 import { ListRowButton } from "../components/list-view/list-row-button";
 import { HoverCard } from "../components/hover-card/hover-card";
 import { CitationMarker } from "../components/citation-marker/citation-marker";
@@ -27,6 +32,7 @@ import { AttachmentList } from "../components/attachment/attachment-list";
 import { AttachmentPreview } from "../components/attachment/attachment-preview";
 import { AuthLayout } from "../components/auth-layout/auth-layout";
 import { Amount } from "../components/amount/amount";
+import { AppFrame } from "../components/app-frame/app-frame";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
 import { Badge } from "../components/badge/badge";
 import { BarChart } from "../components/bar-chart/bar-chart";
@@ -46,6 +52,7 @@ import { Checklist, ChecklistProgress } from "../components/callout/checklist";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../components/card/card";
 import { CollapsibleCard } from "../components/card/collapsible-card";
 import { Checkbox, CheckboxGroup, CheckboxIndicator } from "../components/checkbox/checkbox";
+import { Chip } from "../components/chip/chip";
 import { ColorPicker } from "../components/color-picker/color-picker";
 import { ComboBox } from "../components/combobox/combobox";
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandLoading, CommandSeparator } from "../components/command/command";
@@ -150,6 +157,8 @@ import { WorkSteps } from "../components/work-steps/work-steps";
 import { BulkActionBar } from "../components/bulk-action-bar/bulk-action-bar";
 import { Steps } from "../components/steps/steps";
 import { TagField } from "../components/tag-field/tag-field";
+import { RecipientField } from "../components/recipient-field/recipient-field";
+import { RecipientFields } from "../components/recipient-field/recipient-fields";
 import { RadioCard, RadioCardGroup } from "../components/radio-card/radio-card";
 import { TopProgressBar } from "../components/top-progress-bar/top-progress-bar";
 import { ViewToolbar } from "../components/view-toolbar/view-toolbar";
@@ -166,11 +175,11 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
-  AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, AppFrame, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, ButtonGroup, Calendar, ComboChart, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
-  CheckboxIndicator, Checklist, ChecklistProgress, CollapsibleCard, ColorPicker, ComboBox,
+  CheckboxIndicator, Checklist, ChecklistProgress, Chip, CollapsibleCard, ColorPicker, ComboBox,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput,
   CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
   DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,
@@ -200,11 +209,11 @@ export const componentMap: ComponentMap = Object.freeze({
   DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea, TierStepper, TimeField,
-  CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
+  CommandTrigger, EmailMessage, EmailThread, MessagePreview, ComposerSurface, ConversationRow, ThreadHeader, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
   HoverCard, RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
-  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RadioCard, RadioCardGroup,
+  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RecipientField, RecipientFields, RadioCard, RadioCardGroup,
   Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, KitProvider, KitThemeScope, OverlayHost, Slot,
 });

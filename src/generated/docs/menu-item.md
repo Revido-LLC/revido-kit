@@ -32,8 +32,8 @@ or trailing check (single) when the menu has a `selectionMode`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | `ReactNode` |  | Content rendered inside the menu item; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `children` | `ReactNode` |  | Text of the item. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | Secondary line under the label. |
 | `disabledReason` | `string` |  | Explains why this item cannot be selected. |
 | `leading` | `OptionLeading` |  | Semantic leading visual, also used in selected controls. |
@@ -101,7 +101,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the menu item; provide it when composing its body or slots."
+      "description": "Text of the item."
     },
     "leading": {
       "oneOf": [
@@ -308,7 +308,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "href": {
       "type": "string"
@@ -348,6 +348,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `value` — Unresolved generic T requires an app binding.

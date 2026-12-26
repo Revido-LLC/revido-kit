@@ -37,16 +37,16 @@ export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
 const StatCardPressable = createContext(false);
 
 export interface StatCardActionProps {
-  /** Content rendered inside the stat card action; provide it when composing its body or slots. */
+  /** Text or icon of the action. */
   children: ReactNode;
   /** In-app press handler (filter, switch tab, open a related list). */
   onPress?: () => void;
   /** Navigate through the Kit router when set. */
   href?: string;
   className?: string;
-  /** Accessible name for the stat card action; provide it when the control needs a clear label. */
+  /** Accessible name, needed for an icon alone. */
   "aria-label"?: string;
-  /** Disable interaction with the stat card action; use it when the action is unavailable. */
+  /** Turns the action off. */
   isDisabled?: boolean;
 }
 
@@ -70,7 +70,7 @@ export function StatCardAction({
     // so the action is the quietest text of the card: tertiary and underlined (the underline
     // says it is a link) until hover or press, when it turns cobalt. No pill on hover: with
     // the text flush to the metric, a pill would start at the letters.
-    "px-0 text-foreground-tertiary underline hover:bg-transparent hover:text-primary-text pressed:bg-transparent pressed:text-primary-text",
+    "h-auto min-h-(--size-step-6) max-w-full px-0 text-start whitespace-normal text-foreground-tertiary underline hover:bg-transparent hover:text-primary-text pressed:bg-transparent pressed:text-primary-text",
     pressable &&
       // position-exception: the action's hit area covers a pressable card (stretched link).
       "static after:absolute after:inset-0 after:rounded-card",
@@ -138,11 +138,11 @@ export function StatCard({
       className={cn("flex min-w-0 flex-col gap-1 p-4", isPressable && "group/stat-card relative cursor-pointer", className)}
       {...props}
     >
-      <p className="flex items-center gap-1.5 text-sm font-medium text-foreground-secondary">
-        {Icon ? <Icon aria-hidden className="size-(--size-step-4)" /> : null}
+      <p className="m-0 flex items-center gap-1.5 text-sm font-medium wrap-anywhere text-foreground-secondary">
+        {Icon ? <Icon aria-hidden className="size-(--size-step-4) shrink-0" /> : null}
         {label}
       </p>
-      <p className={cn("break-words text-2xl font-semibold tabular-nums text-foreground", valueClassName)}>
+      <p className={cn("m-0 break-words text-2xl font-semibold tabular-nums text-foreground", valueClassName)}>
         {value}
       </p>
       {detail != null ? (

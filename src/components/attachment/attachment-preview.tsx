@@ -41,33 +41,33 @@ export interface AttachmentPreviewProps extends Omit<HTMLAttributes<HTMLDivEleme
   items?: readonly AttachmentItem[];
   /** Called when the user moves to another file. */
   onNavigate?: (item: AttachmentItem) => void;
-  /** File type text. Pass a translation for non-English UIs. @default derived from the MIME type and extension */
+  /** File type text. @default derived from the MIME type and extension */
   typeLabel?: string;
-  /** Download action text. Pass a translation for non-English UIs. @default "Download" */
+  /** Download action text. @default "Download" */
   downloadLabel?: string;
-  /** Close action name. Pass a translation for non-English UIs. @default "Close" */
+  /** Close action name. @default "Close" */
   closeLabel?: string;
-  /** PDF fallback link. Pass a translation for non-English UIs. @default "Open in new tab" */
+  /** PDF fallback link. @default "Open in new tab" */
   openInNewTabLabel?: string;
-  /** Loading region name. Pass a translation for non-English UIs. @default "Loading preview" */
+  /** Loading region name. @default "Loading preview" */
   loadingLabel?: string;
-  /** Unavailable heading. Pass a translation for non-English UIs. @default "Preview unavailable" */
+  /** Unavailable heading. @default "Preview unavailable" */
   unavailableLabel?: string;
-  /** Error heading. Pass a translation for non-English UIs. @default "Could not preview this file" */
+  /** Error heading. @default "Could not preview this file" */
   errorLabel?: string;
-  /** Retry action text. Pass a translation for non-English UIs. @default "Retry" */
+  /** Retry action text. @default "Retry" */
   retryLabel?: string;
-  /** Truncation note. Pass a translation for non-English UIs. @default "Showing the first part of this file." */
+  /** Truncation note. @default "Showing the first part of this file." */
   truncatedLabel?: string;
-  /** Previous file action. Pass a translation for non-English UIs. @default "Previous file" */
+  /** Previous file action. @default "Previous file" */
   previousLabel?: string;
-  /** Next file action. Pass a translation for non-English UIs. @default "Next file" */
+  /** Next file action. @default "Next file" */
   nextLabel?: string;
-  /** Current position label. Pass a translation for non-English UIs. @default (index, total) => `${index} of ${total}` */
+  /** Current position label. @default (index, total) => `${index} of ${total}` */
   positionLabel?: (index: number, total: number) => string;
-  /** Sheet tab name for unnamed sheets. Pass a translation for non-English UIs. @default (index) => `Sheet ${index}` */
+  /** Sheet tab name for unnamed sheets. @default (index) => `Sheet ${index}` */
   sheetLabel?: (index: number) => string;
-  /** Accessible sheet tab row name. Pass a translation for non-English UIs. @default "Sheets" */
+  /** Accessible sheet tab row name. @default "Sheets" */
   sheetsLabel?: string;
   /** Ref to the content root inside the Kit dialog. */
   ref?: Ref<HTMLDivElement>;
@@ -104,18 +104,18 @@ function markdownNodes(tokens: Token[]): ReactNode {
         const heading = token as Tokens.Heading;
         return createElement(`h${Math.min(6, Math.max(1, heading.depth))}`, { key }, markdownNodes(heading.tokens));
       }
-      case "paragraph": return <p key={key}>{markdownNodes((token as Tokens.Paragraph).tokens)}</p>;
+      case "paragraph": return <p className="m-0" key={key}>{markdownNodes((token as Tokens.Paragraph).tokens)}</p>;
       case "text": return <span key={key}>{token.tokens ? markdownNodes(token.tokens) : (token as Tokens.Text).text}</span>;
       case "strong": return <strong key={key}>{markdownNodes((token as Tokens.Strong).tokens)}</strong>;
       case "em": return <em key={key}>{markdownNodes((token as Tokens.Em).tokens)}</em>;
       case "del": return <del key={key}>{markdownNodes((token as Tokens.Del).tokens)}</del>;
       case "codespan": return <code key={key}>{(token as Tokens.Codespan).text}</code>;
-      case "code": return <pre key={key}><code>{(token as Tokens.Code).text}</code></pre>;
-      case "blockquote": return <blockquote key={key}>{markdownNodes((token as Tokens.Blockquote).tokens)}</blockquote>;
+      case "code": return <pre className="m-0" key={key}><code>{(token as Tokens.Code).text}</code></pre>;
+      case "blockquote": return <blockquote className="m-0" key={key}>{markdownNodes((token as Tokens.Blockquote).tokens)}</blockquote>;
       case "list": {
         const list = token as Tokens.List;
         const children = list.items.map((item, itemIndex) => <li key={itemIndex}>{markdownNodes(item.tokens)}</li>);
-        return list.ordered ? <ol key={key} start={typeof list.start === "number" ? list.start : undefined}>{children}</ol> : <ul key={key}>{children}</ul>;
+        return list.ordered ? <ol className="m-0" key={key} start={typeof list.start === "number" ? list.start : undefined}>{children}</ol> : <ul className="m-0" key={key}>{children}</ul>;
       }
       case "link": {
         const link = token as Tokens.Link;
@@ -127,7 +127,7 @@ function markdownNodes(tokens: Token[]): ReactNode {
         const table = token as Tokens.Table;
         return <table key={key}><thead><tr>{table.header.map((cell, cellIndex) => <th key={cellIndex}>{markdownNodes(cell.tokens)}</th>)}</tr></thead><tbody>{table.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex}>{markdownNodes(cell.tokens)}</td>)}</tr>)}</tbody></table>;
       }
-      case "hr": return <hr key={key} />;
+      case "hr": return <hr className="m-0" key={key} />;
       case "br": return <br key={key} />;
       case "html": return <span key={key}>{(token as Tokens.HTML).text}</span>;
       case "escape": return <span key={key}>{(token as Tokens.Escape).text}</span>;
@@ -197,7 +197,7 @@ export function AttachmentPreview({ item, content, onOpenChange, downloadHref, i
   const body = content.kind === "image" ? <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto"><img src={content.src} alt={content.alt ?? item.name} className="max-h-full max-w-full object-contain" /></div>
     : content.kind === "pdf" && !isEmbeddableSource(content.src) ? <EmptyState icon={FileQuestion} title={unavailableLabel} density="compact" className="flex-1" />
     : content.kind === "pdf" ? <div className="flex min-h-0 flex-1 flex-col gap-2"><iframe title={item.name} src={content.src} referrerPolicy="no-referrer" className="min-h-0 w-full flex-1 rounded-card border border-border" /><AriaLink href={content.src} target="_blank" rel="noopener noreferrer" className="self-start text-xs text-primary-text underline outline-none focus-visible:ring-2 focus-visible:ring-ring">{openInNewTabLabel}</AriaLink></div>
-    : content.kind === "text" ? content.format === "markdown" ? <Prose density="compact" className="min-h-0 flex-1 overflow-auto">{markdownNodes(marked.lexer(content.text))}</Prose> : <pre className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-foreground">{content.text}</pre>
+    : content.kind === "text" ? content.format === "markdown" ? <Prose density="compact" className="min-h-0 flex-1 overflow-auto">{markdownNodes(marked.lexer(content.text))}</Prose> : <pre className="m-0 min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-foreground">{content.text}</pre>
     : content.kind === "table" ? content.sheets.length > 1 ? <Tabs key={item.id} defaultSelectedKey="0" className="min-h-0 flex-1"><TabList aria-label={sheetsLabel}>{content.sheets.map((sheet, sheetIndex) => <Tab key={sheetIndex} id={String(sheetIndex)}>{sheet.name ?? sheetLabel(sheetIndex + 1)}</Tab>)}</TabList>{content.sheets.map((sheet, sheetIndex) => <TabPanel key={sheetIndex} id={String(sheetIndex)} className="min-h-0 flex-1"><SheetTable sheet={sheet} /></TabPanel>)}</Tabs> : content.sheets[0] ? <SheetTable sheet={content.sheets[0]} /> : <EmptyState icon={FileQuestion} title={unavailableLabel} density="compact" />
     : content.kind === "loading" ? <div role="status" aria-label={loadingLabel} className="flex flex-1 flex-col gap-3"><Skeleton className="h-(--size-step-8) w-2/3" /><Skeleton className="h-(--size-step-4) w-full" /><Skeleton className="h-(--size-step-4) w-3/4" /></div>
     : content.kind === "unavailable" ? <EmptyState icon={FileQuestion} title={unavailableLabel} description={content.message} density="compact" className="flex-1" />
@@ -210,11 +210,11 @@ export function AttachmentPreview({ item, content, onOpenChange, downloadHref, i
       <div data-slot="attachment-preview-frame" className={cn("flex min-h-0 flex-1 flex-col", fillsFrame ? "h-(--size-step-160) max-h-full" : "max-h-(--size-step-160)")}>
       <DialogHeader className="flex-row items-center gap-3 border-b border-border pb-3">
         <Icon aria-hidden className="size-(--size-step-5) shrink-0 text-foreground-tertiary" />
-        <div className="min-w-0 flex-1"><DialogTitle title={item.name} className="truncate">{middleName(item.name)}</DialogTitle><p className="text-xs text-foreground-tertiary">{typeLabel ?? t(attachmentTypeLabel(item) as KitMessageKey)} · {formatFileSize(item.size, locale)}</p></div>
+        <div className="min-w-0 flex-1"><DialogTitle title={item.name} className="truncate">{middleName(item.name)}</DialogTitle><p className="m-0 text-xs text-foreground-tertiary">{typeLabel ?? t(attachmentTypeLabel(item) as KitMessageKey)} · {formatFileSize(item.size, locale)}</p></div>
         {downloadHref ? <AriaLink href={downloadHref} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "secondary", size: "sm" })}><Download aria-hidden className="size-(--size-step-4)" />{downloadLabel}</AriaLink> : null}
         <Button variant="ghost" size="icon-sm" aria-label={closeLabel} onPress={() => onOpenChange(false)}><X aria-hidden /></Button>
       </DialogHeader>
-      <DialogBody className="min-h-0 flex-1 pt-3">{body}{truncated ? <p className="shrink-0 text-xs text-foreground-tertiary">{truncatedLabel}</p> : null}</DialogBody>
+      <DialogBody className="min-h-0 flex-1 pt-3">{body}{truncated ? <p className="m-0 shrink-0 text-xs text-foreground-tertiary">{truncatedLabel}</p> : null}</DialogBody>
       {canNavigate ? <div className="flex shrink-0 items-center justify-center gap-3 border-t border-border px-5 py-2"><Button variant="ghost" size="icon-sm" aria-label={previousLabel} disabled={index === 0} onPress={() => navigate(-1)}><ChevronLeft aria-hidden className="rtl:rotate-180" /></Button><span className="text-xs text-foreground-tertiary">{positionLabel(index + 1, items!.length)}</span><Button variant="ghost" size="icon-sm" aria-label={nextLabel} disabled={index === items!.length - 1} onPress={() => navigate(1)}><ChevronRight aria-hidden className="rtl:rotate-180" /></Button></div> : null}
       </div>
     </div>

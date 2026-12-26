@@ -8,6 +8,14 @@ import { railValueInset } from "../../lib/rail-value";
 import { FieldDescription, splitDataAttributes } from "../field/field";
 import { PropertyControlContext, PropertyRailContext } from "../property/property-field";
 
+/** A labelled switch is as high as the controls beside it, and grows with a label of several lines. */
+const labelledHeight = {
+  sm: "min-h-control-height-sm",
+  md: "min-h-control-height-md",
+  lg: "min-h-control-height-lg",
+  compact: "min-h-control-height-sm",
+} as const;
+
 /** Classes for a pill track computed from React Aria state; sm fits record rails. */
 export function switchTrackClassName({
   isSelected,
@@ -131,8 +139,8 @@ export function Switch({
         className={(state) =>
           hasLabel
             ? cn(
-                "relative inline-flex cursor-pointer items-center gap-2 rounded-control px-1 text-foreground outline-none",
-                controlHeight[size], size === "sm" || size === "compact" ? "text-xs" : "text-body",
+                "relative inline-flex cursor-pointer items-center gap-2 rounded-control px-1 wrap-anywhere text-foreground outline-none",
+                labelledHeight[size], size === "sm" || size === "compact" ? "text-xs" : "text-body",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )

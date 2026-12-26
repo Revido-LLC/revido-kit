@@ -1,5 +1,5 @@
 import { cachedNumberFormat } from "../../lib/intl-formatters";
-import { decimalIndex, findNumber, isSeparator, joinsNumbers, latinDigits, plainSigns, readDigits, withoutPoint, type ResolvedSeparators } from "../../lib/number-text";
+import { decimalIndex, findNumber, isSeparator, joinsNumbers, latinDigits, plainSigns, readDigits, withoutPoint, type IsTyped, type ResolvedSeparators } from "../../lib/number-text";
 
 /** Why the text is not a number the field accepts. */
 export type CurrencyFieldRefusal = "minus" | "decimals" | "text";
@@ -56,6 +56,9 @@ export function textFromValue(value: number | null | undefined, options: Currenc
   return { text: write(value < 0 && Number(plain) !== 0, integer, fraction, options), value, refusal: null, pending: "" };
 }
 
+/** The field writes its text again after every edit, so it only has to know which characters are a person's, not where. */
+const typedIn = (text: string, typed: string): IsTyped => (at) => typed.includes(text.charAt(at));
+
 /** Everything around the number has to be a sign, a space or a known unit. */
 function isUnit(text: string, units: readonly string[]): boolean {
   const plain = (value: string) => withoutPoint(plainSigns(value));
@@ -80,7 +83,7 @@ function read(raw: string, typed: string, isComplete: boolean, options: Currency
   if (!range || MINUS.test(after) || !isUnit(before, units) || !isUnit(after, units)) return refuse("text");
 
   const core = raw.slice(range.start, range.end);
-  const digits = readDigits(core, separators, typed);
+  const digits = readDigits(core, separators, typedIn(core, typed));
   if (!digits) return refuse("text");
   const integer = latinDigits(digits.integer);
   let fraction = digits.fraction === undefined ? undefined : latinDigits(digits.fraction);
@@ -141,7 +144,8 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
   }
 
   const range = previous.refusal === null ? findNumber(previous.text, separators, options) : null;
-  const at = range ? decimalIndex(previous.text.slice(range.start, range.end), separators, previous.pending) : -1;
+  const core = range ? previous.text.slice(range.start, range.end) : "";
+  const at = decimalIndex(core, separators, typedIn(core, previous.pending));
   if (deleted && previous.refusal === null && raw.length === previous.text.length - 1) {
     const gone = previous.text[caret];
     // Deleting the decimal separator would turn 3.80 into 380: step over it.
@@ -158,9 +162,13 @@ export function editCurrencyText(previous: CurrencyText, edit: CurrencyEdit, opt
     }
   }
 
-  const typed = Array.from(new Set(previous.pending + inserted)).filter((char) => isSeparator(char, separators) && raw.includes(char)).join("");
+  const before = raw.slice(0, Math.max(0, caret - inserted.length));
+  const after = raw.slice(caret);
+  // The field's own decimal separator stays its own when another is typed next to it: 95,00 and `,853` is not 9.500.853.
+  const isOwn = (char: string) => char === separators.decimal && !previous.pending.includes(char) && (before + after).includes(char);
+  const typed = Array.from(new Set(previous.pending + inserted)).filter((char) => isSeparator(char, separators) && raw.includes(char) && !isOwn(char)).join("");
   const isPaste = inserted.length > 1;
-  if (range && at !== -1 && joinsNumbers(raw.slice(0, Math.max(0, caret - inserted.length)) + raw.slice(caret), previous.text[range.start + at], inserted, separators)) {
+  if (range && at !== -1 && joinsNumbers(before, after, previous.text[range.start + at], inserted, separators)) {
     return { next: { text: raw, value: null, refusal: "text", pending: typed }, caret };
   }
   const next = read(raw, typed, isPaste, options);
@@ -189,7 +197,7 @@ export function groupCurrencyText(current: CurrencyText, options: CurrencyTextOp
   if (current.refusal || current.value === null || current.pending === "") return current;
   // "-0." has no value to keep its minus in, and may become -0.5.
   if (current.value === 0 && MINUS.test(current.text)) return current;
-  const at = decimalIndex(current.text, separators, current.pending);
+  const at = decimalIndex(current.text, separators, typedIn(current.text, current.pending));
   const digits = at === -1 ? 0 : Math.min(decimals, countDigits(current.text.slice(at)));
   const next = textFromValue(current.value, { ...options, decimals: digits });
   // "5." keeps its point: the next digit is a decimal.

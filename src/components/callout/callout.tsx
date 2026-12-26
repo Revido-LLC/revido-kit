@@ -25,17 +25,17 @@ export type CalloutLayout = "stack" | "banner";
 /** Props for a regional message; tone owns its announcement urgency. */
 export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "role"> {
   ref?: Ref<HTMLDivElement>;
-  /** Semantic colour treatment for the callout; choose it to convey status or action intent. */
+  /** Colour and icon by meaning. */
   tone?: CalloutTone;
   /** Override the tone's glyph, or pass null for a quiet message. */
   icon?: LucideIcon | null;
-  /** Visible title of the callout; provide it when the item needs a named heading. */
+  /** Heading of the callout. */
   title?: ReactNode;
-  /** Supporting description below the callout title; provide it when the title needs context. */
+  /** Text below the title. */
   description?: ReactNode;
   /** Kit Buttons, ordered secondary first and primary last. */
   actions?: ReactNode;
-  /** Handle dismiss from the callout; provide it when the application needs to respond to that interaction. */
+  /** Shows a close button; called when it is pressed. */
   onDismiss?: () => void;
   /** Accessible name of the dismiss button. Pass a translation for non-English UIs. @default "Dismiss message" */
   dismissLabel?: string;
@@ -45,11 +45,11 @@ export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "titl
   expandLabel?: string;
   /** Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs. @default "Hide details" */
   collapseLabel?: string;
-  /** Initial uncontrolled expanded for the callout; use it when the application does not control subsequent changes. */
+  /** Starts expanded, when uncontrolled. */
   defaultExpanded?: boolean;
-  /** Controlled expanded for the callout; provide it when the application owns this state. */
+  /** Expanded state, when the app controls it. */
   isExpanded?: boolean;
-  /** Receive expanded changes from the callout; use it to synchronize controlled state. */
+  /** Called when it expands or collapses. */
   onExpandedChange?: (expanded: boolean) => void;
   /** Viewer-scoped key supplied by the app; storage denial never blocks disclosure. */
   persistenceKey?: string;

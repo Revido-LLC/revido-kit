@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useId, useMemo, type ComponentP
 import { mergeRefs } from "react-aria";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { touchText } from "../../lib/control-styles";
 import { surfaceTier } from "../../lib/surface-styles";
 import { OptionItemContent, type OptionItemContentProps } from "../option/option-item-content";
 import { Dialog } from "../dialog/dialog";
@@ -82,6 +83,7 @@ export function CommandInput({ className, autoFocus, ref, ...props }: CommandInp
         ref={inputRef}
         className={cn(
           "h-full min-w-0 flex-1 appearance-none border-0! bg-transparent text-body text-foreground shadow-none! ring-0 outline-none!",
+            touchText,
           "placeholder:text-foreground-tertiary disabled:opacity-50",
           "focus:border-0! focus:shadow-none! focus:ring-0 focus:outline-none!",
           "focus-visible:border-0! focus-visible:shadow-none! focus-visible:ring-0 focus-visible:outline-none!",
@@ -127,7 +129,7 @@ export function CommandEmpty({ className, ...props }: CommandEmptyProps) {
 
 export type CommandGroupProps = ComponentProps<typeof Cmdk.Group>;
 
-/** A titled group of items (`heading` renders small uppercase). */
+/** A titled group of items (`heading` renders as a small label). */
 export function CommandGroup({ className, ref, ...props }: CommandGroupProps) {
   const confinedRef = useConfinedScrollRef(ref, groupHeading);
   return (
@@ -137,8 +139,8 @@ export function CommandGroup({ className, ref, ...props }: CommandGroupProps) {
       className={cn(
         "px-1 not-first:pt-1 [&_[data-slot=command-item]]:px-2",
         "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1",
-        "[&_[cmdk-group-heading]]:text-2xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide",
-        "[&_[cmdk-group-heading]]:text-foreground-tertiary [&_[cmdk-group-heading]]:uppercase",
+        "[&_[cmdk-group-heading]]:text-2xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:label-case",
+        "[&_[cmdk-group-heading]]:text-foreground-tertiary",
         className,
       )}
       {...props}
@@ -224,13 +226,13 @@ export function CommandSeparator({ className, alwaysRender, ...props }: CommandS
 }
 
 export interface CommandDialogProps extends Omit<CommandProps, "children"> {
-  /** Content rendered inside the command dialog; provide it when composing its body or slots. */
+  /** The `Command` content: input, list and groups. */
   children?: ReactNode;
-  /** Controlled open for the command dialog; provide it when the application owns this state. */
+  /** Open state, when the app controls it. */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the command dialog; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Accessible name of the dialog and the search. Default "Command palette". */
   label?: string;
@@ -243,7 +245,7 @@ export interface CommandDialogProps extends Omit<CommandProps, "children"> {
  * Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
  * put a `CommandInput` (it autofocuses) and a `CommandList` inside. Items
  * close the palette when selected (`closeOnSelect`); search resets each time
- * it opens.
+ * it opens. It opens and closes without animation.
  */
 export function CommandDialog({
   isOpen,
@@ -265,6 +267,8 @@ export function CommandDialog({
       defaultOpen={defaultOpen}
       onOpenChange={onOpenChange}
       aria-label={label}
+      // Opened from the keyboard many times a day, so it is there at once: no fade or zoom on the backdrop or the panel.
+      overlayClassName="transition-none! *:transition-none!"
     >
       <InDialogContext.Provider value>
         <CommandSizeContext.Provider value={size}>

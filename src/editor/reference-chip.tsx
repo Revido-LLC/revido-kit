@@ -1,6 +1,7 @@
 "use client";
 
 import { isSafeRichUrl } from "./codec/schema";
+import { chipText } from "../lib/chip-styles";
 import { cn } from "../lib/cn";
 import { Button } from "../components/button/button";
 import { Popover, PopoverTrigger } from "../components/popover/popover";
@@ -21,14 +22,17 @@ export function ReferenceChip({ attrs, sources = [], editable = false, onNavigat
   const href = isSafeRichUrl(target) ? target : undefined;
   const className = cn(
     recordChipClassName,
+    // Part of the sentence, so its letters are as large as the text around it.
+    "[font-size:inherit]",
     href && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
   );
-  const content = source?.renderChip?.(attrs) ?? attrs.label;
+  const chip = source?.renderChip?.(attrs) ?? attrs.label;
+  const content = typeof chip === "string" ? <span className={chipText}>{chip}</span> : chip;
   const attributes = { "data-type": "reference", "data-reference-type": attrs.type, "data-id": attrs.id, "data-label": attrs.label, className };
   const preview = editable ? null : source?.renderPreview?.(attrs);
   if (preview != null && preview !== false) {
     return <PopoverTrigger>
-      <Button {...attributes} variant="link" aria-label={attrs.label} className={cn(className, "cursor-pointer rounded-control px-1.5 text-inherit [font-size:inherit] [line-height:inherit]")}>
+      <Button {...attributes} variant="link" aria-label={attrs.label} className={className}>
         {content}
       </Button>
       <Popover aria-label={attrs.label} size="compact">

@@ -74,6 +74,8 @@ test("the packed Kit exposes working component examples and shared controls", as
   const country = demo.getByRole("combobox", {name: "Country"});
   await expect(country).toHaveValue("Netherlands");
   await country.scrollIntoViewIfNeeded();
+  // The scroll event comes a frame later, and an open list closes when the page scrolls.
+  await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
   await country.focus();
   const france = page.getByRole("option", {name: "France"});
   await expect(france.locator("[data-slot=country-flag]")).toHaveAttribute("data-country", "FR");
@@ -129,19 +131,19 @@ test("manifest and compose validate and render a portable page with an invalid-n
   await expect(page.getByTestId("invalid-composition")).toContainText("Can't render MissingSmokeWidget");
 });
 
-test("a Kit Button opens a Kit Menu, animated by the Kit's Tailwind plugins", async ({ page }) => {
+test("a Kit Button opens a Kit Menu, animated by the Kit's Tailwind plugin", async ({ page }) => {
   // Recorded from the start event: on a busy machine the 180 ms entrance is over before its style can be read.
   await page.evaluate(() => {
-    const names: string[] = (window as unknown as { menuAnimations: string[] }).menuAnimations = [];
-    document.addEventListener("animationstart", (event) => {
-      if ((event.target as Element).matches('[data-slot="menu-popover"]')) names.push(event.animationName);
+    const names: string[] = (window as unknown as { menuTransitions: string[] }).menuTransitions = [];
+    document.addEventListener("transitionrun", (event) => {
+      if ((event.target as Element).matches('[data-slot="menu-popover"]')) names.push(event.propertyName);
     }, true);
   });
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
-  // entering:animate-in needs both tailwindcss-react-aria-components and tw-animate-css.
-  await expect.poll(() => page.evaluate(() => (window as unknown as { menuAnimations: string[] }).menuAnimations)).toContain("enter");
+  // entering:opacity-0 needs tailwindcss-react-aria-components: without it nothing changes, so nothing moves.
+  await expect.poll(() => page.evaluate(() => (window as unknown as { menuTransitions: string[] }).menuTransitions)).toContain("opacity");
   await page.getByRole("menuitem", { name: "Alpha" }).click();
   await expect(page.getByTestId("picked")).toHaveText("picked: alpha");
 });
@@ -214,9 +216,9 @@ test("notification count surfaces are opaque and readable in both themes", async
         return { tone: badge.getAttribute("data-tone"), alpha: fill[3], contrast: (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05) };
       });
       });
-      return results.length === 10 && results.every((result) => result.alpha === 255 && result.contrast >= 4.5);
+      return results.length === 14 && results.every((result) => result.alpha === 255 && result.contrast >= 4.5);
     }).toBe(true);
-    expect(results).toHaveLength(10);
+    expect(results).toHaveLength(14);
     for (const result of results) {
       expect(result.alpha, `${dark ? "dark" : "light"} ${result.tone}`).toBe(255);
       expect(result.contrast, `${dark ? "dark" : "light"} ${result.tone}`).toBeGreaterThanOrEqual(4.5);
@@ -235,18 +237,20 @@ test("Inter loads with the Revido stylistic features", async ({ page }) => {
   expect(font.features).toContain("ss01");
 });
 
-test("Kit utilities: scroll-fade-x fades only where there is more to scroll; scrollbar-subtle is thin", async ({ page }) => {
+test("Kit utilities: scroll-fade-x and -y fade only where there is more to scroll; scrollbar-subtle is thin", async ({ page }) => {
   const fadeEnd = (id: string) =>
     page.getByTestId(id).evaluate((el) => getComputedStyle(el).getPropertyValue("--kit-fade-end").trim());
   const fadeStart = (id: string) =>
     page.getByTestId(id).evaluate((el) => getComputedStyle(el).getPropertyValue("--kit-fade-start").trim());
-  // Overflowing row at scroll 0: right edge fades, left doesn't.
-  expect(await fadeEnd("fade-row")).toBe("24px");
-  expect(await fadeStart("fade-row")).toBe("0px");
-  // Scrolled to the end: left edge fades, right doesn't.
-  await page.getByTestId("fade-row").evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
-  await expect.poll(() => fadeEnd("fade-row")).toBe("0px");
-  expect(await fadeStart("fade-row")).toBe("24px");
+  for (const id of ["fade-row", "fade-column"]) {
+    // Overflowing at scroll 0: the far edge fades, the near one doesn't.
+    expect(await fadeEnd(id)).toBe("24px");
+    expect(await fadeStart(id)).toBe("0px");
+    // Scrolled to the end: the other way around.
+    await page.getByTestId(id).evaluate((el) => el.scrollTo({ left: el.scrollWidth, top: el.scrollHeight }));
+    await expect.poll(() => fadeEnd(id)).toBe("0px");
+    expect(await fadeStart(id)).toBe("24px");
+  }
   // A row that fits never fades.
   expect(await fadeEnd("fit-row")).toBe("0px");
   expect(await page.getByTestId("subtle-scroll").evaluate((el) => getComputedStyle(el).scrollbarWidth)).toBe("thin");

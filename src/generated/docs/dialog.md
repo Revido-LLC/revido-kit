@@ -8,9 +8,8 @@
 - Live docs: https://kit.revido.co/components/dialog
 
 Modal dialog: a focused task or decision that blocks the page until done.
-10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:
-none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
-so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
+10px radius, popover surface, dimmed backdrop, a short fade and zoom both ways (reduced motion:
+none). The page takes clicks again the moment it closes, while the dialog still fades. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
 `DialogBody` and `DialogFooter`; `DialogClose` closes it.
 
 Put it inside a `DialogTrigger` next to its trigger button, or control it with
@@ -39,15 +38,15 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the dialog has no `DialogTitle`. |
-| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the dialog; provide it when composing its body or slots. |
-| `className` | `string` |  | Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes. |
+| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | The dialog's parts: header, body and footer. |
+| `className` | `string` |  | Classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the dialog; use it to synchronize controlled state. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `overlayClassName` | `string` |  | Classes for the backdrop. |
 | `placement` | `"center" \| "top"` | `"center"` | `center` (default) or `top` (15vh from the top — command palettes, search). |
 | `role` | `"dialog" \| "alertdialog"` | `"dialog"` | ARIA role. AlertDialog passes `alertdialog`. |
@@ -149,10 +148,10 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
-      "description": "Content rendered inside the dialog; provide it when composing its body or slots."
+      "description": "The dialog's parts: header, body and footer."
     },
     "size": {
       "type": "string",
@@ -199,7 +198,7 @@ Usage fragment · Supply the application values shown below.
     },
     "defaultOpen": {
       "type": "boolean",
-      "description": "Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes."
+      "description": "Starts open, when uncontrolled."
     },
     "initialFocusRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
@@ -211,7 +210,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "overlayClassName": {
       "type": "string",
@@ -248,7 +247,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `children` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function or render prop; needs app code.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.
 - `initialFocusRef` — React refs point to mounted objects; wire them in the app.
 - `finalFocusRef` — React refs point to mounted objects; wire them in the app.

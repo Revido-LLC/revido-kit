@@ -6,7 +6,7 @@
   "dependencies": {
     "@revido/kit": "file:KIT_TARBALL",
     "lucide-react": "1.54.0",
-    "motion": "14.0.0",
+    "motion": "14.14.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

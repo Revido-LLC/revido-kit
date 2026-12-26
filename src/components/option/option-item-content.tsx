@@ -20,7 +20,7 @@ const TONES: Record<IconTone, string> = {
 
 /** The Kit priority glyph family: increasing bars, an urgent alert, and no priority. */
 export function PriorityIcon({ level }: {
-  /** Priority level shown by priority icon; set it from the item priority. */
+  /** Priority to show. */
   level: Extract<OptionLeading, { kind: "priority" }>["level"] }) {
   const className = cn("size-(--size-step-4) shrink-0", level === "urgent" ? "text-destructive" : "text-foreground-tertiary");
   if (level === "urgent") return <span aria-hidden data-slot="priority-icon" data-level={level} className={className}><Icon as={OctagonAlert} tone="danger" /></span>;
@@ -33,9 +33,9 @@ export function PriorityIcon({ level }: {
 
 /** The same decorative 16px leading box in lists, selected values and chips. */
 export function OptionLeadingContent({ leading, inheritColor = false }: {
-  /** Content placed before the main label in option leading content; use it for an icon, avatar or other identifier. */
+  /** Icon, avatar, status or other visual. */
   leading?: OptionLeading;
-  /** Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent. */
+  /** Use the surrounding text colour. */
   inheritColor?: boolean }) {
   if (!leading) return null;
   let visual: ReactNode;
@@ -62,40 +62,53 @@ function OptionShortcut({ shortcut }: { shortcut: string }) {
   return <Kbd {...props} ref={mergedRef} data-slot="option-shortcut" className="" />;
 }
 
+/** Decorative check of a chosen row; the row itself reports its selection. Internal. */
+export function OptionSelectionMark({ mode, isSelected }: { mode: "single" | "multiple"; isSelected: boolean }) {
+  return (
+    <span aria-hidden data-slot="option-selection" data-mode={mode} className={cn(
+      "flex size-(--size-step-4) shrink-0 items-center justify-center",
+      mode === "multiple" ? "rounded-sm border" : "text-primary-text",
+      mode === "multiple" && (isSelected ? "border-primary bg-primary text-primary-foreground" : "border-input"),
+    )}>
+      {isSelected ? <Check className={mode === "multiple" ? "size-(--size-step-3)" : "size-(--size-step-4)"} /> : null}
+    </span>
+  );
+}
+
 export interface OptionItemContentProps {
-  /** Accessible name for the option item content; provide it when the control needs a clear label. */
+  /** Text of the option. */
   label: ReactNode;
-  /** Supporting description below the command item title; provide it when the title needs context. */
+  /** Supporting line below the text. */
   description?: ReactNode;
   /** Neutral role/category chip, shown beside the name in lists only. */
   meta?: string;
-  /** Content placed before the main label in command item; use it for an icon, avatar or other identifier. */
+  /** Icon, avatar, status or other visual before the text. */
   leading?: OptionLeading;
-  /** Keyboard shortcut displayed by option item content; set it when the same action also has a registered shortcut. */
+  /** Shows a keyboard shortcut; the app registers the shortcut itself. */
   shortcut?: string;
-  /** Explain why the command item cannot be used; provide it when disabling an available-looking action. */
+  /** Why the option cannot be chosen; shown below the text. */
   disabledReason?: string;
-  /** Semantic colour treatment for the command item; choose it to convey status or action intent. */
+  /** Colour by intent: `danger` for a destructive action. */
   tone?: "default" | "danger";
-  /** Single or multiple selection treatment for command item; set it to match the owning picker. */
+  /** Selection mark that matches the owning picker. */
   selectionMode?: "none" | "single" | "multiple";
-  /** Controlled selected for the command item; provide it when the application owns this state. */
+  /** Shows the option as selected. */
   isSelected?: boolean;
   /** Closed controls omit description, shortcut and selection chrome. */
   presentation?: "list" | "value";
   /** RAC list primitives associate Text slots with their accessible labels. */
   textSlots?: boolean;
-  /** Layout classes for the label in option item content; use them only when the parent layout requires placement. */
+  /** Placement classes for the label. */
   labelClassName?: string;
-  /** ID of supporting description text for option item content; provide it to connect the option to accessible help. */
+  /** Element id of the description, for `aria-describedby`. */
   descriptionId?: string;
-  /** Text for the hide control in the option item content; customize it for the surrounding action. */
+  /** Leaves the text out, for an icon-only control that has its own accessible name. */
   hideLabel?: boolean;
   /** Match a selected control's foreground instead of the icon's default muted tone. */
   inheritIconColor?: boolean;
-  /** Controls whether the option item content submenu is shown or enabled; set it when that state applies. */
+  /** Shows the arrow of an item that opens a submenu. */
   hasSubmenu?: boolean;
-  /** Content placed after the main label in command item; use it for metadata or a secondary control. */
+  /** Metadata or a control after the text. */
   trailing?: ReactNode;
 }
 
@@ -111,18 +124,9 @@ export function OptionItemContent({
   const list = presentation === "list";
   const Label = textSlots ? Text : "span";
   const multi = list && selectionMode === "multiple";
-  const selection = (mode: "single" | "multiple") => (
-    <span aria-hidden data-slot="option-selection" data-mode={mode} className={cn(
-      "flex size-(--size-step-4) shrink-0 items-center justify-center",
-      mode === "multiple" ? "rounded-sm border" : "text-primary-text",
-      mode === "multiple" && (isSelected ? "border-primary bg-primary text-primary-foreground" : "border-input"),
-    )}>
-      {isSelected ? <Check className={mode === "multiple" ? "size-(--size-step-3)" : "size-(--size-step-4)"} /> : null}
-    </span>
-  );
   const twoLines = list && (description != null || disabledReason != null);
   return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 gap-2 text-start", twoLines ? "items-start [&>[data-slot=option-leading]]:h-(--size-step-5) [&>[data-slot=option-selection]]:h-(--size-step-5)" : "items-center", tone === "danger" && "text-destructive")}>
-    {multi ? selection("multiple") : null}
+    {multi ? <OptionSelectionMark mode="multiple" isSelected={isSelected} /> : null}
     <OptionLeadingContent leading={leading} inheritColor={inheritIconColor} />
     {!hideLabel ? <span data-slot="option-text" className="flex min-w-0 flex-1 flex-col">
       <span className="flex min-w-0 items-center gap-2">
@@ -137,7 +141,7 @@ export function OptionItemContent({
     </span> : null}
     {list && shortcut ? <OptionShortcut shortcut={shortcut} /> : null}
     {list ? trailing : null}
-    {list && selectionMode === "single" ? selection("single") : null}
+    {list && selectionMode === "single" ? <OptionSelectionMark mode="single" isSelected={isSelected} /> : null}
     {hasSubmenu ? <ChevronRight aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary rtl:rotate-180" /> : null}
   </span>;
 }

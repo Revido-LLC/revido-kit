@@ -1,6 +1,7 @@
 import { wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
 import { clampColors } from "../../scripts/gamut";
+import { AVATAR_COLORS } from "./avatar-colors";
 import { clampToSrgb, contrastRatio, contrastReport, CONTRAST_PAIRS, parseOklch, resolver } from "./contrast";
 import { defineTokens } from "./definitions";
 import { scaleEntries } from "./ramp";
@@ -84,6 +85,27 @@ describe("contrastReport", () => {
       expect(found.brand).toBe("#FACC15");
       expect(found.failures.length, found.brand).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("initials", () => {
+  it("are readable at both ends and in the middle of every gradient, in both modes", () => {
+    for (const mode of ["light", "dark"] as const) {
+      const { solid } = resolver(revidoTheme, mode);
+      for (const name of AVATAR_COLORS) {
+        const [start, end, text] = [solid(`avatar-${name}`), solid(`avatar-${name}-end`), solid(`avatar-${name}-foreground`)];
+        const middle = { ...start, r: (start.r + end.r) / 2, g: (start.g + end.g) / 2, b: (start.b + end.b) / 2 };
+        for (const [where, fill] of [["start", start], ["middle", middle], ["end", end]] as const) {
+          expect(contrastRatio(text, fill), `${mode} ${name} ${where}`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+  });
+
+  it("keep eight different colors that no brand changes", () => {
+    const fills = (theme: typeof revidoTheme) => AVATAR_COLORS.map((name) => resolver(theme, "light").raw(`avatar-${name}`));
+    expect(new Set(fills(revidoTheme)).size).toBe(8);
+    expect(fills(themes[1]!)).toEqual(fills(revidoTheme));
   });
 });
 

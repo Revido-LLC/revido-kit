@@ -9,8 +9,9 @@ DisclosurePanel.
 - Live docs: https://kit.revido.co/components/accordion-content
 
 The panel of an {@link AccordionItem}, built on React Aria's
-DisclosurePanel. It stays mounted while collapsed (hidden by React Aria), so
-drafts and scroll state survive a toggle. Visibility and the button link are
+DisclosurePanel. It opens and closes with a smooth height and stays mounted
+while collapsed (hidden by React Aria), so drafts and scroll state survive a
+toggle. `className` goes to the padded body. Visibility and the button link are
 wired by React Aria from the surrounding Disclosure.
 
 ## When to use
@@ -32,7 +33,7 @@ wired by React Aria from the surrounding Disclosure.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Collapsible panel body rendered inside the accordion section. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `label` | `ReactNode` |  | The content to display as the label. |
 | `labelElementType` | `ElementType` | `'label'` | The HTML element used to render the label, e.g. 'label', or 'span'. |
 | `render` | `DOMRenderFunction<"div", DisclosurePanelRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
@@ -94,7 +95,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",
@@ -118,5 +119,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.

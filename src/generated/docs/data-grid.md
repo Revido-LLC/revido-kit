@@ -40,31 +40,31 @@ label/empty-state props still take precedence. The complete catalog is in
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` (required) | `string` |  | Defines a string value that labels the current element. |
-| `columns` (required) | `DataGridColumn<T>[]` |  | Column definitions, including cell rendering and editing; provide them when configuring the grid. |
+| `columns` (required) | `DataGridColumn<T>[]` |  | The columns: header, cell rendering and editing. |
 | `data` (required) | `T[]` |  | Rows shown by the grid; replace them after loading or committing an edit. |
 | `onCellCommit` (required) | `(change: DataGridCellCommit) => Promise<void>` |  | Persist an edited cell; return a promise so the grid can show pending and failure states. |
 | `columnVisibility` | `Record<string, boolean>` |  | Omitted entries are visible. Controlled when provided. |
 | `columnWidths` | `Record<string, number>` |  | Controlled pixel widths; use onColumnWidthsChange to persist them. |
-| `disabledReason` | `string` |  | Explain why the data grid cannot be used; provide it when disabling an available-looking action. |
-| `emptyState` | `ReactNode` |  | Content shown when there are no rows; provide it to explain how to add or find data. |
+| `disabledReason` | `string` |  | With `isDisabled`, why the grid cannot be used. |
+| `emptyState` | `ReactNode` |  | Shown without rows: say how to add or find data. |
 | `frozenColumns` | `number` | `0` | Freeze the first N visible data columns (selection remains pinned too). |
 | `height` | `number` | `360` | Scroll viewport height in pixels. |
-| `isDisabled` | `boolean` | `false` | Disable interaction with the data grid; use it when the action is unavailable. |
-| `isReadOnly` | `boolean` | `false` | Prevent editing the data grid while keeping its content visible; use it for view-only contexts. |
-| `loading` | `boolean` | `false` | Show the data grid loading state; set it while data is being fetched. |
+| `isDisabled` | `boolean` | `false` | Turns the grid off. |
+| `isReadOnly` | `boolean` | `false` | Cells can be read, not edited. |
+| `loading` | `boolean` | `false` | Shows the loading state. |
 | `onColumnVisibilityChange` | `((visibility: Record<string, boolean>) => void)` |  | Receive visibility changes; use when column preferences are persisted. |
 | `onColumnWidthsChange` | `((widths: Record<string, number>) => void)` |  | Receive resized column widths; use when column sizing is persisted. |
 | `onRowOpen` | `((row: T) => void)` |  | Visible record action and Ctrl/Cmd+Enter from an active cell. |
 | `onRowSelectionChange` | `((ids: string[]) => void)` |  | Receive selected row IDs; use with selectable grids and app-owned selection. |
 | `overscan` | `number` | `5` | Extra mounted rows above and below the viewport. |
-| `readOnlyReason` | `string` |  | Explain why the data grid cannot be used; provide it when disabling an available-looking action. |
+| `readOnlyReason` | `string` |  | With `isReadOnly`, why the cells cannot be edited. |
 | `rowHeight` | `number` | `44` | Fixed row height for windowing; must fit the compact field. |
 | `selectable` | `boolean` | `false` | Enable row selection controls; use when the grid offers bulk actions. |
 | `selectedRowIds` | `string[]` |  | Controlled selected row IDs; provide with onRowSelectionChange when the app owns selection. |
 | `showColumnControls` | `boolean` | `true` | Include a column visibility toolbar. |
 | `virtualize` | `boolean` | `true` | Windowing can be disabled for short tables. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -446,23 +446,25 @@ Usage fragment · Supply the application values shown below.
           }
         ]
       },
-      "description": "Column definitions, including cell rendering and editing; provide them when configuring the grid."
+      "description": "The columns: header, cell rendering and editing."
     },
     "isReadOnly": {
       "type": "boolean",
-      "description": "Prevent editing the data grid while keeping its content visible; use it for view-only contexts.",
+      "description": "Cells can be read, not edited.",
       "default": false
     },
     "readOnlyReason": {
-      "$ref": "#/definitions/shared9"
+      "type": "string",
+      "description": "With `isReadOnly`, why the cells cannot be edited."
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the data grid; use it when the action is unavailable.",
+      "description": "Turns the grid off.",
       "default": false
     },
     "disabledReason": {
-      "$ref": "#/definitions/shared9"
+      "type": "string",
+      "description": "With `isDisabled`, why the grid cannot be used."
     },
     "columnVisibility": {
       "type": "object",
@@ -519,12 +521,12 @@ Usage fragment · Supply the application values shown below.
     },
     "loading": {
       "type": "boolean",
-      "description": "Show the data grid loading state; set it while data is being fetched.",
+      "description": "Shows the loading state.",
       "default": false
     },
     "emptyState": {
       "x-kit": "node",
-      "description": "Content shown when there are no rows; provide it to explain how to add or find data."
+      "description": "Shown without rows: say how to add or find data."
     },
     "showColumnControls": {
       "type": "boolean",
@@ -536,7 +538,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -560,11 +562,11 @@ Usage fragment · Supply the application values shown below.
       "description": "Initial column width in pixels."
     },
     "shared2": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Per-record restrictions stay navigable and expose the reason to assistive technology."
     },
     "shared3": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function or render prop; needs app code."
     },
     "shared4": {
       "anyOf": [
@@ -583,6 +585,10 @@ Usage fragment · Supply the application values shown below.
         "category-2",
         "category-3",
         "category-4",
+        "category-5",
+        "category-6",
+        "category-7",
+        "category-8",
         "danger",
         "info",
         "neutral",
@@ -682,10 +688,6 @@ Usage fragment · Supply the application values shown below.
         "options"
       ],
       "additionalProperties": false
-    },
-    "shared9": {
-      "type": "string",
-      "description": "Explain why the data grid cannot be used; provide it when disabling an available-looking action."
     }
   }
 }
@@ -852,19 +854,19 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `data[]` — Unresolved generic T requires an app binding.
-- `columns[].isDisabled` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].isReadOnly` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].disabledReason` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].readOnlyReason` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].render` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].getValue` — Function/render prop requires application code; it is not a literal or binding.
-- `columns[].loadOptions` — Function/render prop requires application code; it is not a literal or binding.
-- `onCellCommit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onColumnVisibilityChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onColumnWidthsChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onRowSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `columns[].isDisabled` — Function or render prop; needs app code.
+- `columns[].isReadOnly` — Function or render prop; needs app code.
+- `columns[].disabledReason` — Function or render prop; needs app code.
+- `columns[].readOnlyReason` — Function or render prop; needs app code.
+- `columns[].render` — Function or render prop; needs app code.
+- `columns[].getValue` — Function or render prop; needs app code.
+- `columns[].loadOptions` — Function or render prop; needs app code.
+- `onCellCommit` — Event handler; use component events/actions with an app binding.
+- `onColumnVisibilityChange` — Event handler; use component events/actions with an app binding.
+- `onColumnWidthsChange` — Event handler; use component events/actions with an app binding.
+- `onRowSelectionChange` — Event handler; use component events/actions with an app binding.
 - `onRowOpen.payload` — Unresolved generic T requires an app binding.
-- `onRowOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRowOpen` — Event handler; use component events/actions with an app binding.

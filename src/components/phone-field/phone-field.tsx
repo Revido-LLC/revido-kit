@@ -115,7 +115,7 @@ export interface PhoneFieldProps {
 }
 
 /** Flag, the longest dialling code (`+998`) in the size's own text, and the chevron. Measured in `e2e/field-parts.spec.ts`. */
-const PICKER_WIDTH = { sm: "w-(--size-step-24)", md: "w-(--size-step-28)", lg: "w-(--size-step-30)" } as const;
+const PICKER_WIDTH = { sm: "w-(--size-step-24) pointer-coarse:w-(--size-step-30)", md: "w-(--size-step-28) pointer-coarse:w-(--size-step-30)", lg: "w-(--size-step-30)" } as const;
 
 const digitCount = (text: string) => text.replace(/\D/g, "").length;
 /** Caret index just after the `digits`-th digit (or after a leading `+` when no digit precedes it). */

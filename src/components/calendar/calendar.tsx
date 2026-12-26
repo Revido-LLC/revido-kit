@@ -37,6 +37,7 @@ import {
   type DateValue,
   type RangeCalendarProps as AriaRangeCalendarProps,
 } from "react-aria-components";
+import { isKeyboardModality } from "../../lib/interaction-modality";
 import { cn } from "../../lib/cn";
 import { fieldStyles } from "../field/field";
 
@@ -136,7 +137,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
   return (
     <header className="flex items-center justify-between gap-1">
       {/* The accessible month/year heading the grid is labelled by. */}
-      <Heading className="sr-only">{title}</Heading>
+      <Heading className="m-0 sr-only">{title}</Heading>
       <div className="flex min-w-0 items-center gap-1">
         {view === "month" ? (
           <AriaButton slot={null} aria-label={t("Back to days")} onPress={() => setView("day")} className={iconButtonClassName}>
@@ -607,7 +608,9 @@ function CalendarBody({
     if (view !== "day") return;
     const travel = visibleStart.compare(previousStart.current);
     previousStart.current = visibleStart;
-    if (reducedMotion) {
+    // With a key held down, a fade per month would never let the dates come to rest.
+    if (reducedMotion || isKeyboardModality()) {
+      controls.stop();
       controls.set({ x: 0, opacity: 1 });
       return;
     }
@@ -615,7 +618,7 @@ function CalendarBody({
     const forward = (travel > 0) !== (direction === "rtl");
     // Animate the live grid in place: remounting it would break roving focus.
     void controls.start(
-      { x: [forward ? "4%" : "-4%", 0], opacity: [0, 1] },
+      { x: [forward ? "4%" : "-4%", 0], opacity: [0.6, 1] },
       { duration: 0.15, ease: [0.2, 0, 0, 1] },
     );
   }, [visibleStart, view, direction, controls, reducedMotion]);

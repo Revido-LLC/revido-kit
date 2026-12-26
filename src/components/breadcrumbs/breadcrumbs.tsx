@@ -31,7 +31,7 @@ export interface BreadcrumbItem {
 export type BreadcrumbsSize = "default" | "large";
 
 export interface BreadcrumbsProps {
-  /** Items rendered by the breadcrumbs; provide them when configuring its content. */
+  /** The trail, from the top level to the current page. */
   items: BreadcrumbItem[];
   /**
    * Most items shown before the middle collapses into a "…" menu. Default 4:
@@ -159,7 +159,7 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
         </AriaBreadcrumbs>
       ) : (
         // Ancestors only: no item is the current page, so RAC's last-is-current rule doesn't apply.
-        <ol className={cn("flex min-w-0 items-center gap-0.5", sizes.list)}>
+        <ol className={cn("m-0 flex min-w-0 items-center gap-0.5", sizes.list)}>
           {entries.map((entry) => (
             <li key={entry.id} className="flex min-w-0 items-center gap-0.5">
               {renderEntry(entry)}

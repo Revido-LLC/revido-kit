@@ -169,6 +169,101 @@ test.describe("link tabs on a server-rendered page", () => {
     await expect(strip(page).locator('[role=tab][tabindex="0"]')).toHaveCount(1);
   });
 
+  test.describe("a press on Files begun before hydration, which folds it into More", () => {
+    // Too narrow for any tab beside the selected one and More, in WebKit's narrower text too.
+    test.use({ viewport: { width: 230, height: 600 } });
+    type Point = { x: number; y: number };
+    /** Presses Files with the mouse or a finger, holds it while the page hydrates and gets time to fold, then `end`s it. */
+    const press = async (page: Page, how: "mouse" | "touch", query: string, end: (from: Point, touch: (type: "touchMove" | "touchEnd" | "touchCancel", point?: Point) => Promise<unknown>) => Promise<unknown>, target = tab(page, "files")) => {
+      await page.goto(`/tabs-hydration.html?${query}`);
+      const { x, y, width, height } = (await target.boundingBox())!;
+      const from = { x: x + width / 2, y: y + height / 2 };
+      // Only Chromium can hold a finger down.
+      const cdp = how === "touch" ? await page.context().newCDPSession(page) : undefined;
+      const touch = (type: string, point?: Point) => cdp!.send("Input.dispatchTouchEvent", { type: type as "touchStart", touchPoints: point ? [point] : [] });
+      if (how === "touch") await touch("touchStart", from);
+      else { await page.mouse.move(from.x, from.y); await page.mouse.down(); }
+      await hydrate(page);
+      await page.waitForTimeout(200);
+      expect(await visits(page)).toEqual([]);
+      await end(from, touch);
+    };
+    /** The strip has folded around the selected tab, which is its one tab stop, and stays that way. */
+    const settled = async (page: Page, selected: string, visited: string[]) => {
+      await expect(strip(page).locator("[role=tab]")).toHaveText([selected, "More"]);
+      await page.waitForTimeout(700);
+      await expect(strip(page).locator("[role=tab]")).toHaveText([selected, "More"]);
+      await expect(tab(page, selected)).toHaveAttribute("aria-selected", "true");
+      await expect(page.getByRole("tabpanel")).toHaveText(`${selected} panel`);
+      await expect(strip(page).locator('[role=tab][tabindex="0"]')).toHaveText([selected]);
+      await expect(page.getByRole("menu")).toHaveCount(0);
+      expect(await visits(page)).toEqual(visited);
+    };
+
+    for (const how of ["mouse", "touch"] as const) {
+      const release = (page: Page): Parameters<typeof press>[3] => (_from, touch) => how === "mouse" ? page.mouse.up() : touch("touchEnd");
+
+      for (const query of ["variant=primary", "variant=secondary", "strict", "plain", "plain&strict", "plain&uncontrolled"]) {
+        test(`selects it once, ${how}, ${query}`, how === "mouse" ? { tag: "@webkit" } : {}, async ({ page }) => {
+          await press(page, how, query, release(page));
+          await settled(page, "files", ["/files"]);
+          await strip(page).locator('[role=tab][tabindex="0"]').focus();
+          await page.keyboard.press("ArrowRight");
+          await expect(tab(page, "More sections")).toBeFocused();
+        });
+      }
+
+      for (const query of ["variant=primary", "plain"]) test(`does nothing when it ends elsewhere, ${how}, ${query}`, async ({ page }) => {
+        await press(page, how, query, async (_from, touch) => {
+          if (how === "mouse") { await page.mouse.move(20, 400); await page.mouse.up(); return; }
+          await touch("touchMove", { x: 20, y: 400 });
+          await touch("touchEnd");
+        });
+        await settled(page, "overview", []);
+        await tab(page, "More sections").click();
+        await page.getByRole("menuitem", { name: "files" }).click();
+        await expect(tab(page, "files")).toHaveAttribute("aria-selected", "true");
+        expect(await visits(page)).toEqual(["/files"]);
+      });
+
+      test(`does nothing on a disabled tab, ${how}`, async ({ page }) => {
+        await press(page, how, "plain&files-disabled", release(page));
+        await settled(page, "overview", []);
+      });
+
+      test(`does nothing on a button inside the tab but press that button, ${how}`, async ({ page }) => {
+        // Wide enough to reach the button before hydration, too narrow for all three tabs beside More.
+        await page.setViewportSize({ width: 360, height: 600 });
+        await press(page, how, "buttons", release(page), page.getByRole("button", { name: "kit" }));
+        await page.waitForTimeout(700);
+        await expect(tab(page, "files")).toHaveCount(0);
+        await expect(tab(page, "overview")).toHaveAttribute("aria-selected", "true");
+        expect(await visits(page)).toEqual([]);
+      });
+    }
+
+    test("does nothing when the finger scrolls the page", async ({ page }) => {
+      await press(page, "touch", "plain", async (from, touch) => {
+        await page.addStyleTag({ content: "main { min-height: 3000px !important }" });
+        for (const dy of [10, 20, 30, 20, 10, 0]) await touch("touchMove", { x: from.x, y: from.y - dy });
+        await touch("touchEnd");
+      });
+      await settled(page, "overview", []);
+    });
+
+    test("does nothing when the touch is cancelled", async ({ page }) => {
+      await press(page, "touch", "plain", (_from, touch) => touch("touchCancel"));
+      await settled(page, "overview", []);
+    });
+
+    test("opens a link tab with Enter as the browser does", async ({ page }) => {
+      await page.goto("/tabs-hydration.html");
+      await tab(page, "files").focus();
+      await page.keyboard.press("Enter");
+      await page.waitForURL("**/files");
+    });
+  });
+
   test("a press on a Kit button inside a tab begun before hydration acts once, and is not the tab's", { tag: "@webkit" }, async ({ page }) => {
     // Room for all three tabs on an iPhone too, so none folds into More.
     await page.setViewportSize({ width: 800, height: 600 });

@@ -69,19 +69,19 @@ export const listBoxClassName = "max-h-(--size-step-72) overflow-auto p-1 outlin
 
 export interface SelectItemProps extends Omit<ListBoxItemProps<object>, "className" | "children" | "style"> {
   className?: string;
-  /** Content rendered inside the select item; provide it when composing its body or slots. */
+  /** Text of the option. */
   children?: ReactNode;
-  /** Supporting description below the select item title; provide it when the title needs context. */
+  /** Supporting line below the text. */
   description?: ReactNode;
   /** Compact neutral metadata, rendered only in the option list. */
   meta?: string;
-  /** Content placed before the main label in select item; use it for an icon, avatar or other identifier. */
+  /** Icon, avatar, status or other visual before the text. */
   leading?: OptionLeading;
-  /** Keyboard shortcut displayed by select item; set it when the same action also has a registered shortcut. */
+  /** Shows a keyboard shortcut; the app registers the shortcut itself. */
   shortcut?: string;
-  /** Explain why the select item cannot be used; provide it when disabling an available-looking action. */
+  /** With `isDisabled`, why the option cannot be chosen. */
   disabledReason?: string;
-  /** Semantic colour treatment for the select item; choose it to convey status or action intent. */
+  /** Colour by intent: `danger` for a destructive choice. */
   tone?: "default" | "danger";
 }
 
@@ -112,11 +112,11 @@ export function SelectItem({ className, children, description, meta, leading, sh
 }
 
 export interface SelectSectionProps {
-  /** Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key. */
+  /** Stable key of the section. */
   id?: Key;
   /** Small heading above the group. */
   title?: ReactNode;
-  /** Content rendered inside the select section; provide it when composing its body or slots. */
+  /** The section's `SelectItem`s. */
   children: ReactNode;
   className?: string;
 }

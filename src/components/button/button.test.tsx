@@ -132,6 +132,21 @@ describe("Button", () => {
     expect(link).toHaveClass("hover:text-primary-text-hover", "pressed:opacity-75");
   });
 
+  it("takes the theme's depth on a live primary button only", () => {
+    const { rerender } = render(<Button>Save</Button>);
+    const classes = () => screen.getByRole("button", { name: "Save" });
+    expect(classes()).toHaveClass("shadow-button", "pressed:shadow-control-active");
+    for (const state of [{ disabled: true }, { loading: true }, { pending: true }, { disabled: true, disabledReason: "Not yet" }]) {
+      rerender(<Button {...state}>Save</Button>);
+      expect(classes(), JSON.stringify(state)).not.toHaveClass("shadow-button");
+      expect(classes(), JSON.stringify(state)).toHaveClass("shadow-none");
+    }
+    for (const variant of ["secondary", "outline", "primary-outline", "ghost", "quiet", "danger", "link"] as const) {
+      rerender(<Button variant={variant}>Save</Button>);
+      expect(classes(), variant).not.toHaveClass("shadow-button");
+    }
+  });
+
   it("keeps tactile press shadow on filled variants only, and drops it while inert", () => {
     render(<>
       <Button>Primary</Button>

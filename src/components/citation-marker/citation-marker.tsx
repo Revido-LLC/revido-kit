@@ -6,15 +6,15 @@ import { cn } from "../../lib/cn";
 import { interactiveMotion } from "../../lib/surface-styles";
 
 export interface CitationMarkerProps {
-  /** Citation index displayed by citation marker; provide it to match the source list. */
+  /** Number of the source in the source list. */
   number: number;
-  /** Visible title of the citation marker; provide it when the item needs a named heading. */
+  /** Title of the source. */
   title: string;
   /** Quoted source passage in citation marker; provide it so readers can inspect the citation. */
   passage: string;
   /** Optional source location included in the accessible name. */
   locator?: string;
-  /** Handle open from the citation marker; provide it when the application needs to respond to that interaction. */
+  /** Called with the number when the marker is pressed. */
   onOpen: (number: number) => void;
   className?: string;
 }
@@ -40,7 +40,7 @@ export function CitationMarker({ number, title, passage, locator, onOpen, classN
     >
       <div className="max-w-(--size-step-80) flex flex-col gap-2 p-2 text-body">
         <strong className="block text-foreground">{title}</strong>
-        <blockquote className="border-s-2 border-border ps-3 text-foreground-secondary">{passage}</blockquote>
+        <blockquote className="m-0 border-s-2 border-border ps-3 text-foreground-secondary">{passage}</blockquote>
       </div>
     </HoverCard>
   );

@@ -1,9 +1,10 @@
 "use client";
 
-import { BarChart3, FolderKanban, Home, Inbox, Languages, LogOut, Pin, Plus, Settings, Shield, Users } from "lucide-react";
+import { BarChart3, Bell, FolderKanban, Home, Inbox, Languages, LogOut, Pin, Plus, Settings, Shield, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Menu, MenuItem, MenuSeparator } from "../menu/menu";
+import { Popover, PopoverTrigger } from "../popover/popover";
 import {
   Sidebar,
   SidebarAccount,
@@ -183,7 +184,7 @@ export const { meta, examples } = defineExamples(
     description: "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",
     whenToUse: [
       "The primary navigation of an app shell (one per app).",
-      "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load.",
+      "Let people collapse it to the rail, and keep their choice in a cookie.",
     ],
     whenNotToUse: [
       "In-page navigation between views of one record — use segmented Tabs.",
@@ -194,8 +195,8 @@ export const { meta, examples } = defineExamples(
       "Enter — open the item; Enter / Space on a section expands it (peeks from the rail)",
       "Escape — close a peeking sidebar",
     ],
-    tokens: ["sidebar", "sidebar-foreground", "sidebar-accent", "sidebar-border", "sidebar-width", "sidebar-width-collapsed", "size-control", "shadow-popover"],
-    related: ["Tooltip", "Breadcrumbs", "Tabs"],
+    tokens: ["sidebar", "sidebar-foreground", "sidebar-accent", "sidebar-border", "sidebar-marker", "sidebar-width", "sidebar-width-collapsed", "size-control", "shadow-popover"],
+    related: ["AppFrame", "Breadcrumbs", "Tabs"],
     subcomponents: [
       "SidebarProvider",
       "SidebarHeader",
@@ -324,6 +325,37 @@ export const { meta, examples } = defineExamples(
 </SidebarItem>`,
     },
     {
+      name: "Totals and attention",
+      description: "A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.",
+      render: () => (
+        <Frame>
+          <SidebarProvider>
+            <SidebarColumn><Sidebar aria-label="Orders">
+              <SidebarContent>
+                <SidebarGroup label="Orders">
+                  <SidebarItem icon={<Inbox />} count={12} countTone="quiet" isActive>New</SidebarItem>
+                  <SidebarItem icon={<FolderKanban />} count={48} countTone="quiet">In progress</SidebarItem>
+                  <SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>
+                </SidebarGroup>
+              </SidebarContent>
+              <SidebarFooter>
+                <PopoverTrigger>
+                  <SidebarItem icon={<Bell />} count={2} badgeLabel="2 unread">Notifications</SidebarItem>
+                  <Popover aria-label="Notifications">Two orders are ready to ship.</Popover>
+                </PopoverTrigger>
+              </SidebarFooter>
+            </Sidebar></SidebarColumn>
+          </SidebarProvider>
+        </Frame>
+      ),
+      code: `<SidebarItem icon={<Inbox />} count={12} countTone="quiet" isActive>New</SidebarItem>
+<SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>
+<PopoverTrigger>
+  <SidebarItem icon={<Bell />} count={2} badgeLabel="2 unread">Notifications</SidebarItem>
+  <Popover aria-label="Notifications">…</Popover>
+</PopoverTrigger>`,
+    },
+    {
       name: "Primary action",
       description: "The app's one main action above the first group: a full-width primary button, an icon button in the rail.",
       render: () => (
@@ -354,13 +386,13 @@ export const { meta, examples } = defineExamples(
 </SidebarFooter>`,
     },
 
-    { name: "Rev current, pinned, disabled and empty", description: "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.", render: () => (
+    { name: "Row states", description: "Pinned and disabled rows.", render: () => (
       <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row">
         <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2 md:hidden"><SidebarTrigger /><span className="text-body font-semibold">Rev</span></div>
         <SidebarColumn><Sidebar aria-label="Rev"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarItem icon={<Home />} isActive>Overview</SidebarItem><SidebarItem icon={<FolderKanban />} isDisabled disabledReason="Reports are paused while the workspace reconnects">Reports</SidebarItem></SidebarGroup><SidebarGroup label="Recents"><SidebarItem icon={<Pin />} badge="Pinned" badgeLabel="Pinned" trailing={<span className="text-2xs">Today</span>} trailingLabel="Updated today" isActive>Portal access overview</SidebarItem><SidebarItem onPress={() => {}}>View more</SidebarItem></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarColumn>
       </div></SidebarProvider>
     ), code: `// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>` },
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>` },
     { name: "Rev empty recents", description: "The empty state appears only when there are no saved chats.", render: () => <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row"><div className="flex h-(--size-step-12) items-center border-b border-border px-2 md:hidden"><SidebarTrigger /></div><SidebarColumn><Sidebar aria-label="Rev empty"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Recents"><p className="px-2 text-xs text-foreground-tertiary">Saved chats appear here.</p></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarColumn></div></SidebarProvider>, code: `<SidebarGroup label="Recents"><p>Saved chats appear here.</p></SidebarGroup>` },
   ],
 );

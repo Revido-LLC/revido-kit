@@ -27,11 +27,11 @@ The current viewer's decision: one primary, one secondary and a concise reason.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `message` (required) | `ReactNode` |  | Main message shown by record decision bar; provide it when communicating the current state. |
-| `checklist` | `readonly ChecklistItem[]` |  | Requirement items shown by record decision bar; provide them when a decision depends on completion. |
-| `primary` | `RecordCta` |  | Primary action shown by record decision bar; provide it when users can complete the main next step. |
-| `secondary` | `RecordCta` |  | Secondary action in record decision bar; provide it when an alternative next step is available. |
-| `tone` | `"info" \| "warning"` | `"info"` | Semantic colour treatment for the record decision bar; choose it to convey status or action intent. |
+| `message` (required) | `ReactNode` |  | What has to be decided, or why. |
+| `checklist` | `readonly ChecklistItem[]` |  | What has to be done before deciding. |
+| `primary` | `RecordCta` |  | The main decision. |
+| `secondary` | `RecordCta` |  | The alternative decision. |
+| `tone` | `"info" \| "warning"` | `"info"` | Colour by meaning; `success` once every checklist item is done. |
 
 See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
@@ -80,7 +80,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "message": {
       "x-kit": "node",
-      "description": "Main message shown by record decision bar; provide it when communicating the current state."
+      "description": "What has to be decided, or why."
     },
     "tone": {
       "type": "string",
@@ -88,7 +88,7 @@ Usage fragment · Supply the application values shown below.
         "info",
         "warning"
       ],
-      "description": "Semantic colour treatment for the record decision bar; choose it to convey status or action intent.",
+      "description": "Colour by meaning; `success` once every checklist item is done.",
       "default": "info"
     },
     "primary": {
@@ -121,7 +121,7 @@ Usage fragment · Supply the application values shown below.
         "label"
       ],
       "additionalProperties": false,
-      "description": "Primary action shown by record decision bar; provide it when users can complete the main next step."
+      "description": "The main decision."
     },
     "secondary": {
       "type": "object",
@@ -153,7 +153,7 @@ Usage fragment · Supply the application values shown below.
         "label"
       ],
       "additionalProperties": false,
-      "description": "Secondary action in record decision bar; provide it when an alternative next step is available."
+      "description": "The alternative decision."
     },
     "checklist": {
       "type": "array",
@@ -196,7 +196,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Requirement items shown by record decision bar; provide them when a decision depends on completion."
+      "description": "What has to be done before deciding."
     }
   },
   "additionalProperties": false,
@@ -237,6 +237,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `primary.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `secondary.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `checklist[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `primary.onPress` — Event handler; use component events/actions with an app binding.
+- `secondary.onPress` — Event handler; use component events/actions with an app binding.
+- `checklist[].onAction` — Event handler; use component events/actions with an app binding.

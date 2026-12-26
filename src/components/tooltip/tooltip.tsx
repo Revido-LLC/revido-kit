@@ -5,8 +5,10 @@ import { mergeProps, mergeRefs, useFocusable } from "react-aria";
 import {
   Tooltip as AriaTooltip,
   TooltipTrigger,
+  TooltipTriggerStateContext,
   type TooltipProps as AriaTooltipProps,
 } from "react-aria-components";
+import { useTooltipTriggerState } from "react-stately";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 import { kitLayerStyle, popoverMotion, useOverlayPlacement } from "../../lib/overlay";
@@ -28,16 +30,23 @@ export interface TooltipProps {
   delay?: number;
   /** Delay before closing, ms. Default 0. */
   closeDelay?: number;
-  /** Disable interaction with the tooltip; use it when the action is unavailable. */
+  /** Never shows the tooltip. */
   isDisabled?: boolean;
-  /** Controlled open for the tooltip; provide it when the application owns this state. */
+  /** Open state, when the app controls it. */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the tooltip; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   className?: string;
 }
+
+const tooltipSurface = (size: "compact" | "wide") => cn(
+  `z-tooltip flex items-center gap-1.5 rounded-control ${surfaceTier.popover} border border-border px-2 py-1 text-xs text-popover-foreground shadow-popover`,
+  size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
+  popoverMotion,
+  "duration-(--duration-fast)",
+);
 
 /**
  * A short text hint for an icon-only or truncated control, optionally with its
@@ -83,13 +92,7 @@ export function Tooltip({
         offset={6}
         data-slot="tooltip"
         style={kitLayerStyle}
-        className={cn(
-          `z-tooltip flex items-center gap-1.5 rounded-control ${surfaceTier.popover} border border-border px-2 py-1 text-xs text-popover-foreground shadow-popover`,
-          size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
-          popoverMotion,
-          "duration-(--duration-fast) ease-standard",
-          className,
-        )}
+        className={cn(tooltipSurface(size), className)}
       >
         <span>{content}</span>
         {keys.length > 0 ? (
@@ -107,6 +110,24 @@ export function Tooltip({
         ) : null}
       </AriaTooltip>
     </TooltipTrigger>
+  );
+}
+
+/**
+ * An open tooltip on an element that cannot be wrapped, such as a chip that React Aria renders from a collection. The
+ * owner decides when it shows; `onClose` runs when the page scrolls away under it.
+ * @internal
+ */
+export function AnchoredTooltip({ anchor, onClose, children }: { anchor: Element; onClose: () => void; children: ReactNode }) {
+  const placementProps = useOverlayPlacement();
+  const state = useTooltipTriggerState({ isOpen: true, onOpenChange: (open) => { if (!open) onClose(); } });
+  return (
+    // React Aria's Tooltip reads its state from here, also without a trigger.
+    <TooltipTriggerStateContext.Provider value={state}>
+      <AriaTooltip {...placementProps} isOpen triggerRef={{ current: anchor }} placement="top" offset={6} data-slot="tooltip" style={kitLayerStyle} className={tooltipSurface("wide")}>
+        <span className="min-w-0 break-all">{children}</span>
+      </AriaTooltip>
+    </TooltipTriggerStateContext.Provider>
   );
 }
 

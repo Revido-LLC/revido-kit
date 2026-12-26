@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Download, ListFilter, MoreHorizontal, Plus, Share2, Sparkles, Trash2 } from "lucide-react";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
+import { Badge } from "../badge/badge";
 import { Tooltip } from "../tooltip/tooltip";
 import { Button } from "./button";
 import { HoldToConfirmButton } from "./hold-to-confirm-button";
@@ -57,13 +58,7 @@ function HoldToConfirmDemo() {
       <HoldToConfirmButton holdDurationMs={2000} onConfirm={confirm}>
         Hold to publish (2s)
       </HoldToConfirmButton>
-      <span
-        role="status"
-        aria-live="polite"
-        className="inline-flex h-control items-center rounded-badge bg-destructive-subtle px-2.5 text-xs font-medium tabular-nums text-destructive"
-      >
-        {confirmed} confirmed
-      </span>
+      <Badge tone="danger" role="status" aria-live="polite" className="tabular-nums">{confirmed} confirmed</Badge>
       <Button variant="ghost" size="sm" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>
         Reset
       </Button>

@@ -27,11 +27,11 @@ Numbered source marker with a read-only preview and a source-open action.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `number` (required) | `number` |  | Citation index displayed by citation marker; provide it to match the source list. |
-| `onOpen` (required) | `(number: number) => void` |  | Handle open from the citation marker; provide it when the application needs to respond to that interaction. |
+| `number` (required) | `number` |  | Number of the source in the source list. |
+| `onOpen` (required) | `(number: number) => void` |  | Called with the number when the marker is pressed. |
 | `passage` (required) | `string` |  | Quoted source passage in citation marker; provide it so readers can inspect the citation. |
-| `title` (required) | `string` |  | Visible title of the citation marker; provide it when the item needs a named heading. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `title` (required) | `string` |  | Title of the source. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `locator` | `string` |  | Optional source location included in the accessible name. |
 
 ## Examples
@@ -72,11 +72,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "number": {
       "type": "number",
-      "description": "Citation index displayed by citation marker; provide it to match the source list."
+      "description": "Number of the source in the source list."
     },
     "title": {
       "type": "string",
-      "description": "Visible title of the citation marker; provide it when the item needs a named heading."
+      "description": "Title of the source."
     },
     "passage": {
       "type": "string",
@@ -88,7 +88,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -119,4 +119,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpen` — Event handler; use component events/actions with an app binding.

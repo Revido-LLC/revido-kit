@@ -45,6 +45,8 @@ export function TopProgressBar({ active, delay = 120, label: labelMessageOverrid
   const label = labelMessageOverride === undefined ? t("Loading") : labelMessageOverride;
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
+  // Each run gets a new bar, so one that starts while the last still fades does not run backwards.
+  const [run, setRun] = useState(0);
   const phaseRef = useRef<Phase>("idle");
   phaseRef.current = phase;
 
@@ -54,6 +56,7 @@ export function TopProgressBar({ active, delay = 120, label: labelMessageOverrid
       if (phaseRef.current === "running") return;
       const timer = setTimeout(() => {
         setProgress(prefersReducedMotion() ? REDUCED : START);
+        setRun((value) => value + 1);
         setPhase("running");
       }, delay);
       return () => clearTimeout(timer);
@@ -99,12 +102,13 @@ export function TopProgressBar({ active, delay = 120, label: labelMessageOverrid
       data-slot="top-progress-bar"
       data-phase={phase}
       className={cn(
-        "pointer-events-none transition-opacity duration-(--duration-slow) ease-exit",
+        "pointer-events-none transition-opacity duration-(--duration-slow) ease-standard",
         phase === "fading" ? "opacity-0" : "opacity-100",
         className,
       )}
     >
       <div
+        key={run}
         className="h-(--size-progress-track) origin-left bg-primary transition-transform duration-(--duration-slow) ease-standard motion-reduce:transition-none"
         style={{ transform: `scaleX(${progress})` }}
       />

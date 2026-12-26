@@ -13,6 +13,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlShape, type ControlVariant } from "../../lib/control-styles";
+import { inputHints, type AutoCapitalizeProps } from "../../lib/input-hints";
 import {
   FieldHelp,
   FieldLabel,
@@ -23,7 +24,7 @@ import {
   type FieldSize,
 } from "../field/field";
 
-export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className" | "children" | "style">, FieldChromeProps {
+export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className" | "children" | "style">, FieldChromeProps, AutoCapitalizeProps {
   ref?: Ref<HTMLDivElement>;
   /** Classes for the root (label + control + help). */
   className?: string;
@@ -36,7 +37,7 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className"
   /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
   /** @default "Search" */
-  /** Hint shown before a value is entered; use it to suggest the expected search field input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
 }
 
@@ -67,6 +68,7 @@ export function SearchField({
   const placeholder = placeholderMessageOverride === undefined ? t("Search") : placeholderMessageOverride;
   return (
     <AriaSearchField
+      {...inputHints("search")}
       {...props}
       ref={ref}
       isDisabled={isDisabled}

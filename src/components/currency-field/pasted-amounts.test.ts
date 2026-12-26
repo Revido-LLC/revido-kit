@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { groupSizesOf, resolveSeparators } from "../../lib/number-text";
-import { createNumberText } from "../number-field/use-number-state";
+import { createNumberText, entered, written } from "../number-field/use-number-state";
 import { EMPTY_TEXT, editCurrencyText } from "./currency-text";
 
 /** One locale per way of writing amounts: side, separators, digits, shortened names, right to left. */
@@ -18,7 +18,7 @@ function readers(locale: string, currency: string) {
     decimals: new Intl.NumberFormat(locale, format).resolvedOptions().maximumFractionDigits!, units: [currency, ...units].map((unit) => unit.toLowerCase()),
   };
   const read = (text: string) => {
-    const number = numberText.parse(text, text);
+    const number = numberText.parse(entered(text));
     return [Number.isNaN(number) ? null : number, editCurrencyText(EMPTY_TEXT, { raw: text, caret: text.length, inserted: text }, options).next.value];
   };
   return { units, read };
@@ -58,7 +58,7 @@ describe("pasted amounts", () => {
 
   it("refuses an accounting amount with one bracket", () => {
     const text = createNumberText("en-US", { style: "currency", currency: "USD", currencySign: "accounting" }, {});
-    expect([text.parse("($1,234.00)", ""), text.parse("($1,234.00", ""), text.parse("$1,234.00)", "")]).toEqual([-1234, NaN, NaN]);
+    expect([text.parse(written("($1,234.00)")), text.parse(written("($1,234.00")), text.parse(written("$1,234.00)"))]).toEqual([-1234, NaN, NaN]);
   });
 
   it("lets a decimal separator of the app be typed first", () => {
@@ -79,7 +79,7 @@ describe("pasted amounts", () => {
     const wrong: string[] = [];
     for (const currency of ["USD", "EUR", "JPY", "KWD", "NOK", "PEN", "CVE", "INR", "IRR"]) for (const currencyDisplay of DISPLAYS) for (const currencySign of ["standard", "accounting"] as const) {
       const text = createNumberText(locale, { style: "currency", currency, currencyDisplay, currencySign }, {});
-      for (const value of [-1234, -3, 0, 7, 0.5, 1234567].filter((value) => Number.isInteger(value) || currency !== "JPY" && currency !== "IRR")) if (text.parse(text.format(value), "") !== value) wrong.push(`${currency} ${currencyDisplay} ${currencySign} ${text.format(value)}: ${text.parse(text.format(value), "")}`);
+      for (const value of [-1234, -3, 0, 7, 0.5, 1234567].filter((value) => Number.isInteger(value) || currency !== "JPY" && currency !== "IRR")) if (text.parse(written(text.format(value))) !== value) wrong.push(`${currency} ${currencyDisplay} ${currencySign} ${text.format(value)}: ${text.parse(written(text.format(value)))}`);
     }
     expect(wrong).toEqual([]);
   });

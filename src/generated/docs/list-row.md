@@ -36,8 +36,8 @@ on mouse and on touch (long press); controls inside the row never start a drag.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `title` (required) | `ReactNode` |  | Primary label (title). |
-| `children` | `ReactNode` |  | Content rendered inside the list row; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `children` | `ReactNode` |  | The row's content. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `leading` | `OptionLeading` |  | Semantic leading visual (status, priority, avatar, icon). |
 | `subtitle` | `ReactNode` |  | Secondary meta under the title (id, client, due…). |
 | `trailing` | `ReactNode` |  | Trailing property pickers / badges (status, assignee, priority). |
@@ -113,7 +113,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "title": {
       "x-kit": "node",
@@ -311,7 +311,7 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the list row; provide it when composing its body or slots."
+      "description": "The row's content."
     },
     "href": {
       "type": "string"
@@ -353,5 +353,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 - `value` — object is not a supported JSON type.

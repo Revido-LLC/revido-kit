@@ -6,7 +6,7 @@ Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style wi
 
 Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: https://kit.revido.co/docs.
 
-Theme: one Kit, adjusted through `createTheme` from "@revido/kit/tokens", never by restyling components. Besides colors, font and density it takes independent look values: `radius` {control, card, dialog, button, badge} in px, `shadow` {card, hover} strength (1 = default, 0 = flat), `border` {subtle, default, strong, input} strength (1 = default), `surface` light-mode gray steps {page: 0|25|50, canvas: 0|25|50|75|100}. A field beside buttons takes `shape="button"` to follow `radius.button`. Softer look: `radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 }`. Apply to a whole app: write `renderTokensCss([theme], clampToSrgb)` to a CSS file imported after `@revido/kit/css`. See a theme on any component before using it: `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both&bare=1` (parameters are the `createTheme` paths; wait for `[data-playground][data-ready=true]`).
+Theme: one Kit, adjusted through `createTheme` from "@revido/kit/tokens", never by restyling components. Besides colors, font and density it takes independent look values: `radius` {control, card, dialog, button, badge} in px, `shadow` {card, hover, button} strength (0 = flat; card and hover default to 1, button, the depth of primary buttons, to 0), `border` {subtle, default, strong, input} strength (1 = default), `surface` light-mode gray steps {page: 0|25|50, canvas: 0|25|50|75|100}, `font.labels` "uppercase"|"sentence" for group labels. Parts with their own look: `chat` {surface, incoming, outgoing, border, radius}, where `outgoing` is "brand-solid" by default and also takes "brand" for a soft tint, and `sidebar` {surface, current: "neutral"|"brand"|"raised", marker: px}, where a surface is "page"|"canvas"|"raised"|"sunken"|"brand". `frame` {inset, radius} in px turns the page inside `AppFrame` into a raised sheet; `avatar` {color: "neutral"|"auto"} colors initials from the name. Strengths (except `shadow.card`), `sidebar.current`, `avatar.color` and part surfaces also take one value per mode: `border: { strong: { light: 0.6 } }`; a mode left out keeps its default. A field beside buttons takes `shape="button"` to follow `radius.button`. Softer look: `radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 }`. Apply to a whole app: write `renderTokensCss([theme], clampToSrgb)` to a CSS file imported after `@revido/kit/css`. See a theme on any component before using it: `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both&bare=1` (parameters are the `createTheme` paths; wait for `[data-playground][data-ready=true]`).
 
 Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido/kit/docs/localization.md`.
 
@@ -94,6 +94,8 @@ when selected.
 paired with a sibling `<label htmlFor>`).
 - [RangeCalendar](https://kit.revido.co/components/range-calendar.md): Calendar for picking a start and end date: cobalt caps at the ends joined
 by a soft cobalt band (previewed while you hover after the first click).
+- [RecipientField](https://kit.revido.co/components/recipient-field.md) [beta]: One line of people with an e-mail address, as chips.
+- [RecipientFields](https://kit.revido.co/components/recipient-fields.md) [beta]: To, Cc and Bcc of a message: people as chips, with suggestions, pasted lists and addresses that can be corrected.
 - [SearchField](https://kit.revido.co/components/search-field.md): Search input with a leading magnifier and a clear button; Escape clears, Enter submits.
 - [Select](https://kit.revido.co/components/select.md): Single-choice popover. Pass items with id/label or nest SelectItem in SelectSection; control selectedKey with onSelectionChange, or initialize defaultSelectedKey.
 - [SelectItem](https://kit.revido.co/components/select-item.md): One shared option row in a Select, ComboBox or custom ListBox.
@@ -114,21 +116,22 @@ FieldError, wired for accessibility and validation by React Aria.
 - [AttachmentCard](https://kit.revido.co/components/attachment-card.md) [beta]: A sent file card with a type and size, or a thumbnail when an image preview is available.
 - [AttachmentChip](https://kit.revido.co/components/attachment-chip.md) [beta]: Compact draft chips and sent file cards with type and size.
 - [AttachmentList](https://kit.revido.co/components/attachment-list.md) [beta]: A wrapping row of draft chips or sent file cards.
-- [Avatar](https://kit.revido.co/components/avatar.md): Picture of a person (circle) or company (rounded square) with an initials fallback.
+- [Avatar](https://kit.revido.co/components/avatar.md): Picture of a person (circle) or company (rounded square) with an initials fallback, and an optional badge.
 - [AvatarFallback](https://kit.revido.co/components/avatar-fallback.md): Initials (or an icon) shown while the image loads, or when there is none.
 - [AvatarGroup](https://kit.revido.co/components/avatar-group.md): Overlapping stack of Avatars with a `+N` overflow chip.
 - [AvatarImage](https://kit.revido.co/components/avatar-image.md): The Avatar's image.
-- [Badge](https://kit.revido.co/components/badge.md): Small label: a soft tint plus text for a category, count or state. Corners follow the theme's radius.badge, a pill in the Revido theme.
+- [Badge](https://kit.revido.co/components/badge.md): Small read-only label: a colored dot for what kind, a soft tint for what state.
 - [BarChart](https://kit.revido.co/components/bar-chart.md): Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.
 - [Breakdown](https://kit.revido.co/components/breakdown.md) [beta]: How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
 - [ChatBubble](https://kit.revido.co/components/chat-bubble.md) [beta]: One accessible chat article with grouped corners, media, reply and delivery metadata.
 - [ChatComposerShell](https://kit.revido.co/components/chat-composer-shell.md) [beta]: Sticky, safe-area-aware composer layout.
-- [ChatDaySeparator](https://kit.revido.co/components/chat-day-separator.md) [beta]: In-flow date row with a sticky opaque pill and a transparent, nonblocking band.
+- [ChatDaySeparator](https://kit.revido.co/components/chat-day-separator.md) [beta]: Quiet date text that stays in view while its day scrolls.
 - [ChatMessageGroup](https://kit.revido.co/components/chat-message-group.md) [beta]: Consecutive bubbles, with an incoming avatar/name or outgoing origin once.
 - [ChatReplyPreview](https://kit.revido.co/components/chat-reply-preview.md) [beta]: Compact reply or editing context above a chat composer with a one-line snippet and cancellation.
 - [ChatSystemNotice](https://kit.revido.co/components/chat-system-notice.md) [beta]: A quiet event between sender groups; event sentences are consumer-owned and should be localized there.
 - [ChatThread](https://kit.revido.co/components/chat-thread.md) [beta]: Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.
 - [ChatUnreadDivider](https://kit.revido.co/components/chat-unread-divider.md) [beta]: Unread boundary.
+- [Chip](https://kit.revido.co/components/chip.md) [beta]: A person, tag or picked value that can be pressed or removed.
 - [CitationMarker](https://kit.revido.co/components/citation-marker.md) [beta]: A numbered source button with a quoted HoverCard preview and an open action.
 - [ComboChart](https://kit.revido.co/components/combo-chart.md) [beta]: Multi-series combination chart with positive/negative bars, overlaid lines, emphasized zero baseline, interactive legend, and shared category tooltips.
 - [ContextMeter](https://kit.revido.co/components/context-meter.md) [beta]: A small, labelled gauge for conversation context usage with warning and danger thresholds.
@@ -136,11 +139,15 @@ FieldError, wired for accessibility and validation by React Aria.
 - [ConversationOutline](https://kit.revido.co/components/conversation-outline.md) [beta]: Compact navigation for the user turns in a conversation.
 - [ConversationOutlineButton](https://kit.revido.co/components/conversation-outline-button.md) [beta]: Header control for a floating or docked panel with no outline gutter.
 - [ConversationOutlineMenu](https://kit.revido.co/components/conversation-outline-menu.md) [beta]: Your questions as a submenu inside the page's single overflow Menu.
+- [ConversationRow](https://kit.revido.co/components/conversation-row.md) [beta]: Inbox row for a ListView: who, when, about what, and the reply that waits.
 - [CountChip](https://kit.revido.co/components/count-chip.md): Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.
 - [CountryFlag](https://kit.revido.co/components/country-flag.md) [beta]: A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.
 - [DataGrid](https://kit.revido.co/components/data-grid.md) [beta]: Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.
 - [DataTable](https://kit.revido.co/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
 - [DescriptionList](https://kit.revido.co/components/description-list.md) [beta]: Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.
+- [EmailMessage](https://kit.revido.co/components/email-message.md) [beta]: An email someone received or sent, in the reading layout of an inbox, alone or in an EmailThread.
+- [EmailThread](https://kit.revido.co/components/email-thread.md) [beta]: An email conversation: the subject as a heading, its emails with a hairline between them, and a long run of older
+ones folded into one quiet line.
 - [FilePreview](https://kit.revido.co/components/file-preview.md): In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.
 - [GroupedBarChart](https://kit.revido.co/components/grouped-bar-chart.md) [beta]: Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).
 - [Icon](https://kit.revido.co/components/icon.md): Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.
@@ -281,7 +288,7 @@ added automatically), the second the nested `Menu`.
 - [Command](https://kit.revido.co/components/command.md): Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
 - [CommandDialog](https://kit.revido.co/components/command-dialog.md): The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
 - [CommandEmpty](https://kit.revido.co/components/command-empty.md): Shown when nothing matches the search.
-- [CommandGroup](https://kit.revido.co/components/command-group.md): A titled group of items (`heading` renders small uppercase).
+- [CommandGroup](https://kit.revido.co/components/command-group.md): A titled group of items (`heading` renders as a small label).
 - [CommandInput](https://kit.revido.co/components/command-input.md): The search field (36px row with a search icon).
 - [CommandItem](https://kit.revido.co/components/command-item.md): One result.
 - [CommandList](https://kit.revido.co/components/command-list.md): Scrollable results area (max 320px; `size="lg"` or `CommandDialog size="lg"` allows up to 60% of the viewport).
@@ -329,6 +336,7 @@ DisclosurePanel.
 - [AccordionTrigger](https://kit.revido.co/components/accordion-trigger.md) [beta]: The heading row of an {@link AccordionItem}: a real button in a level-3
 heading, labelled by its children, with the rotating chevron on the start
 side.
+- [AppFrame](https://kit.revido.co/components/app-frame.md) [beta]: The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.
 - [AuthLayout](https://kit.revido.co/components/auth-layout.md) [beta]: Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.
 - [Card](https://kit.revido.co/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
 - [CardAction](https://kit.revido.co/components/card-action.md): Top-right slot in a CardHeader for a button or menu.
@@ -338,13 +346,14 @@ side.
 - [CardHeader](https://kit.revido.co/components/card-header.md): Title row of a Card; puts a CardAction in a right-hand column automatically.
 - [CardTitle](https://kit.revido.co/components/card-title.md): Card heading text (semibold).
 - [CollapsibleCard](https://kit.revido.co/components/collapsible-card.md) [beta]: Card with a trailing header chevron that expands or collapses its body, optionally persisting state per viewer.
+- [ComposerSurface](https://kit.revido.co/components/composer-surface.md) [beta]: The composer's sheet without an editor, for a prepared reply shown as text.
 - [Disclosure](https://kit.revido.co/components/disclosure.md): Collapsible record section with a count chip, independent add and header actions, and placement-based emptiness; empty lists start collapsed.
 - [KanbanBoard](https://kit.revido.co/components/kanban-board.md): Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.
 - [KanbanCard](https://kit.revido.co/components/kanban-card.md): Shared lane-card surface; app links, press handlers and drag sensors stay with the board.
 - [KanbanCardFooter](https://kit.revido.co/components/kanban-card-footer.md): Last row: meta (client, value) on the left, measures and the avatar on the right.
 - [KanbanCardHeader](https://kit.revido.co/components/kanban-card-header.md): First row: display id on the left, actions on the right.
 - [KanbanCardMenuButton](https://kit.revido.co/components/kanban-card-menu-button.md): The "⋯" button (or another icon via `children`).
-- [KanbanCardTag](https://kit.revido.co/components/kanban-card-tag.md): An outline tag chip ("Bug", "Portal").
+- [KanbanCardTag](https://kit.revido.co/components/kanban-card-tag.md): A tag chip ("Bug", "Portal"): an outline, or the dot look for a category tone.
 - [KanbanCardTags](https://kit.revido.co/components/kanban-card-tags.md): Wrapping row for the priority badge and tags.
 - [KanbanCardTitle](https://kit.revido.co/components/kanban-card-title.md): Card title: body text, clamped to two lines.
 - [KanbanColumn](https://kit.revido.co/components/kanban-column.md): A status lane with a labelled header and independently scrolling body.
@@ -382,6 +391,7 @@ halo.
 - [ResponsivePanel](https://kit.revido.co/components/responsive-panel.md) [beta]: An inline detail or composer panel that becomes a focus-contained phone dialog.
 - [Separator](https://kit.revido.co/components/separator.md) [beta]: A 1px legible rule between groups of content, horizontal or vertical.
 - [Slot](https://kit.revido.co/components/slot.md): Merges props into its single child for Kit asChild compositions.
+- [ThreadHeader](https://kit.revido.co/components/thread-header.md) [beta]: The top of a conversation or record pane: who it is, one quiet line, and its actions.
 - [ViewToolbar](https://kit.revido.co/components/view-toolbar.md): The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right.
 - [WorkItemKanbanCard](https://kit.revido.co/components/work-item-kanban-card.md): The standard work-item card: id + menu, title, priority + tags, client, SP, avatar.
 

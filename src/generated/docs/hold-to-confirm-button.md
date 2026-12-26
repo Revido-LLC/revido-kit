@@ -36,7 +36,7 @@ impossible there. Not for routine actions (use `Button`) or undoable ones.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `onConfirm` (required) | `() => void` |  | Runs once the button has been held for `holdDurationMs`. |
-| `children` | `ReactNode` |  | Content rendered inside the hold to confirm button; provide it when composing its body or slots. |
+| `children` | `ReactNode` |  | Button text. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
 | `holdDurationMs` | `number` | `1200` | How long the press must be held, in milliseconds. |
 | `holdHint` | `string` |  | Screen-reader instruction, linked with `aria-describedby`. Default: "Press and hold for 1.2 seconds to confirm." Translate it when you localise. |
@@ -46,7 +46,7 @@ impossible there. Not for routine actions (use `Button`) or undoable ones.
 | `shape` | `"button" \| "pill" \| "control"` |  | `button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height: a compact size in dense toolbars, an icon size for icon-only buttons. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Button](https://kit.revido.co/components/button.md) for the complete composition.
 
@@ -186,11 +186,11 @@ const [confirmed, setConfirmed] = useState(0);
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the hold to confirm button; provide it when composing its body or slots."
+      "description": "Button text."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -258,6 +258,6 @@ const [confirmed, setConfirmed] = useState(0);
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onConfirm` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onConfirm` — Event handler; use component events/actions with an app binding.

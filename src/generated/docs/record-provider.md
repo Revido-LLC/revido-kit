@@ -27,12 +27,12 @@ Supplies Kit record surfaces with app-owned loading and actions, and hosts one r
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the record provider; provide it when composing its body or slots. |
-| `loadDetail` (required) | `(ref: RecordRef) => Promise<RecordDetailResult>` |  | Asynchronous loader for a record detail; provide it when record provider opens a record preview. |
-| `loadSummaries` (required) | `(refs: RecordRef[]) => Promise<RecordResult[]>` |  | Asynchronous batch loader for record summaries; provide it when record provider renders referenced records. |
+| `children` (required) | `ReactNode` |  | The part of the app that shows records. |
+| `loadDetail` (required) | `(ref: RecordRef) => Promise<RecordDetailResult>` |  | Loads the detail of a record when its preview opens. |
+| `loadSummaries` (required) | `(refs: RecordRef[]) => Promise<RecordResult[]>` |  | Loads the summaries of the records on screen, in one batch. |
 | `canAskRev` | `boolean` | `true` | Whether the current reader can use Rev; controls the panel action. |
-| `onAskRev` | `((summary: RecordSummary) => void)` |  | Handle ask Rev from the record provider; provide it when the application needs to respond to that interaction. |
-| `onOpenPage` | `((summary: RecordSummary) => void)` |  | Handle open Page from the record provider; provide it when the application needs to respond to that interaction. |
+| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. |
+| `onOpenPage` | `((summary: RecordSummary) => void)` |  | Called for "Open page"; without it the record's `href` opens. |
 | `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Return true after the host opens an editable same-project issue; call back to restore this peek. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Used when a workspace's editable drawer hands its place to a read-only record. |
 
@@ -84,15 +84,15 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the record provider; provide it when composing its body or slots."
+      "description": "The part of the app that shows records."
     },
     "loadSummaries": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Asynchronous batch loader for record summaries; provide it when record provider renders referenced records."
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Loads the summaries of the records on screen, in one batch."
     },
     "loadDetail": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Asynchronous loader for a record detail; provide it when record provider opens a record preview."
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Loads the detail of a record when its preview opens."
     },
     "canAskRev": {
       "type": "boolean",
@@ -684,7 +684,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         },
         "back": {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       },
       "required": [
@@ -703,13 +703,13 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `loadSummaries` — Function/render prop requires application code; it is not a literal or binding.
-- `loadDetail` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenPage.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onOpenPage` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onAskRev.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onAskRev` — Event handlers are not settable props; use component events/actions with an app binding.
-- `returnToWorkspace.onBack` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onOpenWorkspaceIssue.back` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenWorkspaceIssue` — Event handlers are not settable props; use component events/actions with an app binding.
+- `loadSummaries` — Function or render prop; needs app code.
+- `loadDetail` — Function or render prop; needs app code.
+- `onOpenPage.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpenPage` — Event handler; use component events/actions with an app binding.
+- `onAskRev.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onAskRev` — Event handler; use component events/actions with an app binding.
+- `returnToWorkspace.onBack` — Event handler; use component events/actions with an app binding.
+- `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpenWorkspaceIssue.back` — Function or render prop; needs app code.
+- `onOpenWorkspaceIssue` — Event handler; use component events/actions with an app binding.

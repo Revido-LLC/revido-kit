@@ -28,7 +28,7 @@ clipping containers and stays inside an existing modal boundary.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Contents that use the scoped theme, including controls that open overlays. |
 | `theme` (required) | `KitThemeSnapshot` |  | Portable theme variables and display mode for this region. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -113,7 +113,7 @@ export default function ThemedDrawer() {
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

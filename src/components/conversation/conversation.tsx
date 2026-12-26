@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowDown } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref, type UIEvent } from "react";
 import { cn } from "../../lib/cn";
+import { threadColumn } from "../../lib/thread-styles";
 import { Button } from "../button/button";
 import { ConversationOutline, type ConversationOutlineItem } from "./conversation-outline";
 
@@ -16,8 +17,8 @@ export interface ConversationProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   "aria-label"?: string;
   /** A reply is being produced. Sets `aria-busy` on the log so a screen reader announces the reply once, when it settles. @default false */
   isBusy?: boolean;
-  /** `readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels). @default "readable" */
-  width?: "readable" | "full";
+  /** `readable` centres a 36rem column; `wide` a 784px one, for customer threads and email; `full` uses the whole width (side panels). @default "readable" */
+  width?: "readable" | "wide" | "full";
   /** Space between messages: `default` for a page, `compact` for a side panel. @default "default" */
   density?: "default" | "compact";
   /** Keep the newest content in view while the reader is at the bottom. Never moves a reader who has scrolled up. @default true */
@@ -124,8 +125,8 @@ export function Conversation({
         // position-exception: outline, jump control and fade overlay the log
         "absolute end-3 top-3 z-raised hidden @[42rem]/conversation:flex"
       } /> : null}
-      <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("grid min-h-0 flex-1 justify-items-center overflow-y-auto scrollbar-subtle px-4 pt-10 pb-6 outline-none md:px-6 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", scrollClassName)}>
-        <div ref={contentRef} data-slot="conversation-content" className={cn("flex w-full min-w-0 flex-col", width === "readable" && "max-w-(--conversation-width)", density === "compact" ? "gap-9" : "gap-10")}>
+      <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("grid min-h-0 flex-1 justify-items-center overflow-y-auto scrollbar-subtle pt-10 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", footer ? "pb-12" : "pb-6", width === "wide" ? threadColumn.gutter : "px-4 md:px-6", scrollClassName)}>
+        <div ref={contentRef} data-slot="conversation-content" className={cn("flex w-full min-w-0 flex-col", width === "readable" && "max-w-(--conversation-width)", width === "wide" && threadColumn.text, density === "compact" ? "gap-9" : "gap-10")}>
           {children}
         </div>
       </div>
@@ -138,7 +139,7 @@ export function Conversation({
           // position-exception: outline, jump control and fade overlay the log
           "pointer-events-none absolute inset-x-0 bottom-full flex h-(--size-step-12) items-center justify-center"
         }><Button size="sm" variant="secondary" className="pointer-events-auto shadow-popover" onPress={jumpToLatest}><ArrowDown aria-hidden />{jumpToLatestLabel}</Button></div> : null}
-        <div className={cn("relative w-full min-w-0", width === "readable" && "max-w-(--conversation-width)")}>{footer}</div>
+        <div className={cn("relative w-full min-w-0", width === "readable" && "max-w-(--conversation-width)", width === "wide" && threadColumn.footer)}>{footer}</div>
       </div> : null}
       {showJump && !footer ? (
         <div className={

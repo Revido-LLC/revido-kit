@@ -29,11 +29,11 @@ renders nothing — for record pages whose body shows its own record heading
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` (required) | `string` |  | Visible title of the page title; provide it when the item needs a named heading. |
-| `accessory` | `ReactNode` |  | Content beside the title in page title; use it for a status or compact supporting control. |
+| `title` (required) | `string` |  | Page title. |
+| `accessory` | `ReactNode` |  | Status or small control beside the title. |
 | `accessoryPlacement` | `"below" \| "inline"` | `"below"` | Keep title and accessory on one row, including in compact page bars. |
 | `ancestors` | `{ label: string; href?: string; }[]` |  | Replaces the route-derived ancestors in the bar (real names instead of ids or slugs). |
-| `count` | `number` |  | Numeric total shown by page title; provide it when users need the size of the associated set. |
+| `count` | `number` |  | Item count, shown after the title. |
 
 See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
@@ -78,15 +78,15 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "title": {
       "type": "string",
-      "description": "Visible title of the page title; provide it when the item needs a named heading."
+      "description": "Page title."
     },
     "count": {
       "type": "number",
-      "description": "Numeric total shown by page title; provide it when users need the size of the associated set."
+      "description": "Item count, shown after the title."
     },
     "accessory": {
       "x-kit": "node",
-      "description": "Content beside the title in page title; use it for a status or compact supporting control."
+      "description": "Status or small control beside the title."
     },
     "accessoryPlacement": {
       "type": "string",

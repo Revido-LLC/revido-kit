@@ -28,11 +28,11 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `icon` | `LucideIcon` |  | Icon shown by inline status; choose it when the item needs a recognizable visual cue. |
-| `tone` | `InlineStatusTone` | `"neutral"` | Semantic colour treatment for the inline status; choose it to convey status or action intent. |
-| `tooltip` | `string` |  | Accessible explanatory tooltip for inline status; provide it when its label alone is unclear. |
+| `icon` | `LucideIcon` |  | Replaces the tone's icon. |
+| `tone` | `InlineStatusTone` | `"neutral"` | Colour and default icon by meaning. |
+| `tooltip` | `string` |  | Explains the status on hover, focus or press. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -94,23 +94,23 @@ Usage fragment · Supply the application values shown below.
         "danger",
         "info"
       ],
-      "description": "Semantic colour treatment for the inline status; choose it to convey status or action intent.",
+      "description": "Colour and default icon by meaning.",
       "default": "neutral"
     },
     "icon": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Icon shown by inline status; choose it when the item needs a recognizable visual cue."
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Replaces the tone's icon."
     },
     "tooltip": {
       "type": "string",
-      "description": "Accessible explanatory tooltip for inline status; provide it when its label alone is unclear."
+      "description": "Explains the status on hover, focus or press."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -127,6 +127,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `icon` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `icon` — Function or render prop; needs app code.

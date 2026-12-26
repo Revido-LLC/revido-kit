@@ -103,7 +103,7 @@ export function Demo() {
           {BADGE_TONES.map((tone) => (
             <Button key={tone} variant="ghost" size="icon-sm" className="relative" aria-label={`${tone} notifications (62 unread)`}>
               <Bell aria-hidden />
-              <Badge tone={tone} size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
+              <Badge tone={tone} variant="soft" size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
             </Button>
           ))}
         </div>
@@ -146,6 +146,9 @@ export function Demo() {
           {["Overview", "Issues", "Triage", "Milestones", "QA", "Team"].map((tab) => (
             <span key={tab} className="shrink-0">{tab}</span>
           ))}
+        </div>
+        <div data-testid="fade-column" className="h-16 overflow-y-auto scroll-fade-y">
+          {["Overview", "Issues", "Triage", "Milestones", "QA", "Team"].map((tab) => <p key={tab}>{tab}</p>)}
         </div>
         <div data-testid="fit-row" className="flex w-80 gap-4 overflow-x-auto scroll-fade-x">
           <span>Overview</span>

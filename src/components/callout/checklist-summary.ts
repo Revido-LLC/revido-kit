@@ -1,8 +1,8 @@
 /** Required-item progress, for a Callout or section header rather than a separate row. */
 export interface ChecklistSummary {
-  /** Number of required items already complete; use it to show progress toward readiness. */
+  /** Number of required items that are complete. */
   done: number;
-  /** Total required items; use it with done to show the completion ratio. */
+  /** Number of required items. */
   total: number;
 }
 

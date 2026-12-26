@@ -8,21 +8,21 @@ import { Button } from "../button/button";
 
 export interface CursorPaginationProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
-  /** Controls whether the cursor pagination previous is shown or enabled; set it when that state applies. */
+  /** There is an earlier page; turns the previous button on. */
   hasPrevious: boolean;
-  /** Controls whether the cursor pagination next is shown or enabled; set it when that state applies. */
+  /** There is a later page; turns the next button on. */
   hasNext: boolean;
-  /** Handle previous from the cursor pagination; provide it when the application needs to respond to that interaction. */
+  /** Called for the previous page. */
   onPrevious: () => void;
-  /** Handle next from the cursor pagination; provide it when the application needs to respond to that interaction. */
+  /** Called for the next page. */
   onNext: () => void;
   /** Disable navigation while the next result window is loading. */
   isPending?: boolean;
   /** App-owned window summary; no total or page count is inferred. */
   summary?: ReactNode;
-  /** Text for the previous control in the cursor pagination; customize it for the surrounding action. */
+  /** Accessible name of the previous button. @default "Previous results" */
   previousLabel?: string;
-  /** Text for the next control in the cursor pagination; customize it for the surrounding action. */
+  /** Accessible name of the next button. @default "Next results" */
   nextLabel?: string;
 }
 

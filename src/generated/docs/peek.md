@@ -45,15 +45,15 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when there is no PeekTitle. |
-| `children` | `ReactNode` |  | Content rendered inside the peek; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `defaultExpanded` | `boolean` | `false` | Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes. |
-| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the peek; use it when the application does not control subsequent changes. |
+| `children` | `ReactNode` |  | The panel's content. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `defaultExpanded` | `boolean` | `false` | Starts expanded, when uncontrolled. |
+| `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `expanded` | `boolean` |  | Controlled expanded (full-width) state. |
-| `isOpen` | `boolean` |  | Controlled open for the peek; provide it when the application owns this state. |
+| `isOpen` | `boolean` |  | Open state, when the app controls it. |
 | `onExitComplete` | `(() => void)` |  | Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the peek; use it to synchronize controlled state. |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the peek; use it to synchronize controlled state. |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when the panel expands or shrinks. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `size` | `"default" \| "md" \| "record" \| "sm"` | `"default"` | Initial width from Kit layout tokens, before optional user resizing. |
 | `widthCookie` | `string` |  | Cookie name used to remember the peek width across sessions (e.g. `"revido-peek-width"`). Omit to skip persistence. |
 
@@ -138,15 +138,15 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the peek; provide it when composing its body or slots."
+      "description": "The panel's content."
     },
     "isOpen": {
       "type": "boolean",
-      "description": "Controlled open for the peek; provide it when the application owns this state."
+      "description": "Open state, when the app controls it."
     },
     "defaultOpen": {
       "type": "boolean",
-      "description": "Initial uncontrolled open for the peek; use it when the application does not control subsequent changes."
+      "description": "Starts open, when uncontrolled."
     },
     "widthCookie": {
       "type": "string",
@@ -169,12 +169,12 @@ Usage fragment · Supply the application values shown below.
     },
     "defaultExpanded": {
       "type": "boolean",
-      "description": "Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes.",
+      "description": "Starts expanded, when uncontrolled.",
       "default": false
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -220,6 +220,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onExitComplete` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `onExitComplete` — Event handler; use component events/actions with an app binding.
+- `onExpandedChange` — Event handler; use component events/actions with an app binding.

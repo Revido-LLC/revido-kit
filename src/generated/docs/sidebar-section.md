@@ -29,20 +29,20 @@ section open, so nested pages stay one click away.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Nested items (28px rows, 14px icons), shown indented under the header when expanded. |
-| `label` (required) | `string` |  | Accessible name for the sidebar section; provide it when the control needs a clear label. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `defaultExpanded` | `boolean` | `false` | Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes. |
+| `children` (required) | `ReactNode` |  | Nested items, shown when expanded. |
+| `label` (required) | `string` |  | Visible name of the section; its accessible name in the rail. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `defaultExpanded` | `boolean` | `false` | Starts expanded, when uncontrolled. |
 | `expanded` | `boolean` |  | Controlled expanded state. |
-| `icon` | `ReactNode` |  | Icon shown by sidebar section; choose it when the item needs a recognizable visual cue. |
-| `isActive` | `boolean` |  | Highlights the header (e.g. the current page is inside the section). |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the sidebar section; use it to synchronize controlled state. |
+| `icon` | `ReactNode` |  | Leading icon; the only visible part in the rail. |
+| `isActive` | `boolean` |  | The current page is inside the section. |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when the section expands or collapses. |
 
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
 
-### Rev current, pinned, disabled and empty
+### Row states
 
 Shows SidebarSection in the Sidebar pattern. Use it when composing that part of Sidebar.
 
@@ -50,15 +50,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ## Tokens
 
-- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar` — Role: canvas surface tier. Sidebar background. Theme: sidebar.surface. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. Theme: sidebar.current. (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--sidebar-marker` — Width of the brand marker beside the active sidebar item; 0 hides it. Theme: sidebar.marker. (0rem)
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
 - `--size-control` — Default control height. (2rem)
@@ -66,7 +67,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Related
 
-- [Tooltip](https://kit.revido.co/components/tooltip.md)
+- [AppFrame](https://kit.revido.co/components/app-frame.md)
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md)
 - [Tabs](https://kit.revido.co/components/tabs.md)
 
@@ -86,15 +87,15 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "icon": {
       "x-kit": "node",
-      "description": "Icon shown by sidebar section; choose it when the item needs a recognizable visual cue."
+      "description": "Leading icon; the only visible part in the rail."
     },
     "label": {
       "type": "string",
-      "description": "Accessible name for the sidebar section; provide it when the control needs a clear label."
+      "description": "Visible name of the section; its accessible name in the rail."
     },
     "isActive": {
       "type": "boolean",
-      "description": "Highlights the header (e.g. the current page is inside the section)."
+      "description": "The current page is inside the section."
     },
     "expanded": {
       "type": "boolean",
@@ -102,16 +103,16 @@ Usage fragment · Supply the application values shown below.
     },
     "defaultExpanded": {
       "type": "boolean",
-      "description": "Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes.",
+      "description": "Starts expanded, when uncontrolled.",
       "default": false
     },
     "children": {
       "x-kit": "node",
-      "description": "Nested items (28px rows, 14px icons), shown indented under the header when expanded."
+      "description": "Nested items, shown when expanded."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -137,8 +138,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-section/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
+- `sidebar-section/row-states` — Pinned and disabled rows.
 
 ## Unsupported props
 
-- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExpandedChange` — Event handler; use component events/actions with an app binding.

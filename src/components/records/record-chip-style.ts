@@ -1,8 +1,14 @@
+import { chipSurface, labelFrame, labelSize } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
-import { interactiveChip } from "../../lib/surface-styles";
+import { focusRing, interactiveMotion } from "../../lib/surface-styles";
 
-/** Quiet inline tag surface shared by composer and read-only record chips. */
+/** A record inside a line of text: the ring of a person or tag at the height of a label, shared by composer and read-only chips. */
 export const recordChipClassName = cn(
-  interactiveChip,
-  "h-(--size-step-6) max-w-full gap-1 rounded-control border-border-subtle bg-muted px-1.5 align-baseline text-xs font-medium leading-none text-foreground no-underline",
+  labelFrame,
+  labelSize.md,
+  chipSurface.ring,
+  "gap-1 align-baseline leading-none no-underline",
+  interactiveMotion,
+  focusRing,
+  "[:is(a,button)&]:cursor-pointer [:is(a,button)&]:hover:bg-secondary",
 );

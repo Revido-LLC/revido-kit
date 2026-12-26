@@ -25,9 +25,9 @@ Consumer-formatted values. No arithmetic, parsing, currencies or approval logic 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` (required) | `readonly { label: string; value: string; emphasis?: boolean \| undefined; }[]` |  | Items rendered by the review values; provide them when configuring its content. |
+| `items` (required) | `readonly { label: string; value: string; emphasis?: boolean \| undefined; }[]` |  | The labelled values, in order. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [ReviewRow](https://kit.revido.co/components/review-row.md) for the complete composition.
 
@@ -89,14 +89,14 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Items rendered by the review values; provide them when configuring its content."
+      "description": "The labelled values, in order."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -116,4 +116,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

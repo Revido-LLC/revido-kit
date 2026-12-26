@@ -9,9 +9,9 @@ import { actionIconColor } from "../../lib/control-styles";
 
 const VARIANTS = {
   default:
-    "text-primary-text hover:text-primary-text-hover [&:hover:not([data-disabled])]:text-primary-text-hover pressed:text-primary-text-hover pressed:opacity-80 active:text-primary-text-hover active:opacity-80",
+    "text-primary-text hover:text-primary-text-hover [@media(hover:hover)]:[&:hover:not([data-disabled])]:text-primary-text-hover pressed:text-primary-text-hover pressed:opacity-80 active:text-primary-text-hover active:opacity-80",
   subtle:
-    "text-foreground-secondary hover:text-foreground [&:hover:not([data-disabled])]:text-foreground pressed:text-foreground pressed:opacity-75 active:text-foreground active:opacity-75",
+    "text-foreground-secondary hover:text-foreground [@media(hover:hover)]:[&:hover:not([data-disabled])]:text-foreground pressed:text-foreground pressed:opacity-75 active:text-foreground active:opacity-75",
 } as const;
 
 // Type scale for inline links. `inherit` keeps the surrounding text; `label`
@@ -43,7 +43,7 @@ const UNDERLINE = [
 ].join(" ");
 
 export interface LinkProps extends Omit<AriaLinkProps, "className" | "children"> {
-  /** Content rendered inside the link; provide it when composing its body or slots. */
+  /** Link text. */
   children?: ReactNode;
   /** `default` cobalt text; `subtle` secondary text for dense UI and metadata. */
   variant?: keyof typeof VARIANTS;

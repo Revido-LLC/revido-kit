@@ -432,7 +432,7 @@ export function flattenTokens(json: unknown): Map<string, FlatToken> {
   return out;
 }
 
-// Tailwind v4 defaults the Kit keeps; theme.css adds 2xs and body.
+// Tailwind v4 defaults the Kit keeps; theme.css adds 2xs, body and reading.
 const TAILWIND_TEXT: Record<string, [string, string]> = {
   xs: ["0.75rem", "1rem"],
   sm: ["0.875rem", "1.25rem"],
@@ -440,7 +440,7 @@ const TAILWIND_TEXT: Record<string, [string, string]> = {
   xl: ["1.25rem", "1.75rem"],
   "2xl": ["1.5rem", "2rem"],
 };
-const TYPE_ORDER = ["2xs", "xs", "body", "sm", "base", "xl", "2xl"];
+const TYPE_ORDER = ["2xs", "xs", "body", "sm", "reading", "base", "xl", "2xl"];
 
 function readFoundations(): Registry["foundations"] {
   const css = readFileSync(resolve(GENERATED, "theme.css"), "utf8");
@@ -602,7 +602,7 @@ function renderLlms(components: RegistryComponent[]): string {
     "",
     'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: https://kit.revido.co/docs.',
     "",
-    'Theme: one Kit, adjusted through `createTheme` from "@revido/kit/tokens", never by restyling components. Besides colors, font and density it takes independent look values: `radius` {control, card, dialog, button, badge} in px, `shadow` {card, hover} strength (1 = default, 0 = flat), `border` {subtle, default, strong, input} strength (1 = default), `surface` light-mode gray steps {page: 0|25|50, canvas: 0|25|50|75|100}. A field beside buttons takes `shape="button"` to follow `radius.button`. Softer look: `radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 }`. Apply to a whole app: write `renderTokensCss([theme], clampToSrgb)` to a CSS file imported after `@revido/kit/css`. See a theme on any component before using it: `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both&bare=1` (parameters are the `createTheme` paths; wait for `[data-playground][data-ready=true]`).',
+    'Theme: one Kit, adjusted through `createTheme` from "@revido/kit/tokens", never by restyling components. Besides colors, font and density it takes independent look values: `radius` {control, card, dialog, button, badge} in px, `shadow` {card, hover, button} strength (0 = flat; card and hover default to 1, button, the depth of primary buttons, to 0), `border` {subtle, default, strong, input} strength (1 = default), `surface` light-mode gray steps {page: 0|25|50, canvas: 0|25|50|75|100}, `font.labels` "uppercase"|"sentence" for group labels. Parts with their own look: `chat` {surface, incoming, outgoing, border, radius}, where `outgoing` is "brand-solid" by default and also takes "brand" for a soft tint, and `sidebar` {surface, current: "neutral"|"brand"|"raised", marker: px}, where a surface is "page"|"canvas"|"raised"|"sunken"|"brand". `frame` {inset, radius} in px turns the page inside `AppFrame` into a raised sheet; `avatar` {color: "neutral"|"auto"} colors initials from the name. Strengths (except `shadow.card`), `sidebar.current`, `avatar.color` and part surfaces also take one value per mode: `border: { strong: { light: 0.6 } }`; a mode left out keeps its default. A field beside buttons takes `shape="button"` to follow `radius.button`. Softer look: `radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 }`. Apply to a whole app: write `renderTokensCss([theme], clampToSrgb)` to a CSS file imported after `@revido/kit/css`. See a theme on any component before using it: `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both&bare=1` (parameters are the `createTheme` paths; wait for `[data-playground][data-ready=true]`).',
     "",
     'Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido/kit/docs/localization.md`.',
     "",

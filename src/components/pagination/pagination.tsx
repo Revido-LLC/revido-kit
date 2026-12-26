@@ -17,7 +17,7 @@ export interface PaginationProps extends HTMLAttributes<HTMLDivElement> {
   page?: number;
   /** Initial page when uncontrolled. @default 1 */
   defaultPage?: number;
-  /** Handle page Change from the pagination; provide it when the application needs to respond to that interaction. */
+  /** Called with the new page number. */
   onPageChange?: (page: number) => void;
   /** Rows per page. Omit for an internally managed size of ten. */
   pageSize?: number;
@@ -31,7 +31,7 @@ export interface PaginationProps extends HTMLAttributes<HTMLDivElement> {
   itemLabel?: string;
   /** Replaces the range with the selection count when greater than zero. */
   selectedCount?: number;
-  /** Handle clear Selection from the pagination; provide it when the application needs to respond to that interaction. */
+  /** Shows "Clear" beside the selection count; called when it is pressed. */
   onClearSelection?: () => void;
   /** Always use ‹ page / count ›; otherwise compact at narrow container widths. */
   compact?: boolean;

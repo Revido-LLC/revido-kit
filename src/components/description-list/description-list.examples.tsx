@@ -109,6 +109,16 @@ export const { meta, examples } = defineExamples(
       code: `<DescriptionList columns={2} items={items} />`,
     },
     {
+      name: "Term beside value",
+      description: 'layout="inline" puts short terms in one column and lines the values up in the next.',
+      render: () => (
+        <div className="w-full max-w-md">
+          <DescriptionList layout="inline" items={CONNECTION} />
+        </div>
+      ),
+      code: `<DescriptionList layout="inline" items={items} />`,
+    },
+    {
       name: "Long and empty values",
       description: "A value that cannot break at a space wraps inside its column instead of widening the list. Missing values show a dash and are read as None.",
       render: () => (

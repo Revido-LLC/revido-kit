@@ -198,6 +198,14 @@ test.describe('the editor', () => {
     await stage(page,'dark').locator('body').evaluate(() => scrollTo(0,300));
     await expect.poll(() => top('theme')).toBe(300);
     expect(await top('dark')).toBe(300);
+    // Other content can start scrolled down; a side that comes after it starts there too.
+    await page.getByRole('radiogroup',{name:'Mode'}).getByRole('radio',{name:'Light'}).click();
+    await page.getByText('All examples').click();
+    await ready(page);
+    const now = await top('theme');
+    expect(now).toBeGreaterThan(0);
+    await page.getByRole('radiogroup',{name:'Mode'}).getByRole('radio',{name:'Split'}).click();
+    await expect.poll(() => top('dark').catch(() => 0),{timeout:30_000}).toBe(now);
   });
 
   test('before and after puts the Kit next to the theme', async ({page}) => {
@@ -341,8 +349,16 @@ test.describe('the editor on a phone', () => {
     await stage(page).getByText('Riverside Cycling Club').tap();
     await expect(panel(page).getByRole('heading',{name:'Conversation'})).toBeAttached({timeout:20_000});
     await expect.poll(height).toBeGreaterThan(300);
-    await panel(page).getByRole('button',{name:'Conversation'}).tap();
-    await expect.poll(height).toBeLessThan(120);
+    // The click of a tap must not reach the app that comes free under the sheet, which would open it again.
+    for (let time = 0; time < 4; time++) {
+      await panel(page).getByRole('button',{name:'Conversation'}).tap();
+      await expect.poll(height).toBeLessThan(120);
+      await page.waitForTimeout(400);
+      expect(await height()).toBeLessThan(120);
+      if (time === 3) break;
+      await panel(page).getByRole('button',{name:'Change: conversation'}).tap();
+      await expect.poll(height).toBeGreaterThan(380);
+    }
     await page.getByRole('button',{name:'More'}).tap();
     await page.getByRole('menuitem',{name:'Dark'}).tap();
     await expect(page).toHaveURL(/mode=dark$/);

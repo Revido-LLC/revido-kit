@@ -7,8 +7,8 @@ export interface Problem {
   path: string;
   title: string;
   detail: string;
-  /** Applying `look` solves it; `color` is what to show on the button. */
-  fix?: {color: string; look: Look};
+  /** Giving `path` this `value` solves it; `color` is what to show on the button. */
+  fix?: {color: string; value: string};
 }
 
 const NAMES: Record<string, string> = {'colors.brand': 'Brand color', 'colors.success': 'Success color', 'colors.warning': 'Warning color', 'colors.error': 'Error color', 'colors.info': 'Info color'};
@@ -115,10 +115,10 @@ function* fixFor(look: Look, path: string): Generator<undefined, Problem['fix']>
       yield;
       fixed.push(own(color) ? color : (yield* nearest(color, own)) ?? color);
     }
-    const next = withValue(look, path, fixed.join());
-    return passes(next) ? {color: fixed.find((color, index) => color !== colors[index])!, look: next} : undefined;
+    const value = fixed.join();
+    return passes(withValue(look, path, value)) ? {color: fixed.find((color, index) => color !== colors[index])!, value} : undefined;
   }
   if (typeof current !== 'string' || !MAIN_COLORS.some(color => color.path === path)) return undefined;
   const color = yield* nearest(current, shade => passes(withValue(look, path, shade)));
-  return color ? {color, look: withValue(look, path, color)} : undefined;
+  return color ? {color, value: color} : undefined;
 }

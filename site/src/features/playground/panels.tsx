@@ -15,14 +15,15 @@ import styles from './editor.module.css';
 
 interface PanelProps {look: Look; scope: Scope; onScope: (scope: Scope) => void; onChange: Change; problems: readonly Problem[]}
 
-export function ProblemNote({problem, onChange}: {problem: Problem; onChange: Change}) {
-  return <Callout tone="warning" density="compact" title={problem.title}><div className={styles.problem}>{problem.detail}{problem.fix && <Button size="xs" variant="outline" onPress={() => onChange(problem.fix!.look, `${fullName(problem.path)} ${problem.fix!.color}`, 'fix')}>
+/** The fix is applied to the look as it is now: it can have changed since the problem was found. */
+export function ProblemNote({problem, look, onChange}: {problem: Problem; look: Look; onChange: Change}) {
+  return <Callout tone="warning" density="compact" title={problem.title}><div className={styles.problem}>{problem.detail}{problem.fix && <Button size="xs" variant="outline" onPress={() => onChange(withValue(look, problem.path, problem.fix!.value), `${fullName(problem.path)} ${problem.fix!.color}`, 'fix')}>
     <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden><circle cx="6" cy="6" r="6" fill={problem.fix.color} /></svg>Use {problem.fix.color}
   </Button>}</div></Callout>;
 }
-const noteFor = (path: string, {problems, onChange}: Pick<PanelProps, 'problems' | 'onChange'>) => {
+const noteFor = (path: string, {problems, look, onChange}: Pick<PanelProps, 'problems' | 'look' | 'onChange'>) => {
   const problem = problems.find(each => each.path === path);
-  return problem && <ProblemNote problem={problem} onChange={onChange} />;
+  return problem && <ProblemNote problem={problem} look={look} onChange={onChange} />;
 };
 
 /** The small app on a starting point's tile, drawn from the look itself. */

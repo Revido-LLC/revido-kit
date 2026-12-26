@@ -10,6 +10,8 @@ export interface StageView {
   mode: Mode;
   /** Clicks choose a part. Off, the app in the frame works as it would for its users. */
   editing: boolean;
+  /** Its answers fill the controls. The other side of a divider only shows the same. */
+  leads: boolean;
   /** The chosen part, by its place in the page, so both sides of a divider mark the same one. */
   selected: string | null;
   /** The theme value whose other users get a dashed outline. */

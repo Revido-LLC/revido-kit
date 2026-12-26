@@ -62,13 +62,16 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
   useEffect(() => {
     const down = () => { held.current = Date.now(); };
     // A moment later, so that a change made by letting go still belongs to the drag.
-    const up = () => { setTimeout(() => { held.current = undefined; }); };
-    const ends = ['pointerup', 'pointercancel'] as const;
+    const up = () => { setTimeout(over); };
+    const over = () => { held.current = undefined; };
+    // Some releases never arrive, such as one after a context menu or in another window.
+    const left = ({target}: Event) => { if (target === window) over(); };
+    const ends = [['pointerup', up], ['pointercancel', over], ['contextmenu', over], ['keydown', over], ['blur', left]] as const;
     window.addEventListener('pointerdown', down, true);
-    for (const end of ends) window.addEventListener(end, up, true);
+    for (const [type, end] of ends) window.addEventListener(type, end, true);
     return () => {
       window.removeEventListener('pointerdown', down, true);
-      for (const end of ends) window.removeEventListener(end, up, true);
+      for (const [type, end] of ends) window.removeEventListener(type, end, true);
     };
   }, []);
   const onChange = useCallback<Change>((next, label, key) => {

@@ -34,7 +34,7 @@ function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** 
       // It may have loaded before this listener was there, or load again later.
       if (data.kit === 'loaded') send();
       if (data.kit === 'settled' && data.key !== null) {
-        // Other content starts at its top; a side that only now shows the same content goes to where the other one is.
+        // Places belong to one content; a side that only now shows the same content goes to where the other one is.
         if (data.key !== scrolled.key) {
           scrolled.key = data.key;
           scrolled.places.clear();

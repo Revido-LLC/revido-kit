@@ -45,6 +45,14 @@ describe('pasting a theme', () => {
     expect(importTheme('https://kit.revido.co/playground?show=inbox&radius.button=8&radius.card=soft')).toEqual({look: {'radius.button': 8}, skipped: ['radius.card=soft']});
   });
 
+  it('reads a change someone made to the code beside a link, and says when only the link counts', () => {
+    const look = {'radius.button': 8};
+    const link = 'https://kit.revido.co/playground?radius.button=8&name=Spoke+Workshop';
+    expect(importTheme(agentText(look, 'Spoke Workshop', link).replace('button: 8', 'button: 4'))).toEqual({look: {'radius.button': 4}, name: 'Spoke Workshop', skipped: []});
+    expect(importTheme(cssText(look, 'Spoke Workshop', link))).toMatchObject({look, linkOnly: true});
+    expect(importTheme(link)).not.toHaveProperty('linkOnly');
+  });
+
   it('reads one color, however it is written', () => {
     for (const color of ['#0f766e', '0F766E', 'rgb(15, 118, 110)', 'rgb(15 118 110 / 50%)', 'hsl(175 77% 26%)', '175 77% 26%']) expect(readColor(color)?.slice(0, 3), color).toBe('#0F');
     expect(readColor('#fff')).toBe('#FFFFFF');

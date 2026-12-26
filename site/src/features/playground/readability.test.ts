@@ -17,15 +17,15 @@ describe('readability', () => {
     const [problem, ...rest] = findProblems({'colors.brand': '#2DD4BF', 'radius.card': 3});
     expect(rest).toEqual([]);
     expect(problem).toMatchObject({path: 'colors.brand', title: 'Buttons are hard to see on the light page', detail: '1.8 of the 3.0 it needs. Dark mode is fine.'});
-    expect(problem!.fix!.look).toEqual({'colors.brand': problem!.fix!.color, 'radius.card': 3});
-    expect(failing(problem!.fix!.look, 'colors.brand')).toEqual([]);
+    expect(problem!.fix!.value).toBe(problem!.fix!.color);
+    expect(failing({'colors.brand': problem!.fix!.value, 'radius.card': 3}, 'colors.brand')).toEqual([]);
   });
 
   it('finds a fix for every pale color', () => {
     for (const path of ['colors.brand', 'colors.success', 'colors.warning', 'colors.error', 'colors.info']) for (const color of ['#FDE047', '#A5F3FC', '#FBCFE8', '#FFFFFF']) {
       for (const problem of findProblems({[path]: color})) {
         expect(problem.fix, `${path} ${color}`).toBeDefined();
-        expect(failing(problem.fix!.look, problem.path), `${path} ${color}`).toEqual([]);
+        expect(failing({[path]: color, [problem.path]: problem.fix!.value}, problem.path), `${path} ${color}`).toEqual([]);
       }
     }
   }, 30_000);

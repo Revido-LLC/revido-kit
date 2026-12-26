@@ -109,12 +109,13 @@ function dependents(): (change: Change) => Change {
   };
 }
 
-/** Knows, for the page as it is now, what every theme value reaches. Works ahead when the browser is idle. */
+/** Knows, for the page as it is now, what every theme value reaches. Can work ahead when the browser is idle. */
 export class Tracer {
   private reached = new Map<string, Reach>();
   /** Answers for one part only, for a click that comes before the whole page is known. */
   private near: Map<string, Reach> | null = null;
   private waiting = 0;
+  private todo: string[] = [];
   private list: Target[] | null = null;
   private before: string[][] | null = null;
   private base: Variables | null = null;
@@ -122,19 +123,24 @@ export class Tracer {
   private look: Look = {};
   private mode: Mode = 'light';
 
-  /** Starts over: another page, mode or theme. What was known stays in use until the new answers are there. */
-  reset(look: Look, mode: Mode, pageChanged: boolean, done: () => void) {
+  /** Starts over: another page, mode or theme. What was known can stay in use until `finish` has the new answers. */
+  reset(look: Look, mode: Mode, keep: boolean) {
+    this.stop();
     this.look = look;
     this.mode = mode;
     this.list = this.before = this.base = null;
     this.changes.clear();
-    if (pageChanged) this.reached.clear();
-    cancelIdleCallback(this.waiting);
-    const todo = [...PATHS];
+    this.todo = [...PATHS];
+    if (!keep) this.reached.clear();
+  }
+
+  /** Tries what has not been tried yet, a little at a time, and continues where it was stopped. */
+  finish(done: () => void) {
+    if (this.todo.length === 0) return;
     // One value at least each time: a fast screen or a busy computer may never have a long moment free.
     const work = (deadline: IdleDeadline) => {
-      do this.measure(todo.shift()!); while (todo.length > 0 && deadline.timeRemaining() > 8);
-      if (todo.length > 0) this.waiting = requestIdleCallback(work, {timeout: 200});
+      do this.measure(this.todo.shift()!); while (this.todo.length > 0 && deadline.timeRemaining() > 8);
+      if (this.todo.length > 0) this.waiting = requestIdleCallback(work, {timeout: 200});
       else {
         this.list = this.before = null;
         done();

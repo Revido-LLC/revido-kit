@@ -77,7 +77,13 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
   }, [key, names]);
 
   const drawn = content?.key ?? null;
-  useEffect(() => { if (drawn) tell({kit: 'settled', key: drawn}); }, [drawn]);
+  useEffect(() => {
+    if (!drawn) return;
+    tell({kit: 'settled', key: drawn});
+    // Other content can start scrolled down already, where the last content was.
+    const {scrollLeft: left, scrollTop: top} = document.scrollingElement!;
+    if (left > 0 || top > 0) tell({kit: 'scroll', place: null, left, top});
+  }, [drawn]);
 
   const look = view?.look;
   const mode = view?.mode;

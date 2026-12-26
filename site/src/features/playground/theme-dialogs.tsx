@@ -56,7 +56,7 @@ export function PasteDialog({isOpen, onOpenChange, onTheme}: {isOpen: boolean; o
     <DialogBody>
       <div className="flex flex-col gap-2">
         <Textarea aria-label="Theme" autoFocus value={text} onChange={event => setText(event.target.value)} placeholder={EXAMPLE} spellCheck="false" aria-invalid={wrong || undefined} aria-describedby="paste-note" />
-        <p id="paste-note" role="status" className={wrong ? 'text-xs text-destructive' : 'text-xs text-foreground-tertiary'}>{usable ? read.skipped.length > 0 ? `Not in a Kit theme, so left out: ${read.skipped.join(', ')}.` : read.colorOnly ? 'This becomes the brand color. The rest of your theme stays.' : 'This replaces your theme. Undo brings it back.' : read.problem}</p>
+        <p id="paste-note" role="status" className={wrong ? 'text-xs text-destructive' : 'text-xs text-foreground-tertiary'}>{usable ? read.skipped.length > 0 ? `Not in a Kit theme, so left out: ${read.skipped.join(', ')}.` : read.colorOnly ? 'This becomes the brand color. The rest of your theme stays.' : read.linkOnly ? 'This comes from the link in the text; changes to the CSS itself are not read. Undo brings your theme back.' : 'This replaces your theme. Undo brings it back.' : read.problem}</p>
       </div>
     </DialogBody>
     <DialogFooter><DialogClose>Cancel</DialogClose><Button disabled={!usable} onPress={() => { if (usable) { onTheme(read); close(false); } }}>Use this</Button></DialogFooter>

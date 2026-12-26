@@ -12,6 +12,8 @@ interface Marks {selected?: Box & {name: string}; hovered?: Box & {name: string}
 const NONE: Marks = {shared: []};
 /** More outlines than this say "everything", which a line of text says better. */
 const MOST = 40;
+/** A page with more elements than this takes seconds to try out, so that waits until a part is chosen. An app has fewer. */
+const LARGE = 1500;
 
 function boxOf(element: Element, room: number): Box | undefined {
   const {left, top, width, height} = element.getBoundingClientRect();
@@ -26,7 +28,7 @@ const same = (a: Marks, b: Marks) => JSON.stringify(a) === JSON.stringify(b);
 
 /** Lets a person choose a part of the page, and outlines it together with everything else the same value changes. */
 export function StageMarks({view, content, tell}: {view: StageView; content: string; tell: (message: StageMessage) => void}) {
-  const {editing, look, mode, selected, marked} = view;
+  const {editing, leads, look, mode, selected, marked} = view;
   const [marks, setMarks] = useState<Marks>(NONE);
   const tracer = useRef<Tracer>(null);
   tracer.current ??= new Tracer();
@@ -35,20 +37,31 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
   const shared = useRef<Element[]>([]);
 
   // Everything known about the page belongs to one page, mode and theme.
-  const known = useRef('');
+  const known = useRef<{page: string; look?: StageView['look']}>({page: ''});
+  const isChosen = selected !== null;
   useEffect(() => {
+    if (!editing) {
+      // Using the app can change anything on the page.
+      known.current = {page: ''};
+      return;
+    }
     const trace = tracer.current!;
-    if (!editing) return trace.stop();
     const page = `${content} ${mode}`;
-    const pageChanged = known.current !== page;
-    known.current = page;
+    const pageChanged = known.current.page !== page;
+    const lookChanged = known.current.look !== look;
+    if (pageChanged || lookChanged) trace.reset(look, mode, leads && !pageChanged);
+    known.current = {page, look};
+    // The other side of a divider only shows what is chosen; it never has to know the rest.
+    if (!leads) return;
     const again = () => {
       // Another value can matter now: the corners of the sheet only do once there is room around it.
       if (chosen.current?.isConnected) tell({kit: 'known', part: trace.partAt(chosen.current)?.info ?? null});
     };
-    const timer = setTimeout(() => trace.reset(look, mode, pageChanged, again), pageChanged ? 100 : 400);
+    const timer = setTimeout(() => {
+      if (isChosen || document.getElementsByTagName('*').length <= LARGE) trace.finish(again);
+    }, lookChanged && !pageChanged ? 400 : 100);
     return () => { clearTimeout(timer); trace.stop(); };
-  }, [editing, look, mode, content, tell]);
+  }, [editing, leads, isChosen, look, mode, content, tell]);
 
   useEffect(() => {
     if (!editing) return;

@@ -2,7 +2,7 @@ import {readValue, parsePlayground, withValue, CATEGORIES, HEX, PILL, type Look}
 import {fontFromStack} from './fonts';
 import {oklchToHex} from './readability';
 
-export type Imported = {look: Look; name?: string; /** What was in the text but has no place in a Kit theme. */ skipped: string[]; /** Only a color: the rest of the theme stays as it is. */ colorOnly?: boolean} | {problem: string};
+export type Imported = {look: Look; name?: string; /** What was in the text but has no place in a Kit theme. */ skipped: string[]; /** Only a color: the rest of the theme stays as it is. */ colorOnly?: boolean; /** The text says more than the link in it, and only the link was read. */ linkOnly?: boolean} | {problem: string};
 
 const NOTHING = 'No theme found in this text. Paste a color, a playground link, createTheme() code, theme JSON, or CSS variables.';
 
@@ -183,13 +183,17 @@ export function importTheme(text: string): Imported {
   if (!source) return {problem: ''};
   const color = source.length < 60 ? readColor(source) : undefined;
   if (color) return {look: withValue({}, 'colors.brand', color), skipped: [], colorOnly: true};
-  // A link inside a longer text, such as the text for an agent, comes with the code; the link holds the whole theme.
+  const call = source.indexOf('createTheme(');
+  // A link inside a longer text holds the whole theme, but code beside it is what a person may have changed.
   const link = /\/playground(\?[^\s"'<>]+)/.exec(source)?.[1];
   if (link) {
     const {state, ignored} = parsePlayground(link, new Set());
-    return {look: state.look, skipped: ignored.filter(each => !each.startsWith('show=')), ...(state.name ? {name: state.name} : {})};
+    const name = state.name ? {name: state.name} : {};
+    const code = call >= 0 ? readObject(source.slice(source.indexOf('{', call))) : undefined;
+    const read = code && fromObject(code);
+    if (read && 'look' in read) return {...read, ...name};
+    return {look: state.look, skipped: ignored.filter(each => !each.startsWith('show=')), ...name, ...(/--[\w-]+\s*:/.test(source) ? {linkOnly: true} : {})};
   }
-  const call = source.indexOf('createTheme(');
   const object = source.indexOf('{', Math.max(call, 0));
   if (object >= 0 && (call >= 0 || !/--[\w-]+\s*:/.test(source))) {
     const read = readObject(source.slice(object));

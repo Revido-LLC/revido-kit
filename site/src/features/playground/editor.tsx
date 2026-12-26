@@ -91,7 +91,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
   const views: (Omit<Side, 'view'> & {look: Look; mode: Mode})[] = split ? [{id: 'dark', label: 'Dark', look, mode: 'dark'}, {id: 'theme', label: 'Light', look, mode: 'light'}]
     : compare ? [{id: 'kit', label: 'Before', look: KIT, mode: oneMode}, {id: 'theme', label: 'After', look, mode: oneMode}]
       : [{id: 'theme', label: '', look, mode: oneMode}];
-  const sides = useStable(views.map(({id, label, ...own}): Side => ({id, label, view: {...base, ...own} satisfies StageView})));
+  const sides = useStable(views.map(({id, label, ...own}): Side => ({id, label, view: {...base, ...own, leads: id === 'theme'} satisfies StageView})));
 
   const key = contentKey({show, examples});
   const ready = opened && sides.every(side => settled[side.id] === key);
@@ -219,7 +219,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
           : count === 0 ? <><Icon as={Check} size="sm" tone="success" /><span>Readable in light and dark</span></>
             : <PopoverTrigger>
               <Button variant="ghost" size="sm"><Icon as={TriangleAlert} size="sm" tone="warning" />{count === 1 ? '1 thing to fix' : `${count} things to fix`}</Button>
-              <Popover aria-label="Things to fix" size="sm" placement="top start"><div className="flex flex-col gap-2">{problems.map(problem => <ProblemNote key={problem.path} problem={problem} onChange={onChange} />)}</div></Popover>
+              <Popover aria-label="Things to fix" size="sm" placement="top start"><div className="flex flex-col gap-2">{problems.map(problem => <ProblemNote key={problem.path} problem={problem} look={look} onChange={onChange} />)}</div></Popover>
             </PopoverTrigger>}
       </footer>
     </aside>
@@ -249,9 +249,12 @@ function useStable(sides: readonly Side[]): readonly Side[] {
 /** On a phone the controls are a sheet at the bottom: tap or drag its top edge. */
 function SheetHandle({sheet, onSheet, title}: {sheet: Sheet; onSheet: (sheet: Sheet) => void; title: string}) {
   const start = useRef<{y: number; moved: boolean} | null>(null);
+  const dragged = useRef(false);
+  const toggle = () => onSheet(sheet === 'closed' ? 'half' : 'closed');
   const panelOf = (event: PointerEvent<HTMLElement>) => event.currentTarget.closest<HTMLElement>('aside')!;
   const down = (event: PointerEvent<HTMLElement>) => {
     start.current = {y: event.clientY, moved: false};
+    dragged.current = false;
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const move = (event: PointerEvent<HTMLElement>) => {
@@ -263,21 +266,26 @@ function SheetHandle({sheet, onSheet, title}: {sheet: Sheet; onSheet: (sheet: Sh
   const up = (event: PointerEvent<HTMLElement>) => {
     const from = start.current;
     start.current = null;
-    if (!from) return;
+    if (!from?.moved) return;
+    dragged.current = true;
     const target = panelOf(event);
     target.style.removeProperty('--sheet-drag');
     const by = event.clientY - from.y;
     const steps: readonly Sheet[] = ['closed', 'half', 'full'];
     const at = steps.indexOf(sheet);
-    if (from.moved) onSheet(steps[Math.min(2, Math.max(0, at + (by < -40 ? by < -320 ? 2 : 1 : by > 40 ? by > 320 ? -2 : -1 : 0)))]!);
-    else onSheet(sheet === 'closed' ? 'half' : 'closed');
+    onSheet(steps[Math.min(2, Math.max(0, at + (by < -40 ? by < -320 ? 2 : 1 : by > 40 ? by > 320 ? -2 : -1 : 0)))]!);
   };
-  return <div className={styles.handle} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+  // A tap waits for its click. Closing when the finger lifts would let that click land on the app that comes free below.
+  const tap = () => {
+    if (!dragged.current) toggle();
+    dragged.current = false;
+  };
+  return <div className={styles.handle} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClick={tap}>
     <span aria-hidden className={styles.grabber} />
     <div role="button" tabIndex={0} aria-expanded={sheet !== 'closed'} className={styles.handleTitle} onKeyDown={event => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
-      onSheet(sheet === 'closed' ? 'half' : 'closed');
+      toggle();
     }}>{sheet === 'closed' ? `Change: ${title.toLowerCase()}` : title}</div>
   </div>;
 }

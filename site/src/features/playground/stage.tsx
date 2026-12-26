@@ -24,7 +24,7 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
   const [content, setContent] = useState<{key: string; loaded: readonly (StageEntry & {loaded: Loaded})[]} | null>(null);
   const root = useRef<HTMLDivElement>(null);
   /** Where an element was put without a person scrolling it: its scroll event is no news. */
-  const placed = useRef(new Map<Element, string>());
+  const placed = useRef(new WeakMap<Element, string>());
   const names = useMemo(() => new Map(entries.map(entry => [entry.slug, entry])), [entries]);
 
   useEffect(() => {

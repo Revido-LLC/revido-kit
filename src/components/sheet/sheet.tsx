@@ -24,6 +24,7 @@ import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { ModalPortalProvider } from "../../lib/modal-portal";
+import { currentOpeners, focusOpener, giveFocus } from "../../lib/openers";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
 import { useSheetDrag } from "./use-sheet-drag";
@@ -296,11 +297,11 @@ function NonModalSheet({
   const { getContainer } = useUNSAFE_PortalContext();
 
   // Read while rendering: a field with `autoFocus` has already taken focus when effects run.
-  const [opened, setOpened] = useState<{ isOpen: boolean; opener: Element | null; isBack: boolean }>({ isOpen: false, opener: null, isBack: false });
+  const [opened, setOpened] = useState<{ isOpen: boolean; openers: readonly HTMLElement[]; isBack: boolean }>({ isOpen: false, openers: [], isBack: false });
   if (opened.isOpen !== isOpen) {
     setOpened({
       isOpen,
-      opener: isOpen && typeof document !== "undefined" ? document.activeElement : opened.opener,
+      openers: isOpen ? currentOpeners() : opened.openers,
       // Opened again while it still slides out: the dialog does not mount again, so it does not take focus by itself.
       isBack: isOpen && ref.current !== null,
     });
@@ -314,10 +315,10 @@ function NonModalSheet({
     return () => {
       const active = document.activeElement;
       const isFocusLost = !active || active === document.body || ref.current?.contains(active);
-      const target = finalFocusRef?.current ?? opened.opener;
-      if (isFocusLost && target instanceof HTMLElement && target.isConnected) target.focus();
+      const target = finalFocusRef?.current;
+      if (isFocusLost && !giveFocus(target)) focusOpener(opened.openers);
     };
-  }, [isOpen, opened.opener, opened.isBack, finalFocusRef]);
+  }, [isOpen, opened.openers, opened.isBack, finalFocusRef]);
 
   useEffect(() => {
     if (!isOpen) return;

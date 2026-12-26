@@ -1,11 +1,14 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, AlertDialog, BulkActionBar, Button, Calendar, ChatBubble, CollapsibleCard, CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList, DatePicker, Dialog, DialogClose, DialogTitle, DialogTrigger, Disclosure, ImageViewer, ImageViewerTrigger, KitProvider, Menu, MenuItem, MenuTrigger, Peek, PeekTitle, Popover, PopoverTrigger, Reveal, Select, Sheet, SheetTitle, Tab, TabList, Tabs, TextField, Tooltip, TopProgressBar } from "../../src";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, AlertDialog, BulkActionBar, Button, Calendar, ChatBubble, CollapsibleCard, CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList, ContextMenu, DatePicker, Dialog, DialogClose, DialogTitle, DialogTrigger, Disclosure, ImageViewer, ImageViewerTrigger, KitProvider, Menu, MenuItem, MenuTrigger, Peek, PeekTitle, Popover, PopoverTrigger, Reveal, Select, Sheet, SheetTitle, Tab, TabList, Tabs, TextField, Tooltip, TopProgressBar, useContextMenu } from "../../src";
 import "./style.css";
 
 /** One trigger for every overlay that can animate in, so a test can check that each one ends visible. */
 const picture = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="teal"/></svg>')}`;
 const lines = Array.from({ length: 8 }, (_, index) => <p key={index}>{`Line ${index + 1}`}</p>);
+
+/** Layers opened from a menu item, which is gone by the time they close. */
+const MENU_LAYERS = ["sheet", "bottom sheet", "panel", "dialog", "peek"];
 
 /** Parts that move in place, at `?parts`. */
 function PartsFixture() {
@@ -38,6 +41,9 @@ function OverlayMotionFixture() {
   const [keepOpen, setKeepOpen] = useState(false);
   const [presses, setPresses] = useState(0);
   const [saves, setSaves] = useState(0);
+  const [fromMenu, setFromMenu] = useState("");
+  const [fromPopover, setFromPopover] = useState(false);
+  const rowMenu = useContextMenu();
   const afterwards = useRef<HTMLButtonElement>(null);
   const save = <><DialogTitle>Save</DialogTitle><DialogClose onPress={() => setSaves((count) => count + 1)}>Save it</DialogClose></>;
   return (
@@ -61,7 +67,7 @@ function OverlayMotionFixture() {
       <Button onPress={() => setPeek(true)}>Open peek</Button>
       <Peek isOpen={peek} onOpenChange={setPeek}><PeekTitle>Peek</PeekTitle></Peek>
       <Button onPress={() => setPalette(true)}>Open palette</Button>
-      <CommandDialog isOpen={palette} onOpenChange={setPalette}><CommandInput /><CommandList><CommandGroup heading="Go to"><CommandItem>Home</CommandItem></CommandGroup></CommandList></CommandDialog>
+      <CommandDialog isOpen={palette} onOpenChange={setPalette}><CommandInput /><CommandList><CommandGroup heading="Go to"><CommandItem>Home</CommandItem><CommandItem onSelect={() => { setPalette(false); setFromMenu("sheet"); }}>Details</CommandItem></CommandGroup></CommandList></CommandDialog>
       <Button onPress={() => setKeepOpen(true)}>Open kept sheet</Button>
       <Sheet side="bottom" isOpen={keepOpen} onOpenChange={() => {}}><SheetTitle>Kept</SheetTitle></Sheet>
       <DialogTrigger>
@@ -92,6 +98,21 @@ function OverlayMotionFixture() {
       <Button ref={afterwards}>{`Saved ${saves}`}</Button>
       <DialogTrigger><Button>Open save dialog</Button><Dialog finalFocusRef={afterwards}>{save}</Dialog></DialogTrigger>
       <DialogTrigger><Button>Open save sheet</Button><Sheet finalFocusRef={afterwards}>{save}</Sheet></DialogTrigger>
+      <MenuTrigger>
+        <Button>More actions</Button>
+        <Menu aria-label="More actions">{MENU_LAYERS.map((layer) => <MenuItem key={layer} id={layer} onAction={() => setFromMenu(layer)}>{`Menu ${layer}`}</MenuItem>)}</Menu>
+      </MenuTrigger>
+      <PopoverTrigger isOpen={fromPopover} onOpenChange={setFromPopover}>
+        <Button>Quick view</Button>
+        <Popover aria-label="Quick view"><Button onPress={() => { setFromPopover(false); setFromMenu("sheet"); }}>All details</Button></Popover>
+      </PopoverTrigger>
+      <Button {...rowMenu.triggerProps}>Row</Button>
+      <ContextMenu {...rowMenu.menuProps}><MenuItem onAction={() => setFromMenu("sheet")}>Row details</MenuItem></ContextMenu>
+      <Sheet isOpen={fromMenu === "sheet"} onOpenChange={() => setFromMenu("")}><SheetTitle>From menu</SheetTitle><TextField label="Answer" /></Sheet>
+      <Sheet isOpen={fromMenu === "bottom sheet"} side="bottom" onOpenChange={() => setFromMenu("")}><SheetTitle>From menu</SheetTitle></Sheet>
+      <Sheet isOpen={fromMenu === "panel"} modal={false} onOpenChange={() => setFromMenu("")}><SheetTitle>From menu</SheetTitle></Sheet>
+      <Dialog isOpen={fromMenu === "dialog"} onOpenChange={() => setFromMenu("")}><DialogTitle>From menu</DialogTitle></Dialog>
+      <Peek isOpen={fromMenu === "peek"} onOpenChange={() => setFromMenu("")}><PeekTitle>From menu</PeekTitle><TextField label="Search" autoFocus /></Peek>
     </main>
   );
 }

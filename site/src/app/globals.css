@@ -229,10 +229,12 @@
 .code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
 .thumbnail-stage:has([class*="@container"],[data-slot=map-view],input[type=range],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){min-inline-size:340px}
 .thumbnail-fallback{padding:14px;font-size:12px;line-height:1.5;color:var(--site-muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-/* The playground has no sidebar shell, so it owns its frame. */
-.playground-page{max-inline-size:var(--site-frame-width);margin-inline:auto;padding:clamp(28px,4vw,52px) clamp(16px,2vw,24px)}
-.playground-page:has([data-playground=bare],[data-playground=screen]){max-inline-size:none;padding:0}
-.playground-page .code-block{margin:0;padding:14px 16px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--background-raised);font-family:var(--font-mono);font-size:13px;line-height:1.7}
-@media(min-width:1024px){.playground-values{max-block-size:calc(100dvh - 7rem)}}
-/* A bare or screen link shows only the components, for screenshots. */
-body:has([data-playground=bare],[data-playground=screen]) :is(.nav,.site-footer,.components-intro){display:none}
+/* The theme editor is a tool of its own, and its plain views show only the components, for screenshots. */
+body:has([data-playground]) :is(.nav,.site-footer){display:none}
+.playground-code .code-block{margin:0;max-block-size:min(24rem,45dvh);padding:14px 16px;overflow:auto;border-radius:var(--radius-card);background:var(--background-sunken);font-family:var(--font-mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+[data-playground=stage]{--stage-accent:var(--primary);--stage-on-accent:var(--primary-foreground)}
+/* While parts can be chosen, the app does not react to the pointer. */
+[data-playground=stage][data-editing]{user-select:none}
+[data-playground=stage][data-editing] :is(a,button,input,textarea,label,[role]){cursor:default}
+/* While the editor tries out a value to see what it reaches, nothing may start to move. */
+html[data-measuring] :is(*,*::before,*::after){transition:none!important}

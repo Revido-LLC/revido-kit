@@ -1,0 +1,36 @@
+import type {Mode} from '@revido/kit/tokens';
+import type {Look} from './model';
+import type {Role} from './trace';
+
+/** What the editor asks a frame to draw. A frame that loads again gets the whole of it again. */
+export interface StageView {
+  show: readonly string[];
+  examples: boolean;
+  look: Look;
+  mode: Mode;
+  /** Clicks choose a part. Off, the app in the frame works as it would for its users. */
+  editing: boolean;
+  /** The chosen part, by its place in the page, so both sides of a divider mark the same one. */
+  selected: string | null;
+  /** The theme value whose other users get a dashed outline. */
+  marked: string | null;
+}
+
+export interface PartRef {place: string; name: string}
+export interface PartInfo extends PartRef {
+  /** The theme values that shape it, what each one does there, and what else on the page it changes. */
+  values: readonly {path: string; roles: readonly Role[]; also: readonly string[]}[];
+  /** What it sits in, nearest first. */
+  inside: readonly PartRef[];
+}
+
+export type StageMessage =
+  | {kit: 'loaded'}
+  | {kit: 'settled'; key: string | null}
+  /** `chosen` is a person's click. `known` is the page looking again after it changed, without anyone asking. */
+  | {kit: 'chosen' | 'known'; part: PartInfo | null}
+  | {kit: 'key'; key: 'undo' | 'redo' | 'escape'};
+export type EditorMessage = {kit: 'view'; view: StageView};
+
+/** Which content is on screen, so "ready" is never about the one before it. */
+export const contentKey = (view: Pick<StageView, 'show' | 'examples'>) => `${view.show.join()}:${view.examples}`;

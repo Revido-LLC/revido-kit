@@ -1,0 +1,94 @@
+'use client';
+
+import {useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
+import {Icon} from '@revido/kit';
+import {ChevronsLeftRight} from 'lucide-react';
+import {type EditorMessage, type StageMessage, type StageView} from './stage-protocol';
+import styles from './editor.module.css';
+
+/** An app needs about this much room to look like it does on a computer; a smaller stage shows it smaller. */
+const DESKTOP = 1040;
+const PHONE = {width: 390, height: 844};
+/** Below this a stage is itself a phone, so the app simply fills it. */
+export const PHONE_STAGE = 640;
+
+export interface Side {id: string; label: string; view: StageView}
+
+function Frame({side, title, size, clip, onMessage}: {side: Side; title: string; size: {width: number; height: number; scale: number}; clip?: string; onMessage: (side: string, message: StageMessage) => void}) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const {view, id} = side;
+  const latest = useRef(view);
+  const send = useCallback(() => {
+    const message: EditorMessage = {kit: 'view', view: latest.current};
+    frame.current?.contentWindow?.postMessage(message, window.location.origin);
+  }, []);
+  useEffect(() => {
+    latest.current = view;
+    send();
+  }, [view, send]);
+  useEffect(() => {
+    const receive = ({data, source, origin}: MessageEvent<StageMessage>) => {
+      if (origin !== window.location.origin || source !== frame.current?.contentWindow || typeof data?.kit !== 'string') return;
+      // It may have loaded before this listener was there, or load again later.
+      if (data.kit === 'loaded') send();
+      onMessage(id, data);
+    };
+    window.addEventListener('message', receive);
+    send();
+    return () => window.removeEventListener('message', receive);
+  }, [id, onMessage, send]);
+  return <iframe ref={frame} title={title} src="/playground/stage" data-side={id} className={styles.frame} style={{width: size.width, height: size.height, transform: `scale(${size.scale})`, clipPath: clip}} />;
+}
+
+/** One frame, or two on top of each other with a divider: the first side is on the left of it. */
+export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: readonly Side[]; phone: boolean; app: string; onMessage: (side: string, message: StageMessage) => void; /** Tells when the stage itself is as narrow as a phone. */ onNarrow: (narrow: boolean) => void}) {
+  const area = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState({width: 0, height: 0});
+  const [divider, setDivider] = useState(50);
+  useLayoutEffect(() => {
+    const element = area.current!;
+    const measure = () => {
+      const {clientWidth: width, clientHeight: height} = element;
+      setRoom(last => last.width === width && last.height === height ? last : {width, height});
+      onNarrow(width < PHONE_STAGE);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [onNarrow]);
+
+  const narrow = room.width < PHONE_STAGE;
+  const scale = narrow ? 1 : phone ? Math.min(1, room.height / PHONE.height) : Math.min(1, room.width / DESKTOP);
+  const size = narrow ? {...room, scale} : phone ? {...PHONE, scale} : {width: Math.round(room.width / scale), height: Math.round(room.height / scale), scale};
+  const shown = {width: size.width * scale, height: size.height * scale};
+  const split = sides.length > 1;
+
+  const drag = (event: PointerEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    const box = event.currentTarget.parentElement!.getBoundingClientRect();
+    setDivider(Math.min(98, Math.max(2, (event.clientX - box.left) / box.width * 100)));
+  };
+  const step = (event: KeyboardEvent) => {
+    const next = {ArrowLeft: divider - 5, ArrowDown: divider - 5, ArrowRight: divider + 5, ArrowUp: divider + 5, Home: 2, End: 98}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setDivider(Math.min(98, Math.max(2, next)));
+  };
+
+  return <div ref={area} className={styles.stage}>
+    {room.width > 0 && <div className={styles.device} data-narrow={narrow || undefined} style={shown}>
+      {/* The right side comes first and stays the same frame when the left one comes and goes. */}
+      {[...sides].reverse().map((side, index) => <Frame key={index === 0 ? 'main' : 'other'} side={side} title={split ? `${app}, ${side.label.toLowerCase()}` : app} size={size} onMessage={onMessage} clip={index === 1 ? `inset(0 ${100 - divider}% 0 0)` : undefined} />)}
+      {split && <>
+        <span className={styles.sideName} style={{insetInlineEnd: `calc(${100 - divider}% + 10px)`}}>{sides[0]!.label}</span>
+        <span className={styles.sideName} style={{insetInlineStart: `calc(${divider}% + 10px)`}}>{sides[1]!.label}</span>
+        <div role="slider" tabIndex={0} aria-label={`${sides[0]!.label} and ${sides[1]!.label.toLowerCase()}`} aria-valuemin={2} aria-valuemax={98} aria-valuenow={Math.round(divider)} aria-valuetext={`${Math.round(divider)}% ${sides[0]!.label.toLowerCase()}`}
+          className={styles.divider} style={{insetInlineStart: `${divider}%`}} onKeyDown={step} onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)} onPointerMove={drag}>
+          <span><Icon as={ChevronsLeftRight} size="sm" tone="inherit" /></span>
+        </div>
+      </>}
+    </div>}
+  </div>;
+}
+

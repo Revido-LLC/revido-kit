@@ -30,13 +30,27 @@ interface MdToken {
 const mention =
   /^@\[((?:\\.|[^[\]\\\n]|\[[^\]\\\n]*(?:\]|(?=\\|\]\()))*)\]\(([\w-]+):([^)\s]+)\)/;
 const wiki = /^\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/;
+/** Longer than any name and address of a mention or a wiki link, so one that never ends is given up soon. */
+const LINK_LIMIT = 2048;
+/**
+ * Where a marker comes next, looking only as far as `marked` reads plain text: it stops by itself at these characters.
+ * Looking through the whole text again for each piece would take minutes in a long one. Markers that start with such a
+ * character need no search at all.
+ */
+const nextMarker = (marker: string) => {
+  const near = new RegExp(`^[\`~]*[^\\\\<!\\[\`*~_\\n]*?${marker}`);
+  return (src: string) => {
+    const found = near.exec(src);
+    return found ? found[0].length - 2 : undefined;
+  };
+};
 const extensions: TokenizerExtension[] = [
   {
     name: "mention",
     level: "inline",
-    start: (src) => src.indexOf("@["),
+    start: nextMarker("@\\["),
     tokenizer(src) {
-      const m = mention.exec(src);
+      const m = mention.exec(src.slice(0, LINK_LIMIT));
       if (m)
         return {
           type: "mention",
@@ -52,9 +66,8 @@ const extensions: TokenizerExtension[] = [
   {
     name: "wikilink",
     level: "inline",
-    start: (src) => src.indexOf("[["),
     tokenizer(src) {
-      const m = wiki.exec(src);
+      const m = wiki.exec(src.slice(0, LINK_LIMIT));
       if (m)
         return {
           type: "wikilink",
@@ -72,7 +85,7 @@ const extensions: TokenizerExtension[] = [
     (name): TokenizerExtension => ({
       name,
       level: "inline",
-      start: (src) => src.indexOf(name === "highlight" ? "==" : "<u>"),
+      start: name === "highlight" ? nextMarker("==") : undefined,
       tokenizer(src) {
         const m = (
           name === "highlight" ? /^==(.+?)==/ : /^<u>([\s\S]+?)<\/u>/

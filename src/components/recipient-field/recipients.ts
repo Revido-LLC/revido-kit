@@ -159,7 +159,9 @@ function isOpenQuote(text: string): boolean {
 /** What to turn into chips after a paste, or `null` to let the browser insert the text. @internal */
 export function pastedEntries(before: string, pasted: string, after: string): string | null {
   // The cell of a spreadsheet ends with a new line: one name is still something to search for, not a list.
-  const text = pasted.replace(/[\r\n]+$/, "");
+  let end = pasted.length;
+  while ("\r\n".includes(pasted[end - 1]!)) end--;
+  const text = pasted.slice(0, end);
   const { hasSeparator } = splitEntries(text);
   const whole = before + text + after;
   const complete = (part: string) => parseRecipients(part).every(({ email }) => isEmailAddress(email));

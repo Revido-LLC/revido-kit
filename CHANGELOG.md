@@ -157,7 +157,7 @@
 
 - 48c1ed2: Tabs: a press on a tab before the page is interactive now also counts when that tab folds into More as the strip is first measured. The tab is selected, or its link followed, once.
 
-- A text made to be slow can no longer freeze the page: links with thousands of punctuation marks in a `ChatBubble`, and mentions full of brackets in `fromMarkdown`. Ordinary text reads the same as before.
+- A text made to be slow can no longer freeze the page: links with thousands of punctuation marks in a `ChatBubble` or an `EmailMessage`, and brackets or other marks that never close in `fromMarkdown`. Ordinary text reads the same as before.
 
 ## 0.36.2
 

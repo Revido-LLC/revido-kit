@@ -77,7 +77,7 @@ describe("linear-time text style and HTML parsing", { timeout: 60_000 }, () => {
 });
 
 describe("Markdown made to be slow", () => {
-  it.each([["closed brackets", `@[${"[[]".repeat(2000)}`], ["open brackets", `@[${"[".repeat(5000)}`], ["escapes", `@[${"[a\\]".repeat(2000)}`]])("reads a mention that never ends: %s", (_, text) => {
+  it.each([["closed brackets", `@[${"[[]".repeat(2000)}`], ["open brackets", `@[${"[".repeat(5000)}`], ["escapes", `@[${"[a\\]".repeat(2000)}`], ["mentions in mentions", "@[".repeat(20_000)], ["plain signs", "<".repeat(40_000)]])("reads marks that never end: %s", (_, text) => {
     const from = performance.now();
     fromMarkdown(text);
     expect(performance.now() - from).toBeLessThan(3000);

@@ -202,6 +202,15 @@ test("a dialog opened again while it closes takes focus back, so Escape still wo
     await expect(page.locator(selector)).toHaveCSS("opacity", "1");
     await expect.poll(() => page.locator(selector).evaluate((overlay) => overlay.contains(document.activeElement))).toBe(true);
     await page.keyboard.press("Escape");
-    await expect(page.locator(selector)).toHaveCount(0);
+    await expect(page.locator(selector)).toHaveCount(0).catch(async (error: Error) => {
+      // Failed once on CI and never since: whether Escape was missed or the closing never ended decides where to look.
+      error.message += `\nThe layer that stayed: ${JSON.stringify(await page.locator(selector).evaluateAll((layers) => layers.map((layer) => ({
+        isExiting: layer.hasAttribute("data-exiting"),
+        opacity: getComputedStyle(layer).opacity,
+        animations: layer.getAnimations({ subtree: true }).map((animation) => `${(animation as CSSTransition).transitionProperty} ${animation.playState}`),
+        focus: document.activeElement?.outerHTML.slice(0, 120),
+      }))))}`;
+      throw error;
+    });
   }
 });

@@ -60,7 +60,7 @@ export default async function WorkflowPage({params}: WorkflowPageProps) {
       })}</ul>
     </section>
     <footer className={styles.workflowFooter}>
-      <Link href={`/playground?show=${example.slug}`} variant="subtle">See it in other themes</Link>
+      <Link href={`/playground?show=${example.slug}`} variant="subtle">Try it in your own look</Link>
       <Button href={kitStarterUrl} shape="control">Get the Next.js starter</Button>
       <Link href="/docs#coding-agents" variant="subtle">Build with your coding agent</Link>
     </footer>

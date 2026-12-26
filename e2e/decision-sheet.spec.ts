@@ -31,7 +31,8 @@ test("375px bottom sheet keeps its footer visible and vetoes a swipe close", asy
     const y = box.y + box.height / 2;
     await page.mouse.move(x, y);
     await page.mouse.down();
-    await page.mouse.move(x, y + 100, { steps: 5 });
+    // Past a quarter of the sheet's height, so it counts as a drag however slowly a busy machine moves the mouse.
+    await page.mouse.move(x, y + 240, { steps: 5 });
     await page.mouse.up();
   };
   await swipeDown();

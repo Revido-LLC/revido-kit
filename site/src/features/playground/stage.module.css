@@ -1,0 +1,11 @@
+/* The outlines belong to the editor, not to the theme on show, so they use the site's own colors. */
+.marks{position:fixed;inset:0;z-index:var(--layer-tooltip);overflow:hidden;pointer-events:none}
+.marks>span{position:absolute;inset-block-start:0;left:0}
+.selected{border:2px solid var(--stage-accent)}
+.hovered{border:1.5px solid var(--stage-accent);opacity:.75}
+.shared{border:1.5px dashed var(--stage-accent);opacity:.7}
+.tag{position:absolute;left:-2px;padding:2px 8px;border-radius:6px;background:var(--stage-accent);color:var(--stage-on-accent);font:500 12px/18px var(--font-sans);white-space:nowrap}
+.tag[data-side=below]{top:calc(100% + 4px)}
+.tag[data-side=above]{bottom:calc(100% + 4px)}
+.tag[data-side=inside]{top:4px;left:4px}
+.tag[data-end]{left:auto;right:-2px}

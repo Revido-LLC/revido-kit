@@ -26,8 +26,9 @@ interface MdToken {
   rows?: { tokens: MdToken[] }[][];
   align?: (string | null)[];
 }
+// Each character fits only one of the choices: a text full of brackets would otherwise take for ever to refuse.
 const mention =
-  /^@\[((?:\\.|\[[^\]\\\n]*\]|[^\]\\\n])*)\]\(([\w-]+):([^)\s]+)\)/;
+  /^@\[((?:\\.|[^[\]\\\n]|\[[^\]\\\n]*(?:\]|(?=\\|\]\()))*)\]\(([\w-]+):([^)\s]+)\)/;
 const wiki = /^\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/;
 const extensions: TokenizerExtension[] = [
   {

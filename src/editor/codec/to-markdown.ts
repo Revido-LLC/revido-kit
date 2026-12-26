@@ -57,13 +57,15 @@ function inline(node: RichNode, options: ToMarkdownOptions): string {
       node.attrs?.title ? ` "${title(attr(node, "title"))}"` : ""
     })`;
   for (const mark of [...(node.marks ?? [])].reverse()) {
-    const whitespace =
-      mark.type !== "code" ? /^(\s*)([\s\S]*?)(\s*)$/.exec(text) : null;
-    if (whitespace) text = whitespace[2]!;
+    // Spaces at the ends stay outside the mark: Markdown does not read `** bold **`.
+    const whole = text;
+    if (mark.type !== "code") text = whole.trim();
     if (!text) {
-      text = `${whitespace?.[1] ?? ""}${whitespace?.[3] ?? ""}`;
+      text = whole;
       continue;
     }
+    const start = whole.indexOf(text);
+    const end = start + text.length;
     switch (mark.type) {
       case "bold":
         text = `**${text}**`;
@@ -86,7 +88,7 @@ function inline(node: RichNode, options: ToMarkdownOptions): string {
         })`;
         break;
     }
-    if (whitespace) text = `${whitespace[1]}${text}${whitespace[3]}`;
+    text = `${whole.slice(0, start)}${text}${whole.slice(end)}`;
   }
   return text;
 }

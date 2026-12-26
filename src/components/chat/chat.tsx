@@ -122,15 +122,20 @@ export interface ChatBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "chil
 /** One to three emoji and nothing else, which are shown large. */
 const EMOJI_ONLY = /^(?:(?:\p{RI}\p{RI}|\p{Extended_Pictographic}(?:\uFE0F|\p{EMod})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{EMod})?)*)\s*){1,3}$/u;
 
+/** Where a link in a text ends: a full stop after it, or a bracket around it, is not part of it. */
+function linkLength(part: string): number {
+  let end = part.length;
+  while (".,!?;:".includes(part[end - 1]!)) end--;
+  let extra = part.split(")").length - part.split("(").length;
+  for (; extra > 0 && part[end - 1] === ")"; extra--) end--;
+  return end;
+}
+
 function PlainText({ text }: { text: string }) {
   // Its own direction, so a full stop stays at the end of an English line in an Arabic app.
   return <span dir="auto" className={cn("whitespace-pre-wrap wrap-anywhere", EMOJI_ONLY.test(text) && "chat-text-emoji")}>{text.split(/(https?:\/\/[^\s<>]+)/gi).map((part, index) => {
     if (!/^https?:\/\//i.test(part)) return part;
-    const url = part.replace(/[.,!?;:]+$/, "").replace(/\)+$/, (suffix) => {
-      const opens = (part.match(/\(/g) ?? []).length;
-      const closes = (part.match(/\)/g) ?? []).length;
-      return suffix.slice(0, Math.max(0, suffix.length - Math.max(0, closes - opens)));
-    });
+    const url = part.slice(0, linkLength(part));
     return <span key={index}><Link href={url}>{url}</Link>{part.slice(url.length)}</span>;
   })}</span>;
 }

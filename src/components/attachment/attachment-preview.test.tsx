@@ -46,7 +46,7 @@ describe("AttachmentPreview", () => {
   it("keeps raw HTML and unsafe Markdown links inert", () => {
     const { container } = render(<AttachmentPreview {...base} content={{ kind: "text", format: "markdown", text: '<script>alert("x")</script>\n\n[click](javascript:alert(1))' }} />);
     expect(container.querySelector("script")).toBeNull();
-    expect(screen.getByText(/<script>/)).toBeInTheDocument();
+    expect(screen.getByText(/<script>/i)).toBeInTheDocument();
     expect(screen.getByText("click").closest("a")).toBeNull();
   });
   it("switches between table sheets", () => {

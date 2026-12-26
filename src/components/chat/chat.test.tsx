@@ -65,6 +65,16 @@ describe("ChatBubble", () => {
     expect(screen.getByRole("button", { name: "Retry sending message" })).toHaveClass("flex", "self-end");
   });
 
+  it("ends a link before the punctuation and brackets around it, also in a text made to be slow", () => {
+    for (const [text, href] of [["(see https://example.com/a).", "https://example.com/a"], ["https://example.com/a_(b)!", "https://example.com/a_(b)"], ["https://example.com/?!", "https://example.com/"]] as const) {
+      const { unmount } = render(<ChatBubble {...buildBubble({ text })} />);
+      expect(screen.getByRole("link")).toHaveAttribute("href", href);
+      unmount();
+    }
+    const from = performance.now();
+    render(<ChatBubble {...buildBubble({ text: `https://example.com/${"!".repeat(30_000)}x${")".repeat(30_000)}y` })} />);
+    expect(performance.now() - from).toBeLessThan(1500);
+  });
   it("preserves text and line breaks, links web URLs and leaves script-looking input as text", () => {
     render(<ChatBubble {...buildBubble({ text: "First line\nVisit https://revido.co/preview\n<script>alert(1)</script> javascript:alert(1)" })} />);
     expect(screen.getByRole("link", { name: /^https:\/\/revido.co\/preview/ })).toHaveAttribute("href", "https://revido.co/preview");

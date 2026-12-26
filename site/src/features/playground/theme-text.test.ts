@@ -49,6 +49,9 @@ describe('pasting a theme', () => {
     const look = {'radius.button': 8};
     const link = 'https://kit.revido.co/playground?radius.button=8&name=Spoke+Workshop';
     expect(importTheme(agentText(look, 'Spoke Workshop', link).replace('button: 8', 'button: 4'))).toEqual({look: {'radius.button': 4}, name: 'Spoke Workshop', skipped: []});
+    // A theme without a name does not rename the one it is pasted into.
+    expect(importTheme(themeCode(look))).toEqual({look, skipped: []});
+    expect(importTheme(agentText(look, 'My theme', link.replace('Spoke+Workshop', 'My+theme')))).toMatchObject({name: 'My theme'});
     expect(importTheme(agentText(look, 'Spoke Workshop', link).replace('spoke-workshop', 'acme'))).toMatchObject({look, name: 'acme'});
     expect(importTheme(cssText(look, 'Spoke Workshop', link))).toMatchObject({look, linkOnly: true});
     expect(importTheme(link)).not.toHaveProperty('linkOnly');

@@ -35,8 +35,8 @@ export type StageMessage =
   | {kit: 'chosen' | 'known'; part: PartInfo | null}
   | {kit: 'key'; key: 'undo' | 'redo' | 'escape'}
   | ScrollMessage;
-/** Two sides of a divider show the same place. `place` is what scrolled; null is the page itself. */
-export interface ScrollMessage {kit: 'scroll'; place: string | null; left: number; top: number}
+/** Two sides of a divider show the same place. `place` is what scrolled; null is the page itself. `initial` is where new content starts by itself. */
+export interface ScrollMessage {kit: 'scroll'; place: string | null; left: number; top: number; initial?: boolean}
 export type EditorMessage = {kit: 'view'; view: StageView} | ScrollMessage;
 
 /** What the usual keys for it ask for, in the editor and in its frames. */

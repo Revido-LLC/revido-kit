@@ -140,7 +140,9 @@ function fromObject(theme: Record<string, unknown>): Imported {
     }
   }
   const known = used > 0 || Object.keys(theme).join() === 'name';
-  return known ? {look, skipped, ...(typeof theme.name === 'string' ? {name: theme.name} : {})} : {problem: NOTHING};
+  // Code always has a name; the one it gets without one is nobody's choice.
+  const named = typeof theme.name === 'string' && theme.name !== themeId('');
+  return known ? {look, skipped, ...(named ? {name: theme.name as string} : {})} : {problem: NOTHING};
 }
 
 /** Which variable of another kit, shadcn/ui first, says what a Kit color is. */
@@ -193,7 +195,7 @@ export function importTheme(text: string): Imported {
     const code = call >= 0 ? readObject(source.slice(source.indexOf('{', call))) : undefined;
     const read = code && fromObject(code);
     // Code has the name as an id. The link has it as it was typed, unless someone changed the one in the code.
-    if (read && 'look' in read) return state.name && themeId(state.name) === read.name ? {...read, ...name} : read;
+    if (read && 'look' in read) return state.name && themeId(state.name) === (read.name ?? themeId('')) ? {...read, ...name} : read;
     return {look: state.look, skipped: ignored.filter(each => !each.startsWith('show=')), ...name, ...(/--[\w-]+\s*:/.test(source) ? {linkOnly: true} : {})};
   }
   const object = source.indexOf('{', Math.max(call, 0));

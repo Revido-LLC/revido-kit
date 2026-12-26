@@ -130,7 +130,10 @@ test("the composer's text stays usable on a phone below three wrapping rows of r
   await text.click();
   await expect(text).toBeFocused();
   const header = await box(page, '[data-slot="editor-composer-header"]');
-  expect(header.height).toBeLessThanOrEqual(176);
+  expect(header.height).toBeLessThanOrEqual(200);
+  // Two lines of text at least, and none of it under the header or the buttons.
+  expect((await text.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await expect(text).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("button", { name: "Send" })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });

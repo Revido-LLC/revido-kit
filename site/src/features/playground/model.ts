@@ -1,7 +1,8 @@
 import {createTheme, type Mode, type SurfaceName, type Theme} from '@revido/kit/tokens';
+import {FONT_IDS, fontTheme} from './fonts';
 
 /**
- * The playground's whole state lives in its address, so a person can share a view and an agent can open one without
+ * The editor's whole state lives in its address, so a person can share a view and an agent can open one without
  * clicking: every theme value has the name it has in `createTheme()`, such as `?radius.button=8&shadow.card=0`.
  */
 
@@ -73,6 +74,7 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
     {path: 'surface.page.dark', label: 'Page, dark mode', options: DARK_PAGE_STEPS},
     {path: 'surface.canvas.light', label: 'App shell, light mode', options: [...PAGE_STEPS, '75', '100']},
     {path: 'surface.canvas.dark', label: 'App shell, dark mode', options: [...DARK_PAGE_STEPS, '975', '1000']},
+    {path: 'font.sans', label: 'Font', options: FONT_IDS},
     {path: 'font.labels', label: 'Group labels', options: ['uppercase', 'sentence']},
     choice('avatar.color', 'Initials without a photo', ['neutral', 'auto']),
     {path: 'density', label: 'Density', options: ['compact', 'balanced', 'comfortable']},
@@ -98,10 +100,14 @@ export type ModeView = 'light' | 'dark' | 'both';
 export type Scope = ModeView;
 export interface PlaygroundState {
   look: Look;
+  /** What the person calls this theme; empty until they name it. */
+  name: string;
   show: readonly string[];
   mode: ModeView;
-  /** Shows the unchanged Kit beside the theme. */
+  /** Shows the unchanged Kit too: beside the theme in a bare view, behind the divider in the editor. */
   compare: boolean;
+  /** A phone-sized window in the editor. */
+  phone: boolean;
   /** Every documented example instead of one preview per component. */
   examples: boolean;
   /** Only the components: no site header, controls or footer. For screenshots. */
@@ -110,16 +116,14 @@ export interface PlaygroundState {
   screen: boolean;
 }
 
-/** What opens by default: one real screen, then the parts a look changes most. */
+/** What the editor opens with: one real screen. */
+export const DEFAULT_SCREEN = ['inbox'] as const;
+/** What a bare view shows when the address names nothing: that screen, then the parts a look changes most. */
 export const DEFAULT_SHOW = ['inbox', 'invoice-review', 'button', 'badge', 'segmented-control', 'text-field', 'select', 'card', 'chat-thread', 'sidebar', 'calendar', 'callout', 'filter-bar'] as const;
-export const DEFAULT_STATE: PlaygroundState = {look: {}, show: DEFAULT_SHOW, mode: 'light', compare: true, examples: false, bare: false, screen: false};
+export const DEFAULT_STATE: PlaygroundState = {look: {}, name: '', show: DEFAULT_SCREEN, mode: 'light', compare: false, phone: false, examples: false, bare: false, screen: false};
+/** A bare view is for comparing pictures, so it starts with more to see and with the Kit beside it. */
+const defaultsFor = (bare: boolean) => ({show: bare ? DEFAULT_SHOW : DEFAULT_SCREEN, compare: bare});
 
-/** Places to start from. They only fill in values; there is no soft or sharp kit behind them. */
-export const STARTING_POINTS: readonly {label: string; look: Look}[] = [
-  {label: 'Softer', look: {'radius.button': 8, 'radius.badge': 6, 'shadow.card': 0, 'shadow.hover': 0, 'border.strong': 0.6, 'surface.page.light': '0'}},
-  {label: 'Sharper', look: {'radius.button': 2, 'radius.badge': 2, 'radius.control': 2, 'radius.card': 2, 'radius.dialog': 4, 'radius.composer': 4, 'shadow.card': 0, 'border.default': 1.6, 'border.input': 1.8}},
-  {label: 'Raised sheet', look: {'radius.button': 11, 'shadow.button': 1, 'frame.inset': 8, 'sidebar.current': 'raised', 'surface.page.light': '0', 'surface.page.dark': '925', 'surface.canvas.light': '100', 'avatar.color': 'auto', 'colors.gray': '#7A818D'}},
-];
 
 const MAX_CATEGORIES = 8;
 const HEX = /^#?([0-9a-f]{6})$/i;
@@ -152,10 +156,14 @@ export function readValue(path: string, raw: string): string | number | undefine
 }
 
 const KIT = createTheme({name: 'kit'});
+const FONT = 'font.sans';
+/** Without the characters a theme name cannot have, because it ends up in CSS. */
+export const cleanName = (name: string) => name.replace(/["\\<\p{Cc}]|\*\//gu, '').trimStart().slice(0, 40);
 
 /** What the theme uses in one mode for a value that is not set. */
 function unset(look: Look, path: string, mode: Mode): string | number | undefined {
   if (!VALUES.has(path)) return undefined;
+  if (path === FONT) return FONT_IDS[0];
   // Received bubbles fit the surface behind them, so ask the Kit which one that is.
   const theme = path !== 'chat.incoming' ? KIT
     : createTheme({name: 'kit', chat: {surface: valueOf(look, 'chat.surface', mode) as SurfaceName}});
@@ -196,7 +204,7 @@ export function withValue(look: Look, path: string, value: string | number | und
 interface Entry {key: string; base?: string | number; value?: string | number}
 
 const PATHS = [...[...VALUES.values()].flatMap(({path, perMode}) => perMode ? [path, `${path}.light`, `${path}.dark`] : [path]), ...COLORS];
-const SETTINGS = new Set(['show', 'mode', 'compare', 'examples', 'bare', 'screen']);
+const SETTINGS = new Set(['show', 'mode', 'compare', 'examples', 'bare', 'screen', 'phone', 'name']);
 
 /** `surface.page=0` is the light step, as in `createTheme`. */
 const SHORT = new Map(['surface.page', 'surface.canvas'].map(path => [path, `${path}.light`]));
@@ -230,14 +238,19 @@ export function parsePlayground(search: string, known: ReadonlySet<string>): {st
   };
   const mode = params.get('mode');
   if (mode !== null && mode !== 'light' && mode !== 'dark' && mode !== 'both') ignored.push(`mode=${mode}`);
+  const examples = flag('examples', false);
+  const bare = flag('bare', false);
+  const base = defaultsFor(bare);
   return {
     state: {
       look,
-      show: listed === null ? DEFAULT_SHOW : show,
+      name: cleanName(params.get('name') ?? '').trimEnd(),
+      show: listed === null ? base.show : show,
       mode: mode === 'dark' || mode === 'both' ? mode : 'light',
-      compare: flag('compare', true),
-      examples: flag('examples', false),
-      bare: flag('bare', false),
+      compare: flag('compare', base.compare),
+      phone: flag('phone', false),
+      examples,
+      bare,
       screen: flag('screen', false),
     },
     ignored,
@@ -247,28 +260,35 @@ export function parsePlayground(search: string, known: ReadonlySet<string>): {st
 /** The shortest address for a state, with its leading `?`, or an empty string for the default view. */
 export function serializePlayground(state: PlaygroundState): string {
   const parts: string[] = [];
-  if (state.show.join() !== DEFAULT_SHOW.join()) parts.push(`show=${state.show.join(',')}`);
+  const base = defaultsFor(state.bare);
+  if (state.show.join() !== base.show.join()) parts.push(`show=${state.show.join(',')}`);
   for (const path of PATHS) {
     const value = state.look[path];
     if (value === undefined) continue;
     parts.push(`${path}=${value === PILL ? 'pill' : String(value).replaceAll('#', '')}`);
   }
   if (state.mode !== 'light') parts.push(`mode=${state.mode}`);
-  if (!state.compare) parts.push('compare=0');
+  if (state.compare !== base.compare) parts.push(`compare=${state.compare ? 1 : 0}`);
+  if (state.phone) parts.push('phone=1');
   if (state.examples) parts.push('examples=1');
   if (state.bare) parts.push('bare=1');
   if (state.screen) parts.push('screen=1');
+  if (state.name.trim()) parts.push(`name=${encodeURIComponent(state.name.trim())}`);
   return parts.length > 0 ? `?${parts.join('&')}` : '';
 }
 
 type ThemeValues = Record<string, unknown>;
 
 /** The changed values nested the way `createTheme()` takes them: `border.strong.light` is `{border: {strong: {light}}}`. */
-function nested(look: Look): ThemeValues {
+export function themeValues(look: Look): ThemeValues {
   const values: ThemeValues = {};
   for (const path of PATHS) {
     const value = look[path];
     if (value === undefined) continue;
+    if (path === FONT) {
+      values.font = {...values.font as object, ...fontTheme(value)};
+      continue;
+    }
     const keys = path.split('.');
     const last = keys.pop()!;
     let group = values;
@@ -278,16 +298,10 @@ function nested(look: Look): ThemeValues {
   return values;
 }
 
-export function themeFromLook(look: Look): Theme {
+export function themeFromLook(look: Look, name = 'playground'): Theme {
   // The address is checked value by value, so the nested object has the shape createTheme() takes.
-  return createTheme({name: 'playground', ...nested(look)} as Parameters<typeof createTheme>[0]);
+  return createTheme({name, ...themeValues(look)} as Parameters<typeof createTheme>[0]);
 }
 
-/** The `createTheme()` call for a look: what to paste into an app. */
-export function themeCode(look: Look): string {
-  const written = (value: unknown): string => Array.isArray(value) ? `[${value.map(written).join(', ')}]` : typeof value === 'object' && value !== null
-    ? `{ ${Object.entries(value).map(([key, entry]) => `${key}: ${written(entry)}`).join(', ')} }`
-    : JSON.stringify(value);
-  const lines = Object.entries(nested(look)).map(([group, value]) => `  ${group}: ${written(value)},`);
-  return ['createTheme({', '  name: "my-theme",', ...lines, '});'].join('\n');
-}
+/** Two looks that draw the same theme. */
+export const sameLook = (a: Look, b: Look) => PATHS.every(path => a[path] === b[path]);

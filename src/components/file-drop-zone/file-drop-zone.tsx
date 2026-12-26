@@ -86,6 +86,6 @@ export function FileDropZone({ ref, label, accept = [], maxSize, multiple = true
         aria-describedby={[props["aria-describedby"], `${id}-help`, errors.length ? `${id}-errors` : undefined].filter(Boolean).join(" ")}
         className="h-control rounded-button border border-input px-3 outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">{t("Choose files")}</AriaButton>
     </FileTrigger>
-    {errors.length ? <div id={`${id}-errors`} role="alert" aria-label={t("{label} errors", { label })} className="text-xs text-destructive">{errors.map((error, index) => <p key={index}>{error}</p>)}</div> : null}
+    {errors.length ? <div id={`${id}-errors`} role="alert" aria-label={t("{label} errors", { label })} className="text-xs text-destructive">{errors.map((error, index) => <p className="m-0" key={index}>{error}</p>)}</div> : null}
   </DropZone>;
 }

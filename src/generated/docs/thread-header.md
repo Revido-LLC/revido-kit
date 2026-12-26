@@ -27,7 +27,7 @@ It names a pane, not the page: a `PageHeader` puts its title and actions in the 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `title` (required) | `ReactNode` |  | Person, company or record. One line; it truncates. |
-| `actions` | `ReactNode` |  | Controls at the end, on one row: an owner picker and one more-menu. |
+| `actions` | `ReactNode` |  | Controls at the end: an owner picker and one more-menu. Without room for them they take a second row. |
 | `backLabel` | `string` | `"Back"` | Name of the back button. |
 | `backUntil` | `"md" \| "lg"` |  | Hide the back button from this width, where the list stands beside the thread. |
 | `description` | `ReactNode` |  | One quiet line, such as an address and a channel. |
@@ -107,7 +107,7 @@ Usage fragment · Supply the application values shown below.
     },
     "actions": {
       "x-kit": "node",
-      "description": "Controls at the end, on one row: an owner picker and one more-menu."
+      "description": "Controls at the end: an owner picker and one more-menu. Without room for them they take a second row."
     },
     "backLabel": {
       "type": "string",

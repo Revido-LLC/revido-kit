@@ -1,5 +1,6 @@
 "use client";
 
+import { Building2, UserRound } from "lucide-react";
 import { useKitMessages } from "../../providers/kit-messages";
 import {
   Children,
@@ -7,6 +8,7 @@ import {
   isValidElement,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ComponentProps,
   type CSSProperties,
@@ -59,6 +61,7 @@ const SHAPE: Record<AvatarShape, Record<AvatarSize, string>> = {
 /** What a reader sees as one character: an emoji or an accented letter can be several code units. */
 const characters = (text: string) => typeof Intl.Segmenter === "function" ? Array.from(new Intl.Segmenter().segment(text), ({ segment }) => segment) : Array.from(text);
 
+const LETTER = /\p{L}/u;
 const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
 
 /** Up to two initials from a name or email: "Ada Lovelace" → "AL", "ada@x.io" → "AD". An emoji fills the avatar by itself. */
@@ -106,8 +109,10 @@ export interface AvatarProps extends Omit<ComponentProps<"span">, "color"> {
   shape?: AvatarShape;
   /** Image URL. The initials show without it. */
   src?: string | null;
-  /** Person or company: the initials and the accessible name. */
+  /** Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon. */
   name?: string | null;
+  /** The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read. */
+  isDecorative?: boolean;
   /** Color of the initials; `auto` is always the same for a name. Default: the theme's `avatar.color`. */
   color?: AvatarColor;
   /** Small mark at the bottom end corner. Not shown in an AvatarGroup. */
@@ -127,7 +132,7 @@ export interface AvatarProps extends Omit<ComponentProps<"span">, "color"> {
  * AvatarGroup. `badge` cuts its own gap out of the picture, so it fits any
  * background. Not for icons or logos without a fallback — use an icon.
  */
-export function Avatar({ size, shape, src, name, color, badge, badgeLabel, className, children, ...props }: AvatarProps) {
+export function Avatar({ size, shape, src, name, isDecorative = false, color, badge, badgeLabel, className, children, ...props }: AvatarProps) {
   const group = useContext(AvatarGroupContext);
   const [status, setStatus] = useState<AvatarImageStatus>("idle");
   // AvatarGroup always provides a size. Stacked avatars overlap, so they show one initial and no badge.
@@ -138,16 +143,18 @@ export function Avatar({ size, shape, src, name, color, badge, badgeLabel, class
   const hasBadge = badge != null && badge !== false && !inGroup;
   // One letter where a second would not fit: in the smallest size, under the next avatar, or beside a badge on a small one.
   const oneInitial = resolvedSize === "xs" || inGroup || (hasBadge && (resolvedSize === "sm" || resolvedSize === "md"));
+  const initials = getInitials(name, oneInitial ? 1 : 2);
+  const Nameless = resolvedShape === "company" ? Building2 : UserRound;
   const content = simple ? (
     <>
       {src ? <AvatarImage src={src} alt="" /> : null}
-      <AvatarFallback aria-hidden>{getInitials(name, oneInitial ? 1 : 2)}</AvatarFallback>
+      <AvatarFallback aria-hidden>{LETTER.test(initials) || EMOJI.test(initials) ? initials : <Nameless className="size-3/5" />}</AvatarFallback>
     </>
   ) : (
     children
   );
   const { role = simple && name ? "img" : undefined, "aria-label": label = simple && name ? name : undefined, ...rest } = props;
-  const picture = { role, "aria-label": label };
+  const picture = isDecorative ? { "aria-hidden": true } : { role, "aria-label": label };
   const [badgeSize, badgeOut, badgeGap] = BADGE[resolvedSize];
 
   return (
@@ -207,31 +214,21 @@ export interface AvatarImageProps extends ComponentProps<"img"> {
   onLoadingStatusChange?: (status: AvatarImageStatus) => void;
 }
 
-/** The Avatar's image. Only rendered once it has loaded; until then (or on error) the fallback shows. */
-export function AvatarImage({ src, className, onLoadingStatusChange, referrerPolicy, crossOrigin, alt = "", ...props }: AvatarImageProps) {
+/**
+ * The Avatar's image. The fallback shows until it has loaded, and when it fails. It loads when it comes near the
+ * screen, so a long list asks for few pictures at once; `loading="eager"` loads it at once.
+ */
+export function AvatarImage({ src, className, onLoadingStatusChange, onLoad, onError, loading = "lazy", alt = "", ...props }: AvatarImageProps) {
   const context = useContext(AvatarContext);
   const [status, setLocalStatus] = useState<AvatarImageStatus>("idle");
 
+  const ref = useRef<HTMLImageElement>(null);
+
   useIsomorphicLayoutEffect(() => {
-    if (!src || typeof src !== "string") {
-      setLocalStatus("error");
-      return;
-    }
-    let active = true;
-    const image = new window.Image();
-    const update = (next: AvatarImageStatus) => () => {
-      if (active) setLocalStatus(next);
-    };
-    setLocalStatus("loading");
-    image.onload = update("loaded");
-    image.onerror = update("error");
-    if (referrerPolicy) image.referrerPolicy = referrerPolicy;
-    if (crossOrigin !== undefined) image.crossOrigin = crossOrigin;
-    image.src = src;
-    return () => {
-      active = false;
-    };
-  }, [src, referrerPolicy, crossOrigin]);
+    const image = ref.current;
+    // A picture from the server page can be ready, or broken, before React listens to it.
+    setLocalStatus(!src ? "error" : image?.complete ? (image.naturalWidth > 0 ? "loaded" : "error") : "loading");
+  }, [src]);
 
   const setContextStatus = context?.setStatus;
   useIsomorphicLayoutEffect(() => {
@@ -240,16 +237,26 @@ export function AvatarImage({ src, className, onLoadingStatusChange, referrerPol
     onLoadingStatusChange?.(status);
   }, [status, setContextStatus]);
 
-  if (status !== "loaded") return null;
+  if (!src || status === "error") return null;
+  const isLoaded = status === "loaded";
   return (
     <img
+      ref={ref}
       data-slot="avatar-image"
-      src={src}
-      alt={alt}
-      referrerPolicy={referrerPolicy}
-      crossOrigin={crossOrigin}
-      className={cn("aspect-square size-full object-cover", className)}
+      // Before `src`: a browser that sees `src` first starts loading at once.
+      loading={loading}
+      alt={isLoaded ? alt : ""}
+      aria-hidden={isLoaded ? undefined : true}
+      className={cn(
+        "aspect-square size-full object-cover",
+        // position-exception: takes its place behind the fallback until it has loaded, so the browser knows where it is
+        !isLoaded && "absolute inset-0 opacity-0",
+        className,
+      )}
       {...props}
+      src={src}
+      onLoad={(event) => { setLocalStatus("loaded"); onLoad?.(event); }}
+      onError={(event) => { setLocalStatus("error"); onError?.(event); }}
     />
   );
 }

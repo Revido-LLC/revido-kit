@@ -76,7 +76,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
           {breadcrumb ?? <RecordIdentity label={recordId?.label ?? ""} />}
         </BreadcrumbCurrentActionContext.Provider>
       </div> : <div data-slot="record-header-inline-title" className="min-w-0 flex-1">
-        {typeof title === "string" ? <h2 title={title} className="truncate text-lg leading-tight font-semibold text-foreground">{title}</h2> : title}
+        {typeof title === "string" ? <h2 title={title} className="m-0 truncate text-lg leading-tight font-semibold text-foreground">{title}</h2> : title}
       </div>}
       <div className="flex shrink-0 items-center gap-0.5">
         {visible.map((action) => <HeaderAction key={action.id} action={action} />)}
@@ -96,7 +96,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
       </div>
     </div>
     {hasIdentity ? <div data-slot="record-header-title" className={cn("min-w-0 px-6 pt-3 pb-5", hasRail && "@[44rem]:w-2/3 @[66rem]:w-[calc(100%-22rem)]")}>
-      {typeof title === "string" ? <h2 className="text-2xl leading-tight font-semibold break-words text-foreground">{title}</h2> : title}
+      {typeof title === "string" ? <h2 className="m-0 text-2xl leading-tight font-semibold break-words text-foreground">{title}</h2> : title}
     </div> : null}
   </div>;
 }

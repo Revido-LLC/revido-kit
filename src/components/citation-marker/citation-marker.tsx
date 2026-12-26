@@ -40,7 +40,7 @@ export function CitationMarker({ number, title, passage, locator, onOpen, classN
     >
       <div className="max-w-(--size-step-80) flex flex-col gap-2 p-2 text-body">
         <strong className="block text-foreground">{title}</strong>
-        <blockquote className="border-s-2 border-border ps-3 text-foreground-secondary">{passage}</blockquote>
+        <blockquote className="m-0 border-s-2 border-border ps-3 text-foreground-secondary">{passage}</blockquote>
       </div>
     </HoverCard>
   );

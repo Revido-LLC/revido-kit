@@ -1,11 +1,11 @@
 "use client";
 
 import { useKitMessages } from "../providers/kit-messages";
-import { useMemo, useRef, useState, useSyncExternalStore, type ClipboardEvent, type DragEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ClipboardEvent, type DragEvent, type ReactNode, type Ref } from "react";
 import type { Editor as TiptapEditor } from "@tiptap/core";
 import { cn } from "../lib/cn";
 import { composerStyle } from "../lib/thread-styles";
-import { ComposerShell, composerTextHeight } from "../components/composer-surface/composer-surface";
+import { COMPOSER_MAX_HEIGHT, ComposerShell, composerTextHeight } from "../components/composer-surface/composer-surface";
 import { ArrowUp, Plus, Square } from "lucide-react";
 import { Button } from "../components/button/button";
 import { Tooltip } from "../components/tooltip/tooltip";
@@ -37,7 +37,7 @@ export function EditorComposer({
   hasDraft = false,
   storageKey,
   minHeight = 64,
-  maxHeight = 480,
+  maxHeight = COMPOSER_MAX_HEIGHT,
   sendLabel,
   dropLabel: dropLabelOverride,
   resizeLabel,
@@ -90,8 +90,11 @@ export function EditorComposer({
   storageKey?: string;
   /** Minimum expanded editor height in CSS pixels. @default 64 */
   minHeight?: number;
-  /** Maximum expanded editor height in CSS pixels. @default 480 */
-  maxHeight?: number;
+  /**
+   * Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `"36dvh"`.
+   * @default 480 pixels, and at most 40% of the window's height
+   */
+  maxHeight?: number | string;
   /** Accessible send name. Pass a translation for non-English UIs. @default "Send comment" */
   sendLabel?: string;
   /** Polite drag overlay. Pass a translation for non-English UIs. @default "Drop files to attach" */
@@ -158,13 +161,27 @@ export function EditorComposer({
     className={cn((!canSend || sendAction.loading) && "bg-muted text-foreground-tertiary")}
   >{showSendLabel ? sendText : null}<ArrowUp aria-hidden className="size-(--size-step-4)" /></Button> : null;
   const min = Number.isFinite(minHeight) ? Math.max(16, minHeight) : 64;
-  const max = Number.isFinite(maxHeight)
-    ? Math.max(min, maxHeight)
-    : Math.max(min, 480);
+  // A CSS length has its pixels only in the page, and they change with the window.
+  const textRef = useRef<HTMLDivElement>(null);
+  const [measuredMax, setMeasuredMax] = useState(480);
+  const isLength = typeof maxHeight === "string";
+  const max = Math.max(min, isLength || !Number.isFinite(maxHeight) ? measuredMax : maxHeight);
+  useEffect(() => {
+    if (!isLength || !expanded) return;
+    const measure = () => {
+      const pixels = /^([\d.]+)px$/.exec(textRef.current ? getComputedStyle(textRef.current).maxHeight : "")?.[1];
+      if (pixels) setMeasuredMax(Number(pixels));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [isLength, maxHeight, expanded]);
   const clamp = (value: number) => Math.min(max, Math.max(min, value));
+  // Turning a phone keeps the chosen height: only what is shown follows the window.
+  const storeMax = isLength ? Infinity : max;
   const store = useMemo(
-    () => composerHeightStore(storageKey, min, max),
-    [storageKey, min, max]
+    () => composerHeightStore(storageKey, min, storeMax),
+    [storageKey, min, storeMax]
   );
   const height = useSyncExternalStore(
     store.subscribe,
@@ -172,7 +189,7 @@ export function EditorComposer({
     store.getServerSnapshot
   );
   const drag = useRef<{ y: number; height: number } | null>(null);
-  const resize = store.resize;
+  const resize = (value: number) => store.resize(clamp(value));
   const footerLeft = <>{attachAction ? <><input ref={fileInput} type="file" className="hidden" tabIndex={-1} accept={attachAction.accept} multiple={attachAction.multiple} aria-label={attachAction.label ?? t("Attach file")} disabled={attachAction.isDisabled} onChange={(event) => { const files = Array.from(event.currentTarget.files ?? []); if (files.length && !attachAction.isDisabled) attachAction.onFiles(files); event.currentTarget.value = ""; }} /><Tooltip content={attachAction.label ?? t("Attach file")}><Button variant="ghost" size="icon-sm" aria-label={attachAction.label ?? t("Attach file")} disabled={attachAction.isDisabled} onPress={() => fileInput.current?.click()}><Plus aria-hidden /></Button></Tooltip></> : null}{footer?.left}</>;
   const footerRight = <>{footer?.right}{!compact && send ? <span data-slot="editor-composer-send">{send}</span> : null}</>;
   return (
@@ -252,9 +269,10 @@ export function EditorComposer({
           text; the footer and its tools appear on focus or content. */}
       <div className={compact ? cn("flex min-w-0 gap-2", expanded ? "items-start" : "items-center") : "min-w-0"}>
         <div
+          ref={textRef}
           className={cn("min-w-0 flex-1 overflow-y-auto scrollbar-subtle", compact && !expanded && "overflow-hidden", raised && composerStyle.inset)}
           // Raised grows with its text, so it takes over from a ComposerSurface at the same height; resizing sets the least.
-          style={!expanded ? undefined : raised && !compact ? composerTextHeight(clamp(height), max) : { height: clamp(height) }}
+          style={!expanded ? undefined : raised && !compact ? composerTextHeight(clamp(height), isLength ? maxHeight : max) : { height: clamp(height), maxHeight: isLength ? maxHeight : undefined }}
         >
           <Editor
             {...props}

@@ -43,7 +43,7 @@ Shows SheetTitle in the Sheet pattern. Use it when composing that part of Sheet.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+<Sheet side="bottom" maxHeight="95dvh" onRequestClose={() => !hasUnsavedEdits}>
   <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
   <SheetBody>…</SheetBody>
   <SheetFooter aria-label="Decide">…</SheetFooter>

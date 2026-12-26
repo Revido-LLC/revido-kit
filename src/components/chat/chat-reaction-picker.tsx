@@ -48,7 +48,7 @@ function ReactionOptions({ value, onChange, emojis, emojiList }: Pick<ChatReacti
             <div role="group" aria-label={t("Emoji results")} className="grid max-h-(--size-step-48) grid-cols-7 gap-1 overflow-y-auto">
               {filtered.map((entry) => pick(entry.emoji))}
             </div>
-            {!filtered.length ? <p role="status" className="p-2 text-xs text-foreground-secondary">{t("No emoji found")}</p> : null}
+            {!filtered.length ? <p role="status" className="m-0 p-2 text-xs text-foreground-secondary">{t("No emoji found")}</p> : null}
           </div>
         </Popover>
       </PopoverTrigger>

@@ -96,7 +96,7 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
             ) : null}
             {title ? (
               <div data-slot="page-bar-title-block" className="flex min-w-0 flex-1 flex-nowrap items-center gap-2">
-                <Tooltip content={title}><Heading aria-current="page" title={title} className={cn("min-w-0 shrink max-w-full truncate text-foreground", PAGE_BAR_TITLE_TYPE[titleSize])}>
+                <Tooltip content={title}><Heading aria-current="page" title={title} className={cn("m-0 min-w-0 shrink max-w-full truncate text-foreground", PAGE_BAR_TITLE_TYPE[titleSize])}>
                   {title}
                 </Heading></Tooltip>
                 {active?.count !== undefined || active?.accessory ? <div data-slot="page-bar-accessory" className="flex shrink-0 flex-nowrap items-center gap-2 whitespace-nowrap">

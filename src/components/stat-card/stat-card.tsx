@@ -138,11 +138,11 @@ export function StatCard({
       className={cn("flex min-w-0 flex-col gap-1 p-4", isPressable && "group/stat-card relative cursor-pointer", className)}
       {...props}
     >
-      <p className="flex items-center gap-1.5 text-sm font-medium wrap-anywhere text-foreground-secondary">
+      <p className="m-0 flex items-center gap-1.5 text-sm font-medium wrap-anywhere text-foreground-secondary">
         {Icon ? <Icon aria-hidden className="size-(--size-step-4) shrink-0" /> : null}
         {label}
       </p>
-      <p className={cn("break-words text-2xl font-semibold tabular-nums text-foreground", valueClassName)}>
+      <p className={cn("m-0 break-words text-2xl font-semibold tabular-nums text-foreground", valueClassName)}>
         {value}
       </p>
       {detail != null ? (

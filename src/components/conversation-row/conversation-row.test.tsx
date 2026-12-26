@@ -110,6 +110,29 @@ describe("ConversationRow", () => {
     expect(onSelectionChange).toHaveBeenCalledOnce();
   });
 
+  it("keeps a notice and its button in view, and names the row with the text only", () => {
+    const undo = vi.fn();
+    const onSelectionChange = vi.fn();
+    render(
+      <ListView aria-label="Conversations" onSelectionChange={onSelectionChange}>
+        <ConversationRow id="a" title="Hanna Vos" preview="Hello" reply={{ text: "Your bike is ready" }} actions={<Button aria-label="Archive" />}
+          notice={{ text: "Price needed", tone: "warning", action: <Button onPress={undo}>Undo</Button> }} />
+      </ListView>,
+    );
+    const row = screen.getByRole("row");
+    expect(slot(row, "reply")).toHaveTextContent("Your bike is ready");
+    expect(slot(row, "notice")).toHaveTextContent(/^Price needed$/);
+    expect(slot(row, "notice")!.className).toContain("text-warning");
+    expect(slot(row, "notice")!.className).not.toContain("text-foreground-tertiary");
+    const names = row.getAttribute("aria-labelledby")!.split(" ").map((id) => document.getElementById(id)!);
+    expect(names.some((part) => part !== row && part.textContent!.includes("Price needed"))).toBe(true);
+    expect(names.some((part) => part !== row && part.textContent!.includes("Undo"))).toBe(false);
+    expect(slot(row, "notice-action")!.className).not.toContain("row-actions-idle");
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(undo).toHaveBeenCalledOnce();
+    expect(onSelectionChange).not.toHaveBeenCalled();
+  });
+
   it("moves with the arrow keys: rows up and down, actions along the row", () => {
     render(
       <ListView aria-label="Conversations">

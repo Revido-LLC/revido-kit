@@ -81,7 +81,7 @@ export function EmailRow({ ref, avatar, title, heading, size = "sm", strong, tog
       {/* The name keeps 80px, and the line under it 96px: a longer date or status goes to a line of its own. */}
       <div className="order-1 flex min-w-0 flex-1 basis-(--size-step-20) items-center gap-x-2">
         {before}
-        {heading ? <h2 className="flex min-w-0">{label}</h2> : <span data-slot="email-sender" className="flex min-w-0 shrink">{label}</span>}
+        {heading ? <h2 className="m-0 flex min-w-0">{label}</h2> : <span data-slot="email-sender" className="flex min-w-0 shrink">{label}</span>}
         {after}
         {large && status ? <div data-slot="email-status" aria-live="polite" className="flex h-(--size-step-7) max-w-2/5 shrink-0 items-center gap-1.5 self-start text-xs text-foreground-tertiary *:min-w-0">{status}</div> : null}
       </div>

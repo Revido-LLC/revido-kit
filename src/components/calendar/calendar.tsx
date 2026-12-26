@@ -137,7 +137,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
   return (
     <header className="flex items-center justify-between gap-1">
       {/* The accessible month/year heading the grid is labelled by. */}
-      <Heading className="sr-only">{title}</Heading>
+      <Heading className="m-0 sr-only">{title}</Heading>
       <div className="flex min-w-0 items-center gap-1">
         {view === "month" ? (
           <AriaButton slot={null} aria-label={t("Back to days")} onPress={() => setView("day")} className={iconButtonClassName}>

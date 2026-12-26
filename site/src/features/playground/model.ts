@@ -38,6 +38,7 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
     pixels('radius.control', 'Fields', 16),
     pixels('radius.card', 'Cards', 24),
     pixels('radius.dialog', 'Dialogs', 28),
+    pixels('radius.composer', 'Raised composer', 28),
   ]},
   {label: 'Shadows', hint: '0 is flat, 1 is full depth', values: [
     {path: 'shadow.card', label: 'Cards, light mode', min: 0, max: 2, step: 0.1},
@@ -116,7 +117,7 @@ export const DEFAULT_STATE: PlaygroundState = {look: {}, show: DEFAULT_SHOW, mod
 /** Places to start from. They only fill in values; there is no soft or sharp kit behind them. */
 export const STARTING_POINTS: readonly {label: string; look: Look}[] = [
   {label: 'Softer', look: {'radius.button': 8, 'radius.badge': 6, 'shadow.card': 0, 'shadow.hover': 0, 'border.strong': 0.6, 'surface.page.light': '0'}},
-  {label: 'Sharper', look: {'radius.button': 2, 'radius.badge': 2, 'radius.control': 2, 'radius.card': 2, 'radius.dialog': 4, 'shadow.card': 0, 'border.default': 1.6, 'border.input': 1.8}},
+  {label: 'Sharper', look: {'radius.button': 2, 'radius.badge': 2, 'radius.control': 2, 'radius.card': 2, 'radius.dialog': 4, 'radius.composer': 4, 'shadow.card': 0, 'border.default': 1.6, 'border.input': 1.8}},
   {label: 'Raised sheet', look: {'radius.button': 11, 'shadow.button': 1, 'frame.inset': 8, 'sidebar.current': 'raised', 'surface.page.light': '0', 'surface.page.dark': '925', 'surface.canvas.light': '100', 'avatar.color': 'auto', 'colors.gray': '#7A818D'}},
 ];
 

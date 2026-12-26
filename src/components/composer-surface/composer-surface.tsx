@@ -18,8 +18,11 @@ export interface ComposerSurfaceProps extends Omit<HTMLAttributes<HTMLDivElement
   footer?: { left?: ReactNode; right?: ReactNode };
   /** Minimum text height in CSS pixels. Give EditorComposer the same. @default 64 */
   minHeight?: number;
-  /** Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same. @default 480 */
-  maxHeight?: number;
+  /**
+   * Maximum text height; longer text scrolls. CSS pixels, or a CSS length such as `"36dvh"`. Give EditorComposer the
+   * same. @default 480 pixels, and at most 40% of the window's height
+   */
+  maxHeight?: number | string;
 }
 
 interface ComposerShellProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
@@ -59,15 +62,18 @@ export function ComposerShell({ "data-slot": slot, elevation, isCompact = false,
   );
 }
 
+/** Leaves room for the conversation above it on a phone and a low window. Internal. */
+export const COMPOSER_MAX_HEIGHT = "min(480px, 40dvh)";
+
 /** Height of the text region: it grows with its text between these two. */
-export function composerTextHeight(minHeight: number, maxHeight: number): CSSProperties {
+export function composerTextHeight(minHeight: number, maxHeight: number | string): CSSProperties {
   return { minHeight, maxHeight };
 }
 
 /** Text as the editor lays it out: a paragraph at each empty line, a break at each new line. */
 function Paragraphs({ text }: { text: string }) {
   return text.split(/\n{2,}/).map((paragraph, index) => (
-    <p key={index} className="whitespace-break-spaces">{paragraph.split("\n").map((line, at) => <Fragment key={at}>{at > 0 ? <br /> : null}{line}</Fragment>)}</p>
+    <p key={index} className="m-0 whitespace-break-spaces">{paragraph.split("\n").map((line, at) => <Fragment key={at}>{at > 0 ? <br /> : null}{line}</Fragment>)}</p>
   ));
 }
 
@@ -76,7 +82,7 @@ function Paragraphs({ text }: { text: string }) {
  * `EditorComposer` with the same `elevation`, `header` and heights in its place to edit it; with
  * `elevation="raised"` nothing moves. It never loads the editor.
  */
-export function ComposerSurface({ children, elevation = "flat", header, footer, minHeight = 64, maxHeight = 480, ...props }: ComposerSurfaceProps) {
+export function ComposerSurface({ children, elevation = "flat", header, footer, minHeight = 64, maxHeight = COMPOSER_MAX_HEIGHT, ...props }: ComposerSurfaceProps) {
   const raised = elevation === "raised";
   return (
     <ComposerShell {...props} data-slot="composer-surface" elevation={elevation} header={header} footer={footer}>

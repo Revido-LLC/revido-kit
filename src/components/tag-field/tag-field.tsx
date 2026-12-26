@@ -166,11 +166,11 @@ export function TagField({
         />
       </div>
       {error ? (
-        <p id={helpId} role="alert" data-slot="tag-field-error" className={fieldStyles.error}>
+        <p id={helpId} role="alert" data-slot="tag-field-error" className={cn("m-0", fieldStyles.error)}>
           {error}
         </p>
       ) : description ? (
-        <p id={helpId} data-slot="tag-field-description" className={fieldStyles.description}>
+        <p id={helpId} data-slot="tag-field-description" className={cn("m-0", fieldStyles.description)}>
           {description}
         </p>
       ) : null}

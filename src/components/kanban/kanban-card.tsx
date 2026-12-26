@@ -124,7 +124,7 @@ export function KanbanCardTitle({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       data-slot="kanban-card-title"
-      className={cn("line-clamp-2 min-w-0 text-body text-foreground", className)}
+      className={cn("m-0 line-clamp-2 min-w-0 text-body text-foreground", className)}
       {...props}
     />
   );

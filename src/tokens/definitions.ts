@@ -469,6 +469,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       description: "Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button." },
     { name: "radius-bubble", path: "radius.bubble", type: "dimension", light: corner(chat.radius),
       description: "Message bubbles and previews. Theme: chat.radius." },
+    { name: "radius-composer", path: "radius.composer", type: "dimension", light: corner(radius.composer),
+      description: "Sheet of a raised composer (elevation=\"raised\")." },
     { name: "radius-frame", path: "radius.frame", type: "dimension", light: hasInset ? corner(frame.radius) : px(0),
       description: "Content sheet of AppFrame. Square until the theme sets frame.inset. Theme: frame.radius." },
     { name: "radius-badge", path: "radius.badge", type: "dimension", light: corner(radius.badge),

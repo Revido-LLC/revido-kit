@@ -567,7 +567,7 @@ export function Editor(props: EditorProps) {
         />
       ) : null}
       {variant === "document" && editor && !readOnly ? (
-        <p className="pt-3 text-xs text-foreground-tertiary" aria-live="off">
+        <p className="m-0 pt-3 text-xs text-foreground-tertiary" aria-live="off">
           {t("{count} words", { count: editor.storage.characterCount.words() })}
         </p>
       ) : null}

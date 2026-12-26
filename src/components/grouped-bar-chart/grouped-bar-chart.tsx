@@ -215,7 +215,7 @@ export function GroupedBarChart({
       {maximum === 0 ? (
         <p
           data-slot="grouped-bar-chart-empty"
-          className="py-8 text-center text-body text-foreground-tertiary"
+          className="m-0 py-8 text-center text-body text-foreground-tertiary"
         >
           {t("No data to display")}
         </p>

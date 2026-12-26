@@ -17,6 +17,17 @@ export interface ConversationRowReply {
   value?: ReactNode;
 }
 
+export interface ConversationRowNotice {
+  /** Small icon before the text. */
+  icon?: ReactNode;
+  /** One line; it truncates. */
+  text: ReactNode;
+  /** One small button, such as Undo. It is always visible. */
+  action?: ReactNode;
+  /** Color of the icon and text. @default "neutral" */
+  tone?: "neutral" | "warning" | "danger";
+}
+
 export interface ConversationRowProps extends Omit<GridListItemProps, "className" | "children"> {
   className?: string;
   /** Who or what it is about. */
@@ -29,6 +40,8 @@ export interface ConversationRowProps extends Omit<GridListItemProps, "className
   leading?: ReactNode;
   /** Third line: a prepared answer or your last message. */
   reply?: ConversationRowReply;
+  /** Last line, for what must stay in view with its button: "Sending" with Undo, or "Price needed". Under `reply`, or alone. */
+  notice?: ConversationRowNotice;
   /** Small badges at the end of the second line, at most 60% of it; longer ones truncate. */
   labels?: ReactNode;
   /** A 20px avatar (`size="sm"`) at the end of the last line. */
@@ -56,6 +69,7 @@ export function ConversationRow({
   time,
   leading,
   reply,
+  notice,
   labels,
   owner,
   actions,
@@ -119,7 +133,24 @@ export function ConversationRow({
                 </span>
               ) : null}
               {time != null ? <span data-slot="conversation-row-time" className={cn("col-start-2 row-start-1 flex max-w-full min-w-0 items-center justify-self-end ps-3", look.line, look.time, swaps ? "row-actions-idle:col-end-4 row-actions-shown:sr-only" : "col-end-4")}><span className="min-w-0 truncate">{time}</span></span> : null}
+              {notice ? (
+                <span data-slot="conversation-row-notice" className={cn("col-start-1 col-end-3 row-start-4 flex min-w-0 items-center", look.reply, look.noticeTone[notice.tone ?? "neutral"])}>
+                  {notice.icon != null ? <span aria-hidden className="flex shrink-0 items-center [&_svg]:size-(--size-step-3-5)">{notice.icon}</span> : null}
+                  <span dir="auto" className="min-w-0 truncate">{notice.text}</span>
+                </span>
+              ) : null}
             </Text>
+            {notice?.action != null ? (
+              // Beside the description, not in it: a button is not part of the row's name.
+              <div
+                data-slot="conversation-row-notice-action"
+                className="col-start-3 row-start-4 flex items-center justify-self-end ps-3 pt-1"
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => event.stopPropagation()}
+              >
+                {notice.action}
+              </div>
+            ) : null}
             {swaps ? (
               <div
                 data-slot="conversation-row-actions"

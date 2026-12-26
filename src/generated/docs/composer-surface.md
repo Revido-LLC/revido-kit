@@ -32,7 +32,7 @@ The composer's sheet without an editor: a prepared reply as plain text, with Edi
 | `elevation` | `"flat" \| "raised"` | `"flat"` | `raised` floats below a thread or on a page. |
 | `footer` | `{ left?: ReactNode; right?: ReactNode; }` |  | Quiet tools at the start and actions, such as Edit and Send, at the end. |
 | `header` | `ReactNode` |  | Above the text: a status line, then up to three rows such as recipients. Rows bring their own lines. |
-| `maxHeight` | `number` | `480` | Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same. |
+| `maxHeight` | `number \| string` | `480 pixels, and at most 40% of the window's height` | Maximum text height; longer text scrolls. CSS pixels, or a CSS length such as `"36dvh"`. Give EditorComposer the same. |
 | `minHeight` | `number` | `64` | Minimum text height in CSS pixels. Give EditorComposer the same. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -114,8 +114,15 @@ Usage fragment · Supply the application values shown below.
       "default": 64
     },
     "maxHeight": {
-      "type": "number",
-      "description": "Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Maximum text height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`. Give EditorComposer the\nsame.",
       "default": 480
     },
     "className": {

@@ -24,5 +24,5 @@ Content:
 - An email address, link or long compound breaks inside its box instead of running out of it, in every component: `body` has `overflow-wrap: break-word`.
 - A name keeps its room in `ConversationRow`, `ThreadHeader`, `EmailMessage` and `EmailThread`. Long labels and dates end in an ellipsis or go to the next line, and so do the actions of a `ThreadHeader` on a small phone.
 - Long labels no longer push other parts out of `FilterBar` chips, `SidebarItem`, `SidebarSection`, `SidebarGroup`, `StatCard`, `ListRowGroup`, `DataTable` headers and records in an editor. The buttons under a `ComposerSurface` and `EditorComposer` take two rows when one is too short.
-- `Avatar` takes whole characters for initials, so an emoji is no longer cut in half, and shows "?" without a name instead of nothing.
+- `Avatar` takes whole characters for initials, so an emoji is no longer cut in half.
 - Hidden text for screen readers in a wide `DataTable` or `DataGrid` no longer makes the page scroll sideways.

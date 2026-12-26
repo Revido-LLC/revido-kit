@@ -23,7 +23,7 @@ export const revidoTheme: Theme = {
     warning: { l: 0.5, c: 0.12, h: 70 },
     info: { l: 0.52, c: 0.14, h: 245 },
   },
-  radius: { control: 6, card: 8, dialog: 10, button: 9999, badge: 9999 },
+  radius: { control: 6, card: 8, dialog: 10, button: 9999, badge: 9999, composer: 18 },
   shadow: { card: 1, hover: 1, button: 0 },
   border: { subtle: 1, default: 1, strong: 1, input: 1 },
   surface: { page: { light: 25, dark: 950 }, canvas: { light: 75, dark: 975 } },

@@ -19,7 +19,8 @@ function filesUnder(dir: string): string[] {
 function forbidden(token: string): boolean {
   // A variant chain can contain colons inside brackets. Only the final utility
   // segment matters; the preceding boundary also catches arbitrary variants.
-  return /(?:^|:)(?:!|-)?(?:m|mx|my|mt|mb|ml|mr|ms|me|space-x|space-y)-[^\s]+$/.test(token);
+  // `m-0` adds no space: it takes away the browser's own margin of a heading, paragraph or list.
+  return token !== "m-0" && /(?:^|:)(?:!|-)?(?:m|mx|my|mt|mb|ml|mr|ms|me|space-x|space-y)-[^\s]+$/.test(token);
 }
 
 function violations(file: string, source: string): string[] {
@@ -46,7 +47,31 @@ function violations(file: string, source: string): string[] {
   return results;
 }
 
+/** Tags that get a margin from the browser. Tailwind's Preflight removes it, but an app can leave that out or style its own headings. */
+const WITH_MARGIN = /^(?:h[1-6]|p|ul|ol|menu|dl|dd|figure|blockquote|pre|fieldset|hr|(?:Aria)?Heading)$/;
+
+function withBrowserMargin(file: string, source: string): string[] {
+  const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const results: string[] = [];
+  const visit = (node: ts.Node) => {
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && WITH_MARGIN.test(node.tagName.getText(parsed))) {
+      const className = node.attributes.properties.find((each) => ts.isJsxAttribute(each) && each.name.getText(parsed) === "className");
+      if (!/\bm-0\b/.test(className?.getText(parsed) ?? "")) results.push(`${file}:${parsed.getLineAndCharacterOfPosition(node.getStart(parsed)).line + 1}: <${node.tagName.getText(parsed)}>`);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(parsed);
+  return results;
+}
+
 describe("Kit spacing", () => {
+  it("takes the browser margin off every heading, paragraph and list of its own", () => {
+    expect(withBrowserMargin("a.tsx", 'const a = <><p>Text</p><h2 className={cn("m-0 truncate", look)}>Title</h2></>;')).toEqual(["a.tsx:1: <p>"]);
+    const files = ["components", "editor", "map", "compose", "next", "providers"].flatMap((dir) => filesUnder(resolve(root, "src", dir)))
+      .filter((path) => !/\.(?:test|examples|demo|recipe)\.tsx$/.test(path));
+    expect(files.flatMap((path) => withBrowserMargin(relative(root, path), readFileSync(path, "utf8")))).toEqual([]);
+  });
+
   it("rejects margin and space utilities, including responsive and descendant variants", () => {
     for (const token of ["mt-2", "-mx-1", "md:ml-auto", "hover:!mb-0", "[&_p]:mt-2", "md:[&_h2]:-mt-2", "space-y-2", "sm:space-x-4"]) {
       expect(violations("src/components/card/card.tsx", `const classes = "${token}";`), token).toHaveLength(1);

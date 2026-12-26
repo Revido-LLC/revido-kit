@@ -143,7 +143,7 @@ export function PageSummary({ items, className }: {
   items: PageSummaryItem[]; className?: string }) {
   if (items.length === 0) return null;
   return (
-    <dl data-slot="page-summary" className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-foreground-tertiary", className)}>
+    <dl data-slot="page-summary" className={cn("m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-foreground-tertiary", className)}>
       {items.map((item, index) => {
         const tone = item.tone ?? "default";
         return (
@@ -153,7 +153,7 @@ export function PageSummary({ items, className }: {
               {item.icon}
               {/* dt before dd for assistive tech; the value still reads first. */}
               <dt className="order-last">{item.label}</dt>
-              <dd className={cn("tabular-nums", VALUE_TONE[tone])}>{item.value}</dd>
+              <dd className={cn("m-0 tabular-nums", VALUE_TONE[tone])}>{item.value}</dd>
             </div>
           </Fragment>
         );

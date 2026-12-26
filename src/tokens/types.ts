@@ -95,8 +95,9 @@ export interface ThemeInput {
   /**
    * Corner radii in px. `button` also rounds segmented tabs, toolbars and icon
    * buttons; `badge` also rounds chips. Both default to 9999, a full pill.
+   * `composer` is the sheet of a raised composer.
    */
-  radius: { control: number; card: number; dialog: number; button?: number; badge?: number };
+  radius: { control: number; card: number; dialog: number; button?: number; badge?: number; composer?: number };
   /**
    * Shadow strength. `card` lifts cards in light mode; dark cards have no
    * shadow. `hover` lifts a hovered field, checkbox, switch or clickable card.

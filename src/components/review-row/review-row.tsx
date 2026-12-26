@@ -31,9 +31,9 @@ export interface ReviewValuesProps extends ComponentProps<"dl"> {
 }
 /** Consumer-formatted values. No arithmetic, parsing, currencies or approval logic live here. */
 export function ReviewValues({ items, className, ...props }: ReviewValuesProps) {
-  return <dl {...props} data-slot="review-values" className={cn("grid min-w-0 gap-2 text-sm", className)}>
+  return <dl {...props} data-slot="review-values" className={cn("m-0 grid min-w-0 gap-2 text-sm", className)}>
     {items.map((item, index) => <div key={index} className={cn("flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1", item.emphasis ? "border-t border-border pt-2 font-semibold text-foreground" : "text-foreground-secondary")}>
-      <dt className="min-w-0 flex-1 wrap-anywhere">{item.label}</dt><dd className=" min-w-0 max-w-full shrink-0 wrap-anywhere text-end tabular-nums">{item.value}</dd>
+      <dt className="min-w-0 flex-1 wrap-anywhere">{item.label}</dt><dd className="m-0  min-w-0 max-w-full shrink-0 wrap-anywhere text-end tabular-nums">{item.value}</dd>
     </div>)}
   </dl>;
 }

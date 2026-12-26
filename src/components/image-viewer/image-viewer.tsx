@@ -210,7 +210,7 @@ export function ImageViewer({
                   </Button>
                 </div>
                 {current?.caption ? (
-                  <p className="text-center text-xs text-foreground-tertiary">{current.caption}</p>
+                  <p className="m-0 text-center text-xs text-foreground-tertiary">{current.caption}</p>
                 ) : null}
               </AriaDialog>
             </ModalPortalProvider>

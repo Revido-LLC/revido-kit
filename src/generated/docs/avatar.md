@@ -62,12 +62,14 @@ Usage fragment · Supply the application values shown below.
 
 ### Image with fallback
 
-Initials show while the image loads and when it fails.
+Initials show while the image loads and when it fails; an icon when there are no letters.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Avatar name={user.name} src={user.avatarUrl} />
+// Beside the visible name, so a screen reader does not say it twice:
+<Avatar name={user.name} src={user.avatarUrl} isDecorative />
 // shadcn-compatible compound form:
 <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>
 ```

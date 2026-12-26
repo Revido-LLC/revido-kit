@@ -14,7 +14,7 @@
     {
       "path": "components/avatar-fallback.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar-fallback\n// Supply your own: user, url, name\nimport { AvatarFallback, Avatar, AvatarImage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Avatar name={user.name} src={user.avatarUrl} />\n      {/* shadcn-compatible compound form: */}\n      <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n    </>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar-fallback\n// Supply your own: user, url, name\nimport { AvatarFallback, Avatar, AvatarImage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Avatar name={user.name} src={user.avatarUrl} />\n      {/* Beside the visible name, so a screen reader does not say it twice: */}\n      <Avatar name={user.name} src={user.avatarUrl} isDecorative />\n      {/* shadcn-compatible compound form: */}\n      <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

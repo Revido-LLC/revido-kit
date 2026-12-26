@@ -2332,8 +2332,8 @@
         },
         {
           "name": "Image with fallback",
-          "description": "Initials show while the image loads and when it fails.",
-          "code": "<Avatar name={user.name} src={user.avatarUrl} />\n// shadcn-compatible compound form:\n<Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>"
+          "description": "Initials show while the image loads and when it fails; an icon when there are no letters.",
+          "code": "<Avatar name={user.name} src={user.avatarUrl} />\n// Beside the visible name, so a screen reader does not say it twice:\n<Avatar name={user.name} src={user.avatarUrl} isDecorative />\n// shadcn-compatible compound form:\n<Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>"
         },
         {
           "name": "Badge",
@@ -2475,7 +2475,7 @@
         {
           "name": "Image with fallback",
           "description": "Shows AvatarFallback in the Avatar pattern. Use it when composing that part of Avatar.",
-          "code": "<Avatar name={user.name} src={user.avatarUrl} />\n// shadcn-compatible compound form:\n<Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>"
+          "code": "<Avatar name={user.name} src={user.avatarUrl} />\n// Beside the visible name, so a screen reader does not say it twice:\n<Avatar name={user.name} src={user.avatarUrl} isDecorative />\n// shadcn-compatible compound form:\n<Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>"
         }
       ],
       "props": [
@@ -2627,7 +2627,7 @@
         {
           "name": "Image with fallback",
           "description": "Shows AvatarImage in the Avatar pattern. Use it when composing that part of Avatar.",
-          "code": "<Avatar name={user.name} src={user.avatarUrl} />\n// shadcn-compatible compound form:\n<Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>"
+          "code": "<Avatar name={user.name} src={user.avatarUrl} />\n// Beside the visible name, so a screen reader does not say it twice:\n<Avatar name={user.name} src={user.avatarUrl} isDecorative />\n// shadcn-compatible compound form:\n<Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>"
         }
       ],
       "props": [
@@ -9759,7 +9759,7 @@
         {
           "name": "Inbox",
           "description": "Unread, prepared and answered conversations. Point at a row, or select it, to see its actions.",
-          "code": "<ListView aria-label=\"Conversations\" items={conversations} selectedKeys={[openId]} onSelectionChange={open} disallowEmptySelection>\n  {(item) => (\n    <ConversationRow\n      id={item.id}\n      leading={<Avatar size=\"xl\" name={item.name} src={item.photo} />}\n      title={item.name}\n      time={item.time}\n      preview={item.lastMessage}\n      labels={item.isUrgent ? <Badge size=\"sm\" tone=\"warning\">Workshop</Badge> : undefined}\n      reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}\n      owner={<Avatar size=\"sm\" name={item.owner} />}\n      notice={item.isSending ? { text: \"Sending…\", action: <Button variant=\"quiet\" size=\"sm\" onPress={() => undo(item.id)}>Undo</Button> } : undefined}\n      actions={<Button variant=\"quiet\" size=\"icon-sm\" aria-label=\"Archive\" onPress={() => archive(item.id)}><Archive /></Button>}\n      isUnread={item.isUnread}\n    />\n  )}\n</ListView>"
+          "code": "<ListView aria-label=\"Conversations\" items={conversations} selectedKeys={[openId]} onSelectionChange={open} disallowEmptySelection>\n  {(item) => (\n    <ConversationRow\n      id={item.id}\n      leading={<Avatar size=\"xl\" name={item.name} src={item.photo} />}\n      title={item.name}\n      time={item.time}\n      preview={item.lastMessage}\n      labels={item.isUrgent ? <Badge size=\"sm\" tone=\"warning\">Workshop</Badge> : undefined}\n      reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}\n      owner={<Avatar size=\"sm\" name={item.owner} />}\n      notice={item.isSending ? { text: \"Sending…\", action: <Button variant=\"outline\" size=\"sm\" onPress={() => undo(item.id)}>Undo</Button> } : undefined}\n      actions={<Button variant=\"quiet\" size=\"icon-sm\" aria-label=\"Archive\" onPress={() => archive(item.id)}><Archive /></Button>}\n      isUnread={item.isUnread}\n    />\n  )}\n</ListView>"
         },
         {
           "name": "Two preview lines",

@@ -24,7 +24,7 @@ import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { ModalPortalProvider } from "../../lib/modal-portal";
-import { currentOpeners, focusOpener } from "../../lib/openers";
+import { currentOpeners, focusOpener, giveFocus } from "../../lib/openers";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
 import { useSheetDrag } from "./use-sheet-drag";
@@ -316,9 +316,7 @@ function NonModalSheet({
       const active = document.activeElement;
       const isFocusLost = !active || active === document.body || ref.current?.contains(active);
       const target = finalFocusRef?.current;
-      if (!isFocusLost) return;
-      if (target?.isConnected) target.focus();
-      else focusOpener(opened.openers);
+      if (isFocusLost && !giveFocus(target)) focusOpener(opened.openers);
     };
   }, [isOpen, opened.openers, opened.isBack, finalFocusRef]);
 

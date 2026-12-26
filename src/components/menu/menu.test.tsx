@@ -2,8 +2,11 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { Key } from "react-aria-components";
 import { Inbox } from "lucide-react";
+import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { KitProvider } from "../../providers/kit-provider";
 import { Button } from "../button/button";
+import { Sheet } from "../sheet/sheet";
 import {
   ContextMenu,
   Menu,
@@ -236,6 +239,37 @@ function Row({ onAction }: { onAction?: (key: Key) => void }) {
     </>
   );
 }
+
+describe("a sheet opened from a menu item", () => {
+  it("gives focus back to the menu button, also when the menu has a ref of its own", async () => {
+    const list = { current: null as HTMLDivElement | null };
+    const own = { ref: list };
+    function Page() {
+      const [open, setOpen] = useState(false);
+      return (
+        <KitProvider>
+          <MenuTrigger>
+            <Button>More</Button>
+            <Menu aria-label="More" {...own}><MenuItem onAction={() => setOpen(true)}>Details</MenuItem></Menu>
+          </MenuTrigger>
+          <Sheet isOpen={open} onOpenChange={setOpen} aria-label="Details" />
+        </KitProvider>
+      );
+    }
+    render(<Page />);
+    const button = screen.getByRole("button", { name: "More" });
+    button.focus();
+    fireEvent.click(button);
+    const item = await screen.findByRole("menuitem", { name: "Details" });
+    expect(list.current).toBe(screen.getByRole("menu"));
+    item.focus();
+    fireEvent.click(item);
+    const sheet = await screen.findByRole("dialog", { name: "Details" });
+    await waitFor(() => expect(sheet.contains(document.activeElement)).toBe(true));
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    await waitFor(() => expect(document.activeElement).toBe(button));
+  });
+});
 
 describe("ContextMenu", () => {
   it("opens at the pointer on right-click and focuses the first item", async () => {

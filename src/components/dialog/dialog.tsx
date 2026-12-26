@@ -29,7 +29,7 @@ import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 import { shouldCloseModalOnInteractOutside, stillUntilReady } from "../../lib/overlay";
 import { ModalPortalProvider } from "../../lib/modal-portal";
-import { currentOpeners, focusOpener, rememberOpeners } from "../../lib/openers";
+import { currentOpeners, focusOpener, giveFocus, rememberOpeners } from "../../lib/openers";
 import { Button, type ButtonProps } from "../button/button";
 
 /* ------------------------------------------------------------------------- */
@@ -74,9 +74,9 @@ export interface FocusTargetsProps {
 
 /**
  * Internal: focuses `initialFocusRef` after a dialog surface mounts, and
- * `finalFocusRef` or else what opened it when it unmounts. React Aria gives focus
- * back too, but not to a surface that opened from a menu item and closes again
- * within half a second: by then it no longer knows which layer was active.
+ * `finalFocusRef` when it unmounts. Without one React Aria gives focus back, but
+ * not after a surface that opened from a menu item and closes again within half a
+ * second: it then does not know which layer was active, so what opened it is focused here.
  * Rendered inside the surface, so mount and unmount track its open and close.
  * A surface opened again while it still closes
  * does not mount again, so React Aria would leave focus on the page behind it,
@@ -122,18 +122,23 @@ export function FocusTargets({ initialFocusRef, finalFocusRef, panel }: FocusTar
       mountedRef.current = false;
       cancelAnimationFrame(frame);
       const target = latest.current.finalFocusRef?.current;
-      // A non-modal sheet has no `panel` here: it gives focus back itself, as soon as it starts to close.
-      const others = latest.current.panel ? openers : [];
+      const { panel: surface } = latest.current;
+      const page = document;
+      const isFocusLost = () => {
+        const active = page.activeElement;
+        // Someone who already went on, into a field on the page, keeps the focus there.
+        return !mountedRef.current && (!active || active === page.body || !active.isConnected);
+      };
       // React Aria restores focus in a requestAnimationFrame during unmount; a
       // microtask lands first, so the requested target wins even when the
       // trigger that opened the surface has already unmounted.
       queueMicrotask(() => {
-        const active = document.activeElement;
-        // Someone who already went on, into a field on the page, keeps the focus there.
-        const isFocusLost = !active || active === document.body || !active.isConnected;
-        if (mountedRef.current || !isFocusLost) return;
-        if (target?.isConnected) target.focus();
-        else focusOpener(others);
+        if (isFocusLost()) giveFocus(target);
+      });
+      // After React Aria's own frame, for when it did not. A non-modal sheet has no `panel` here: it gives focus back
+      // itself, as soon as it starts to close.
+      if (surface) requestAnimationFrame(() => {
+        if (isFocusLost()) focusOpener(openers);
       });
     };
   }, [openers]);

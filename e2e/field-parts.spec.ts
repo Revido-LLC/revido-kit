@@ -192,6 +192,9 @@ test("a required field turns red after a mistake or a submit, not before", async
   await expect(fields.email).not.toHaveCSS("border-top-color", red);
   await fields.email.blur();
   await expect(fields.email).toHaveCSS("border-top-color", red);
+  await fields.email.hover();
+  await page.waitForTimeout(300);
+  await expect(fields.email).toHaveCSS("border-top-color", red);
   await fields.email.fill("sam@example.com");
   await expect(fields.email).not.toHaveCSS("border-top-color", red);
   await expect(fields.reason).not.toHaveCSS("border-top-color", red);

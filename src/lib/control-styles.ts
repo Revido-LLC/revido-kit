@@ -54,12 +54,12 @@ const common = [
   "[&:focus-visible:not(:disabled):not([data-disabled])]:border-ring [&:focus-visible:not(:disabled):not([data-disabled])]:shadow-control-focus [&:focus-visible:not(:disabled):not([data-disabled])]:ring-3 [&:focus-visible:not(:disabled):not([data-disabled])]:ring-ring/28",
   "[&:has(:focus)]:border-ring [&:has(:focus)]:shadow-control-focus [&:has(:focus)]:ring-3 [&:has(:focus)]:ring-ring/28",
   "[&:has(:focus-visible)]:border-ring [&:has(:focus-visible)]:shadow-control-focus [&:has(:focus-visible)]:ring-3 [&:has(:focus-visible)]:ring-ring/28",
-  // Invalid keeps destructive border across rest, hover, press, and focus.
+  // Invalid keeps destructive border across rest, hover, press, and focus. Each selector repeats the one above, or it loses.
   "aria-invalid:border-destructive data-invalid:border-destructive user-invalid:border-destructive",
   "aria-invalid:hover:border-destructive data-invalid:hover:border-destructive user-invalid:hover:border-destructive",
-  "aria-invalid:[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:border-destructive user-invalid:[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:border-destructive",
+  "aria-invalid:[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-destructive data-invalid:[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-destructive user-invalid:[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-destructive",
   "aria-invalid:active:border-destructive data-invalid:active:border-destructive user-invalid:active:border-destructive",
-  "aria-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive user-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive",
+  "aria-invalid:[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-destructive data-invalid:[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-destructive user-invalid:[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-destructive",
   "aria-invalid:focus:border-destructive data-invalid:focus:border-destructive user-invalid:focus:border-destructive",
   "aria-invalid:focus:ring-destructive/70 data-invalid:focus:ring-destructive/70 user-invalid:focus:ring-destructive/70",
   "aria-invalid:[&:focus:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:focus:not(:disabled):not([data-disabled])]:border-destructive user-invalid:[&:focus:not(:disabled):not([data-disabled])]:border-destructive",

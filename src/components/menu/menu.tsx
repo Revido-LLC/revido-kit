@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 
-import { useCallback, useRef, useState, type MouseEvent, type ReactNode, type Ref } from "react";
+import { useCallback, useMemo, useRef, useState, type MouseEvent, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
 import {
   Header,
@@ -22,6 +22,7 @@ import {
   type SubmenuTriggerProps as AriaSubmenuTriggerProps,
   useSlottedContext,
 } from "react-aria-components";
+import { mergeRefs } from "react-aria/mergeRefs";
 import { cn } from "../../lib/cn";
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
@@ -305,6 +306,8 @@ export function ContextMenu<T extends object>({
 }
 
 /** The list itself. A sheet or dialog opened from one of its items gives focus back to what opened this menu. */
-function MenuList<T extends object>(props: AriaMenuProps<T>) {
-  return <AriaMenu ref={useRememberOpeners()} className={menuListClass} {...props} />;
+function MenuList<T extends object>({ ref, ...props }: AriaMenuProps<T> & { ref?: Ref<HTMLDivElement> }) {
+  const remember = useRememberOpeners();
+  const refs = useMemo(() => mergeRefs<HTMLDivElement>(remember, ref), [remember, ref]);
+  return <AriaMenu ref={refs} className={menuListClass} {...props} />;
 }

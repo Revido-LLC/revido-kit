@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState, type RefCallback } from "react";
 
 /** What had focus when a layer opened, and what opened the layer *that* was in. */
 const known = new WeakMap<Element, readonly HTMLElement[]>();
@@ -25,19 +25,23 @@ export function openersOf(element: Element | null): readonly HTMLElement[] {
 export const currentOpeners = () => typeof document === "undefined" ? [] : openersOf(document.activeElement);
 
 /** For a menu or popover: put the ref on it, and a sheet opened from inside goes back to what opened this one. */
-export function useRememberOpeners() {
-  // Read while rendering, before the layer takes focus itself.
-  const [openers] = useState(currentOpeners);
-  return useCallback((surface: Element | null) => {
-    if (surface) rememberOpeners(surface, openers);
-  }, [openers]);
+export function useRememberOpeners(): RefCallback<Element> {
+  const [ref] = useState(() => {
+    // Read while rendering, before the layer takes focus itself.
+    const openers = currentOpeners();
+    return (surface: Element | null) => {
+      if (surface) rememberOpeners(surface, openers);
+    };
+  });
+  return ref;
+}
+
+/** Focuses an element that is still there. False when it does not take focus, such as a disabled button. */
+export function giveFocus(element: HTMLElement | null | undefined, options?: FocusOptions): boolean {
+  if (!element?.isConnected) return false;
+  element.focus(options);
+  return element.ownerDocument.activeElement === element;
 }
 
 /** Focuses the first opener that is still there and takes focus. The page stays where it is, also when that is off screen. */
-export function focusOpener(openers: readonly HTMLElement[]) {
-  for (const opener of openers) {
-    if (!opener.isConnected) continue;
-    opener.focus({ preventScroll: true });
-    if (opener.ownerDocument.activeElement === opener) return;
-  }
-}
+export const focusOpener = (openers: readonly HTMLElement[]) => openers.some((opener) => giveFocus(opener, { preventScroll: true }));

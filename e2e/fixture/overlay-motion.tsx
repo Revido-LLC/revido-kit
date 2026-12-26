@@ -112,7 +112,7 @@ function OverlayMotionFixture() {
       <Sheet isOpen={fromMenu === "bottom sheet"} side="bottom" onOpenChange={() => setFromMenu("")}><SheetTitle>From menu</SheetTitle></Sheet>
       <Sheet isOpen={fromMenu === "panel"} modal={false} onOpenChange={() => setFromMenu("")}><SheetTitle>From menu</SheetTitle></Sheet>
       <Dialog isOpen={fromMenu === "dialog"} onOpenChange={() => setFromMenu("")}><DialogTitle>From menu</DialogTitle></Dialog>
-      <Peek isOpen={fromMenu === "peek"} onOpenChange={() => setFromMenu("")}><PeekTitle>From menu</PeekTitle></Peek>
+      <Peek isOpen={fromMenu === "peek"} onOpenChange={() => setFromMenu("")}><PeekTitle>From menu</PeekTitle><TextField label="Search" autoFocus /></Peek>
     </main>
   );
 }

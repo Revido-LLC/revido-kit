@@ -4,10 +4,12 @@ import type { ReactNode } from "react";
 import {
   Dialog as AriaDialog,
   Popover as AriaPopover,
+  type DialogProps,
   type DialogRenderProps,
   type PopoverProps as AriaPopoverProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { useRememberOpeners } from "../../lib/openers";
 import { kitLayerStyle, popoverSurface, popoverWidths, useOverlayPlacement } from "../../lib/overlay";
 import { DialogTrigger, type DialogTriggerProps } from "../dialog/dialog";
 
@@ -64,9 +66,14 @@ export function Popover({
       {...props}
       trigger={preview ? "PreviewTrigger" : trigger}
     >
-      {preview ? <div className="outline-none">{typeof children === "function" ? children({ close: () => props.onOpenChange?.(false) }) : children}</div> : <AriaDialog aria-label={ariaLabel} className="outline-none">{children}</AriaDialog>}
+      {preview ? <div className="outline-none">{typeof children === "function" ? children({ close: () => props.onOpenChange?.(false) }) : children}</div> : <PopoverDialog aria-label={ariaLabel}>{children}</PopoverDialog>}
     </AriaPopover>
   );
+}
+
+/** The dialog inside. A sheet opened from it gives focus back to what opened this popover. */
+function PopoverDialog(props: DialogProps) {
+  return <AriaDialog ref={useRememberOpeners()} className="outline-none" {...props} />;
 }
 
 /**

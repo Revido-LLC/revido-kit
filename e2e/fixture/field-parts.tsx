@@ -1,7 +1,7 @@
 import { Time } from "@internationalized/date";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Calendar, Checkbox, ComboBox, CurrencyField, DatePicker, DateRangePicker, KitProvider, NumberField, PhoneField, SearchField, Select, TextField, TimeField, parseDate, type KitMessages } from "../../src";
+import { Calendar, Checkbox, ComboBox, CurrencyField, DatePicker, DateRangePicker, Input, KitProvider, NumberField, PhoneField, SearchField, Select, TextField, Textarea, TimeField, parseDate, type KitMessages } from "../../src";
 import "./style.css";
 
 /** `?theme=dark` and `?locale=`; `sq-AL` is a language Chromium has no data for. */
@@ -60,6 +60,12 @@ function FieldParts() {
           <Checkbox>Check</Checkbox>
         </section>
       ))}
+      <form aria-label="Sign in" className="flex flex-col gap-4" onSubmit={(event) => event.preventDefault()}>
+        <Input aria-label="Work email" type="email" required />
+        <Textarea aria-label="Reason" required />
+        <TextField label="Password" type="password" isRequired />
+        <button>Sign in</button>
+      </form>
     </main>
   );
 }

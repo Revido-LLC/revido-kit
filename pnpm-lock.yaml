@@ -271,6 +271,30 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
     devDependencies:
+      '@fontsource-variable/atkinson-hyperlegible-next':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/dm-sans':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/figtree':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/geist':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/ibm-plex-sans':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/instrument-sans':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/manrope':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/plus-jakarta-sans':
+        specifier: 6.0.0
+        version: 6.0.0
       '@playwright/test':
         specifier: 1.59.1
         version: 1.59.1
@@ -907,6 +931,30 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0':
+    resolution: {integrity: sha512-M9xWukv2Kd9AdsxTAsU7DlKJxhOz2qFlGgrinkBxEWAD/IO0YUWUo3rHmQfWO+YWwPiNgd3YN9NsVs6/+NvN4w==}
+
+  '@fontsource-variable/dm-sans@6.0.0':
+    resolution: {integrity: sha512-4sap7Cq1XKLu7z6Gf2C8+S6uuaUt8m9OJ2uC64agNtA6TVzDkqziPjj2I4A703RBj2Rj/7H7n45ToDKcV5EbFA==}
+
+  '@fontsource-variable/figtree@6.0.0':
+    resolution: {integrity: sha512-fJjZUuNjKa3b/zyJzZC6+47M28sVtfJbaQjHziDSazPwhd+YpV9M967ygkPwVSvm6KHoZWBLG1aOruprrYh2Iw==}
+
+  '@fontsource-variable/geist@6.0.0':
+    resolution: {integrity: sha512-c4kbxQHB3wrKnYqGk1TiaSLDe6UifVRBAEGjAYRHBBqNdTQDjC2CMbC7YWqkvpXh04NjxXfNAV1/8SoQZ0gQQg==}
+
+  '@fontsource-variable/ibm-plex-sans@6.0.0':
+    resolution: {integrity: sha512-XuTi4BvcZcSWqGz2nnmUUPUrX86DooWbYVTQ5118aBZ5EesQe+tzPw0si2eKUcDnzDtATSltPiwnAVYzj/RGXQ==}
+
+  '@fontsource-variable/instrument-sans@6.0.0':
+    resolution: {integrity: sha512-UJWJYFz3JCywONO20dGkJZKIUUgQqQ0RmjMrI57pbz+YbujPUWU1bwyvLo+/mNy/e0Hi6H7qJwVdtkD0zrQn2A==}
+
+  '@fontsource-variable/manrope@6.0.0':
+    resolution: {integrity: sha512-O4giCPekPifcPoOHtKctNVySRelMBhV90JWQr5hWvU/nwRndJ2vl18owMAxeGh4mn2FY2L4+nEyBKLt2wxm9nQ==}
+
+  '@fontsource-variable/plus-jakarta-sans@6.0.0':
+    resolution: {integrity: sha512-DTvsg1u5zdHWhaUXXbdY2dtzK4hszGD9bJZj6HIZj+zhrNTU0Vsvfcnqly+v8jiYTHZTu7V0aKBA9FPhMQr8Nw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4209,6 +4257,22 @@ snapshots:
       '@floating-ui/utils': 0.2.12
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0': {}
+
+  '@fontsource-variable/dm-sans@6.0.0': {}
+
+  '@fontsource-variable/figtree@6.0.0': {}
+
+  '@fontsource-variable/geist@6.0.0': {}
+
+  '@fontsource-variable/ibm-plex-sans@6.0.0': {}
+
+  '@fontsource-variable/instrument-sans@6.0.0': {}
+
+  '@fontsource-variable/manrope@6.0.0': {}
+
+  '@fontsource-variable/plus-jakarta-sans@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

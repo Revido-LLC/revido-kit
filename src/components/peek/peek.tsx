@@ -20,6 +20,7 @@ import { surfaceTier } from "../../lib/surface-styles";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { springs } from "../../motion";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { currentOpeners, focusOpener, openersOf, rememberOpeners } from "../../lib/openers";
 import { getTabbables } from "../../lib/tabbable";
 import { inertCoveredControls, inertEverythingElse, isOverlayAbovePeek, reachablePageControls, releaseInert } from "./peek-containment";
 import {
@@ -166,7 +167,7 @@ export function Peek({
   const [measuredWidth, setMeasuredWidth] = useState(0);
   const [fullWidth, setFullWidth] = useState(false);
   const panelId = useId();
-  const openerRef = useRef<HTMLElement | null>(null);
+  const openersRef = useRef<readonly HTMLElement[]>([]);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   /** Children of `<body>` when the peek opened: the page. Anything added later is an overlay above it. */
   const pageRootsRef = useRef<ReadonlySet<Element>>(new Set());
@@ -204,12 +205,16 @@ export function Peek({
     document.addEventListener("focusin", onFocusIn);
     return () => document.removeEventListener("focusin", onFocusIn);
   }, []);
+  // Read while rendering: a field with `autoFocus` has already taken focus when effects run.
+  const [opened, setOpened] = useState<{ isOpen: boolean; openers: readonly HTMLElement[] }>({ isOpen: false, openers: [] });
+  if (opened.isOpen !== state.isOpen) setOpened({ isOpen: state.isOpen, openers: state.isOpen ? currentOpeners() : opened.openers });
   useIsomorphicLayoutEffect(() => {
     if (!state.isOpen) return;
-    const active = document.activeElement as HTMLElement | null;
-    openerRef.current = active && active !== document.body ? active : lastFocusedRef.current;
+    const last = panelRef.current?.contains(lastFocusedRef.current) ? null : lastFocusedRef.current;
+    openersRef.current = opened.openers.length > 0 ? opened.openers : openersOf(last);
+    if (panelRef.current) rememberOpeners(panelRef.current, openersRef.current);
     pageRootsRef.current = new Set(Array.from(document.body.children).filter((child) => child !== panelRef.current));
-  }, [state.isOpen]);
+  }, [state.isOpen, opened.openers]);
   // Is the peek as wide as the viewport? Then it is modal.
   useIsomorphicLayoutEffect(() => {
     const panel = panelRef.current;
@@ -268,10 +273,9 @@ export function Peek({
   useEffect(() => {
     if (!state.isOpen) return;
     return () => {
-      const opener = openerRef.current;
       const active = document.activeElement;
       const focusIsLost = !active || active === document.body || panelRef.current?.contains(active);
-      if (opener?.isConnected && focusIsLost) opener.focus();
+      if (focusIsLost) focusOpener(openersRef.current);
     };
   }, [state.isOpen]);
 
@@ -309,7 +313,7 @@ export function Peek({
       }
       if (!event.shiftKey && target === lastInPeek) {
         if (fullWidth) return go(firstInPeek);
-        const opener = openerRef.current;
+        const opener = openersRef.current.find((each) => each.isConnected);
         const openerReachable = opener?.isConnected && !opener.closest("[inert]") && opener.getClientRects().length > 0;
         go(openerReachable ? opener! : (reachablePageControls(panel, pageRootsRef.current)[0] ?? firstInPeek));
       }

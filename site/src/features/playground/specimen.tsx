@@ -12,12 +12,12 @@ import {workflowExamples, type WorkflowSlug} from '../examples/workflow-examples
 
 export interface Variant {id: string; label: string; theme: KitThemeSnapshot}
 interface Piece {name: string; render: () => ReactNode}
-type Loaded = {pieces: Piece[]} | {problem: string};
+export type Loaded = {pieces: Piece[]} | {problem: string};
 /** Tells the page which preview of a component is on screen, or that it has none yet. */
 export type Settle = (slug: string, key: string | null) => void;
 export const previewKey = (slug: string, examples: boolean) => `${slug}:${examples}`;
 
-const screenOf = (slug: string) => workflowExamples.find(example => example.slug === slug);
+export const screenOf = (slug: string) => workflowExamples.find(example => example.slug === slug);
 
 async function piecesOf(slug: string, examples: boolean): Promise<Piece[]> {
   const module = await loadPreview(slug);
@@ -28,11 +28,14 @@ async function piecesOf(slug: string, examples: boolean): Promise<Piece[]> {
   return examples ? pieces : pieces.slice(0, 1);
 }
 
-/** A part such as `CardTitle` has no example of its own, so it is shown inside its parent's. */
-async function load(slug: string, parent: string | undefined, examples: boolean): Promise<Loaded> {
+/**
+ * A part such as `CardTitle` has no example of its own, so it is shown inside its parent's. `alone` is for a page of its
+ * own, where a preview that opens a dialog or takes focus does no harm.
+ */
+export async function loadPieces(slug: string, parent: string | undefined, examples: boolean, alone = false): Promise<Loaded> {
   const screen = screenOf(slug);
   if (screen) return {pieces: [{name: screen.title, render: () => <WorkflowDemo workflow={slug as WorkflowSlug} />}]};
-  if (actsOnMountPreview(slug) || (parent && actsOnMountPreview(parent))) return {problem: 'This one opens a dialog or takes focus by itself. See it on its own page.'};
+  if (!alone && (actsOnMountPreview(slug) || (parent && actsOnMountPreview(parent)))) return {problem: 'This one opens a dialog or takes focus by itself. See it on its own page.'};
   const own = await piecesOf(slug, examples);
   if (own.length > 0) return {pieces: own};
   const shared = parent ? await piecesOf(parent, examples) : [];
@@ -46,7 +49,7 @@ export const Specimen = memo(function Specimen({slug, name, parent, variants, ex
   const loaded = result?.key === key ? result.loaded : null;
   useEffect(() => {
     let active = true;
-    load(slug, parent, examples)
+    loadPieces(slug, parent, examples)
       .catch((): Loaded => ({problem: 'This preview could not be loaded.'}))
       .then(next => { if (active) setResult({key, loaded: next}); });
     return () => { active = false; };

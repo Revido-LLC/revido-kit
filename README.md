@@ -542,19 +542,20 @@ writeFileSync("src/kit-theme.css", renderTokensCss([theme], clampToSrgb));
 
 ### See a theme
 
-[kit.revido.co/playground](https://kit.revido.co/playground) shows any component in
-your theme beside the default, in light and dark, and gives you the theme code. The
-address holds the whole view, with each value under its `createTheme` name, so a link
-opens exactly what you saw and an agent can open one without clicking:
+[kit.revido.co/playground](https://kit.revido.co/playground) is the theme editor. Click
+any part of a real screen to change it, in light and dark, and take the theme along as
+code, CSS, JSON or text for your agent. The address holds the whole view, with each
+value under its `createTheme` name, so a link opens exactly what you saw and an agent
+can open one without clicking:
 
 `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both`
 
 | Parameter | Value |
 |---|---|
 | `show` | Component slugs such as `button,date-picker`, or a screen such as `inbox` or `invoice-review` |
-| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `frame.*`, `chat.*`, `sidebar.*`, `avatar.color`, `font.labels`, `density`, `colors.*` | Theme values; colors as six hex digits, `colors.categories=7C3AED,0D9488` for a list, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode, `surface.page=0` for the light step |
+| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `frame.*`, `chat.*`, `sidebar.*`, `avatar.color`, `font.labels`, `font.sans` (one of the editor's fonts, such as `geist`), `density`, `colors.*` | Theme values; colors as six hex digits, `colors.categories=7C3AED,0D9488` for a list, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode, `surface.page=0` for the light step |
 | `mode` | `light`, `dark` or `both` |
-| `compare` | `0` hides the unchanged Kit |
+| `compare` | `1` shows the unchanged Kit beside it, `0` hides it. On by default with `bare` |
 | `examples` | `1` shows every documented example |
 | `bare` | `1` shows only the components, for a screenshot |
 | `screen` | `1` shows the first one alone and fills the window with it, like the real app: `?show=inbox&screen=1` |

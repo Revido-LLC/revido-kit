@@ -2,7 +2,10 @@ import registry from '@revido/kit/registry.json';
 import {createTheme, type Theme} from '@revido/kit/tokens';
 import {describe, expect, it} from 'vitest';
 import {workflowExamples} from '../examples/workflow-examples';
-import {CATEGORIES, DEFAULT_SHOW, DEFAULT_STATE, MAIN_COLORS, STARTING_POINTS, VALUE_GROUPS, differs, isChanged, isChoice, parsePlayground, serializePlayground, themeCode, themeFromLook, valueOf, withValue, type Look, type PlaygroundState} from './model';
+import {STARTING_POINTS} from './choices';
+import {themeCode} from './export-theme';
+import {FONTS} from './fonts';
+import {CATEGORIES, DEFAULT_SHOW, DEFAULT_STATE, MAIN_COLORS, VALUE_GROUPS, cleanName, differs, isChanged, isChoice, parsePlayground, serializePlayground, themeFromLook, valueOf, withValue, type Look, type PlaygroundState, readValue} from './model';
 
 const known = new Set<string>([...registry.components.map(entry => entry.slug), ...workflowExamples.map(entry => entry.slug)]);
 const read = (search: string) => parsePlayground(search, known);
@@ -23,6 +26,7 @@ const LOOKS: readonly Look[] = [
   {'chat.surface.light': 'canvas', 'chat.incoming.light': 'sunken'},
   {'chat.incoming': 'sunken', 'chat.outgoing.light': 'raised', 'chat.outgoing.dark': 'brand', 'chat.border': 1, 'chat.radius': 6},
   {'frame.inset': 12, 'frame.radius': 8, 'sidebar.current.dark': 'raised', 'avatar.color.light': 'auto'},
+  {'font.sans': 'geist', 'font.labels': 'sentence'},
   {'sidebar.surface.dark': 'brand', 'sidebar.current': 'brand', 'sidebar.marker': 3, 'font.labels': 'sentence'},
 ];
 
@@ -38,15 +42,30 @@ describe('playground address', () => {
     expect(ignored).toEqual([]);
     expect(state).toEqual({
       look: {'radius.button': 8, 'shadow.card': 0, 'surface.page.light': '0', density: 'compact', 'colors.brand': '#16A34A'},
-      show: ['button', 'badge'], mode: 'both', compare: false, examples: true, bare: true, screen: true,
+      name: '', show: ['button', 'badge'], mode: 'both', compare: false, phone: false, examples: true, bare: true, screen: true,
     });
+  });
+
+  it('starts a bare view with more parts and the Kit beside them, as scripts expect', () => {
+    expect(read('?bare=1').state).toEqual({...DEFAULT_STATE, bare: true, compare: true, show: DEFAULT_SHOW});
+    expect(serializePlayground(read('?bare=1').state)).toBe('?bare=1');
+    expect(read('?screen=1').state.show).toEqual(['inbox']);
+  });
+
+  it('keeps the name of a theme, without what a theme name cannot have', () => {
+    expect(serializePlayground({...DEFAULT_STATE, name: 'Spoke & Co'})).toBe('?name=Spoke%20%26%20Co');
+    expect(read('?name=Spoke%20%26%20Co').state.name).toBe('Spoke & Co');
+    for (const [name, clean] of [['a"b\\c<d>', 'abcd>'], ['*/x', 'x'], ['\nline', 'line']]) {
+      expect(cleanName(name!)).toBe(clean);
+      expect(() => createTheme({name: clean!})).not.toThrow();
+    }
   });
 
   it('round-trips every state it can show', () => {
     const states: PlaygroundState[] = [
       DEFAULT_STATE,
       {...DEFAULT_STATE, show: []},
-      ...LOOKS.map((look): PlaygroundState => ({look, show: ['tabs'], mode: 'dark', compare: false, examples: true, bare: false, screen: false})),
+      ...LOOKS.map((look): PlaygroundState => ({look, name: '', show: ['tabs'], mode: 'dark', compare: true, phone: true, examples: true, bare: false, screen: false})),
       {...DEFAULT_STATE, look: LOOKS[1]!, mode: 'both', bare: true, screen: true},
     ];
     for (const state of states) expect(read(serializePlayground(state)), serializePlayground(state)).toEqual({state, ignored: []});
@@ -87,7 +106,7 @@ describe('playground address', () => {
 });
 
 /** Theme settings without a control here, and why. */
-const ELSEWHERE = ['name', 'font.sans', 'font.mono', 'font.features']; // A name is not a look, and a font has to be loaded by the app.
+const ELSEWHERE = ['name', 'font.mono', 'font.features']; // A name is not a look, and the letter shapes follow the font.
 /** Settings a theme may leave out, so the Kit's own theme does not show them. The type check fails when one is added or removed. */
 type Optional<T> = {[K in keyof T]-?: undefined extends T[K] ? K : never}[keyof T];
 type OptionalPath = {[G in keyof Theme]-?: NonNullable<Theme[G]> extends string ? never : `${G}.${Optional<NonNullable<Theme[G]>> & string}`}[keyof Theme] | Optional<Theme>;
@@ -112,7 +131,7 @@ describe('playground settings', () => {
   it('offers the same options and modes as the theme', () => {
     for (const value of VALUES) {
       // The Kit does not check its density, the type does.
-      if (value.path === 'density') continue;
+      if (value.path === 'density' || value.path === 'font.sans') continue;
       expect(refuses(value.path, {light: undefined}) === undefined, `${value.path} per mode`).toBe(value.perMode === true);
       if (isChoice(value)) expect(/ must be (.*), not /.exec(refuses(value.path, '?')!)![1]!.split(', ').sort(), value.path).toEqual([...value.options].sort());
     }
@@ -165,13 +184,14 @@ describe('playground theme', () => {
       const copied = new Function('createTheme', `return ${code}`)(createTheme) as ReturnType<typeof createTheme>;
       expect({...copied, name: 'playground'}, code).toEqual(themeFromLook(look));
       // Every value is what the control for it shows, in both modes.
-      for (const {path} of VALUES) for (const mode of ['light', 'dark'] as const) {
+      if (look['font.sans']) expect(copied.font).toMatchObject({sans: expect.stringContaining(FONTS.find(font => font.id === look['font.sans'])!.family!), features: 'normal'});
+      for (const {path} of VALUES) if (path !== 'font.sans') for (const mode of ['light', 'dark'] as const) {
         const set = inTheme(copied, path);
         const shown = typeof set === 'object' ? (set as Record<string, unknown>)[mode] ?? valueOf({}, path, mode) : set;
         expect(String(shown), `${path} ${mode} in ${code}`).toBe(String(valueOf(look, path, mode)));
       }
     }
-    expect(themeCode(STARTING_POINTS[0]!.look)).toBe(`createTheme({
+    expect(themeCode(STARTING_POINTS[1].look)).toBe(`createTheme({
   name: "my-theme",
   radius: { button: 8, badge: 6 },
   shadow: { card: 0, hover: 0 },
@@ -190,5 +210,11 @@ describe('playground theme', () => {
   font: { labels: "sentence" },
   density: "compact",
 });`);
+  });
+
+  it('does not take a number that would leave nothing to look at', () => {
+    for (const [path, raw] of [['frame.inset', '99999'], ['radius.card', '1e300'], ['shadow.card', '50']] as const) expect(readValue(path, raw), path).toBeUndefined();
+    expect(readValue('radius.button', '9999')).toBe(9999);
+    expect(readValue('radius.card', '40')).toBe(40);
   });
 });

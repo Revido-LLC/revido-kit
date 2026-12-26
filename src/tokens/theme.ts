@@ -64,6 +64,14 @@ type ThemeOverrides = Omit<Partial<ThemeInput>, "colors" | "radius" | "font" | "
  */
 export function createTheme(overrides: ThemeOverrides): Theme {
   for (const [part, value] of Object.entries(overrides)) {
+    if (value === undefined) continue;
+    // A typo would otherwise look like a theme that does nothing.
+    const base = revidoTheme[part as keyof Theme];
+    if (!Object.hasOwn(revidoTheme, part)) unknownPart(overrides.name, part, Object.keys(revidoTheme));
+    if (typeof value === "object" && value !== null && !Array.isArray(value) && typeof base === "object") {
+      const known = [...Object.keys(base), ...(part === "colors" ? ["categories"] : [])];
+      for (const [key, each] of Object.entries(value)) if (each !== undefined && !known.includes(key)) unknownPart(overrides.name, `${part}.${key}`, known);
+    }
     // Spreading a number or a string would lose it without a word.
     if (part in revidoTheme && typeof revidoTheme[part as keyof Theme] === "object" && (Array.isArray(value) || (typeof value !== "object" && value !== undefined))) {
       throw new Error(`Kit theme "${overrides.name}": ${part} must be an object of values, not ${JSON.stringify(value)}.`);
@@ -88,6 +96,10 @@ export function createTheme(overrides: ThemeOverrides): Theme {
   };
   checkLook(theme);
   return theme;
+}
+
+function unknownPart(name: string, path: string, known: readonly string[]): never {
+  throw new Error(`Kit theme "${name}": there is no ${path}. Use one of ${known.join(", ")}.`);
 }
 
 /** Received bubbles stand out from the surface behind them: soft gray on the page, white or raised on a tinted surface. */
@@ -126,7 +138,7 @@ const SURFACE_NAMES: readonly SurfaceName[] = ["page", "canvas", "raised", "sunk
 const OUTGOING_NAMES: readonly OutgoingName[] = [...SURFACE_NAMES, "brand-solid"];
 
 /** Themes also come from JSON and app settings, where a bad value would end up as broken CSS without a word. */
-function checkLook({ name, colors, radius, shadow, border, surface, frame, chat, sidebar, avatar, font }: Theme) {
+function checkLook({ name, colors, radius, shadow, border, surface, frame, chat, sidebar, avatar, density, font }: Theme) {
   type Check = (path: string, value: unknown) => void;
   const refuse = (path: string, value: unknown, expected: string): never => {
     throw new Error(`Kit theme "${name}": ${path} must be ${expected}, not ${JSON.stringify(value) ?? String(value)}.`);
@@ -151,6 +163,11 @@ function checkLook({ name, colors, radius, shadow, border, surface, frame, chat,
     const exact = [l, c, h].every(Number.isFinite) && (l as number) >= 0 && (l as number) <= 1 && (c as number) >= 0;
     if (!exact && !(typeof value === "string" && HEX.test(value))) refuse(path, value, 'a hex color such as "#7C3AED" or { l, c, h } with l from 0 to 1');
   };
+  // The name ends up in a CSS selector.
+  if (typeof name !== "string" || !name || /["\\\n]/.test(name)) refuse("name", name, "a text without quotes or backslashes");
+  for (const key of ["brand", "error", "warning", "success", "info"] as const) mainColor(`colors.${key}`, colors[key]);
+  const { gray } = colors;
+  if (typeof gray === "string" ? !HEX.test(gray) : !Number.isFinite(gray?.hue) || !(gray.chroma >= 0)) refuse("colors.gray", gray, 'a hex color such as "#7A818D" or { hue, chroma }');
   const { categories } = colors;
   if (categories !== undefined) {
     if (!Array.isArray(categories) || categories.length > CATEGORY_COUNT) refuse("colors.categories", categories, `a list of up to ${CATEGORY_COUNT} colors`);
@@ -179,6 +196,9 @@ function checkLook({ name, colors, radius, shadow, border, surface, frame, chat,
   surfaceName("sidebar.surface", sidebar.surface);
   perMode(oneOf(["neutral", "brand", "raised"]))("sidebar.current", sidebar.current);
   amount("sidebar.marker", sidebar.marker);
+  if (sidebar.marker > 8) refuse("sidebar.marker", sidebar.marker, "8 at most, or it covers the label");
   perMode(oneOf(["neutral", "auto"]))("avatar.color", avatar.color);
+  oneOf(["compact", "balanced", "comfortable"])("density", density);
+  for (const key of ["sans", "mono", "features"] as const) if (typeof font[key] !== "string" || !font[key].trim()) refuse(`font.${key}`, font[key], "a text, as CSS takes it");
   oneOf(["uppercase", "sentence"])("font.labels", font.labels);
 }

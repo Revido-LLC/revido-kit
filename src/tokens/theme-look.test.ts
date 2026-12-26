@@ -235,7 +235,7 @@ describe("theme look values", () => {
     for (const mode of ["light", "dark"] as const) {
       const own = themeVariables(theme, mode);
       const before = themeVariables(revidoTheme, mode);
-      expect(own["--sidebar"]).toBe(own["--background-brand"]);
+      expect(resolver(theme, mode).solid("sidebar")).toEqual(resolver(theme, mode).solid("background-brand"));
       expect(own["--background-canvas"]).toBe(before["--background-canvas"]);
       expect(own["--sidebar-accent-foreground"]).toBe(own["--primary-text"]);
       expect(own["--sidebar-marker"]).toBe("0.1875rem");
@@ -330,6 +330,21 @@ describe("theme look values", () => {
         }
       }
     }
+  });
+
+  it.each([
+    [{ density: "cozy" }, "density"], [{ colors: { brand: "green" } }, "colors.brand"], [{ colors: { gray: "blue" } }, "colors.gray"], [{ colors: { brand: { l: 5, c: 1, h: 0 } } }, "colors.brand"],
+    [{ radius: { buton: 8 } }, "radius.buton"], [{ sidebar: { curent: "raised" } }, "sidebar.curent"], [{ frames: { inset: 8 } }, "frames"], [{ font: { sans: 5 } }, "font.sans"], [{ sidebar: { marker: 20 } }, "sidebar.marker"], [{ name: 'a"b' }, "name"],
+  ])("refuses %j and says where", (bad, path) => {
+    expect(() => createTheme({ name: "acme", ...bad } as never)).toThrow(path);
+  });
+
+  it("puts white on a full red, and keeps dots visible on a selected row of any brand", () => {
+    for (const brand of ["#DC2626", "#EF4444", "#000000", "#111827", "#F59E0B", "#10B981", "#0EA5E9", "#EC4899"]) {
+      const faint = contrastReport(createTheme({ name: "acme", colors: { brand } })).filter(({ pass, foreground, background }) => !pass && !(foreground === "primary" && background === "background"));
+      expect(faint, brand).toEqual([]);
+    }
+    expect(resolver(createTheme({ name: "acme", colors: { brand: "#DC2626" } }), "light").raw("primary-foreground")).toBe(resolver(createTheme({ name: "acme" }), "light").raw("primary-foreground"));
   });
 
   it("names a part value it cannot use", () => {

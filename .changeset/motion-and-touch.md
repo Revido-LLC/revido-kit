@@ -15,3 +15,5 @@ A sheet without a backdrop gives focus back to the button that opened it. Sheets
 Holding an arrow key no longer makes a calendar flicker, and tabs follow the keyboard without a delay. `BulkActionBar` turns around when a selection changes while it moves. `TopProgressBar` starts again from the left on a new load instead of running backwards. A pinned `Reveal` no longer moves from its place after its entrance, and in a staggered entrance the items after the eighth no longer come first. With reduced motion, the ring around a highlighted chat message stands still and then goes away.
 
 The lowest supported `motion` is now 14.14.0. From 14.2 the browser moves sheets and side panels by itself, so they stay smooth on a busy page, and 14.14.0 has the fixes that followed. Version 15 still works.
+
+A `Dialog` or `Sheet` that is closing takes no more keys, so a quick second Enter does not save or delete twice. `finalFocusRef` leaves the focus alone when someone already went on into a field. A bottom sheet that closes while its grabber is held can be dragged again the next time. The panels of `Accordion`, `Disclosure` and `CollapsibleCard` clip only while they move.

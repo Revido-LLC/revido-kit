@@ -149,7 +149,7 @@ describe("EmailMessage", () => {
 
   it("opens a collapsed email when it is highlighted", () => {
     const view = render(email({ defaultExpanded: false }));
-    view.rerender(email({ defaultExpanded: false, highlighted: true }));
+    view.rerender(email({ defaultExpanded: false, isHighlighted: true }));
     expect(slot("email-message")!.className).toContain("chat-highlight");
     view.rerender(email({ defaultExpanded: false }));
     expect(slot("email-body")).toBeTruthy();
@@ -181,7 +181,7 @@ describe("EmailMessage", () => {
 
   it("says unread, sending, sent and failed in words, in a live region that is always there", () => {
     const onRetry = vi.fn();
-    const view = render(email({ unread: true }));
+    const view = render(email({ isUnread: true }));
     expect(within(slot("email-unread")!).getByText("Unread")).toBeTruthy();
     const live = slot("email-status")!;
     expect(live.getAttribute("aria-live")).toBe("polite");
@@ -238,7 +238,7 @@ describe("EmailThread", () => {
 
   it("opens unread emails, and the newest email also when a draft follows it", () => {
     render(<EmailThread subject="Late delivery">
-      <EmailMessage sender="A" unread text="a" />
+      <EmailMessage sender="A" isUnread text="a" />
       <EmailMessage sender="B" text="b" />
       <EmailMessage sender="C" text="c" />
       <EmailMessage sender="D" status="draft" text="d" />
@@ -259,7 +259,7 @@ describe("EmailThread", () => {
   });
 
   it("keeps an unread email out of the fold, also after it was read and after a reply arrives", () => {
-    const thread = (count: number, unread: boolean) => <EmailThread subject="Late delivery">{run(count).map((item, index) => index === 2 && unread ? <EmailMessage {...item.props} key={index} unread /> : item)}</EmailThread>;
+    const thread = (count: number, unread: boolean) => <EmailThread subject="Late delivery">{run(count).map((item, index) => index === 2 && unread ? <EmailMessage {...item.props} key={index} isUnread /> : item)}</EmailThread>;
     const view = render(thread(7, true));
     expect(articles()[0]).toBe("Sender 2");
     view.rerender(thread(7, false));
@@ -269,7 +269,7 @@ describe("EmailThread", () => {
   });
 
   it("shows a highlighted email from the fold", () => {
-    const thread = (highlighted: boolean) => <EmailThread subject="Late delivery">{run(7).map((item, index) => index === 0 ? <EmailMessage {...item.props} key={index} highlighted={highlighted} /> : item)}</EmailThread>;
+    const thread = (highlighted: boolean) => <EmailThread subject="Late delivery">{run(7).map((item, index) => index === 0 ? <EmailMessage {...item.props} key={index} isHighlighted={highlighted} /> : item)}</EmailThread>;
     const view = render(thread(false));
     expect(articles()[0]).toBe("Sender 4");
     view.rerender(thread(true));
@@ -279,7 +279,7 @@ describe("EmailThread", () => {
 
   it("closes to one row and mounts its emails on first opening", () => {
     const onExpandedChange = vi.fn();
-    render(<EmailThread subject="Late delivery" count={12} sender="Mark" time="09:12" unread meta="Bounced" defaultExpanded={false} onExpandedChange={onExpandedChange}>{run(2)}</EmailThread>);
+    render(<EmailThread subject="Late delivery" count={12} sender="Mark" time="09:12" isUnread meta="Bounced" defaultExpanded={false} onExpandedChange={onExpandedChange}>{run(2)}</EmailThread>);
     const toggle = within(screen.getByRole("heading")).getByRole("button", { name: "Late delivery" });
     expect(articles()).toEqual([]);
     for (const text of ["12", "Mark", "09:12", "Bounced", "Unread"]) expect(screen.getByText(text)).toBeTruthy();
@@ -291,5 +291,18 @@ describe("EmailThread", () => {
     fireEvent.click(screen.getByText("Last activity: 09:12"));
     expect(onExpandedChange).toHaveBeenLastCalledWith(false);
     expect(slot("email-thread-messages")!.hidden).toBe(true);
+  });
+});
+
+describe("who sent it", () => {
+  it("opens the details to the real address, also without recipients", () => {
+    render(<EmailMessage sender="Mark" email="mark@example.com" text="Hello" />);
+    fireEvent.click(screen.getByRole("button", { name: "Show details" }));
+    expect(screen.getByText("<mark@example.com>", { selector: '[data-slot="email-details"] *' })).toBeInTheDocument();
+  });
+  it("shows the real address instead of a name that poses as another one", () => {
+    render(<EmailMessage sender="service@bank.example" email="x@evil.example" text="Hello" />);
+    expect(screen.getByRole("article", { name: "Email from x@evil.example" })).toBeInTheDocument();
+    expect(document.querySelector('[data-slot="email-sender"]')).toHaveTextContent("x@evil.example");
   });
 });

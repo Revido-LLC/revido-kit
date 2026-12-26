@@ -23,7 +23,11 @@ const acme = createTheme({
   utilities such as `bg-brand-500`.
 - Set `font.features: "normal"` when the client typeface lacks Inter's
   `cv11`/`ss01`.
-- Contrast tests enforce the WCAG AA matrix for any brand color and page shade.
+- The Kit picks white or dark text on the brand and keeps text, focus rings and dots
+  readable on every page shade. A very light brand, such as amber, still makes a button
+  that is faint against the page. `contrastReport(theme)` lists the pairs below WCAG AA;
+  the script below prints them.
+- `createTheme` throws on a name or a value it does not know, with the place in the message.
 
 ## Look
 
@@ -123,7 +127,7 @@ opens exactly what you saw and an agent can open one without clicking:
 | Parameter | Value |
 |---|---|
 | `show` | Component slugs such as `button,date-picker`, or a screen such as `inbox` or `invoice-review` |
-| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `frame.*`, `chat.*`, `sidebar.*`, `avatar.color`, `font.labels`, `density`, `colors.*` | Theme values; colors as six hex digits, `colors.categories=7C3AED,0D9488` for a list, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode |
+| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `frame.*`, `chat.*`, `sidebar.*`, `avatar.color`, `font.labels`, `density`, `colors.*` | Theme values; colors as six hex digits, `colors.categories=7C3AED,0D9488` for a list, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode, `surface.page=0` for the light step |
 | `mode` | `light`, `dark` or `both` |
 | `compare` | `0` hides the unchanged Kit |
 | `examples` | `1` shows every documented example |
@@ -149,10 +153,13 @@ tool, or take a screenshot, in both modes.
 ```js
 // scripts/kit-theme.mjs, run with `node scripts/kit-theme.mjs` after a theme or Kit change
 import { writeFileSync } from "node:fs";
-import { clampToSrgb, createTheme, renderTokensCss } from "@revido/kit/tokens";
+import { clampToSrgb, contrastReport, createTheme, renderTokensCss } from "@revido/kit/tokens";
 
 const theme = createTheme({ name: "acme", colors: { brand: "#16A34A" }, radius: { button: 8 } });
 writeFileSync("src/kit-theme.css", renderTokensCss([theme], clampToSrgb));
+for (const { mode, foreground, background, ratio, minimum } of contrastReport(theme).filter(({ pass }) => !pass)) {
+  console.warn(`Faint in ${mode}: ${foreground} on ${background} is ${ratio}:1, WCAG AA asks ${minimum}:1`);
+}
 ```
 
 ```css

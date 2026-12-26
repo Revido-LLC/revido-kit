@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { flushSync } from "react-dom";
 
 /** A slow drag closes past this many px, or past a quarter of a tall sheet. */
 const CLOSE_DISTANCE = 72;
@@ -50,13 +51,23 @@ export function useSheetDrag({ isOpen, reduceMotion, onRequestClose, close }: {
   const [draggedOut, setDraggedOut] = useState(false);
 
   useEffect(() => { latest.current = { isOpen, onRequestClose, close }; });
-  useEffect(() => {
-    if (!isOpen) setDraggedOut(false);
-  }, [isOpen]);
   const stop = () => {
     for (const animation of motion.current) animation.cancel();
     motion.current = [];
   };
+  // Where the last drag left the sheet, for one that is opened again before it was gone.
+  const moved = useRef<Parts | null>(null);
+  useEffect(() => {
+    if (isOpen) {
+      if (moved.current?.panel.isConnected && !drag.current) place(moved.current, 0);
+      moved.current = null;
+      return;
+    }
+    setDraggedOut(false);
+    // Closed with a finger still on the grabber: its release never arrives.
+    drag.current = null;
+    stop();
+  }, [isOpen]);
   useEffect(() => stop, []);
 
   const partsOf = (grabber: Element) => {
@@ -73,6 +84,7 @@ export function useSheetDrag({ isOpen, reduceMotion, onRequestClose, close }: {
     const { translate, backgroundColor } = at(parts, offset);
     parts.panel.style.translate = offset === 0 ? "" : translate;
     if (parts.overlay) parts.overlay.style.backgroundColor = offset === 0 ? "" : backgroundColor;
+    moved.current = offset === 0 ? null : parts;
   };
   const offsetOf = ({ panel }: Parts) => Number.parseFloat(getComputedStyle(panel).translate?.split(" ")[1] ?? "") || 0;
 
@@ -128,7 +140,8 @@ export function useSheetDrag({ isOpen, reduceMotion, onRequestClose, close }: {
     if ((!flicked && !draggedFar) || latest.current.onRequestClose?.() === false) return moveTo(parts, 0, SETTLE);
     setDraggedOut(true);
     moveTo(parts, parts.height, closingMotion(parts.height - offset, speed), () => {
-      latest.current.close();
+      // Rendered at once, so that what follows knows whether the sheet did close.
+      flushSync(() => latest.current.close());
       // An app that controls `isOpen` may keep the sheet open: bring it back instead of leaving it out of view.
       requestAnimationFrame(() => {
         if (!latest.current.isOpen || !parts.panel.isConnected || drag.current) return;
@@ -145,5 +158,5 @@ export function useSheetDrag({ isOpen, reduceMotion, onRequestClose, close }: {
     moveTo(parts, 0, SETTLE);
   };
 
-  return { draggedOut, grabberProps: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel } };
+  return { draggedOut, grabberProps: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture: onPointerCancel } };
 }

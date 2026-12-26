@@ -3,6 +3,7 @@
 import { Fragment, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { touchText } from "../../lib/control-styles";
+import { ScrollRegion } from "../../lib/scroll-region";
 import { richTextClassName } from "../../lib/rich-text-styles";
 import { composerStyle as look } from "../../lib/thread-styles";
 
@@ -33,21 +34,23 @@ interface ComposerShellProps extends Omit<HTMLAttributes<HTMLDivElement>, "child
   /** Overlays on the sheet: the resize grip and the drop message. */
   overlays?: ReactNode;
   header?: ReactNode;
+  /** Keeps the header, and what was typed in it, while it is out of sight. */
+  isHeaderHidden?: boolean;
   /** The text region, with anything that belongs right above it. */
   children: ReactNode;
   footer?: { left?: ReactNode; right?: ReactNode };
 }
 
 /** The sheet itself, shared by ComposerSurface and EditorComposer. Internal. */
-export function ComposerShell({ "data-slot": slot, elevation, isCompact = false, overlays, header, children, footer, className, ref, ...props }: ComposerShellProps) {
+export function ComposerShell({ "data-slot": slot, elevation, isCompact = false, overlays, header, isHeaderHidden, children, footer, className, ref, ...props }: ComposerShellProps) {
   const raised = elevation === "raised";
   return (
     <div {...props} ref={ref} data-slot={slot} data-elevation={elevation} className={cn(look.shell, isCompact ? look.compact : look.roomy, raised ? look.raised : look.flat, className)}>
       {overlays}
       {header != null ? (
-        <div data-slot={`${slot}-header`} className="min-w-0 pb-2">
+        <div data-slot={`${slot}-header`} hidden={isHeaderHidden} className="min-w-0 pb-2">
           {/* Rows wrap and grow; past this height they scroll, so the text below stays in reach on a phone. */}
-          <div className={cn("flex max-h-[min(12rem,30dvh)] min-w-0 flex-col gap-2 overflow-y-auto scrollbar-subtle scroll-fade-y", raised && look.inset)}>{header}</div>
+          <ScrollRegion skipWhenTabbable className={cn("flex max-h-[min(12rem,30dvh)] flex-col gap-2 overflow-y-auto rounded-sm scrollbar-subtle scroll-fade-y", raised && look.inset)}>{header}</ScrollRegion>
         </div>
       ) : null}
       {children}
@@ -86,9 +89,9 @@ export function ComposerSurface({ children, elevation = "flat", header, footer, 
   const raised = elevation === "raised";
   return (
     <ComposerShell {...props} data-slot="composer-surface" elevation={elevation} header={header} footer={footer}>
-      <div data-slot="composer-surface-text" className={cn("min-w-0 overflow-y-auto scrollbar-subtle", raised && look.inset)} style={composerTextHeight(minHeight, maxHeight)}>
+      <ScrollRegion skipWhenTabbable data-slot="composer-surface-text" className={cn("overflow-y-auto rounded-sm scrollbar-subtle", raised && look.inset)} style={composerTextHeight(minHeight, maxHeight)}>
         <div dir="auto" className={cn(richTextClassName, touchText, raised && look.readingText)}>{typeof children === "string" ? <Paragraphs text={children} /> : children}</div>
-      </div>
+      </ScrollRegion>
     </ComposerShell>
   );
 }

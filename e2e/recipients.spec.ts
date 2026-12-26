@@ -215,13 +215,27 @@ test("on a phone an empty input takes no row, and a status with To and Cc fits t
   expect((await header.boundingBox())!.height).toBe(height);
 });
 
+test("the keyboard scrolls a prepared reply that is taller than its composer", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await page.goto("/recipients.html?variant=plain&composer&tall");
+  const text = page.locator('[data-slot="composer-surface-text"]');
+  await expect(text).toHaveAttribute("tabindex", "0");
+  await text.focus();
+  await page.keyboard.press("End");
+  await expect.poll(() => text.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  await page.goto("/recipients.html?variant=plain&composer&count=1");
+  await expect(chip(page, /Mark Visser 1,/)).toBeVisible();
+  await expect(text).not.toHaveAttribute("tabindex");
+});
+
 test("a suggestion has no tick box: choosing it makes a chip", async ({ page }) => {
   await page.goto("/recipients.html?variant=plain");
   await field(page).pressSequentially("lisa");
   await expect(page.getByRole("option", { name: /Lisa Bos/ })).toBeVisible();
   await expect(page.locator('[data-slot="option-selection"]')).toBeHidden();
-  const avatar = (await page.getByRole("option", { name: /Lisa Bos/ }).locator('[data-slot="avatar"]').boundingBox())!;
-  expect(avatar.width).toBe(avatar.height);
+  // Not its box: that still grows with the list.
+  const avatar = await page.getByRole("option", { name: /Lisa Bos/ }).locator('[data-slot="avatar"]').evaluate((element: HTMLElement) => [element.offsetWidth, element.offsetHeight]);
+  expect(avatar[0]).toBe(avatar[1]);
 });
 
 test("a screen reader gets names, states and changes", async ({ page }) => {

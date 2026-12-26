@@ -1,5 +1,5 @@
 import { AVATAR_COLORS } from "./avatar-colors";
-import { clampToSrgb, contrastRatio, oklchToSrgb, parseOklch, type RgbColor } from "./color";
+import { clampToSrgb, compositeOver, contrastRatio, oklchToSrgb, parseOklch, type RgbColor } from "./color";
 import { defineTokens } from "./definitions";
 import type { Mode, ThemeInput } from "./types";
 
@@ -32,9 +32,7 @@ export function resolver(theme: ThemeInput, mode: Mode) {
     const color = oklchToSrgb(parseOklch(value));
     const alpha = color.alpha ?? 1;
     if (alpha >= 1) return { ...color, alpha: 1 };
-    const base = solid(over);
-    const mix = (channel: "r" | "g" | "b") => color[channel] * alpha + base[channel] * (1 - alpha);
-    return { mode: "rgb", r: mix("r"), g: mix("g"), b: mix("b"), alpha: 1 };
+    return compositeOver(color, solid(over));
   };
   return { raw, solid };
 }

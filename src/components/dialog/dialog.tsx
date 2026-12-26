@@ -77,11 +77,16 @@ export interface FocusTargetsProps {
  * unmount track its open and close. A surface opened again while it still closes
  * does not mount again, so React Aria would leave focus on the page behind it,
  * where Escape and Tab do not reach the dialog: focus moves in here instead.
+ * While it closes, the surface is inert: a second Enter must not press its button again.
  * @internal
  */
 export function FocusTargets({ initialFocusRef, finalFocusRef, panel }: FocusTargetsProps) {
   const isOpen = useContext(OverlayTriggerStateContext)?.isOpen ?? true;
   const wasOpen = useRef(isOpen);
+  useLayoutEffect(() => {
+    // Only on a change: what else makes a surface inert, such as a dialog over it, stays in charge while it is open.
+    if (wasOpen.current !== isOpen) panel?.toggleAttribute("inert", !isOpen);
+  }, [isOpen, panel]);
   useEffect(() => {
     if (wasOpen.current === isOpen) return;
     wasOpen.current = isOpen;
@@ -112,7 +117,10 @@ export function FocusTargets({ initialFocusRef, finalFocusRef, panel }: FocusTar
       // microtask lands first, so the requested target wins even when the
       // trigger that opened the surface has already unmounted.
       queueMicrotask(() => {
-        if (!mountedRef.current && target?.isConnected) target.focus();
+        const active = document.activeElement;
+        // Someone who already went on, into a field on the page, keeps the focus there.
+        const isFocusLost = !active || active === document.body || !active.isConnected;
+        if (!mountedRef.current && isFocusLost && target?.isConnected) target.focus();
       });
     };
   }, []);
@@ -218,7 +226,7 @@ export function Dialog({
       shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
       data-slot="dialog-overlay"
       className={cn(
-        "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto overscroll-contain bg-overlay px-4",
+        "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto overscroll-contain bg-overlay px-[max(1rem,var(--safe-left),var(--safe-right))]",
         // Every modal root (Dialog, Sheet overlay, Peek, non-modal Sheet panel) shares the modal layer, so the one
         // opened later — later in the DOM — paints on top: a dialog opened from a drawer always covers that drawer.
         "z-modal",

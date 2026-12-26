@@ -58,7 +58,7 @@ export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform 
   for (const [i, theme] of themes.entries()) {
     const tokens = transformed(defineTokens(theme), transform);
     const base = i === 0 ? ":root, .light" : `[data-kit-theme="${theme.name}"]`;
-    const dark = i === 0 ? ".dark" : `.dark [data-kit-theme="${theme.name}"], [data-kit-theme="${theme.name}"].dark`;
+    const dark = i === 0 ? ".dark" : `.dark [data-kit-theme="${theme.name}"]:not(.light), [data-kit-theme="${theme.name}"].dark`;
     out += `\n/* ── ${theme.name} ── */\n`;
     const primitives = scaleEntries(theme).map(({ name, value }) => `  --${name}: ${transform(value)};`);
     out += block(base, "light", [...primitives, ...tokens.map((t) => declaration(t, t.light, "light"))]);
@@ -103,6 +103,7 @@ ${colors.join("\n")}
   --shadow-card: var(--shadow-card);
   --shadow-bubble: var(--shadow-bubble);
   --shadow-track: var(--shadow-track);
+  --shadow-composer: var(--shadow-composer);
   --shadow-control-hover: var(--shadow-control-hover);
   --shadow-control-active: var(--shadow-control-active);
   --shadow-control-focus: var(--shadow-control-focus);

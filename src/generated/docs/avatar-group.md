@@ -9,7 +9,7 @@
 
 Overlapping stack of Avatars with a `+N` overflow chip. Each avatar gets a
 ring in the page background so the overlap reads; on a card, pass
-`className="*:ring-card"`.
+`className="[&_[data-slot=avatar]]:ring-card [&_[data-slot=avatar-overflow]]:ring-card"`.
 
 ## When to use
 

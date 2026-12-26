@@ -198,7 +198,17 @@ export function Sidebar({ itemSize = "md", className, children, ...props }: Side
     // While capturing: a focused row with a tooltip keeps its key presses to itself.
     document.addEventListener("keydown", onKeyDown, true);
     document.addEventListener("pointerdown", onPointerDown);
+    // A row's menu kept it open. Once that closes, someone who is no longer in the sidebar has left it.
+    const menus = new MutationObserver((changes) => {
+      if (!changes.some(({ target }) => target instanceof Element && target.matches('[aria-haspopup]:not([aria-expanded="true"])'))) return;
+      cancelClose();
+      closeTimer.current = setTimeout(() => {
+        if (!panelRef.current?.querySelector(":focus-visible") && !panelRef.current?.matches(":hover")) endPeek();
+      }, 200);
+    });
+    if (panelRef.current) menus.observe(panelRef.current, { subtree: true, attributeFilter: ["aria-expanded"] });
     return () => {
+      menus.disconnect();
       document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("pointerdown", onPointerDown);
     };
@@ -390,7 +400,9 @@ function ItemContent({
         </span>
       ) : null}
       <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "break-words" : "truncate")}>{label}</span>
-      {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal && !isActive ? "quiet" : "attention"} overlay={isRail} announce={isTotal} className={isRail ? (isActive ? "ring-sidebar-accent" : "ring-sidebar") : undefined} /> : null}
+      {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal && !isActive ? "quiet" : "attention"} overlay={isRail} announce={isTotal}
+        // The fill of the current item is see-through: its ring lies on an opaque one, or the icon would show through.
+        className={isRail ? (isActive ? "ring-0 [box-shadow:0_0_0_2px_var(--sidebar-accent),0_0_0_2px_var(--sidebar)]" : "ring-sidebar") : undefined} /> : null}
       {badge != null ? (
         <span
           className={cn(
@@ -438,7 +450,7 @@ export interface SidebarItemProps {
   isDisabled?: boolean;
   /** With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip. */
   disabledReason?: string;
-  /** What needs action, as a solid chip; on the icon in the rail. */
+  /** What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as "8 ready". */
   count?: number;
   /** `quiet` is a plain total: text, solid on the current row, not in the rail. */
   countTone?: "attention" | "quiet";

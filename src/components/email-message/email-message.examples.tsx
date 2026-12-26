@@ -46,7 +46,7 @@ function LateDeliveryThread() {
     <EmailMessage sender={anna.name} email={anna.email} senderLabel="Team" to={[mark]} time="Wed 14 Oct" dateTime="2026-10-14T15:05+02:00" text="I am sorry, Mark. The carrier missed the truck this morning. I am finding out what they can do." actions={<HeaderActions name={anna.name} />} />
     <EmailMessage sender={anna.name} email={anna.email} senderLabel="Team" to={[mark]} cc={[{ name: "Planning", email: "planning@noordlicht.example" }]} time="Yesterday" dateTime="2026-10-20T16:48+02:00" text="Good news: the new delivery is confirmed for Friday. The details are in the attached confirmation." attachments={[{ id: "confirmation", name: "Delivery confirmation 48213.pdf", type: "application/pdf", size: 184_320 }]} onOpenAttachment={() => {}} actions={<HeaderActions all name={anna.name} />} />
     <EmailMessage
-      unread
+      isUnread
       sender={mark.name}
       email={mark.email}
       to={[support, anna]}
@@ -95,7 +95,7 @@ function LoadedBody({ outcome, children }: { outcome: "text" | "error"; children
 
 function ThreadList() {
   return <div className="flex justify-center"><div className="flex w-full max-w-3xl min-w-0 flex-col divide-y divide-border-subtle">
-    <EmailThread subject="Order 48213: delivery is a week late" count={6} sender={mark.name} time="09:12" unread defaultExpanded={false}>
+    <EmailThread subject="Order 48213: delivery is a week late" count={6} sender={mark.name} time="09:12" isUnread defaultExpanded={false}>
       <EmailMessage sender={anna.name} email={anna.email} senderLabel="Team" to={[mark]} time="Yesterday" snippet="Good news: the new delivery is confirmed for Friday."><LoadedBody outcome="error">{null}</LoadedBody></EmailMessage>
       <EmailMessage sender={mark.name} email={mark.email} to={[support]} time="Today, 09:12"><LoadedBody outcome="text"><p>Friday works, but only before noon.</p></LoadedBody></EmailMessage>
     </EmailThread>
@@ -172,8 +172,8 @@ export const { meta, examples } = defineExamples(
       unread: { type: "boolean", default: false },
       status: { type: "select", options: ["none", "draft", "sending", "sent", "failed"], default: "none" },
     },
-    playground: ({ unread, status }) => <EmailMessage unread={unread} status={status === "none" ? undefined : status as "draft"} sender={mark.name} email={mark.email} to={[support, anna]} time="Today, 09:12" text={"Hi Anna,\n\nFriday works, but only before noon."} actions={<HeaderActions name={mark.name} />} />,
-    playgroundCode: ({ unread, status }) => `<EmailMessage${unread ? " unread" : ""}${status === "none" ? "" : ` status="${status}"`} sender="Mark de Boer" email="mark@example.com" to={[{ name: "Support", email: "support@example.com", isMe: true }]} time="Today, 09:12" text={email.text} />`,
+    playground: ({ unread, status }) => <EmailMessage isUnread={unread} status={status === "none" ? undefined : status as "draft"} sender={mark.name} email={mark.email} to={[support, anna]} time="Today, 09:12" text={"Hi Anna,\n\nFriday works, but only before noon."} actions={<HeaderActions name={mark.name} />} />,
+    playgroundCode: ({ unread, status }) => `<EmailMessage${unread ? " isUnread" : ""}${status === "none" ? "" : ` status="${status}"`} sender="Mark de Boer" email="mark@example.com" to={[{ name: "Support", email: "support@example.com", isMe: true }]} time="Today, 09:12" text={email.text} />`,
   },
   [
     {
@@ -182,7 +182,7 @@ export const { meta, examples } = defineExamples(
       render: () => <LateDeliveryThread />,
       code: `<EmailThread subject="Delivery is late" time="Today, 09:12">
   <EmailMessage sender="Anna Visser" senderLabel="Team" email="anna@example.com" time="Yesterday" text="The new delivery is confirmed for Friday." />
-  <EmailMessage unread sender="Mark de Boer" email="mark@example.com"
+  <EmailMessage isUnread sender="Mark de Boer" email="mark@example.com"
     to={[{ email: "support@example.com", isMe: true }]} cc={[{ email: "tom@example.com", name: "Tom" }]}
     time="Today, 09:12" text="Friday works, but only before noon." />
 </EmailThread>`,
@@ -199,9 +199,9 @@ export const { meta, examples } = defineExamples(
       name: "List of threads",
       description: "Each thread is one row and opens in place. The content is rendered on first opening, so a component in it can load the body and show a skeleton or an error.",
       render: () => <ThreadList />,
-      code: `<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} unread={thread.unread} meta={<Badge size="sm" tone="danger">Bounced</Badge>} defaultExpanded={false}>
+      code: `<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} isUnread={thread.unread} meta={<Badge size="sm" tone="danger">Bounced</Badge>} defaultExpanded={false}>
   {thread.emails.map((email) => (
-    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} unread={email.unread}
+    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} isUnread={email.unread}
       quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>
       <EmailBody id={email.id} />
     </EmailMessage>

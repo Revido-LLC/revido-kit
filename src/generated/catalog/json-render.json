@@ -13047,11 +13047,11 @@
         "properties": {
           "sender": {
             "type": "string",
-            "description": "Name of the sender, also for an email from the own team."
+            "description": "Name of the sender, also for an email from the own team. A name with \"@\" gives way to `email`, because it could pose as another address."
           },
           "email": {
             "type": "string",
-            "description": "Email address of the sender."
+            "description": "The real address of the sender. Always pass it for a received email: it is what tells a false sender."
           },
           "avatarSrc": {
             "type": "string",
@@ -13201,7 +13201,7 @@
             "x-kit": "node",
             "description": "Under the body: Reply and Forward, or Send and Edit on a draft."
           },
-          "unread": {
+          "isUnread": {
             "type": "boolean",
             "description": "Not read yet: a stronger name and a dot. Starts open in an EmailThread.",
             "default": false
@@ -13225,7 +13225,7 @@
             "description": "Name of that action.",
             "default": "Edit draft"
           },
-          "highlighted": {
+          "isHighlighted": {
             "type": "boolean",
             "description": "Flash after a jump, and open when collapsed. The app clears it to replay.",
             "default": false
@@ -13254,25 +13254,26 @@
         ],
         "definitions": {
           "shared2": {
-            "type": "string",
-            "description": "Email address. Stands in for a missing name."
-          },
-          "shared3": {
             "type": "boolean",
             "description": "The person reading: the summary says \"me\"."
           },
           "shared1": {
             "type": "object",
             "properties": {
-              "email": {
+              "isMe": {
                 "$ref": "#/definitions/shared2"
               },
-              "name": {
-                "type": "string",
-                "description": "Name of the person or mailbox."
+              "email": {
+                "type": "string"
               },
-              "isMe": {
-                "$ref": "#/definitions/shared3"
+              "name": {
+                "type": "string"
+              },
+              "avatarSrc": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
               }
             },
             "required": [
@@ -13342,14 +13343,14 @@
             "type": "string",
             "description": "ISO timestamp for `time`."
           },
-          "unread": {
+          "isUnread": {
             "type": "boolean",
             "description": "The collapsed thread has emails that are not read yet.",
             "default": false
           },
           "children": {
             "x-kit": "node",
-            "description": "EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around\nEmailMessage, repeat `unread`, `status` and `highlighted` on it: the thread reads them there."
+            "description": "EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around\nEmailMessage, repeat `isUnread`, `status` and `isHighlighted` on it: the thread reads them there."
           },
           "visibleCount": {
             "type": "number",
@@ -28885,7 +28886,7 @@
           },
           "count": {
             "type": "number",
-            "description": "What needs action, as a solid chip; on the icon in the rail."
+            "description": "What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as \"8 ready\"."
           },
           "countTone": {
             "type": "string",
@@ -40944,7 +40945,7 @@
           "element-2": {
             "type": "EmailMessage",
             "props": {
-              "unread": true,
+              "isUnread": true,
               "sender": "Mark de Boer",
               "email": "mark@example.com",
               "to": [
@@ -41019,7 +41020,7 @@
           "element-2": {
             "type": "EmailMessage",
             "props": {
-              "unread": true,
+              "isUnread": true,
               "sender": "Mark de Boer",
               "email": "mark@example.com",
               "to": [

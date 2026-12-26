@@ -42,11 +42,11 @@ describe("EditorComposer", () => {
     // The grip stays first, on the top edge.
     expect(container.querySelector('[data-slot="editor-composer"]')!.firstElementChild).toHaveAttribute("role", "separator");
   });
-  it("keeps the header out of a collapsed compact composer until it is used", () => {
+  it("hides the header of a collapsed compact composer until it is used", () => {
     render(<EditorComposer size="compact" aria-label="Message" header={<p>Reply ready</p>} />);
-    expect(screen.queryByText("Reply ready")).toBeNull();
+    expect(screen.getByText("Reply ready")).not.toBeVisible();
     act(() => screen.getByRole("textbox", { name: "Message" }).focus());
-    expect(screen.getByText("Reply ready")).toBeInTheDocument();
+    expect(screen.getByText("Reply ready")).toBeVisible();
   });
   it("shows the send label as text only when asked, with one name", () => {
     const onPress = vi.fn();

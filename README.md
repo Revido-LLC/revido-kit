@@ -435,7 +435,10 @@ a 12-step scale for each color (20 steps for gray), emitted as CSS variables
 such as `--brand-500` and Tailwind utilities such as `bg-brand-500`. Semantic
 tokens reference scale steps separately for light and dark mode. Components
 must use semantic tokens; raw scale steps are reserved for charts and
-illustrations. Tests enforce the WCAG AA contrast matrix for any brand.
+illustrations. The Kit picks white or dark text on the brand, and keeps text, focus
+rings and dots readable. A very light brand, such as amber, still makes a button that
+is faint against the page: `contrastReport(theme)` lists each pair that falls short of
+WCAG AA, so check it for a new brand.
 
 ### Look
 
@@ -549,7 +552,7 @@ opens exactly what you saw and an agent can open one without clicking:
 | Parameter | Value |
 |---|---|
 | `show` | Component slugs such as `button,date-picker`, or a screen such as `inbox` or `invoice-review` |
-| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `frame.*`, `chat.*`, `sidebar.*`, `avatar.color`, `font.labels`, `density`, `colors.*` | Theme values; colors as six hex digits, `colors.categories=7C3AED,0D9488` for a list, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode |
+| `radius.*`, `shadow.*`, `border.*`, `surface.*`, `frame.*`, `chat.*`, `sidebar.*`, `avatar.color`, `font.labels`, `density`, `colors.*` | Theme values; colors as six hex digits, `colors.categories=7C3AED,0D9488` for a list, `radius.button=pill` for a full pill, `border.strong.dark=1` for one mode, `surface.page=0` for the light step |
 | `mode` | `light`, `dark` or `both` |
 | `compare` | `0` hides the unchanged Kit |
 | `examples` | `1` shows every documented example |

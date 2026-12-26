@@ -127,15 +127,11 @@
   font-feature-settings: var(--font-features) !important;
 }
 
-/* The floating composer: a soft ring and a wide, low shadow; dark needs the depth, as a shadow barely shows there. */
+/* The floating composer: a soft ring and a wide, low shadow. */
 @utility composer-raised {
   --composer-ring: var(--border);
-  --composer-shadow: 0 1px 2px -1px rgb(0 0 0 / 0.05), 0 12px 32px -12px rgb(0 0 0 / 0.14);
   border-radius: var(--radius-composer);
-  box-shadow: 0 0 0 1px var(--composer-ring), var(--composer-shadow);
-  &:is(.dark *) {
-    --composer-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.6);
-  }
+  box-shadow: 0 0 0 1px var(--composer-ring), var(--shadow-composer);
   /* Only while writing: the buttons on the sheet have their own focus ring. */
   &:has(:is([contenteditable="true"], input, textarea):focus) {
     --composer-ring: var(--ring);
@@ -151,14 +147,14 @@
 
 /*
  * Initials in a color. The avatar sets --avatar-start, --avatar-end and --avatar-text; --avatar-share is 100% for a
- * color the app asked for, or the theme's --avatar-tint, where 0% gives the neutral fill.
+ * color the app asked for, or the theme's --avatar-tint, where 0% leaves the background color as it is.
  */
 @utility avatar-tint {
   color: color-mix(in srgb, var(--avatar-text) var(--avatar-share), var(--foreground-secondary));
   background-image: linear-gradient(
     to bottom right,
-    color-mix(in srgb, var(--avatar-start) var(--avatar-share), var(--secondary)),
-    color-mix(in srgb, var(--avatar-end) var(--avatar-share), var(--secondary))
+    color-mix(in srgb, var(--avatar-start) var(--avatar-share), transparent),
+    color-mix(in srgb, var(--avatar-end) var(--avatar-share), transparent)
   );
 }
 

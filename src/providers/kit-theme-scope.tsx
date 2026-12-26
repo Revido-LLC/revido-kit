@@ -7,6 +7,7 @@ import { cn } from "../lib/cn";
 import { useModalPortalContainer } from "../lib/overlay";
 import { CATEGORY_COUNT, categoryColors } from "../tokens/categories";
 import { AVATAR_COLORS, avatarShades } from "../tokens/avatar-colors";
+import { COMPOSER_SHADOW } from "../tokens/composer-shadow";
 import type { KitThemeSnapshot } from "../tokens/theme-snapshot";
 
 export interface KitThemeScopeProps {
@@ -47,7 +48,7 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
   const flat = "0 0 #0000";
   return {
     ...categories, ...initials, "--avatar-tint": "0%",
-    "--frame-inset": "0rem", "--radius-frame": "0rem", "--shadow-frame": flat, "--shadow-button": flat, "--shadow-sidebar-accent": flat, "--shadow-track": flat,
+    "--frame-inset": "0rem", "--radius-frame": "0rem", "--shadow-frame": flat, "--shadow-button": flat, "--shadow-sidebar-accent": flat, "--shadow-track": flat, "--shadow-composer": COMPOSER_SHADOW[mode],
     "--sidebar-accent-icon": variables["--sidebar-accent-foreground"],
     "--input-hover": tint(hover), "--input-active": tint(active), "--radius-button": "9999px", "--radius-badge": "9999px",
     ...FOLLOWING, ...variables,

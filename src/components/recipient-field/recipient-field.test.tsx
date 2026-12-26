@@ -488,3 +488,43 @@ describe("RecipientFields", () => {
     expect(within(group).getByRole("combobox", { name: "Cc" })).toBeInTheDocument();
   });
 });
+
+describe("an app of its own kind", () => {
+  it("replaces an edited address, also when the app builds its recipients again on every render", () => {
+    let emailsNow: string[] = [];
+    function Mapped() {
+      const [rows, setRows] = useState([{ address: "mark@example.com", display: "Mark" }, { address: "lisa@example.com", display: "Lisa" }]);
+      const [, again] = useState(0);
+      emailsNow = rows.map(({ address }) => address);
+      return <>
+        <RecipientField label="Send to" value={rows.map(({ address, display }) => ({ email: address, name: display }))} onChange={(next) => setRows(next.map(({ email, name }) => ({ address: email, display: name ?? "" })))} />
+        <button type="button" onClick={() => again((count) => count + 1)}>Again</button>
+      </>;
+    }
+    render(<Mapped />);
+    act(() => chip(/Mark/).focus());
+    press("Enter");
+    expect(input()).toHaveValue("Mark <mark@example.com>");
+    fireEvent.click(screen.getByText("Again"));
+    expect(chips()).toHaveLength(1);
+    type("Mark <mark@new.example>");
+    press("Enter");
+    expect(emailsNow).toEqual(["mark@new.example", "lisa@example.com"]);
+  });
+
+  it.each(["isReadOnly", "isDisabled"])("takes no paste while it %s", (state) => {
+    const onChange = vi.fn();
+    render(<RecipientField label="Send to" value={[MARK]} onChange={onChange} {...{ [state]: true }} />);
+    fireEvent.paste(input(), { clipboardData: { getData: () => "a@example.com, b@example.com" } });
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("says that a chip is gone when only a comma is left of it", () => {
+    render(<One initial={[MARK, LISA]} />);
+    act(() => chip(/Mark/).focus());
+    press("Enter");
+    type(",");
+    expect(emails()).toEqual(["lisa@example.com"]);
+    expect(announced()).toContain("Mark Visser removed");
+  });
+});

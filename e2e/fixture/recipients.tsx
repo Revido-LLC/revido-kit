@@ -45,7 +45,7 @@ function Recipients() {
     >
       <Button type="button" variant="secondary">Before</Button>
       <div className="w-full max-w-(--size-step-160)">
-        {params.has("composer") ? <ComposerSurface className="w-full" elevation="raised" header={params.has("status") ? <><DraftStatus status="ready" />{fields}</> : fields}>Thank you for the visit.</ComposerSurface> : fields}
+        {params.has("composer") ? <ComposerSurface className="w-full" elevation="raised" header={params.has("status") ? <><DraftStatus status="ready" />{fields}</> : fields}>{params.has("tall") ? "Thank you for the visit.\n\n".repeat(20) : "Thank you for the visit."}</ComposerSurface> : fields}
       </div>
       <Button type="submit">Send</Button>
       <output data-testid="sent">{sent}</output>

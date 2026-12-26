@@ -5,8 +5,8 @@ test.use({ contextOptions: { reducedMotion: "no-preference" }, viewport: { width
 const PANEL = "[data-slot=sheet-panel]";
 const GRABBER = "[data-slot=sheet-grabber]";
 
-async function openSheet(page: Page, name: string) {
-  await page.goto("/overlay-motion.html");
+async function openSheet(page: Page, name: string, isNew = true) {
+  if (isNew) await page.goto("/overlay-motion.html");
   await page.getByRole("button", { name: `Open ${name}`, exact: true }).click();
   const panel = page.locator(PANEL);
   // At rest: its end sits on the bottom of the screen.
@@ -104,6 +104,22 @@ test.describe("a bottom sheet dragged by its grabber", () => {
     expect(jump.jump).toBeLessThan(1);
     await page.waitForTimeout(500);
     expect((await panel.boundingBox())!.y).toBeCloseTo(top, 0);
+  });
+
+  test("can be dragged again after it closed under the finger", async ({ page }) => {
+    const { panel, x, y } = await openSheet(page, "tall sheet");
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + 30);
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+    await page.mouse.up();
+    const again = await openSheet(page, "tall sheet", false);
+    await page.mouse.move(again.x, again.y);
+    await page.mouse.down();
+    await page.mouse.move(again.x, again.y + 60);
+    expect((await panel.boundingBox())!.y).toBeCloseTo(again.top + 60, 0);
+    await page.mouse.up();
   });
 
   test("comes back when the app keeps it open", async ({ page }) => {
@@ -234,6 +250,48 @@ test.describe("on a wide screen", () => {
     await expect(page.locator(PANEL)).toHaveCSS("pointer-events", "auto");
     await page.keyboard.press("Escape");
     await expect(page.locator(PANEL)).toHaveCount(0);
+  });
+
+  for (const name of ["dialog", "sheet"]) {
+    test(`a ${name} that closes takes no second Enter, and leaves the focus where someone went`, async ({ page }) => {
+      await page.goto("/overlay-motion.html");
+      const open = page.getByRole("button", { name: `Open save ${name}` });
+      const closing = page.locator(`[data-slot=${name}]`);
+      await open.click();
+      await page.getByRole("button", { name: "Save it" }).focus();
+      // The second Enter comes from the page itself, the moment the layer starts to close: from here it could be too late.
+      await closing.evaluate((element) => {
+        const layer = element.closest("[data-slot$=overlay]")!;
+        new MutationObserver((_, watch) => {
+          if (!layer.hasAttribute("data-exiting")) return;
+          watch.disconnect();
+          const target = document.activeElement!;
+          (window as unknown as { second: string }).second = String(element.contains(target) && !target.closest("[inert]"));
+        }).observe(layer, { attributes: true });
+      });
+      await page.keyboard.press("Enter");
+      await expect.poll(() => page.evaluate(() => (window as unknown as { second?: string }).second)).toBe("false");
+      await page.keyboard.press("Enter");
+      await expect(closing).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "Saved 1" })).toBeFocused();
+
+      await open.click();
+      await expect(closing).toBeVisible();
+      await page.keyboard.press("Escape");
+      await page.getByRole("textbox", { name: "Note" }).click();
+      await page.keyboard.type("hello", { delay: 40 });
+      await expect(closing).toHaveCount(0);
+      await expect(page.getByRole("textbox", { name: "Note" })).toHaveValue("hello");
+      await expect(page.getByRole("textbox", { name: "Note" })).toBeFocused();
+    });
+  }
+
+  test("an open panel does not cut what reaches outside it", async ({ page }) => {
+    await page.goto("/overlay-motion.html?parts");
+    const panel = page.locator('[data-slot="accordion-content"], [data-slot="accordion-panel"]').first();
+    await expect(panel).toHaveCSS("overflow-y", "visible");
+    await page.getByRole("button", { name: "Delivery" }).click();
+    expect(await panel.evaluate((element) => getComputedStyle(element).overflowY)).toBe("clip");
   });
 
   test("a closed panel sheet gives focus back to its button", async ({ page }) => {

@@ -32,17 +32,17 @@ Put EmailMessage elements in it. For chat, WhatsApp and SMS use ChatThread; both
 |---|---|---|---|
 | `avatarShape` | `AvatarShape` |  | `company` is a square with round corners. |
 | `avatarSrc` | `string` |  | Picture of that sender. |
-| `children` | `ReactNode` |  | EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around EmailMessage, repeat `unread`, `status` and `highlighted` on it: the thread reads them there. |
+| `children` | `ReactNode` |  | EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around EmailMessage, repeat `isUnread`, `status` and `isHighlighted` on it: the thread reads them there. |
 | `count` | `number` | `the emails given, without drafts` | Number of emails. |
 | `dateTime` | `string` |  | ISO timestamp for `time`. |
 | `defaultExpanded` | `boolean` | `true` | Open at first. |
 | `isExpanded` | `boolean` |  | Controlled open state. Any expansion prop makes the whole thread collapse to one row; it needs a `subject`. |
+| `isUnread` | `boolean` | `false` | The collapsed thread has emails that are not read yet. |
 | `meta` | `ReactNode` |  | Badge or status beside the subject. Changes are announced. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | The thread was opened or closed; load its emails here. |
 | `sender` | `string` |  | Who wrote last, shown while the thread is collapsed. |
 | `subject` | `string` |  | Subject, shown as the heading. |
 | `time` | `string` |  | Last activity, formatted by the app. |
-| `unread` | `boolean` | `false` | The collapsed thread has emails that are not read yet. |
 | `visibleCount` | `number` | `3` | Emails that stay in view at the end; two or more before them fold. An unread, highlighted or draft email never folds. `Infinity` shows all. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -55,9 +55,9 @@ Each thread is one row and opens in place. The content is rendered on first open
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} unread={thread.unread} meta={<Badge size="sm" tone="danger">Bounced</Badge>} defaultExpanded={false}>
+<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} isUnread={thread.unread} meta={<Badge size="sm" tone="danger">Bounced</Badge>} defaultExpanded={false}>
   {thread.emails.map((email) => (
-    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} unread={email.unread}
+    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} isUnread={email.unread}
       quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>
       <EmailBody id={email.id} />
     </EmailMessage>
@@ -132,14 +132,14 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "description": "ISO timestamp for `time`."
     },
-    "unread": {
+    "isUnread": {
       "type": "boolean",
       "description": "The collapsed thread has emails that are not read yet.",
       "default": false
     },
     "children": {
       "x-kit": "node",
-      "description": "EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around\nEmailMessage, repeat `unread`, `status` and `highlighted` on it: the thread reads them there."
+      "description": "EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around\nEmailMessage, repeat `isUnread`, `status` and `isHighlighted` on it: the thread reads them there."
     },
     "visibleCount": {
       "type": "number",

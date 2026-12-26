@@ -14,7 +14,8 @@ page's h1 by default), the page's count, the page's actions (from `PageHeader`, 
 `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
 collapses to a back link to the parent and the title.
 The title keeps its full text on hover and keyboard focus when truncated.
-The breadcrumb/title gutter matches PageContent: 16px, 24px from md.
+The breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and
+to the edge, so more of the title fits.
 
 Needs a `PageProvider` above both the bar and the pages. The root carries
 `group/page-bar`, so trailing controls can compact themselves while a page

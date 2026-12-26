@@ -12,7 +12,7 @@ const twMerge = extendTailwindMerge<"avatar-tint">({
     classGroups: {
       "font-size": ["text-2xs", "text-body", "chat-text", "text-reading"],
       rounded: ["rounded-control", "rounded-card", "rounded-dialog", "rounded-pill", "rounded-button", "rounded-button-inner", "rounded-button-outer", "rounded-badge", "rounded-bubble", "rounded-frame", "chat-inset"],
-      shadow: ["shadow-card", "shadow-bubble", "shadow-track", "shadow-control-hover", "shadow-control-active", "shadow-control-focus", "shadow-button", "shadow-frame", "shadow-sidebar-accent", "shadow-popover", "shadow-dialog"],
+      shadow: ["shadow-card", "shadow-bubble", "shadow-track", "shadow-composer", "shadow-control-hover", "shadow-control-active", "shadow-control-focus", "shadow-button", "shadow-frame", "shadow-sidebar-accent", "shadow-popover", "shadow-dialog"],
       h: ["h-control", "h-control-compact", "h-control-height-sm", "h-control-height-md", "h-control-height-lg", "h-row"],
       "min-h": ["min-h-control", "min-h-control-compact", "min-h-control-height-sm", "min-h-control-height-md", "min-h-control-height-lg", "min-h-row"],
       size: ["size-control", "size-control-compact", "size-control-height-sm", "size-control-height-md", "size-control-height-lg"],

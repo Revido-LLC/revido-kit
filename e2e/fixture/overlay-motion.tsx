@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, AlertDialog, BulkActionBar, Button, Calendar, ChatBubble, CollapsibleCard, CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList, DatePicker, Dialog, DialogTitle, DialogTrigger, Disclosure, ImageViewer, ImageViewerTrigger, KitProvider, Menu, MenuItem, MenuTrigger, Peek, PeekTitle, Popover, PopoverTrigger, Reveal, Select, Sheet, SheetTitle, Tab, TabList, Tabs, TextField, Tooltip, TopProgressBar } from "../../src";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, AlertDialog, BulkActionBar, Button, Calendar, ChatBubble, CollapsibleCard, CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList, DatePicker, Dialog, DialogClose, DialogTitle, DialogTrigger, Disclosure, ImageViewer, ImageViewerTrigger, KitProvider, Menu, MenuItem, MenuTrigger, Peek, PeekTitle, Popover, PopoverTrigger, Reveal, Select, Sheet, SheetTitle, Tab, TabList, Tabs, TextField, Tooltip, TopProgressBar } from "../../src";
 import "./style.css";
 
 /** One trigger for every overlay that can animate in, so a test can check that each one ends visible. */
@@ -37,10 +37,16 @@ function OverlayMotionFixture() {
   const [palette, setPalette] = useState(false);
   const [keepOpen, setKeepOpen] = useState(false);
   const [presses, setPresses] = useState(0);
+  const [saves, setSaves] = useState(0);
+  const afterwards = useRef<HTMLButtonElement>(null);
+  const save = <><DialogTitle>Save</DialogTitle><DialogClose onPress={() => setSaves((count) => count + 1)}>Save it</DialogClose></>;
   return (
     <main className="flex flex-col items-start gap-4 bg-background p-4">
       <Button onPress={() => setPresses((count) => count + 1)}>{`Pressed ${presses}`}</Button>
       <TextField label="Note" />
+      <Button ref={afterwards}>{`Saved ${saves}`}</Button>
+      <DialogTrigger><Button>Open save dialog</Button><Dialog finalFocusRef={afterwards}>{save}</Dialog></DialogTrigger>
+      <DialogTrigger><Button>Open save sheet</Button><Sheet finalFocusRef={afterwards}>{save}</Sheet></DialogTrigger>
       {(["right", "left", "bottom"] as const).map((side) => (
         <DialogTrigger key={side}>
           <Button>{`Open ${side} sheet`}</Button>

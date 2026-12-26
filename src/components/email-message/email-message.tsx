@@ -1,10 +1,11 @@
 "use client";
 
 import { Check, ChevronDown, CircleAlert, Clock3, Ellipsis, Paperclip, PencilLine } from "lucide-react";
-import { useContext, useEffect, useId, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactElement, type ReactNode, type Ref } from "react";
+import { useContext, useId, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactElement, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
 import { linkedText } from "../../lib/linked-text";
+import { ScrollRegion } from "../../lib/scroll-region";
 import { useKitMessages } from "../../providers/kit-messages";
 import { AttachmentList } from "../attachment/attachment-list";
 import type { AttachmentItem } from "../attachment/attachment-chip";
@@ -14,17 +15,14 @@ import { DescriptionList } from "../description-list/description-list";
 import { Icon } from "../icon/icon";
 import { Tooltip } from "../tooltip/tooltip";
 import type { AvatarShape } from "../avatar/avatar";
+import { recipientName, type Recipient } from "../recipient-field/recipients";
 import { EMAIL_SUBJECT, EmailRow, EmailThreadContext, isSurfaceClick, useExpansion } from "./email-row";
 
 /** `draft` is a prepared email that has not been sent. Leave the status out for a received email. */
 export type EmailStatus = "draft" | "sending" | "sent" | "failed";
 
-/** A person or mailbox an email went to. */
-export interface EmailContact {
-  /** Email address. Stands in for a missing name. */
-  email: string;
-  /** Name of the person or mailbox. */
-  name?: string;
+/** A person or mailbox an email went to: a `Recipient`, so what a RecipientField holds can be shown as it is. */
+export interface EmailContact extends Recipient {
   /** The person reading: the summary says "me". */
   isMe?: boolean;
 }
@@ -32,9 +30,9 @@ export interface EmailContact {
 export interface EmailMessageProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   /** Ref to the article. */
   ref?: Ref<HTMLElement>;
-  /** Name of the sender, also for an email from the own team. */
+  /** Name of the sender, also for an email from the own team. A name with "@" gives way to `email`, because it could pose as another address. */
   sender: string;
-  /** Email address of the sender. */
+  /** The real address of the sender. Always pass it for a received email: it is what tells a false sender. */
   email?: string;
   /** Picture of the sender; initials without one. */
   avatarSrc?: string;
@@ -77,7 +75,7 @@ export interface EmailMessageProps extends Omit<HTMLAttributes<HTMLElement>, "ch
   /** Under the body: Reply and Forward, or Send and Edit on a draft. */
   footer?: ReactNode;
   /** Not read yet: a stronger name and a dot. Starts open in an EmailThread. */
-  unread?: boolean;
+  isUnread?: boolean;
   /** Where an email from the app is on its way. */
   status?: EmailStatus;
   /** Replaces "Not sent" on a draft. In a node, `<strong>` gets the brand color. */
@@ -89,7 +87,7 @@ export interface EmailMessageProps extends Omit<HTMLAttributes<HTMLElement>, "ch
   /** Name of that action. @default "Edit draft" */
   openLabel?: string;
   /** Flash after a jump, and open when collapsed. The app clears it to replay. */
-  highlighted?: boolean;
+  isHighlighted?: boolean;
   /** Controlled open state. Any expansion prop, or an EmailThread, makes the email collapsible; a draft never is. */
   isExpanded?: boolean;
   /** Open at first. @default true; in an EmailThread only the newest and unread */
@@ -110,37 +108,23 @@ function Contacts({ people }: { people: readonly Partial<EmailContact>[] }) {
   </span>)}</span>;
 }
 
-/** Takes focus only while there is something to scroll, so the keyboard reaches all of a wide table or a long list. */
-function ScrollRegion({ children, className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [scrolls, setScrolls] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || typeof ResizeObserver === "undefined") return;
-    const measure = () => setScrolls(element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1);
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    for (const child of element.children) observer.observe(child);
-    return () => observer.disconnect();
-  }, [children]);
-  return <div {...props} ref={ref} tabIndex={scrolls ? 0 : undefined} className={cn("min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-ring", scrolls && "scrollbar-subtle", className)}>{children}</div>;
-}
-
+// `contain-paint` keeps an element with a fixed position inside the email, whatever its HTML says.
 /** The body at full width, in the reading direction of its own text. Something wide in it, such as a table, scrolls. */
 function EmailBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <ScrollRegion dir="auto" {...props} className={cn("flex flex-col gap-3 overflow-x-auto rounded-sm", READING, CONTENT, className)} />;
+  return <ScrollRegion dir="auto" {...props} className={cn("flex flex-col gap-3 contain-paint overflow-x-auto rounded-sm", READING, CONTENT, className)} />;
 }
 
 /**
  * One received, sent or prepared email in the reading layout people know from their inbox: full width, without a
  * bubble or a card. Use it for email; use ChatBubble for chat, WhatsApp and SMS. It shows an email. To send one, use
  * `renderEmail` from `@revido/kit/email`; to write one, use the editor with the `email` profile.
- * The Kit does not parse or sanitise email HTML: pass clean content as `children`.
+ * The Kit does not parse or sanitise email HTML: pass clean content as `children`. "HTML from outside" on the docs page
+ * says what clean means: no scripts, styles or forms, and no remote pictures until the reader asks for them.
  */
 export function EmailMessage({
   sender, email, avatarSrc, avatarShape, senderLabel, to = [], cc = [], bcc = [], subject, details, time, dateTime, meta, actions,
-  text, children, snippet, quoted, onQuotedExpandedChange, attachments, onOpenAttachment, footer, unread = false, status, draftLabel,
-  onRetry, onOpen, openLabel, highlighted = false, isExpanded, defaultExpanded, onExpandedChange, className, onClick, ref, ...props
+  text, children, snippet, quoted, onQuotedExpandedChange, attachments, onOpenAttachment, footer, isUnread: unread = false, status, draftLabel,
+  onRetry, onOpen, openLabel, isHighlighted: highlighted = false, isExpanded, defaultExpanded, onExpandedChange, className, onClick, ref, ...props
 }: EmailMessageProps) {
   const t = useKitMessages();
   const { locale } = useLocale();
@@ -159,11 +143,13 @@ export function EmailMessage({
 
   /** "me", "me, Lisa", "me and 4 more": the reader first, two names at most. */
   const summary = (people: readonly EmailContact[]) => {
-    const names = [...people].sort((a, b) => Number(b.isMe ?? false) - Number(a.isMe ?? false)).map((person) => person.isMe ? t("me") : person.name || person.email);
+    const names = [...people].sort((a, b) => Number(b.isMe ?? false) - Number(a.isMe ?? false)).map((person) => person.isMe ? t("me") : recipientName(person));
     return names.length > 2 ? t("{name} and {count} more", { name: names[0]!, count: names.length - 1 }) : new Intl.ListFormat(locale, { type: "unit", style: "short" }).format(names);
   };
   const direct = to.length > 0 ? t("to {recipients}", { recipients: summary(to) }) : undefined;
   const copies = [cc.length > 0 ? t("cc {recipients}", { recipients: summary(cc) }) : undefined, bcc.length > 0 ? t("bcc {recipients}", { recipients: summary(bcc) }) : undefined].filter(Boolean).join(", ");
+  // The sender picks the name, so a name that looks like an address must not hide the real one.
+  const from = email ? recipientName({ name: sender, email }) : sender;
   const detailSubject = subject ?? thread?.subject;
   const detailItems = [
     { term: t("From"), details: <Contacts people={[{ name: sender, email }]} /> },
@@ -186,7 +172,7 @@ export function EmailMessage({
   </span> : null;
 
   return <article {...props} ref={ref} onClick={toggleFromSurface} data-slot="email-message" data-status={status} data-unread={unread || undefined} data-highlighted={highlighted || undefined} data-expanded={expanded || undefined}
-    aria-label={props["aria-label"] ?? [draft ? t("Unsent email from {sender}", { sender }) : t("Email from {sender}", { sender }), draft ? undefined : time].filter(Boolean).join(", ")}
+    aria-label={props["aria-label"] ?? [draft ? t("Unsent email from {sender}", { sender: from }) : t("Email from {sender}", { sender: from }), draft ? undefined : time].filter(Boolean).join(", ")}
     className={cn(
       "@container/email relative flex min-w-0 flex-col rounded-card border border-transparent px-4 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring",
       expanded ? "gap-3 py-3.5" : "cursor-pointer py-2.5 transition-colors duration-(--duration-fast) ease-standard hover:bg-background-hover [@media(hover:hover)]:[&:hover]:bg-background-hover motion-reduce:transition-none",
@@ -199,14 +185,14 @@ export function EmailMessage({
       ref={headerRef}
       className={collapsible ? "cursor-pointer" : undefined}
       avatar={{ name: sender, src: avatarSrc, shape: avatarShape }}
-      title={sender}
+      title={from}
       strong={unread}
       toggle={collapsible ? { expanded, onPress: expansion.toggle, controls: expansion.mounted ? `${id}-content` : undefined, describedBy: !expanded && preview ? `${id}-snippet` : undefined } : undefined}
       before={unread ? <span data-slot="email-unread" className="flex shrink-0"><span aria-hidden className="size-(--size-step-2) rounded-pill bg-primary" /><span className="sr-only">{t("Unread")}</span></span> : null}
       after={<>
         {senderLabel ? <span data-slot="email-sender-label" className="flex max-w-1/2 shrink-0 *:min-w-0">{typeof senderLabel === "string" ? <Badge size="sm" variant="outline">{senderLabel}</Badge> : senderLabel}</span> : null}
         {/* Takes what the name leaves over; with too little room it wraps to a second line, which is clipped. */}
-        {email && expanded ? <span className="hidden h-(--size-step-5) min-w-0 flex-1 basis-0 flex-wrap overflow-hidden @md/email:flex"><span className="h-(--size-step-5)" /><bdi dir="ltr" data-slot="email-address" className={
+        {email && email !== from && expanded ? <span className="hidden h-(--size-step-5) min-w-0 flex-1 basis-0 flex-wrap overflow-hidden @md/email:flex"><span className="h-(--size-step-5)" /><bdi dir="ltr" data-slot="email-address" className={
           // direction-exception: an address always reads left to right, but stays next to the name
           "min-w-(--size-step-24) flex-1 basis-0 truncate text-body leading-5 text-foreground-tertiary rtl:text-right"
         }>{`<${email}>`}</bdi></span> : null}
@@ -222,7 +208,7 @@ export function EmailMessage({
       </>}
       actions={expanded ? actions : null}
       second={!expanded ? <span id={`${id}-snippet`} dir="auto" data-slot="email-snippet" className="min-w-0 truncate text-body leading-5 text-foreground-tertiary">{preview}</span>
-        : direct || copies || details ? <button type="button" data-slot="email-recipients" aria-expanded={detailsOpen} aria-controls={detailsOpen ? `${id}-details` : undefined} onClick={() => setDetailsOpen(!detailsOpen)}
+        : direct || copies || details || email ? <button type="button" data-slot="email-recipients" aria-expanded={detailsOpen} aria-controls={detailsOpen ? `${id}-details` : undefined} onClick={() => setDetailsOpen(!detailsOpen)}
           className="flex min-w-0 max-w-full cursor-pointer items-center gap-1 rounded-sm text-xs leading-5 text-foreground-tertiary outline-none transition-colors duration-(--duration-fast) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none [@media(hover:hover)]:[&:hover]:text-foreground">
           {direct ? <span className="min-w-0 truncate">{direct}{copies ? "," : null}</span> : null}
           {/* Keeps room of its own, so a copy is noticed also when a long recipient is cut off. */}

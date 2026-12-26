@@ -104,7 +104,7 @@ function EmailMessages({sent}: {sent: readonly string[]}) {
   return <EmailThread subject="Spring check for twelve bikes">
     <EmailMessage sender={club.name} email={club.email} to={[workshop]} time="Mon 16:20" text={'Hello,\n\nLast year you checked our bikes before the season. Can you do that again?'} actions={replyTo(club.name)} />
     <EmailMessage sender="Ines Costa" email="ines@spoke.example" senderLabel="Team" to={[club]} time="Mon 17:05" text="Gladly. How many bikes is it this year, and do any of them need new tyres?" actions={replyTo('Ines Costa')} />
-    <EmailMessage unread sender={club.name} email={club.email} to={[workshop]} cc={[contacts[3]!]} time="Today, 09:41" actions={replyTo(club.name)}
+    <EmailMessage isUnread sender={club.name} email={club.email} to={[workshop]} cc={[contacts[3]!]} time="Today, 09:41" actions={replyTo(club.name)}
       text={'Hi Ines,\n\nTwelve bikes this year. Four need new tyres, the list is attached.\n\nCan you send us a price and a day in the first week of March?\n\nKind regards,\nJoris'}
       attachments={[{id: 'bikes', name: 'Club bikes 2026.xlsx', type: 'application/vnd.ms-excel', size: 24_576}, {id: 'photo', name: 'Tyre sizes.pdf', type: 'application/pdf', size: 96_256}]} onOpenAttachment={() => {}} />
     {sent.map((text, index) => <EmailMessage key={index} defaultExpanded sender="Ines Costa" email="ines@spoke.example" senderLabel="Team" to={[club]} time="Now" status="sent" text={text} />)}

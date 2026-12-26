@@ -81,3 +81,37 @@ describe("mergeRecipients", () => {
     expect(recipientName({ email: "real@example.com", name: " Boss " })).toBe("Boss");
   });
 });
+
+describe("text from other programs", () => {
+  it("reads the list Outlook copies, with the last name first", () => {
+    expect(parseRecipients("Visser, Mark <mark@example.com>; Jansen, Lisa <lisa@example.com>")).toEqual([
+      { name: "Visser, Mark", email: "mark@example.com" },
+      { name: "Jansen, Lisa", email: "lisa@example.com" },
+    ]);
+    expect(parseRecipients("Visser, Mark <mark@example.com>")).toEqual([{ name: "Visser, Mark", email: "mark@example.com" }]);
+    expect(parseRecipients("'Mark Visser' <mark@example.com>")).toEqual([{ name: "Mark Visser", email: "mark@example.com" }]);
+  });
+  it("never makes one person of several", () => {
+    expect(parseRecipients("a@example.com, Mark <mark@example.com>")).toHaveLength(2);
+    expect(parseRecipients("not an address; Mark <mark@example.com>")).toHaveLength(2);
+    expect(parseRecipients("Mark, Lisa, Amir <amir@example.com>").map(({ email }) => email)).toEqual(["Mark", "Lisa", "amir@example.com"]);
+    expect(parseRecipients('Mark, "Bos, Lisa" <lisa@example.com>')).toHaveLength(2);
+  });
+  it("splits on wide separators and reads copied links", () => {
+    expect(parseRecipients("a@example.com，b@example.com；c@example.com").map(({ email }) => email)).toEqual(["a@example.com", "b@example.com", "c@example.com"]);
+    expect(parseRecipients("mailto:mark@example.com?subject=Hi")).toEqual([{ email: "mark@example.com" }]);
+    expect(parseRecipients("Mark <mailto:mark@example.com>")).toEqual([{ name: "Mark", email: "mark@example.com" }]);
+  });
+  it("takes invisible characters out of an address and refuses them in one", () => {
+    expect(parseRecipients("\u200bmark@example.com\u202c, Lisa <lisa\u00ad@example.com>").map(({ email }) => email)).toEqual(["mark@example.com", "lisa@example.com"]);
+    expect(isEmailAddress("\u200bmark@example.com")).toBe(false);
+    expect(isEmailAddress("mark\u202e@example.com")).toBe(false);
+  });
+  it("leaves one name from a spreadsheet to the search", () => {
+    expect(pastedEntries("", "Mark Visser\r\n", "")).toBeNull();
+    expect(pastedEntries("", "mark@example.com\n", "")).toBe("mark@example.com");
+  });
+  it.each(["Visser, Mark", "'Mark'", "王、李", 'Mark "M" Visser'])("reads back the name %j", (name) => {
+    expect(parseRecipients(formatRecipient({ name, email: "mark@example.com" }))).toEqual([{ name, email: "mark@example.com" }]);
+  });
+});

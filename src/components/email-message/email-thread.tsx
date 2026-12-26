@@ -32,10 +32,10 @@ export interface EmailThreadProps extends Omit<HTMLAttributes<HTMLElement>, "chi
   /** ISO timestamp for `time`. */
   dateTime?: string;
   /** The collapsed thread has emails that are not read yet. */
-  unread?: boolean;
+  isUnread?: boolean;
   /**
    * EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around
-   * EmailMessage, repeat `unread`, `status` and `highlighted` on it: the thread reads them there.
+   * EmailMessage, repeat `isUnread`, `status` and `isHighlighted` on it: the thread reads them there.
    */
   children?: ReactNode;
   /** Emails that stay in view at the end; two or more before them fold. An unread, highlighted or draft email never folds. `Infinity` shows all. @default 3 */
@@ -52,7 +52,7 @@ type Item = ReactElement<Partial<EmailMessageProps>>;
 
 /** Index of the first email that has to stay visible whatever the count says. */
 function firstPinned(items: readonly Item[]): number {
-  const index = items.findIndex(({ props }) => props.unread || props.highlighted || props.status === "draft" || props.isExpanded || props.defaultExpanded);
+  const index = items.findIndex(({ props }) => props.isUnread || props.isHighlighted || props.status === "draft" || props.isExpanded || props.defaultExpanded);
   return index < 0 ? items.length : index;
 }
 
@@ -61,7 +61,7 @@ function firstPinned(items: readonly Item[]): number {
  * ones folded into one quiet line. With an expansion prop the thread itself closes to one row, for a list of threads.
  * Put EmailMessage elements in it. For chat, WhatsApp and SMS use ChatThread; both can alternate in one timeline.
  */
-export function EmailThread({ subject, meta, count, sender, avatarSrc, avatarShape, time, dateTime, unread = false, children, visibleCount = 3, isExpanded, defaultExpanded, onExpandedChange, className, onClick, ref, ...props }: EmailThreadProps) {
+export function EmailThread({ subject, meta, count, sender, avatarSrc, avatarShape, time, dateTime, isUnread: unread = false, children, visibleCount = 3, isExpanded, defaultExpanded, onExpandedChange, className, onClick, ref, ...props }: EmailThreadProps) {
   const t = useKitMessages();
   const id = useId();
   const headerRef = useRef<HTMLDivElement>(null);
@@ -70,7 +70,7 @@ export function EmailThread({ subject, meta, count, sender, avatarSrc, avatarSha
   const items = flattenChildren(children).filter((child): child is Item => isValidElement(child));
   const keys = items.map((item) => String(item.key));
   const collapsible = Boolean(subject) && (isExpanded !== undefined || defaultExpanded !== undefined || onExpandedChange !== undefined);
-  const expansion = useExpansion({ isExpanded, initial: defaultExpanded ?? true, openWhen: items.some(({ props: item }) => item.highlighted), onExpandedChange });
+  const expansion = useExpansion({ isExpanded, initial: defaultExpanded ?? true, openWhen: items.some(({ props: item }) => item.isHighlighted), onExpandedChange });
   const expanded = !collapsible || expansion.expanded;
 
   // The fold is remembered by its first visible email: one that was read, or a reply that arrives, never hides what is on screen.

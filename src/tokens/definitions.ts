@@ -1,6 +1,7 @@
 import { CATEGORY_COUNT, categoryColors } from "./categories";
 import { AVATAR_COLORS, avatarShades } from "./avatar-colors";
-import { clampToSrgb, contrastRatio, hexToOklch, oklchToSrgb, parseOklch } from "./color";
+import { COMPOSER_SHADOW } from "./composer-shadow";
+import { clampToSrgb, compositeOver, contrastRatio, hexToOklch, oklchToSrgb, parseOklch } from "./color";
 import { accent, hued, neutral, oklch, scale, scaleEntries, SCALE_STEPS, type ScaleName, type ScaleStep } from "./ramp";
 import { createTheme, inMode } from "./theme";
 import type { CurrentItemLook, Mode, PerMode, Strength, SurfaceName, ThemeInput, TokenDef } from "./types";
@@ -114,18 +115,19 @@ interface Bubble {
   softness?: number;
 }
 
+const rgbOf = (css: string) => oklchToSrgb(parseOklch(clampToSrgb(css)));
+
 /** A bubble in a full color. Its text is white or near-black, whichever reads better, and a color between the two moves just enough. */
 function solidBubble({ l, c, h }: { l: number; c: number; h: number }, white: string, dark: string): Bubble {
-  const rgb = (css: string) => oklchToSrgb(parseOklch(clampToSrgb(css)));
   const fillAt = (lightness: number) => clampToSrgb(oklch(lightness, c, h));
-  const ratio = (text: string, fill: string) => contrastRatio(rgb(text), rgb(fill));
+  const ratio = (text: string, fill: string) => contrastRatio(rgbOf(text), rgbOf(fill));
   const onDark = ratio(white, fillAt(l)) >= ratio(dark, fillAt(l));
   const text = onDark ? white : dark;
   let lightness = l;
   while (ratio(text, fillAt(lightness)) < 5) lightness += onDark ? -0.005 : 0.005;
   const fill = fillAt(lightness);
   // The time is as soft as it can be while it still reads: 4.5:1, with a margin for rounding.
-  const [a, b] = [rgb(text), rgb(fill)];
+  const [a, b] = [rgbOf(text), rgbOf(fill)];
   const soft = (share: number) => ({ mode: "rgb" as const, r: a.r * share + b.r * (1 - share), g: a.g * share + b.g * (1 - share), b: a.b * share + b.b * (1 - share) });
   let share = 0.75;
   while (share < 1 && contrastRatio(soft(share), b) < 4.6) share += 0.01;
@@ -144,7 +146,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   const brand = theme.colors.brand;
   const brandColor = typeof brand === "string" ? hexToOklch(brand) : brand;
   const brandLightness = brandColor.l;
-  const onBrandIsDark = brandLightness >= 0.55;
+  /** Contrast of near-black or white text on the brand. */
+  const onBrandRatio = (isDark: boolean) => contrastRatio(rgbOf(n(isDark ? 1000 : 0)), rgbOf(oklch(brandLightness, brandColor.c, brandColor.h)));
+  const palerIsDark = brandLightness >= 0.55;
+  // Lightness decides, unless that text is too faint and the other one reads better: a full red needs white.
+  const onBrandIsDark = onBrandRatio(palerIsDark) < 4.5 && onBrandRatio(!palerIsDark) > onBrandRatio(palerIsDark) ? !palerIsDark : palerIsDark;
   const onBrand = onBrandIsDark ? n(1000) : n(0);
   /** Dark-mode brand fill stays ≥ 3:1 on the dark page even for deep brand hues. */
   const darkPrimaryLightness = Math.max(brandLightness, 0.52);
@@ -271,8 +277,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Pressed / current-page state layer (e.g. active sidebar item)."),
     color("background-selected", "color.background.selected", a(500, 0.12), a(500, 0.22),
       "Selected rows and items. Accent-tinted, translucent."),
-    color("background-brand", "color.background.brand", surfaces.brand.light, surfaces.brand.dark,
+    // From the scale, so a theme file rendered before this token existed colors it too.
+    { ...color("background-brand", "color.background.brand", surfaces.brand.light, surfaces.brand.dark,
       "Light, opaque brand tint, for a panel or a selected row that covers other content."),
+      css: { light: "color-mix(in srgb, var(--brand-500) 7%, var(--background-raised))", dark: "color-mix(in srgb, var(--brand-500) 18%, var(--background))" } },
     color("card", "color.card.default", n(0), n(900), "shadcn alias of background-raised for Card."),
     color("card-foreground", "color.card.foreground", n(950), n(100), "Text on cards."),
     color("popover", "color.popover.default", n(0), n(850),
@@ -366,6 +374,16 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Hovered soft destructive button fill."),
   );
 
+  /** A dot also shows on a selected row, which takes the tint of the brand: only where that hides it, the dot moves away. */
+  const selectedRow = { light: compositeOver(rgbOf(a(500, 0.12)), rgbOf(n(0))), dark: compositeOver(rgbOf(a(500, 0.22)), rgbOf(n(900))) };
+  const visibleDot = (dot: string, mode: Mode): string => {
+    const ratio = (css: string) => contrastRatio(rgbOf(css), selectedRow[mode]);
+    if (ratio(dot) >= 3) return dot;
+    const { l, c, h } = parseOklch(dot);
+    let lightness = l;
+    while (lightness > 0.2 && lightness < 0.97 && ratio(oklch(lightness, c, h)) < 3.05) lightness += mode === "light" ? -0.005 : 0.005;
+    return oklch(lightness, c, h);
+  };
   for (let n1 = 1; n1 <= CATEGORY_COUNT; n1++) {
     const own = theme.colors.categories?.[n1 - 1];
     const [light, dark] = [categoryColors(n1 - 1, "light", own), categoryColors(n1 - 1, "dark", own)];
@@ -373,7 +391,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     tokens.push(
       color(`category-${n1}`, `color.category.${n1}.default`, light.text, dark.text,
         `Category ${n1} text and icons on its badge, a card or the page (AA). Says what KIND a chip is, never a status.`),
-      color(`category-${n1}-dot`, `color.category.${n1}.dot`, light.dot, dark.dot,
+      color(`category-${n1}-dot`, `color.category.${n1}.dot`, visibleDot(light.dot, "light"), visibleDot(dark.dot, "dark"),
         `Category ${n1} dot, 3:1 or better on a card, the page and a selected row.`),
       color(`badge-category-${n1}`, `color.badge.category.${n1}`, tint(light.tint, page), tint(dark.tint, darkPage),
         `Opaque category ${n1} soft badge surface.`),
@@ -497,6 +515,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       light: `0 1px 2px 0 ${a(500, 0.12)}`,
       dark: `0 1px 2px 0 oklch(0 0 0 / 32%)`,
       description: "Primary-tinted base depth paired with the brand focus ring on focused input-like controls." },
+    { name: "shadow-composer", path: "shadow.composer", type: "shadow", light: COMPOSER_SHADOW.light, dark: COMPOSER_SHADOW.dark,
+      description: "Wide, low shadow of a raised composer. Dark needs the depth, as a shadow barely shows there." },
     { name: "shadow-button", path: "shadow.button", type: "shadow",
       light: buttonDepth("light"), dark: buttonDepth("dark"),
       description: "Light top edge and small shadow of a primary button. Flat unless the theme sets shadow.button." },

@@ -93,7 +93,7 @@
   --background-hover: oklch(0.13 0.0044 75 / 6%);
   --background-active: oklch(0.13 0.0044 75 / 11%);
   --background-selected: oklch(0.548 0.205 269.41 / 12%);
-  --background-brand: color-mix(in srgb, oklch(0.548 0.205 269.41) 7%, oklch(1 0 75));
+  --background-brand: color-mix(in srgb, var(--brand-500) 7%, var(--background-raised));
   --card: var(--gray-0);
   --card-foreground: var(--gray-950);
   --popover: var(--gray-0);
@@ -257,6 +257,7 @@
   --shadow-control-hover: 0 1px 2px 0 oklch(0.548 0.205 269.41 / 10%), 0 0 0 2px oklch(0.548 0.205 269.41 / 14%);
   --shadow-control-active: inset 0 1px 2px 0 oklch(0.48 0.2065 269.41 / 14%), 0 0 0 2px oklch(0.548 0.205 269.41 / 24%);
   --shadow-control-focus: 0 1px 2px 0 oklch(0.548 0.205 269.41 / 12%);
+  --shadow-composer: 0 1px 2px -1px oklch(0 0 0 / 5%), 0 12px 32px -12px oklch(0 0 0 / 14%);
   --shadow-button: 0 0 #0000;
   --shadow-frame: 0 0 #0000;
   --shadow-sidebar-accent: 0 0 #0000;
@@ -372,7 +373,7 @@
   --background-hover: oklch(1 0 75 / 8%);
   --background-active: oklch(1 0 75 / 14%);
   --background-selected: oklch(0.548 0.205 269.41 / 22%);
-  --background-brand: color-mix(in srgb, oklch(0.548 0.205 269.41) 18%, oklch(0.165 0.005 75));
+  --background-brand: color-mix(in srgb, var(--brand-500) 18%, var(--background));
   --card: var(--gray-900);
   --card-foreground: var(--gray-100);
   --popover: var(--gray-850);
@@ -517,6 +518,7 @@
   --shadow-control-hover: 0 1px 2px 0 oklch(0 0 0 / 32%), 0 0 0 2px oklch(0.68 0.1826 269.41 / 22%);
   --shadow-control-active: inset 0 1px 2px 0 oklch(0 0 0 / 45%), 0 0 0 2px oklch(0.68 0.1826 269.41 / 34%);
   --shadow-control-focus: 0 1px 2px 0 oklch(0 0 0 / 32%);
+  --shadow-composer: 0 16px 40px -8px oklch(0 0 0 / 60%);
   --shadow-button: 0 0 #0000;
   --shadow-frame: 0 0 #0000;
   --shadow-sidebar-accent: 0 0 #0000;

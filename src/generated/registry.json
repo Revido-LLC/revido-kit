@@ -2508,7 +2508,7 @@
       "category": "data-display",
       "status": "stable",
       "description": "Overlapping stack of Avatars with a `+N` overflow chip.",
-      "docs": "Overlapping stack of Avatars with a `+N` overflow chip. Each avatar gets a\nring in the page background so the overlap reads; on a card, pass\n`className=\"*:ring-card\"`.",
+      "docs": "Overlapping stack of Avatars with a `+N` overflow chip. Each avatar gets a\nring in the page background so the overlap reads; on a card, pass\n`className=\"[&_[data-slot=avatar]]:ring-card [&_[data-slot=avatar-overflow]]:ring-card\"`.",
       "whenToUse": [
         "Use AvatarGroup when composing Avatar.",
         "Assignees, authors, attendees and owners — `shape=\"person\"`.",
@@ -14712,7 +14712,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "An email someone received or sent, in the reading layout of an inbox, alone or in an EmailThread.",
-      "docs": "One received, sent or prepared email in the reading layout people know from their inbox: full width, without a\nbubble or a card. Use it for email; use ChatBubble for chat, WhatsApp and SMS. It shows an email. To send one, use\n`renderEmail` from `@revido/kit/email`; to write one, use the editor with the `email` profile.\nThe Kit does not parse or sanitise email HTML: pass clean content as `children`.",
+      "docs": "One received, sent or prepared email in the reading layout people know from their inbox: full width, without a\nbubble or a card. Use it for email; use ChatBubble for chat, WhatsApp and SMS. It shows an email. To send one, use\n`renderEmail` from `@revido/kit/email`; to write one, use the editor with the `email` profile.\nThe Kit does not parse or sanitise email HTML: pass clean content as `children`. \"HTML from outside\" on the docs page\nsays what clean means: no scripts, styles or forms, and no remote pictures until the reader asks for them.",
       "whenToUse": [
         "Show received, sent or prepared email in a record, an inbox or a customer timeline.",
         "EmailThread for a conversation with one subject, or a list of threads that open in place."
@@ -14768,7 +14768,7 @@
         {
           "name": "Thread",
           "description": "The newest and unread emails are open, the others are one row each, and older ones fold into one line.",
-          "code": "<EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n  <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@example.com\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n  <EmailMessage unread sender=\"Mark de Boer\" email=\"mark@example.com\"\n    to={[{ email: \"support@example.com\", isMe: true }]} cc={[{ email: \"tom@example.com\", name: \"Tom\" }]}\n    time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n</EmailThread>"
+          "code": "<EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n  <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@example.com\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n  <EmailMessage isUnread sender=\"Mark de Boer\" email=\"mark@example.com\"\n    to={[{ email: \"support@example.com\", isMe: true }]} cc={[{ email: \"tom@example.com\", name: \"Tom\" }]}\n    time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n</EmailThread>"
         },
         {
           "name": "HTML with a wide table",
@@ -14778,7 +14778,7 @@
         {
           "name": "List of threads",
           "description": "Each thread is one row and opens in place. The content is rendered on first opening, so a component in it can load the body and show a skeleton or an error.",
-          "code": "<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} unread={thread.unread} meta={<Badge size=\"sm\" tone=\"danger\">Bounced</Badge>} defaultExpanded={false}>\n  {thread.emails.map((email) => (\n    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} unread={email.unread}\n      quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>\n      <EmailBody id={email.id} />\n    </EmailMessage>\n  ))}\n</EmailThread>"
+          "code": "<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} isUnread={thread.unread} meta={<Badge size=\"sm\" tone=\"danger\">Bounced</Badge>} defaultExpanded={false}>\n  {thread.emails.map((email) => (\n    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} isUnread={email.unread}\n      quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>\n      <EmailBody id={email.id} />\n    </EmailMessage>\n  ))}\n</EmailThread>"
         },
         {
           "name": "Sending and drafts",
@@ -14796,7 +14796,7 @@
           "name": "sender",
           "type": "string",
           "required": true,
-          "description": "Name of the sender, also for an email from the own team.",
+          "description": "Name of the sender, also for an email from the own team. A name with \"@\" gives way to `email`, because it could pose as another address.",
           "source": "kit"
         },
         {
@@ -14883,7 +14883,7 @@
           "name": "email",
           "type": "string",
           "required": false,
-          "description": "Email address of the sender.",
+          "description": "The real address of the sender. Always pass it for a received email: it is what tells a false sender.",
           "source": "kit"
         },
         {
@@ -14894,7 +14894,14 @@
           "source": "kit"
         },
         {
-          "name": "highlighted",
+          "name": "isExpanded",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state. Any expansion prop, or an EmailThread, makes the email collapsible; a draft never is.",
+          "source": "kit"
+        },
+        {
+          "name": "isHighlighted",
           "type": "boolean",
           "required": false,
           "default": "false",
@@ -14902,10 +14909,11 @@
           "source": "kit"
         },
         {
-          "name": "isExpanded",
+          "name": "isUnread",
           "type": "boolean",
           "required": false,
-          "description": "Controlled open state. Any expansion prop, or an EmailThread, makes the email collapsible; a draft never is.",
+          "default": "false",
+          "description": "Not read yet: a stronger name and a dot. Starts open in an EmailThread.",
           "source": "kit"
         },
         {
@@ -15017,14 +15025,6 @@
           "source": "kit"
         },
         {
-          "name": "unread",
-          "type": "boolean",
-          "required": false,
-          "default": "false",
-          "description": "Not read yet: a stronger name and a dot. Starts open in an EmailThread.",
-          "source": "kit"
-        },
-        {
           "name": "className",
           "type": "string",
           "required": false,
@@ -15079,7 +15079,7 @@
         {
           "name": "List of threads",
           "description": "Each thread is one row and opens in place. The content is rendered on first opening, so a component in it can load the body and show a skeleton or an error.",
-          "code": "<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} unread={thread.unread} meta={<Badge size=\"sm\" tone=\"danger\">Bounced</Badge>} defaultExpanded={false}>\n  {thread.emails.map((email) => (\n    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} unread={email.unread}\n      quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>\n      <EmailBody id={email.id} />\n    </EmailMessage>\n  ))}\n</EmailThread>"
+          "code": "<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} isUnread={thread.unread} meta={<Badge size=\"sm\" tone=\"danger\">Bounced</Badge>} defaultExpanded={false}>\n  {thread.emails.map((email) => (\n    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} isUnread={email.unread}\n      quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>\n      <EmailBody id={email.id} />\n    </EmailMessage>\n  ))}\n</EmailThread>"
         }
       ],
       "props": [
@@ -15101,7 +15101,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around\nEmailMessage, repeat `unread`, `status` and `highlighted` on it: the thread reads them there.",
+          "description": "EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around\nEmailMessage, repeat `isUnread`, `status` and `isHighlighted` on it: the thread reads them there.",
           "source": "kit"
         },
         {
@@ -15132,6 +15132,14 @@
           "type": "boolean",
           "required": false,
           "description": "Controlled open state. Any expansion prop makes the whole thread collapse to one row; it needs a `subject`.",
+          "source": "kit"
+        },
+        {
+          "name": "isUnread",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The collapsed thread has emails that are not read yet.",
           "source": "kit"
         },
         {
@@ -15167,14 +15175,6 @@
           "type": "string",
           "required": false,
           "description": "Last activity, formatted by the app.",
-          "source": "kit"
-        },
-        {
-          "name": "unread",
-          "type": "boolean",
-          "required": false,
-          "default": "false",
-          "description": "The collapsed thread has emails that are not read yet.",
           "source": "kit"
         },
         {
@@ -24913,7 +24913,7 @@
       "category": "layout",
       "status": "stable",
       "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
-      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.",
+      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.",
       "whenToUse": [
         "Use PageBar when composing Page.",
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
@@ -35142,7 +35142,7 @@
           "name": "count",
           "type": "number",
           "required": false,
-          "description": "What needs action, as a solid chip; on the icon in the rail.",
+          "description": "What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as \"8 ready\".",
           "source": "kit"
         },
         {

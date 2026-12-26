@@ -213,7 +213,8 @@ export function EditorComposer({
       }}
       elevation={elevation}
       isCompact={compact}
-      header={expanded ? header : undefined}
+      header={header}
+      isHeaderHidden={!expanded}
       footer={!compact || expanded ? { left: footerLeft, right: footerRight } : undefined}
       className={className}
       overlays={<>

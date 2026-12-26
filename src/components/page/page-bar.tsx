@@ -47,7 +47,8 @@ export interface PageBarProps {
  * `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
  * collapses to a back link to the parent and the title.
  * The title keeps its full text on hover and keyboard focus when truncated.
- * The breadcrumb/title gutter matches PageContent: 16px, 24px from md.
+ * The breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and
+ * to the edge, so more of the title fits.
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
  * `group/page-bar`, so trailing controls can compact themselves while a page
@@ -78,7 +79,7 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
       data-title-size={titleSize}
       className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}
     >
-      <div className="flex min-h-(--header-height) items-center justify-between gap-3 px-4 py-1 md:px-6">
+      <div className="flex min-h-(--header-height) items-center justify-between gap-1 ps-4 pe-2 py-1 md:gap-3 md:px-6">
         {/* The title keeps at least min-w-(--size-step-32); only the page actions shrink (they scroll). */}
         <div className="flex min-w-(--size-step-32) flex-1 items-center gap-2">
           {leading}
@@ -95,7 +96,7 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
               </>
             ) : null}
             {title ? (
-              <div data-slot="page-bar-title-block" className="flex min-w-0 flex-1 flex-nowrap items-center gap-2">
+              <div data-slot="page-bar-title-block" className="flex min-w-0 flex-1 flex-nowrap items-center gap-1 md:gap-2">
                 <Tooltip content={title}><Heading aria-current="page" title={title} className={cn("m-0 min-w-0 shrink max-w-full truncate text-foreground", PAGE_BAR_TITLE_TYPE[titleSize])}>
                   {title}
                 </Heading></Tooltip>
@@ -107,7 +108,7 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
             ) : null}
           </div>
         </div>
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1 md:gap-2">
           <div
             ref={slotRef}
             data-slot="page-bar-actions"

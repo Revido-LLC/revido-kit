@@ -63,7 +63,7 @@ const SIDES = {
   "left-[max(var(--drawer-inset),var(--safe-left))] overflow-clip rounded-dialog border"),
   bottom:
   // position-exception: the fill below the edge shows when the sheet is pulled up past its place
-  "inset-x-0 bottom-(--keyboard) w-full pb-(--safe-bottom) rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-(--size-step-10) after:bg-inherit",
+  "inset-x-0 bottom-(--keyboard) w-full px-[max(var(--safe-left),var(--safe-right))] pb-(--safe-bottom) rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-(--size-step-10) after:bg-inherit",
 } as const;
 
 const WIDTHS = {

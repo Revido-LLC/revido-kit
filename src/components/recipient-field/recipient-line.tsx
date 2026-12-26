@@ -97,7 +97,8 @@ export function RecipientLine({
   const nextFocus = useRef<number | null>(null);
   const [settling, settle] = useReducer((count: number) => count + 1, 0);
 
-  const editedIndex = editing && value[editing.index] === editing.original ? editing.index : -1;
+  // Compared by what it says: an app may build its recipients again on every render.
+  const editedIndex = editing && isSameRecipient(value[editing.index], editing.original) ? editing.index : -1;
   const others = editedIndex < 0 ? value : value.filter((_, index) => index !== editedIndex);
 
   /** A repeated message gets another text, or a screen reader stays silent. */
@@ -128,13 +129,18 @@ export function RecipientLine({
   }
 
   function commitText(text: string): string {
+    const typed = parseRecipients(text);
+    if (editedIndex >= 0 && !typed.length) {
+      finishEmptyEdit();
+      return "";
+    }
     if (editedIndex >= 0 && text.trim() === formatRecipient(value[editedIndex]!)) {
       setEditing(null);
       return "";
     }
     const known = new Map(suggested.map((person) => [recipientKey(person), person]));
     if (editing) known.set(recipientKey(editing.original), editing.original);
-    return add(parseRecipients(text).map((person) => {
+    return add(typed.map((person) => {
       const match = known.get(recipientKey(person));
       // The typed name wins; the app's record adds what is missing: name, photo and id.
       if (!match) return person;
@@ -414,7 +420,7 @@ export function RecipientLine({
             hasOptions={options.length > 0}
             placeholder={value.length ? undefined : placeholder}
             onKeyDown={onKeyDown}
-            onPaste={onPaste}
+            onPaste={locked ? undefined : onPaste}
             onStart={() => focusChip(items.length - 1)}
             onCancel={editing ? () => {
               setEditing(null);
@@ -465,7 +471,7 @@ export function RecipientLine({
       {menuFor && menuIndex !== null ? (
         <Menu
           aria-label={t("Actions for {name}", { name: recipientName(menuFor) })}
-          triggerRef={{ current: chips()[menuIndex] ?? null }}
+          triggerRef={{ current: chips()[items.findIndex(({ index }) => index === menuIndex)] ?? null }}
           isOpen
           onOpenChange={(open) => {
             if (!open) setMenuIndex(null);
@@ -508,6 +514,8 @@ function EndOfRow({ className, children }: { className: string; children: ReactN
 
 const isAddressText = (text: string) => parseRecipients(text).every(({ email }) => isEmailAddress(email));
 
+const isSameRecipient = (one: Recipient | undefined, other: Recipient) => !!one && one.email === other.email && one.name === other.name;
+
 /** Addresses are unique in the field, but an app can pass the same one twice: both stay visible. */
 function chipKeys(value: Recipient[]): string[] {
   const seen = new Map<string, number>();
@@ -525,7 +533,7 @@ interface RecipientInputProps {
   hasOptions: boolean;
   placeholder?: string;
   onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
-  onPaste: (event: ClipboardEvent<HTMLInputElement>) => void;
+  onPaste?: (event: ClipboardEvent<HTMLInputElement>) => void;
   /** The arrow key towards the chips, at the start of the text. */
   onStart: () => void;
   /** Escape while a chip is edited. */

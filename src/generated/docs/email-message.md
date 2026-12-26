@@ -10,7 +10,8 @@
 One received, sent or prepared email in the reading layout people know from their inbox: full width, without a
 bubble or a card. Use it for email; use ChatBubble for chat, WhatsApp and SMS. It shows an email. To send one, use
 `renderEmail` from `@revido/kit/email`; to write one, use the editor with the `email` profile.
-The Kit does not parse or sanitise email HTML: pass clean content as `children`.
+The Kit does not parse or sanitise email HTML: pass clean content as `children`. "HTML from outside" on the docs page
+says what clean means: no scripts, styles or forms, and no remote pictures until the reader asks for them.
 
 ## When to use
 
@@ -28,11 +29,56 @@ The Kit does not parse or sanitise email HTML: pass clean content as `children`.
 - Enter or Space on the sender or subject opens or closes the email or thread
 - Enter or Space on the recipients shows the details
 
+## HTML from outside
+
+`text` is safe: it is shown as text, and only http(s) addresses in it become links. HTML of a received email is not. The
+Kit shows what you pass, so clean it first. Clean means more than no scripts: styles can restyle or cover your app, forms
+can ask for a password, and a remote picture tells the sender that the email was opened.
+
+```ts
+// clean-email.ts, with `npm install dompurify`
+import DOMPurify from "dompurify";
+
+export function cleanEmail(html: string, { showPictures = false } = {}) {
+  const body = DOMPurify.sanitize(html, {
+    RETURN_DOM: true,
+    USE_PROFILES: { html: true },
+    FORBID_TAGS: ["style", "form", "input", "button", "select", "textarea", "audio", "video", "picture", "source"],
+    FORBID_ATTR: ["style", "class", "id", "name", "background", "srcset"],
+  });
+  for (const link of body.querySelectorAll("a")) {
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener noreferrer");
+  }
+  for (const picture of body.querySelectorAll("img")) {
+    if (!showPictures && !picture.getAttribute("src")?.startsWith("data:")) picture.removeAttribute("src");
+  }
+  return body.innerHTML;
+}
+```
+
+```tsx
+const [showPictures, setShowPictures] = useState(false);
+
+<EmailMessage sender={email.from.name} email={email.from.email} to={email.to} time={email.time}
+  footer={showPictures ? null : <Button variant="quiet" size="sm" onPress={() => setShowPictures(true)}>Show pictures</Button>}>
+  <Prose density="compact" dangerouslySetInnerHTML={{ __html: cleanEmail(email.html, { showPictures }) }} />
+</EmailMessage>
+```
+
+To keep the sender's own layout and styles, show the HTML in an `<iframe sandbox="allow-popups" srcDoc={…}>` instead, with a
+`Content-Security-Policy` that blocks remote pictures. Never combine `allow-scripts` with `allow-same-origin`.
+
+## Who really sent it
+
+The sender chooses the name, so always pass `email` too. The address stands beside the name when there is room, and the
+line under it opens the full details on every screen. A name with an "@" in it is replaced by the real address.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `sender` (required) | `string` |  | Name of the sender, also for an email from the own team. |
+| `sender` (required) | `string` |  | Name of the sender, also for an email from the own team. A name with "@" gives way to `email`, because it could pose as another address. |
 | `actions` | `ReactNode` |  | Icon buttons at the end of the open header, such as reply and more. |
 | `attachments` | `readonly AttachmentItem[] \| ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | Files for the Kit's cards, or one element that shows them. |
 | `avatarShape` | `AvatarShape` |  | `company` is a square with round corners. |
@@ -44,10 +90,11 @@ The Kit does not parse or sanitise email HTML: pass clean content as `children`.
 | `defaultExpanded` | `boolean` | `true; in an EmailThread only the newest and unread` | Open at first. |
 | `details` | `ReactNode` |  | Own content for the recipient details, instead of the generated list. |
 | `draftLabel` | `ReactNode` |  | Replaces "Not sent" on a draft. In a node, `<strong>` gets the brand color. |
-| `email` | `string` |  | Email address of the sender. |
+| `email` | `string` |  | The real address of the sender. Always pass it for a received email: it is what tells a false sender. |
 | `footer` | `ReactNode` |  | Under the body: Reply and Forward, or Send and Edit on a draft. |
-| `highlighted` | `boolean` | `false` | Flash after a jump, and open when collapsed. The app clears it to replay. |
 | `isExpanded` | `boolean` |  | Controlled open state. Any expansion prop, or an EmailThread, makes the email collapsible; a draft never is. |
+| `isHighlighted` | `boolean` | `false` | Flash after a jump, and open when collapsed. The app clears it to replay. |
+| `isUnread` | `boolean` | `false` | Not read yet: a stronger name and a dot. Starts open in an EmailThread. |
 | `meta` | `ReactNode` |  | Status beside the date, such as "Opened" or a button. Changes are announced. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | The email was opened or closed. |
 | `onOpen` | `(() => void)` |  | Open a draft for editing, by pressing its body. |
@@ -63,7 +110,6 @@ The Kit does not parse or sanitise email HTML: pass clean content as `children`.
 | `text` | `string` |  | Plain text body: line breaks stay and http(s) addresses become links. |
 | `time` | `string` |  | Date and time, formatted by the app. |
 | `to` | `readonly EmailContact[]` | `[]` | Recipients: the "to me, Anna" line sums them up, the details list them. |
-| `unread` | `boolean` | `false` | Not read yet: a stronger name and a dot. Starts open in an EmailThread. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
@@ -77,7 +123,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <EmailThread subject="Delivery is late" time="Today, 09:12">
   <EmailMessage sender="Anna Visser" senderLabel="Team" email="anna@example.com" time="Yesterday" text="The new delivery is confirmed for Friday." />
-  <EmailMessage unread sender="Mark de Boer" email="mark@example.com"
+  <EmailMessage isUnread sender="Mark de Boer" email="mark@example.com"
     to={[{ email: "support@example.com", isMe: true }]} cc={[{ email: "tom@example.com", name: "Tom" }]}
     time="Today, 09:12" text="Friday works, but only before noon." />
 </EmailThread>
@@ -102,9 +148,9 @@ Each thread is one row and opens in place. The content is rendered on first open
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} unread={thread.unread} meta={<Badge size="sm" tone="danger">Bounced</Badge>} defaultExpanded={false}>
+<EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} isUnread={thread.unread} meta={<Badge size="sm" tone="danger">Bounced</Badge>} defaultExpanded={false}>
   {thread.emails.map((email) => (
-    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} unread={email.unread}
+    <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} isUnread={email.unread}
       quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>
       <EmailBody id={email.id} />
     </EmailMessage>
@@ -169,11 +215,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "sender": {
       "type": "string",
-      "description": "Name of the sender, also for an email from the own team."
+      "description": "Name of the sender, also for an email from the own team. A name with \"@\" gives way to `email`, because it could pose as another address."
     },
     "email": {
       "type": "string",
-      "description": "Email address of the sender."
+      "description": "The real address of the sender. Always pass it for a received email: it is what tells a false sender."
     },
     "avatarSrc": {
       "type": "string",
@@ -323,7 +369,7 @@ Usage fragment · Supply the application values shown below.
       "x-kit": "node",
       "description": "Under the body: Reply and Forward, or Send and Edit on a draft."
     },
-    "unread": {
+    "isUnread": {
       "type": "boolean",
       "description": "Not read yet: a stronger name and a dot. Starts open in an EmailThread.",
       "default": false
@@ -347,7 +393,7 @@ Usage fragment · Supply the application values shown below.
       "description": "Name of that action.",
       "default": "Edit draft"
     },
-    "highlighted": {
+    "isHighlighted": {
       "type": "boolean",
       "description": "Flash after a jump, and open when collapsed. The app clears it to replay.",
       "default": false
@@ -376,25 +422,26 @@ Usage fragment · Supply the application values shown below.
   ],
   "definitions": {
     "shared2": {
-      "type": "string",
-      "description": "Email address. Stands in for a missing name."
-    },
-    "shared3": {
       "type": "boolean",
       "description": "The person reading: the summary says \"me\"."
     },
     "shared1": {
       "type": "object",
       "properties": {
-        "email": {
+        "isMe": {
           "$ref": "#/definitions/shared2"
         },
-        "name": {
-          "type": "string",
-          "description": "Name of the person or mailbox."
+        "email": {
+          "type": "string"
         },
-        "isMe": {
-          "$ref": "#/definitions/shared3"
+        "name": {
+          "type": "string"
+        },
+        "avatarSrc": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
         }
       },
       "required": [

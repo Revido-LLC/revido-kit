@@ -99,3 +99,10 @@ export function contrastRatio(a: RgbColor, b: RgbColor): number {
   const second = relativeLuminance(b);
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
+
+/** A see-through color on an opaque one, mixed in encoded sRGB like browsers do. */
+export function compositeOver(color: RgbColor, base: RgbColor): RgbColor {
+  const alpha = color.alpha ?? 1;
+  const mix = (channel: "r" | "g" | "b") => color[channel] * alpha + base[channel] * (1 - alpha);
+  return { mode: "rgb", r: mix("r"), g: mix("g"), b: mix("b"), alpha: 1 };
+}

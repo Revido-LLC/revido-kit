@@ -29,3 +29,7 @@ Content:
 - The boxes of a long `OneTimeCodeField` get narrower on a small phone instead of leaving the screen.
 - A long word in the label of a field, `Checkbox`, `Switch` or `RadioGroupItem` breaks instead of leaving a small screen.
 - With `revidoFont`, text on Android and Linux has the width of Inter before Inter arrives, so fewer lines break again. It needs `@revido/kit/css` or `css/base.css`.
+- `PageBar` puts its controls closer together and to the edge on phones, so more of the title fits.
+- A bottom `Sheet` and a `Dialog` keep clear of the notch of a phone on its side.
+- A compact `EditorComposer` keeps its `header`, and what was typed in it, while it is closed.
+- A sidebar that peeked over the page closes after the menu of one of its rows.

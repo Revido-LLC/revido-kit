@@ -61,7 +61,7 @@ describe('playground address', () => {
 
   it('takes one value per mode only where the theme does', () => {
     expect(read('?border.strong.light=0.6&chat.incoming.dark=brand&sidebar.surface.dark=page&sidebar.current.dark=brand&avatar.color.light=auto').ignored).toEqual([]);
-    const wrong = ['radius.button.dark=8', 'shadow.card.dark=1', 'surface.page=0', 'surface.page.dark=25', 'frame.inset.dark=8', 'chat.radius.light=6', 'border.strong.night=1', 'border.strong.dark=thin', 'chat.incoming=blue', 'chat.incoming.light=blue', 'sidebar.marker=-1', 'font.labels=title'];
+    const wrong = ['radius.button.dark=8', 'shadow.card.dark=1', 'surface.page=10', 'surface.page.dark=25', 'frame.inset.dark=8', 'chat.radius.light=6', 'border.strong.night=1', 'border.strong.dark=thin', 'chat.incoming=blue', 'chat.incoming.light=blue', 'sidebar.marker=-1', 'font.labels=title'];
     expect(read(`?${wrong.join('&')}`)).toEqual({state: DEFAULT_STATE, ignored: wrong});
   });
 

@@ -12005,8 +12005,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "sender": {"type":"string","description":"Name of the sender, also for an email from the own team."},
-          "email": {"type":"string","description":"Email address of the sender."},
+          "sender": {
+            "type": "string",
+            "description": "Name of the sender, also for an email from the own team. A name with \"@\" gives way to `email`, because it could pose as another address."
+          },
+          "email": {"type":"string","description":"The real address of the sender. Always pass it for a received email: it is what tells a false sender."},
           "avatarSrc": {"type":"string","description":"Picture of the sender; initials without one."},
           "avatarShape": {"type":"string","enum":["person","company"],"description":"`company` is a square with round corners."},
           "senderLabel": {"x-kit":"node","description":"Role beside the name, for example \"Team\". Text becomes a Badge."},
@@ -12058,11 +12061,11 @@ export const manifest: KitManifest = {
             "description": "Files for the Kit's cards, or one element that shows them."
           },
           "footer": {"x-kit":"node","description":"Under the body: Reply and Forward, or Send and Edit on a draft."},
-          "unread": {"type":"boolean","description":"Not read yet: a stronger name and a dot. Starts open in an EmailThread.","default":false},
+          "isUnread": {"type":"boolean","description":"Not read yet: a stronger name and a dot. Starts open in an EmailThread.","default":false},
           "status": {"type":"string","enum":["draft","sending","sent","failed"],"description":"Where an email from the app is on its way."},
           "draftLabel": {"x-kit":"node","description":"Replaces \"Not sent\" on a draft. In a node, `<strong>` gets the brand color."},
           "openLabel": {"type":"string","description":"Name of that action.","default":"Edit draft"},
-          "highlighted": {"type":"boolean","description":"Flash after a jump, and open when collapsed. The app clears it to replay.","default":false},
+          "isHighlighted": {"type":"boolean","description":"Flash after a jump, and open when collapsed. The app clears it to replay.","default":false},
           "isExpanded": {"type":"boolean","description":"Controlled open state. Any expansion prop, or an EmailThread, makes the email collapsible; a draft never is."},
           "defaultExpanded": {"type":"boolean","description":"Open at first.","default":true},
           "className": {
@@ -12075,15 +12078,10 @@ export const manifest: KitManifest = {
         "x-kit-aria": true,
         "required": ["sender"],
         "definitions": {
-          "shared2": {"type":"string","description":"Email address. Stands in for a missing name."},
-          "shared3": {"type":"boolean","description":"The person reading: the summary says \"me\"."},
+          "shared2": {"type":"boolean","description":"The person reading: the summary says \"me\"."},
           "shared1": {
             "type": "object",
-            "properties": {
-              "email": {"$ref":"#/definitions/shared2"},
-              "name": {"type":"string","description":"Name of the person or mailbox."},
-              "isMe": {"$ref":"#/definitions/shared3"}
-            },
+            "properties": {"isMe":{"$ref":"#/definitions/shared2"},"email":{"type":"string"},"name":{"type":"string"},"avatarSrc":{"type":"string"},"id":{"type":"string"}},
             "required": ["email"],
             "additionalProperties": false
           }
@@ -12144,7 +12142,7 @@ export const manifest: KitManifest = {
               {
                 "type": "EmailMessage",
                 "props": {
-                  "unread": true,
+                  "isUnread": true,
                   "sender": "Mark de Boer",
                   "email": "mark@example.com",
                   "to": [{"email":"support@example.com","isMe":true}],
@@ -12208,10 +12206,10 @@ export const manifest: KitManifest = {
           "avatarShape": {"type":"string","enum":["person","company"],"description":"`company` is a square with round corners."},
           "time": {"type":"string","description":"Last activity, formatted by the app."},
           "dateTime": {"type":"string","description":"ISO timestamp for `time`."},
-          "unread": {"type":"boolean","description":"The collapsed thread has emails that are not read yet.","default":false},
+          "isUnread": {"type":"boolean","description":"The collapsed thread has emails that are not read yet.","default":false},
           "children": {
             "x-kit": "node",
-            "description": "EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around\nEmailMessage, repeat `unread`, `status` and `highlighted` on it: the thread reads them there."
+            "description": "EmailMessage elements, oldest first. The newest and unread ones start open. For a component of your own around\nEmailMessage, repeat `isUnread`, `status` and `isHighlighted` on it: the thread reads them there."
           },
           "visibleCount": {
             "type": "number",
@@ -12256,7 +12254,7 @@ export const manifest: KitManifest = {
               {
                 "type": "EmailMessage",
                 "props": {
-                  "unread": true,
+                  "isUnread": true,
                   "sender": "Mark de Boer",
                   "email": "mark@example.com",
                   "to": [{"email":"support@example.com","isMe":true}],
@@ -26634,7 +26632,10 @@ export const manifest: KitManifest = {
           "trailingLabel": {"type":"string","description":"Accessible name of `trailing`."},
           "isDisabled": {"type":"boolean","description":"Not available now.","default":false},
           "disabledReason": {"type":"string","description":"With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip."},
-          "count": {"type":"number","description":"What needs action, as a solid chip; on the icon in the rail."},
+          "count": {
+            "type": "number",
+            "description": "What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as \"8 ready\"."
+          },
           "countTone": {"type":"string","enum":["attention","quiet"],"description":"`quiet` is a plain total: text, solid on the current row, not in the rail."},
           "tooltip": {"type":"string","description":"Rail tooltip when `children` isn't text."},
           "asChild": {

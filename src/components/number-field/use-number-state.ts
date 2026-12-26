@@ -85,8 +85,9 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
   const base = useNumberFieldState({ ...options, value: number, defaultValue: undefined, onChange: setNumber, commitBehavior: "validate" });
   const parsed = useMemo(() => {
     const read = text.parse(shown);
-    // Some formats cannot be read back, such as 1.2K for 1234: until someone edits the text it stands for the value.
-    return Number.isNaN(read) && !shown.typed.includes(true) && shown.text === text.format(number) ? number : read;
+    // The format can show less than the value has, 1.2K for 1234 or 0.123 for 0.1234567: until someone edits the text it
+    // stands for the value.
+    return !shown.typed.includes(true) && shown.text === text.format(number) ? number : read;
   }, [text, shown, number]);
 
   const stepSize = step !== undefined && step > 0 ? step : text.isPercent ? 0.01 : 1;
@@ -162,7 +163,8 @@ export function useNumberState(options: NumberFieldStateOptions, separators?: Nu
         show(number);
         return;
       }
-      const next = text.round(clamp(read));
+      // Leaving a field nobody typed in changes nothing.
+      const next = override === undefined && Object.is(read, number) ? number : text.round(clamp(read));
       setNumber(next);
       // A controlled field shows the number it was given until the app accepts the new one.
       show(value === undefined ? next : number);

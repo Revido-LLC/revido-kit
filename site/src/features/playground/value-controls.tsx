@@ -68,14 +68,18 @@ function ColorField({path, look, onChange, label = fullName(path), note}: Omit<C
     <div className={styles.fieldHead}><FieldLabel elementType="span">{label}</FieldLabel>{label !== fullName(path) && <span className={styles.hint}>{fullName(path)}</span>}</div>
     <div className={styles.colorRow}>
       <ColorPicker aria-label={`Pick ${label.toLowerCase()}`} value={color} onChange={set} />
-      <TextField aria-label={label} className="flex-1" spellCheck="false" autoComplete="off" value={text} isInvalid={readColor(text) === undefined} onBlur={() => setDraft({text: '', from: ''})} onChange={typed => {
+      <TextField aria-label={label} className="flex-1" spellCheck="false" autoComplete="off" value={text} isInvalid={readColor(text) === undefined} onBlur={() => {
+        const hex = readColor(text);
+        if (hex && hex !== color) set(hex);
+        setDraft({text: '', from: ''});
+      }} onChange={typed => {
         // A short hex such as #0f7 is also the start of a longer one, so only the full form counts while typing.
         const hex = typed.replace('#', '').length === 3 ? undefined : readColor(typed);
         setDraft({text: typed, from: hex ?? color});
         if (hex && hex !== color) set(hex);
       }} />
     </div>
-    {path === 'colors.brand' && <Dots label="Brand color quick picks" colors={BRANDS.map(brand => ({id: brand, label: brand, color: brand}))} value={color} onChange={set} />}
+    {path === 'colors.brand' && <Dots label="Brand color quick picks" colors={BRANDS.map(brand => ({...brand, id: brand.color}))} value={color} onChange={set} />}
     {note}
   </div>;
 }

@@ -6,14 +6,16 @@ import type {Mode} from '@revido/kit/tokens';
 import {Check, Columns2, Ellipsis, Monitor, Moon, MousePointer2, Pointer, Redo2, Smartphone, Sun, TriangleAlert, Undo2} from 'lucide-react';
 import {RevidoMark} from '../brand/revido-mark';
 import type {PlaygroundEntry} from './entries';
+import {BRANDS, withColor} from './choices';
+import {themeId} from './export-theme';
 import type {History} from './history';
 import {cleanName, serializePlayground, type Look, type ModeView, type PlaygroundState, type Scope} from './model';
 import {CopyButton} from './copy-button';
 import {AllSettings, PartPanel, ProblemNote, ThemePanel, partValues} from './panels';
-import {findProblems, type Problem} from './readability';
+import {lookForProblems, type Problem} from './readability';
 import {ScreenPicker} from './screen-picker';
 import {StageFrames, type Side} from './stage-frames';
-import {contentKey, type PartInfo, type StageMessage, type StageView} from './stage-protocol';
+import {contentKey, undoOrRedo, type PartInfo, type StageMessage, type StageView} from './stage-protocol';
 import {PasteDialog, UseThemeDialog} from './theme-dialogs';
 import type {Change} from './value-controls';
 import styles from './editor.module.css';
@@ -29,11 +31,18 @@ const onSmall = (changed: () => void) => {
 };
 type Sheet = 'closed' | 'half' | 'full';
 
-/** Finds what is hard to read once a change has settled, because it takes longer than a frame. */
+/** Finds what is hard to read once a change has settled, in steps that leave room for everything else. */
 function useProblems(look: Look): readonly Problem[] | null {
   const [found, setFound] = useState<{look: Look; problems: readonly Problem[]} | null>(null);
   useEffect(() => {
-    const timer = setTimeout(() => setFound({look, problems: findProblems(look)}), 200);
+    const work = lookForProblems(look);
+    let timer = setTimeout(function next() {
+      const end = performance.now() + 8;
+      let step = work.next();
+      while (!step.done && performance.now() < end) step = work.next();
+      if (step.done) setFound({look, problems: step.value});
+      else timer = setTimeout(next);
+    }, 200);
     return () => clearTimeout(timer);
   }, [look]);
   return found && found.problems;
@@ -111,9 +120,10 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
   useEffect(() => {
     const keys = (event: KeyboardEvent) => {
       const field = event.target instanceof Element && event.target.closest('input:not([type=range]),textarea,[contenteditable=true]');
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z' && !field) {
+      const command = undoOrRedo(event);
+      if (command && !field) {
         event.preventDefault();
-        if (event.shiftKey) onRedo();
+        if (command === 'redo') onRedo();
         else onUndo();
       } else if (event.key === 'Escape' && !event.defaultPrevented && !field && !document.querySelector('[role=dialog],[role=listbox],[role=menu]')) back();
     };
@@ -172,7 +182,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
       </div>
       <div className={styles.barMiddle}>
         <ScreenPicker entries={entries} show={show} examples={examples} onShow={next => onPatch({show: next, examples: false})} onExamples={next => onPatch({examples: next})} />
-        <SegmentedControl aria-label="Mode" className={styles.modes} value={mode} onChange={setMode} options={[{value: 'light', label: 'Light', leading: {kind: 'icon', icon: <Sun />}}, {value: 'dark', label: 'Dark', leading: {kind: 'icon', icon: <Moon />}}, {value: 'both', label: 'Split', leading: {kind: 'icon', icon: <Columns2 />}}]} />
+        <SegmentedControl aria-label="Mode" className={styles.modes} value={mode} onChange={setMode} options={MODES.map(({id, label, icon: Glyph}) => ({value: id, label, leading: {kind: 'icon', icon: <Glyph />}}))} />
         <div className={styles.wide}>
           <SegmentedControl aria-label="Window" iconOnly value={phone ? 'phone' : 'desktop'} onChange={next => onPatch({phone: next === 'phone'})} options={[{value: 'desktop', label: 'Desktop', leading: {kind: 'icon', icon: <Monitor />}}, {value: 'phone', label: 'Phone', leading: {kind: 'icon', icon: <Smartphone />}}]} />
           <SegmentedControl aria-label="Clicks" iconOnly value={trying ? 'use' : 'choose'} onChange={next => { if ((next === 'use') !== trying) toggleTrying(); }} options={[{value: 'choose', label: 'Click to change a part', leading: {kind: 'icon', icon: <MousePointer2 />}}, {value: 'use', label: 'Use the app', leading: {kind: 'icon', icon: <Pointer />}}]} />
@@ -196,11 +206,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
       </div>
     </header>
 
-    <main id="main-content" tabIndex={-1} className={styles.work}>
-      {ignored.length > 0 && <div className={styles.ignored}><Callout tone="warning" title="Some of this link was not used"><span data-ignored>{ignored.join(', ')}</span></Callout></div>}
-      {opened && <StageFrames sides={sides} phone={phone} app={app} onMessage={onMessage} onNarrow={setNarrow} />}
-    </main>
-
+    {/* Before the app, so the keyboard reaches the controls without passing through all of it. */}
     <aside ref={panel} aria-label="Theme values" className={styles.panel}>
       <SheetHandle sheet={sheet} onSheet={setSheet} title={part ? part.name : all ? 'All settings' : 'Theme'} />
       <div data-panel-body className={styles.panelBody}>
@@ -217,10 +223,16 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
             </PopoverTrigger>}
       </footer>
     </aside>
+
+    <main id="main-content" tabIndex={-1} className={styles.work}>
+      {ignored.length > 0 && <div className={styles.ignored}><Callout tone="warning" title="Some of this link was not used"><span data-ignored>{ignored.join(', ')}</span></Callout></div>}
+      {opened && <StageFrames sides={sides} phone={phone} app={app} onMessage={onMessage} onNarrow={setNarrow} />}
+    </main>
     <UseThemeDialog isOpen={dialog === 'use'} onOpenChange={open => setDialog(open ? 'use' : null)} look={look} name={name} link={link} />
-    <PasteDialog isOpen={dialog === 'paste'} onOpenChange={open => setDialog(open ? 'paste' : null)} onTheme={(next, themeName) => {
-      onChange(next, 'Pasted theme', `paste ${Date.now()}`);
-      if (themeName) onPatch({name: cleanName(themeName)});
+    <PasteDialog isOpen={dialog === 'paste'} onOpenChange={open => setDialog(open ? 'paste' : null)} onTheme={({look: pasted, name: named, colorOnly}) => {
+      onChange(colorOnly ? withColor(look, 'colors.brand', String(pasted['colors.brand'] ?? BRANDS[0]!.color)) : pasted, 'Pasted theme', `paste ${Date.now()}`);
+      // Code only has the short form of a name; the one already here can be the long form of the same.
+      if (named && themeId(named) !== themeId(name)) onPatch({name: cleanName(named)});
     }} />
   </div>;
 }

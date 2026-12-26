@@ -1,7 +1,7 @@
 'use client';
 
 import './font-files';
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Callout} from '@revido/kit';
 import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
 import {Editor} from './editor';
@@ -58,10 +58,24 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
     setIgnored([]);
     setView(current => ({...current, ...patch}));
   }, []);
+  const held = useRef<number>(undefined);
+  useEffect(() => {
+    const down = () => { held.current = Date.now(); };
+    // A moment later, so that a change made by letting go still belongs to the drag.
+    const up = () => { setTimeout(() => { held.current = undefined; }); };
+    const ends = ['pointerup', 'pointercancel'] as const;
+    window.addEventListener('pointerdown', down, true);
+    for (const end of ends) window.addEventListener(end, up, true);
+    return () => {
+      window.removeEventListener('pointerdown', down, true);
+      for (const end of ends) window.removeEventListener(end, up, true);
+    };
+  }, []);
   const onChange = useCallback<Change>((next, label, key) => {
     setIgnored([]);
     const at = Date.now();
-    setHistory(current => change(current, next, label, key, at));
+    const since = held.current;
+    setHistory(current => change(current, next, label, key, at, since));
   }, []);
   const onUndo = useCallback(() => setHistory(undo), []);
   const onRedo = useCallback(() => setHistory(redo), []);

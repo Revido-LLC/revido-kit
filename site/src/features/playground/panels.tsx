@@ -5,10 +5,9 @@ import {Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, Ca
 import {ChevronLeft, ChevronRight, ClipboardPaste, RotateCcw} from 'lucide-react';
 import {CORNERS, DEPTHS, STARTING_POINTS, applyChoice, cornersOf, depthOf, startFrom, startingPointOf, withColor} from './choices';
 import {FONTS, fontById} from './fonts';
-import {CATEGORIES, MAIN_COLORS, VALUE_GROUPS, isChanged, isChoice, valueOf, withValue, type Look, type Scope} from './model';
+import {CATEGORIES, MAIN_COLORS, VALUE_GROUPS, isChanged, valueOf, withValue, type Look, type Scope} from './model';
 import type {Problem} from './readability';
 import type {PartInfo} from './stage-protocol';
-import type {Role} from './trace';
 import {TileGroup} from './tile-group';
 import {fullName, listed, valueByPath} from './value-text';
 import {GrayChoice, ScopeChoice, ValueControl, type Change} from './value-controls';
@@ -96,24 +95,20 @@ export function AllSettings({onBack, ...props}: PanelProps & {onBack: () => void
   </>;
 }
 
-const TITLES: Partial<Record<Role, string>> = {fill: 'Fill', corners: 'Corners', depth: 'Depth', line: 'Lines', text: 'Text', height: 'Height'};
-const ORDER: readonly Role[] = ['fill', 'corners', 'depth', 'line', 'text', 'case', 'space', 'height'];
-const rank = (roles: readonly Role[]) => Math.min(...roles.map(role => ORDER.indexOf(role)));
+/** Short names, for where the part itself says the rest. A line can be drawn as a shadow, so the value decides, not the drawing. */
+const TITLES: readonly (readonly [RegExp, string])[] = [[/radius/, 'Corners'], [/^shadow\./, 'Depth'], [/^(border\.|chat\.border)/, 'Lines'], [/^density$/, 'Height']];
+const ORDER = ['Fill', undefined, 'Text', 'Corners', 'Depth', 'Lines', 'Height'];
 
 /** The values of a part in reading order, each with a short name where the part leaves no doubt. */
 export function partValues(part: PartInfo): {path: string; title: string; also: readonly string[]}[] {
-  const sorted = [...part.values].sort((a, b) => Number(a.path === 'colors.gray') - Number(b.path === 'colors.gray') || rank(a.roles) - rank(b.roles));
-  const titleOf = ({path, roles, inside}: PartInfo['values'][number]) => {
-    const known = valueByPath(path);
-    const main = ORDER.find(role => roles.includes(role))!;
-    // A named surface or a gray step says more than "Fill" does.
-    return inside || path === 'colors.gray' || (known && isChoice(known) && path !== 'density') || (main === 'fill' && !path.startsWith('colors.')) ? undefined : TITLES[main];
+  const short = ({path, roles, inside}: PartInfo['values'][number]) => {
+    if (inside || path === 'colors.gray') return undefined;
+    if (path.startsWith('colors.')) return roles.includes('fill') ? 'Fill' : roles.includes('text') ? 'Text' : undefined;
+    return TITLES.find(([pattern]) => pattern.test(path))?.[1];
   };
-  const titles = sorted.map(titleOf);
-  return sorted.map((value, index) => ({
-    path: value.path, also: value.also,
-    title: titles[index] && titles.indexOf(titles[index]) === titles.lastIndexOf(titles[index]) ? titles[index] : fullName(value.path),
-  }));
+  const titled = part.values.map(value => ({...value, short: short(value)}))
+    .sort((a, b) => Number(a.path === 'colors.gray') - Number(b.path === 'colors.gray') || ORDER.indexOf(a.short) - ORDER.indexOf(b.short));
+  return titled.map(({path, also, short: title}) => ({path, also, title: title && titled.filter(each => each.short === title).length === 1 ? title : fullName(path)}));
 }
 
 export function PartPanel({part, onBack, onPart, onMark, ...props}: PanelProps & {part: PartInfo; onBack: () => void; onPart: (place: string) => void; onMark: (path: string) => void}) {
@@ -133,9 +128,9 @@ export function PartPanel({part, onBack, onPart, onMark, ...props}: PanelProps &
       </div>)}
       {values.some(({path}) => valueByPath(path)?.perMode) && <ScopeChoice scope={scope} onScope={onScope} />}
       <Button variant="ghost" className={styles.flush} disabled={changed.length === 0} onPress={reset}><Icon as={RotateCcw} size="sm" />Back to the Kit look</Button>
-      {part.inside.length > 0 && <div className={styles.field}><p className={styles.small}>Part of</p><div className={styles.chips}>
-        {part.inside.map(outer => <Button key={outer.place} size="xs" variant="outline" onPress={() => onPart(outer.place)}>{outer.name}</Button>)}
-      </div></div>}
+      {[{title: 'Part of', parts: part.inside}, {title: 'Inside it', parts: part.holds}].map(({title, parts}) => parts.length > 0 && <div key={title} className={styles.field}><p className={styles.small}>{title}</p><div role="group" aria-label={title} className={styles.chips}>
+        {parts.map(({place, name}) => <Button key={place} size="xs" variant="outline" onPress={() => onPart(place)}>{name}</Button>)}
+      </div></div>)}
     </div>
   </>;
 }

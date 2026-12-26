@@ -49,61 +49,76 @@ function atLightness(hex: string, l: number): string {
 }
 
 /** The nearest shade of one color without a problem, or undefined when no shade helps. */
-function nearest(hex: string, passes: (color: string) => boolean): string | undefined {
+function* nearest(hex: string, passes: (color: string) => boolean): Generator<undefined, string | undefined> {
   const {l} = hexToOklch(hex);
-  const search = (end: number) => {
+  const search = function* (end: number) {
     // The end of the range has to pass before it makes sense to look for where that starts.
     if (!passes(atLightness(hex, end))) return undefined;
     let [bad, good] = [l, end];
     while (Math.abs(good - bad) > 0.004) {
+      yield;
       const middle = (good + bad) / 2;
       if (passes(atLightness(hex, middle))) good = middle;
       else bad = middle;
     }
     return {color: atLightness(hex, good), distance: Math.abs(good - l)};
   };
-  return [search(0.45), search(0.8)].filter(found => found !== undefined).sort((a, b) => a.distance - b.distance)[0]?.color;
+  return [yield* search(0.45), yield* search(0.8)].filter(found => found !== undefined).sort((a, b) => a.distance - b.distance)[0]?.color;
 }
 
-/** Everything that is hard to see or read in a look, worst first. Empty means it is fine in light and dark. */
+/** Everything that is hard to see or read in a look. Empty means it is fine in light and dark. */
 export function findProblems(look: Look): Problem[] {
+  const work = lookForProblems(look);
+  for (;;) {
+    const step = work.next();
+    if (step.done) return step.value;
+  }
+}
+
+/** The same in small steps. Looking for a better color tries many themes, which is too long for one frame. */
+export function* lookForProblems(look: Look): Generator<undefined, Problem[]> {
   const byCause = new Map<string, ContrastResult[]>();
   for (const failure of failures(look)) {
     const cause = causeOf(failure);
     byCause.set(cause, [...byCause.get(cause) ?? [], failure]);
   }
-  return [...byCause].map(([path, failed]) => {
+  const problems: Problem[] = [];
+  for (const [path, failed] of byCause) {
+    yield;
     const worst = failed.reduce((low, each) => each.ratio / each.minimum < low.ratio / low.minimum ? each : low);
     const where = inModes(new Set(failed.map(each => each.mode)));
     const button = path === 'colors.brand' && worst.foreground === 'primary';
     const subject = button ? 'Buttons are hard to see' : path === CATEGORIES ? 'Category colors are hard to read' : path === 'colors.gray' ? 'Gray text is hard to read' : `${NAMES[path]!.replace(' color', '')} text is hard to read`;
     const other = failed.every(each => each.mode === 'light') ? ' Dark mode is fine.' : failed.every(each => each.mode === 'dark') ? ' Light mode is fine.' : '';
-    return {
+    problems.push({
       path, title: `${subject} ${where}`,
       detail: `${worst.ratio.toFixed(1)} of the ${worst.minimum.toFixed(1)} it needs.${other}`,
-      fix: fixFor(look, path),
-    };
-  });
+      fix: yield* fixFor(look, path),
+    });
+  }
+  return problems;
 }
 
-function fixFor(look: Look, path: string): Problem['fix'] {
+function* fixFor(look: Look, path: string): Generator<undefined, Problem['fix']> {
   const current = look[path];
   const passes = (next: Look) => !failures(next).some(failure => causeOf(failure) === path);
   if (path === CATEGORIES && typeof current === 'string') {
     // Each category is judged on its own, so one bad color does not change the others.
     const colors = current.split(',');
-    const fixed = colors.map((color, index) => {
+    const fixed: string[] = [];
+    for (const [index, color] of colors.entries()) {
       const own = (next: string) => {
         const pair = new RegExp(`category-${index + 1}(?!\\d)`);
         const trial = withValue(look, path, colors.with(index, next).join());
         return !failures(trial).some(failure => pair.test(`${failure.foreground} ${failure.background}`));
       };
-      return own(color) ? color : nearest(color, own) ?? color;
-    });
+      yield;
+      fixed.push(own(color) ? color : (yield* nearest(color, own)) ?? color);
+    }
     const next = withValue(look, path, fixed.join());
     return passes(next) ? {color: fixed.find((color, index) => color !== colors[index])!, look: next} : undefined;
   }
   if (typeof current !== 'string' || !MAIN_COLORS.some(color => color.path === path)) return undefined;
-  const color = nearest(current, shade => passes(withValue(look, path, shade)));
+  const color = yield* nearest(current, shade => passes(withValue(look, path, shade)));
   return color ? {color, look: withValue(look, path, color)} : undefined;
 }

@@ -2,7 +2,7 @@ import registry from '@revido/kit/registry.json';
 
 /** Names a person would use where the component's own name is not one, and parts that are not components themselves. */
 const NAMES: Record<string, string> = {
-  'app-frame': 'App shell', 'app-frame-content': 'Page', 'stage-page': 'Page', 'conversation-row': 'Conversation', 'thread-header': 'Conversation header',
+  'app-frame': 'App shell', 'app-frame-content': 'Page', 'stage-page': 'Page', 'conversation-row': 'Conversation', conversation: 'Open conversation', 'thread-header': 'Conversation header',
   'composer-surface': 'Reply box', 'chat-composer-shell': 'Reply box', 'editor-composer': 'Reply box', 'count-chip': 'Counter', 'sidebar-item': 'Menu item', 'chat-thread': 'Messages', 'chat-thread-frame': 'Messages',
   'chat-day-separator': 'Day', 'list-view': 'List', 'data-table': 'Table', 'input-group': 'Field', input: 'Field', textarea: 'Field', 'search-field': 'Search field', 'select-trigger': 'Select',
   combobox: 'Field', 'multi-combobox': 'Field', 'date-control': 'Date field', 'time-field-control': 'Time field', 'sidebar-panel': 'Sidebar', 'sheet-panel': 'Side panel', sheet: 'Side panel', peek: 'Side panel', popover: 'Popover', 'menu-popover': 'Menu', 'table-row': 'Table row', 'table-head': 'Table heading', tab: 'Tab', kbd: 'Key',

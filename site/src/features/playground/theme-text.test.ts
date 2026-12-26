@@ -17,7 +17,7 @@ describe('taking a theme out', () => {
   it('comes back in as the same look, in every form', () => {
     for (const look of LOOKS) {
       const link = `https://kit.revido.co/playground${serializePlayground({...DEFAULT_STATE, look, name: 'Spoke'})}`;
-      for (const text of [themeCode(look, 'Spoke'), codeText(look, 'Spoke'), jsonText(look, 'Spoke'), link, agentText(look, 'Spoke', link)]) expect(lookOf(text), text).toEqual(look);
+      for (const text of [themeCode(look, 'Spoke'), codeText(look, 'Spoke'), jsonText(look, 'Spoke'), cssText(look, 'Spoke', link), link, agentText(look, 'Spoke', link)]) expect(lookOf(text), text).toEqual(look);
     }
   });
 
@@ -27,7 +27,7 @@ describe('taking a theme out', () => {
 
   it('is a stylesheet for the whole app, and names the font an app has to add', () => {
     const look = {'colors.brand': '#0F766E', 'font.sans': 'geist'};
-    expect(cssText(look, 'Spoke')).toMatch(/^\/\* GENERATED[\s\S]*:root, \.light \{[\s\S]*Geist Variable[\s\S]*\.dark \{/);
+    expect(cssText(look, 'Spoke', 'x')).toMatch(/^\/\* Change it: x \*\/\n\/\* Add its font, Geist: install @fontsource-variable\/geist[\s\S]*:root, \.light \{[\s\S]*Geist Variable[\s\S]*\.dark \{/);
     expect(agentText(look, 'Spoke', 'x')).toContain('install @fontsource-variable/geist');
     expect(codeText(look, 'Spoke')).toContain('import "@fontsource-variable/geist"');
     expect(agentText({}, '', 'x')).not.toContain('font');
@@ -39,6 +39,12 @@ describe('taking a theme out', () => {
 });
 
 describe('pasting a theme', () => {
+  it('says when it is only a color, and names what a link holds that is no use', () => {
+    expect(importTheme('#0f766e')).toMatchObject({colorOnly: true});
+    expect(importTheme(':root { --primary: #0f766e }')).not.toHaveProperty('colorOnly');
+    expect(importTheme('https://kit.revido.co/playground?show=inbox&radius.button=8&radius.card=soft')).toEqual({look: {'radius.button': 8}, skipped: ['radius.card=soft']});
+  });
+
   it('reads one color, however it is written', () => {
     for (const color of ['#0f766e', '0F766E', 'rgb(15, 118, 110)', 'rgb(15 118 110 / 50%)', 'hsl(175 77% 26%)', '175 77% 26%']) expect(readColor(color)?.slice(0, 3), color).toBe('#0F');
     expect(readColor('#fff')).toBe('#FFFFFF');

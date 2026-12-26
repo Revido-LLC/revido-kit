@@ -1,5 +1,5 @@
 import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
-import {CATEGORIES, MAIN_COLORS, PILL, VALUE_GROUPS, isChoice, themeFromLook, valueOf, withValue, type Look, type ThemeValue} from './model';
+import {CATEGORIES, MAIN_COLORS, PILL, VALUES, isChoice, themeFromLook, valueOf, withValue, type Look} from './model';
 import {isPart, partName} from './parts';
 import type {PartInfo, PartRef} from './stage-protocol';
 
@@ -11,15 +11,14 @@ import type {PartInfo, PartRef} from './stage-protocol';
 /** What a value does to an element. */
 export type Role = 'fill' | 'text' | 'line' | 'depth' | 'corners' | 'height' | 'case' | 'space';
 
-const VALUES: readonly ThemeValue[] = VALUE_GROUPS.flatMap(group => group.values);
 // A font reaches every text; it is a choice for the whole theme, not for a part.
-const PATHS = [...MAIN_COLORS.map(color => color.path), CATEGORIES, ...VALUES.map(value => value.path).filter(path => path !== 'font.sans')];
+const PATHS = [...MAIN_COLORS.map(color => color.path), CATEGORIES, ...[...VALUES.keys()].filter(path => path !== 'font.sans')];
 const VIVID = ['#C026D3', '#65A30D'] as const;
 
 /** The look with one value clearly different, once for each option when there are several. */
 function variations(look: Look, path: string, mode: Mode): Look[] {
   if (path === CATEGORIES) return [withValue(look, path, Array(8).fill(look[path] === undefined ? VIVID[0] : VIVID[1]).join())];
-  const value = VALUES.find(each => each.path === path);
+  const value = VALUES.get(path);
   if (!value) return [withValue(look, path, look[path] === VIVID[0] ? VIVID[1] : VIVID[0])];
   const now = valueOf(look, path, value.perMode ? mode : 'both');
   if (isChoice(value)) return value.options.filter(option => option !== now).map(option => withValue(look, path, option));
@@ -132,9 +131,10 @@ export class Tracer {
     if (pageChanged) this.reached.clear();
     cancelIdleCallback(this.waiting);
     const todo = [...PATHS];
+    // One value at least each time: a fast screen or a busy computer may never have a long moment free.
     const work = (deadline: IdleDeadline) => {
-      while (todo.length > 0 && deadline.timeRemaining() > 8) this.measure(todo.shift()!);
-      if (todo.length > 0) this.waiting = requestIdleCallback(work);
+      do this.measure(todo.shift()!); while (todo.length > 0 && deadline.timeRemaining() > 8);
+      if (todo.length > 0) this.waiting = requestIdleCallback(work, {timeout: 200});
       else {
         this.list = this.before = null;
         done();
@@ -165,7 +165,7 @@ export class Tracer {
       const values = this.valuesOf(at);
       this.near = null;
       // What else a value changes and what the part sits in follow once the rest of the page is known.
-      if (values.length > 0) return {element: at, info: {...refOf(at), values: values.map(value => ({...value, also: complete ? this.sharedBy(value.path, at).names : []})), inside: complete ? this.around(at) : []}};
+      if (values.length > 0) return {element: at, info: {...refOf(at), values: values.map(value => ({...value, also: complete ? this.sharedBy(value.path, at).names : []})), inside: complete ? this.around(at) : [], holds: complete ? this.within(at) : []}};
     }
     return null;
   }
@@ -199,16 +199,28 @@ export class Tracer {
     const found: PartRef[] = [];
     for (let outer = nearestPart(part.parentElement); outer && found.length < 3; outer = nearestPart(outer.parentElement)) {
       const ref = refOf(outer);
-      if (found.at(-1)?.name !== ref.name && ref.name !== partName(part) && this.valuesOf(outer).length > 0) found.push(ref);
+      if (!found.some(each => each.name === ref.name) && ref.name !== partName(part) && this.valuesOf(outer).length > 0) found.push(ref);
     }
     return found;
+  }
+
+  private within(part: Element): PartRef[] {
+    const found = new Map<string, PartRef>();
+    for (const inner of part.querySelectorAll('[data-slot]')) {
+      if (found.size === 12) break;
+      if (!isPart(inner) || !isSeen(inner) || found.has(partName(inner)) || partName(inner) === partName(part)) continue;
+      if (this.valuesOf(inner).length > 0) found.set(partName(inner), refOf(inner));
+    }
+    return [...found.values()];
   }
 
   private valuesOf(part: Element): Omit<PartInfo['values'][number], 'also'>[] {
     const own = ownElements(part);
     const found = PATHS.flatMap(path => {
+      // A part that only gets taller or shorter makes room for a value of something else.
+      const real = (role: Role) => path === 'density' || role !== 'height';
       const reach = this.reach(path);
-      const roles = new Set(own.flatMap(element => [...reach.get(element) ?? []]));
+      const roles = new Set(own.flatMap(element => [...reach.get(element) ?? []].filter(real)));
       return roles.size > 0 ? [{path, roles: [...roles], inside: ![part, ...own.filter(isIndicator)].some(element => reach.has(element))}] : [];
     });
     // Every text follows the grays and every size follows the density, so on their own those say nothing about a part.
@@ -251,7 +263,8 @@ export class Tracer {
             if (old[index]) root.style.setProperty(name, old[index]);
             else root.style.removeProperty(name);
           });
-          if (attribute === null) root.removeAttribute('style');
+          // Reading it first writes it out; without that Chrome leaves an empty one behind.
+          if (attribute === null && root.getAttribute('style') !== null) root.removeAttribute('style');
         };
       });
       const differs: {target: Target; index: number; at: number; role: Role; after: string}[] = [];

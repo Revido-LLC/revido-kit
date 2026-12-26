@@ -21,7 +21,7 @@ export function UseThemeDialog({isOpen, onOpenChange, look, name, link}: {isOpen
   const [form, setForm] = useState<Form>('agent');
   const text = useMemo(() => {
     if (!isOpen) return '';
-    return {agent: () => agentText(look, name, link()), code: () => codeText(look, name), css: () => cssText(look, name), json: () => jsonText(look, name)}[form]();
+    return {agent: () => agentText(look, name, link()), code: () => codeText(look, name), css: () => cssText(look, name, link()), json: () => jsonText(look, name)}[form]();
   }, [isOpen, form, look, name, link]);
   return <Dialog isOpen={isOpen} onOpenChange={onOpenChange} size="lg">
     <DialogHeader className="flex-row items-center justify-between"><DialogTitle>Use this theme</DialogTitle><DialogClose variant="ghost" size="icon-sm" aria-label="Close"><Icon as={X} /></DialogClose></DialogHeader>
@@ -39,7 +39,7 @@ export function UseThemeDialog({isOpen, onOpenChange, look, name, link}: {isOpen
 /** Also gives the empty field its height: it is as tall as its text. */
 const EXAMPLE = '#0F766E\n\nor\n\n:root {\n  --primary: #0F766E;\n  --radius: 0.5rem;\n}';
 
-export function PasteDialog({isOpen, onOpenChange, onTheme}: {isOpen: boolean; onOpenChange: (open: boolean) => void; onTheme: (look: Look, name: string | undefined) => void}) {
+export function PasteDialog({isOpen, onOpenChange, onTheme}: {isOpen: boolean; onOpenChange: (open: boolean) => void; onTheme: (theme: Extract<ReturnType<typeof importTheme>, {look: Look}>) => void}) {
   const [text, setText] = useState('');
   const read = useMemo(() => importTheme(text), [text]);
   const usable = 'look' in read;
@@ -56,9 +56,9 @@ export function PasteDialog({isOpen, onOpenChange, onTheme}: {isOpen: boolean; o
     <DialogBody>
       <div className="flex flex-col gap-2">
         <Textarea aria-label="Theme" autoFocus value={text} onChange={event => setText(event.target.value)} placeholder={EXAMPLE} spellCheck="false" aria-invalid={wrong || undefined} aria-describedby="paste-note" />
-        <p id="paste-note" role="status" className={wrong ? 'text-xs text-destructive' : 'text-xs text-foreground-tertiary'}>{usable ? read.skipped.length > 0 ? `Not in a Kit theme, so left out: ${read.skipped.join(', ')}.` : 'This works.' : read.problem}</p>
+        <p id="paste-note" role="status" className={wrong ? 'text-xs text-destructive' : 'text-xs text-foreground-tertiary'}>{usable ? read.skipped.length > 0 ? `Not in a Kit theme, so left out: ${read.skipped.join(', ')}.` : read.colorOnly ? 'This becomes the brand color. The rest of your theme stays.' : 'This replaces your theme. Undo brings it back.' : read.problem}</p>
       </div>
     </DialogBody>
-    <DialogFooter><DialogClose>Cancel</DialogClose><Button disabled={!usable} onPress={() => { if (usable) { onTheme(read.look, read.name); close(false); } }}>Use this</Button></DialogFooter>
+    <DialogFooter><DialogClose>Cancel</DialogClose><Button disabled={!usable} onPress={() => { if (usable) { onTheme(read); close(false); } }}>Use this</Button></DialogFooter>
   </Dialog>;
 }

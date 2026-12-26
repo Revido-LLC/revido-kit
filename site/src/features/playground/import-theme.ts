@@ -1,16 +1,15 @@
-import {readValue, parsePlayground, withValue, CATEGORIES, PILL, type Look} from './model';
+import {readValue, parsePlayground, withValue, CATEGORIES, HEX, PILL, type Look} from './model';
 import {fontFromStack} from './fonts';
 import {oklchToHex} from './readability';
 
-export type Imported = {look: Look; name?: string; /** What was in the text but has no place in a Kit theme. */ skipped: string[]} | {problem: string};
+export type Imported = {look: Look; name?: string; /** What was in the text but has no place in a Kit theme. */ skipped: string[]; /** Only a color: the rest of the theme stays as it is. */ colorOnly?: boolean} | {problem: string};
 
 const NOTHING = 'No theme found in this text. Paste a color, a playground link, createTheme() code, theme JSON, or CSS variables.';
-const SIX = /^#?([0-9a-f]{6})$/i;
 
 /** Reads one CSS color, or shadcn's bare `222 47% 11%`, as a hex. */
 export function readColor(text: string): string | undefined {
   const raw = text.trim().toLowerCase();
-  const six = SIX.exec(raw);
+  const six = HEX.exec(raw);
   if (six) return `#${six[1]!.toUpperCase()}`;
   const three = /^#([0-9a-f]{3})$/.exec(raw);
   if (three) return `#${[...three[1]!].map(digit => digit + digit).join('').toUpperCase()}`;
@@ -183,12 +182,12 @@ export function importTheme(text: string): Imported {
   const source = text.trim();
   if (!source) return {problem: ''};
   const color = source.length < 60 ? readColor(source) : undefined;
-  if (color) return {look: withValue({}, 'colors.brand', color), skipped: []};
+  if (color) return {look: withValue({}, 'colors.brand', color), skipped: [], colorOnly: true};
   // A link inside a longer text, such as the text for an agent, comes with the code; the link holds the whole theme.
   const link = /\/playground(\?[^\s"'<>]+)/.exec(source)?.[1];
   if (link) {
-    const {state} = parsePlayground(link, new Set());
-    return {look: state.look, skipped: [], ...(state.name ? {name: state.name} : {})};
+    const {state, ignored} = parsePlayground(link, new Set());
+    return {look: state.look, skipped: ignored.filter(each => !each.startsWith('show=')), ...(state.name ? {name: state.name} : {})};
   }
   const call = source.indexOf('createTheme(');
   const object = source.indexOf('{', Math.max(call, 0));

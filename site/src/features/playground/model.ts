@@ -80,7 +80,7 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
     {path: 'density', label: 'Density', options: ['compact', 'balanced', 'comfortable']},
   ]},
 ];
-const VALUES = new Map(VALUE_GROUPS.flatMap(group => group.values).map(value => [value.path, value]));
+export const VALUES: ReadonlyMap<string, ThemeValue> = new Map(VALUE_GROUPS.flatMap(group => group.values).map(value => [value.path, value]));
 export const CATEGORIES = 'colors.categories';
 /** Main colors, with the Kit default as the hex a color picker starts from. */
 export const MAIN_COLORS = [
@@ -126,7 +126,7 @@ const defaultsFor = (bare: boolean) => ({show: bare ? DEFAULT_SHOW : DEFAULT_SCR
 
 
 const MAX_CATEGORIES = 8;
-const HEX = /^#?([0-9a-f]{6})$/i;
+export const HEX = /^#?([0-9a-f]{6})$/i;
 
 const MODES = ['light', 'dark'] as const;
 
@@ -146,7 +146,8 @@ export function readValue(path: string, raw: string): string | number | undefine
   if (value) {
     if (value.pill && raw === 'pill') return PILL;
     const number = raw.trim() === '' ? NaN : Number(raw);
-    if (!Number.isFinite(number) || number < 0) return undefined;
+    // More than the slider offers is fine, but not so much that nothing of the app is left on screen.
+    if (!Number.isFinite(number) || number < 0 || (!value.pill && number > value.max * 4)) return undefined;
     return value.pill ? Math.min(number, PILL) : number;
   }
   if (!COLORS.includes(path)) return undefined;

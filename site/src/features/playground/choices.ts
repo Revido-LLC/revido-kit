@@ -49,14 +49,14 @@ export const DEPTHS = [
 
 export function depthOf(look: Look): string {
   const [card, button] = ['shadow.card', 'shadow.button'].map(path => Number(valueOf(look, path)));
-  return button! >= 0.5 && card! > 0 ? 'lifted' : card! < 0.3 && button! < 0.5 ? 'flat' : 'soft';
+  return card! >= 1.4 ? 'lifted' : card! < 0.3 && button! < 0.5 ? 'flat' : 'soft';
 }
 
 /** Applies a big choice on top of a look. A value that equals the Kit's own is left out again. */
 export const applyChoice = (look: Look, choice: {look: Look}): Look =>
   Object.entries(choice.look).reduce((next, [path, value]) => withValue(next, path, value), look);
 
-export const BRANDS = ['#4460E6', '#0F766E', '#AA4825', '#5749CC', '#BE2363', '#1C1A18'] as const;
+export const BRANDS = [['Cobalt', '#4460E6'], ['Teal', '#0F766E'], ['Rust', '#AA4825'], ['Violet', '#5749CC'], ['Raspberry', '#BE2363'], ['Black', '#1C1A18']].map(([label, color]) => ({label: label!, color: color!}));
 
 /** Only the tint counts: the Kit makes every gray step from it. The first one is the Kit's own. */
 export const GRAYS = [

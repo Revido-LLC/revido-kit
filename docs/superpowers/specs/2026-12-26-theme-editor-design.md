@@ -56,7 +56,8 @@ How a click finds its values:
 | `parts.ts` | Names of parts |
 | `stage.tsx`, `stage-protocol.ts` | The page inside the frame, and its messages |
 | `stage-frames.tsx` | Frames, scale, divider |
-| `editor.tsx`, `theme-panel.tsx`, `part-panel.tsx`, `value-controls.tsx`, `use-theme-dialog.tsx`, … | The editor itself |
+| `hover.ts` | No hover styles while parts can be chosen |
+| `editor.tsx`, `panels.tsx`, `value-controls.tsx`, `theme-dialogs.tsx`, `screen-picker.tsx`, … | The editor itself |
 | `specimen.tsx`, `playground.tsx` | `bare` and `screen` views, unchanged for scripts |
 
 ## Order of work

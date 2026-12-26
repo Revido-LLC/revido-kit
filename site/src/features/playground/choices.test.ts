@@ -6,7 +6,7 @@ import {readValue, themeFromLook, type Look} from './model';
 describe('big choices', () => {
   it('only use values and colors the address can hold', () => {
     for (const {look} of [...STARTING_POINTS, ...CORNERS, ...DEPTHS]) for (const [path, value] of Object.entries(look)) expect(String(readValue(path, String(value))), path).toBe(String(value));
-    for (const color of [...BRANDS, ...GRAYS.map(gray => gray.color)]) expect(readValue('colors.brand', color)).toBe(color);
+    for (const color of [...BRANDS, ...GRAYS].map(each => each.color)) expect(readValue('colors.brand', color)).toBe(color);
   });
 
   it('light up after they are chosen, on any look', () => {
@@ -20,6 +20,7 @@ describe('big choices', () => {
     expect(applyChoice({}, CORNERS[3])).toEqual({});
     expect(applyChoice({}, DEPTHS[1])).toEqual({});
     expect([cornersOf({}), depthOf({}), startingPointOf({})]).toEqual(['pill', 'soft', 'kit']);
+    expect(depthOf(STARTING_POINTS.find(point => point.id === 'sheet')!.look)).toBe('soft');
     expect(themeFromLook(applyChoice({}, CORNERS[3]))).toEqual(createTheme({name: 'playground'}));
   });
 

@@ -1,9 +1,10 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import type {StageMessage, StageView} from './stage-protocol';
+import {undoOrRedo, type StageMessage, type StageView} from './stage-protocol';
 import {Tracer, elementAt, isSeen, placeOf} from './trace';
 import {partName} from './parts';
+import {stopHover} from './hover';
 import styles from './stage.module.css';
 
 interface Box {left: number; top: number; width: number; height: number; corners: string}
@@ -90,13 +91,15 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
     };
   }, [editing, tell]);
 
+  useEffect(() => editing ? stopHover() : undefined, [editing, content]);
+
   useEffect(() => {
     const keys = (event: KeyboardEvent) => {
-      const command = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z';
+      const command = undoOrRedo(event);
       const typing = event.target instanceof Element && event.target.matches('input,textarea,[contenteditable=true]');
       if (command && (editing || !typing)) {
         event.preventDefault();
-        tell({kit: 'key', key: event.shiftKey ? 'redo' : 'undo'});
+        tell({kit: 'key', key: command});
       } else if (event.key === 'Escape' && editing) tell({kit: 'key', key: 'escape'});
     };
     window.addEventListener('keydown', keys, true);

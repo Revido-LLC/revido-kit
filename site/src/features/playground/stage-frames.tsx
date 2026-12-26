@@ -3,7 +3,7 @@
 import {useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
 import {Icon} from '@revido/kit';
 import {ChevronsLeftRight} from 'lucide-react';
-import {type EditorMessage, type StageMessage, type StageView} from './stage-protocol';
+import {type EditorMessage, type ScrollMessage, type StageMessage, type StageView} from './stage-protocol';
 import styles from './editor.module.css';
 
 /** An app needs about this much room to look like it does on a computer; a smaller stage shows it smaller. */
@@ -14,7 +14,9 @@ export const PHONE_STAGE = 640;
 
 export interface Side {id: string; label: string; view: StageView}
 
-function Frame({side, title, size, clip, onMessage}: {side: Side; title: string; size: {width: number; height: number; scale: number}; clip?: string; onMessage: (side: string, message: StageMessage) => void}) {
+interface Scrolled {/** The content these places are in. */ key: string | null; places: Map<string | null, ScrollMessage>}
+
+function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** How far each place on the page has scrolled, for a side that comes later. */ scrolled: Scrolled; title: string; size: {width: number; height: number; scale: number}; clip?: string; onMessage: (side: string, message: StageMessage) => void}) {
   const frame = useRef<HTMLIFrameElement>(null);
   const {view, id} = side;
   const latest = useRef(view);
@@ -31,12 +33,24 @@ function Frame({side, title, size, clip, onMessage}: {side: Side; title: string;
       if (origin !== window.location.origin || source !== frame.current?.contentWindow || typeof data?.kit !== 'string') return;
       // It may have loaded before this listener was there, or load again later.
       if (data.kit === 'loaded') send();
+      if (data.kit === 'settled' && data.key !== null) {
+        // Other content starts at its top; a side that only now shows the same content goes to where the other one is.
+        if (data.key !== scrolled.key) {
+          scrolled.key = data.key;
+          scrolled.places.clear();
+        } else for (const message of scrolled.places.values()) frame.current.contentWindow?.postMessage(message, window.location.origin);
+      }
+      if (data.kit === 'scroll') {
+        scrolled.places.set(data.place, data);
+        for (const other of frame.current.closest('[data-device]')!.querySelectorAll('iframe')) if (other !== frame.current) other.contentWindow?.postMessage(data, window.location.origin);
+        return;
+      }
       onMessage(id, data);
     };
     window.addEventListener('message', receive);
     send();
     return () => window.removeEventListener('message', receive);
-  }, [id, onMessage, send]);
+  }, [id, onMessage, scrolled, send]);
   return <iframe ref={frame} title={title} src="/playground/stage" data-side={id} className={styles.frame} style={{width: size.width, height: size.height, transform: `scale(${size.scale})`, clipPath: clip}} />;
 }
 
@@ -45,6 +59,7 @@ export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: re
   const area = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState({width: 0, height: 0});
   const [divider, setDivider] = useState(50);
+  const [scrolled] = useState((): Scrolled => ({key: null, places: new Map()}));
   useLayoutEffect(() => {
     const element = area.current!;
     const measure = () => {
@@ -77,9 +92,9 @@ export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: re
   };
 
   return <div ref={area} className={styles.stage}>
-    {room.width > 0 && <div className={styles.device} data-narrow={narrow || undefined} style={shown}>
+    {room.width > 0 && <div data-device className={styles.device} data-narrow={narrow || undefined} style={shown}>
       {/* The right side comes first and stays the same frame when the left one comes and goes. */}
-      {[...sides].reverse().map((side, index) => <Frame key={index === 0 ? 'main' : 'other'} side={side} title={split ? `${app}, ${side.label.toLowerCase()}` : app} size={size} onMessage={onMessage} clip={index === 1 ? `inset(0 ${100 - divider}% 0 0)` : undefined} />)}
+      {[...sides].reverse().map((side, index) => <Frame key={index === 0 ? 'main' : 'other'} side={side} title={split ? `${app}, ${side.label.toLowerCase()}` : app} size={size} scrolled={scrolled} onMessage={onMessage} clip={index === 1 ? `inset(0 ${100 - divider}% 0 0)` : undefined} />)}
       {split && <>
         <span className={styles.sideName} style={{insetInlineEnd: `calc(${100 - divider}% + 10px)`}}>{sides[0]!.label}</span>
         <span className={styles.sideName} style={{insetInlineStart: `calc(${divider}% + 10px)`}}>{sides[1]!.label}</span>

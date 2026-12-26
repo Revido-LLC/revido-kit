@@ -22,6 +22,8 @@ export interface PartInfo extends PartRef {
   values: readonly {path: string; roles: readonly Role[]; /** Only something small in it changes, such as a dot. */ inside: boolean; also: readonly string[]}[];
   /** What it sits in, nearest first. */
   inside: readonly PartRef[];
+  /** Other parts in it, one of each kind: the way to them without a mouse. */
+  holds: readonly PartRef[];
 }
 
 export type StageMessage =
@@ -29,8 +31,18 @@ export type StageMessage =
   | {kit: 'settled'; key: string | null}
   /** `chosen` is a person's click. `known` is the page looking again after it changed, without anyone asking. */
   | {kit: 'chosen' | 'known'; part: PartInfo | null}
-  | {kit: 'key'; key: 'undo' | 'redo' | 'escape'};
-export type EditorMessage = {kit: 'view'; view: StageView};
+  | {kit: 'key'; key: 'undo' | 'redo' | 'escape'}
+  | ScrollMessage;
+/** Two sides of a divider show the same place. `place` is what scrolled; null is the page itself. */
+export interface ScrollMessage {kit: 'scroll'; place: string | null; left: number; top: number}
+export type EditorMessage = {kit: 'view'; view: StageView} | ScrollMessage;
+
+/** What the usual keys for it ask for, in the editor and in its frames. */
+export function undoOrRedo(event: KeyboardEvent): 'undo' | 'redo' | undefined {
+  if (!event.metaKey && !event.ctrlKey) return undefined;
+  const key = event.key.toLowerCase();
+  return key === 'z' ? event.shiftKey ? 'redo' : 'undo' : key === 'y' && event.ctrlKey ? 'redo' : undefined;
+}
 
 /** Which content is on screen, so "ready" is never about the one before it. */
 export const contentKey = (view: Pick<StageView, 'show' | 'examples'>) => `${view.show.join()}:${view.examples}`;

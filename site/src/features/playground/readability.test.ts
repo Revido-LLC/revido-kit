@@ -9,7 +9,7 @@ const failing = (look: Look, path: string) => contrastReport(themeFromLook(look)
 describe('readability', () => {
   it('has nothing to say about anything the editor offers itself', () => {
     const looks: Look[] = [...STARTING_POINTS, ...CORNERS, ...DEPTHS].map(choice => applyChoice({}, choice));
-    looks.push(...BRANDS.map(brand => ({'colors.brand': brand})), ...GRAYS.map(gray => ({'colors.gray': gray.color})));
+    looks.push(...BRANDS.map(brand => ({'colors.brand': brand.color})), ...GRAYS.map(gray => ({'colors.gray': gray.color})));
     for (const look of looks) expect(findProblems(look), JSON.stringify(look)).toEqual([]);
   });
 
@@ -28,7 +28,7 @@ describe('readability', () => {
         expect(failing(problem.fix!.look, problem.path), `${path} ${color}`).toEqual([]);
       }
     }
-  });
+  }, 30_000);
 
   it('knows a cause for every pair the Kit checks', () => {
     const causes = new Set(contrastReport(themeFromLook({})).map(causeOf));

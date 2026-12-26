@@ -1,7 +1,7 @@
-import {CATEGORIES, MAIN_COLORS, PILL, VALUE_GROUPS, isChoice, valueOf, type Look, type Scope, type ThemeValue} from './model';
+import {CATEGORIES, MAIN_COLORS, PILL, VALUES, isChoice, valueOf, type Look, type Scope, type ThemeValue} from './model';
 import {FONTS} from './fonts';
 
-export const valueByPath = (path: string): ThemeValue | undefined => VALUE_GROUPS.flatMap(group => group.values).find(value => value.path === path);
+export const valueByPath = (path: string): ThemeValue | undefined => VALUES.get(path);
 
 /** Names that make sense on their own, outside the group a value is listed in. */
 const FULL: Record<string, string> = {

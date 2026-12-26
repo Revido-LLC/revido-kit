@@ -42,9 +42,10 @@ export function codeText(look: Look, name: string): string {
   return ["import { createTheme } from \"@revido/kit/tokens\";", ...(pack ? [`import "${pack}"; // where the app starts`] : []), '', `export const theme = ${themeCode(look, name)}`].join('\n');
 }
 
-/** The stylesheet an app imports after `@revido/kit/css`. */
-export function cssText(look: Look, name: string): string {
-  return renderTokensCss([themeFromLook(look, themeId(name))], clampToSrgb);
+/** The stylesheet an app imports after `@revido/kit/css`. The link in it opens the theme here again, exactly. */
+export function cssText(look: Look, name: string, link: string): string {
+  const font = fontStep(look);
+  return [`/* Change it: ${link} */`, ...(font ? [`/* ${font} */`] : []), renderTokensCss([themeFromLook(look, themeId(name))], clampToSrgb)].join('\n');
 }
 
 /** The theme as data, for app settings: `createTheme()` takes it as it is. */

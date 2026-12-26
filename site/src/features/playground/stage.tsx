@@ -10,6 +10,7 @@ import {themeFromLook} from './model';
 import {loadPieces, screenOf, type Loaded} from './specimen';
 import {contentKey, type EditorMessage, type StageMessage, type StageView} from './stage-protocol';
 import {StageMarks} from './stage-marks';
+import {elementAt, placeOf} from './trace';
 
 const tell = (message: StageMessage) => window.parent.postMessage(message, window.location.origin);
 
@@ -33,6 +34,32 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
     window.addEventListener('message', receive);
     tell({kit: 'loaded'});
     return () => window.removeEventListener('message', receive);
+  }, []);
+
+  // Two sides of a divider scroll together. A scroll that came from the other side is not sent back.
+  useEffect(() => {
+    const page = () => document.scrollingElement!;
+    const placed = new Map<Element, string>();
+    const at = (element: Element) => `${Math.round(element.scrollLeft)} ${Math.round(element.scrollTop)}`;
+    const send = ({target}: Event) => {
+      const element = target instanceof Element ? target : page();
+      if (placed.get(element) === at(element)) return;
+      placed.delete(element);
+      tell({kit: 'scroll', place: element === page() ? null : placeOf(element), left: element.scrollLeft, top: element.scrollTop});
+    };
+    const receive = ({data, origin, source}: MessageEvent<EditorMessage>) => {
+      if (origin !== window.location.origin || source !== window.parent || data?.kit !== 'scroll') return;
+      const element = data.place === null ? page() : elementAt(data.place);
+      if (!element) return;
+      element.scrollTo({left: data.left, top: data.top, behavior: 'instant'});
+      placed.set(element, at(element));
+    };
+    window.addEventListener('scroll', send, {capture: true, passive: true});
+    window.addEventListener('message', receive);
+    return () => {
+      window.removeEventListener('scroll', send, true);
+      window.removeEventListener('message', receive);
+    };
   }, []);
 
   const key = view && contentKey(view);

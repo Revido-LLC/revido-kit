@@ -5,7 +5,7 @@ import {workflowExamples} from '../examples/workflow-examples';
 import {STARTING_POINTS} from './choices';
 import {themeCode} from './export-theme';
 import {FONTS} from './fonts';
-import {CATEGORIES, DEFAULT_SHOW, DEFAULT_STATE, MAIN_COLORS, VALUE_GROUPS, cleanName, differs, isChanged, isChoice, parsePlayground, serializePlayground, themeFromLook, valueOf, withValue, type Look, type PlaygroundState} from './model';
+import {CATEGORIES, DEFAULT_SHOW, DEFAULT_STATE, MAIN_COLORS, VALUE_GROUPS, cleanName, differs, isChanged, isChoice, parsePlayground, serializePlayground, themeFromLook, valueOf, withValue, type Look, type PlaygroundState, readValue} from './model';
 
 const known = new Set<string>([...registry.components.map(entry => entry.slug), ...workflowExamples.map(entry => entry.slug)]);
 const read = (search: string) => parsePlayground(search, known);
@@ -210,5 +210,11 @@ describe('playground theme', () => {
   font: { labels: "sentence" },
   density: "compact",
 });`);
+  });
+
+  it('does not take a number that would leave nothing to look at', () => {
+    for (const [path, raw] of [['frame.inset', '99999'], ['radius.card', '1e300'], ['shadow.card', '50']] as const) expect(readValue(path, raw), path).toBeUndefined();
+    expect(readValue('radius.button', '9999')).toBe(9999);
+    expect(readValue('radius.card', '40')).toBe(40);
   });
 });

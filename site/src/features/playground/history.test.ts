@@ -21,6 +21,9 @@ describe('undo and redo', () => {
     for (let value = 1; value <= 20; value++) history = change(history, corner(value), `Cards ${value}`, 'card', value * 50);
     expect(history.past).toHaveLength(1);
     expect(undo(history).now.look).toEqual({});
+    // Holding still for a while does not end a drag; letting go does.
+    expect(change(history, corner(3), 'Cards 3', 'card', 5000, 40).past).toHaveLength(1);
+    expect(change(history, corner(3), 'Cards 3', 'card', 5000, 4990).past).toHaveLength(2);
     // The same slider again, later, is a new step.
     expect(change(history, corner(3), 'Cards 3', 'card', 5000).past).toHaveLength(2);
     // Another value at the same moment is too.

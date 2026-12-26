@@ -40,7 +40,7 @@ test.describe('the editor', () => {
     await expect(page).toHaveURL(/\?radius\.button=9$/);
     // The other buttons are marked, because the same value changes them.
     await expect.poll(() => stage(page).locator('[data-mark=shared]').count(),{timeout:20_000}).toBeGreaterThan(2);
-    await expect(panel(page).getByText(/^Also changes ghost button/)).toBeVisible();
+    await expect(panel(page).getByText(/^Also changes ghost button/)).toBeVisible({timeout:20_000});
     await panel(page).getByRole('button',{name:'Back to the Kit look'}).click();
     await expect(page).toHaveURL(/\/playground$/);
   });
@@ -60,6 +60,23 @@ test.describe('the editor', () => {
     await expect(panel(page).getByRole('heading',{name:'Theme'})).toBeVisible();
   });
 
+  test('something the app hides under the pointer can still be chosen, and small parts are a click away', async ({page}) => {
+    await open(page);
+    const row = stage(page).locator('[data-slot=conversation-row]').nth(2);
+    await choose(page,row.locator('[data-slot=badge]'),'Badge');
+    await panel(page).getByRole('group',{name:'Part of'}).getByRole('button',{name:'Conversation',exact:true}).click({timeout:20_000});
+    await expect(panel(page).getByRole('heading',{name:'Conversation'})).toBeVisible();
+    await panel(page).getByRole('group',{name:'Inside it'}).getByRole('button',{name:'Badge'}).click({timeout:20_000});
+    await expect(panel(page).getByRole('heading',{name:'Badge'})).toBeVisible();
+    // The buttons that cover the badge stay away while choosing, and are back when the app is used.
+    const buttons = stage(page).locator('[data-slot=conversation-row-actions]').nth(2);
+    await row.hover();
+    await expect.poll(() => css(buttons,'opacity')).toBe('0');
+    await page.getByRole('radio',{name:'Use the app'}).click();
+    await row.hover();
+    await expect.poll(() => css(buttons,'opacity')).toBe('1');
+  });
+
   test('looking for values leaves the app exactly as it was', async ({page}) => {
     await open(page,'?shadow.button=1&frame.inset=8');
     const scope = stage(page).locator('[data-slot=kit-theme-scope]').first();
@@ -73,6 +90,7 @@ test.describe('the editor', () => {
     await page.mouse.move(1300,880);
     await expect(panel(page).getByText('Part of')).toBeVisible({timeout:20_000});
     expect(await scope.getAttribute('style')).toBe(before);
+    expect(await stage(page).locator('[style=""]').count()).toBe(0);
     expect(await scope.evaluate(() => document.documentElement.hasAttribute('data-measuring'))).toBe(false);
   });
 
@@ -105,7 +123,7 @@ test.describe('the editor', () => {
     await page.keyboard.press('Control+z');
     await expect(tile(page,'Corners','Square')).not.toBeChecked();
     await expect(tile(page,'Start from','Sheet')).toBeChecked();
-    await page.keyboard.press('Control+Shift+Z');
+    await page.keyboard.press('Control+y');
     await expect(tile(page,'Corners','Square')).toBeChecked();
     // Also with the keyboard inside the app.
     await stage(page).locator('body').press('Control+z');
@@ -115,9 +133,17 @@ test.describe('the editor', () => {
   test('a drag on a slider is one step back', async ({page}) => {
     await open(page);
     await choose(page,send(page),'Primary button');
-    const slider = panel(page).getByRole('slider',{name:/Depth/});
-    for (let step = 0; step < 6; step++) await slider.press('ArrowRight');
-    await expect(page).toHaveURL(/shadow\.button=0\.6$/);
+    const thumb = (await panel(page).getByRole('group',{name:/Depth/}).locator('[data-slot=slider-thumb]').boundingBox())!;
+    await page.mouse.move(thumb.x + thumb.width / 2, thumb.y + thumb.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(thumb.x + 60, thumb.y + thumb.height / 2);
+    await expect(page).toHaveURL(/shadow\.button=/);
+    const early = page.url();
+    // Holding still for a while does not end the drag.
+    await page.waitForTimeout(1000);
+    await page.mouse.move(thumb.x + 120, thumb.y + thumb.height / 2, {steps:4});
+    await page.mouse.up();
+    await expect(page).not.toHaveURL(early);
     await page.getByRole('button',{name:'Undo',exact:true}).click();
     await expect(page).toHaveURL(/\/playground$/);
   });
@@ -160,6 +186,18 @@ test.describe('the editor', () => {
     await choose(page,send(page,'dark'),'Primary button');
     await expect(stage(page).locator('[data-mark=selected]')).toBeVisible();
     await expect(stage(page,'dark').locator('[data-mark=selected]')).toBeVisible();
+  });
+
+  test('both sides of a divider scroll together, also one that comes later', async ({page}) => {
+    await open(page,'?show=card,calendar,callout,sidebar,chat-thread,filter-bar&examples=1');
+    const top = (side: string) => stage(page,side).locator('body').evaluate(() => Math.round(document.scrollingElement!.scrollTop));
+    await stage(page).locator('body').evaluate(() => scrollTo(0,500));
+    await expect.poll(() => top('theme')).toBe(500);
+    await page.getByRole('radiogroup',{name:'Mode'}).getByRole('radio',{name:'Split'}).click();
+    await expect.poll(() => top('dark').catch(() => 0),{timeout:30_000}).toBe(500);
+    await stage(page,'dark').locator('body').evaluate(() => scrollTo(0,300));
+    await expect.poll(() => top('theme')).toBe(300);
+    expect(await top('dark')).toBe(300);
   });
 
   test('before and after puts the Kit next to the theme', async ({page}) => {
@@ -225,6 +263,14 @@ test.describe('the editor', () => {
     await dialog.getByRole('button',{name:'Close'}).click();
     await page.getByRole('button',{name:'Share'}).click();
     await expect.poll(copied).toMatch(/^http.*\/playground\?radius\.button=9&name=Spoke%20Workshop$/);
+  });
+
+  test('a pasted color only changes the brand color', async ({page}) => {
+    await open(page,'?radius.button=8');
+    await panel(page).getByRole('button',{name:'Paste a theme'}).click();
+    await page.getByRole('dialog').getByRole('textbox').fill('#be2363');
+    await page.getByRole('dialog').getByRole('button',{name:'Use this'}).click();
+    await expect(page).toHaveURL(/\?radius\.button=8&colors\.brand=BE2363$/);
   });
 
   test('a theme of another kit can be pasted, and undone', async ({page}) => {

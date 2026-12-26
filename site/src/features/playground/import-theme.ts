@@ -1,6 +1,7 @@
 import {readValue, parsePlayground, withValue, CATEGORIES, HEX, PILL, type Look} from './model';
 import {fontFromStack} from './fonts';
 import {oklchToHex} from './readability';
+import {themeId} from './export-theme';
 
 export type Imported = {look: Look; name?: string; /** What was in the text but has no place in a Kit theme. */ skipped: string[]; /** Only a color: the rest of the theme stays as it is. */ colorOnly?: boolean; /** The text says more than the link in it, and only the link was read. */ linkOnly?: boolean} | {problem: string};
 
@@ -191,7 +192,8 @@ export function importTheme(text: string): Imported {
     const name = state.name ? {name: state.name} : {};
     const code = call >= 0 ? readObject(source.slice(source.indexOf('{', call))) : undefined;
     const read = code && fromObject(code);
-    if (read && 'look' in read) return {...read, ...name};
+    // Code has the name as an id. The link has it as it was typed, unless someone changed the one in the code.
+    if (read && 'look' in read) return state.name && themeId(state.name) === read.name ? {...read, ...name} : read;
     return {look: state.look, skipped: ignored.filter(each => !each.startsWith('show=')), ...name, ...(/--[\w-]+\s*:/.test(source) ? {linkOnly: true} : {})};
   }
   const object = source.indexOf('{', Math.max(call, 0));

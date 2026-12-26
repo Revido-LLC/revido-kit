@@ -51,14 +51,13 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
     const lookChanged = known.current.look !== look;
     if (pageChanged || lookChanged) trace.reset(look, mode, leads && !pageChanged);
     known.current = {page, look};
-    // The other side of a divider only shows what is chosen; it never has to know the rest.
-    if (!leads) return;
     const again = () => {
       // Another value can matter now: the corners of the sheet only do once there is room around it.
-      if (chosen.current?.isConnected) tell({kit: 'known', part: trace.partAt(chosen.current)?.info ?? null});
+      if (leads && chosen.current?.isConnected) tell({kit: 'known', part: trace.partAt(chosen.current)?.info ?? null});
     };
     const timer = setTimeout(() => {
-      if (isChosen || document.getElementsByTagName('*').length <= LARGE) trace.finish(again);
+      // The other side of a divider only shows what is chosen; on a large page it does without the rest.
+      if ((leads && isChosen) || document.getElementsByTagName('*').length <= LARGE) trace.finish(again);
     }, lookChanged && !pageChanged ? 400 : 100);
     return () => { clearTimeout(timer); trace.stop(); };
   }, [editing, leads, isChosen, look, mode, content, tell]);

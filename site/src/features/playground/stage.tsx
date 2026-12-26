@@ -81,8 +81,11 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
     if (!drawn) return;
     tell({kit: 'settled', key: drawn});
     // Other content can start scrolled down already, where the last content was.
-    const {scrollLeft: left, scrollTop: top} = document.scrollingElement!;
-    if (left > 0 || top > 0) tell({kit: 'scroll', place: null, left, top});
+    const page = document.scrollingElement!;
+    for (const element of [page, ...document.body.querySelectorAll('*')]) {
+      const {scrollLeft: left, scrollTop: top} = element;
+      if (left !== 0 || top !== 0) tell({kit: 'scroll', place: element === page ? null : placeOf(element), left, top});
+    }
   }, [drawn]);
 
   const look = view?.look;

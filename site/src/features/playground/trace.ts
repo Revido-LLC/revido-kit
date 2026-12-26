@@ -36,19 +36,33 @@ const ROLES: readonly (readonly [Role, readonly (keyof CSSStyleDeclaration & str
   ['case', ['textTransform']],
   ['space', ['paddingTop']],
 ];
+/** What a value can do at all, so that nothing else has to be read: reading is what takes the time. */
+const CAN: readonly (readonly [RegExp, readonly Role[]])[] = [
+  [/^(colors|surface|avatar)\./, ['fill', 'text', 'line', 'depth']],
+  [/^radius\./, ['corners']],
+  [/^shadow\./, ['depth']],
+  [/^border\./, ['line', 'depth']],
+];
+const rolesFor = (path: string) => {
+  const can = CAN.find(([pattern]) => pattern.test(path))?.[1];
+  return ROLES.map(([role], at) => ({role, at})).filter(({role}) => !can || can.includes(role));
+};
 const PSEUDO = ['::before', '::after'] as const;
 
 interface Target {element: Element; styles: {style: CSSStyleDeclaration; pseudo: boolean}[]}
 /** For one theme value: what it does to each element it reaches. */
 type Reach = ReadonlyMap<Element, ReadonlySet<Role>>;
 
+/** Drawn, and not waiting unseen for a pointer such as the buttons on a row. */
+export const isSeen = (element: Element) => element.checkVisibility({opacityProperty: true, visibilityProperty: true});
+
 const scopes = () => [...document.querySelectorAll<HTMLElement>('[data-slot=kit-theme-scope],[data-slot=kit-theme-portals]')];
 
-function targets(): Target[] {
+function targets(elements: Iterable<Element>): Target[] {
   const all: Target[] = [];
-  for (const scope of scopes()) for (const element of scope.querySelectorAll('*')) {
+  for (const element of elements) {
     // An icon is one thing; its strokes follow it.
-    if (element.parentElement?.closest('svg') || (element instanceof HTMLElement && element.offsetParent === null && getComputedStyle(element).position !== 'fixed')) continue;
+    if (element.parentElement?.closest('svg') || !isSeen(element)) continue;
     const styles = [{style: getComputedStyle(element), pseudo: false}];
     for (const pseudo of PSEUDO) {
       const style = getComputedStyle(element, pseudo);
@@ -60,25 +74,52 @@ function targets(): Target[] {
 }
 
 /** An invisible line, fill or shadow is not worth a control, so those read as nothing. */
-function draw({element, styles}: Target): string[] {
-  return ROLES.map(([role, properties]) => {
-    if (role === 'height' && !isPart(element)) return '';
-    return styles.map(({style, pseudo}) => {
-      if (pseudo && (role === 'text' || role === 'height')) return '';
-      if (role === 'line') return ['Top', 'Bottom', 'InlineStart'].map(side => {
-        const width = style[`border${side}Width` as 'borderTopWidth'];
-        return width === '0px' ? '' : `${width} ${style[`border${side}Color` as 'borderTopColor']}`;
-      }).join();
-      return properties.map(property => String(style[property])).join();
-    }).join('|') + (role === 'fill' && styles.length > 1 ? styles.slice(1).map(({style}) => style.width).join() : '');
+function draw({element, styles}: Target, at: number): string {
+  const [role, properties] = ROLES[at]!;
+  if (role === 'height' && !isPart(element)) return '';
+  const read = styles.map(({style, pseudo}) => {
+    if (pseudo && (role === 'text' || role === 'height')) return '';
+    if (role === 'line') return ['Top', 'Bottom', 'InlineStart'].map(side => {
+      const width = style[`border${side}Width` as 'borderTopWidth'];
+      return width === '0px' ? '' : `${width} ${style[`border${side}Color` as 'borderTopColor']}`;
+    }).join();
+    return properties.map(property => String(style[property])).join();
+  }).join('|');
+  return role === 'fill' && styles.length > 1 ? read + styles.slice(1).map(({style}) => style.width).join() : read;
+}
+const drawAll = (target: Target) => ROLES.map((_, at) => draw(target, at));
+
+type Variables = ReturnType<typeof createKitThemeSnapshot>['variables'];
+type Change = [name: string, value: string][];
+
+/** A variable made from another one, such as a tint, keeps its old outcome further down unless it is set there again. */
+function dependents(): (change: Change) => Change {
+  const style = scopes()[0]?.style ?? [];
+  const made = [...style].flatMap(name => {
+    const value = scopes()[0]!.style.getPropertyValue(name);
+    const from = [...value.matchAll(/var\((--[\w-]+)/g)].map(match => match[1]!);
+    return from.length > 0 ? [{name, value, from}] : [];
   });
+  return change => {
+    const all = new Map(change);
+    for (let size = 0; size !== all.size;) {
+      size = all.size;
+      for (const {name, value, from} of made) if (!all.has(name) && from.some(each => all.has(each))) all.set(name, value);
+    }
+    return [...all];
+  };
 }
 
 /** Knows, for the page as it is now, what every theme value reaches. Works ahead when the browser is idle. */
 export class Tracer {
   private reached = new Map<string, Reach>();
+  /** Answers for one part only, for a click that comes before the whole page is known. */
+  private near: Map<string, Reach> | null = null;
   private waiting = 0;
   private list: Target[] | null = null;
+  private before: string[][] | null = null;
+  private base: Variables | null = null;
+  private changes = new Map<string, Change[]>();
   private look: Look = {};
   private mode: Mode = 'light';
 
@@ -86,7 +127,8 @@ export class Tracer {
   reset(look: Look, mode: Mode, pageChanged: boolean, done: () => void) {
     this.look = look;
     this.mode = mode;
-    this.list = null;
+    this.list = this.before = this.base = null;
+    this.changes.clear();
     if (pageChanged) this.reached.clear();
     cancelIdleCallback(this.waiting);
     const todo = [...PATHS];
@@ -94,7 +136,7 @@ export class Tracer {
       while (todo.length > 0 && deadline.timeRemaining() > 8) this.measure(todo.shift()!);
       if (todo.length > 0) this.waiting = requestIdleCallback(work);
       else {
-        this.list = null;
+        this.list = this.before = null;
         done();
       }
     };
@@ -104,16 +146,53 @@ export class Tracer {
   stop() { cancelIdleCallback(this.waiting); }
 
   /** What one theme value does to each element. */
-  reach(path: string): Reach { return this.reached.get(path) ?? this.measure(path); }
+  private reach(path: string): Reach { return this.reached.get(path) ?? this.near?.get(path) ?? this.measure(path); }
+
+  /** Whether every value has been tried on this page. */
+  get isComplete() { return PATHS.every(path => this.reached.has(path)); }
+
+  /** What a pointer is over. Until the page is known that is any part, because trying takes longer than a frame. */
+  partUnder(element: Element | null): Element | null {
+    return this.isComplete ? this.partAt(element)?.element ?? null : element && ownerOf(element);
+  }
 
   /** The nearest thing around an element that a person can style, with the values that do it. */
   partAt(element: Element | null): {element: Element; info: PartInfo} | null {
     for (let part = element && ownerOf(element); part; part = nearestPart(part.parentElement)) {
       const at = part;
+      const complete = this.isComplete;
+      if (!complete) this.measureNear(at);
       const values = this.valuesOf(at);
-      if (values.length > 0) return {element: at, info: {...refOf(at), values: values.map(value => ({...value, also: this.sharedBy(value.path, at).names})), inside: this.around(at)}};
+      this.near = null;
+      // What else a value changes and what the part sits in follow once the rest of the page is known.
+      if (values.length > 0) return {element: at, info: {...refOf(at), values: values.map(value => ({...value, also: complete ? this.sharedBy(value.path, at).names : []})), inside: complete ? this.around(at) : []}};
     }
     return null;
+  }
+
+  /**
+   * Tries every value on one part alone, which is many times faster than on the whole page: the part gets the changed
+   * variables itself, with the ones that are made from them.
+   */
+  private measureNear(part: Element) {
+    const own = ownElements(part);
+    const list = targets(new Set([part, ...part.querySelectorAll('*'), ...own]));
+    const roots = [part, ...own.filter(element => !part.contains(element))].filter(element => element instanceof HTMLElement);
+    const near = {list, roots, before: null, complete: dependents()};
+    this.near = new Map(PATHS.map(path => [path, this.reached.get(path) ?? this.measure(path, near)]));
+  }
+
+  /** The variables a value changes, once for each option when there are several. */
+  private changesOf(path: string): Change[] {
+    const known = this.changes.get(path);
+    if (known) return known;
+    const base = this.base ??= createKitThemeSnapshot(themeFromLook(this.look), this.mode).variables;
+    const changes = variations(this.look, path, this.mode).map((look): Change => {
+      const next = createKitThemeSnapshot(themeFromLook(look), this.mode).variables;
+      return Object.entries(next).filter(([name, value]) => value !== base[name as keyof Variables]) as [string, string][];
+    }).filter(change => change.length > 0);
+    this.changes.set(path, changes);
+    return changes;
   }
 
   private around(part: Element): PartRef[] {
@@ -130,14 +209,15 @@ export class Tracer {
     const found = PATHS.flatMap(path => {
       const reach = this.reach(path);
       const roles = new Set(own.flatMap(element => [...reach.get(element) ?? []]));
-      return roles.size > 0 ? [{path, roles: [...roles]}] : [];
+      return roles.size > 0 ? [{path, roles: [...roles], inside: ![part, ...own.filter(isIndicator)].some(element => reach.has(element))}] : [];
     });
     // Every text follows the grays and every size follows the density, so on their own those say nothing about a part.
     if (!found.some(({path}) => path !== 'density' && path !== 'colors.gray')) return [];
     const shapes = (role: Role) => role !== 'text' && role !== 'height';
     const holdsParts = [...part.querySelectorAll('[data-slot]')].some(inner => isPart(inner) && this.reach('density').get(inner)?.has('height'));
     return found.filter(({path, roles}) => path === 'density' ? roles.includes('height') && !holdsParts
-      : path === 'colors.gray' ? roles.some(shapes) : true);
+      // A colored part keeps a gray line or shadow at most, which nobody would look for here.
+      : path === 'colors.gray' ? roles.includes('fill') || (roles.some(shapes) && !found.some(each => each.path !== path && each.path.startsWith('colors.') && each.roles.includes('fill'))) : true);
   }
 
   /** The other parts a value changes, for the dashed outlines: what is visible of them, and what they are called. */
@@ -146,39 +226,47 @@ export class Tracer {
     for (const [element, roles] of this.reach(path)) {
       if (![...roles].some(role => role !== 'text')) continue;
       const part = isPart(element) ? element : ownerOf(element);
-      if (part && part !== except && element.isConnected) seen.add(part);
+      if (part && part !== except && element.isConnected && isSeen(part)) seen.add(part);
     }
     const elements = [...seen];
     return {elements, names: [...new Set(elements.map(partName))].filter(name => !except || name !== partName(except))};
   }
 
-  private measure(path: string): Reach {
-    const base = createKitThemeSnapshot(themeFromLook(this.look), this.mode).variables;
+  private measure(path: string, near?: {list: Target[]; roots: HTMLElement[]; before: string[][] | null; complete: (change: Change) => Change}): Reach {
     const found = new Map<Element, Set<Role>>();
-    const list = this.list ??= targets();
-    const roots = scopes();
+    const roots = near?.roots ?? scopes();
+    const looksAt = rolesFor(path);
     const page = document.documentElement;
     page.setAttribute('data-measuring', '');
-    const before = list.map(draw);
-    for (const look of variations(this.look, path, this.mode)) {
-      const next = createKitThemeSnapshot(themeFromLook(look), this.mode).variables;
-      const changed = (Object.keys(next) as (keyof typeof next)[]).filter(name => next[name] !== base[name]);
-      if (changed.length === 0) continue;
-      const old = roots.map(root => changed.map(name => root.style.getPropertyValue(name)));
-      for (const root of roots) for (const name of changed) root.style.setProperty(name, next[name]!);
-      list.forEach((target, index) => {
-        const after = draw(target);
-        ROLES.forEach(([role], at) => {
-          if (after[at] === before[index]![at]) return;
-          const roles = found.get(target.element) ?? new Set<Role>();
-          found.set(target.element, roles.add(role));
-        });
+    const list = near?.list ?? (this.list ??= targets(scopes().flatMap(scope => [...scope.querySelectorAll('*')])));
+    const before = near ? near.before ??= list.map(drawAll) : this.before ??= list.map(drawAll);
+    for (const change of this.changesOf(path)) {
+      const set = near ? near.complete(change) : change;
+      const undo = roots.map(root => {
+        const attribute = root.getAttribute('style');
+        const old = set.map(([name]) => root.style.getPropertyValue(name));
+        for (const [name, value] of set) root.style.setProperty(name, value);
+        return () => {
+          set.forEach(([name], index) => {
+            if (old[index]) root.style.setProperty(name, old[index]);
+            else root.style.removeProperty(name);
+          });
+          if (attribute === null) root.removeAttribute('style');
+        };
       });
-      roots.forEach((root, at) => changed.forEach((name, index) => {
-        const value = old[at]![index]!;
-        if (value) root.style.setProperty(name, value);
-        else root.style.removeProperty(name);
-      }));
+      const differs: {target: Target; index: number; at: number; role: Role; after: string}[] = [];
+      list.forEach((target, index) => {
+        for (const {role, at} of looksAt) {
+          const after = draw(target, at);
+          if (after !== before[index]![at]) differs.push({target, index, at, role, after});
+        }
+      });
+      for (const each of undo) each();
+      // The page can have changed by itself since it was read, for example under the pointer. That is not the value's doing.
+      for (const {target, index, at, role, after} of differs) {
+        before[index]![at] = draw(target, at);
+        if (after !== before[index]![at]) found.set(target.element, (found.get(target.element) ?? new Set<Role>()).add(role));
+      }
     }
     // Reads the old values back before transitions are allowed again, so none of them starts.
     if (list[0]) void list[0].styles[0]!.style.color;
@@ -187,7 +275,7 @@ export class Tracer {
     // Text color is handed down, so only the element where it starts counts.
     const own = new Map([...found].map(([element, roles]): [Element, Set<Role>] => [element, roles.has('text') && element.parentElement && found.get(element.parentElement)?.has('text') && !isPart(element) ? new Set([...roles].filter(role => role !== 'text')) : roles]));
     for (const [element, roles] of own) if (roles.size === 0) own.delete(element);
-    this.reached.set(path, own);
+    if (!near) this.reached.set(path, own);
     return own;
   }
 }

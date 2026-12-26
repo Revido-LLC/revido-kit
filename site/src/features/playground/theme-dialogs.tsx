@@ -1,7 +1,8 @@
 'use client';
 
 import {useMemo, useState} from 'react';
-import {Button, Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, SegmentedControl, Textarea} from '@revido/kit';
+import {Button, Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Icon, SegmentedControl, Textarea} from '@revido/kit';
+import {X} from 'lucide-react';
 import {CodeBlock} from '../catalog/code-block';
 import {agentText, codeText, cssText, jsonText} from './export-theme';
 import {importTheme} from './import-theme';
@@ -23,7 +24,7 @@ export function UseThemeDialog({isOpen, onOpenChange, look, name, link}: {isOpen
     return {agent: () => agentText(look, name, link()), code: () => codeText(look, name), css: () => cssText(look, name), json: () => jsonText(look, name)}[form]();
   }, [isOpen, form, look, name, link]);
   return <Dialog isOpen={isOpen} onOpenChange={onOpenChange} size="lg">
-    <DialogHeader><DialogTitle>Use this theme</DialogTitle></DialogHeader>
+    <DialogHeader className="flex-row items-center justify-between"><DialogTitle>Use this theme</DialogTitle><DialogClose variant="ghost" size="icon-sm" aria-label="Close"><Icon as={X} /></DialogClose></DialogHeader>
     <DialogBody>
       <div className="flex min-w-0 flex-col items-start gap-3">
         <SegmentedControl aria-label="Form" value={form} onChange={setForm} options={FORMS.map(({value, label}) => ({value, label}))} />
@@ -34,6 +35,9 @@ export function UseThemeDialog({isOpen, onOpenChange, look, name, link}: {isOpen
     <DialogFooter><CopyButton text={link} label="Copy link" done="Link copied" /><CopyButton text={() => text} label="Copy" done="Copied" variant="primary" /></DialogFooter>
   </Dialog>;
 }
+
+/** Also gives the empty field its height: it is as tall as its text. */
+const EXAMPLE = '#0F766E\n\nor\n\n:root {\n  --primary: #0F766E;\n  --radius: 0.5rem;\n}';
 
 export function PasteDialog({isOpen, onOpenChange, onTheme}: {isOpen: boolean; onOpenChange: (open: boolean) => void; onTheme: (look: Look, name: string | undefined) => void}) {
   const [text, setText] = useState('');
@@ -51,7 +55,7 @@ export function PasteDialog({isOpen, onOpenChange, onTheme}: {isOpen: boolean; o
     </DialogHeader>
     <DialogBody>
       <div className="flex flex-col gap-2">
-        <Textarea aria-label="Theme" autoFocus value={text} onChange={event => setText(event.target.value)} rows={8} spellCheck="false" aria-invalid={wrong || undefined} aria-describedby="paste-note" />
+        <Textarea aria-label="Theme" autoFocus value={text} onChange={event => setText(event.target.value)} placeholder={EXAMPLE} spellCheck="false" aria-invalid={wrong || undefined} aria-describedby="paste-note" />
         <p id="paste-note" role="status" className={wrong ? 'text-xs text-destructive' : 'text-xs text-foreground-tertiary'}>{usable ? read.skipped.length > 0 ? `Not in a Kit theme, so left out: ${read.skipped.join(', ')}.` : 'This works.' : read.problem}</p>
       </div>
     </DialogBody>

@@ -39,7 +39,7 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
     pixels('radius.control', 'Fields', 16),
     pixels('radius.card', 'Cards', 24),
     pixels('radius.dialog', 'Dialogs', 28),
-    pixels('radius.composer', 'Raised composer', 28),
+    pixels('radius.composer', 'Reply box', 28),
   ]},
   {label: 'Shadows', hint: '0 is flat, 1 is full depth', values: [
     {path: 'shadow.card', label: 'Cards, light mode', min: 0, max: 2, step: 0.1},

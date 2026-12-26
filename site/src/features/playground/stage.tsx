@@ -24,7 +24,11 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
 
   useEffect(() => {
     const receive = ({data, origin, source}: MessageEvent<EditorMessage>) => {
-      if (origin === window.location.origin && source === window.parent && data?.kit === 'view') setView(data.view);
+      if (origin === window.location.origin && source === window.parent && data?.kit === 'view') setView(last => {
+        // Every message is a copy, so an equal theme would look like a new one and be measured again.
+        const same = last && JSON.stringify(last.look) === JSON.stringify(data.view.look);
+        return same ? {...data.view, look: last.look} : data.view;
+      });
     };
     window.addEventListener('message', receive);
     tell({kit: 'loaded'});

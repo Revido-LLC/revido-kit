@@ -1,7 +1,7 @@
 'use client';
 
-import {useCallback, useEffect, useMemo, useRef, useState, type PointerEvent} from 'react';
-import {Button, Callout, EditableTitle, Icon, Link, Menu, MenuItem, MenuTrigger, Popover, PopoverTrigger, SegmentedControl, Tooltip} from '@revido/kit';
+import {useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent} from 'react';
+import {Button, Callout, EditableTitle, Icon, Link, Menu, MenuItem, MenuSection, MenuTrigger, Popover, PopoverTrigger, SegmentedControl, Tooltip} from '@revido/kit';
 import type {Mode} from '@revido/kit/tokens';
 import {Check, Columns2, Ellipsis, Monitor, Moon, MousePointer2, Pointer, Redo2, Smartphone, Sun, TriangleAlert, Undo2} from 'lucide-react';
 import {RevidoMark} from '../brand/revido-mark';
@@ -19,6 +19,14 @@ import type {Change} from './value-controls';
 import styles from './editor.module.css';
 
 const KIT: Look = {};
+const MODES = [{id: 'light', label: 'Light', icon: Sun}, {id: 'dark', label: 'Dark', icon: Moon}, {id: 'both', label: 'Split', icon: Columns2}] as const;
+/** The same width as in the stylesheet, where the controls become a sheet. */
+const SMALL = '(max-width: 767px)';
+const onSmall = (changed: () => void) => {
+  const query = window.matchMedia(SMALL);
+  query.addEventListener('change', changed);
+  return () => query.removeEventListener('change', changed);
+};
 type Sheet = 'closed' | 'half' | 'full';
 
 /** Finds what is hard to read once a change has settled, because it takes longer than a frame. */
@@ -58,6 +66,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
   const [sheet, setSheet] = useState<Sheet>('closed');
   const panel = useRef<HTMLElement>(null);
   const problems = useProblems(look);
+  const small = useSyncExternalStore(onSmall, () => window.matchMedia(SMALL).matches, () => false);
 
   const split = mode === 'both';
   const phone = state.phone && !narrow;
@@ -163,7 +172,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
       </div>
       <div className={styles.barMiddle}>
         <ScreenPicker entries={entries} show={show} examples={examples} onShow={next => onPatch({show: next, examples: false})} onExamples={next => onPatch({examples: next})} />
-        <SegmentedControl aria-label="Mode" value={mode} onChange={setMode} hideLabelsBelow="md" options={[{value: 'light', label: 'Light', leading: {kind: 'icon', icon: <Sun />}}, {value: 'dark', label: 'Dark', leading: {kind: 'icon', icon: <Moon />}}, {value: 'both', label: 'Split', leading: {kind: 'icon', icon: <Columns2 />}}]} />
+        <SegmentedControl aria-label="Mode" className={styles.modes} value={mode} onChange={setMode} options={[{value: 'light', label: 'Light', leading: {kind: 'icon', icon: <Sun />}}, {value: 'dark', label: 'Dark', leading: {kind: 'icon', icon: <Moon />}}, {value: 'both', label: 'Split', leading: {kind: 'icon', icon: <Columns2 />}}]} />
         <div className={styles.wide}>
           <SegmentedControl aria-label="Window" iconOnly value={phone ? 'phone' : 'desktop'} onChange={next => onPatch({phone: next === 'phone'})} options={[{value: 'desktop', label: 'Desktop', leading: {kind: 'icon', icon: <Monitor />}}, {value: 'phone', label: 'Phone', leading: {kind: 'icon', icon: <Smartphone />}}]} />
           <SegmentedControl aria-label="Clicks" iconOnly value={trying ? 'use' : 'choose'} onChange={next => { if ((next === 'use') !== trying) toggleTrying(); }} options={[{value: 'choose', label: 'Click to change a part', leading: {kind: 'icon', icon: <MousePointer2 />}}, {value: 'use', label: 'Use the app', leading: {kind: 'icon', icon: <Pointer />}}]} />
@@ -174,7 +183,10 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
         <CopyButton text={link} label="Share" done="Link copied" className={styles.wideOnly} />
         <MenuTrigger>
           <Button variant="ghost" size="icon" className={styles.slimOnly} aria-label="More"><Icon as={Ellipsis} /></Button>
-          <Menu onAction={action => { if (action === 'compare') toggleCompare(); else if (action === 'use') toggleTrying(); else void navigator.clipboard.writeText(link()).catch(() => window.prompt('Copy this link', link())); }}>
+          <Menu onAction={action => { if (action === 'light' || action === 'dark' || action === 'both') setMode(action); else if (action === 'compare') toggleCompare(); else if (action === 'use') toggleTrying(); else void navigator.clipboard.writeText(link()).catch(() => window.prompt('Copy this link', link())); }}>
+            {small && <MenuSection title="Mode">
+              {MODES.map(({id, label, icon: Glyph}) => <MenuItem key={id} id={id} leading={{kind: 'icon', icon: mode === id ? <Check /> : <Glyph />}}>{label}</MenuItem>)}
+            </MenuSection>}
             <MenuItem id="compare">{compare && !split ? 'Hide before and after' : 'Before and after'}</MenuItem>
             <MenuItem id="use">{trying ? 'Click to change a part' : 'Use the app'}</MenuItem>
             <MenuItem id="share">Copy link</MenuItem>

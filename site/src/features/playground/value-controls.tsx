@@ -23,14 +23,14 @@ function ValueSlider({value, look, scope, onChange, label = value.label, note, c
   };
   const quick = value.path.startsWith('radius.') && chips ? [0, 4, 8, 12, ...(value.pill ? [PILL] : [])] : [];
   return <div className={styles.field}>
-    <Slider label={<span className={styles.sliderLabel}>{label}{value.perMode && at !== 'both' && `, ${at} mode`} <span className={styles.hint}>{currentText(look, value.path, at)}</span></span>}
+    <Slider label={<span className={styles.sliderLabel}><span>{label}{value.perMode && at !== 'both' && `, ${at} mode`}</span> <span className={styles.hint}>{currentText(look, value.path, at)}</span></span>}
       min={value.min} max={end} step={value.step} value={Math.min(current, end)}
       onChange={next => {
         const number = Math.round(Number(next) * 10) / 10;
         set(value.pill && number >= end ? PILL : number);
       }} />
     {quick.length > 0 && <div role="group" aria-label={`${label} quick picks`} className={styles.chips}>
-      {quick.map(number => <Button key={number} size="xs" variant="outline" aria-pressed={current === number} onPress={() => set(number)}>{number === PILL ? 'Pill' : number}</Button>)}
+      {quick.map(number => <Button key={number} size="xs" variant={current === number ? 'secondary' : 'outline'} aria-pressed={current === number} onPress={() => set(number)}>{number === PILL ? 'Pill' : number}</Button>)}
     </div>}
     {note}
   </div>;
@@ -41,18 +41,18 @@ function ValueChoice({value, look, scope, onChange, label = value.label, note}: 
   const current = String(valueOf(look, value.path, at));
   // Two different values leave the control empty, so choosing either of them sets both modes.
   const mixed = at === 'both' && differs(look, value.path);
-  const name = <>{label}{value.perMode && at !== 'both' && `, ${at} mode`}{mixed && <span className={styles.hint}> {currentText(look, value.path, at)}</span>}</>;
+  const name = <>{label}{value.perMode && at !== 'both' && `, ${at} mode`}</>;
   const set = (next: string) => {
     const look2 = withValue(look, value.path, next, at);
     onChange(look2, `${fullName(value.path)} ${valueText(value.path, next)}`, `${value.path} ${at}`);
   };
   const long = value.perMode || value.options.map(optionLabel).join('').length > 26;
   return <div className={styles.field}>
-    {long ? <Select label={name} placeholder="Differs per mode" selectedKey={mixed ? null : current} onSelectionChange={next => { if (next !== null) set(String(next)); }}>
+    {long ? <Select label={name} placeholder={currentText(look, value.path, at)} selectedKey={mixed ? null : current} onSelectionChange={next => { if (next !== null) set(String(next)); }}>
       {value.options.map(option => <SelectItem key={option} id={option}>{optionLabel(option)}</SelectItem>)}
     </Select> : <>
-      <FieldLabel elementType="span">{name}</FieldLabel>
-      <SegmentedControl aria-label={label} className="w-full" size="sm" value={current} onChange={set} options={value.options.map(option => ({value: option, label: optionLabel(option)}))} />
+      <div className={styles.fieldHead}><FieldLabel elementType="span">{name}</FieldLabel>{label !== value.label && <span className={styles.hint}>From {value.label.toLowerCase()}</span>}</div>
+      <SegmentedControl aria-label={label} className={styles.segments} size="sm" value={current} onChange={set} options={value.options.map(option => ({value: option, label: optionLabel(option)}))} />
     </>}
     {note}
   </div>;
@@ -65,7 +65,7 @@ function ColorField({path, look, onChange, label = fullName(path), note}: Omit<C
   const text = draft.from === color ? draft.text : color;
   const set = (hex: string) => onChange(withColor(look, path, hex), `${fullName(path)} ${hex.toUpperCase()}`, path);
   return <div className={styles.field}>
-    <FieldLabel elementType="span">{label}</FieldLabel>
+    <div className={styles.fieldHead}><FieldLabel elementType="span">{label}</FieldLabel>{label !== fullName(path) && <span className={styles.hint}>{fullName(path)}</span>}</div>
     <div className={styles.colorRow}>
       <ColorPicker aria-label={`Pick ${label.toLowerCase()}`} value={color} onChange={set} />
       <TextField aria-label={label} className="flex-1" spellCheck="false" autoComplete="off" value={text} isInvalid={readColor(text) === undefined} onBlur={() => setDraft({text: '', from: ''})} onChange={typed => {
@@ -82,7 +82,7 @@ function ColorField({path, look, onChange, label = fullName(path), note}: Omit<C
 
 export function Dots({label, colors, value, onChange}: {label: string; colors: readonly {id: string; label: string; color: string}[]; value: string; onChange: (hex: string) => void}) {
   // Colors to pick from are data, not styling.
-  return <TileGroup label={label} shape="dot" value={colors.find(each => each.color === value)?.id} onChange={id => onChange(colors.find(each => each.id === id)!.color)}
+  return <TileGroup label={label} hideLabel shape="dot" value={colors.find(each => each.color === value)?.id} onChange={id => onChange(colors.find(each => each.id === id)!.color)}
     tiles={colors.map(each => ({id: each.id, label: each.label, picture: <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="12" fill={each.color} /></svg>}))} />;
 }
 
@@ -93,7 +93,7 @@ export function GrayChoice({look, onChange, note}: {look: Look; onChange: Change
   return <div className={styles.field}>
     <TileGroup label="Grays" hint={known?.label ?? color} shape="dot" value={known?.id} onChange={id => set(GRAYS.find(gray => gray.id === id)!.color)}
       tiles={GRAYS.map(gray => ({id: gray.id, label: gray.label, picture: <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="12" fill={gray.color} /></svg>}))}
-      action={<span className={styles.headEnd}><ColorPicker size="sm" aria-label="Pick a tint for the grays" value={color} onChange={set} /></span>} />
+      after={<ColorPicker size="sm" aria-label="Pick a tint for the grays" value={color} onChange={set} />} />
     {note}
   </div>;
 }
@@ -126,6 +126,6 @@ export function ValueControl({path, chips = false, ...props}: ControlProps & {ch
 export function ScopeChoice({scope, onScope}: {scope: Scope; onScope: (scope: Scope) => void}) {
   return <div className={styles.field}>
     <FieldLabel elementType="span">Change it in</FieldLabel>
-    <SegmentedControl aria-label="Change it in" className="w-full" size="sm" value={scope} onChange={onScope} options={[{value: 'both', label: 'Both'}, {value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark'}]} />
+    <SegmentedControl aria-label="Change it in" className={styles.segments} size="sm" value={scope} onChange={onScope} options={[{value: 'both', label: 'Both'}, {value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark'}]} />
   </div>;
 }

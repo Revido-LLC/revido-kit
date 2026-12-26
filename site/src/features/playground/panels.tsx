@@ -5,7 +5,7 @@ import {Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, Ca
 import {ChevronLeft, ChevronRight, ClipboardPaste, RotateCcw} from 'lucide-react';
 import {CORNERS, DEPTHS, STARTING_POINTS, applyChoice, cornersOf, depthOf, startFrom, startingPointOf, withColor} from './choices';
 import {FONTS, fontById} from './fonts';
-import {CATEGORIES, MAIN_COLORS, VALUE_GROUPS, isChanged, valueOf, withValue, type Look, type Scope} from './model';
+import {CATEGORIES, MAIN_COLORS, VALUE_GROUPS, isChanged, isChoice, valueOf, withValue, type Look, type Scope} from './model';
 import type {Problem} from './readability';
 import type {PartInfo} from './stage-protocol';
 import type {Role} from './trace';
@@ -17,9 +17,9 @@ import styles from './editor.module.css';
 interface PanelProps {look: Look; scope: Scope; onScope: (scope: Scope) => void; onChange: Change; problems: readonly Problem[]}
 
 export function ProblemNote({problem, onChange}: {problem: Problem; onChange: Change}) {
-  return <Callout tone="warning" density="compact" title={problem.title} actions={problem.fix && <Button size="xs" variant="outline" onPress={() => onChange(problem.fix!.look, `${fullName(problem.path)} ${problem.fix!.color}`, 'fix')}>
+  return <Callout tone="warning" density="compact" title={problem.title}><div className={styles.problem}>{problem.detail}{problem.fix && <Button size="xs" variant="outline" onPress={() => onChange(problem.fix!.look, `${fullName(problem.path)} ${problem.fix!.color}`, 'fix')}>
     <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden><circle cx="6" cy="6" r="6" fill={problem.fix.color} /></svg>Use {problem.fix.color}
-  </Button>}>{problem.detail}</Callout>;
+  </Button>}</div></Callout>;
 }
 const noteFor = (path: string, {problems, onChange}: Pick<PanelProps, 'problems' | 'onChange'>) => {
   const problem = problems.find(each => each.path === path);
@@ -46,7 +46,7 @@ export function ThemePanel({onPaste, onAll, ...props}: PanelProps & {onPaste: ()
   return <>
     <PanelHead title="Theme" text="Click any part of the app to change it." />
     <div className={styles.fields}>
-      <TileGroup label="Start from" value={startingPointOf(look)} action={<span className={styles.headEnd}><Button size="xs" variant="ghost" onPress={onPaste}><Icon as={ClipboardPaste} size="xs" />Paste a theme</Button></span>}
+      <TileGroup label="Start from" value={startingPointOf(look)} action={<Button size="xs" variant="ghost" className={styles.headEnd} onPress={onPaste}><Icon as={ClipboardPaste} size="xs" />Paste a theme</Button>}
         onChange={id => { const point = STARTING_POINTS.find(each => each.id === id)!; onChange(startFrom(point, look), `Start from ${point.label}`, `start ${id}`); }}
         tiles={STARTING_POINTS.map(point => ({id: point.id, label: point.label, picture: <PointPicture look={point.look} brand={brand} />}))} />
       <ValueControl path="colors.brand" look={look} scope={scope} onChange={onChange} note={noteFor('colors.brand', props)} />
@@ -59,7 +59,7 @@ export function ThemePanel({onPaste, onAll, ...props}: PanelProps & {onPaste: ()
         {FONTS.map(({id, label, family, ...rest}) => <SelectItem key={id} id={id} textValue={label} meta={'note' in rest ? rest.note : undefined}><span style={family ? {fontFamily: `"${family}"`} : undefined}>{label}</span></SelectItem>)}
       </Select>
       <ValueControl path="density" look={look} scope={scope} onChange={onChange} />
-      <Button variant="ghost" className="w-full justify-between" onPress={onAll}><span>All settings{changed > 0 && <span className={styles.hint}> {changed} changed</span>}</span><Icon as={ChevronRight} size="sm" /></Button>
+      <Button variant="ghost" className={styles.flushRow} onPress={onAll}><span>All settings{changed > 0 && <span className={styles.hint}> {changed} changed</span>}</span><Icon as={ChevronRight} size="sm" /></Button>
     </div>
   </>;
 }
@@ -76,7 +76,7 @@ export function AllSettings({onBack, ...props}: PanelProps & {onBack: () => void
     <PanelHead title="All settings" back="Theme" onBack={onBack} />
     <div className={styles.fields}>
       <ScopeChoice scope={scope} onScope={onScope} />
-      <Accordion type="multiple" variant="flush" density="compact" defaultExpandedKeys={[VALUE_GROUPS[0]!.label]}>
+      <Accordion type="multiple" variant="flush" density="compact" className={styles.settings} defaultExpandedKeys={[VALUE_GROUPS[0]!.label]}>
         {VALUE_GROUPS.map(group => <AccordionItem key={group.label} id={group.label}>
           <AccordionTrigger>{group.label}{count(group.values.map(value => value.path), path => isChanged(look, path))}</AccordionTrigger>
           <AccordionContent><div className={styles.group}>
@@ -91,7 +91,7 @@ export function AllSettings({onBack, ...props}: PanelProps & {onBack: () => void
           </div></AccordionContent>
         </AccordionItem>
       </Accordion>
-      <Button variant="ghost" className="self-start" disabled={Object.keys(look).length === 0} onPress={() => onChange({}, 'Everything back to the Kit', 'reset')}><Icon as={RotateCcw} size="sm" />Everything back to the Kit look</Button>
+      <Button variant="ghost" className={styles.flush} disabled={Object.keys(look).length === 0} onPress={() => onChange({}, 'Everything back to the Kit', 'reset')}><Icon as={RotateCcw} size="sm" />Everything back to the Kit look</Button>
     </div>
   </>;
 }
@@ -103,10 +103,11 @@ const rank = (roles: readonly Role[]) => Math.min(...roles.map(role => ORDER.ind
 /** The values of a part in reading order, each with a short name where the part leaves no doubt. */
 export function partValues(part: PartInfo): {path: string; title: string; also: readonly string[]}[] {
   const sorted = [...part.values].sort((a, b) => Number(a.path === 'colors.gray') - Number(b.path === 'colors.gray') || rank(a.roles) - rank(b.roles));
-  const titleOf = ({path, roles}: PartInfo['values'][number]) => {
+  const titleOf = ({path, roles, inside}: PartInfo['values'][number]) => {
+    const known = valueByPath(path);
     const main = ORDER.find(role => roles.includes(role))!;
     // A named surface or a gray step says more than "Fill" does.
-    return path === 'colors.gray' || (main === 'fill' && !path.startsWith('colors.')) ? undefined : TITLES[main];
+    return inside || path === 'colors.gray' || (known && isChoice(known) && path !== 'density') || (main === 'fill' && !path.startsWith('colors.')) ? undefined : TITLES[main];
   };
   const titles = sorted.map(titleOf);
   return sorted.map((value, index) => ({
@@ -126,11 +127,12 @@ export function PartPanel({part, onBack, onPart, onMark, ...props}: PanelProps &
       {values.map(({path, title, also}) => <div key={path} onPointerEnter={() => onMark(path)} onFocus={() => onMark(path)}>
         <ValueControl path={path} label={title} chips look={look} scope={scope} onChange={onChange} note={<>
           {noteFor(path, props)}
-          {also.length > 0 && <p className={styles.small}>Also changes {listed(also)}.</p>}
+          {/* Density and grays reach everything, so a list of names would say less than nothing. */}
+          {also.length > 0 && path !== 'density' && path !== 'colors.gray' && <p className={styles.small}>Also changes {listed(also)}.</p>}
         </>} />
       </div>)}
       {values.some(({path}) => valueByPath(path)?.perMode) && <ScopeChoice scope={scope} onScope={onScope} />}
-      <Button variant="ghost" className="self-start" disabled={changed.length === 0} onPress={reset}><Icon as={RotateCcw} size="sm" />Back to the Kit look</Button>
+      <Button variant="ghost" className={styles.flush} disabled={changed.length === 0} onPress={reset}><Icon as={RotateCcw} size="sm" />Back to the Kit look</Button>
       {part.inside.length > 0 && <div className={styles.field}><p className={styles.small}>Part of</p><div className={styles.chips}>
         {part.inside.map(outer => <Button key={outer.place} size="xs" variant="outline" onPress={() => onPart(outer.place)}>{outer.name}</Button>)}
       </div></div>}
@@ -141,7 +143,7 @@ const withoutColor = (look: Look, path: string): Look => path === CATEGORIES ? w
 
 function PanelHead({title, text, back, onBack}: {title: string; text?: ReactNode; back?: string; onBack?: () => void}) {
   return <header className={styles.panelHead}>
-    {back && <Button size="sm" variant="ghost" className="self-start" onPress={onBack}><Icon as={ChevronLeft} size="sm" />{back}</Button>}
+    {back && <Button size="sm" variant="ghost" className={styles.flush} onPress={onBack}><Icon as={ChevronLeft} size="sm" />{back}</Button>}
     <h2 tabIndex={-1} data-panel-title>{title}</h2>
     {text && <p>{text}</p>}
   </header>;

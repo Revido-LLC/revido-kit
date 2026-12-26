@@ -19,7 +19,7 @@ export interface StageView {
 export interface PartRef {place: string; name: string}
 export interface PartInfo extends PartRef {
   /** The theme values that shape it, what each one does there, and what else on the page it changes. */
-  values: readonly {path: string; roles: readonly Role[]; also: readonly string[]}[];
+  values: readonly {path: string; roles: readonly Role[]; /** Only something small in it changes, such as a dot. */ inside: boolean; also: readonly string[]}[];
   /** What it sits in, nearest first. */
   inside: readonly PartRef[];
 }

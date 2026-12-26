@@ -2,11 +2,11 @@
 
 import {useEffect, useRef, useState} from 'react';
 import type {StageMessage, StageView} from './stage-protocol';
-import {Tracer, elementAt, placeOf} from './trace';
+import {Tracer, elementAt, isSeen, placeOf} from './trace';
 import {partName} from './parts';
 import styles from './stage.module.css';
 
-interface Box {left: number; top: number; width: number; height: number; radius: number}
+interface Box {left: number; top: number; width: number; height: number; corners: string}
 interface Marks {selected?: Box & {name: string}; hovered?: Box & {name: string}; shared: Box[]}
 const NONE: Marks = {shared: []};
 /** More outlines than this say "everything", which a line of text says better. */
@@ -15,8 +15,10 @@ const MOST = 40;
 function boxOf(element: Element, room: number): Box | undefined {
   const {left, top, width, height} = element.getBoundingClientRect();
   if (width === 0 || height === 0 || top > window.innerHeight || top + height < 0 || left > window.innerWidth || left + width < 0) return undefined;
-  const radius = Math.min(Number.parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0, height / 2, width / 2);
-  return {left: left - room, top: top - room, width: width + 2 * room, height: height + 2 * room, radius: radius + room};
+  const style = getComputedStyle(element);
+  const most = Math.min(height, width) / 2;
+  const corners = [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomRightRadius, style.borderBottomLeftRadius].map(corner => `${Math.min(Number.parseFloat(corner) || 0, most) + room}px`).join(' ');
+  return {left: left - room, top: top - room, width: width + 2 * room, height: height + 2 * room, corners};
 }
 /** Same boxes, same picture: a frame that looks the same is not drawn again. */
 const same = (a: Marks, b: Marks) => JSON.stringify(a) === JSON.stringify(b);
@@ -50,6 +52,8 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
   useEffect(() => {
     if (!editing) return;
     const inPage = (target: EventTarget | null): target is Element => target instanceof Element && !target.closest('[data-stage-marks]');
+    // Something unseen can lie on top, such as the buttons a row shows on hover.
+    const under = ({clientX, clientY}: MouseEvent) => document.elementsFromPoint(clientX, clientY).find(element => inPage(element) && isSeen(element));
     const choose = (target: Element) => {
       const found = tracer.current!.partAt(target);
       chosen.current = found?.element ?? null;
@@ -58,8 +62,9 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
     const block = (event: Event) => {
       if (!inPage(event.target)) return;
       event.stopImmediatePropagation();
-      if (event.cancelable && event.type !== 'touchstart') event.preventDefault();
-      if (event.type === 'click') choose(event.target);
+      // Cancelling a touch also cancels the click it turns into, and scrolling.
+      if (event.cancelable && !event.type.startsWith('touch')) event.preventDefault();
+      if (event.type === 'click') choose(under(event as MouseEvent) ?? event.target);
     };
     const keys = (event: KeyboardEvent) => {
       if (!inPage(event.target) || (event.key !== 'Enter' && event.key !== ' ')) return;
@@ -132,7 +137,7 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
       const now = chosen.current?.isConnected ? chosen.current : null;
       if (hovered.current !== hoveredFrom) {
         hoveredFrom = hovered.current;
-        hoveredPart = hoveredFrom && (tracer.current!.partAt(hoveredFrom)?.element ?? null);
+        hoveredPart = tracer.current!.partUnder(hoveredFrom);
       }
       const at = hoveredPart?.isConnected && hoveredPart !== now ? hoveredPart : null;
       const named = (element: Element | null) => {
@@ -147,7 +152,7 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
     return () => cancelAnimationFrame(frame);
   }, [editing]);
 
-  const place = ({left, top, width, height, radius}: Box) => ({transform: `translate(${left}px, ${top}px)`, width, height, borderRadius: radius});
+  const place = ({left, top, width, height, corners}: Box) => ({transform: `translate(${left}px, ${top}px)`, width, height, borderRadius: corners});
   return <div data-stage-marks className={styles.marks} aria-hidden>
     {marks.shared.map((box, index) => <span key={index} data-mark="shared" className={styles.shared} style={place(box)} />)}
     {marks.hovered && <span data-mark="hovered" className={styles.hovered} style={place(marks.hovered)}><Tag box={marks.hovered} /></span>}

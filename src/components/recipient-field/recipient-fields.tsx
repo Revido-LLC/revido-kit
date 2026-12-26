@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type Ref } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type ReactNode, type Ref } from "react";
 import { flushSync } from "react-dom";
 import { useAfterPress } from "../../hooks/use-after-press";
 import { useControllableState } from "../../hooks/use-controllable-state";
@@ -118,6 +118,14 @@ export function RecipientFields({
     bcc: useCallback((input: HTMLInputElement | null) => { inputs.current.bcc = input; }, []),
   };
 
+  const addButtons = hidden.length ? (
+    <div className="flex shrink-0 items-center gap-1">
+      {hidden.map((line) => (
+        <Button key={line} variant="quiet" size="xs" aria-label={t("Add {field}", { field: labels[line] })} onClick={() => open(line)}>{labels[line]}</Button>
+      ))}
+    </div>
+  ) : undefined;
+
   return (
     <div
       ref={ref}
@@ -130,7 +138,7 @@ export function RecipientFields({
       className={cn("flex min-w-0 flex-col", !plain && "gap-3", className)}
     >
       {isFolded ? (
-        <FoldedLine value={value} labels={labels} plain={plain} name={name} onOpen={() => open(value.to.length ? "to" : value.cc.length ? "cc" : "bcc")} />
+        <FoldedLine value={value} labels={labels} plain={plain} name={name} end={addButtons} onOpen={() => open(value.to.length ? "to" : value.cc.length ? "cc" : "bcc")} />
       ) : LINES.filter(isVisible).map((line) => (
         <div key={line} className="contents" onFocus={() => onFocus(line)}>
           <RecipientLine
@@ -160,13 +168,7 @@ export function RecipientFields({
               field: labels[line],
               onDrop: (type, index) => move(LINES.find((other) => dragType(other) === type)!, line, index),
             }}
-            end={line === "to" && hidden.length ? (
-              <div className="flex items-center gap-1">
-                {hidden.map((other) => (
-                  <Button key={other} variant="quiet" size="xs" aria-label={t("Add {field}", { field: labels[other] })} onClick={() => open(other)}>{labels[other]}</Button>
-                ))}
-              </div>
-            ) : undefined}
+            end={line === "to" ? addButtons : undefined}
           />
         </div>
       ))}
@@ -175,12 +177,13 @@ export function RecipientFields({
   );
 }
 
-/** Everyone in one line. Bcc is counted apart, so nobody forgets that hidden recipients exist. */
-function FoldedLine({ value, labels, plain, name, onOpen }: {
+/** Everyone in one line. Bcc is counted apart, so nobody forgets that hidden recipients exist. Cc and Bcc stay in reach. */
+function FoldedLine({ value, labels, plain, name, end, onOpen }: {
   value: Required<RecipientFieldsValue>;
   labels: Record<Line, string>;
   plain: boolean;
   name?: string;
+  end?: ReactNode;
   onOpen: () => void;
 }) {
   const t = useKitMessages();
@@ -201,7 +204,8 @@ function FoldedLine({ value, labels, plain, name, onOpen }: {
       onClick={onOpen}
       className={cn(
         "flex min-w-0 cursor-pointer items-center gap-1 text-start text-body text-foreground",
-        plain ? cn("h-(--size-step-7) flex-1 rounded-sm", focusRing) : cn(controlMultilineVariants(), "min-h-control-height-md"),
+        "h-(--size-step-7) flex-1 rounded-sm",
+        plain ? focusRing : "px-2 outline-none",
       )}
     >
       {names.length ? <span className="min-w-0 truncate">{names.join(", ")}</span> : null}{" "}
@@ -213,7 +217,7 @@ function FoldedLine({ value, labels, plain, name, onOpen }: {
   return (
     <div data-slot="recipient-fields-line" className={plain ? "flex min-w-0 items-center gap-2 border-b border-border-subtle pt-1.5 pb-1.25" : fieldStyles.root}>
       <span className={plain ? "min-w-(--size-step-8) shrink-0 text-body text-foreground-tertiary" : fieldStyles.label}>{label}</span>
-      {line}
+      {plain ? <>{line}{end}</> : <div className={cn(controlMultilineVariants(), "flex min-w-0 items-center gap-1.5 p-0.5")}>{line}{end}</div>}
       {name ? LINES.flatMap((key) => value[key].map(({ email }) => <input key={`${key} ${email}`} type="hidden" name={`${name}.${key}`} value={email} />)) : null}
     </div>
   );

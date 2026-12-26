@@ -325,7 +325,8 @@ export function RecipientLine({
             isDisabled={isDisabled}
             isRemovable={!locked}
             drag={drag && !locked ? { type: drag.type, index } : undefined}
-            className={editedIndex >= 0 && index > editedIndex ? "order-2" : undefined}
+            // A chip as wide as the row leaves room for the caret behind it.
+            className={cn("max-w-[calc(100%_-_var(--spacing)*2)]", editedIndex >= 0 && index > editedIndex && "order-2")}
             onDoubleClick={() => edit(index)}
             onContextMenu={(event) => {
               event.preventDefault();
@@ -420,10 +421,14 @@ export function RecipientLine({
               setDraft("");
               nextFocus.current = editing.index;
             } : undefined}
-            className={cn("h-(--size-step-7) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed", touchText, !plain && (items.length ? "pe-2" : "px-2"), draft ? "min-w-(--size-step-32)" : "min-w-px", editedIndex >= 0 && "order-1")}
+            className={cn("h-(--size-step-7) flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed", touchText, !plain && (!items.length ? "px-2" : draft && "pe-2"), draft ? "min-w-(--size-step-32)" : "min-w-px", editedIndex >= 0 && "order-1",
+              // spacing-exception: takes back the gap and its own 1px, so an empty input never starts a row after a row
+              // that the chips fill. The indent keeps the caret and the text off the last chip.
+              items.length > 0 && !draft && "[margin-inline-start:calc(-1px_-_var(--spacing))] indent-[calc(1px_+_var(--spacing))]")}
           />
           <Popover {...placementProps} offset={4} triggerRef={frameRef} style={kitLayerStyle} className={listBoxPopoverClassName}>
-            <ListBox<Option> className={listBoxClassName}>{renderSelectItems}</ListBox>
+            {/* No tick boxes: a choice becomes a chip and leaves the list. */}
+            <ListBox<Option> className={cn(listBoxClassName, "[&_[data-slot=option-selection]]:hidden")}>{renderSelectItems}</ListBox>
           </Popover>
         </AriaComboBox>
       </div>

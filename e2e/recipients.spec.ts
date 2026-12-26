@@ -131,6 +131,10 @@ test("Cc and Bcc open, fold away empty, and all lines fold to one", async ({ pag
   const folded = page.getByRole("button", { name: "Mark, Lisa and 3 more · 2 in Bcc" });
   await folded.click();
   await expect(field(page)).toBeFocused();
+  await page.getByRole("button", { name: "Before" }).focus();
+  // Folded, Cc stays in reach and opens at once.
+  await expect(folded).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add Bcc" })).toHaveCount(0);
   await page.getByRole("button", { name: "Add Cc" }).click();
   await expect(field(page, "Cc")).toBeFocused();
   // Menus and suggestions live elsewhere in the page but belong to the field.
@@ -184,6 +188,40 @@ test("a chip as wide as the row ends in an ellipsis and keeps its focus ring", a
     const long = chips.filter({ hasText: "very-long-mailbox" }).locator('[data-slot="chip-label"]');
     expect(await long.evaluate((label) => label.scrollWidth > label.clientWidth && getComputedStyle(label).textOverflow === "ellipsis")).toBe(true);
   }
+});
+
+test("on a phone an empty input takes no row, and a status with To and Cc fits the composer", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  for (const query of ["count=2&cc=2&status", "count=1&long&cc=5", "count=5", "count=8&cc=1"].flatMap((people) => [`variant=plain&composer&${people}`, people])) {
+    await page.goto(`/recipients.html?${query}`);
+    await expect(chip(page, /Mark Visser 1,/)).toBeVisible();
+    const lines = await page.locator('[data-slot="recipient-field-control"]').evaluateAll((all) => all.map((control) => {
+      const box = (element: Element) => element.getBoundingClientRect();
+      const last = [...control.querySelectorAll('[data-slot="recipient-field-chip"]')].at(-1)!;
+      return { below: box(control).bottom - box(last).bottom, input: box(control.querySelector("input")!).top - box(last).top };
+    }));
+    for (const { below, input } of lines) {
+      expect(below, query).toBeLessThan(8);
+      expect(Math.abs(input), query).toBeLessThan(2);
+    }
+  }
+  await page.goto("/recipients.html?variant=plain&composer&count=2&cc=2&status");
+  const header = page.locator('[data-slot="composer-surface-header"] > div');
+  await expect(header.getByText("Mark Visser 1")).toBeVisible();
+  expect(await header.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(0);
+  // The focus moves nothing, so a click on a button below it is never lost.
+  const height = (await header.boundingBox())!.height;
+  await field(page).focus();
+  expect((await header.boundingBox())!.height).toBe(height);
+});
+
+test("a suggestion has no tick box: choosing it makes a chip", async ({ page }) => {
+  await page.goto("/recipients.html?variant=plain");
+  await field(page).pressSequentially("lisa");
+  await expect(page.getByRole("option", { name: /Lisa Bos/ })).toBeVisible();
+  await expect(page.locator('[data-slot="option-selection"]')).toBeHidden();
+  const avatar = (await page.getByRole("option", { name: /Lisa Bos/ }).locator('[data-slot="avatar"]').boundingBox())!;
+  expect(avatar.width).toBe(avatar.height);
 });
 
 test("a screen reader gets names, states and changes", async ({ page }) => {

@@ -47,7 +47,7 @@ export function ComposerShell({ "data-slot": slot, elevation, isCompact = false,
       {header != null ? (
         <div data-slot={`${slot}-header`} className="min-w-0 pb-2">
           {/* Rows wrap and grow; past this height they scroll, so the text below stays in reach on a phone. */}
-          <div className={cn("flex max-h-[min(10rem,30dvh)] min-w-0 flex-col gap-2 overflow-y-auto scrollbar-subtle scroll-fade-y", raised && look.inset)}>{header}</div>
+          <div className={cn("flex max-h-[min(12rem,30dvh)] min-w-0 flex-col gap-2 overflow-y-auto scrollbar-subtle scroll-fade-y", raised && look.inset)}>{header}</div>
         </div>
       ) : null}
       {children}

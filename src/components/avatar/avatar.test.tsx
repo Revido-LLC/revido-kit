@@ -1,36 +1,39 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AVATAR_COLORS, avatarColorFor } from "../../tokens/avatar-colors";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, getInitials } from "./avatar";
 
-/** jsdom never loads images; this stand-in lets a test decide when one loads or fails. */
-const images: FakeImage[] = [];
-class FakeImage {
-  onload: (() => void) | null = null;
-  onerror: (() => void) | null = null;
-  src = "";
-  referrerPolicy = "";
-  crossOrigin: string | null = null;
-  constructor() {
-    images.push(this);
-  }
-}
+/** jsdom never loads images, so a test decides when one loads or fails. */
+const picture = () => document.querySelector("[data-slot=avatar-image]")!;
 
-beforeEach(() => {
-  images.length = 0;
-  vi.stubGlobal("Image", FakeImage);
-});
-afterEach(() => {
-  cleanup();
-  vi.unstubAllGlobals();
-});
+afterEach(cleanup);
 
-it("shows a question mark for a person without a name", () => {
-  const { container } = render(<Avatar name={null} />);
-  expect(container).toHaveTextContent("?");
+it("shows an icon for a name without letters, and for no name", () => {
+  const { container, rerender } = render(<Avatar name={null} />);
+  expect(container.querySelector("[data-slot=avatar-fallback] .lucide-user-round")).not.toBeNull();
   expect(container.querySelector("[role=img]")).toBeNull();
+  rerender(<Avatar name="+31 20 555 0142" />);
+  expect(container.querySelector(".lucide-user-round")).not.toBeNull();
+  expect(container).toHaveTextContent(/^$/);
+  expect(screen.getByRole("img", { name: "+31 20 555 0142" })).toBeTruthy();
+  rerender(<Avatar name="112" shape="company" />);
+  expect(container.querySelector(".lucide-building-2, .lucide-building2")).not.toBeNull();
+  for (const [name, initials] of [["3M", "3M"], ["🚲", "🚲"], ["李雷", "李雷"]] as const) {
+    rerender(<Avatar name={name} />);
+    expect(container.querySelector("svg"), name).toBeNull();
+    expect(container).toHaveTextContent(initials);
+  }
+});
+
+it("is silent beside a visible name, but still says its badge", () => {
+  render(<Avatar name="Ada Lovelace" isDecorative badge={<i />} badgeLabel="WhatsApp" />);
+  expect(screen.queryByRole("img", { name: "Ada Lovelace" })).toBeNull();
+  expect(screen.getByRole("img", { name: "WhatsApp" })).toBeTruthy();
+  cleanup();
+  render(<Avatar name="Ada Lovelace" isDecorative />);
+  expect(document.querySelector("[data-slot=avatar]")).toHaveAttribute("aria-hidden", "true");
 });
 
 describe("getInitials", () => {
@@ -85,7 +88,7 @@ describe("Avatar", () => {
     );
     expect(screen.getByText("AL")).toBeTruthy();
     expect(screen.queryByRole("img", { name: "Ada" })).toBeNull();
-    act(() => images[0]!.onload?.());
+    fireEvent.load(picture());
     expect(screen.getByRole("img", { name: "Ada" }).getAttribute("src")).toBe("/ada.png");
     expect(screen.queryByText("AL")).toBeNull();
     expect(onStatus).toHaveBeenLastCalledWith("loaded");
@@ -93,8 +96,25 @@ describe("Avatar", () => {
 
   it("keeps the fallback when the image fails", () => {
     render(<Avatar name="Grace Hopper" src="/broken.png" />);
-    act(() => images[0]!.onerror?.());
+    fireEvent.error(picture());
     expect(screen.getByText("GH")).toBeTruthy();
+    expect(picture()).toBeNull();
+  });
+
+  it("loads a picture when it comes near the screen, unless told otherwise", () => {
+    const { container } = render(<><Avatar name="Ada" src="/ada.png" /><Avatar><AvatarImage src="/grace.png" loading="eager" /></Avatar></>);
+    expect([...container.querySelectorAll("img")].map((image) => image.getAttribute("loading"))).toEqual(["lazy", "eager"]);
+    // The attribute only works when it is there before the address.
+    expect(renderToString(<Avatar name="Ada" src="/ada.png" />)).toMatch(/<img[^>]*loading="lazy"[^>]*src="/);
+  });
+
+  it("starts again for another picture", () => {
+    const { rerender } = render(<Avatar name="Ada" src="/a.png" />);
+    fireEvent.error(picture());
+    rerender(<Avatar name="Ada" src="/b.png" />);
+    expect(picture()).toHaveAttribute("src", "/b.png");
+    fireEvent.load(picture());
+    expect(screen.queryByText("AD")).toBeNull();
   });
 
   it("delays the fallback when delayMs is set", () => {
@@ -198,7 +218,7 @@ describe("Avatar badge", () => {
 
   it("works with the compound form and a loaded photo", () => {
     render(<Avatar badge={badge} badgeLabel="Online"><AvatarImage src="/ada.png" alt="Ada" /><AvatarFallback>AL</AvatarFallback></Avatar>);
-    act(() => images[0]!.onload?.());
+    fireEvent.load(picture());
     expect(screen.getByRole("img", { name: "Ada" }).closest('[data-slot="avatar-picture"]')).not.toBeNull();
     expect(screen.getByRole("img", { name: "Online" })).toBeInTheDocument();
   });

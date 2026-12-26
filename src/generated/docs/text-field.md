@@ -30,6 +30,7 @@ owns the label and error rendering.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `autoCapitalize` | `"off" \| "none" \| "on" \| "sentences" \| "words" \| "characters"` |  | Which letters a phone's keyboard makes capitals by itself. |
 | `copyable` | `boolean` | `false` | Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? ""}${value}${suffix ?? ""}` from the live input; disabled when empty or disabled. |
 | `description` | `ReactNode` |  | Helper text under the field (linked via aria-describedby). |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only. |
@@ -215,6 +216,18 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? \"\"}${value}${suffix ?? \"\"}` from the live input; disabled when empty or disabled.",
       "default": false
+    },
+    "autoCapitalize": {
+      "type": "string",
+      "enum": [
+        "off",
+        "none",
+        "on",
+        "sentences",
+        "words",
+        "characters"
+      ],
+      "description": "Which letters a phone's keyboard makes capitals by itself."
     },
     "id": {
       "type": "string"

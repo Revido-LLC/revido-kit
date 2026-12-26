@@ -112,7 +112,7 @@ export function SetupChecklist({
       className={className}
       {...props}
     >
-      <ol className="divide-y divide-border-subtle">
+      <ol className="m-0 divide-y divide-border-subtle">
         {steps.map((step) => {
           const pendingItems = !step.done && step.pending?.length ? step.pending : [];
           const visiblePending = pendingItems.slice(0, visibleLimit);
@@ -146,7 +146,7 @@ export function SetupChecklist({
                   </span>
                 </div>
                 {step.description ? (
-                  <p className="text-body text-foreground-tertiary">{step.description}</p>
+                  <p className="m-0 text-body text-foreground-tertiary">{step.description}</p>
                 ) : null}
                 {pendingItems.length > 0 ? (
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">

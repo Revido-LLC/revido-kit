@@ -349,7 +349,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
       })}
     </div>}
     {showScaleLabels && <div aria-hidden data-slot="meter-scale-labels" className="flex justify-between text-2xs tabular-nums text-foreground-tertiary"><span>{number(0)}</span><span>{number(scaleMax)}</span></div>}
-    {segments && showLegend && <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground-tertiary">
+    {segments && showLegend && <ul className="m-0 flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground-tertiary">
       {parts.map((segment) => <li key={segment.id} className="inline-flex min-w-0 items-center gap-1.5">
         <span aria-hidden className={cn("size-(--size-step-2) shrink-0 rounded-pill", isProjected(segment) ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone])} />
         <span className="min-w-0 wrap-anywhere">{isProjected(segment) ? `${projectedName(segment)}: ${number(segment.value)}` : `${segment.label}: ${ofBasis(segment.value)}`}</span>

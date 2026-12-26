@@ -112,7 +112,7 @@ export function ModelPicker({ models, value, onChange, defaultModel, loading = f
               <Check aria-hidden className={cn("size-(--size-step-4) shrink-0 text-primary", value !== model.id && "invisible")} />
             </ListBoxItem>)}
           </ListBoxSection>)}
-        </ListBox> : <p className="px-2 py-4 text-center text-xs text-foreground-tertiary">{emptyLabel}</p>}
+        </ListBox> : <p className="m-0 px-2 py-4 text-center text-xs text-foreground-tertiary">{emptyLabel}</p>}
         </div>
       </Popover>
     </PopoverTrigger>

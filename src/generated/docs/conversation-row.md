@@ -35,8 +35,9 @@ Use `ListRow` for tasks and records with properties, and `ListRowButton` outside
 | `density` | `"default" \| "comfortable"` | `"default"` | `comfortable` gives the preview a second line. |
 | `isUnread` | `boolean` | `false` | Bold title and full-strength preview, and "Unread" for screen readers. |
 | `isWaiting` | `boolean` | `false` | Bold title, and "Waiting for a reply" for screen readers. |
-| `labels` | `ReactNode` |  | Small badges at the end of the second line. |
+| `labels` | `ReactNode` |  | Small badges at the end of the second line, at most 60% of it; longer ones truncate. |
 | `leading` | `ReactNode` |  | A 40px avatar (`size="xl"`). Give it to every row or to none. |
+| `notice` | `ConversationRowNotice` |  | Last line, for what must stay in view with its button: "Sending" with Undo, or "Price needed". Under `reply`, or alone. |
 | `owner` | `ReactNode` |  | A 20px avatar (`size="sm"`) at the end of the last line. |
 | `preview` | `ReactNode` |  | Subject or last message. Without it the row says "No subject". |
 | `reply` | `ConversationRowReply` |  | Third line: a prepared answer or your last message. |
@@ -78,6 +79,7 @@ Usage fragment · Supply the application values shown below.
       labels={item.isUrgent ? <Badge size="sm" tone="warning">Workshop</Badge> : undefined}
       reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}
       owner={<Avatar size="sm" name={item.owner} />}
+      notice={item.isSending ? { text: "Sending…", action: <Button variant="quiet" size="sm" onPress={() => undo(item.id)}>Undo</Button> } : undefined}
       actions={<Button variant="quiet" size="icon-sm" aria-label="Archive" onPress={() => archive(item.id)}><Archive /></Button>}
       isUnread={item.isUnread}
     />
@@ -162,9 +164,40 @@ Usage fragment · Supply the application values shown below.
       "additionalProperties": false,
       "description": "Third line: a prepared answer or your last message."
     },
+    "notice": {
+      "type": "object",
+      "properties": {
+        "icon": {
+          "x-kit": "node",
+          "description": "Small icon before the text."
+        },
+        "text": {
+          "x-kit": "node",
+          "description": "One line; it truncates."
+        },
+        "action": {
+          "x-kit": "node",
+          "description": "One small button, such as Undo. It is always visible."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "warning",
+            "danger"
+          ],
+          "description": "Color of the icon and text."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "description": "Last line, for what must stay in view with its button: \"Sending\" with Undo, or \"Price needed\". Under `reply`, or alone."
+    },
     "labels": {
       "x-kit": "node",
-      "description": "Small badges at the end of the second line."
+      "description": "Small badges at the end of the second line, at most 60% of it; longer ones truncate."
     },
     "owner": {
       "x-kit": "node",

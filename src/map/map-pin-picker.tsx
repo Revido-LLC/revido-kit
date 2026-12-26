@@ -179,8 +179,8 @@ export function MapPinPicker({ label, value, onChange, defaultCenter, defaultZoo
       <div className="grid text-xs text-foreground-secondary">
         {/* Every line this place can hold keeps its room, so a change of text never resizes the map. */}
         {[setHint, moveHint, onLocate ? failure : null].map((text) => text && <span key={text} aria-hidden className={`${line} invisible`}>{text}</span>)}
-        <p role="status" data-slot="map-pin-picker-hint" className={line}>{canPick && !hasFailed ? value ? moveHint : setHint : null}</p>
-        {hasFailed ? <p role="alert" data-slot="map-pin-picker-error" className={`${line} text-destructive`}>{failure}</p> : null}
+        <p role="status" data-slot="map-pin-picker-hint" className={`m-0 ${line}`}>{canPick && !hasFailed ? value ? moveHint : setHint : null}</p>
+        {hasFailed ? <p role="alert" data-slot="map-pin-picker-error" className={`m-0 ${line} text-destructive`}>{failure}</p> : null}
       </div>
       <div data-slot="map-pin-picker-actions" className="flex flex-wrap gap-2">
         {onLocate ? (

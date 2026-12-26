@@ -33,6 +33,7 @@ picking one record from a known set (use ComboBox) and not for the global
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `autoCapitalize` | `"off" \| "none" \| "on" \| "sentences" \| "words" \| "characters"` |  | Which letters a phone's keyboard makes capitals by itself. |
 | `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -201,6 +202,18 @@ Usage fragment · Supply the application values shown below.
     "placeholder": {
       "type": "string",
       "description": "Hint shown while the field is empty."
+    },
+    "autoCapitalize": {
+      "type": "string",
+      "enum": [
+        "off",
+        "none",
+        "on",
+        "sentences",
+        "words",
+        "characters"
+      ],
+      "description": "Which letters a phone's keyboard makes capitals by itself."
     },
     "id": {
       "type": "string"

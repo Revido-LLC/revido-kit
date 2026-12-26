@@ -187,7 +187,7 @@ export function AccordionTrigger({ className, children, ...props }: AccordionTri
   const compact = density === "compact";
 
   return (
-    <Heading className="min-w-0">
+    <Heading className="m-0 min-w-0">
       <AriaButton
         {...props}
         slot="trigger"

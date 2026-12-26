@@ -150,22 +150,22 @@ export function EditorReadOnly({
         break;
       }
       case "paragraph":
-        content = <p style={["left", "center", "right", "justify"].includes(String(a.textAlign)) ? { textAlign: a.textAlign as "left" | "center" | "right" | "justify" } : undefined}>{children}</p>;
+        content = <p className="m-0" style={["left", "center", "right", "justify"].includes(String(a.textAlign)) ? { textAlign: a.textAlign as "left" | "center" | "right" | "justify" } : undefined}>{children}</p>;
         break;
       case "heading":
         content = createElement(`h${Number(a.level ?? 1)}`, null, children);
         break;
       case "blockquote":
-        content = <blockquote>{children}</blockquote>;
+        content = <blockquote className="m-0">{children}</blockquote>;
         break;
       case "bulletList":
-        content = <ul>{children}</ul>;
+        content = <ul className="m-0">{children}</ul>;
         break;
       case "orderedList":
-        content = <ol start={Number(a.start ?? 1)}>{children}</ol>;
+        content = <ol className="m-0" start={Number(a.start ?? 1)}>{children}</ol>;
         break;
       case "taskList":
-        content = <ul data-type="taskList">{children}</ul>;
+        content = <ul className="m-0" data-type="taskList">{children}</ul>;
         break;
       case "listItem":
         content = <li>{children}</li>;
@@ -183,7 +183,7 @@ export function EditorReadOnly({
         break;
       case "codeBlock":
         content = (
-          <pre>
+          <pre className="m-0">
             <code>{children}</code>
           </pre>
         );
@@ -192,7 +192,7 @@ export function EditorReadOnly({
         content = <br />;
         break;
       case "horizontalRule":
-        content = <hr />;
+        content = <hr className="m-0" />;
         break;
       case "image":
         content = <ReadOnlyImage attrs={a} />;

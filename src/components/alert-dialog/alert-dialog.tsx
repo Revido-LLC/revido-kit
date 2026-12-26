@@ -131,7 +131,7 @@ export function AlertDialog({
           {hold ? (
             // Sighted hint; screen readers get the same instruction on the button itself.
             // Spacing from optional body children comes from DialogBody's flex gap.
-            <p aria-hidden data-slot="alert-dialog-hold-hint" className="text-xs text-foreground-tertiary">
+            <p aria-hidden data-slot="alert-dialog-hold-hint" className="m-0 text-xs text-foreground-tertiary">
               {t("Press and hold the button for {seconds} seconds to confirm.", { seconds: formatSeconds(holdDurationMs) })}
             </p>
           ) : null}

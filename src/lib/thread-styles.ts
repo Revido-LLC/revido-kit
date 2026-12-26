@@ -14,6 +14,7 @@ export const conversationRowStyle = {
   preview: "text-sm",
   reply: "gap-1.5 pt-1 text-body text-foreground-tertiary",
   value: "font-semibold text-foreground tabular-nums",
+  noticeTone: { neutral: "", warning: "text-warning", danger: "text-destructive" },
 } as const;
 
 /** 64px tall with a 36px avatar. Without room for the name the actions take a second row, and with very large text on a phone the avatar goes. */

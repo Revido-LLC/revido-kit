@@ -250,7 +250,7 @@ export function StackedBarChart({
       {maximum === 0 ? (
         <p
           data-slot="stacked-bar-chart-empty"
-          className="py-8 text-center text-body text-foreground-tertiary"
+          className="m-0 py-8 text-center text-body text-foreground-tertiary"
         >
           {t("No data to display")}
         </p>

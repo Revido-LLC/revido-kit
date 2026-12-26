@@ -188,7 +188,7 @@ export function ConversationOutline({
       }}
       {...props}
     >
-      <ol className="flex flex-col items-end gap-1">
+      <ol className="m-0 flex flex-col items-end gap-1">
         {items.map((item, index) => <li key={item.targetId}>
           <OutlineAction
             aria-label={item.label}

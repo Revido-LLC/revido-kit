@@ -19,7 +19,7 @@ export interface KitThemeScopeProps {
 
 /** Variables that came later and follow an older one, so conversations and labels keep the look they had. */
 const FOLLOWING: KitThemeSnapshot["variables"] = {
-  "--background-brand": "var(--badge-primary)", "--radius-bubble": "var(--radius-dialog)",
+  "--background-brand": "var(--badge-primary)", "--radius-bubble": "var(--radius-dialog)", "--radius-composer": "calc(var(--radius-dialog) * 1.8)",
   "--chat": "var(--background-canvas)", "--chat-incoming": "var(--background-raised)", "--chat-outgoing": "var(--primary-subtle)",
   "--chat-outgoing-foreground": "var(--foreground)", "--chat-outgoing-secondary": "var(--foreground-secondary)", "--chat-outgoing-accent": "var(--primary-text)", "--chat-outgoing-well": "var(--background-hover)",
   "--chat-success": "var(--success-subtle)", "--chat-success-foreground": "var(--foreground)", "--chat-success-secondary": "var(--foreground-secondary)", "--chat-success-accent": "var(--primary-text)", "--chat-success-well": "var(--background-hover)",

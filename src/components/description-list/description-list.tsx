@@ -54,13 +54,13 @@ export function DescriptionList({ items, columns = "auto", layout = "stacked", c
   const inline = layout === "inline";
   return (
     <div {...props} ref={ref} data-slot="description-list" className={cn("@container/description-list min-w-0", className)}>
-      <dl className={cn("grid min-w-0", inline ? "grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1" : ["gap-x-6 gap-y-4", COLUMNS[columns]])}>
+      <dl className={cn("m-0 grid min-w-0", inline ? "grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1" : ["gap-x-6 gap-y-4", COLUMNS[columns]])}>
         {items.map(({ term, details }, index) => {
           const empty = isEmpty(details);
           return (
             <div key={`${index}:${term}`} data-slot="description-list-item" data-empty={empty || undefined} className={inline ? "col-span-2 grid min-w-0 grid-cols-subgrid items-baseline" : "flex min-w-0 flex-col gap-0.5"}>
               <dt className="min-w-0 text-xs leading-4 text-foreground-tertiary">{term}</dt>
-              <dd className={cn("min-w-0 break-words text-body", empty ? "text-foreground-tertiary" : "text-foreground")}>
+              <dd className={cn("m-0 min-w-0 break-words text-body", empty ? "text-foreground-tertiary" : "text-foreground")}>
                 {empty ? (
                   <>
                     <span aria-hidden>—</span>

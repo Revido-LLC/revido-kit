@@ -70,7 +70,7 @@ export function Steps({ ref, steps, currentStep, onStepPress, className, "aria-l
       data-slot="steps"
       className={cn("@container/steps flex min-w-0 flex-col gap-1.5", className)}
     >
-      <ol className="flex min-w-0 items-center gap-2">
+      <ol className="m-0 flex min-w-0 items-center gap-2">
         {steps.map((step, index) => {
           const state: StepState = index < currentIndex ? "done" : index === currentIndex ? "current" : "next";
           const isLast = index === steps.length - 1;
@@ -119,7 +119,7 @@ export function Steps({ ref, steps, currentStep, onStepPress, className, "aria-l
           );
         })}
       </ol>
-      <p aria-hidden data-slot="steps-caption" className="hidden text-2xs text-foreground-tertiary @max-[32rem]/steps:block">
+      <p aria-hidden data-slot="steps-caption" className="m-0 hidden text-2xs text-foreground-tertiary @max-[32rem]/steps:block">
         {t("Step {current} of {total}", { current: currentIndex + 1, total: steps.length })}
       </p>
     </nav>

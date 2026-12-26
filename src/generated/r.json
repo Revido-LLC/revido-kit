@@ -3989,7 +3989,7 @@
         {
           "path": "components/conversation-row.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-row\n// Supply your own: conversations, openId, open, archive\nimport { ConversationRow, ListView, Avatar, Badge, Button } from \"@revido/kit\";\nimport { PencilLine, Archive } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Conversations\" items={conversations} selectedKeys={[openId]} onSelectionChange={open} disallowEmptySelection>\n      {(item) => (\n        <ConversationRow\n          id={item.id}\n          leading={<Avatar size=\"xl\" name={item.name} src={item.photo} />}\n          title={item.name}\n          time={item.time}\n          preview={item.lastMessage}\n          labels={item.isUrgent ? <Badge size=\"sm\" tone=\"warning\">Workshop</Badge> : undefined}\n          reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}\n          owner={<Avatar size=\"sm\" name={item.owner} />}\n          actions={<Button variant=\"quiet\" size=\"icon-sm\" aria-label=\"Archive\" onPress={() => archive(item.id)}><Archive /></Button>}\n          isUnread={item.isUnread}\n        />\n      )}\n    </ListView>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation-row\n// Supply your own: conversations, openId, open, undo, archive\nimport { ConversationRow, ListView, Avatar, Badge, Button } from \"@revido/kit\";\nimport { PencilLine, Archive } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Conversations\" items={conversations} selectedKeys={[openId]} onSelectionChange={open} disallowEmptySelection>\n      {(item) => (\n        <ConversationRow\n          id={item.id}\n          leading={<Avatar size=\"xl\" name={item.name} src={item.photo} />}\n          title={item.name}\n          time={item.time}\n          preview={item.lastMessage}\n          labels={item.isUrgent ? <Badge size=\"sm\" tone=\"warning\">Workshop</Badge> : undefined}\n          reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}\n          owner={<Avatar size=\"sm\" name={item.owner} />}\n          notice={item.isSending ? { text: \"Sending…\", action: <Button variant=\"quiet\" size=\"sm\" onPress={() => undo(item.id)}>Undo</Button> } : undefined}\n          actions={<Button variant=\"quiet\" size=\"icon-sm\" aria-label=\"Archive\" onPress={() => archive(item.id)}><Archive /></Button>}\n          isUnread={item.isUnread}\n        />\n      )}\n    </ListView>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8876,7 +8876,7 @@
         {
           "path": "components/sheet.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet\n// Supply your own: hasUnsavedEdits\nimport { Sheet, SheetHeader, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet\n// Supply your own: hasUnsavedEdits\nimport { Sheet, SheetHeader, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8904,7 +8904,7 @@
         {
           "path": "components/sheet-body.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-body\n// Supply your own: hasUnsavedEdits\nimport { SheetBody, Sheet, SheetHeader, SheetTitle, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-body\n// Supply your own: hasUnsavedEdits\nimport { SheetBody, Sheet, SheetHeader, SheetTitle, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8988,7 +8988,7 @@
         {
           "path": "components/sheet-footer.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-footer\n// Supply your own: hasUnsavedEdits\nimport { SheetFooter, Sheet, SheetHeader, SheetTitle, SheetBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-footer\n// Supply your own: hasUnsavedEdits\nimport { SheetFooter, Sheet, SheetHeader, SheetTitle, SheetBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9016,7 +9016,7 @@
         {
           "path": "components/sheet-header.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-header\n// Supply your own: hasUnsavedEdits\nimport { SheetHeader, Sheet, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-header\n// Supply your own: hasUnsavedEdits\nimport { SheetHeader, Sheet, SheetTitle, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9044,7 +9044,7 @@
         {
           "path": "components/sheet-title.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-title\n// Supply your own: hasUnsavedEdits\nimport { SheetTitle, Sheet, SheetHeader, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sheet-title\n// Supply your own: hasUnsavedEdits\nimport { SheetTitle, Sheet, SheetHeader, SheetBody, SheetFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {

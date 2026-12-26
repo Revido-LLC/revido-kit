@@ -159,8 +159,8 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   }
   return <div role="group" data-slot="timeline" aria-label={label} className={cn("min-w-0 flex flex-col gap-3", className)}>
     {groups.map((group, index) => <div role="group" key={`${group.key}:${index}`} aria-label={group.title}>
-      <h4 className="text-xs font-medium text-foreground-tertiary">{group.title}</h4>
-      <ol role="list">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
+      <h4 className="m-0 text-xs font-medium text-foreground-tertiary">{group.title}</h4>
+      <ol className="m-0" role="list">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
     </div>)}
     {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? showLessLabel : showMoreLabel(hidden)}</Button> : null}
   </div>;

@@ -448,6 +448,7 @@ component follows, so nothing needs a class or a CSS override.
 | `radius.button` | `9999` (pill) | Buttons, icon buttons, segmented tabs, button toolbars |
 | `radius.badge` | `9999` (pill) | Badges, tags and chips |
 | `radius.control`, `.card`, `.dialog` | `6`, `8`, `10` | Fields and menu items, cards, dialogs (px) |
+| `radius.composer` | `18` | Sheet of a raised composer (px) |
 | `shadow.card` | `1` | Card shadow: `0` is flat, `0.5` half as dark |
 | `shadow.hover` | `1` | Lift and halo of hovered fields, checkboxes, switches and clickable cards |
 | `shadow.button` | `0` | Depth of primary buttons: `1` is a light top edge and a small brand shadow |

@@ -2384,10 +2384,18 @@
           "source": "kit"
         },
         {
+          "name": "isDecorative",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read.",
+          "source": "kit"
+        },
+        {
           "name": "name",
           "type": "string",
           "required": false,
-          "description": "Person or company: the initials and the accessible name.",
+          "description": "Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon.",
           "source": "kit"
         },
         {
@@ -2584,7 +2592,7 @@
       "category": "data-display",
       "status": "stable",
       "description": "The Avatar's image.",
-      "docs": "The Avatar's image. Only rendered once it has loaded; until then (or on error) the fallback shows.",
+      "docs": "The Avatar's image. The fallback shows until it has loaded, and when it fails. It loads when it comes near the\nscreen, so a long list asks for few pictures at once; `loading=\"eager\"` loads it at once.",
       "whenToUse": [
         "Use AvatarImage when composing Avatar.",
         "Assignees, authors, attendees and owners — `shape=\"person\"`.",
@@ -8809,10 +8817,10 @@
         },
         {
           "name": "maxHeight",
-          "type": "number",
+          "type": "number | string",
           "required": false,
-          "default": "480",
-          "description": "Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same.",
+          "default": "480 pixels, and at most 40% of the window's height",
+          "description": "Maximum text height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`. Give EditorComposer the\nsame.",
           "source": "kit"
         },
         {
@@ -9751,7 +9759,7 @@
         {
           "name": "Inbox",
           "description": "Unread, prepared and answered conversations. Point at a row, or select it, to see its actions.",
-          "code": "<ListView aria-label=\"Conversations\" items={conversations} selectedKeys={[openId]} onSelectionChange={open} disallowEmptySelection>\n  {(item) => (\n    <ConversationRow\n      id={item.id}\n      leading={<Avatar size=\"xl\" name={item.name} src={item.photo} />}\n      title={item.name}\n      time={item.time}\n      preview={item.lastMessage}\n      labels={item.isUrgent ? <Badge size=\"sm\" tone=\"warning\">Workshop</Badge> : undefined}\n      reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}\n      owner={<Avatar size=\"sm\" name={item.owner} />}\n      actions={<Button variant=\"quiet\" size=\"icon-sm\" aria-label=\"Archive\" onPress={() => archive(item.id)}><Archive /></Button>}\n      isUnread={item.isUnread}\n    />\n  )}\n</ListView>"
+          "code": "<ListView aria-label=\"Conversations\" items={conversations} selectedKeys={[openId]} onSelectionChange={open} disallowEmptySelection>\n  {(item) => (\n    <ConversationRow\n      id={item.id}\n      leading={<Avatar size=\"xl\" name={item.name} src={item.photo} />}\n      title={item.name}\n      time={item.time}\n      preview={item.lastMessage}\n      labels={item.isUrgent ? <Badge size=\"sm\" tone=\"warning\">Workshop</Badge> : undefined}\n      reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}\n      owner={<Avatar size=\"sm\" name={item.owner} />}\n      notice={item.isSending ? { text: \"Sending…\", action: <Button variant=\"quiet\" size=\"sm\" onPress={() => undo(item.id)}>Undo</Button> } : undefined}\n      actions={<Button variant=\"quiet\" size=\"icon-sm\" aria-label=\"Archive\" onPress={() => archive(item.id)}><Archive /></Button>}\n      isUnread={item.isUnread}\n    />\n  )}\n</ListView>"
         },
         {
           "name": "Two preview lines",
@@ -9809,7 +9817,7 @@
           "name": "labels",
           "type": "ReactNode",
           "required": false,
-          "description": "Small badges at the end of the second line.",
+          "description": "Small badges at the end of the second line, at most 60% of it; longer ones truncate.",
           "source": "kit"
         },
         {
@@ -9817,6 +9825,13 @@
           "type": "ReactNode",
           "required": false,
           "description": "A 40px avatar (`size=\"xl\"`). Give it to every row or to none.",
+          "source": "kit"
+        },
+        {
+          "name": "notice",
+          "type": "ConversationRowNotice",
+          "required": false,
+          "description": "Last line, for what must stay in view with its button: \"Sending\" with Undo, or \"Price needed\". Under `reply`, or alone.",
           "source": "kit"
         },
         {
@@ -14226,10 +14241,10 @@
         },
         {
           "name": "maxHeight",
-          "type": "number",
+          "type": "number | string",
           "required": false,
-          "default": "480",
-          "description": "Maximum expanded editor height in CSS pixels.",
+          "default": "480 pixels, and at most 40% of the window's height",
+          "description": "Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`.",
           "source": "kit"
         },
         {
@@ -32499,6 +32514,13 @@
       ],
       "props": [
         {
+          "name": "autoCapitalize",
+          "type": "\"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\"",
+          "required": false,
+          "description": "Which letters a phone's keyboard makes capitals by itself.",
+          "source": "kit"
+        },
+        {
           "name": "className",
           "type": "string",
           "required": false,
@@ -33769,8 +33791,8 @@
       "examples": [
         {
           "name": "Decision phone sheet",
-          "description": "The bottom sheet stops at 95vh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.",
-          "code": "<Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
+          "description": "The bottom sheet stops at 95dvh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.",
+          "code": "<Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
         },
         {
           "name": "Form drawer",
@@ -33867,8 +33889,8 @@
           "name": "maxHeight",
           "type": "MaxHeight<number | string>",
           "required": false,
-          "default": "\"95vh\"",
-          "description": "Maximum height of a bottom sheet. Defaults to `95vh`.",
+          "default": "\"95dvh\"",
+          "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
           "source": "kit"
         },
         {
@@ -33958,7 +33980,7 @@
         {
           "name": "Decision phone sheet",
           "description": "Shows SheetBody in the Sheet pattern. Use it when composing that part of Sheet.",
-          "code": "<Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
+          "code": "<Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
         }
       ],
       "props": [
@@ -34246,7 +34268,7 @@
         {
           "name": "Decision phone sheet",
           "description": "Shows SheetFooter in the Sheet pattern. Use it when composing that part of Sheet.",
-          "code": "<Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
+          "code": "<Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
         }
       ],
       "props": [
@@ -34314,7 +34336,7 @@
         {
           "name": "Decision phone sheet",
           "description": "Shows SheetHeader in the Sheet pattern. Use it when composing that part of Sheet.",
-          "code": "<Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
+          "code": "<Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
         }
       ],
       "props": [
@@ -34382,7 +34404,7 @@
         {
           "name": "Decision phone sheet",
           "description": "Shows SheetTitle in the Sheet pattern. Use it when composing that part of Sheet.",
-          "code": "<Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
+          "code": "<Sheet side=\"bottom\" maxHeight=\"95dvh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
         }
       ],
       "props": [
@@ -38813,6 +38835,13 @@
       ],
       "props": [
         {
+          "name": "autoCapitalize",
+          "type": "\"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\"",
+          "required": false,
+          "description": "Which letters a phone's keyboard makes capitals by itself.",
+          "source": "kit"
+        },
+        {
           "name": "copyable",
           "type": "boolean",
           "required": false,
@@ -39142,7 +39171,7 @@
           "name": "actions",
           "type": "ReactNode",
           "required": false,
-          "description": "Controls at the end, on one row: an owner picker and one more-menu.",
+          "description": "Controls at the end: an owner picker and one more-menu. Without room for them they take a second row.",
           "source": "kit"
         },
         {

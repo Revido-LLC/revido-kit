@@ -61,11 +61,11 @@ export function ConversationEmpty({
     <section ref={ref} data-slot="conversation-empty" data-align={align} className={cn("flex max-w-xl self-center flex-col justify-center gap-4 py-12", align === "center" && "items-center text-center", className)} {...props}>
       {Icon ? <Icon aria-hidden className="size-(--size-step-6) text-foreground-tertiary" strokeWidth={1.5} /> : null}
       <div className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">{title}</h2>
-        {description != null ? <p className="text-sm leading-relaxed text-foreground-secondary">{description}</p> : null}
+        <h2 className="m-0 text-lg font-semibold tracking-tight text-foreground">{title}</h2>
+        {description != null ? <p className="m-0 text-sm leading-relaxed text-foreground-secondary">{description}</p> : null}
       </div>
       {showSuggestions ? (
-        <ul aria-label={suggestionsLabel} className={cn("flex flex-col gap-1", align === "center" ? "items-center" : "items-start")}>
+        <ul aria-label={suggestionsLabel} className={cn("m-0 flex flex-col gap-1", align === "center" ? "items-center" : "items-start")}>
           {visibleSuggestions.map((suggestion) => {
             const SuggestionIcon = suggestion.icon == null ? ArrowUpRight : typeof suggestion.icon === "string" ? Object.hasOwn(iconRegistry, suggestion.icon) ? iconRegistry[suggestion.icon] : undefined : suggestion.icon;
             return <li key={suggestion.id ?? suggestion.label} className="max-w-full">

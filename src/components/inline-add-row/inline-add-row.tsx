@@ -97,7 +97,7 @@ export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, ful
         </> : <Button ref={triggerRef} variant="ghost" disabled={!onCreate && !onOpenFullForm} className="h-auto min-h-0 min-w-0 flex-1 justify-start gap-2 rounded-control px-0 py-0 text-body font-normal text-foreground-tertiary hover:bg-transparent hover:text-foreground active:bg-transparent pressed:bg-transparent" onPress={() => { if (onCreate) changeOpen(true); else onOpenFullForm?.(); }}><Icon as={Plus} size="sm" /><span className="truncate">{label}</span></Button>}
         {onOpenFullForm && onCreate && <Button variant="ghost" size="icon-sm" aria-label={fullFormLabel} title={fullFormLabel} disabled={pending} onPress={onOpenFullForm}><Icon as={PanelRightOpen} size="sm" tone="tertiary" /></Button>}
       </div>
-      {error && <p role="alert" className="px-3 py-1 text-xs text-destructive">{error}</p>}
+      {error && <p role="alert" className="m-0 px-3 py-1 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

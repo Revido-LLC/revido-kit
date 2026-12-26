@@ -393,7 +393,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
     onColumnWidthsChange?.(updated);
   }
   return <div {...props} ref={rootRef} data-slot="data-grid" className={cn("flex min-w-0 flex-col gap-2 text-foreground", className)}>
-    <p id={`${id}-instructions`} className="sr-only">{t("Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.")}</p>
+    <p id={`${id}-instructions`} className="m-0 sr-only">{t("Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.")}</p>
     <span role="status" aria-live="polite" className="sr-only">{loading ? t("Loading {label}", { label }) : announcement}</span>
     {showColumnControls ? <div role="group" aria-label={t("{label} columns", { label })} className="flex flex-wrap gap-3">{columns.map((column) =>
       <Checkbox key={column.id} isDisabled={!!editing || isDisabled || (visible.length === 1 && currentVisibility[column.id] !== false)} isSelected={currentVisibility[column.id] !== false}

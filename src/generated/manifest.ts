@@ -1743,7 +1743,11 @@ export const manifest: KitManifest = {
           "size": {"type":"string","enum":["xs","sm","md","lg","xl","2xl"],"description":"16 · 20 · 24 · 32 · 40 · 64 px. Default `lg` or the group's size."},
           "shape": {"type":"string","enum":["person","company"],"description":"`person` (circle, default) or `company` (rounded square)."},
           "src": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Image URL. The initials show without it."},
-          "name": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Person or company: the initials and the accessible name."},
+          "name": {
+            "anyOf": [{"type":"string"},{"type":"null"}],
+            "description": "Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon."
+          },
+          "isDecorative": {"type":"boolean","description":"The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read.","default":false},
           "color": {
             "type": "string",
             "enum": ["neutral","auto","amber","blue","cyan","green","lime","pink","red","violet"],
@@ -1932,13 +1936,14 @@ export const manifest: KitManifest = {
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "id": {"type":"string"},
-          "alt": {"type":"string","default":""}
+          "alt": {"type":"string","default":""},
+          "loading": {"type":"string","enum":["eager","lazy"],"default":"lazy"}
         },
         "additionalProperties": false,
         "x-kit-aria": true
       },
       "aria": true,
-      "inherits": {"from":"ImgHTMLAttributes","count":287,"note":"standard attributes are accepted but not listed"},
+      "inherits": {"from":"ImgHTMLAttributes","count":286,"note":"standard attributes are accepted but not listed"},
       "slots": ["children"],
       "events": [{"name":"onLoadingStatusChange","payload":{"type":"string","enum":["idle","loading","loaded","error"]}}],
       "actions": [],
@@ -6312,7 +6317,11 @@ export const manifest: KitManifest = {
             "description": "Quiet tools at the start and actions, such as Edit and Send, at the end."
           },
           "minHeight": {"type":"number","description":"Minimum text height in CSS pixels. Give EditorComposer the same.","default":64},
-          "maxHeight": {"type":"number","description":"Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same.","default":480},
+          "maxHeight": {
+            "anyOf": [{"type":"number"},{"type":"string"}],
+            "description": "Maximum text height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`. Give EditorComposer the\nsame.",
+            "default": 480
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -6963,7 +6972,19 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "Third line: a prepared answer or your last message."
           },
-          "labels": {"x-kit":"node","description":"Small badges at the end of the second line."},
+          "notice": {
+            "type": "object",
+            "properties": {
+              "icon": {"x-kit":"node","description":"Small icon before the text."},
+              "text": {"x-kit":"node","description":"One line; it truncates."},
+              "action": {"x-kit":"node","description":"One small button, such as Undo. It is always visible."},
+              "tone": {"type":"string","enum":["neutral","warning","danger"],"description":"Color of the icon and text."}
+            },
+            "required": ["text"],
+            "additionalProperties": false,
+            "description": "Last line, for what must stay in view with its button: \"Sending\" with Undo, or \"Price needed\". Under `reply`, or alone."
+          },
+          "labels": {"x-kit":"node","description":"Small badges at the end of the second line, at most 60% of it; longer ones truncate."},
           "owner": {"x-kit":"node","description":"A 20px avatar (`size=\"sm\"`) at the end of the last line."},
           "actions": {"x-kit":"node","description":"One or two `quiet` `icon-sm` buttons, or one menu. Always visible on touch."},
           "isUnread": {"type":"boolean","description":"Bold title and full-strength preview, and \"Unread\" for screen readers.","default":false},
@@ -10963,7 +10984,11 @@ export const manifest: KitManifest = {
           "hasDraft": {"type":"boolean","description":"Keep the compact editor expanded for a draft outside the document.","default":false},
           "storageKey": {"type":"string","description":"Persists a resized editor height under this key."},
           "minHeight": {"type":"number","description":"Minimum expanded editor height in CSS pixels.","default":64},
-          "maxHeight": {"type":"number","description":"Maximum expanded editor height in CSS pixels.","default":480},
+          "maxHeight": {
+            "anyOf": [{"type":"number"},{"type":"string"}],
+            "description": "Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`.",
+            "default": 480
+          },
           "sendLabel": {"type":"string","description":"Accessible send name. Pass a translation for non-English UIs.","default":"Send comment"},
           "dropLabel": {"type":"string","description":"Polite drag overlay. Pass a translation for non-English UIs.","default":"Drop files to attach"},
           "resizeLabel": {"type":"string","description":"Resize handle name. Pass a translation for non-English UIs.","default":"Resize composer"},
@@ -24475,6 +24500,11 @@ export const manifest: KitManifest = {
             "default": "control"
           },
           "placeholder": {"type":"string","description":"Hint shown while the field is empty."},
+          "autoCapitalize": {
+            "type": "string",
+            "enum": ["off","none","on","sentences","words","characters"],
+            "description": "Which letters a phone's keyboard makes capitals by itself."
+          },
           "id": {"type":"string"},
           "name": {"type":"string"},
           "form": {"type":"string"},
@@ -25386,8 +25416,8 @@ export const manifest: KitManifest = {
           },
           "maxHeight": {
             "anyOf": [{"type":"string"},{"type":"number"},{"type":"string"}],
-            "description": "Maximum height of a bottom sheet. Defaults to `95vh`.",
-            "default": "95vh"
+            "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
+            "default": "95dvh"
           },
           "className": {
             "type": "string",
@@ -29645,6 +29675,11 @@ export const manifest: KitManifest = {
             "description": "Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? \"\"}${value}${suffix ?? \"\"}` from the live input; disabled when empty or disabled.",
             "default": false
           },
+          "autoCapitalize": {
+            "type": "string",
+            "enum": ["off","none","on","sentences","words","characters"],
+            "description": "Which letters a phone's keyboard makes capitals by itself."
+          },
           "id": {"type":"string"},
           "name": {"type":"string"},
           "form": {"type":"string"},
@@ -29729,7 +29764,7 @@ export const manifest: KitManifest = {
           "description": {"x-kit":"node","description":"One quiet line, such as an address and a channel."},
           "leading": {"x-kit":"node","description":"An avatar, shown at 36px."},
           "labels": {"x-kit":"node","description":"Small badges after the title. One that does not fit beside the whole title is hidden."},
-          "actions": {"x-kit":"node","description":"Controls at the end, on one row: an owner picker and one more-menu."},
+          "actions": {"x-kit":"node","description":"Controls at the end: an owner picker and one more-menu. Without room for them they take a second row."},
           "backLabel": {"type":"string","description":"Name of the back button.","default":"Back"},
           "backUntil": {"type":"string","enum":["md","lg"],"description":"Hide the back button from this width, where the list stands beside the thread."},
           "headingLevel": {"type":"number","enum":[1,2,3,4,5,6],"description":"Heading level of the title.","default":2},

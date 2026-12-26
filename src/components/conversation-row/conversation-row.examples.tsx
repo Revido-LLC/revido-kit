@@ -48,6 +48,15 @@ function Inbox() {
         reply={{ text: "You: I can take six on Monday." }}
         actions={rowActions}
       />
+      <ConversationRow
+        id="ana"
+        leading={<Avatar size="xl" name="Ana Lima" />}
+        title="Ana Lima"
+        time="Yesterday"
+        preview="Invoice for the new saddle"
+        notice={{ text: "Sending…", action: <Button variant="quiet" size="sm">Undo</Button> }}
+        actions={rowActions}
+      />
     </ListView>
   );
 }
@@ -82,6 +91,7 @@ export const { meta, examples } = defineExamples(
       labels={item.isUrgent ? <Badge size="sm" tone="warning">Workshop</Badge> : undefined}
       reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}
       owner={<Avatar size="sm" name={item.owner} />}
+      notice={item.isSending ? { text: "Sending…", action: <Button variant="quiet" size="sm" onPress={() => undo(item.id)}>Undo</Button> } : undefined}
       actions={<Button variant="quiet" size="icon-sm" aria-label="Archive" onPress={() => archive(item.id)}><Archive /></Button>}
       isUnread={item.isUnread}
     />

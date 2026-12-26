@@ -254,7 +254,7 @@ export function WorkItemRow<T extends WorkItem>({ item, onOpen, onNameChange, id
         </div>}
         {children}
       </div>
-      {error && <p role="alert" className="px-1 py-1 text-xs text-destructive">{error}</p>}
+      {error && <p role="alert" className="m-0 px-1 py-1 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

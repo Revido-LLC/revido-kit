@@ -145,7 +145,7 @@ function OptionList({
   const multiple = field.multiple !== false;
   if (field.renderValueControl) {
     return (
-      <fieldset disabled={isDisabled} data-slot="filter-value-control" className={cn("flex min-w-0 flex-col gap-2 border-0 p-3 shadow-none outline-none", fill && "h-full min-h-0")}>
+      <fieldset disabled={isDisabled} data-slot="filter-value-control" className={cn("m-0 flex min-w-0 flex-col gap-2 border-0 p-3 shadow-none outline-none", fill && "h-full min-h-0")}>
         <span className="text-xs font-medium text-foreground-tertiary">{field.label}</span>
         {field.renderValueControl({
           value: selected[0] ?? "",
@@ -176,7 +176,7 @@ function OptionList({
         }}
       />
       {field.searchError ? (
-        <p role="alert" className="border-b border-border-subtle px-3 py-2 text-xs text-destructive">
+        <p role="alert" className="m-0 border-b border-border-subtle px-3 py-2 text-xs text-destructive">
           {field.searchError}
         </p>
       ) : null}

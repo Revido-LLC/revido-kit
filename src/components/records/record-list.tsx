@@ -105,7 +105,7 @@ export function RecordList({ refs, results, onOpen, density = "compact", label, 
       })}
     </div>
     {renderable.length > 10 && !expanded ? <Button variant="ghost" onPress={() => setExpanded(true)}>{t("Show {count} more", { count: renderable.length - 10 })}</Button> : null}
-    {unavailable > 0 && !oneUnavailable ? <p className="px-3 text-xs text-foreground-secondary">{unavailable === 1 ? t("1 record isn't available to you") : t("{count} records aren't available to you", { count: unavailable })}</p> : null}
+    {unavailable > 0 && !oneUnavailable ? <p className="m-0 px-3 text-xs text-foreground-secondary">{unavailable === 1 ? t("1 record isn't available to you") : t("{count} records aren't available to you", { count: unavailable })}</p> : null}
     {errors > 0 ? <div role="status" className="px-3 text-xs"><span>{errorLabel}</span><Button variant="ghost" onPress={() => void retry(true)} disabled={retrying}>{retrying ? t("Retrying…") : t("Retry")}</Button></div> : null}
   </div>;
 }

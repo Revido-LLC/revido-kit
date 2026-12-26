@@ -155,7 +155,7 @@ export function Disclosure({
       {({ isExpanded: expanded }) => (
         <>
           <div className={cn("grid min-w-0 items-start", hasHeaderActions ? "grid-cols-[minmax(0,1fr)_auto] gap-x-2" : "grid-cols-[minmax(0,1fr)]", compact ? "py-2" : "py-3", sectionInset && (compact ? "px-4" : "px-6"))}>
-            <Heading level={3} className="col-start-1 row-start-1 min-w-0">
+            <Heading level={3} className="m-0 col-start-1 row-start-1 min-w-0">
               <AriaButton
                 slot="trigger"
                 aria-describedby={description ? descriptionId : undefined}
@@ -171,7 +171,7 @@ export function Disclosure({
                 {count !== undefined ? <span className="flex h-lh shrink-0 items-center"><Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge></span> : null}
               </AriaButton>
             </Heading>
-            {description ? <p id={descriptionId} data-slot="disclosure-description" className={cn("col-start-1 row-start-2 line-clamp-2 ps-(--disclosure-title-start) font-normal text-foreground-tertiary", compact ? "text-xs" : "text-body")}>{description}</p> : null}
+            {description ? <p id={descriptionId} data-slot="disclosure-description" className={cn("m-0 col-start-1 row-start-2 line-clamp-2 ps-(--disclosure-title-start) font-normal text-foreground-tertiary", compact ? "text-xs" : "text-body")}>{description}</p> : null}
             {hasHeaderActions ? <div data-slot="disclosure-actions" className="col-start-2 row-start-1 flex min-h-control-compact items-center gap-1">
               {actions}{headerActions}
               {addAction ? <span data-slot="disclosure-add" className="inline-flex">{renderAdd()}</span> : null}

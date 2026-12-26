@@ -194,7 +194,7 @@ export function EmailMessage({
       highlighted && "chat-highlight",
       className,
     )}>
-    {subject && !thread ? <h2 data-slot="email-subject" className={cn(EMAIL_SUBJECT, "wrap-anywhere")}>{subject}</h2> : null}
+    {subject && !thread ? <h2 data-slot="email-subject" className={cn("m-0", EMAIL_SUBJECT, "wrap-anywhere")}>{subject}</h2> : null}
     <EmailRow
       ref={headerRef}
       className={collapsible ? "cursor-pointer" : undefined}
@@ -237,7 +237,7 @@ export function EmailMessage({
         className={cn("flex min-w-0 flex-col rounded-sm", draft && onOpen && "cursor-text has-[>button:focus-visible]:ring-2 has-[>button:focus-visible]:ring-ring")}>
         {draft && onOpen ? <button type="button" onClick={onOpen} className="sr-only start-0">{openLabel ?? t("Edit draft")}</button> : null}
         <EmailBody>
-          {children ?? text!.replace(/\r\n?/g, "\n").trim().split(/\n[ \t]*\n\s*/).map((paragraph, index) => <p key={index} dir="auto" className="whitespace-pre-wrap wrap-anywhere">{linkedText(paragraph)}</p>)}
+          {children ?? text!.replace(/\r\n?/g, "\n").trim().split(/\n[ \t]*\n\s*/).map((paragraph, index) => <p key={index} dir="auto" className="m-0 whitespace-pre-wrap wrap-anywhere">{linkedText(paragraph)}</p>)}
         </EmailBody>
       </div> : null}
       {quoted != null ? <div data-slot="email-quoted" className="flex min-w-0 flex-col items-start gap-3">

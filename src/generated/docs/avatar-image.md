@@ -7,7 +7,8 @@
 - Import: `import { AvatarImage } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/avatar-image
 
-The Avatar's image. Only rendered once it has loaded; until then (or on error) the fallback shows.
+The Avatar's image. The fallback shows until it has loaded, and when it fails. It loads when it comes near the
+screen, so a long list asks for few pictures at once; `loading="eager"` loads it at once.
 
 ## When to use
 
@@ -90,6 +91,14 @@ Usage fragment · Supply the application values shown below.
     "alt": {
       "type": "string",
       "default": ""
+    },
+    "loading": {
+      "type": "string",
+      "enum": [
+        "eager",
+        "lazy"
+      ],
+      "default": "lazy"
     }
   },
   "additionalProperties": false,

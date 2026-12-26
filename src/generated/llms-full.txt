@@ -4552,7 +4552,8 @@ background. Not for icons or logos without a fallback — use an icon.
 | `badge` | `ReactNode` |  | Small mark at the bottom end corner. Not shown in an AvatarGroup. |
 | `badgeLabel` | `string` |  | What the badge says; without it the badge is decorative. |
 | `color` | `AvatarColor` |  | Color of the initials; `auto` is always the same for a name. Default: the theme's `avatar.color`. |
-| `name` | `string` |  | Person or company: the initials and the accessible name. |
+| `isDecorative` | `boolean` | `false` | The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read. |
+| `name` | `string` |  | Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon. |
 | `shape` | `AvatarShape` |  | `person` (circle, default) or `company` (rounded square). |
 | `size` | `AvatarSize` |  | 16 · 20 · 24 · 32 · 40 · 64 px. Default `lg` or the group's size. |
 | `src` | `string` |  | Image URL. The initials show without it. |
@@ -4711,7 +4712,12 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Person or company: the initials and the accessible name."
+      "description": "Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon."
+    },
+    "isDecorative": {
+      "type": "boolean",
+      "description": "The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read.",
+      "default": false
     },
     "color": {
       "type": "string",
@@ -5013,7 +5019,8 @@ Usage fragment · Supply the application values shown below.
 - Import: `import { AvatarImage } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/avatar-image
 
-The Avatar's image. Only rendered once it has loaded; until then (or on error) the fallback shows.
+The Avatar's image. The fallback shows until it has loaded, and when it fails. It loads when it comes near the
+screen, so a long list asks for few pictures at once; `loading="eager"` loads it at once.
 
 ## When to use
 
@@ -5096,6 +5103,14 @@ Usage fragment · Supply the application values shown below.
     "alt": {
       "type": "string",
       "default": ""
+    },
+    "loading": {
+      "type": "string",
+      "enum": [
+        "eager",
+        "lazy"
+      ],
+      "default": "lazy"
     }
   },
   "additionalProperties": false,
@@ -15312,7 +15327,7 @@ The composer's sheet without an editor: a prepared reply as plain text, with Edi
 | `elevation` | `"flat" \| "raised"` | `"flat"` | `raised` floats below a thread or on a page. |
 | `footer` | `{ left?: ReactNode; right?: ReactNode; }` |  | Quiet tools at the start and actions, such as Edit and Send, at the end. |
 | `header` | `ReactNode` |  | Above the text: a status line, then up to three rows such as recipients. Rows bring their own lines. |
-| `maxHeight` | `number` | `480` | Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same. |
+| `maxHeight` | `number \| string` | `480 pixels, and at most 40% of the window's height` | Maximum text height; longer text scrolls. CSS pixels, or a CSS length such as `"36dvh"`. Give EditorComposer the same. |
 | `minHeight` | `number` | `64` | Minimum text height in CSS pixels. Give EditorComposer the same. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -15394,8 +15409,15 @@ Usage fragment · Supply the application values shown below.
       "default": 64
     },
     "maxHeight": {
-      "type": "number",
-      "description": "Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Maximum text height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`. Give EditorComposer the\nsame.",
       "default": 480
     },
     "className": {
@@ -16845,8 +16867,9 @@ Use `ListRow` for tasks and records with properties, and `ListRowButton` outside
 | `density` | `"default" \| "comfortable"` | `"default"` | `comfortable` gives the preview a second line. |
 | `isUnread` | `boolean` | `false` | Bold title and full-strength preview, and "Unread" for screen readers. |
 | `isWaiting` | `boolean` | `false` | Bold title, and "Waiting for a reply" for screen readers. |
-| `labels` | `ReactNode` |  | Small badges at the end of the second line. |
+| `labels` | `ReactNode` |  | Small badges at the end of the second line, at most 60% of it; longer ones truncate. |
 | `leading` | `ReactNode` |  | A 40px avatar (`size="xl"`). Give it to every row or to none. |
+| `notice` | `ConversationRowNotice` |  | Last line, for what must stay in view with its button: "Sending" with Undo, or "Price needed". Under `reply`, or alone. |
 | `owner` | `ReactNode` |  | A 20px avatar (`size="sm"`) at the end of the last line. |
 | `preview` | `ReactNode` |  | Subject or last message. Without it the row says "No subject". |
 | `reply` | `ConversationRowReply` |  | Third line: a prepared answer or your last message. |
@@ -16888,6 +16911,7 @@ Usage fragment · Supply the application values shown below.
       labels={item.isUrgent ? <Badge size="sm" tone="warning">Workshop</Badge> : undefined}
       reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}
       owner={<Avatar size="sm" name={item.owner} />}
+      notice={item.isSending ? { text: "Sending…", action: <Button variant="quiet" size="sm" onPress={() => undo(item.id)}>Undo</Button> } : undefined}
       actions={<Button variant="quiet" size="icon-sm" aria-label="Archive" onPress={() => archive(item.id)}><Archive /></Button>}
       isUnread={item.isUnread}
     />
@@ -16972,9 +16996,40 @@ Usage fragment · Supply the application values shown below.
       "additionalProperties": false,
       "description": "Third line: a prepared answer or your last message."
     },
+    "notice": {
+      "type": "object",
+      "properties": {
+        "icon": {
+          "x-kit": "node",
+          "description": "Small icon before the text."
+        },
+        "text": {
+          "x-kit": "node",
+          "description": "One line; it truncates."
+        },
+        "action": {
+          "x-kit": "node",
+          "description": "One small button, such as Undo. It is always visible."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "warning",
+            "danger"
+          ],
+          "description": "Color of the icon and text."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "description": "Last line, for what must stay in view with its button: \"Sending\" with Undo, or \"Price needed\". Under `reply`, or alone."
+    },
     "labels": {
       "x-kit": "node",
-      "description": "Small badges at the end of the second line."
+      "description": "Small badges at the end of the second line, at most 60% of it; longer ones truncate."
     },
     "owner": {
       "x-kit": "node",
@@ -27684,7 +27739,7 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 | `header` | `ReactNode` |  | Above the text: a status line, then up to three rows such as recipients. They wrap, and scroll when they grow too tall. |
 | `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
 | `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
-| `maxHeight` | `number` | `480` | Maximum expanded editor height in CSS pixels. |
+| `maxHeight` | `number \| string` | `480 pixels, and at most 40% of the window's height` | Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `"36dvh"`. |
 | `menuAnchorRef` | `RefObject<HTMLElement>` |  | Composer shell used as the top edge when a suggestion menu opens above it. |
 | `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Side on which menus open. |
 | `minHeight` | `number` | `64` | Minimum expanded editor height in CSS pixels. |
@@ -27972,8 +28027,15 @@ export default function ProjectComment() {
       "default": 64
     },
     "maxHeight": {
-      "type": "number",
-      "description": "Maximum expanded editor height in CSS pixels.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`.",
       "default": 480
     },
     "sendLabel": {
@@ -63609,6 +63671,7 @@ picking one record from a known set (use ComboBox) and not for the global
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `autoCapitalize` | `"off" \| "none" \| "on" \| "sentences" \| "words" \| "characters"` |  | Which letters a phone's keyboard makes capitals by itself. |
 | `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -63777,6 +63840,18 @@ Usage fragment · Supply the application values shown below.
     "placeholder": {
       "type": "string",
       "description": "Hint shown while the field is empty."
+    },
+    "autoCapitalize": {
+      "type": "string",
+      "enum": [
+        "off",
+        "none",
+        "on",
+        "sentences",
+        "words",
+        "characters"
+      ],
+      "description": "Which letters a phone's keyboard makes capitals by itself."
     },
     "id": {
       "type": "string"
@@ -65942,7 +66017,7 @@ Usage fragment · Supply the application values shown below.
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
-| `maxHeight` | `MaxHeight<number \| string>` | `"95vh"` | Maximum height of a bottom sheet. Defaults to `95vh`. |
+| `maxHeight` | `MaxHeight<number \| string>` | `"95dvh"` | Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off. |
 | `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `onRequestClose` | `(() => boolean \| void)` |  | Called when a bottom sheet is dragged or flicked down by its grabber. Return `false` to keep it open; it then slides back. |
@@ -65953,12 +66028,12 @@ Usage fragment · Supply the application values shown below.
 
 ### Decision phone sheet
 
-The bottom sheet stops at 95vh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.
+The bottom sheet stops at 95dvh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+<Sheet side="bottom" maxHeight="95dvh" onRequestClose={() => !hasUnsavedEdits}>
   <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
   <SheetBody>…</SheetBody>
   <SheetFooter aria-label="Decide">…</SheetFooter>
@@ -66162,8 +66237,8 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         }
       ],
-      "description": "Maximum height of a bottom sheet. Defaults to `95vh`.",
-      "default": "95vh"
+      "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
+      "default": "95dvh"
     },
     "className": {
       "type": "string",
@@ -66260,7 +66335,7 @@ Shows SheetBody in the Sheet pattern. Use it when composing that part of Sheet.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+<Sheet side="bottom" maxHeight="95dvh" onRequestClose={() => !hasUnsavedEdits}>
   <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
   <SheetBody>…</SheetBody>
   <SheetFooter aria-label="Decide">…</SheetFooter>
@@ -66769,7 +66844,7 @@ Shows SheetFooter in the Sheet pattern. Use it when composing that part of Sheet
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+<Sheet side="bottom" maxHeight="95dvh" onRequestClose={() => !hasUnsavedEdits}>
   <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
   <SheetBody>…</SheetBody>
   <SheetFooter aria-label="Decide">…</SheetFooter>
@@ -66878,7 +66953,7 @@ Shows SheetHeader in the Sheet pattern. Use it when composing that part of Sheet
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+<Sheet side="bottom" maxHeight="95dvh" onRequestClose={() => !hasUnsavedEdits}>
   <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
   <SheetBody>…</SheetBody>
   <SheetFooter aria-label="Decide">…</SheetFooter>
@@ -66989,7 +67064,7 @@ Shows SheetTitle in the Sheet pattern. Use it when composing that part of Sheet.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+<Sheet side="bottom" maxHeight="95dvh" onRequestClose={() => !hasUnsavedEdits}>
   <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
   <SheetBody>…</SheetBody>
   <SheetFooter aria-label="Decide">…</SheetFooter>
@@ -74415,6 +74490,7 @@ owns the label and error rendering.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `autoCapitalize` | `"off" \| "none" \| "on" \| "sentences" \| "words" \| "characters"` |  | Which letters a phone's keyboard makes capitals by itself. |
 | `copyable` | `boolean` | `false` | Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? ""}${value}${suffix ?? ""}` from the live input; disabled when empty or disabled. |
 | `description` | `ReactNode` |  | Helper text under the field (linked via aria-describedby). |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only. |
@@ -74601,6 +74677,18 @@ Usage fragment · Supply the application values shown below.
       "description": "Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? \"\"}${value}${suffix ?? \"\"}` from the live input; disabled when empty or disabled.",
       "default": false
     },
+    "autoCapitalize": {
+      "type": "string",
+      "enum": [
+        "off",
+        "none",
+        "on",
+        "sentences",
+        "words",
+        "characters"
+      ],
+      "description": "Which letters a phone's keyboard makes capitals by itself."
+    },
     "id": {
       "type": "string"
     },
@@ -74692,7 +74780,7 @@ It names a pane, not the page: a `PageHeader` puts its title and actions in the 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `title` (required) | `ReactNode` |  | Person, company or record. One line; it truncates. |
-| `actions` | `ReactNode` |  | Controls at the end, on one row: an owner picker and one more-menu. |
+| `actions` | `ReactNode` |  | Controls at the end: an owner picker and one more-menu. Without room for them they take a second row. |
 | `backLabel` | `string` | `"Back"` | Name of the back button. |
 | `backUntil` | `"md" \| "lg"` |  | Hide the back button from this width, where the list stands beside the thread. |
 | `description` | `ReactNode` |  | One quiet line, such as an address and a channel. |
@@ -74772,7 +74860,7 @@ Usage fragment · Supply the application values shown below.
     },
     "actions": {
       "x-kit": "node",
-      "description": "Controls at the end, on one row: an owner picker and one more-menu."
+      "description": "Controls at the end: an owner picker and one more-menu. Without room for them they take a second row."
     },
     "backLabel": {
       "type": "string",

@@ -323,7 +323,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
         <>
           <h2
             id={labelId}
-            className="relative z-raised truncate px-2 label-case text-2xs font-semibold text-foreground-tertiary group-data-rail/sidebar:sr-only"
+            className="m-0 relative z-raised truncate px-2 label-case text-2xs font-semibold text-foreground-tertiary group-data-rail/sidebar:sr-only"
           >
             {label}
           </h2>

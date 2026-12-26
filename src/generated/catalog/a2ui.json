@@ -1597,7 +1597,12 @@
               "type": "null"
             }
           ],
-          "description": "Person or company: the initials and the accessible name."
+          "description": "Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon."
+        },
+        "isDecorative": {
+          "type": "boolean",
+          "description": "The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read.",
+          "default": false
         },
         "color": {
           "type": "string",
@@ -1727,6 +1732,14 @@
         "alt": {
           "type": "string",
           "default": ""
+        },
+        "loading": {
+          "type": "string",
+          "enum": [
+            "eager",
+            "lazy"
+          ],
+          "default": "lazy"
         }
       },
       "additionalProperties": false,
@@ -5457,8 +5470,15 @@
           "default": 64
         },
         "maxHeight": {
-          "type": "number",
-          "description": "Maximum text height in CSS pixels; longer text scrolls. Give EditorComposer the same.",
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Maximum text height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`. Give EditorComposer the\nsame.",
           "default": 480
         },
         "className": {
@@ -6012,9 +6032,40 @@
           "additionalProperties": false,
           "description": "Third line: a prepared answer or your last message."
         },
+        "notice": {
+          "type": "object",
+          "properties": {
+            "icon": {
+              "x-kit": "node",
+              "description": "Small icon before the text."
+            },
+            "text": {
+              "x-kit": "node",
+              "description": "One line; it truncates."
+            },
+            "action": {
+              "x-kit": "node",
+              "description": "One small button, such as Undo. It is always visible."
+            },
+            "tone": {
+              "type": "string",
+              "enum": [
+                "neutral",
+                "warning",
+                "danger"
+              ],
+              "description": "Color of the icon and text."
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false,
+          "description": "Last line, for what must stay in view with its button: \"Sending\" with Undo, or \"Price needed\". Under `reply`, or alone."
+        },
         "labels": {
           "x-kit": "node",
-          "description": "Small badges at the end of the second line."
+          "description": "Small badges at the end of the second line, at most 60% of it; longer ones truncate."
         },
         "owner": {
           "x-kit": "node",
@@ -10209,8 +10260,15 @@
           "default": 64
         },
         "maxHeight": {
-          "type": "number",
-          "description": "Maximum expanded editor height in CSS pixels.",
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`.",
           "default": 480
         },
         "sendLabel": {
@@ -25049,6 +25107,18 @@
           "type": "string",
           "description": "Hint shown while the field is empty."
         },
+        "autoCapitalize": {
+          "type": "string",
+          "enum": [
+            "off",
+            "none",
+            "on",
+            "sentences",
+            "words",
+            "characters"
+          ],
+          "description": "Which letters a phone's keyboard makes capitals by itself."
+        },
         "id": {
           "type": "string"
         },
@@ -26414,8 +26484,8 @@
               "type": "string"
             }
           ],
-          "description": "Maximum height of a bottom sheet. Defaults to `95vh`.",
-          "default": "95vh"
+          "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
+          "default": "95dvh"
         },
         "className": {
           "type": "string",
@@ -29209,6 +29279,18 @@
           "description": "Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? \"\"}${value}${suffix ?? \"\"}` from the live input; disabled when empty or disabled.",
           "default": false
         },
+        "autoCapitalize": {
+          "type": "string",
+          "enum": [
+            "off",
+            "none",
+            "on",
+            "sentences",
+            "words",
+            "characters"
+          ],
+          "description": "Which letters a phone's keyboard makes capitals by itself."
+        },
         "id": {
           "type": "string"
         },
@@ -29275,7 +29357,7 @@
         },
         "actions": {
           "x-kit": "node",
-          "description": "Controls at the end, on one row: an owner picker and one more-menu."
+          "description": "Controls at the end: an owner picker and one more-menu. Without room for them they take a second row."
         },
         "backLabel": {
           "type": "string",

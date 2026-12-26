@@ -37,7 +37,7 @@
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
-| `maxHeight` | `MaxHeight<number \| string>` | `"95vh"` | Maximum height of a bottom sheet. Defaults to `95vh`. |
+| `maxHeight` | `MaxHeight<number \| string>` | `"95dvh"` | Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off. |
 | `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `onRequestClose` | `(() => boolean \| void)` |  | Called when a bottom sheet is dragged or flicked down by its grabber. Return `false` to keep it open; it then slides back. |
@@ -48,12 +48,12 @@
 
 ### Decision phone sheet
 
-The bottom sheet stops at 95vh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.
+The bottom sheet stops at 95dvh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+<Sheet side="bottom" maxHeight="95dvh" onRequestClose={() => !hasUnsavedEdits}>
   <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
   <SheetBody>…</SheetBody>
   <SheetFooter aria-label="Decide">…</SheetFooter>
@@ -257,8 +257,8 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         }
       ],
-      "description": "Maximum height of a bottom sheet. Defaults to `95vh`.",
-      "default": "95vh"
+      "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
+      "default": "95dvh"
     },
     "className": {
       "type": "string",

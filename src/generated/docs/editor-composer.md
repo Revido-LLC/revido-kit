@@ -51,7 +51,7 @@ Roomy conversation input with persisted resize, attachments and toolbar slots. U
 | `header` | `ReactNode` |  | Above the text: a status line, then up to three rows such as recipients. They wrap, and scroll when they grow too tall. |
 | `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
 | `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
-| `maxHeight` | `number` | `480` | Maximum expanded editor height in CSS pixels. |
+| `maxHeight` | `number \| string` | `480 pixels, and at most 40% of the window's height` | Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `"36dvh"`. |
 | `menuAnchorRef` | `RefObject<HTMLElement>` |  | Composer shell used as the top edge when a suggestion menu opens above it. |
 | `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Side on which menus open. |
 | `minHeight` | `number` | `64` | Minimum expanded editor height in CSS pixels. |
@@ -339,8 +339,15 @@ export default function ProjectComment() {
       "default": 64
     },
     "maxHeight": {
-      "type": "number",
-      "description": "Maximum expanded editor height in CSS pixels.",
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Maximum expanded editor height; longer text scrolls. CSS pixels, or a CSS length such as `\"36dvh\"`.",
       "default": 480
     },
     "sendLabel": {

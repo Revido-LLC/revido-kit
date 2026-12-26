@@ -282,7 +282,7 @@ export function DialogTitle({ className, ...props }: HeadingProps) {
     <Heading
       slot="title"
       data-slot="dialog-title"
-      className={cn("text-base font-semibold text-foreground", className)}
+      className={cn("m-0 text-base font-semibold text-foreground", className)}
       {...props}
     />
   );
@@ -301,7 +301,7 @@ export function DialogDescription({ className, id, ...props }: HTMLAttributes<HT
     <p
       id={id ?? ctx?.id}
       data-slot="dialog-description"
-      className={cn("text-body text-foreground-secondary", className)}
+      className={cn("m-0 text-body text-foreground-secondary", className)}
       {...props}
     />
   );

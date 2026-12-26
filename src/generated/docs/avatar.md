@@ -39,7 +39,8 @@ background. Not for icons or logos without a fallback — use an icon.
 | `badge` | `ReactNode` |  | Small mark at the bottom end corner. Not shown in an AvatarGroup. |
 | `badgeLabel` | `string` |  | What the badge says; without it the badge is decorative. |
 | `color` | `AvatarColor` |  | Color of the initials; `auto` is always the same for a name. Default: the theme's `avatar.color`. |
-| `name` | `string` |  | Person or company: the initials and the accessible name. |
+| `isDecorative` | `boolean` | `false` | The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read. |
+| `name` | `string` |  | Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon. |
 | `shape` | `AvatarShape` |  | `person` (circle, default) or `company` (rounded square). |
 | `size` | `AvatarSize` |  | 16 · 20 · 24 · 32 · 40 · 64 px. Default `lg` or the group's size. |
 | `src` | `string` |  | Image URL. The initials show without it. |
@@ -198,7 +199,12 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Person or company: the initials and the accessible name."
+      "description": "Person or company: the initials and the accessible name. A name without letters, such as a phone number, shows an icon."
+    },
+    "isDecorative": {
+      "type": "boolean",
+      "description": "The name stands beside it, so a screen reader skips the picture. A `badgeLabel` is still read.",
+      "default": false
     },
     "color": {
       "type": "string",

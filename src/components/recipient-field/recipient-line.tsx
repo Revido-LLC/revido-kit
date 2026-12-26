@@ -435,8 +435,8 @@ export function RecipientLine({
   const help = (
     <>
       {remote.error && query ? <LoadFailure message={remote.error} isDisabled={locked} onRetry={remote.retry} /> : null}
-      {helpText ? <p id={`${id}-help`} data-slot="recipient-field-help" className={fieldStyles.description}>{helpText}</p> : null}
-      {error ? <p id={`${id}-error`} data-slot="recipient-field-error" className={fieldStyles.error}>{error}</p> : null}
+      {helpText ? <p id={`${id}-help`} data-slot="recipient-field-help" className={cn("m-0", fieldStyles.description)}>{helpText}</p> : null}
+      {error ? <p id={`${id}-error`} data-slot="recipient-field-error" className={cn("m-0", fieldStyles.error)}>{error}</p> : null}
     </>
   );
 

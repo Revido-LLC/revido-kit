@@ -26,3 +26,5 @@ Content:
 - Long labels no longer push other parts out of `FilterBar` chips, `SidebarItem`, `SidebarSection`, `SidebarGroup`, `StatCard`, `ListRowGroup`, `DataTable` headers and records in an editor. The buttons under a `ComposerSurface` and `EditorComposer` take two rows when one is too short.
 - `Avatar` takes whole characters for initials, so an emoji is no longer cut in half.
 - Hidden text for screen readers in a wide `DataTable` or `DataGrid` no longer makes the page scroll sideways.
+- The boxes of a long `OneTimeCodeField` get narrower on a small phone instead of leaving the screen.
+- A long word in the label of a field, `Checkbox`, `Switch` or `RadioGroupItem` breaks instead of leaving a small screen.

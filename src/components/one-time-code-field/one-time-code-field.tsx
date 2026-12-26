@@ -221,7 +221,7 @@ export function OneTimeCodeField({
         className="flex items-center gap-3"
       >
         {groups.map((group) => (
-          <div key={group[0]} className="flex items-center gap-1.5">
+          <div key={group[0]} className="flex min-w-0 items-center gap-1.5">
             {group.map((index) => (
               <input
                 key={index}
@@ -252,7 +252,7 @@ export function OneTimeCodeField({
                 className={cn(
                   controlInputVariants({ size, variant }),
                   boxSize[size],
-                  "shrink-0 px-0 text-center font-mono tabular-nums caret-primary",
+                  "min-w-0 px-0 text-center font-mono tabular-nums caret-primary",
                 )}
               />
             ))}

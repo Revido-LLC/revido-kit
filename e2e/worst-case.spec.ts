@@ -105,3 +105,30 @@ test("a name keeps room beside long labels, dates and buttons on a small phone",
   // A subject beside a long status still reads as words.
   expect((await page.locator("[data-slot=email-thread] h2").first().boundingBox())!.width).toBeGreaterThan(120);
 });
+
+test("a code of eight large boxes fits a small phone, and keeps its size where there is room", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/worst-case.html?part=text");
+  const boxes = page.locator("[data-slot=one-time-code-box]");
+  const last = (await boxes.last().boundingBox())!;
+  expect(last.x + last.width).toBeLessThanOrEqual(320);
+  const narrow = await widths(page, "[data-slot=one-time-code-box]");
+  expect(Math.min(...narrow)).toBeGreaterThanOrEqual(24);
+  expect(Math.max(...narrow) - Math.min(...narrow)).toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const box = (await boxes.first().boundingBox())!;
+  expect(box.width).toBe(box.height);
+});
+
+test("a switch with a label of several lines is as high as its label", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/worst-case.html?part=text");
+  const spill = await page.locator("[data-slot=switch]", { hasText: "Rechnung" }).evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const lines = [...range.getClientRects()];
+    const box = element.getBoundingClientRect();
+    return Math.max(box.top - Math.min(...lines.map(({ top }) => top)), Math.max(...lines.map(({ bottom }) => bottom)) - box.bottom);
+  });
+  expect(spill).toBeLessThanOrEqual(1);
+});

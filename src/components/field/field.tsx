@@ -24,7 +24,7 @@ export const fieldStyles = {
   root: "group/field relative flex min-w-0 flex-col gap-1.5",
   // Required marker (last line): React Aria sets data-required on the field root when `isRequired`.
   label: [
-    "w-fit cursor-default text-xs font-medium text-foreground-secondary group-data-[disabled]/field:opacity-50",
+    "w-fit max-w-full cursor-default text-xs font-medium text-foreground-secondary group-data-[disabled]/field:opacity-50",
     "group-data-[required]/field:after:ps-0.5 group-data-[required]/field:after:text-destructive group-data-[required]/field:after:content-['*']",
   ].join(" "),
   description: "text-xs text-foreground-tertiary",

@@ -36,7 +36,7 @@ describe("EditorComposer", () => {
     const { container } = render(<EditorComposer aria-label="Message" header={<><p>Reply ready</p><p>To Hanna</p><p>Cc Tom</p></>} attachments={{ items: [{ id: "f", name: "notes.md", type: "text/markdown", size: 12 }] }} sendAction={{ onPress: vi.fn() }} />);
     const header = container.querySelector('[data-slot="editor-composer-header"]')!;
     expect(header).toHaveTextContent("Reply readyTo HannaCc Tom");
-    expect(header.firstElementChild).toHaveClass("overflow-y-auto", "max-h-[min(10rem,30dvh)]");
+    expect(header.firstElementChild).toHaveClass("overflow-y-auto", "max-h-[min(12rem,30dvh)]");
     const chips = container.querySelector('[data-slot="attachment-list"]')!;
     expect(header.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // The grip stays first, on the top edge.

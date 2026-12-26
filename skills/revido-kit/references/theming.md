@@ -55,7 +55,7 @@ component follows, so nothing needs a class or a CSS override.
 | `chat.border`, `chat.radius` | `0`, `20` | Strength of a line around bubbles, bubble corners (px) |
 | `sidebar.surface` | `"canvas"` | Sidebar background |
 | `sidebar.current` | `"neutral"` | The current item: a `"neutral"` or `"brand"` tint, or `"raised"`, a lifted surface with a brand icon |
-| `sidebar.marker` | `0` | Width (px) of a brand bar on the outer edge beside the current item |
+| `sidebar.marker` | `0` | Width (px) of a brand bar on the outer edge beside the current item, 8 at most |
 | `avatar.color` | `"neutral"` | Initials without a photo: `"neutral"` gray, or `"auto"` for a soft color picked from the name |
 | `font.labels` | `"uppercase"` | Small group labels in menus, lists and the sidebar: `"uppercase"` or `"sentence"` |
 

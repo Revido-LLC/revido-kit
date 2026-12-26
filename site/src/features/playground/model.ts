@@ -199,7 +199,7 @@ const PATHS = [...[...VALUES.values()].flatMap(({path, perMode}) => perMode ? [p
 const SETTINGS = new Set(['show', 'mode', 'compare', 'examples', 'bare', 'screen']);
 
 /** `surface.page=0` is the light step, as in `createTheme`. */
-const SHORT: Readonly<Record<string, string>> = {'surface.page': 'surface.page.light', 'surface.canvas': 'surface.canvas.light'};
+const SHORT = new Map(['surface.page', 'surface.canvas'].map(path => [path, `${path}.light`]));
 
 /** Reads an address. Anything it cannot use is listed in `ignored`, so a typo never looks like a result. */
 export function parsePlayground(search: string, known: ReadonlySet<string>): {state: PlaygroundState; ignored: string[]} {
@@ -208,7 +208,7 @@ export function parsePlayground(search: string, known: ReadonlySet<string>): {st
   const given = new Map<string, string | number>();
   for (const [name, raw] of params) {
     if (SETTINGS.has(name)) continue;
-    const path = SHORT[name] ?? name;
+    const path = SHORT.get(name) ?? name;
     const value = readValue(path, raw);
     if (value === undefined) ignored.push(`${name}=${raw}`);
     else if (path === name || !params.has(path)) given.set(path, value);

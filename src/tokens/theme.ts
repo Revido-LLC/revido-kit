@@ -73,7 +73,7 @@ export function createTheme(overrides: ThemeOverrides): Theme {
       for (const [key, each] of Object.entries(value)) if (each !== undefined && !known.includes(key)) unknownPart(overrides.name, `${part}.${key}`, known);
     }
     // Spreading a number or a string would lose it without a word.
-    if (part in revidoTheme && typeof revidoTheme[part as keyof Theme] === "object" && (Array.isArray(value) || (typeof value !== "object" && value !== undefined))) {
+    if (typeof base === "object" && value !== null && Object.prototype.toString.call(value) !== "[object Object]") {
       throw new Error(`Kit theme "${overrides.name}": ${part} must be an object of values, not ${JSON.stringify(value)}.`);
     }
   }
@@ -163,8 +163,8 @@ function checkLook({ name, colors, radius, shadow, border, surface, frame, chat,
     const exact = [l, c, h].every(Number.isFinite) && (l as number) >= 0 && (l as number) <= 1 && (c as number) >= 0;
     if (!exact && !(typeof value === "string" && HEX.test(value))) refuse(path, value, 'a hex color such as "#7C3AED" or { l, c, h } with l from 0 to 1');
   };
-  // The name ends up in a CSS selector.
-  if (typeof name !== "string" || !name || /["\\\n]/.test(name)) refuse("name", name, "a text without quotes or backslashes");
+  // The name ends up in a CSS selector and a CSS comment, and an app may print that CSS inside a <style>.
+  if (typeof name !== "string" || !name || /["\\<\p{Cc}]|\*\//u.test(name)) refuse("name", name, 'one line of text without ", \\, < or */');
   for (const key of ["brand", "error", "warning", "success", "info"] as const) mainColor(`colors.${key}`, colors[key]);
   const { gray } = colors;
   if (typeof gray === "string" ? !HEX.test(gray) : !Number.isFinite(gray?.hue) || !(gray.chroma >= 0)) refuse("colors.gray", gray, 'a hex color such as "#7A818D" or { hue, chroma }');

@@ -59,6 +59,11 @@ describe('playground address', () => {
     expect(state.show).toEqual(['button']);
   });
 
+  it('takes a gray step without a mode as the light one, like createTheme', () => {
+    expect(read('?surface.page=0&surface.canvas=100')).toEqual({state: {...DEFAULT_STATE, look: {'surface.page.light': '0', 'surface.canvas.light': '100'}}, ignored: []});
+    expect(read('?surface.page=50&surface.page.light=0').state.look).toEqual({'surface.page.light': '0'});
+  });
+
   it('takes one value per mode only where the theme does', () => {
     expect(read('?border.strong.light=0.6&chat.incoming.dark=brand&sidebar.surface.dark=page&sidebar.current.dark=brand&avatar.color.light=auto').ignored).toEqual([]);
     const wrong = ['radius.button.dark=8', 'shadow.card.dark=1', 'surface.page=10', 'surface.page.dark=25', 'frame.inset.dark=8', 'chat.radius.light=6', 'border.strong.night=1', 'border.strong.dark=thin', 'chat.incoming=blue', 'chat.incoming.light=blue', 'sidebar.marker=-1', 'font.labels=title'];

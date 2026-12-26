@@ -14,7 +14,7 @@ The track of `Tabs` and `SegmentedControl` has a thin line in dark mode, where i
 
 Cards keep their focus and selection rings in dark mode: the flat dark `--shadow-card` was `none`, which made the browser drop the whole shadow list.
 
-`createTheme` names what is wrong instead of failing later or doing nothing: an unknown name such as `radius.buton`, a color that is not one, an unknown `density` or an empty font. A theme with a typo that was ignored until now throws.
+`createTheme` names what is wrong instead of failing later or doing nothing: an unknown name such as `radius.buton`, a color that is not one, an unknown `density` or an empty font (`font.features` takes `"normal"` for none). A theme with a typo that was ignored until now throws.
 
 Text on a brand color is white or dark by measured contrast. That changes the button text of a few full colors, such as the red `#DC2626`, from dark to white, where dark was too faint. Dots of categories stay visible on a selected row in every brand.
 

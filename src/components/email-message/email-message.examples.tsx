@@ -169,11 +169,11 @@ export const { meta, examples } = defineExamples(
     related: ["ChatBubble", "ChatThread", "MessagePreview", "AttachmentList", "DescriptionList"],
     preview: () => <div className="w-full max-w-sm"><EmailMessage sender={mark.name} email={mark.email} to={[support]} time="09:12" text="Friday works, but only before noon: the fitters start at 12:30." /></div>,
     controls: {
-      unread: { type: "boolean", default: false },
+      isUnread: { type: "boolean", default: false },
       status: { type: "select", options: ["none", "draft", "sending", "sent", "failed"], default: "none" },
     },
-    playground: ({ unread, status }) => <EmailMessage isUnread={unread} status={status === "none" ? undefined : status as "draft"} sender={mark.name} email={mark.email} to={[support, anna]} time="Today, 09:12" text={"Hi Anna,\n\nFriday works, but only before noon."} actions={<HeaderActions name={mark.name} />} />,
-    playgroundCode: ({ unread, status }) => `<EmailMessage${unread ? " isUnread" : ""}${status === "none" ? "" : ` status="${status}"`} sender="Mark de Boer" email="mark@example.com" to={[{ name: "Support", email: "support@example.com", isMe: true }]} time="Today, 09:12" text={email.text} />`,
+    playground: ({ isUnread, status }) => <EmailMessage isUnread={isUnread} status={status === "none" ? undefined : status as "draft"} sender={mark.name} email={mark.email} to={[support, anna]} time="Today, 09:12" text={"Hi Anna,\n\nFriday works, but only before noon."} actions={<HeaderActions name={mark.name} />} />,
+    playgroundCode: ({ isUnread, status }) => `<EmailMessage${isUnread ? " isUnread" : ""}${status === "none" ? "" : ` status="${status}"`} sender="Mark de Boer" email="mark@example.com" to={[{ name: "Support", email: "support@example.com", isMe: true }]} time="Today, 09:12" text={email.text} />`,
   },
   [
     {

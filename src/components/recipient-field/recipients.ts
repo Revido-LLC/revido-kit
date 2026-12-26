@@ -1,5 +1,5 @@
 /** Marks without a shape. Copied along from a page, a PDF or Word, they make an address that looks right and bounces. */
-const INVISIBLE = /[\p{Cc}\p{Cf}]/u;
+const INVISIBLE = /[\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}\u2800]/u;
 /** The ones no name needs either. Joiners stay: Persian names and emoji are written with them. */
 const JUNK = /[\u00ad\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
 
@@ -23,7 +23,7 @@ export function isEmailAddress(text: string): boolean {
   if (!/^[^\s@<>()[\]\\,;:"]+$/.test(local) || local.startsWith(".") || local.endsWith(".") || local.includes("..")) return false;
   const labels = text.slice(at + 1).split(".");
   return labels.length > 1
-    && labels.every((label) => label.length <= 63 && /^[\p{L}\p{M}\p{N}-]+$/u.test(label) && !label.startsWith("-") && !label.endsWith("-"))
+    && labels.every((label) => label.length <= 63 && /^(?!\p{M})[\p{L}\p{M}\p{N}-]+$/u.test(label) && !label.startsWith("-") && !label.endsWith("-"))
     && /^(?:xn--.+|[\p{L}\p{M}]{2,})$/u.test(labels.at(-1)!);
 }
 
@@ -31,73 +31,102 @@ export function isEmailAddress(text: string): boolean {
 export const recipientKey = (recipient: Recipient): string => recipient.email.trim().toLowerCase();
 
 /** What a chip shows. A name that holds an address could hide the real one, so the address wins. @internal */
-export const recipientName = ({ email, name }: Recipient): string => (name?.trim() && !name.includes("@") ? name.trim() : email);
+export const recipientName = ({ email, name }: Recipient): string => (name?.trim() && !/[@＠﹫]/.test(name) ? name.trim() : email);
 
 /** One recipient as text that `parseRecipients` reads back: `Mark Visser <mark@example.com>`. */
 export function formatRecipient({ email, name }: Recipient): string {
-  const plain = name?.trim();
+  // One line: a list ends an entry at each new line.
+  const plain = name?.replace(/[\s\p{Cc}]+/gu, " ").trim();
   if (!plain) return email;
   const quoted = /[",;，；、<>\\@]|^'.*'$/.test(plain) ? `"${plain.replace(/["\\]/g, "\\$&")}"` : plain;
   return `${quoted} <${email}>`;
 }
 
+/** An address from a link can be written as `a%2Bb@…`. One that would turn into something else stays as it is. */
+function decoded(address: string): string {
+  try {
+    const text = decodeURIComponent(address);
+    return /[\s,;<>"]/.test(text) ? address : text;
+  } catch {
+    return address;
+  }
+}
+
+/** Text without marks that nobody sees, and with `mailto:a@b.c,d@e.f?subject=…` as only its addresses. */
+const cleaned = (text: string) => text.replace(JUNK, "")
+  // The options of a link end at a space, or where the next address of a list starts.
+  .replace(/(^|[\s<,;，；、])mailto:([^\s<>?"]*)(?:\?(?:[^\s<>",;]|[,;](?![^\s<>",;]*@))*)?/gi, (_, before: string, list: string) => before + list.split(",").map(decoded).join(","));
+
 /**
  * Splits on commas, semicolons (also the wide ones of Chinese and Japanese) and new lines, except inside a quoted name
  * or `<…>`. A quote or bracket that is never closed on its line is ordinary text, so it cannot swallow the addresses
  * after it. Outlook writes `Visser, Mark <mark@example.com>; …`: a part without an address, right before a name with
- * one, is the last name of that person.
+ * one, is the last name of that person. In a list divided by commas it is a person of its own.
  */
-function splitEntries(text: string): { entries: string[]; hasSeparator: boolean } {
-  const entries: { text: string; afterComma: boolean }[] = [];
-  let entry = "";
-  let afterComma = false;
-  let hasSeparator = false;
-  const closes = (from: number, mark: string) => {
-    for (let index = from; index < text.length && !/[\r\n]/.test(text[index]!); index++) {
-      if (mark === '"' && text[index] === "\\") index++;
-      else if (text[index] === mark) return index;
-    }
-    return -1;
+function splitEntries(raw: string): { entries: string[]; hasSeparator: boolean } {
+  const text = cleaned(raw);
+  const parts: { text: string; before: string }[] = [];
+  let before = "";
+  let start = 0;
+  let isEmpty = true;
+  // Each search is remembered: text full of marks that are never closed would otherwise be read again for every mark.
+  const finder = (mark: RegExp) => {
+    let found = -1;
+    return (from: number) => {
+      if (from > found) {
+        mark.lastIndex = from;
+        found = mark.exec(text)?.index ?? text.length;
+      }
+      return found;
+    };
   };
+  const nextBracket = finder(/[>\r\n]/g);
+  const nextSeparator = finder(/[,;，；、\r\n]/g);
+  let quote = -1;
+  const nextQuote = (from: number) => {
+    if (from > quote) for (quote = from; quote < text.length && !/["\r\n]/.test(text[quote]!);) quote += text[quote] === "\\" ? 2 : 1;
+    return quote;
+  };
+  const finish = (index: number) => parts.push({ text: text.slice(start, index).trim(), before });
   for (let index = 0; index < text.length; index++) {
     const char = text[index]!;
-    const opensName = char === '"' && !entry.trim();
-    const end = opensName ? closes(index + 1, '"') : char === "<" ? closes(index + 1, ">") : -1;
+    if (char === '"' && isEmpty && text[nextQuote(index + 1)] === '"') index = quote;
     // A list inside brackets means the bracket was never closed where it should have been.
-    if (end > 0 && (opensName || !/[,;，；、]/.test(text.slice(index, end)))) {
-      entry += text.slice(index, end + 1);
-      index = end;
-    } else if (/[,;，；、\r\n]/.test(char)) {
-      hasSeparator = true;
-      entries.push({ text: entry.trim(), afterComma });
-      entry = "";
-      afterComma = char === ",";
-    } else entry += char;
+    else if (char === "<" && text[nextBracket(index + 1)] === ">" && nextSeparator(index) > nextBracket(index + 1)) index = nextBracket(index + 1);
+    else if (/[,;，；、\r\n]/.test(char)) {
+      finish(index);
+      before = char;
+      start = index + 1;
+      isEmpty = true;
+      continue;
+    }
+    if (/\S/.test(char)) isEmpty = false;
   }
-  const parts = [...entries, { text: entry.trim(), afterComma }];
-  const joined: string[] = [];
+  finish(text.length);
+  const entries: string[] = [];
+  const dividesByComma = (part: { text: string; before: string } | undefined) => part !== undefined && /[,，、]/.test(part.before);
   for (let index = 0; index < parts.length; index++) {
-    const { text: part, afterComma: follows } = parts[index]!;
+    const { text: part } = parts[index]!;
     const next = parts[index + 1];
-    // Only one part: `Mark, Lisa, Amir <a@b.c>` is a list of names of which one has an address.
-    const isLastName = part && next?.afterComma && /^[^"'<@][^<@]*<[^<>]+>$/.test(next.text) && !/[@<>"]/.test(part)
-      && !(follows && !/[@<]/.test(parts[index - 1]!.text));
+    const after = parts[index + 2];
+    const isLastName = part && next?.before === "," && /^[^"'<@][^<@]*<[^<>]+>$/.test(next.text) && !/[@<>"]/.test(part)
+      && !(dividesByComma(parts[index]) && parts[index - 1]!.text) && !(dividesByComma(after) && after!.text);
     if (isLastName) index++;
-    if (part) joined.push(isLastName ? `"${part}, ${next.text.replace(/\s*</, '" <')}` : part);
+    if (part) entries.push(isLastName ? `"${part}, ${next.text.replace(/\s*</, '" <')}` : part);
   }
-  return { entries: joined, hasSeparator };
+  return { entries, hasSeparator: parts.length > 1 };
 }
 
-/** The address alone, also from a copied link: `mailto:mark@example.com?subject=…`. */
-const bareAddress = (text: string) => text.replace(/\p{Cf}/gu, "").trim().replace(/^mailto:([^?]*).*$/is, "$1");
+/** The address alone. New lines and tabs stay: without them two addresses would become one. */
+const bareAddress = (text: string) => text.replace(/(?![\t\n\v\f\r])[\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}\u2800]/gu, "").trim();
 
 function parseEntry(entry: string): Recipient[] {
   const [, before, inside] = /^([^<]*|".*"\s*)<([^<>]*)>$/s.exec(entry) ?? [];
-  if (inside !== undefined && before !== undefined && inside.trim()) {
+  const email = bareAddress(inside ?? "");
+  if (before !== undefined && email) {
     const quoted = /^"(.*)"$/s.exec(before.trim())?.[1];
     // Outlook puts some names in single quotes.
     const name = (quoted?.replace(/\\(.)/g, "$1") ?? before.trim().replace(/^'(.+)'$/s, "$1")).trim();
-    const email = bareAddress(inside);
     return [name && name.toLowerCase() !== email.toLowerCase() ? { email, name } : { email }];
   }
   // Addresses copied from a table or a sentence are often divided by spaces only.
@@ -110,7 +139,7 @@ function parseEntry(entry: string): Recipient[] {
  * lines. Text that is not an address comes back as a recipient with that text as its `email`, so nothing gets lost.
  */
 export function parseRecipients(text: string): Recipient[] {
-  return splitEntries(text.replace(JUNK, "")).entries.flatMap(parseEntry);
+  return splitEntries(text).entries.flatMap(parseEntry);
 }
 
 /** Whether typed text is finished: a separator outside a quoted name, or a space after a complete address. @internal */
@@ -137,7 +166,7 @@ export function pastedEntries(before: string, pasted: string, after: string): st
   if (!hasSeparator) return whole.trim() && complete(whole) ? whole : null;
   // A finished address next to the pasted list is a recipient of its own, not the start of the first one.
   const divide = (part: string) => part.trim() !== "" && complete(part);
-  return `${before}${divide(before) ? "," : ""}${text}${divide(after) ? "," : ""}${after}`;
+  return `${before}${divide(before) ? ";" : ""}${text}${divide(after) ? ";" : ""}${after}`;
 }
 
 /** Why a recipient was not added. @internal */

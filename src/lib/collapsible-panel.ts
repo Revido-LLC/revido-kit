@@ -6,4 +6,4 @@
  * @internal
  */
 export const collapsiblePanel =
-  "h-(--disclosure-panel-height) [&[style*='-panel-height:']:not([style*='-panel-height:_auto'])]:overflow-clip outline-none transition-[height] duration-(--duration-slow) ease-emphasized motion-reduce:transition-none";
+  "h-(--disclosure-panel-height) [&[style*='-panel-height:']:not([style*='-panel-height:_auto']):not([style*='-panel-height:auto'])]:overflow-clip outline-none transition-[height] duration-(--duration-slow) ease-emphasized motion-reduce:transition-none";

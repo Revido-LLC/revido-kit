@@ -133,7 +133,7 @@ export interface ThemeInput {
   /**
    * App navigation: its `surface`, the look of the `current` item (a `neutral`
    * or `brand` tint, or a `raised` surface), and the width in px of a brand
-   * `marker` on the outer edge beside it, 0 for none.
+   * `marker` on the outer edge beside it, 0 for none and 8 at most.
    */
   sidebar?: { surface?: PerMode<SurfaceName>; current?: PerMode<CurrentItemLook>; marker?: number };
   /** Initials without a photo: `neutral` gray, or `auto` for a color picked from the name. */
@@ -142,7 +142,7 @@ export interface ThemeInput {
   density: "compact" | "balanced" | "comfortable";
   /**
    * `sans` / `mono`: font-family stacks. `features`: font-feature-settings for
-   * the sans font (`"normal"` for fonts without Inter's cv11/ss01). `labels`:
+   * the sans font (`"normal"`, not an empty text, for fonts without Inter's cv11/ss01). `labels`:
    * how the small group labels of menus, lists and the sidebar are written.
    */
   font: { sans: string; mono: string; features: string; labels?: "uppercase" | "sentence" };

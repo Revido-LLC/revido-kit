@@ -228,6 +228,21 @@ test("the keyboard scrolls a prepared reply that is taller than its composer", a
   await expect(text).not.toHaveAttribute("tabindex");
 });
 
+test("a header that scrolls shows its focus ring, which its fade would cut off", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await page.goto("/recipients.html?variant=plain&composer&note");
+  const region = page.locator('[data-slot="composer-surface-header"] [tabindex="0"]');
+  await expect(region).toBeVisible();
+  await page.getByRole("button", { name: "Before" }).focus();
+  const ring = () => region.evaluate((element) => getComputedStyle(element.parentElement!).boxShadow);
+  const idle = await ring();
+  await page.keyboard.press("Tab");
+  await expect(region).toBeFocused();
+  expect(await ring()).not.toBe(idle);
+  expect(await ring()).toContain("0px 0px 0px 2px");
+  expect(await region.evaluate((element) => getComputedStyle(element.parentElement!).maskImage)).toBe("none");
+});
+
 test("a suggestion has no tick box: choosing it makes a chip", async ({ page }) => {
   await page.goto("/recipients.html?variant=plain");
   await field(page).pressSequentially("lisa");

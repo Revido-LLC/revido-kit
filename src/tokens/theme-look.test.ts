@@ -335,6 +335,7 @@ describe("theme look values", () => {
   it.each([
     [{ density: "cozy" }, "density"], [{ colors: { brand: "green" } }, "colors.brand"], [{ colors: { gray: "blue" } }, "colors.gray"], [{ colors: { brand: { l: 5, c: 1, h: 0 } } }, "colors.brand"],
     [{ radius: { buton: 8 } }, "radius.buton"], [{ sidebar: { curent: "raised" } }, "sidebar.curent"], [{ frames: { inset: 8 } }, "frames"], [{ font: { sans: 5 } }, "font.sans"], [{ sidebar: { marker: 20 } }, "sidebar.marker"], [{ name: 'a"b' }, "name"],
+    [{ name: "x */ body{display:none} /*" }, "name"], [{ name: "a\rb" }, "name"], [{ name: "a</style>" }, "name"], [{ radius: new Map() }, "radius"], [{ font: new Date(0) }, "font"],
   ])("refuses %j and says where", (bad, path) => {
     expect(() => createTheme({ name: "acme", ...bad } as never)).toThrow(path);
   });

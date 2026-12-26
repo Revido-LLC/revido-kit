@@ -286,7 +286,7 @@ test.describe("on a wide screen", () => {
     });
   }
 
-  test("an open panel does not cut what reaches outside it", async ({ page }) => {
+  test("an open panel does not cut what reaches outside it @webkit", async ({ page }) => {
     await page.goto("/overlay-motion.html?parts");
     const panel = page.locator('[data-slot="accordion-content"], [data-slot="accordion-panel"]').first();
     await expect(panel).toHaveCSS("overflow-y", "visible");

@@ -14745,7 +14745,7 @@
         "EmailThread"
       ],
       "controls": {
-        "unread": {
+        "isUnread": {
           "type": "boolean",
           "default": false
         },

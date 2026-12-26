@@ -44,9 +44,6 @@ function OverlayMotionFixture() {
     <main className="flex flex-col items-start gap-4 bg-background p-4">
       <Button onPress={() => setPresses((count) => count + 1)}>{`Pressed ${presses}`}</Button>
       <TextField label="Note" />
-      <Button ref={afterwards}>{`Saved ${saves}`}</Button>
-      <DialogTrigger><Button>Open save dialog</Button><Dialog finalFocusRef={afterwards}>{save}</Dialog></DialogTrigger>
-      <DialogTrigger><Button>Open save sheet</Button><Sheet finalFocusRef={afterwards}>{save}</Sheet></DialogTrigger>
       {(["right", "left", "bottom"] as const).map((side) => (
         <DialogTrigger key={side}>
           <Button>{`Open ${side} sheet`}</Button>
@@ -92,6 +89,9 @@ function OverlayMotionFixture() {
       <DatePicker label="Due" />
       <Tooltip content="Tip"><Button>Show tooltip</Button></Tooltip>
       <Disclosure title="More">Details</Disclosure>
+      <Button ref={afterwards}>{`Saved ${saves}`}</Button>
+      <DialogTrigger><Button>Open save dialog</Button><Dialog finalFocusRef={afterwards}>{save}</Dialog></DialogTrigger>
+      <DialogTrigger><Button>Open save sheet</Button><Sheet finalFocusRef={afterwards}>{save}</Sheet></DialogTrigger>
     </main>
   );
 }

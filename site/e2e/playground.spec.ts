@@ -129,7 +129,12 @@ test('conversation and sidebar values reach the preview, per mode', async ({page
   await openValues(page,'Messages');
   const received = values(page,'Messages').getByRole('button',{name:/Received/});
   await expect(received).toHaveAccessibleName(/brand light, raised dark/);
-  // By keyboard: a click may scroll the page first, and that closes the list.
+  // A scroll closes the list. Focus scrolls the button into view, so open the list only once the page stands still.
+  await received.focus();
+  await page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame);
+    for (let still = 0, last = scrollY; still < 5; last = scrollY) { await frame(); still = scrollY === last ? still + 1 : 0; }
+  });
   await received.press('Enter');
   await page.getByRole('option',{name:'Brand',exact:true}).press('Enter');
   await expect(page).toHaveURL(/chat\.incoming=brand&mode=both$/);

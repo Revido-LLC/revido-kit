@@ -193,12 +193,16 @@ test("a dialog opened again while it closes takes focus back, so Escape still wo
       const overlay = document.querySelector(layer)!;
       overlay.querySelector("[role=dialog]")!.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
       await new Promise((done) => setTimeout(done, 30));
-      const closing = overlay.hasAttribute("data-exiting");
+      const closing = overlay.isConnected && overlay.hasAttribute("data-exiting");
       element.focus();
       element.click();
       return closing;
     }, selector);
     expect(wasClosing).toBe(true);
+    // `click()` from a script counts as a screen reader's, and React Aria then moves focus out of the dialog for a frame,
+    // half a second after it first opened. An Escape in that frame goes nowhere. A real mouse move ends that mode.
+    await page.mouse.move(5, 5);
+    await page.mouse.move(8, 8);
     await expect(page.locator(selector)).toHaveCSS("opacity", "1");
     await expect.poll(() => page.locator(selector).evaluate((overlay) => overlay.contains(document.activeElement))).toBe(true);
     await page.keyboard.press("Escape");

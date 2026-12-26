@@ -14,6 +14,8 @@ import {elementAt, placeOf} from './trace';
 
 const tell = (message: StageMessage) => window.parent.postMessage(message, window.location.origin);
 
+const at = (element: Element) => `${Math.round(element.scrollLeft)} ${Math.round(element.scrollTop)}`;
+
 export interface StageEntry {slug: string; name: string; parent?: string}
 
 /** The page inside the editor's frame: a screen or some components in one theme, at the frame's own window size. */
@@ -21,6 +23,8 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
   const [view, setView] = useState<StageView | null>(null);
   const [content, setContent] = useState<{key: string; loaded: readonly (StageEntry & {loaded: Loaded})[]} | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  /** Where an element was put without a person scrolling it: its scroll event is no news. */
+  const placed = useRef(new WeakMap<Element, string>());
   const names = useMemo(() => new Map(entries.map(entry => [entry.slug, entry])), [entries]);
 
   useEffect(() => {
@@ -39,12 +43,10 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
   // Two sides of a divider scroll together. A scroll that came from the other side is not sent back.
   useEffect(() => {
     const page = () => document.scrollingElement!;
-    const placed = new Map<Element, string>();
-    const at = (element: Element) => `${Math.round(element.scrollLeft)} ${Math.round(element.scrollTop)}`;
     const send = ({target}: Event) => {
       const element = target instanceof Element ? target : page();
-      if (placed.get(element) === at(element)) return;
-      placed.delete(element);
+      if (placed.current.get(element) === at(element)) return;
+      placed.current.delete(element);
       tell({kit: 'scroll', place: element === page() ? null : placeOf(element), left: element.scrollLeft, top: element.scrollTop});
     };
     const receive = ({data, origin, source}: MessageEvent<EditorMessage>) => {
@@ -52,7 +54,7 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
       const element = data.place === null ? page() : elementAt(data.place);
       if (!element) return;
       element.scrollTo({left: data.left, top: data.top, behavior: 'instant'});
-      placed.set(element, at(element));
+      placed.current.set(element, at(element));
     };
     window.addEventListener('scroll', send, {capture: true, passive: true});
     window.addEventListener('message', receive);
@@ -84,7 +86,9 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
     const page = document.scrollingElement!;
     for (const element of [page, ...document.body.querySelectorAll('*')]) {
       const {scrollLeft: left, scrollTop: top} = element;
-      if (left !== 0 || top !== 0) tell({kit: 'scroll', place: element === page ? null : placeOf(element), left, top});
+      if (left === 0 && top === 0) continue;
+      placed.current.set(element, at(element));
+      tell({kit: 'scroll', place: element === page ? null : placeOf(element), left, top, initial: true});
     }
   }, [drawn]);
 

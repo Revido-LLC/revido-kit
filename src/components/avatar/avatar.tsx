@@ -249,8 +249,9 @@ export function AvatarImage({ src, className, onLoadingStatusChange, onLoad, onE
       aria-hidden={isLoaded ? undefined : true}
       className={cn(
         "aspect-square size-full object-cover",
+        isLoaded ? undefined :
         // position-exception: takes its place behind the fallback until it has loaded, so the browser knows where it is
-        !isLoaded && "absolute inset-0 opacity-0",
+        "absolute inset-0 opacity-0",
         className,
       )}
       {...props}

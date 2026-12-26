@@ -41,6 +41,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Avatar name={user.name} src={user.avatarUrl} />
+// Beside the visible name, so a screen reader does not say it twice:
+<Avatar name={user.name} src={user.avatarUrl} isDecorative />
 // shadcn-compatible compound form:
 <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>
 ```

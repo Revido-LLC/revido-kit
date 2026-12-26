@@ -4575,12 +4575,14 @@ Usage fragment · Supply the application values shown below.
 
 ### Image with fallback
 
-Initials show while the image loads and when it fails.
+Initials show while the image loads and when it fails; an icon when there are no letters.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Avatar name={user.name} src={user.avatarUrl} />
+// Beside the visible name, so a screen reader does not say it twice:
+<Avatar name={user.name} src={user.avatarUrl} isDecorative />
 // shadcn-compatible compound form:
 <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>
 ```
@@ -4816,6 +4818,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Avatar name={user.name} src={user.avatarUrl} />
+// Beside the visible name, so a screen reader does not say it twice:
+<Avatar name={user.name} src={user.avatarUrl} isDecorative />
 // shadcn-compatible compound form:
 <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>
 ```
@@ -5055,6 +5059,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Avatar name={user.name} src={user.avatarUrl} />
+// Beside the visible name, so a screen reader does not say it twice:
+<Avatar name={user.name} src={user.avatarUrl} isDecorative />
 // shadcn-compatible compound form:
 <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>
 ```
@@ -16911,7 +16917,7 @@ Usage fragment · Supply the application values shown below.
       labels={item.isUrgent ? <Badge size="sm" tone="warning">Workshop</Badge> : undefined}
       reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}
       owner={<Avatar size="sm" name={item.owner} />}
-      notice={item.isSending ? { text: "Sending…", action: <Button variant="quiet" size="sm" onPress={() => undo(item.id)}>Undo</Button> } : undefined}
+      notice={item.isSending ? { text: "Sending…", action: <Button variant="outline" size="sm" onPress={() => undo(item.id)}>Undo</Button> } : undefined}
       actions={<Button variant="quiet" size="icon-sm" aria-label="Archive" onPress={() => archive(item.id)}><Archive /></Button>}
       isUnread={item.isUnread}
     />

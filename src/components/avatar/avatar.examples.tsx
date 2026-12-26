@@ -10,6 +10,7 @@ const COLORS = ["neutral", "auto", ...AVATAR_COLORS] as const;
 const TEAM = ["Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson", "Linus Torvalds", "Margaret Hamilton"];
 /** An image that fails to decode: shows the fallback without a failing request from every page that renders the example. */
 const BROKEN_IMAGE = "data:image/png;base64,AA==";
+const PHOTO = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#CFE3D4"/><circle cx="32" cy="26" r="11" fill="#5B4636"/><path d="M10 64c2-15 11-22 22-22s20 7 22 22z" fill="#2F6B4F"/></svg>');
 
 export const { meta, examples } = defineExamples(
   {
@@ -58,17 +59,22 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Image with fallback",
-      description: "Initials show while the image loads and when it fails.",
+      description: "Initials show while the image loads and when it fails; an icon when there are no letters.",
       render: () => (
         <div className="flex items-center gap-3">
+          <Avatar name="Ada Lovelace" src={PHOTO} />
           <Avatar name="Broken image" src={BROKEN_IMAGE} />
           <Avatar>
             <AvatarImage src={BROKEN_IMAGE} alt="Grace Hopper" />
             <AvatarFallback>GH</AvatarFallback>
           </Avatar>
+          <Avatar name="+31 20 555 0142" />
+          <Avatar shape="company" />
         </div>
       ),
       code: `<Avatar name={user.name} src={user.avatarUrl} />
+// Beside the visible name, so a screen reader does not say it twice:
+<Avatar name={user.name} src={user.avatarUrl} isDecorative />
 // shadcn-compatible compound form:
 <Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>`,
     },

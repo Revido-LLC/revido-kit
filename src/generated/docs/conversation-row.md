@@ -79,7 +79,7 @@ Usage fragment · Supply the application values shown below.
       labels={item.isUrgent ? <Badge size="sm" tone="warning">Workshop</Badge> : undefined}
       reply={item.draft ? { icon: <PencilLine />, text: item.draft, value: item.amount } : undefined}
       owner={<Avatar size="sm" name={item.owner} />}
-      notice={item.isSending ? { text: "Sending…", action: <Button variant="quiet" size="sm" onPress={() => undo(item.id)}>Undo</Button> } : undefined}
+      notice={item.isSending ? { text: "Sending…", action: <Button variant="outline" size="sm" onPress={() => undo(item.id)}>Undo</Button> } : undefined}
       actions={<Button variant="quiet" size="icon-sm" aria-label="Archive" onPress={() => archive(item.id)}><Archive /></Button>}
       isUnread={item.isUnread}
     />

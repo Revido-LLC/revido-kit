@@ -206,7 +206,7 @@ test("on a phone an empty input takes no row, and a status with To and Cc fits t
     }
   }
   await page.goto("/recipients.html?variant=plain&composer&count=2&cc=2&status");
-  const header = page.locator('[data-slot="composer-surface-header"] > div');
+  const header = page.locator('[data-slot="composer-surface-header"] > div > div');
   await expect(header.getByText("Mark Visser 1")).toBeVisible();
   expect(await header.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(0);
   // The focus moves nothing, so a click on a button below it is never lost.

@@ -10,4 +10,4 @@ No address gets lost: a wrong one stays as an error chip that can be edited, a d
 
 `TagField` now also splits on a comma from the on-screen keyboard of a phone, pastes at the cursor, and keeps your text when you switch to another window.
 
-`parseRecipients` also reads the list Outlook copies (`Visser, Mark <mark@example.com>; …`), copied `mailto:` links, also with several addresses, and wide commas, and takes invisible characters out of an address. `isEmailAddress` refuses those characters.
+`parseRecipients` also reads the list Outlook copies (`Visser, Mark <mark@example.com>; …`, divided by semicolons or new lines), copied `mailto:` links, also with several addresses, and wide commas, and takes invisible characters out of an address. `isEmailAddress` refuses those characters.

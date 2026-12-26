@@ -52,10 +52,10 @@ function decoded(address: string): string {
   }
 }
 
-/** Text without marks that nobody sees, and with `mailto:a@b.c,d@e.f?subject=…` as only its addresses. */
+/** Text without marks that nobody sees, and with `mailto:a@b.c,d@e.f?subject=…` as only its addresses. A link without one stays visible. */
 const cleaned = (text: string) => text.replace(JUNK, "")
   // The options of a link end at a space, or where the next address of a list starts.
-  .replace(/(^|[\s<,;，；、])mailto:([^\s<>?"]*)(?:\?(?:[^\s<>",;]|[,;](?![^\s<>",;]*@))*)?/gi, (_, before: string, list: string) => before + list.split(",").map(decoded).join(","));
+  .replace(/(^|[\s<,;，；、])mailto:([^\s<>?"]*)(?:\?(?:[^\s<>",;]|[,;](?![^\s<>",;]*@))*)?/gi, (link, before: string, list: string) => list ? before + list.split(",").map(decoded).join(",") : link);
 
 /**
  * Splits on commas, semicolons (also the wide ones of Chinese and Japanese) and new lines, except inside a quoted name

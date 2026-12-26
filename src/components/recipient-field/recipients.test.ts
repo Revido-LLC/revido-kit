@@ -107,6 +107,9 @@ describe("text from other programs", () => {
     expect(parseRecipients(`a@example.com,\r\n${outlook},`)).toEqual([{ email: "a@example.com" }, last]);
   });
   it("never gives an empty address", () => {
+    expect(parseRecipients("a@example.com, mailto:?to=b@example.com").map(({ email }) => email)).toEqual(["a@example.com", "mailto:?to=b@example.com"]);
+    expect(parseRecipients("mailto:")).toEqual([{ email: "mailto:" }]);
+    expect(pastedEntries("", "mailto:?subject=Hi", "")).toBeNull();
     for (const text of ["Mark <mailto:>", "<mailto:?subject=x>", "Mark <\u200d>", "Mark <>"]) expect(parseRecipients(text).every(({ email }) => email.trim()), text).toBe(true);
   });
   it("reads text full of unclosed marks in no time", () => {

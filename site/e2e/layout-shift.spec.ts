@@ -41,9 +41,13 @@ for(const width of [1440,390])test(`descriptions keep their lines when the web f
  await page.goto('/components/data-grid',{waitUntil:'domcontentloaded'});
  await page.locator('.component-header p').waitFor();
  const heights=()=>page.evaluate(texts=>{
-  const line=document.querySelector<HTMLElement>('.component-header p')!;const text=line.textContent;
-  const result=texts.map(value=>{line.textContent=value;return line.offsetHeight});
-  line.textContent=text;return result;
+  const line=document.querySelector<HTMLElement>('.component-header p')!;
+  // All of them at once, so the page is laid out once.
+  const copies=texts.map(value=>{const copy=line.cloneNode() as HTMLElement;copy.textContent=value;return copy});
+  line.after(...copies);
+  const result=copies.map(copy=>copy.offsetHeight);
+  for(const copy of copies)copy.remove();
+  return result;
  },registry.components.map(item=>item.description));
  const before=await heights();
  release();

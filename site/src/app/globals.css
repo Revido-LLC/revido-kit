@@ -6,6 +6,9 @@
   :where(.preview-stage>.flex:not([data-slot],.flex-col)){justify-content:safe center}
 }
 *{box-sizing:border-box}body{margin:0;font-family:var(--font-sans),sans-serif}button,a{-webkit-tap-highlight-color:transparent}a:not([data-slot]){color:inherit;text-decoration:none}
+/* The display font until it arrives, on devices without a font named Arial (see the Kit's base.css). */
+@font-face{font-family:"Display Fallback";src:local("Liberation Sans"),local("Arimo");size-adjust:106.4%;ascent-override:87.4%;descent-override:25.38%;line-gap-override:0%}
+@font-face{font-family:"Display Fallback Roboto";src:local("Roboto");size-adjust:106.8%;ascent-override:87.08%;descent-override:25.28%;line-gap-override:0%}
 /* Public site identity, derived from the active Kit token palette. */
 :root {
   --site-display-font: var(--site-brand-heading, var(--font-landing-display), var(--font-sans), sans-serif);

@@ -43,10 +43,10 @@ function genericSnippet(component: string, values: ControlValues): string {
   return attributes.length > 0 ? `<${component} ${attributes.join(' ')} />` : `<${component} />`;
 }
 
-/** The framed box around a live render. Wide content scrolls inside it. */
-function Canvas({label, className, children}: {label: string; className?: string; children: ReactNode}) {
+/** The framed box around a live render. Wide content scrolls inside it. A loading note has a stage of its own, so it is replaced instead of growing into the render. */
+function Canvas({label, className, loading, children}: {label: string; className?: string; loading: boolean; children: ReactNode}) {
   const region = useScrollRegion<HTMLDivElement>(label);
-  return <div {...region} className={className ? `example-canvas ${className}` : 'example-canvas'}><PreviewStage>{children}</PreviewStage></div>;
+  return <div {...region} className={className ? `example-canvas ${className}` : 'example-canvas'}><PreviewStage key={loading ? 'note' : 'render'}>{children}</PreviewStage></div>;
 }
 
 function ControlField({name, control, value, onChange}: {name: string; control: PreviewControl; value: ControlValue | undefined; onChange: (value: ControlValue) => void}) {
@@ -99,7 +99,7 @@ function Playground({component, controls, playground, playgroundCode, onDemand}:
         {Object.entries(controls).map(([name, control]) => <ControlField key={name} name={name} control={control} value={values[name]} onChange={value => update({[name]: value})} />)}
       </div>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        <Canvas label={`${component} preview`} className="playground-canvas">
+        <Canvas label={`${component} preview`} className="playground-canvas" loading={!playground}>
           {playground
             ? started
               ? <PlaygroundCanvas render={playground} values={values} update={update} />
@@ -150,7 +150,7 @@ function ExampleBlock({example, loading, onDemand, previewAbove}: {example: Pair
           <Tab id="code">Code</Tab>
         </TabList>
         <TabPanel id="preview">
-          <Canvas label={`${example.name} preview`}>
+          <Canvas label={`${example.name} preview`} loading={!example.render}>
             {example.render
               ? started
                 ? <KitProvider><PreviewBoundary fallback={<p className="example-note">This example could not be rendered. The code is still available.</p>}>{example.render()}</PreviewBoundary></KitProvider>

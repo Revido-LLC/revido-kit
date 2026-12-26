@@ -28,3 +28,4 @@ Content:
 - Hidden text for screen readers in a wide `DataTable` or `DataGrid` no longer makes the page scroll sideways.
 - The boxes of a long `OneTimeCodeField` get narrower on a small phone instead of leaving the screen.
 - A long word in the label of a field, `Checkbox`, `Switch` or `RadioGroupItem` breaks instead of leaving a small screen.
+- With `revidoFont`, text on Android and Linux has the width of Inter before Inter arrives, so fewer lines break again. It needs `@revido/kit/css` or `css/base.css`.

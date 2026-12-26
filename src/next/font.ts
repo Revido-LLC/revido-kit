@@ -23,4 +23,6 @@ export const revidoFont = localFont({
   variable: "--font-inter",
   display: "swap",
   adjustFontFallback: "Arial",
+  // Sized in styles/base.css, for devices without a font named Arial.
+  fallback: ["Inter Fallback", "Inter Fallback Roboto"],
 });

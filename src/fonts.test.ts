@@ -29,6 +29,20 @@ describe("Kit fonts", () => {
     for (const path of paths) expect(existsSync(resolve(KIT, "src/next", path)), path).toBe(true);
   });
 
+  it("sizes a stand-in for Inter on devices without Arial", () => {
+    const names = read("src/next/font.ts").match(/fallback: \[([^\]]+)\]/)![1]!.match(/[^",]+(?=")/g)!.filter((name) => name.trim());
+    expect(names).toEqual(["Inter Fallback", "Inter Fallback Roboto"]);
+    const faces = [...read("src/styles/base.css").matchAll(/@font-face \{[^}]+\}/g)].map(([face]) => face);
+    for (const name of names) {
+      const face = faces.find((css) => css.includes(`font-family: "${name}";`)) ?? "";
+      const value = (key: string) => Number(face.match(new RegExp(`${key}: ([\\d.]+)%`))?.[1]);
+      expect(face).toContain("local(");
+      // Inter's line box: 96.88% above the baseline and 24.12% below it, whatever the size of the stand-in.
+      expect(value("ascent-override") * value("size-adjust") / 100).toBeCloseTo(96.88, 1);
+      expect(value("descent-override") * value("size-adjust") / 100).toBeCloseTo(24.12, 1);
+    }
+  });
+
   it("keeps the font stack valid when --font-inter is not defined", () => {
     // A bare var(--font-inter) makes the whole font-family invalid (→ Times)
     // in apps that load the font with fonts.css instead of next/font.

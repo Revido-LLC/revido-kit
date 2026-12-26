@@ -7,6 +7,28 @@
  * `revidoFont` from @revido/kit/next/font (Next.js) or
  * @revido/kit/css/fonts.css (any other bundler).
  */
+/*
+ * What stands in for Inter until it arrives. Next.js sizes Arial to match, but only finds it under that name: Linux has
+ * its twin and Android has Roboto. Without these, text is up to 7% narrower at first, and lines break again when Inter
+ * arrives. `revidoFont` names both. The values are Inter's own, divided by the size-adjust.
+ */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Liberation Sans"), local("Arimo");
+  size-adjust: 107.89%;
+  ascent-override: 89.79%;
+  descent-override: 22.36%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback Roboto";
+  src: local("Roboto");
+  size-adjust: 104.3%;
+  ascent-override: 92.88%;
+  descent-override: 23.13%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);

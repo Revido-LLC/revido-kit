@@ -208,6 +208,21 @@ test.describe('the editor', () => {
     await expect.poll(() => top('dark').catch(() => 0),{timeout:30_000}).toBe(now);
   });
 
+  test('a side that comes later goes to where the conversation was left', async ({page}) => {
+    await open(page,'',{width:1440,height:560});
+    const thread = (side: string) => stage(page,side).locator('[data-slot=conversation-log]').evaluate(element => Math.round(element.scrollTop));
+    // It starts at the last message.
+    await expect.poll(() => thread('theme')).toBeGreaterThan(60);
+    await stage(page).getByText('And the front brake').hover();
+    await page.mouse.wheel(0,-2000);
+    await expect.poll(() => thread('theme')).toBe(0);
+    await page.getByRole('radiogroup',{name:'Mode'}).getByRole('radio',{name:'Split'}).click();
+    await expect(stage(page,'dark').getByText('And the front brake')).toBeVisible({timeout:30_000});
+    await expect.poll(() => thread('dark')).toBe(0);
+    await page.waitForTimeout(500);
+    expect([await thread('theme'), await thread('dark')]).toEqual([0,0]);
+  });
+
   test('before and after puts the Kit next to the theme', async ({page}) => {
     await open(page,'?radius.button=8');
     await page.getByRole('button',{name:'Before and after'}).click();

@@ -10,6 +10,7 @@
 One accessible chat article with grouped corners, media, reply and delivery metadata.
 Use in ChatMessageGroup/ChatThread; rich documents use a children slot, not a second editor engine.
 Deleted/unsupported states suppress original content, attachments, quotes, reactions and actions.
+The look is the same for every channel; show where a conversation comes from in its header.
 
 ## When to use
 
@@ -29,34 +30,37 @@ Deleted/unsupported states suppress original content, attachments, quotes, react
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `direction` (required) | `"in" \| "out"` |  | Incoming or outgoing alignment for chat bubble; set it from the message author. |
+| `direction` (required) | `"in" \| "out"` |  | Received (`in`) or sent (`out`). |
 | `messageId` (required) | `string` |  | Stable identity shared with ChatThread.messageIds and quoted replies. |
-| `sender` (required) | `string` |  | Sender name shown by chat bubble; provide it when a message needs attribution. |
-| `time` (required) | `string` |  | Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. |
+| `sender` (required) | `string` |  | Sender name, read out with the message. |
 | `accent` | `boolean` | `false` | One inset accent for the currently relevant message; never adds a second border. |
 | `actions` | `ReactNode` |  | Reply/react/copy/menu controls. Positioned outside the bubble, never changes layout; name icon-only controls. |
 | `attachments` | `readonly ChatAttachment[]` | `[]` | At most four images per bubble; documents and player slots follow the grid. |
 | `bodyClassName` | `string` |  | Rich body composition hook; plain text has no paragraph margins or minimum height. |
 | `children` | `ReactNode` |  | Rich body, e.g. EditorReadOnly. Supply text or aria-label as its accessible summary. |
 | `dateTime` | `string` |  | Machine-readable ISO timestamp for the time element. |
-| `deleted` | `boolean` |  | Show the deleted-message treatment in chat bubble; enable it when content has been removed. |
-| `edited` | `boolean` |  | Mark chat bubble as edited; enable it after a message revision. |
-| `footer` | `ReactNode` |  | Content below the body of chat bubble; provide it for timestamps or actions. |
-| `header` | `ReactNode` |  | Content above the body of chat bubble; provide it when the message needs a heading or context. |
+| `deleted` | `boolean` |  | Say that the message was deleted. |
+| `draftLabel` | `ReactNode` | `"Not sent"` | Draft only: says that it was not sent. Text or a node. |
+| `edited` | `boolean` |  | Show "edited" beside the time. |
+| `footer` | `ReactNode` |  | Content below the text. A draft puts it below the bubble. |
+| `header` | `ReactNode` |  | Heading or context above the text. |
 | `highlighted` | `boolean` |  | Consumer clears this after a quoted-message jump to replay the flash. |
-| `media` | `ReactNode` |  | Media attachment type shown by chat bubble; provide it when the message includes an attachment. |
-| `onQuoteClick` | `((messageId: string) => void)` |  | Handle quote Click from the chat bubble; provide it when the application needs to respond to that interaction. |
+| `media` | `ReactNode` |  | Your own media above the text; use `attachments` for photos and files. |
+| `onOpen` | `(() => void)` |  | Draft only: makes the text a button, for example to edit it. |
+| `onQuoteClick` | `((messageId: string) => void)` |  | Go to the quoted message. |
 | `onReactionClick` | `((reaction: ChatReaction) => void)` |  | Fallback callback for reaction chips without their own onPress. |
-| `onRetry` | `(() => void)` |  | Handle retry from the chat bubble; provide it when the application needs to respond to that interaction. |
-| `position` | `ChatBubblePosition` | `"single"` | Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run. |
-| `quote` | `ChatQuote` |  | Quoted message preview in chat bubble; provide it when the message replies to another item. |
-| `reactions` | `readonly ChatReaction[]` | `[]` | Reaction data shown by chat bubble; provide it when users have reacted to the message. |
+| `onRetry` | `(() => void)` |  | Send a failed message again. |
+| `openLabel` | `string` |  | Draft only: name of that button. |
+| `position` | `ChatBubblePosition` | `"single"` | Place in a run of messages from one sender. |
+| `quote` | `ChatQuote` |  | The message this one answers. |
+| `reactions` | `readonly ChatReaction[]` | `[]` | Reactions under the bubble. |
 | `selected` | `boolean` |  | Visual selection state; consumers own multi-select behavior. |
-| `status` | `ChatDeliveryStatus` |  | Current status shown by chat bubble; provide it when users need to see the item lifecycle. |
+| `status` | `ChatDeliveryStatus \| "draft"` |  | Delivery state shown beside the time. `draft` is a prepared message that has not been sent. |
 | `text` | `string` | `""` | Plain text: preserves line breaks and safely linkifies HTTP(S) URLs. |
+| `time` | `string` | `""` | Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft. |
 | `tone` | `"primary" \| "success" \| "neutral"` | `"primary"` | Semantic outgoing tone, independent of transport. Incoming bubbles stay neutral. |
-| `unsupported` | `boolean` |  | Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `unsupported` | `boolean` |  | Say that this kind of message cannot be shown. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
@@ -74,15 +78,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -98,7 +102,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `children`, `header`, `footer`, `media`, `actions`
+- Slots: `children`, `header`, `footer`, `media`, `draftLabel`, `actions`
 
 ### Props schema
 
@@ -112,11 +116,12 @@ Usage fragment · Supply the application values shown below.
     },
     "sender": {
       "type": "string",
-      "description": "Sender name shown by chat bubble; provide it when a message needs attribution."
+      "description": "Sender name, read out with the message."
     },
     "time": {
       "type": "string",
-      "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57."
+      "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. Leave out only for a draft.",
+      "default": ""
     },
     "dateTime": {
       "type": "string",
@@ -128,7 +133,7 @@ Usage fragment · Supply the application values shown below.
         "in",
         "out"
       ],
-      "description": "Incoming or outgoing alignment for chat bubble; set it from the message author."
+      "description": "Received (`in`) or sent (`out`)."
     },
     "position": {
       "type": "string",
@@ -138,7 +143,7 @@ Usage fragment · Supply the application values shown below.
         "middle",
         "last"
       ],
-      "description": "Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run.",
+      "description": "Place in a run of messages from one sender.",
       "default": "single"
     },
     "text": {
@@ -171,15 +176,15 @@ Usage fragment · Supply the application values shown below.
     },
     "header": {
       "x-kit": "node",
-      "description": "Content above the body of chat bubble; provide it when the message needs a heading or context."
+      "description": "Heading or context above the text."
     },
     "footer": {
       "x-kit": "node",
-      "description": "Content below the body of chat bubble; provide it for timestamps or actions."
+      "description": "Content below the text. A draft puts it below the bubble."
     },
     "media": {
       "x-kit": "node",
-      "description": "Media attachment type shown by chat bubble; provide it when the message includes an attachment."
+      "description": "Your own media above the text; use `attachments` for photos and files."
     },
     "highlighted": {
       "type": "boolean",
@@ -196,13 +201,23 @@ Usage fragment · Supply the application values shown below.
         "sent",
         "delivered",
         "read",
-        "failed"
+        "failed",
+        "draft"
       ],
-      "description": "Current status shown by chat bubble; provide it when users need to see the item lifecycle."
+      "description": "Delivery state shown beside the time. `draft` is a prepared message that has not been sent."
+    },
+    "draftLabel": {
+      "x-kit": "node",
+      "description": "Draft only: says that it was not sent. Text or a node.",
+      "default": "Not sent"
+    },
+    "openLabel": {
+      "type": "string",
+      "description": "Draft only: name of that button."
     },
     "edited": {
       "type": "boolean",
-      "description": "Mark chat bubble as edited; enable it after a message revision."
+      "description": "Show \"edited\" beside the time."
     },
     "quote": {
       "type": "object",
@@ -223,7 +238,7 @@ Usage fragment · Supply the application values shown below.
         "text"
       ],
       "additionalProperties": false,
-      "description": "Quoted message preview in chat bubble; provide it when the message replies to another item."
+      "description": "The message this one answers."
     },
     "reactions": {
       "type": "array",
@@ -246,7 +261,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Reaction data shown by chat bubble; provide it when users have reacted to the message.",
+      "description": "Reactions under the bubble.",
       "default": []
     },
     "attachments": {
@@ -359,11 +374,11 @@ Usage fragment · Supply the application values shown below.
     },
     "deleted": {
       "type": "boolean",
-      "description": "Show the deleted-message treatment in chat bubble; enable it when content has been removed."
+      "description": "Say that the message was deleted."
     },
     "unsupported": {
       "type": "boolean",
-      "description": "Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered."
+      "description": "Say that this kind of message cannot be shown."
     },
     "actions": {
       "x-kit": "node",
@@ -371,7 +386,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -382,7 +397,6 @@ Usage fragment · Supply the application values shown below.
   "required": [
     "messageId",
     "sender",
-    "time",
     "direction"
   ]
 }
@@ -415,6 +429,14 @@ Usage fragment · Supply the application values shown below.
     }
   },
   {
+    "name": "onOpen",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "onRetry",
     "payload": {
       "type": "object",
@@ -433,16 +455,17 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-bubble/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media.
+- `chat-bubble/bubble-states` — Delivery states, retry, missing content and an unsent reply.
 - `chat-bubble/mixed-thread-nederlands` — Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onReactionClick.payload.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onReactionClick` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onQuoteClick` — Event handlers are not settable props; use component events/actions with an app binding.
-- `reactions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `attachments[].onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onReactionClick.payload.onPress` — Event handler; use component events/actions with an app binding.
+- `onReactionClick` — Event handler; use component events/actions with an app binding.
+- `onOpen` — Event handler; use component events/actions with an app binding.
+- `onRetry` — Event handler; use component events/actions with an app binding.
+- `onQuoteClick` — Event handler; use component events/actions with an app binding.
+- `reactions[].onPress` — Event handler; use component events/actions with an app binding.
+- `attachments[].onOpen` — Event handler; use component events/actions with an app binding.

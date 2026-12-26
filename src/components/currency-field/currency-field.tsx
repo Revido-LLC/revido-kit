@@ -13,7 +13,7 @@ import {
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
 import { cachedNumberFormat } from "../../lib/intl-formatters";
-import { groupSizesOf, insertedByEdit, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
+import { findEdit, groupSizesOf, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
 import { useKitMessages } from "../../providers/kit-messages";
 import {
   FieldAdornment,
@@ -103,7 +103,7 @@ export interface CurrencyFieldProps {
   size?: Exclude<FieldSize, "compact">;
   /** Visual treatment; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the frame: `control` (default) for forms, `pill` for toolbars. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
   /** Aligns the amount; `end` for columns of amounts. */
   align?: "start" | "end";
@@ -238,7 +238,7 @@ export function CurrencyField({
     const caret = input.selectionStart ?? raw.length;
     const inputType = (event.nativeEvent as InputEvent).inputType as string | undefined;
     const inserted = pasteStart.current !== null ? raw.slice(pasteStart.current, caret)
-      : insertedByEdit(event.nativeEvent, state.text, raw);
+      : findEdit(event.nativeEvent, state.text, raw, caret).data;
     pasteStart.current = null;
     const { next, caret: nextCaret } = editCurrencyText(state, {
       raw,

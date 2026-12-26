@@ -49,7 +49,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + field + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered field. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
@@ -57,7 +57,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onCommit` | `((value: DateValue) => void)` |  | Final value when ghost editing closes, including calendar selection and Clear. |
-| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. |
+| `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Ignored by the ghost variant. |
 | `size` | `ControlSize` | `"md"` | `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. |
 | `suffix` | `ReactNode` |  | Quiet context inside the control, before its calendar action (for example Auto). |
 | `variant` | `"default" \| "outline" \| "subtle" \| "ghost"` | `"default"` | Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. |
@@ -207,7 +207,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",
@@ -239,9 +239,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant.",
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Ignored by the ghost variant.",
       "default": "control"
     },
     "emptyLabel": {
@@ -276,7 +277,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -367,13 +368,13 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `onCommit.payload` — CalendarDate is a runtime object, not a JSON object.
 - `onCommit.payload` — CalendarDateTime is a runtime object, not a JSON object.
 - `onCommit.payload` — ZonedDateTime is a runtime object, not a JSON object.
-- `onCommit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `onCommit` — Event handler; use component events/actions with an app binding.
+- `errorMessage` — Function or render prop; needs app code.
 - `value` — Unresolved generic T requires an app binding.
 - `defaultValue` — Unresolved generic T requires an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

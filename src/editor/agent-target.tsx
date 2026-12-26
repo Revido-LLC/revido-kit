@@ -34,16 +34,16 @@ function MountedTarget({ controller, config }: { controller: EditorAgentControll
     setPending(null);
   };
   return <div data-slot="editor-agent" className="flex flex-col gap-2">
-    {snapshot.writing ? <p role="status" className="text-xs text-foreground-tertiary">{t("Rev is writing…")}</p> : null}
+    {snapshot.writing ? <p role="status" className="m-0 text-xs text-foreground-tertiary">{t("Rev is writing…")}</p> : null}
     {snapshot.proposals.map((proposal) => <div key={proposal.id} className="flex flex-col gap-1 rounded-control border border-border bg-background-raised p-2">
       <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-foreground-secondary">
         <span className="flex-1">{t("{actor} suggests an edit", { actor: proposal.actor.name })}</span>
         <Button size="xs" variant="ghost" aria-label={t("Reject suggestion")} disabled={!human || pending === proposal.id} onPress={() => { void decide(proposal.id, false); }}>{t("Reject")}</Button>
         <Button size="xs" variant="secondary" aria-label={t("Accept suggestion")} disabled={!human || pending === proposal.id} loading={pending === proposal.id} onPress={() => { void decide(proposal.id, true); }}>{t("Accept")}</Button>
       </div>
-      {proposal.note ? <p className="text-xs text-foreground-tertiary">{proposal.note === "The original anchor is missing or ambiguous. This suggestion is appended at the end for review." ? t("The original anchor is missing or ambiguous. This suggestion is appended at the end for review.") : proposal.note}</p> : null}
+      {proposal.note ? <p className="m-0 text-xs text-foreground-tertiary">{proposal.note === "The original anchor is missing or ambiguous. This suggestion is appended at the end for review." ? t("The original anchor is missing or ambiguous. This suggestion is appended at the end for review.") : proposal.note}</p> : null}
     </div>)}
-    {error ? <p role="alert" className="text-xs text-destructive">{error}</p> : null}
+    {error ? <p role="alert" className="m-0 text-xs text-destructive">{error}</p> : null}
   </div>;
 }
 

@@ -26,8 +26,8 @@ Slim segmented progress for an existing header; use with getChecklistSummary(ite
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `done` (required) | `number` |  | Number of required items already complete; use it to show progress toward readiness. |
-| `total` (required) | `number` |  | Total required items; use it with done to show the completion ratio. |
+| `done` (required) | `number` |  | Number of required items that are complete. |
+| `total` (required) | `number` |  | Number of required items. |
 
 See [Callout](https://kit.revido.co/components/callout.md) for the complete composition.
 
@@ -76,11 +76,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "done": {
       "type": "number",
-      "description": "Number of required items already complete; use it to show progress toward readiness."
+      "description": "Number of required items that are complete."
     },
     "total": {
       "type": "number",
-      "description": "Total required items; use it with done to show the completion ratio."
+      "description": "Number of required items."
     }
   },
   "additionalProperties": false,

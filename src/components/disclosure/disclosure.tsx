@@ -2,11 +2,10 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown, Inbox, Plus, type LucideIcon } from "lucide-react";
-import { m, useReducedMotion } from "motion/react";
 import { useId, useState, type ReactNode } from "react";
 import { Button as AriaButton, Disclosure as AriaDisclosure, DisclosurePanel, Heading } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { springs } from "../../motion";
+import { collapsiblePanel } from "../../lib/collapsible-panel";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -23,9 +22,9 @@ export interface DisclosureAddAction {
 }
 
 export interface DisclosureProps {
-  /** Visible title of the disclosure; provide it when the item needs a named heading. */
+  /** Heading of the section, also its toggle. */
   title: ReactNode;
-  /** Numeric total shown by disclosure; provide it when users need the size of the associated set. */
+  /** Item count after the title; at 0 the section starts closed. */
   count?: number;
   /** Independent header actions; pressing them never toggles the panel. */
   actions?: ReactNode;
@@ -39,9 +38,9 @@ export interface DisclosureProps {
   emptyIcon?: LucideIcon;
   /** Defaults to open without a count, otherwise count > 0. Explicit values always win. */
   defaultExpanded?: boolean;
-  /** Controlled expanded for the disclosure; provide it when the application owns this state. */
+  /** Expanded state, when the app controls it. */
   isExpanded?: boolean;
-  /** Receive expanded changes from the disclosure; use it to synchronize controlled state. */
+  /** Called when the section expands or collapses. */
   onExpandedChange?: (expanded: boolean) => void;
   /** Main sections use default; property rail groups use compact. */
   density?: "default" | "compact";
@@ -60,7 +59,7 @@ export interface DisclosureProps {
   /** Content stays mounted while collapsed, preserving draft edits. */
   children: ReactNode;
   className?: string;
-  /** Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key. */
+  /** Element id, to link to the section. */
   id?: string;
 }
 
@@ -72,7 +71,7 @@ export interface DisclosureProps {
  * inset="none" when the disclosure sits inside padded content or inside another
  * disclosure, so the container owns the inline padding and levels do not stack.
  * The chevron aligns to the title's first line, so a wrapped title keeps it at the top.
- * Height motion runs under KitProvider's LazyMotion and respects reduced motion.
+ * It opens and closes with a smooth height, and at once under reduced motion.
  * Count zero starts collapsed unless defaultExpanded/isExpanded is supplied.
  * An untouched, implicitly collapsed empty section opens when its first item arrives;
  * user toggles and controlled state always win. Adding to an empty section opens
@@ -99,7 +98,6 @@ export function Disclosure({
   id,
 }: DisclosureProps) {
   const t = useKitMessages();
-  const reduceMotion = useReducedMotion();
   const compact = density === "compact";
   const reasonId = useId();
   const descriptionId = useId();
@@ -157,7 +155,7 @@ export function Disclosure({
       {({ isExpanded: expanded }) => (
         <>
           <div className={cn("grid min-w-0 items-start", hasHeaderActions ? "grid-cols-[minmax(0,1fr)_auto] gap-x-2" : "grid-cols-[minmax(0,1fr)]", compact ? "py-2" : "py-3", sectionInset && (compact ? "px-4" : "px-6"))}>
-            <Heading level={3} className="col-start-1 row-start-1 min-w-0">
+            <Heading level={3} className="m-0 col-start-1 row-start-1 min-w-0">
               <AriaButton
                 slot="trigger"
                 aria-describedby={description ? descriptionId : undefined}
@@ -173,26 +171,19 @@ export function Disclosure({
                 {count !== undefined ? <span className="flex h-lh shrink-0 items-center"><Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge></span> : null}
               </AriaButton>
             </Heading>
-            {description ? <p id={descriptionId} data-slot="disclosure-description" className={cn("col-start-1 row-start-2 line-clamp-2 ps-(--disclosure-title-start) font-normal text-foreground-tertiary", compact ? "text-xs" : "text-body")}>{description}</p> : null}
+            {description ? <p id={descriptionId} data-slot="disclosure-description" className={cn("m-0 col-start-1 row-start-2 line-clamp-2 ps-(--disclosure-title-start) font-normal text-foreground-tertiary", compact ? "text-xs" : "text-body")}>{description}</p> : null}
             {hasHeaderActions ? <div data-slot="disclosure-actions" className="col-start-2 row-start-1 flex min-h-control-compact items-center gap-1">
               {actions}{headerActions}
               {addAction ? <span data-slot="disclosure-add" className="inline-flex">{renderAdd()}</span> : null}
             </div> : null}
           </div>
-          <DisclosurePanel data-slot="disclosure-panel" className="outline-none">
-            <m.div
-              initial={false}
-              animate={{ height: expanded ? "auto" : 0 }}
-              transition={reduceMotion ? { duration: 0 } : springs.panel}
-              className="overflow-hidden"
-            >
-              {/* Flush (inset none): the content starts where the title text starts, one chevron
-                  column in, so a nested log reads as an outline and details sit under their heading. */}
-              <div className={cn(compact ? "pb-3" : "pb-4", sectionInset ? (compact ? "px-4" : "px-6") : "ps-(--disclosure-title-start)")}>
-                {empty && emptyMessage != null ? <div data-slot="disclosure-empty"><EmptyState icon={emptyIcon} title={emptyMessage} density={compact ? "inline" : "compact"} actionLabel={compact ? undefined : addAction?.label} onAction={compact ? undefined : addAction?.onPress} actionVariant="secondary" isActionDisabled={addAction?.isDisabled} actionDisabledReason={addAction?.disabledReason} /></div> : null}
-                {children}
-              </div>
-            </m.div>
+          <DisclosurePanel data-slot="disclosure-panel" className={collapsiblePanel}>
+            {/* Flush (inset none): the content starts where the title text starts, one chevron
+                column in, so a nested log reads as an outline and details sit under their heading. */}
+            <div className={cn(compact ? "pb-3" : "pb-4", sectionInset ? (compact ? "px-4" : "px-6") : "ps-(--disclosure-title-start)")}>
+              {empty && emptyMessage != null ? <div data-slot="disclosure-empty"><EmptyState icon={emptyIcon} title={emptyMessage} density={compact ? "inline" : "compact"} actionLabel={compact ? undefined : addAction?.label} onAction={compact ? undefined : addAction?.onPress} actionVariant="secondary" isActionDisabled={addAction?.isDisabled} actionDisabledReason={addAction?.disabledReason} /></div> : null}
+              {children}
+            </div>
           </DisclosurePanel>
           {addAction?.isDisabled && addAction.disabledReason ? <span id={reasonId} className="sr-only">{addAction.disabledReason}</span> : null}
         </>

@@ -63,6 +63,10 @@ describe("Conversation", () => {
     const { container, rerender } = render(<Conversation>Message</Conversation>);
     const content = container.querySelector('[data-slot="conversation-content"]');
     expect(content).toHaveClass("max-w-(--conversation-width)", "gap-10");
+    rerender(<Conversation width="wide" footer="Composer">Message</Conversation>);
+    // 784px wide: 32px beside the text, 24px beside the composer.
+    expect(content).toHaveClass("max-w-[calc(49rem-4rem)]");
+    expect(screen.getByText("Composer")).toHaveClass("max-w-[calc(49rem-3rem)]");
     rerender(<Conversation width="full" density="compact">Message</Conversation>);
     expect(content).not.toHaveClass("max-w-(--conversation-width)", "gap-10");
     expect(content).toHaveClass("gap-9");

@@ -30,7 +30,7 @@ root is just the circle (pair it with `<label htmlFor={id}>`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | Visible label rendered to the right of the circle. |
-| `className` | `string` |  | Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | Help text under the label (only with `children`). |
 | `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
 | `value` (required) | `string` |  | The value of the radio button, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio#Value). |
@@ -64,7 +64,7 @@ Usage fragment · Supply the application values shown below.
 - `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
 - `--border-strong` — Emphasised separators: hovered cards, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-pill` — Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. (9999px)
 
 ## Related
 
@@ -91,7 +91,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",
@@ -127,5 +127,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.

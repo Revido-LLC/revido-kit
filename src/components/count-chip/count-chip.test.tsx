@@ -11,8 +11,13 @@ describe("CountChip", () => {
     const { container } = render(<CountChip count={128} tone="attention" />);
     const chip = container.firstElementChild!;
     expect(chip).toHaveTextContent("99+");
-    expect(chip).toHaveClass("bg-primary", "text-primary-foreground", "text-2xs");
+    expect(chip).toHaveClass("bg-primary", "text-primary-foreground", "text-xs");
     expect(chip).toHaveAttribute("aria-hidden", "true");
+  });
+  it("shows a quiet total as plain text with the padding of a chip, so a column of counts stays aligned", () => {
+    const { container } = render(<CountChip count={12} tone="quiet" />);
+    expect(container.firstElementChild).toHaveClass("text-foreground-tertiary", "px-1.5", "tabular-nums");
+    expect(container.firstElementChild!.className).not.toMatch(/\bbg-/);
   });
   it("formats with the locale, announces when asked and hides an empty overlay", () => {
     const { container, rerender } = render(<KitProvider motion={false} locale="nl-NL"><CountChip count={1234} max={9999} announce /></KitProvider>);

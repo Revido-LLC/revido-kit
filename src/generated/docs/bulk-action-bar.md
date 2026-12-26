@@ -39,7 +39,7 @@ or for page-level primary actions (use PageHeader actions).
 | `onClear` (required) | `() => void` |  | Clears the selection. |
 | `actions` | `ReactNode` |  | The visible actions: `Button`s. Keep to two or three; put the rest in `overflowActions`. |
 | `aria-label` | `string` | `"Bulk actions"` | Accessible name of the bar. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `isOpen` | `boolean` |  | Controlled visibility. Defaults to `count > 0`. |
 | `overflowActions` | `ReactNode` |  | `MenuItem`s for the ⋯ menu. The menu button only shows when this is set. |
 
@@ -101,7 +101,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -138,5 +138,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onClear` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onClear` — Event handler; use component events/actions with an app binding.

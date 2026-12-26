@@ -4,18 +4,20 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Download, ListFilter, MoreHorizontal, Plus, Share2, Sparkles, Trash2 } from "lucide-react";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
+import { Badge } from "../badge/badge";
 import { Tooltip } from "../tooltip/tooltip";
 import { Button } from "./button";
 import { HoldToConfirmButton } from "./hold-to-confirm-button";
 
-const VARIANTS = ["primary", "secondary", "outline", "ghost", "quiet", "danger", "link"] as const;
+const VARIANTS = ["primary", "secondary", "outline", "primary-outline", "ghost", "quiet", "danger", "link"] as const;
 const SIZES = ["xs", "sm", "md", "lg"] as const;
+const SHAPES = ["button", "control", "pill"] as const;
 const ICON_POSITIONS = ["none", "leading", "trailing", "only"] as const;
 /** Text size → the square icon-only size of the same height. */
 const ICON_SIZE = { xs: "icon-xs", sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
 const ICON_SIZES = Object.values(ICON_SIZE);
 const ACTION_LABELS = {
-  primary: "Save", secondary: "Cancel", outline: "Export", ghost: "More",
+  primary: "Save", secondary: "Cancel", outline: "Export", "primary-outline": "Assign", ghost: "More",
   quiet: "Edit", danger: "Delete", link: "Learn more",
 } as const;
 const SIZE_LABELS = { xs: "XS · 24 px", sm: "SM · 28 px", md: "MD · 32 px", lg: "LG · 40 px" } as const;
@@ -56,13 +58,7 @@ function HoldToConfirmDemo() {
       <HoldToConfirmButton holdDurationMs={2000} onConfirm={confirm}>
         Hold to publish (2s)
       </HoldToConfirmButton>
-      <span
-        role="status"
-        aria-live="polite"
-        className="inline-flex h-control items-center rounded-pill bg-destructive-subtle px-2.5 text-xs font-medium tabular-nums text-destructive"
-      >
-        {confirmed} confirmed
-      </span>
+      <Badge tone="danger" role="status" aria-live="polite" className="tabular-nums">{confirmed} confirmed</Badge>
       <Button variant="ghost" size="sm" disabled={confirmed === 0} onPress={() => setConfirmed(0)}>
         Reset
       </Button>
@@ -78,10 +74,11 @@ export const { meta, examples } = defineExamples(
     component: "Button",
     category: "actions",
     status: "stable",
-    description: "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
+    description: "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Primary, quieter and soft-tint danger intents; corners follow the theme's radius.button, a pill in the Revido theme. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
     whenToUse: [
       "The main action of a view or dialog (one primary per area).",
       "Secondary actions next to a primary one (secondary, outline or ghost).",
+      "The same main action repeated on every row or card, beside one filled primary (primary-outline).",
       "Navigation that should look like an action — pass `href`.",
       "A target that must be a real page load (an API route that sets a cookie and redirects, a download, a sign-out) — pass `href` with `reloadDocument`.",
     ],
@@ -91,7 +88,7 @@ export const { meta, examples } = defineExamples(
       "Destructive actions without confirmation — pair danger with a confirm dialog.",
     ],
     keyboard: ["Enter / Space — activate (or toggle, with aria-pressed)", "Tab — move focus (soft cobalt halo)"],
-    tokens: ["primary", "primary-hover", "secondary", "background-hover", "destructive-subtle", "ring", "radius-pill", "radius-control", "size-control"],
+    tokens: ["primary", "primary-hover", "secondary", "background-hover", "destructive-subtle", "ring", "radius-button", "radius-control", "size-control"],
     related: ["Link", "Menu", "Dialog", "AlertDialog"],
     subcomponents: ["HoldToConfirmButton"],
     preview: () => (
@@ -105,7 +102,7 @@ export const { meta, examples } = defineExamples(
     controls: {
       variant: { type: "select", options: VARIANTS, default: "primary" },
       size: { type: "select", options: SIZES, default: "md" },
-      shape: { type: "select", options: ["pill", "control"], default: "pill" },
+      shape: { type: "select", options: SHAPES, default: "button" },
       label: { type: "text", default: "Save changes" },
       icon: { type: "select", options: ICON_POSITIONS, default: "none", description: "Icon position (Plus)" },
       loading: { type: "boolean", default: false },
@@ -118,7 +115,7 @@ export const { meta, examples } = defineExamples(
         <Button
           variant={variant as Variant}
           size={iconOnly ? ICON_SIZE[size as Size] : (size as Size)}
-          shape={shape === "control" ? "control" : "pill"}
+          shape={shape as (typeof SHAPES)[number]}
           aria-label={iconOnly ? label : undefined}
           loading={loading}
           pending={pending}
@@ -134,7 +131,7 @@ export const { meta, examples } = defineExamples(
       const iconOnly = icon === "only";
       const attrs = [
         variant !== "primary" && `variant="${variant}"`,
-        shape === "control" && 'shape="control"',
+        shape !== "button" && `shape="${shape}"`,
         iconOnly ? `size="${ICON_SIZE[size as Size]}"` : size !== "md" && `size="${size}"`,
         iconOnly && `aria-label=${JSON.stringify(label)}`,
         loading && "loading",

@@ -97,7 +97,7 @@ export function KanbanCardMenuButton({
   children,
   ...props
 }: Omit<ComponentProps<typeof Button>, "variant" | "size"> & {
-  /** Accessible name for the kanban card menu button; provide it when the control needs a clear label. */
+  /** Accessible name of the menu button. */
   label?: string }) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Card actions") : labelMessageOverride;
@@ -124,7 +124,7 @@ export function KanbanCardTitle({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       data-slot="kanban-card-title"
-      className={cn("line-clamp-2 min-w-0 text-body text-foreground", className)}
+      className={cn("m-0 line-clamp-2 min-w-0 text-body text-foreground", className)}
       {...props}
     />
   );
@@ -141,9 +141,9 @@ export function KanbanCardTags({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-/** An outline tag chip ("Bug", "Portal"). */
+/** A tag chip ("Bug", "Portal"): an outline, or the dot look for a category tone. */
 export function KanbanCardTag({ className, ...props }: Omit<ComponentProps<typeof Badge>, "size" | "variant">) {
-  return <Badge size="sm" variant="outline" className={cn("max-w-full truncate", className)} {...props} />;
+  return <Badge size="sm" variant={props.tone?.startsWith("category") ? "dot" : "outline"} className={className} {...props} />;
 }
 
 /** Last row: meta (client, value) on the left, measures and the avatar on the right. */
@@ -158,11 +158,11 @@ export function KanbanCardFooter({ className, ...props }: ComponentProps<"div">)
 }
 
 interface WorkItemKanbanCardProps extends Omit<KanbanCardProps, "title"> {
-  /** Human-readable record ID shown by work item kanban card; provide it when the record has an external reference. */
+  /** Readable record ID, such as `ENG-123`. */
   displayId?: ReactNode;
   /** Right side of the header row (usually a `KanbanCardMenuButton`). */
   menu?: ReactNode;
-  /** Visible title of the work item kanban card; provide it when the item needs a named heading. */
+  /** Title of the work item. */
   title: ReactNode;
   /** Priority badge — capitalised via `formatPriorityLabel` by the caller's badge. */
   priority?: ReactNode;

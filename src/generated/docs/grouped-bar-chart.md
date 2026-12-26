@@ -40,7 +40,7 @@ tooltip, accessible label and data table keep the real (negative) figure.
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Vertical for short sequences; horizontal when category labels are long. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, direct labels, tooltips and the accessible table. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -206,7 +206,7 @@ Usage fragment · Supply the application values shown below.
       "default": "vertical"
     },
     "valueFormat": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
     },
     "highlight": {
@@ -218,7 +218,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -253,7 +253,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
-- `onCategoryPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `valueFormat` — Function or render prop; needs app code.
+- `onCategoryPress` — Event handler; use component events/actions with an app binding.

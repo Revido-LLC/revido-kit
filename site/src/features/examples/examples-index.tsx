@@ -6,7 +6,7 @@ import {useRouter} from 'next/navigation';
 import {AssistantMark} from '../brand/assistant-mark';
 import {useStudio} from '../studio/provider';
 import {starterGallery, type StudioSeed} from '../studio/starters';
-import {workflowExamples} from './workflow-examples';
+import {inspirationOf, workflowExamples} from './workflow-examples';
 import styles from '../../app/examples/examples.module.css';
 
 /** The examples index body. A client component (it starts builder sessions); app/examples/page.tsx adds metadata and structured data. */
@@ -23,7 +23,7 @@ export function ExamplesIndex(){
       <h2 id="workflow-list-title">Run a workflow.</h2>
       <div className={styles.workflowLinks}>
         {workflowExamples.map(example => <Card key={example.slug} padding="none" className={styles.workflowCard}>
-          <p>Inspired by {example.inspiration}</p>
+          <p>{inspirationOf(example) ? `Inspired by ${inspirationOf(example)}` : 'Whole app screen'}</p>
           <h3>{example.title}</h3>
           <p>{example.description}</p>
           <Button href={`/examples/${example.slug}`} variant="outline" shape="control">Try {example.title.toLowerCase()} <Icon as={ArrowUpRight} size="sm" /></Button>

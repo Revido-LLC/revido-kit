@@ -29,18 +29,18 @@
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the sheet has no `SheetTitle`. |
-| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the sheet; provide it when composing its body or slots. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes. |
+| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | The sheet's parts: header, body and footer. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
-| `maxHeight` | `MaxHeight<number \| string>` | `"95vh"` | Maximum height of a bottom sheet. Defaults to `95vh`. |
+| `maxHeight` | `MaxHeight<number \| string>` | `"95dvh"` | Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off. |
 | `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the sheet; use it to synchronize controlled state. |
-| `onRequestClose` | `(() => boolean \| void)` |  | Called after a downward grabber swipe. Return `false` to keep the sheet open. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
+| `onRequestClose` | `(() => boolean \| void)` |  | Called when a bottom sheet is dragged or flicked down by its grabber. Return `false` to keep it open; it then slides back. |
 | `side` | `"bottom" \| "left" \| "right"` | `"right"` | Edge it slides in from. Default `right`. |
 | `size` | `"lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
 
@@ -48,12 +48,12 @@
 
 ### Decision phone sheet
 
-The bottom sheet stops at 95vh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.
+The bottom sheet stops at 95dvh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+<Sheet side="bottom" maxHeight="95dvh" onRequestClose={() => !hasUnsavedEdits}>
   <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
   <SheetBody>…</SheetBody>
   <SheetFooter aria-label="Decide">…</SheetFooter>
@@ -159,7 +159,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-md` — Medium drawer. (clamp(420px, 40vw, 680px))
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
-- `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set. (var(--shell-inset, 0.75rem))
+- `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
 - `z-overlay`
 
 ## Related
@@ -188,10 +188,10 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
-      "description": "Content rendered inside the sheet; provide it when composing its body or slots."
+      "description": "The sheet's parts: header, body and footer."
     },
     "side": {
       "type": "string",
@@ -235,7 +235,7 @@ Usage fragment · Supply the application values shown below.
     },
     "defaultOpen": {
       "type": "boolean",
-      "description": "Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes."
+      "description": "Starts open, when uncontrolled."
     },
     "initialFocusRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
@@ -257,12 +257,12 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         }
       ],
-      "description": "Maximum height of a bottom sheet. Defaults to `95vh`.",
-      "default": "95vh"
+      "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
+      "default": "95dvh"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -304,8 +304,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `children` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function or render prop; needs app code.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.
 - `initialFocusRef` — React refs point to mounted objects; wire them in the app.
 - `finalFocusRef` — React refs point to mounted objects; wire them in the app.
-- `onRequestClose` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRequestClose` — Event handler; use component events/actions with an app binding.

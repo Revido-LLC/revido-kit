@@ -32,7 +32,7 @@ code use PhoneField.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `countries` | `readonly string[]` |  | Restrict the list to these codes, in this order. Defaults to the countries the Kit knows addresses for, by localized name. |
 | `countryNames` | `CountryNames` |  | Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name. |
@@ -43,9 +43,9 @@ code use PhoneField.
 | `isLoading` | `boolean` |  | Shows a spinner in the input while async results load. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onChange` | `((country: string) => void)` |  | Called with the new ISO alpha-2 code (upper case), or `null` when cleared. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected combo box input. |
+| `placeholder` | `string` |  | Hint shown while the field is empty. |
 | `preferredCountries` | `readonly string[]` |  | Codes pinned in a first group above the rest (e.g. the countries a shop ships to). Unknown codes are ignored. |
-| `shape` | `ControlShape` |  | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. |
+| `shape` | `ControlShape` |  | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize` |  | `md` 32px (default) or `compact` 28px. |
 | `value` | `string` |  | The selected country as an ISO 3166-1 alpha-2 code (`"NL"`), or `null` for none (controlled). |
 | `variant` | `ControlVariant` |  | Visual treatment for the combo box; choose the variant that matches its context and emphasis. |
@@ -117,7 +117,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + input + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",
@@ -134,7 +134,7 @@ Usage fragment · Supply the application values shown below.
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected combo box input."
+      "description": "Hint shown while the field is empty."
     },
     "size": {
       "type": "string",
@@ -159,9 +159,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar."
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round."
     },
     "value": {
       "anyOf": [
@@ -209,7 +210,7 @@ Usage fragment · Supply the application values shown below.
           }
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name."
@@ -228,7 +229,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
@@ -253,12 +254,7 @@ Usage fragment · Supply the application values shown below.
     }
   },
   "additionalProperties": false,
-  "x-kit-aria": true,
-  "definitions": {
-    "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-    }
-  }
+  "x-kit-aria": true
 }
 ```
 
@@ -312,9 +308,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `countryNames` — Function/render prop requires application code; it is not a literal or binding.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `countryNames` — Function or render prop; needs app code.
+- `errorMessage` — Function or render prop; needs app code.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

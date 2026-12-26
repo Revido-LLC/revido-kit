@@ -26,11 +26,11 @@ Colour is never the only cue: the text carries the meaning.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `category` (required) | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` |  | Category that selects the matching visual and label for status label; set it from the item status. |
+| `category` (required) | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` |  | Status category; sets the glyph and its colour. |
 | `children` (required) | `ReactNode` |  | The status name, e.g. "In review". |
 | `color` | `string` |  | Icon colour (any CSS colour or `var(--token)`); the text stays neutral. |
 | `progress` | `number` |  | Filled fraction (0–1) within an active category. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [StatusIcon](https://kit.revido.co/components/status-icon.md) for the complete composition.
 
@@ -92,7 +92,7 @@ Usage fragment · Supply the application values shown below.
         "in-review",
         "todo"
       ],
-      "description": "Category that selects the matching visual and label for status label; set it from the item status."
+      "description": "Status category; sets the glyph and its colour."
     },
     "color": {
       "type": "string",
@@ -108,7 +108,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -133,5 +133,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.

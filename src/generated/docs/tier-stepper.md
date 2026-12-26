@@ -28,15 +28,15 @@ An ordered, labelled tier control with a single keyboard stop.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  | Accessible name for the tier stepper; provide it when the control needs a clear label. |
+| `label` (required) | `string` |  | Visible label and accessible name. |
 | `maxReason` (required) | `string` |  | Text shown when increment is unavailable. |
 | `minReason` (required) | `string` |  | Text shown when decrement is unavailable. |
-| `onChange` (required) | `(value: Value) => void` |  | Receive changes from the tier stepper; use it to update controlled application state. |
-| `options` (required) | `readonly TierOption<Value>[]` |  | Options rendered by the tier stepper; provide them when configuring its content. |
-| `value` (required) | `Value` |  | Controlled value displayed by the tier stepper; provide it when the application owns the current value. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `onChange` (required) | `(value: Value) => void` |  | Called with the value of the new tier. |
+| `options` (required) | `readonly TierOption<Value>[]` |  | The tiers, from low to high. |
+| `value` (required) | `Value` |  | Value of the current tier. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `string` |  | Supporting text, such as `was Medium · Changed`, read with the spinbutton. |
-| `isDisabled` | `boolean` | `false` | Disable interaction with the tier stepper; use it when the action is unavailable. |
+| `isDisabled` | `boolean` | `false` | Turns the control off. |
 | `size` | `"lg"` | `"lg"` | The decision-page control size. |
 
 ## Examples
@@ -89,7 +89,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "label": {
       "type": "string",
-      "description": "Accessible name for the tier stepper; provide it when the control needs a clear label."
+      "description": "Visible label and accessible name."
     },
     "options": {
       "type": "array",
@@ -116,7 +116,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Options rendered by the tier stepper; provide them when configuring its content."
+      "description": "The tiers, from low to high."
     },
     "value": {
       "anyOf": [
@@ -127,7 +127,7 @@ Usage fragment · Supply the application values shown below.
           "type": "number"
         }
       ],
-      "description": "Controlled value displayed by the tier stepper; provide it when the application owns the current value."
+      "description": "Value of the current tier."
     },
     "minReason": {
       "type": "string",
@@ -149,12 +149,12 @@ Usage fragment · Supply the application values shown below.
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the tier stepper; use it when the action is unavailable.",
+      "description": "Turns the control off.",
       "default": false
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -194,4 +194,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handler; use component events/actions with an app binding.

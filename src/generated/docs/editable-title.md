@@ -35,20 +35,20 @@ committed. The default reports each change, including an Escape rollback.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `onChange` (required) | `(value: string) => void` |  | Receive changes from the editable title; use it to update controlled application state. |
-| `value` (required) | `string` |  | Controlled value displayed by the editable title; provide it when the application owns the current value. |
+| `onChange` (required) | `(value: string) => void` |  | Called with the title as the person types. |
+| `value` (required) | `string` |  | The title. |
 | `align` | `"center" \| "end" \| "start"` | `"start"` | Keep this alignment in both the displayed title and the editable field. |
 | `aria-label` | `string` |  | Accessible name when the visible value is empty. |
-| `autoFocus` | `boolean` |  | Focus editable title when it mounts; use it when editing should begin immediately. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `autoFocus` | `boolean` |  | Focuses the title when it appears. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `commitMode` | `"change" \| "blur"` | `"change"` | In click-to-edit, emit changes on Enter or blur instead of on each keystroke. |
-| `disabled` | `boolean` |  | Disable interaction with the editable title; use it when the action is unavailable. |
+| `disabled` | `boolean` |  | Turns editing off. |
 | `inputRef` | `Ref<HTMLTextAreaElement>` |  | Optional external ref to the textarea. |
 | `maxRows` | `number` | `1` | Maximum visible lines while a focused input grows; longer text scrolls. Input mode only. |
 | `mode` | `EditableTitleMode` | `"clickToEdit"` | Always-visible input, or click-to-edit (shows a button until activated). |
-| `onBlur` | `(() => void)` |  | Handle blur from the editable title; provide it when the application needs to respond to that interaction. |
-| `onKeyDown` | `((event: KeyboardEvent<HTMLTextAreaElement>) => void)` |  | Handle key Down from the editable title; provide it when the application needs to respond to that interaction. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected editable title input. |
+| `onBlur` | `(() => void)` |  | Called when focus leaves the title; save here. |
+| `onKeyDown` | `((event: KeyboardEvent<HTMLTextAreaElement>) => void)` |  | Called on every key press in the title. |
+| `placeholder` | `string` |  | Hint shown while the title is empty. |
 | `size` | `"sm" \| "md" \| "lg" \| "default" \| "compact"` | `"default"` | \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. |
 | `truncate` | `boolean` | `false` | Show a one-line ellipsis while blurred; focus reveals the full editable value. |
 | `variant` | `ControlVariant` | `"ghost"` | Visual treatment for the editable title; choose the variant that matches its context and emphasis. |
@@ -172,7 +172,7 @@ Usage fragment · Supply the application values shown below.
     },
     "value": {
       "type": "string",
-      "description": "Controlled value displayed by the editable title; provide it when the application owns the current value."
+      "description": "The title."
     },
     "commitMode": {
       "type": "string",
@@ -185,15 +185,15 @@ Usage fragment · Supply the application values shown below.
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected editable title input."
+      "description": "Hint shown while the title is empty."
     },
     "disabled": {
       "type": "boolean",
-      "description": "Disable interaction with the editable title; use it when the action is unavailable."
+      "description": "Turns editing off."
     },
     "autoFocus": {
       "type": "boolean",
-      "description": "Focus editable title when it mounts; use it when editing should begin immediately."
+      "description": "Focuses the title when it appears."
     },
     "inputRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
@@ -201,7 +201,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -250,8 +250,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `onBlur` — Event handler; use component events/actions with an app binding.
 - `onKeyDown.payload` — KeyboardEvent<HTMLTextAreaElement> contains browser objects; bind the event in the app.
-- `onKeyDown` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onKeyDown` — Event handler; use component events/actions with an app binding.
 - `inputRef` — React refs point to mounted objects; wire them in the app.

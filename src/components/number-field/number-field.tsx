@@ -61,7 +61,7 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
   size?: FieldSize;
   /** Visual treatment for the number field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
   /**
    * Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's
@@ -133,27 +133,27 @@ export function NumberField({
   const buttonId = useId();
   const labelId = nameForButtons.label ? undefined : label != null ? field.labelProps.id : props["aria-labelledby"];
   const linked = (slot: string, isTranslated: boolean) => isTranslated && labelId ? { id: `${buttonId}-${slot}`, "aria-labelledby": `${buttonId}-${slot} ${labelId}` } : {};
-  // Deleting the decimal separator would turn 3.80 into 380: step over it.
-  const { decimalAt, noteReplacement } = state;
-  const note = useRef(noteReplacement);
-  useEffect(() => { note.current = noteReplacement; });
   useEffect(() => {
     const input = inputRef.current;
-    if (!input || decimalAt === -1) return;
+    if (!input) return;
     const onBeforeInput = (event: InputEvent) => {
       const { selectionStart, selectionEnd, value } = input;
-      if (selectionStart !== null && selectionEnd !== null) note.current({ text: value, start: selectionStart, end: selectionEnd, data: event.data });
+      const { decimalAt } = state;
+      state.noteEdit(event, (selectionStart ?? 0) + (event.data?.length ?? 0));
+      // React Aria cancels a deletion it cannot work out in advance, such as Ctrl+Backspace: `onChange` judges its result.
+      if (/^delete(Word|EntireSoftLine|SoftLineForward|HardLineForward)/.test(event.inputType)) event.stopImmediatePropagation();
       const isBackward = event.inputType === "deleteContentBackward";
-      if (selectionStart === null || selectionStart !== selectionEnd || (!isBackward && event.inputType !== "deleteContentForward")) return;
-      if (selectionStart !== (isBackward ? decimalAt + 1 : decimalAt) || !/\p{Nd}/u.test(value.charAt(decimalAt + 1))) return;
+      if (selectionStart !== selectionEnd || (!isBackward && event.inputType !== "deleteContentForward")) return;
+      if (decimalAt === -1 || selectionStart !== (isBackward ? decimalAt + 1 : decimalAt) || !/\p{Nd}/u.test(value.charAt(decimalAt + 1))) return;
+      // Deleting the decimal separator would turn 3.80 into 380: step over it.
       event.preventDefault();
       const caret = isBackward ? decimalAt : decimalAt + 1;
       input.setSelectionRange(caret, caret);
     };
-    // Capture: React Aria judges the edit in its own listener, which has to know what it replaces by then.
+    // Capture: React Aria judges the edit in its own listener, which has to know the event by then.
     input.addEventListener("beforeinput", onBeforeInput, true);
     return () => input.removeEventListener("beforeinput", onBeforeInput, true);
-  }, [decimalAt]);
+  });
   const { isInvalid, validationErrors, validationDetails } = field;
   const keyboard = useMemo(
     () => inputMode ?? defaultInputMode(locale, props.formatOptions, props.minValue),
@@ -175,7 +175,7 @@ export function NumberField({
           ...field.inputProps,
           ref: inputRef,
           onChange: (event: ChangeEvent<HTMLInputElement>) => {
-            state.noteEdit(event.nativeEvent);
+            state.noteEdit(event.nativeEvent, event.currentTarget.selectionEnd ?? 0);
             field.inputProps.onChange?.(event);
           },
         }],

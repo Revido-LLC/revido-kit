@@ -30,10 +30,10 @@ completion; omit when there is no scope, and use Spinner for pending actions.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `value` (required) | `number` |  | Progress from 0 to 100; out-of-range values are clamped. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `detail` | `ReactNode` |  | Supporting detail shown by progress pill; provide it when the main value needs clarification. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `detail` | `ReactNode` |  | Detail shown in a tooltip on hover or focus. |
 | `label` | `string` | `"Progress"` | Accessible name. |
-| `tone` | `"primary" \| "success" \| "warning"` | `"primary"` | Semantic colour treatment for the progress pill; choose it to convey status or action intent. |
+| `tone` | `"primary" \| "success" \| "warning"` | `"primary"` | Colour of the bar by meaning. |
 | `tooltip` | `boolean` |  | Reveal detail or descriptive valueText on hover/focus. Defaults on for detail or text longer than the percentage. |
 | `valueText` | `string` |  | Visible and accessible completion text, e.g. "11% of items". |
 | `variant` | `"outline" \| "ghost"` | `"outline"` | Bordered bar chip, or a chip-less ghost track inside a rail value. |
@@ -82,7 +82,7 @@ Usage fragment · Supply the application values shown below.
 - `--success` — Role: success feedback tier. success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-pill` — Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. (9999px)
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
 
 ## Related
@@ -115,7 +115,7 @@ Usage fragment · Supply the application values shown below.
     },
     "detail": {
       "x-kit": "node",
-      "description": "Supporting detail shown by progress pill; provide it when the main value needs clarification."
+      "description": "Detail shown in a tooltip on hover or focus."
     },
     "valueText": {
       "type": "string",
@@ -132,7 +132,7 @@ Usage fragment · Supply the application values shown below.
         "success",
         "warning"
       ],
-      "description": "Semantic colour treatment for the progress pill; choose it to convey status or action intent.",
+      "description": "Colour of the bar by meaning.",
       "default": "primary"
     },
     "variant": {
@@ -146,7 +146,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

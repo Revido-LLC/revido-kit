@@ -16,7 +16,7 @@ export const { meta, examples } = defineExamples({
   whenToUse: ["Pick several tags, people or linked records from a searchable collection."],
   whenNotToUse: ["One selection — use ComboBox.", "A few visible options — use CheckboxGroup."],
   keyboard: ["Type to search; arrows move options; Enter toggles a selection.", "Backspace with an empty input removes the last chip.", "Focus a chip and press Delete to remove it; Escape closes the list."],
-  tokens: ["input", "background-raised", "primary-subtle", "radius-pill", "shadow-popover"], related: ["ComboBox", "CheckboxGroup", "DataGrid"],
+  tokens: ["input", "background-raised", "primary-subtle", "radius-badge", "shadow-popover"], related: ["ComboBox", "CheckboxGroup", "DataGrid"],
   preview: () => <MultiComboBox aria-label="Teams" items={OPTIONS} defaultSelectedKeys={["design"]} className="w-full" />,
   controls: { disabled: { type: "boolean", default: false }, loading: { type: "boolean", default: false } },
   playground: ({ disabled, loading }) => <MultiComboBox label="Teams" items={OPTIONS} defaultSelectedKeys={["design"]} isDisabled={disabled} isLoading={loading} className="w-(--size-step-80)" />,

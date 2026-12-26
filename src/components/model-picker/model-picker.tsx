@@ -7,6 +7,7 @@ import { Header, ListBox, ListBoxItem, ListBoxSection } from "react-aria-compone
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
 import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "../popover/popover";
 import { SearchField } from "../search-field/search-field";
@@ -50,23 +51,23 @@ export interface ModelPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   size?: ControlSize;
   /** Visual treatment for the model picker; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Accessible trigger name. Pass a translation for non-English UIs. @default (label) => `Model: ${label}` */
+  /** Accessible trigger name. @default (label) => `Model: ${label}` */
   triggerLabel?: (label: string) => string;
-  /** Fallback when no value matches. Pass a translation for non-English UIs. @default "Select model" */
+  /** Fallback when no value matches. @default "Select model" */
   selectLabel?: string;
-  /** Search label and placeholder. Pass a translation for non-English UIs. @default "Search models" */
+  /** Search label and placeholder. @default "Search models" */
   searchLabel?: string;
-  /** Empty search result. Pass a translation for non-English UIs. @default "No models match" */
+  /** Empty search result. @default "No models match" */
   emptyLabel?: string;
-  /** Loading status. Pass a translation for non-English UIs. @default "Loading models…" */
+  /** Loading status. @default "Loading models…" */
   loadingLabel?: string;
-  /** Badge for the default model. Pass a translation for non-English UIs. @default "Default" */
+  /** Badge for the default model. @default "Default" */
   defaultLabel?: string;
-  /** Formats the context line. Pass a translation for non-English UIs. @default (amount) => `${amount} context` */
+  /** Formats the context line. @default (amount) => `${amount} context` */
   contextLabel?: (amount: string) => string;
-  /** Formats the input/output prices. Pass a translation for non-English UIs. @default (input, output) => `$${input} / $${output} per M` */
+  /** Formats the input/output prices. @default (input, output) => `$${input} / $${output} per M` */
   priceLabel?: (input: string, output: string) => string;
-  /** Accessible name of the choice list. Pass a translation for non-English UIs. @default "Models" */
+  /** Accessible name of the choice list. @default "Models" */
   listLabel?: string;
 }
 
@@ -104,14 +105,14 @@ export function ModelPicker({ models, value, onChange, defaultModel, loading = f
         {models.length > 6 && !loading ? <SearchField autoFocus aria-label={searchLabel} placeholder={searchLabel} value={query} onChange={setQuery} size="compact" className="" /> : null}
         {loading ? <div role="status" aria-label={loadingLabel} className="flex flex-col gap-2 p-2"><span className="sr-only">{loadingLabel}</span><Skeleton className="h-(--size-step-8) w-full" /><Skeleton className="h-(--size-step-8) w-full" /><Skeleton className="h-(--size-step-8) w-full" /></div> : shown.length ? <ListBox aria-label={listLabel} selectionMode="single" selectedKeys={[value]} onSelectionChange={(keys) => { if (keys !== "all") { const id = [...keys][0]; if (id != null) { onChange(String(id)); setOpen(false); } } }} className="max-h-(--size-step-80) overflow-auto outline-none">
           {vendors.map((vendor) => <ListBoxSection key={vendor}>
-            <Header className="px-2 pt-2 pb-1 text-2xs font-medium uppercase tracking-wide text-foreground-tertiary">{vendor}</Header>
+            <Header className="px-2 pt-2 pb-1 label-case text-2xs font-medium text-foreground-tertiary">{vendor}</Header>
             {shown.filter((model) => model.vendor === vendor).map((model) => <ListBoxItem id={model.id} key={model.id} textValue={model.label} className="group flex min-h-control cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-body text-foreground outline-none hover:bg-background-hover focus:bg-background-hover selected:bg-background-active">
               <span aria-hidden className="flex size-(--size-step-6) shrink-0 items-center justify-center rounded-pill bg-muted text-2xs font-medium text-foreground-secondary">{vendor.slice(0, 1).toLocaleUpperCase(locale)}</span>
-              <span className="min-w-0 flex-1"><span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-medium">{model.label}</span>{model.id === defaultModel ? <span className="rounded-pill bg-primary-subtle px-1.5 text-2xs text-primary-text">{defaultLabel}</span> : null}{model.badge ? <span className="rounded-pill bg-muted px-1.5 text-2xs text-foreground-secondary">{model.badge}</span> : null}</span>{model.description || model.contextLength || model.pricing ? <span className="block truncate text-xs text-foreground-tertiary">{[model.description, model.contextLength ? contextLabel(context(model.contextLength)) : null, model.pricing ? priceLabel(number.format(model.pricing.inputPerMillion), number.format(model.pricing.outputPerMillion)) : null].filter(Boolean).join(" · ")}</span> : null}</span>
+              <span className="min-w-0 flex-1"><span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-medium">{model.label}</span>{model.id === defaultModel ? <Badge size="sm" tone="primary">{defaultLabel}</Badge> : null}{model.badge ? <Badge size="sm">{model.badge}</Badge> : null}</span>{model.description || model.contextLength || model.pricing ? <span className="block truncate text-xs text-foreground-tertiary">{[model.description, model.contextLength ? contextLabel(context(model.contextLength)) : null, model.pricing ? priceLabel(number.format(model.pricing.inputPerMillion), number.format(model.pricing.outputPerMillion)) : null].filter(Boolean).join(" · ")}</span> : null}</span>
               <Check aria-hidden className={cn("size-(--size-step-4) shrink-0 text-primary", value !== model.id && "invisible")} />
             </ListBoxItem>)}
           </ListBoxSection>)}
-        </ListBox> : <p className="px-2 py-4 text-center text-xs text-foreground-tertiary">{emptyLabel}</p>}
+        </ListBox> : <p className="m-0 px-2 py-4 text-center text-xs text-foreground-tertiary">{emptyLabel}</p>}
         </div>
       </Popover>
     </PopoverTrigger>

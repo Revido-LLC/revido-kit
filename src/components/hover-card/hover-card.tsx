@@ -5,13 +5,13 @@ import { useKitMessages } from "../../providers/kit-messages";
 export interface HoverCardProps {
   /** Element that opens hover card; provide it so hover and focus can reveal the preview. */
   trigger: ReactElement;
-  /** Content rendered inside the hover card; provide it when composing its body or slots. */
+  /** The preview. */
   children: ReactNode;
   /** Treat the trigger as a mention when its loaded preview describes the linked entity. */
   mention?: boolean;
   /** Whether activating a mention trigger opens a dialog; set false for a hover-only preview. @default true */
   triggerOpensDialog?: boolean;
-  /** Whether preview content has finished loading; set it when hover card can expose its full description. */
+  /** The preview has loaded, so with `mention` it can describe the trigger. @default true */
   loaded?: boolean;
   /** Milliseconds before opening on hover; use the 400 ms default for record previews. */
   delay?: number;

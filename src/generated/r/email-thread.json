@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "email-thread",
+  "type": "registry:ui",
+  "title": "EmailThread",
+  "description": "An email conversation: the subject as a heading, its emails with a hairline between them, and a long run of older\nones folded into one quiet line.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "chat-bubble",
+    "chat-thread",
+    "message-preview",
+    "attachment-list",
+    "description-list"
+  ],
+  "files": [
+    {
+      "path": "components/email-thread.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/email-thread\n// Supply your own: thread, EmailQuote, EmailBody\nimport { EmailThread, Badge, EmailMessage } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmailThread subject={thread.subject} count={thread.count} sender={thread.lastSender} time={thread.lastTime} isUnread={thread.unread} meta={<Badge size=\"sm\" tone=\"danger\">Bounced</Badge>} defaultExpanded={false}>\n      {thread.emails.map((email) => (\n        <EmailMessage key={email.id} sender={email.sender} time={email.time} snippet={email.snippet} isUnread={email.unread}\n          quoted={email.hasQuote ? <EmailQuote id={email.id} /> : undefined}>\n          <EmailBody id={email.id} />\n        </EmailMessage>\n      ))}\n    </EmailThread>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/email-thread",
+    "import": "import { EmailThread } from \"@revido/kit\";"
+  }
+}

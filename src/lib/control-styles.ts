@@ -3,10 +3,10 @@ import { cva } from "class-variance-authority";
 /** The three semantic control heights. `compact` remains an alias for existing consumers. */
 export type ControlSize = "sm" | "md" | "lg" | "compact";
 export type ControlVariant = "default" | "subtle" | "ghost";
-/** Corner radius of a field frame. Same names and meaning as Button's `shape`; `control` (6px) is the default. */
-export type ControlShape = "control" | "pill";
+/** Corners of a field frame, with Button's `shape` names: `control` (default) is the field radius, `button` matches the theme's buttons, `pill` is always fully round. */
+export type ControlShape = "control" | "button" | "pill";
 
-const controlShapes = { control: "rounded-control", pill: "rounded-pill" } as const;
+const controlShapes = { control: "rounded-control", button: "rounded-button", pill: "rounded-pill" } as const;
 
 export const controlHeight = {
   sm: "h-control-height-sm",
@@ -25,8 +25,11 @@ export const controlIconSize = {
   compact: "[&_svg:not([class*='size-'])]:size-(--size-step-3-5)",
 } as const;
 
-/** iPhones zoom in on a focused field whose text is smaller than 16px; `lg` is the touch size. */
-const touchText = "pointer-coarse:text-base";
+/**
+ * iPhones zoom the page in on a focused field whose text is smaller than 16px, and stay zoomed. Everything that takes
+ * typing carries this class; with a mouse the text keeps the size of its control.
+ */
+export const touchText = "pointer-coarse:text-base";
 
 const common = [
   "min-w-0 border text-foreground",
@@ -34,10 +37,11 @@ const common = [
   "outline-none",
   // Hover: primary-tinted border + subtle lift shadow. Native :hover is included explicitly because
   // tailwindcss-react-aria-components gates hover: on [data-hovered] for [data-rac] elements.
+  // It keeps Tailwind's own hover condition, or the hover look would stay on after a tap on a touch screen.
   // Gated with :not(:focus) so hovering a focused input never overrides the focus state.
   "hover:border-input-hover hover:shadow-control-hover",
-  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-hover",
-  "[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-hover",
+  "[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-hover",
+  "[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-control-hover",
   // Press / active: stronger primary border + tactile inset primary-tinted shadow.
   "active:border-input-active active:shadow-control-active pressed:border-input-active pressed:shadow-control-active",
   "[&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-input-active",
@@ -53,7 +57,7 @@ const common = [
   // Invalid keeps destructive border across rest, hover, press, and focus.
   "aria-invalid:border-destructive data-invalid:border-destructive invalid:border-destructive",
   "aria-invalid:hover:border-destructive data-invalid:hover:border-destructive invalid:hover:border-destructive",
-  "aria-invalid:[&:hover:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:hover:not(:disabled):not([data-disabled])]:border-destructive",
+  "aria-invalid:[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled])]:border-destructive",
   "aria-invalid:active:border-destructive data-invalid:active:border-destructive invalid:active:border-destructive",
   "aria-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive data-invalid:[&:active:not(:disabled):not([data-disabled])]:border-destructive",
   "aria-invalid:focus:border-destructive data-invalid:focus:border-destructive invalid:focus:border-destructive",
@@ -74,7 +78,7 @@ const surfaces = {
   subtle:
     "border-border-subtle bg-background-input-subtle focus-visible:bg-background-control [&:has(:focus-visible)]:bg-background-control disabled:hover:border-border-subtle data-disabled:hover:border-border-subtle disabled:active:border-border-subtle data-disabled:active:border-border-subtle read-only:hover:border-border-subtle data-readonly:hover:border-border-subtle read-only:active:border-border-subtle data-readonly:active:border-border-subtle",
   ghost:
-    "border-transparent bg-transparent hover:border-transparent hover:bg-background-hover hover:shadow-none [&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none active:border-transparent active:bg-background-active active:shadow-none pressed:border-transparent pressed:bg-background-active pressed:shadow-none [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none [&:has(:active)]:border-transparent [&:has(:active)]:shadow-none focus-visible:border-transparent focus-visible:shadow-none [&:has(:focus-visible)]:border-transparent [&:has(:focus-visible)]:shadow-none disabled:hover:border-transparent data-disabled:hover:border-transparent disabled:hover:bg-transparent data-disabled:hover:bg-transparent read-only:hover:border-transparent data-readonly:hover:border-transparent",
+    "border-transparent bg-transparent hover:border-transparent hover:bg-background-hover hover:shadow-none [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none active:border-transparent active:bg-background-active active:shadow-none pressed:border-transparent pressed:bg-background-active pressed:shadow-none [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:border-transparent [&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly])]:shadow-none [&:has(:active)]:border-transparent [&:has(:active)]:shadow-none focus-visible:border-transparent focus-visible:shadow-none [&:has(:focus-visible)]:border-transparent [&:has(:focus-visible)]:shadow-none disabled:hover:border-transparent data-disabled:hover:border-transparent disabled:hover:bg-transparent data-disabled:hover:bg-transparent read-only:hover:border-transparent data-readonly:hover:border-transparent",
 } as const;
 
 export const controlVariants = cva(common, {
@@ -98,10 +102,10 @@ export const controlInputVariants = cva([
 ], {
   variants: {
     size: {
-      sm: `${controlHeight.sm} px-2 text-xs`,
-      md: `${controlHeight.md} px-2.5 text-body`,
+      sm: `${controlHeight.sm} px-2 text-xs ${touchText}`,
+      md: `${controlHeight.md} px-2.5 text-body ${touchText}`,
       lg: `${controlHeight.lg} px-3 text-sm ${touchText}`,
-      compact: `${controlHeight.sm} px-2 text-xs`,
+      compact: `${controlHeight.sm} px-2 text-xs ${touchText}`,
     },
     variant: surfaces,
     shape: controlShapes,
@@ -117,18 +121,34 @@ export const controlMultilineVariants = cva([
 ], {
   variants: {
     size: {
-      sm: "px-2 text-xs",
-      md: "px-2.5 text-body",
+      sm: `px-2 text-xs ${touchText}`,
+      md: `px-2.5 text-body ${touchText}`,
       lg: `px-3 text-sm ${touchText}`,
-      compact: "px-2 text-xs",
+      compact: `px-2 text-xs ${touchText}`,
     },
     variant: surfaces,
   },
   defaultVariants: { size: "md", variant: "default" },
 });
 
+/**
+ * A 44px area to press on touch screens, on a control that is drawn smaller: invisible, centred on the control, and it
+ * moves nothing. The control itself is its containing block, so give it `relative` or another position.
+ */
+export const touchTarget =
+  // position-exception: invisible touch-target pseudo-element, centred on its own control
+  "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
+
+/**
+ * The same for a small button inside a field frame: 44px high and 4px wider at each side, so it leaves the text and the
+ * button beside it alone.
+ */
+const fieldTouchTarget =
+  // position-exception: invisible touch-target pseudo-element, centred on its own control
+  "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:inset-y-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
+
 export const controlAffordanceVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary data-disabled:hover:bg-transparent data-disabled:hover:text-foreground-tertiary motion-reduce:transition-none",
+  [fieldTouchTarget, "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary data-disabled:hover:bg-transparent data-disabled:hover:text-foreground-tertiary motion-reduce:transition-none"],
   { variants: { size: {
     sm: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
     md: "size-(--size-step-5) [&_svg]:size-(--size-step-3-5)",

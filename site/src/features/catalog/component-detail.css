@@ -3,13 +3,14 @@
 .component-header{display:flex;flex-direction:column;gap:14px}
 .component-header .component-header-title{align-items:flex-start}
 .component-header-title h1{margin:0;font:720 clamp(29px,4.5vw,52px)/1.03 var(--site-display-font);letter-spacing:-.045em;overflow-wrap:anywhere}
-.component-header p{margin:0;max-width:70ch;color:var(--site-muted);font-size:15px;line-height:1.6}
+/* Pixels, not ch: a ch is as wide as the 0 of the font in use, so the limit would move when the web font arrives. */
+.component-header p{margin:0;max-width:630px;color:var(--site-muted);font-size:15px;line-height:1.6}
 .component-header-nav{display:flex;flex-wrap:wrap;gap:8px}
 .example-blocks{display:flex;flex-direction:column;gap:28px}
 .example-blocks>h2{margin:0;font:680 24px/1.12 var(--site-display-font);letter-spacing:-.03em}
 .example-block{display:flex;flex-direction:column;gap:12px}
 .example-block-head h3{margin:0;font-size:15px}
-.example-block-head p{margin:4px 0 0;max-width:70ch;color:var(--site-muted);font-size:13px;line-height:1.6}
+.example-block-head p{margin:4px 0 0;max-width:560px;color:var(--site-muted);font-size:13px;line-height:1.6}
 .example-canvas{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-block-size:128px;margin-block-start:12px;padding:clamp(16px,3vw,32px);overflow:auto;background:var(--background-raised);border:1px solid var(--border-subtle);border-radius:var(--radius-dialog)}
 /* The matrix supplies its own surface, dividers, and horizontal scrolling. */
 .example-canvas:has(>.preview-stage>[data-slot=example-matrix]){min-block-size:0;padding:0;border:0;background:transparent;overflow:visible}

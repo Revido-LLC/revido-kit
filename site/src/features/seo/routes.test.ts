@@ -5,7 +5,7 @@ import {robotsRules,sitemapPaths} from './routes';
 describe('sitemap and robots',()=>{
  it('lists the public pages and every component page, and nothing private',()=>{
   const paths=sitemapPaths({componentSlugs:['button','avatar'],workflowSlugs:['triage']});
-  for(const path of ['/','/components','/components/button','/components/avatar','/docs','/examples','/examples/triage','/build'])expect(paths).toContain(path);
+  for(const path of ['/','/components','/components/button','/components/avatar','/docs','/playground','/examples','/examples/triage','/build'])expect(paths).toContain(path);
   expect(paths.some(path=>path.startsWith('/share'))).toBe(false);
   expect(paths.some(path=>path.startsWith('/preview'))).toBe(false);
   expect(new Set(paths).size).toBe(paths.length);

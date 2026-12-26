@@ -43,7 +43,7 @@ describe("StatCard", () => {
 
     const action = screen.getByRole("link", { name: "View invoices" });
     expect(action).toHaveAttribute("href", "/dash/finance/invoices");
-    expect(action.className).toMatch(/rounded-pill/);
+    expect(action.className).toMatch(/rounded-button/);
   });
 
   it("ranks value, then label, then action: the label is secondary text and the action is quieter", () => {

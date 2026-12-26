@@ -28,7 +28,7 @@ A row of keycaps for a shortcut. Pass `shortcut` for platform-aware keys
 |---|---|---|---|
 | `shortcut` | `string` |  | Render this shortcut as one keycap per key, e.g. `"mod+shift+p"`. Children are used otherwise. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Kbd](https://kit.revido.co/components/kbd.md) for the complete composition.
 
@@ -92,7 +92,7 @@ useShortcut("mod+k", () => setOpen((o) => !o));
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -110,4 +110,4 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

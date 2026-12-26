@@ -37,7 +37,7 @@ export const { meta, examples } = defineExamples(
       "Exclusive selection with arrow-key navigation and one selected value: use SegmentedControl or Tabs.",
       "Unrelated actions spread across a page: place them with the page layout instead.",
     ],
-    tokens: ["radius-pill", "radius-control"],
+    tokens: ["radius-button", "radius-control"],
     related: ["Button", "Toolbar", "SegmentedControl", "SplitButton"],
     preview: () => (
       <ButtonGroup isAttached>
@@ -51,7 +51,7 @@ export const { meta, examples } = defineExamples(
       gap: { type: "select", options: BUTTON_GROUP_GAPS, default: "sm" },
       size: { type: "select", options: BUTTON_GROUP_SIZES, default: "md" },
       variant: { type: "select", options: BUTTON_GROUP_VARIANTS, default: "secondary" },
-      shape: { type: "select", options: BUTTON_GROUP_SHAPES, default: "pill" },
+      shape: { type: "select", options: BUTTON_GROUP_SHAPES, default: "button" },
     },
     playground: ({ orientation, attached, gap, size, variant, shape }) => (
       <ButtonGroup

@@ -31,8 +31,8 @@ Groups related items under an optional heading. Selection can be set per section
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | Static `MenuItem`s (for dynamic lists, map them yourself). |
-| `title` | `ReactNode` |  | Small uppercase heading for the group. |
-| `className` | `string` | `'react-aria-MenuSection'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `title` | `ReactNode` |  | Small heading for the group. |
+| `className` | `string` | `'react-aria-MenuSection'` | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
 | `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
@@ -95,7 +95,7 @@ Usage fragment · Supply the application values shown below.
     },
     "title": {
       "x-kit": "node",
-      "description": "Small uppercase heading for the group."
+      "description": "Small heading for the group."
     },
     "selectionMode": {
       "type": "string",
@@ -126,7 +126,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
       "default": "react-aria-MenuSection"
     }
   },
@@ -175,9 +175,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 - `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
-- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onSelectionChange` — Event handler; use component events/actions with an app binding.
 - `value` — Unresolved generic T requires an app binding.

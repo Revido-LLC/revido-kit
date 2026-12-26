@@ -11,7 +11,7 @@ description: Use when building, editing, or composing React UI screens, forms, d
 
 - **Scope:** `@revido/kit` is strictly for app/SaaS UIs — do not add marketing-website primitives (heroes, pricing tables, testimonials, marketing banners).
 
-- **Email:** transactional emails use `renderEmail` from `@revido/kit/email`, see [references/email.md](references/email.md).
+- **Email:** transactional emails use `renderEmail` from `@revido/kit/email`, see [references/email.md](references/email.md). To show an email someone received or sent, use `EmailMessage`.
 
 ## Look It Up Before You Write
 
@@ -27,7 +27,7 @@ When a screen needs colour, space, size or direction, resolve in this order and 
 
 1. **Kit component semantic props** - `variant`, `tone`, `size`, `shape`, `prefix`/`suffix`/`copyable`. A prop beats any class.
 2. **Kit layout and semantic token utilities** - `flex`/`grid` with `gap-*` for spacing, `bg-background-*`, `text-foreground-*`, `border-*`, `rounded-*`.
-3. **Theme tokens** - `createTheme` for a client accent or typeface, `KitThemeScope` for a scoped snapshot, and the theme CSS (`@revido/kit/css`, `.dark` for dark mode).
+3. **Theme tokens** - `createTheme` for a client accent, typeface or look (corners, shadows, lines, page shade: see [references/theming.md](references/theming.md)), `KitThemeScope` for a scoped snapshot, and the theme CSS (`@revido/kit/css`, `.dark` for dark mode).
 4. **Documented exception comment** - only when none of the above can express it, and only with an adjacent `// direction-exception: <reason>` or `// position-exception: <reason>`.
 
 ## Component Selection Recipe
@@ -74,7 +74,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.36.2",
+  "kitVersion": "0.37.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {

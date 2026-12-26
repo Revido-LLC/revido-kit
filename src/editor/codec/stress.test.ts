@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fromHtml } from "./html";
+import { fromMarkdown } from "./from-markdown";
+import { toMarkdown } from "./to-markdown";
 import { validateRichDoc } from "./schema";
 import { safeFontFamily, safeFontSize, safeTextColor, textStyleFromCss } from "./text-style";
 
@@ -71,5 +73,26 @@ describe("linear-time text style and HTML parsing", { timeout: 60_000 }, () => {
     const hostile = `font: ${digits}!; color: a${spaces}b; background: ${spaces}x`;
     const plain = `x: ${"y".repeat(hostile.length)}`;
     expect(best(() => textStyleFromCss(hostile))).toBeLessThan(best(() => textStyleFromCss(plain)) * 4 + 20);
+  });
+});
+
+describe("Markdown made to be slow", () => {
+  it.each([["closed brackets", `@[${"[[]".repeat(2000)}`], ["open brackets", `@[${"[".repeat(5000)}`], ["escapes", `@[${"[a\\]".repeat(2000)}`], ["mentions in mentions", "@[".repeat(20_000)], ["plain signs", "<".repeat(40_000)]])("reads marks that never end: %s", (_, text) => {
+    const from = performance.now();
+    fromMarkdown(text);
+    expect(performance.now() - from).toBeLessThan(3000);
+  });
+  it("still reads brackets in the name of a mention", () => {
+    for (const [name, label] of [["Mark [sales]", "Mark [sales]"], ["Mark [sales", "Mark [sales"], ["a \\] b", "a ] b"]]) {
+      const paragraph = fromMarkdown(`@[${name}](user:7) hello`).content![0]!;
+      expect(paragraph.content![0]).toMatchObject({ type: "reference", attrs: { label, id: "7" } });
+    }
+  });
+  it("writes bold text with many spaces, and keeps spaces at its ends outside the mark", () => {
+    const write = (text: string) => toMarkdown({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text, marks: [{ type: "bold" }] }, { type: "text", text: "end" }] }] });
+    const from = performance.now();
+    write(`a${" ".repeat(50_000)}b`);
+    expect(performance.now() - from).toBeLessThan(1000);
+    expect(write("a b  c ")).toBe("**a b  c** end");
   });
 });

@@ -170,7 +170,7 @@ export function ChatThread({ messageIds, variant = "group", onLoadOlder, hasOlde
   };
   const loading = loadingOlder || pending;
   return <ChatVariantContext.Provider value={variant}><div data-slot="chat-thread-frame" className="relative flex min-h-0 flex-1 flex-col">
-    <div {...props} ref={scrollRef} data-slot="chat-thread" role="log" aria-label={label ?? t("Chat messages")} aria-live="off" aria-relevant="additions" tabIndex={0} className={cn("scrollbar-subtle min-h-0 flex-auto overflow-y-auto overscroll-contain bg-background-canvas [overflow-anchor:none]", className)} onKeyDown={navigate} onFocusCapture={(event) => {
+    <div {...props} ref={scrollRef} data-slot="chat-thread" role="log" aria-label={label ?? t("Chat messages")} aria-live="off" aria-relevant="additions" tabIndex={0} className={cn("scrollbar-subtle min-h-0 flex-auto overflow-y-auto overscroll-contain bg-chat [overflow-anchor:none]", className)} onKeyDown={navigate} onFocusCapture={(event) => {
       onFocusCapture?.(event);
       const target = event.target;
       if (target instanceof HTMLElement && target.matches(selector)) {
@@ -184,9 +184,11 @@ export function ChatThread({ messageIds, variant = "group", onLoadOlder, hasOlde
       capture();
       onScroll?.(event);
     }}>
-      <div ref={contentRef} data-slot="chat-thread-content" className="min-h-full flex flex-col gap-4 px-4 py-3 md:px-6">
+      <div ref={contentRef} data-slot="chat-thread-content" className="chat-column min-h-full px-4 py-4">
+        <div data-slot="chat-thread-column" className="flex min-w-0 flex-col gap-3">
         {(hasOlder && onLoadOlder) || loading ? <div className="flex justify-center py-2"><Button variant="ghost" size="sm" onPress={() => { void loadOlder(); }} loading={loading}>{loading ? t("Loading older messages…") : loadError ? t("Could not load older messages. Try again.") : t("Load older messages")}</Button></div> : null}
         {children}
+        </div>
       </div>
     </div>
     <span data-slot="chat-announcer" role="status" aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</span>

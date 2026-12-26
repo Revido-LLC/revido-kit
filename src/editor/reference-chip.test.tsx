@@ -18,11 +18,15 @@ describe("ReferenceChip", () => {
   it("renders a project-specific chip and safe read-only link", () => {
     render(<ReferenceChip attrs={{ type: "user", id: "u1", label: "Ana" }} sources={[{ ...user, renderChip: (attrs) => <strong>{attrs.label} · Designer</strong>, href: (attrs) => `/people/${attrs.id}` }]} />);
     expect(screen.getByRole("link", { name: "Ana · Designer" })).toHaveAttribute("href", "/people/u1");
-    expect(screen.getByRole("link", { name: "Ana · Designer" })).toHaveClass("bg-muted", "border-border-subtle", "text-foreground");
+    expect(screen.getByRole("link", { name: "Ana · Designer" })).toHaveClass("bg-background-raised", "border-border", "text-foreground");
   });
   it("uses a neutral stored-label fallback for unknown types and refuses executable hrefs", () => {
     const { container } = render(<ReferenceChip attrs={{ type: "unknown", id: "x1", label: "Archived record" }} sources={[]} />);
-    expect(screen.getByText("Archived record")).toHaveClass("bg-muted");
+    const chip = container.querySelector('[data-type="reference"]');
+    expect(chip).toHaveClass("bg-background-raised", "max-w-full");
+    expect(chip).toHaveTextContent("Archived record");
+    // A long name ends in an ellipsis inside the chip.
+    expect(screen.getByText("Archived record")).toHaveClass("min-w-0", "truncate");
     expect(container.querySelector("a")).toBeNull();
     render(<ReferenceChip attrs={{ type: "user", id: "u1", label: "Ana" }} sources={[{ ...user, href: () => "javascript:alert(1)" }]} />);
     expect(screen.queryByRole("link")).toBeNull();

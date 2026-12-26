@@ -38,19 +38,19 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `title` (required) | `ReactNode` |  | The question or statement, e.g. "Delete this project?". Required. |
 | `cancelLabel` | `ReactNode` |  | Cancel button label. Default "Cancel". |
 | `children` | `ReactNode` |  | Optional extra content (e.g. a list of affected items). |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `closeOnConfirm` | `boolean` | `true` | Close after onConfirm resolves. Set false when the app closes only after a successful save. |
 | `confirmLabel` | `ReactNode` |  | Confirm button label. Default "Confirm" ("Delete" when `danger`). |
 | `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
 | `danger` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
-| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes. |
+| `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `holdDurationMs` | `number` | `1200` | Hold time in milliseconds for `confirmMode="hold"`. |
 | `isConfirmDisabled` | `boolean` | `false` | Block confirmation for validation/stale previews while Cancel and body controls remain usable. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `isPending` | `boolean` | `false` | App-owned pending work. Disables Cancel/Confirm and Escape while a save runs. |
 | `onCancel` | `(() => void)` |  | Runs when the user cancels: the Cancel button, or Escape when controlled with `isOpen`. Inside a `DialogTrigger`, Escape is reported by the trigger's `onOpenChange`. |
 | `onConfirm` | `(() => void \| Promise<unknown>)` |  | Runs on confirm. Return a promise to keep the dialog open with a loading button until it settles; it closes on success and stays open on rejection (show the error yourself — the rejection is not swallowed). |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the alert dialog; use it to synchronize controlled state. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 
 ## Examples
 
@@ -228,11 +228,11 @@ Usage fragment · Supply the application values shown below.
     },
     "defaultOpen": {
       "type": "boolean",
-      "description": "Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes."
+      "description": "Starts open, when uncontrolled."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -280,6 +280,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onConfirm` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onCancel` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onConfirm` — Event handler; use component events/actions with an app binding.
+- `onCancel` — Event handler; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

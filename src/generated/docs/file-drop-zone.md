@@ -36,11 +36,11 @@ label/empty-state props still take precedence. The complete catalog is in
 | `label` (required) | `string` |  | Visible and accessible label. |
 | `onFiles` (required) | `(files: File[]) => void` |  | Called only when the entire selection is valid; an invalid batch is rejected atomically. |
 | `accept` | `string[]` | `[]` | MIME types, wildcard MIME families, or extensions (for example image/*, .pdf). |
-| `isDisabled` | `boolean` | `false` | Disable interaction with the file drop zone; use it when the action is unavailable. |
+| `isDisabled` | `boolean` | `false` | Turns the drop zone off. |
 | `maxSize` | `number` |  | Maximum bytes per file. |
 | `multiple` | `boolean` | `true` | Allow several files in file drop zone; enable it when the upload accepts a batch. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -124,7 +124,7 @@ Usage fragment · Supply the application values shown below.
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the file drop zone; use it when the action is unavailable.",
+      "description": "Turns the drop zone off.",
       "default": false
     },
     "children": {
@@ -132,7 +132,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -168,7 +168,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `onFiles.payload[]` — File is a runtime object, not a JSON object.
-- `onFiles` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onFiles` — Event handler; use component events/actions with an app binding.

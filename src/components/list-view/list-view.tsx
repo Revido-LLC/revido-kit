@@ -28,7 +28,7 @@ declare const process: { env: { NODE_ENV?: string } };
 export interface ListViewProps<T extends object>
   extends Omit<GridListProps<T>, "className" | "layout" | "children"> {
   className?: string;
-  /** Content rendered inside the list view; provide it when composing its body or slots. */
+  /** The `ListRow`s, or a function that renders one per item. */
   children: GridListProps<T>["children"];
   /** Dense 36px rows (default) matching DESIGN.md list density. */
   density?: "default" | "compact";
@@ -159,7 +159,7 @@ export function ListView<T extends object>({
       selectionMode={selectionMode}
       className={cn(
         "group/list-view flex flex-col outline-none",
-        divided ? "gap-0 divide-y divide-border-subtle border-t border-border-subtle" : density === "compact" ? "gap-0" : "gap-px",
+        divided ? "gap-0 divide-y divide-border-subtle border-t border-border-subtle" : density === "compact" ? "gap-0" : "gap-px has-[>[data-slot=conversation-row]]:gap-0.5",
         className,
       )}
       {...props}
@@ -182,7 +182,7 @@ export interface ListRowProps extends Omit<GridListItemProps, "className" | "chi
   trailing?: ReactNode;
   /** Semantic leading visual (status, priority, avatar, icon). */
   leading?: OptionLeading;
-  /** Content rendered inside the list row; provide it when composing its body or slots. */
+  /** The row's content. */
   children?: ReactNode;
 }
 
@@ -356,14 +356,14 @@ export function ListRowGroup({ label, count, divided = false, className, ref, ..
       data-slot="list-row-group"
       data-divided={divided || undefined}
       className={cn(
-        "flex h-(--size-step-8) items-center gap-2 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase",
+        "flex h-(--size-step-8) items-center gap-2 label-case text-2xs font-medium text-foreground-tertiary",
         divided ? "px-4" : "px-2",
         className,
       )}
       {...props}
     >
-      <span>{label}</span>
-      {count != null ? <span className="tabular-nums text-foreground-tertiary">{count}</span> : null}
+      <span className="min-w-0 truncate">{label}</span>
+      {count != null ? <span className="shrink-0 tabular-nums text-foreground-tertiary">{count}</span> : null}
     </div>
   );
 }

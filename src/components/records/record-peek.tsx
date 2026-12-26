@@ -10,19 +10,19 @@ import { recordKey, recordTypeLabel, type RecordDetailResult, type RecordRef, ty
 import { RecordRow } from "./record-row";
 import { useRecordHistory } from "./use-record-history";
 export interface RecordPeekProps {
-  /** Summary data rendered by record peek; provide it when the record has been loaded. */
+  /** The record to show; `null` closes the panel. */
   summary: RecordSummary | null;
-  /** Handle close from the record peek; provide it when the application needs to respond to that interaction. */
+  /** Called when the panel closes. */
   onClose: () => void;
-  /** Asynchronous loader for a record detail; provide it when record peek opens a record preview. */
+  /** Loads the record's detail. */
   loadDetail: (ref: RecordRef) => Promise<RecordDetailResult>;
-  /** Handle open Page from the record peek; provide it when the application needs to respond to that interaction. */
+  /** Called for "Open page"; without it the record's `href` opens. */
   onOpenPage?: (summary: RecordSummary) => void;
-  /** Handle ask Rev from the record peek; provide it when the application needs to respond to that interaction. */
+  /** Shows "Ask Rev about this" and is called when it is chosen. */
   onAskRev?: (summary: RecordSummary) => void;
-  /** Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer. */
+  /** Goes back to the editable drawer this panel replaced. */
   returnToWorkspace?: { title: string; onBack: () => void };
-  /** Handle open Workspace Issue from the record peek; provide it when the application needs to respond to that interaction. */
+  /** Called for a related record; return `true` to open it in the app's own drawer. */
   onOpenWorkspaceIssue?: (summary: RecordSummary, back: () => void) => boolean }
 /** Read-only record panel on RecordDrawer; host drawer handover uses returnToWorkspace. */
 export function RecordPeek({ summary, onClose, loadDetail, onOpenPage, onAskRev, returnToWorkspace, onOpenWorkspaceIssue }: RecordPeekProps) {
@@ -49,7 +49,7 @@ export function RecordPeek({ summary, onClose, loadDetail, onOpenPage, onAskRev,
     // Only a safe link can be opened or copied: an in-app path or http(s), never javascript: or data:.
     ...(isSafeHref(current.href) ? [{ id: "open-page", label: t("Open page"), icon: <ExternalLink />, onAction: () => onOpenPage ? onOpenPage(current) : window.location.assign(current.href!) }] : []),
   ] : [];
-  return <RecordDrawer isOpen={Boolean(summary && current && !workspaceIssue)} onOpenChange={(open) => { if (!open && !workspaceIssue) onClose(); }} recordType={current?.type ?? "record"} title={current ? <h2 tabIndex={-1} aria-label={`${current.title}, ${recordTypeLabel(current, t)}`} className="text-2xl font-semibold outline-none">{current.title}</h2> : t("Record")} recordId={current?.identifier && isSafeHref(current.href) ? { label: current.identifier, copyValue: current.href } : undefined} onBack={history.canBack || returnToWorkspace ? back : undefined} actions={actions} propertyBar={current && detail?.status !== "unavailable" ? <>{current.status ? <PropertyValue>{current.status.label}</PropertyValue> : null}{current.context ? <PropertyValue>{current.context}</PropertyValue> : null}{current.metric ? <PropertyValue>{current.metric.value}</PropertyValue> : null}</> : undefined}>
-    {!detail ? <div aria-busy="true" data-slot="record-detail-loading" className="flex flex-col gap-3"><div className="h-(--size-step-8) animate-pulse rounded-control bg-background-hover" /><div className="h-(--size-step-20) animate-pulse rounded-control bg-background-hover" /></div> : detail.status === "unavailable" ? <p className="text-foreground-secondary">{t("This record isn't available to you")}</p> : detail.status === "error" ? <div role="status"><p>{t("Couldn't load this record")}</p><Button onPress={retry} disabled={retrying}>{retrying ? t("Retrying…") : t("Retry")}</Button></div> : detail.detail.sections.filter((section) => section.content || section.fields?.length || section.records?.length || section.status === "error").map((section) => <section key={section.key} className="flex flex-col gap-2 border-t border-border-subtle pt-3"><h3 className="font-medium">{section.title}</h3>{section.status === "error" ? <div role="status">{t("Couldn't load this section")} <Button onPress={retry} disabled={retrying}>{retrying ? t("Retrying…") : t("Retry")}</Button></div> : <>{section.content ? <p>{section.content}</p> : null}{section.fields?.map((field) => <div key={field.key} className="flex items-center gap-2"><span className="text-foreground-secondary">{field.label}</span><PropertyValue>{field.value}</PropertyValue></div>)}{section.records?.map((record) => <RecordRow key={`${record.type}:${record.id}`} summary={record} onOpen={openRelated} />)}</>}</section>)}
+  return <RecordDrawer isOpen={Boolean(summary && current && !workspaceIssue)} onOpenChange={(open) => { if (!open && !workspaceIssue) onClose(); }} recordType={current?.type ?? "record"} title={current ? <h2 tabIndex={-1} aria-label={`${current.title}, ${recordTypeLabel(current, t)}`} className="m-0 text-2xl font-semibold outline-none">{current.title}</h2> : t("Record")} recordId={current?.identifier && isSafeHref(current.href) ? { label: current.identifier, copyValue: current.href } : undefined} onBack={history.canBack || returnToWorkspace ? back : undefined} actions={actions} propertyBar={current && detail?.status !== "unavailable" ? <>{current.status ? <PropertyValue>{current.status.label}</PropertyValue> : null}{current.context ? <PropertyValue>{current.context}</PropertyValue> : null}{current.metric ? <PropertyValue>{current.metric.value}</PropertyValue> : null}</> : undefined}>
+    {!detail ? <div aria-busy="true" data-slot="record-detail-loading" className="flex flex-col gap-3"><div className="h-(--size-step-8) animate-pulse rounded-control bg-background-hover" /><div className="h-(--size-step-20) animate-pulse rounded-control bg-background-hover" /></div> : detail.status === "unavailable" ? <p className="m-0 text-foreground-secondary">{t("This record isn't available to you")}</p> : detail.status === "error" ? <div role="status"><p className="m-0">{t("Couldn't load this record")}</p><Button onPress={retry} disabled={retrying}>{retrying ? t("Retrying…") : t("Retry")}</Button></div> : detail.detail.sections.filter((section) => section.content || section.fields?.length || section.records?.length || section.status === "error").map((section) => <section key={section.key} className="flex flex-col gap-2 border-t border-border-subtle pt-3"><h3 className="m-0 font-medium">{section.title}</h3>{section.status === "error" ? <div role="status">{t("Couldn't load this section")} <Button onPress={retry} disabled={retrying}>{retrying ? t("Retrying…") : t("Retry")}</Button></div> : <>{section.content ? <p className="m-0">{section.content}</p> : null}{section.fields?.map((field) => <div key={field.key} className="flex items-center gap-2"><span className="text-foreground-secondary">{field.label}</span><PropertyValue>{field.value}</PropertyValue></div>)}{section.records?.map((record) => <RecordRow key={`${record.type}:${record.id}`} summary={record} onOpen={openRelated} />)}</>}</section>)}
   </RecordDrawer>;
 }

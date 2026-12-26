@@ -48,8 +48,20 @@ is out of date. `docs/automation.md` describes what is refreshed automatically.
 | `pnpm typecheck` | `tsc --noEmit` for src and the build config |
 | `pnpm test` | Vitest: component, token, boundary and guard tests |
 | `pnpm build:package` | Build `dist/` for publishing |
+| `pnpm look button badge --set radius.button=8 --mode both --compare` | Screenshots of components in any theme from this checkout |
 | `pnpm smoke` | Pack, install in fresh Next.js and Vite apps, browser-check (~3 min) |
 | `pnpm exec playwright test -c e2e/playwright.config.ts` | Browser tests; run `pnpm exec playwright install chromium webkit` once before |
+
+## Look at what you change
+
+After a change to how something looks, look at it: `pnpm look <slug…>` saves one PNG
+per component to `site/.look/` (or `--out <folder>`) and prints each path. Add
+`--examples` for every documented example, `--mode both`, `--width 390` for a phone,
+`--set <createTheme path>=<value>` for a theme and `--compare` to put the default beside
+it. `pnpm look inbox --screen --width 1440` shows one screen at full window size, without a
+box around it. It uses the site's dev server, or starts one. `--url https://kit.revido.co` shows the
+released Kit. The same view for people is `/playground` on the site; its address holds
+the whole view (`site/src/features/playground/model.ts`). A new theme value belongs there too.
 
 ## Package subpaths
 

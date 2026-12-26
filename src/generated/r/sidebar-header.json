@@ -8,7 +8,7 @@
     "@revido/kit"
   ],
   "registryDependencies": [
-    "tooltip",
+    "app-frame",
     "breadcrumbs",
     "tabs"
   ],
@@ -16,7 +16,7 @@
     {
       "path": "components/sidebar-header.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-header\nimport { SidebarHeader, SidebarProvider, SidebarTrigger, Sidebar, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-header\nimport { SidebarHeader, SidebarProvider, SidebarTrigger, Sidebar, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -184,7 +184,7 @@ describe("Kit package manifest", () => {
 
   it("installs next to the ESLint and Motion versions a new app gets, and the ones before", () => {
     expect(pkg.peerDependencies.eslint.split(" || ")).toEqual(["^9", "^10"]);
-    expect(pkg.peerDependencies.motion.split(" || ")).toEqual(["^14.0.0", "^15.0.0"]);
+    expect(pkg.peerDependencies.motion.split(" || ")).toEqual(["^14.14.0", "^15.0.0"]);
     // The unit tests run on the older version of each; the smoke test installs both.
     const fixture = (name: string) => JSON.parse(readFileSync(new URL(`../smoke/${name}/package.json`, import.meta.url), "utf8"));
     expect(pkg.devDependencies.eslint).toBe("^9");

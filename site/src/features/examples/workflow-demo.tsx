@@ -6,6 +6,7 @@ import {
   Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader,
   SheetTitle, TextField, createDataTableColumnHelper,
 } from '@revido/kit';
+import {InboxDemo} from './inbox-demo';
 import type {WorkflowSlug} from './workflow-examples';
 import styles from '../../app/examples/examples.module.css';
 
@@ -168,7 +169,7 @@ function MonitorSettings() {
   </>;
 }
 
-const demos = {'invoice-review': InvoiceReview, 'event-explorer': EventExplorer, 'monitor-settings': MonitorSettings};
+const demos = {inbox: InboxDemo, 'invoice-review': InvoiceReview, 'event-explorer': EventExplorer, 'monitor-settings': MonitorSettings};
 
 export function WorkflowDemo({workflow}: {workflow: WorkflowSlug}) {
   const Demo = demos[workflow];

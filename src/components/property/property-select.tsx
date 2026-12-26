@@ -33,7 +33,7 @@ interface PropertySelectBaseProps {
   /** Offer a neutral None choice. Clearing returns null (single) or [] (multiple). @default false */
   allowNone?: boolean;
   /** @default "None" */
-  /** Text for the none control in the property select; customize it for the surrounding action. */
+  /** Text of the empty choice. @default "None" */
   noneLabel?: string;
   /** Empty text when allowNone is off. @default "Select…" */
   placeholder?: string;
@@ -181,7 +181,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
         });
         props.onChange(next);
       } : undefined}
-      renderEmptyState={() => <p className="px-2 py-3 text-xs text-foreground-tertiary">{t("No options found.")}</p>}
+      renderEmptyState={() => <p className="m-0 px-2 py-3 text-xs text-foreground-tertiary">{t("No options found.")}</p>}
       className="max-h-(--size-step-72) min-w-(--size-step-45) overflow-auto p-1 outline-none"
     >
       {(option) => "options" in option ? <SelectSection id={option.key} title={option.label}><Collection items={option.options}>{renderOption}</Collection></SelectSection> : renderOption(option)}

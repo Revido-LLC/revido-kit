@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-surface",
+  "type": "registry:ui",
+  "title": "ComposerSurface",
+  "description": "The composer's sheet without an editor, for a prepared reply shown as text.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "editor-composer",
+    "draft-status"
+  ],
+  "files": [
+    {
+      "path": "components/composer-surface.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/composer-surface\n// Supply your own: isEditing, status, draft, setDraft, send, edit, text\nimport { ComposerSurface, Button } from \"@revido/kit\";\nimport { EditorComposer } from \"@revido/kit/editor\";\nimport { ArrowUp } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      {isEditing ? (\n        <EditorComposer elevation=\"raised\" aria-label=\"Reply\" header={status} value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send, label: \"Send\", showLabel: true }} />\n      ) : (\n        <ComposerSurface elevation=\"raised\" header={status} footer={{ right: <><Button variant=\"ghost\" onPress={edit}>Edit</Button><Button onPress={send}>Send<ArrowUp aria-hidden /></Button></> }}>\n          {text}\n        </ComposerSurface>\n      )}\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/composer-surface",
+    "import": "import { ComposerSurface } from \"@revido/kit\";"
+  }
+}

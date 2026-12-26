@@ -23,21 +23,21 @@ export interface EditableTitleProps {
   maxRows?: number;
   /** Show a one-line ellipsis while blurred; focus reveals the full editable value. @default false */
   truncate?: boolean;
-  /** Controlled value displayed by the editable title; provide it when the application owns the current value. */
+  /** The title. */
   value: string;
-  /** Receive changes from the editable title; use it to update controlled application state. */
+  /** Called with the title as the person types. */
   onChange: (value: string) => void;
   /** In click-to-edit, emit changes on Enter or blur instead of on each keystroke. @default "change" */
   commitMode?: "change" | "blur";
-  /** Handle blur from the editable title; provide it when the application needs to respond to that interaction. */
+  /** Called when focus leaves the title; save here. */
   onBlur?: () => void;
-  /** Handle key Down from the editable title; provide it when the application needs to respond to that interaction. */
+  /** Called on every key press in the title. */
   onKeyDown?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
-  /** Hint shown before a value is entered; use it to suggest the expected editable title input. */
+  /** Hint shown while the title is empty. */
   placeholder?: string;
-  /** Disable interaction with the editable title; use it when the action is unavailable. */
+  /** Turns editing off. */
   disabled?: boolean;
-  /** Focus editable title when it mounts; use it when editing should begin immediately. */
+  /** Focuses the title when it appears. */
   autoFocus?: boolean;
   /** Optional external ref to the textarea. */
   inputRef?: Ref<HTMLTextAreaElement | null>;
@@ -172,6 +172,7 @@ export function EditableTitle({
         data-slot="editable-title"
         data-mode={mode}
         rows={1}
+        enterKeyHint="done"
         value={inputValue}
         title={truncate && value ? value : undefined}
         disabled={disabled}

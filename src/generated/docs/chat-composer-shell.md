@@ -28,10 +28,10 @@ Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply acc
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `editor` (required) | `ReactNode` |  | Editor node placed in chat composer shell; provide it when composing a new message. |
-| `leading` | `ReactNode` |  | Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier. |
+| `leading` | `ReactNode` |  | Controls before the editor, such as attach. |
 | `top` | `ReactNode` |  | Reply/edit preview above the composer controls. |
 | `trailing` | `ReactNode` |  | Content placed after the main label in chat composer shell; use it for metadata or a secondary control. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
@@ -49,15 +49,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--chat` — Behind the messages of a conversation. Theme: chat.surface. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--chat-incoming` — Received message bubble. Theme: chat.incoming. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--chat-outgoing` — Sent message bubble. Theme: chat.outgoing. (oklch(0.548 0.205 269.41))
+- `--chat-outgoing-foreground` — Text in a sent message bubble. (oklch(1 0 75))
+- `--chat-outgoing-secondary` — Time, delivery ticks and other small text in a sent message bubble. (color-mix(in srgb, oklch(1 0 75) 92%, oklch(0.548 0.205 269.41)))
+- `--chat-success` — Success-tone sent message bubble. Theme: chat.outgoing. (oklch(0.5 0.13 150))
 - `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-bubble` — Message bubbles and previews. Theme: chat.radius. (1.25rem)
 
 ## Related
 
@@ -87,7 +87,7 @@ Usage fragment · Supply the application values shown below.
     },
     "leading": {
       "x-kit": "node",
-      "description": "Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier."
+      "description": "Controls before the editor, such as attach."
     },
     "editor": {
       "x-kit": "node",
@@ -99,7 +99,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -115,8 +115,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-composer-shell/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media. (documented: Parent example does not contain ChatComposerShell.)
+- `chat-composer-shell/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatComposerShell.)
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

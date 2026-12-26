@@ -25,18 +25,18 @@ describe(`${meta.component} examples`, () => {
 });
 
 describe("SearchField toolbar example", () => {
-  it("renders pill fields next to the pill controls", () => {
-    render(examples.find((example) => example.name === "Toolbar with pill fields")!.render());
+  it("gives the fields the corners of the theme's buttons", () => {
+    render(examples.find((example) => example.name === "Toolbar with matching corners")!.render());
     const toolbar = screen.getByRole("toolbar", { name: "Orders toolbar" });
     expect(within(toolbar).getByRole("searchbox", { name: "Search orders" })).toBeInTheDocument();
-    expect(toolbar.querySelector("[data-slot=select-trigger]")).toHaveClass("rounded-pill");
-    expect(toolbar.querySelector("[data-slot=search-field] [role=group]")).toHaveClass("rounded-pill");
+    expect(toolbar.querySelector("[data-slot=select-trigger]")).toHaveClass("rounded-button");
+    expect(toolbar.querySelector("[data-slot=search-field] [role=group]")).toHaveClass("rounded-button");
   });
 });
 
 describe("SearchField toolbar example heights", () => {
   it("uses the md control height on fields and FilterButton, sm on the SegmentedControl (both 32px)", () => {
-    render(examples.find((example) => example.name === "Toolbar with pill fields")!.render());
+    render(examples.find((example) => example.name === "Toolbar with matching corners")!.render());
     const toolbar = screen.getByRole("toolbar", { name: "Orders toolbar" });
     expect(toolbar.querySelector("[data-slot=select-trigger]")).toHaveClass("h-control-height-md");
     expect(toolbar.querySelector("[data-slot=search-field] [role=group]")).toHaveClass("h-control-height-md");

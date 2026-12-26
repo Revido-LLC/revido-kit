@@ -35,9 +35,9 @@ Configure reference search, chip rendering and navigation once for an app or pro
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the editor provider; provide it when composing its body or slots. |
-| `resolveMediaSrc` | `MediaSrcResolver` |  | Resolver for private media URLs in editor provider; provide it when stored paths need signed display URLs. |
-| `sources` | `ReferenceSource<unknown>[]` | `emptySources` | Reference sources available to editor provider; provide them when mentions or linked records can be inserted. |
+| `children` (required) | `ReactNode` |  | The editors that share these sources. |
+| `resolveMediaSrc` | `MediaSrcResolver` |  | Turns a stored media path into a URL the browser can load, such as a signed one. |
+| `sources` | `ReferenceSource<unknown>[]` | `emptySources` | Sources that find and resolve mentions and linked records. |
 
 ## Examples
 
@@ -133,7 +133,7 @@ const projectSources = [
             "$ref": "#/definitions/shared1"
           },
           "canOpen": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Override the menu's opening rule for this source."
           },
           "renderItem": {
@@ -143,7 +143,7 @@ const projectSources = [
             "$ref": "#/definitions/shared1"
           },
           "renderPreview": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
@@ -160,15 +160,15 @@ const projectSources = [
         ],
         "additionalProperties": false
       },
-      "description": "Reference sources available to editor provider; provide them when mentions or linked records can be inserted."
+      "description": "Sources that find and resolve mentions and linked records."
     },
     "resolveMediaSrc": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Resolver for private media URLs in editor provider; provide it when stored paths need signed display URLs."
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the editor provider; provide it when composing its body or slots."
+      "description": "The editors that share these sources."
     }
   },
   "additionalProperties": false,
@@ -177,7 +177,7 @@ const projectSources = [
   ],
   "definitions": {
     "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function or render prop; needs app code."
     }
   }
 }
@@ -189,11 +189,11 @@ const projectSources = [
 
 ## Unsupported props
 
-- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
-- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].search` — Function or render prop; needs app code.
+- `sources[].canOpen` — Function or render prop; needs app code.
+- `sources[].renderItem` — Function or render prop; needs app code.
+- `sources[].renderChip` — Function or render prop; needs app code.
+- `sources[].renderPreview` — Function or render prop; needs app code.
+- `sources[].href` — Function or render prop; needs app code.
+- `sources[].toMarkdown` — Function or render prop; needs app code.
+- `resolveMediaSrc` — Function or render prop; needs app code.

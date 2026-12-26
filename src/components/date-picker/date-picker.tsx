@@ -193,7 +193,7 @@ export interface DatePickerProps<T extends DateValue>
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";
-  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Ignored by the ghost variant. */
   shape?: ControlShape;
   /** Empty ghost trigger text; typing is available inside the popover. */
   emptyLabel?: string;
@@ -292,13 +292,13 @@ export interface DateRangePickerProps<T extends DateValue>
     FieldChromeProps {
   ref?: Ref<HTMLDivElement>;
   className?: string;
-  /** Placement classes for the control in date range picker; use them when the surrounding layout needs a width. */
+  /** Placement classes for the control, such as a width. */
   controlClassName?: string;
   /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. */
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";
-  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. Ignored by the ghost variant. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Ignored by the ghost variant. */
   shape?: ControlShape;
   /** Empty ghost trigger text; typing is available inside the popover. */
   emptyLabel?: string;

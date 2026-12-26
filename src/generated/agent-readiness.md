@@ -10,6 +10,7 @@
 - **AlertDialog — composable:** No declared agent action or target adapter.
 - **Amount — composable:** No declared agent action or target adapter.
 - **AnnouncementBadge — composable:** No declared agent action or target adapter.
+- **AppFrame — documented:** No valid candidate tree: Element div is outside the Kit catalog.; Example has no roots; it needs a Kit element tree.
 - **AttachmentCard — composable:** No declared agent action or target adapter.
 - **AttachmentChip — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
 - **AttachmentList — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
@@ -39,7 +40,7 @@
 - **ChatComposerShell — documented:** No valid candidate tree: Parent example does not contain ChatComposerShell.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
 - **ChatDaySeparator — documented:** No valid candidate tree: Parent example does not contain ChatDaySeparator.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
 - **ChatMessageActions — documented:** No valid candidate tree: Prop actions is not a literal or binding.; Prop onReply is not settable; use component events/actions.
-- **ChatMessageGroup — documented:** No valid candidate tree: Parent example does not contain ChatMessageGroup.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatMessageGroup — composable:** No declared agent action or target adapter.
 - **ChatReactionPicker — documented:** No valid candidate tree: Prop value is not a literal or binding.; Prop triggerRef is not a literal or binding.
 - **ChatReplyPreview — composable:** No declared agent action or target adapter.
 - **ChatSystemNotice — documented:** No valid candidate tree: Parent example does not contain ChatSystemNotice.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
@@ -50,6 +51,7 @@
 - **CheckboxIndicator — composable:** No declared agent action or target adapter.
 - **Checklist — composable:** No declared agent action or target adapter.
 - **ChecklistProgress — composable:** No declared agent action or target adapter.
+- **Chip — documented:** No valid candidate tree: Prop leading is not a literal or binding.; Prop onRemove is not settable; use component events/actions.; Prop isSelected is not a literal or binding.; Parent example does not contain Chip.
 - **CitationMarker — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.
 - **CollapsibleCard — composable:** No declared agent action or target adapter.
 - **ColorPicker — composable:** No declared agent action or target adapter.
@@ -66,6 +68,7 @@
 - **CommandSeparator — composable:** No declared agent action or target adapter.
 - **CommandTrigger — documented:** No valid candidate tree: Prop onPress is not settable; use component events/actions.
 - **CommentVisibilityBadge — composable:** No declared agent action or target adapter.
+- **ComposerSurface — documented:** No valid candidate tree: Prop header is not a literal or binding.
 - **ContextMenu — composable:** No declared agent action or target adapter.
 - **ContextMeter — composable:** No declared agent action or target adapter.
 - **Conversation — composable:** No declared agent action or target adapter.
@@ -73,6 +76,7 @@
 - **ConversationOutline — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutline.; Element div is outside the Kit catalog.
 - **ConversationOutlineButton — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutlineButton.; Element div is outside the Kit catalog.
 - **ConversationOutlineMenu — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutlineMenu.; Element div is outside the Kit catalog.
+- **ConversationRow — documented:** No valid candidate tree: Prop items is not a literal or binding.; Prop id is not a literal or binding.
 - **CountChip — composable:** No declared agent action or target adapter.
 - **CountryFlag — composable:** No declared agent action or target adapter.
 - **CountrySelect — composable:** No declared agent action or target adapter.
@@ -99,6 +103,8 @@
 - **EditorComposer — composable:** No declared agent action or target adapter.
 - **EditorProvider — documented:** No valid candidate tree: Parent example does not contain EditorProvider.; Prop defaultMarkdown is not a literal or binding.; Example requires local variables, functions or state.; Prop sources is not a literal or binding.; Prop onUploadImage is not settable; use component events/actions.; Prop resolveMediaSrc is not a literal or binding.; Prop onUploadVideo is not settable; use component events/actions.; Prop onSubmit is not settable; use component events/actions.; Prop value is not a literal or binding.; Prop attachments is not a literal or binding.; Prop stopAction is not a literal or binding.
 - **EditorReadOnly — composable:** No declared agent action or target adapter.
+- **EmailMessage — composable:** No declared agent action or target adapter.
+- **EmailThread — composable:** No declared agent action or target adapter.
 - **EmptyState — composable:** No declared agent action or target adapter.
 - **FieldDescription — composable:** No declared agent action or target adapter.
 - **FieldError — composable:** No declared agent action or target adapter.
@@ -211,6 +217,8 @@
 - **RadioGroup — composable:** No declared agent action or target adapter.
 - **RadioGroupItem — composable:** No declared agent action or target adapter.
 - **RangeCalendar — composable:** No declared agent action or target adapter.
+- **RecipientField — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop suggestions is not a literal or binding.; Prop value is not a literal or binding.
+- **RecipientFields — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop suggestions is not a literal or binding.; Prop value is not a literal or binding.
 - **RecordCard — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
 - **RecordChip — composable:** No declared agent action or target adapter.
 - **RecordCommentStream — agent-actionable:** comments.add.
@@ -288,6 +296,7 @@
 - **TagField — documented:** No valid candidate tree: Prop value is not a literal or binding.
 - **Textarea — composable:** No declared agent action or target adapter.
 - **TextField — composable:** No declared agent action or target adapter.
+- **ThreadHeader — documented:** No valid candidate tree: Prop leading is not a literal or binding.; Prop title is not a literal or binding.
 - **TierStepper — documented:** No valid candidate tree: Prop options is not a literal or binding.
 - **TimeField — documented:** No valid candidate tree: Prop value is not a literal or binding.
 - **Timeline — composable:** No declared agent action or target adapter.

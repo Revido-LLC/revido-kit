@@ -24,7 +24,7 @@ export interface ChecklistItem {
 /** A readiness list, or actionable missing-item chips for a compact header. */
 export interface ChecklistProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
-  /** Items rendered by the checklist; provide them when configuring its content. */
+  /** The requirements and their state. */
   items: readonly ChecklistItem[];
   /** Visual treatment for the checklist; choose the variant that matches its context and emphasis. */
   variant?: "list" | "compact";
@@ -32,9 +32,9 @@ export interface ChecklistProps extends HTMLAttributes<HTMLDivElement> {
   grouped?: boolean;
   /** Render progress alongside the group title. Containers can also use getChecklistSummary. */
   summary?: (summary: ChecklistSummary) => ReactNode;
-  /** Maximum requirement items shown before expansion in checklist; set it for a compact summary. */
+  /** Missing items shown as chips before "+N". @default 3 */
   maxVisible?: number;
-  /** Handle show All from the checklist; provide it when the application needs to respond to that interaction. */
+  /** Called for "+N", instead of showing the rest in place. */
   onShowAll?: () => void;
 }
 
@@ -59,7 +59,7 @@ export function ChecklistProgress({ done, total }: ChecklistSummary) {
 
 function ChecklistRows({ items, label }: { items: readonly ChecklistItem[]; label: string }) {
   const t = useKitMessages();
-  return <ul aria-label={label} className="flex flex-col gap-1.5">
+  return <ul aria-label={label} className="m-0 flex flex-col gap-1.5">
     {items.map((item) => {
       const state = STATES[item.state];
       const actionLabel = item.actionLabel ?? (item.href ? t("Open") : t("Add"));
@@ -67,7 +67,7 @@ function ChecklistRows({ items, label }: { items: readonly ChecklistItem[]; labe
         <span className="flex h-[1lh] shrink-0 items-center"><Icon as={state.icon} tone={state.tone} label={t(state.label)} /></span>
         <div className="min-w-0 flex-1">
           <span className="text-foreground-secondary">{item.label}</span>
-          {item.description ? <p tabIndex={0} title={item.description} className="truncate rounded-control text-xs text-foreground-tertiary outline-none focus:whitespace-normal focus-visible:ring-2 focus-visible:ring-ring pointer-fine:group-hover/checklist-row:whitespace-normal">{item.description}</p> : null}
+          {item.description ? <p tabIndex={0} title={item.description} className="m-0 truncate rounded-control text-xs text-foreground-tertiary outline-none focus:whitespace-normal focus-visible:ring-2 focus-visible:ring-ring pointer-fine:group-hover/checklist-row:whitespace-normal">{item.description}</p> : null}
         </div>
         {item.onAction || item.href ? <Button variant="link" size="xs" href={item.href} onPress={item.onAction} aria-label={t("{action} {label}", { action: actionLabel, label: item.label })}>{actionLabel}</Button> : null}
       </li>;
@@ -90,16 +90,16 @@ export function Checklist({ items, variant = "list", grouped = false, summary, m
     const visible = allChips ? missing : missing.slice(0, maxVisible);
     const hidden = missing.length - visible.length;
     return <div ref={ref} data-slot="checklist" data-variant="compact" {...props} className={cn("min-w-0", className)}>
-      <ul aria-label={ariaLabel} className="flex min-w-0 items-center gap-1">
+      <ul aria-label={ariaLabel} className="m-0 flex min-w-0 items-center gap-1">
         {visible.map((item) => <li key={item.id} className="min-w-0">
-          {item.onAction || item.href ? <Button variant="secondary" size="xs" href={item.href} onPress={item.onAction} aria-label={t("{action} {label}", { action: item.actionLabel ?? t("Add"), label: item.label })} title={item.label} className="max-w-(--size-step-20)"><span className="truncate">{item.label}</span></Button> : <span title={item.label} className="block max-w-(--size-step-20) truncate rounded-pill bg-background/50 px-2 py-0.5 text-xs text-foreground-secondary">{item.label}</span>}
+          {item.onAction || item.href ? <Button variant="secondary" size="xs" href={item.href} onPress={item.onAction} aria-label={t("{action} {label}", { action: item.actionLabel ?? t("Add"), label: item.label })} title={item.label} className="max-w-(--size-step-20)"><span className="truncate">{item.label}</span></Button> : <span title={item.label} className="block max-w-(--size-step-20) truncate rounded-badge bg-background/50 px-2 py-0.5 text-xs text-foreground-secondary">{item.label}</span>}
         </li>)}
         {hidden > 0 ? <li><Button variant="ghost" size="xs" aria-label={t("Show {count} more requirements", { count: hidden })} onPress={() => { if (onShowAll) onShowAll(); else setAllChips(true); }}>+{hidden}</Button></li> : null}
       </ul>
     </div>;
   }
   return <div ref={ref} data-slot="checklist" {...props} className={cn("flex flex-col gap-2 text-body", className)}>
-    {grouped || summary ? <div className="flex items-center justify-between gap-2"><h3 className="text-xs font-medium text-foreground-secondary">{grouped ? t("To do") : ariaLabel}</h3>{summary?.(getChecklistSummary(items))}</div> : null}
+    {grouped || summary ? <div className="flex items-center justify-between gap-2"><h3 className="m-0 text-xs font-medium text-foreground-secondary">{grouped ? t("To do") : ariaLabel}</h3>{summary?.(getChecklistSummary(items))}</div> : null}
     {grouped ? <>
       {todo.length > 0 ? <ChecklistRows items={todo} label={t("To do")} /> : null}
       {done.length > 0 ? <div>

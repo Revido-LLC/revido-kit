@@ -2,14 +2,16 @@
 
 import { type KitMessageFormatter } from "../../lib/messages";
 import { useKitMessages } from "../../providers/kit-messages";
-import { ArrowLeft, ChevronRight, ListFilter, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, ListFilter, X } from "lucide-react";
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import { chipSurface, choiceFrame } from "../../lib/chip-styles";
 import { chipRemoveButton, interactiveMotion } from "../../lib/surface-styles";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { Option } from "../option/option";
 import { viewControlClass } from "../../lib/view-control";
 import { Button, type ButtonProps } from "../button/button";
+import { CountChip } from "../count-chip/count-chip";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "../command/command";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
 import { Popover, PopoverTrigger } from "../popover/popover";
@@ -143,7 +145,7 @@ function OptionList({
   const multiple = field.multiple !== false;
   if (field.renderValueControl) {
     return (
-      <fieldset disabled={isDisabled} data-slot="filter-value-control" className={cn("flex min-w-0 flex-col gap-2 border-0 p-3 shadow-none outline-none", fill && "h-full min-h-0")}>
+      <fieldset disabled={isDisabled} data-slot="filter-value-control" className={cn("m-0 flex min-w-0 flex-col gap-2 border-0 p-3 shadow-none outline-none", fill && "h-full min-h-0")}>
         <span className="text-xs font-medium text-foreground-tertiary">{field.label}</span>
         {field.renderValueControl({
           value: selected[0] ?? "",
@@ -174,7 +176,7 @@ function OptionList({
         }}
       />
       {field.searchError ? (
-        <p role="alert" className="border-b border-border-subtle px-3 py-2 text-xs text-destructive">
+        <p role="alert" className="m-0 border-b border-border-subtle px-3 py-2 text-xs text-destructive">
           {field.searchError}
         </p>
       ) : null}
@@ -325,9 +327,7 @@ function FieldPicker({
                     <span className="flex w-full min-w-0 items-center gap-2">
                       <span className="min-w-0 flex-1 truncate" title={field.label}>{field.label}</span>
                       {isFieldActive(field, clause) ? (
-                        <span className="rounded-pill bg-primary-subtle px-1.5 text-2xs leading-4 text-primary-text tabular-nums">
-                          {clause.values.length}
-                        </span>
+                        <CountChip announce count={clause.values.length} />
                       ) : null}
                       <ChevronRight
                         aria-hidden
@@ -432,11 +432,9 @@ function FieldPicker({
 /* Chips                                                                      */
 /* ------------------------------------------------------------------------- */
 
-const segment = cn(
-  "inline-flex h-full shrink-0 items-center gap-1.5 px-2 outline-none",
-  interactiveMotion,
-  "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-);
+const segment = "inline-flex h-full shrink-0 items-center gap-1.5";
+/** A part of the chip that opens something. It keeps the brand text of the chip around it. */
+const segmentButton = cn(segment, interactiveMotion, "px-1.5 text-primary-text hover:bg-primary/10 pressed:bg-primary/20 focus-visible:ring-inset");
 
 function FilterChip({
   field,
@@ -460,17 +458,17 @@ function FilterChip({
       role="group"
       aria-label={t("{label} {operator} {values}", { label: field.label, operator: opText, values: summary(field, clause.values) })}
       data-slot="filter-chip"
-      className="inline-flex h-control-compact max-w-(--size-step-80) items-stretch divide-x divide-border-subtle overflow-hidden rounded-control border border-border bg-background-raised text-xs text-foreground"
+      className={cn(choiceFrame, chipSurface.selected, "h-control-height-sm min-w-0 max-w-[min(100%,var(--size-step-80))] pe-1", isDisabled && "border-primary/15 bg-badge-primary/50")}
     >
-      <span className={cn(segment, "text-foreground-secondary [&_svg]:size-(--size-step-3-5)")}>
+      <span className={cn(segment, "min-w-0 shrink ps-2.5 pe-1 [&_svg]:size-(--size-step-3-5) [&_svg]:shrink-0", isDisabled && "opacity-50")}>
         {field.icon}
-        {field.label}
+        <span className="truncate" title={field.label}>{field.label}</span>
       </span>
       {field.negatable === false ? (
-        <span className={cn(segment, "text-foreground-tertiary")}>{opText}</span>
+        <span className={cn(segment, "px-1.5 font-normal", isDisabled && "opacity-50")}>{opText}</span>
       ) : (
         <MenuTrigger>
-          <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segment, "rounded-none text-foreground-tertiary")}>
+          <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segmentButton, "font-normal")}>
             {opText}
           </Button>
           <Menu
@@ -488,9 +486,10 @@ function FilterChip({
         </MenuTrigger>
       )}
       <PopoverTrigger>
-        <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segment, "min-w-0 shrink rounded-none font-normal")}>
+        <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segmentButton, "min-w-0 shrink")}>
           <OptionLeadingContent leading={firstLeading} />
           <span className="truncate" title={summary(field, clause.values)}>{summary(field, clause.values)}</span>
+          <ChevronDown aria-hidden />
         </Button>
         <Popover aria-label={t("{label} values", { label: field.label })} size="sm" className="p-0">
           <OptionList
@@ -508,7 +507,7 @@ function FilterChip({
         disabled={isDisabled}
         aria-label={t("Remove {label} filter", { label: field.label })}
         onClick={onRemove}
-        className={cn(chipRemoveButton, "self-center")}
+        className={cn(chipRemoveButton, "text-primary-text disabled:opacity-50")}
       >
         <X aria-hidden />
       </button>
@@ -521,11 +520,11 @@ function FilterChip({
 /* ------------------------------------------------------------------------- */
 
 export interface FilterControlProps {
-  /** Fields rendered by the filter bar; provide them when configuring its content. */
+  /** The fields people can filter by. */
   fields: readonly FilterField[];
   /** Active filters (controlled). Keep it in the URL so views are shareable. */
   value: FilterValue;
-  /** Receive changes from the filter bar; use it to update controlled application state. */
+  /** Called with the new filters. */
   onChange: (next: FilterValue) => void;
   /** Disable every trigger, chip and open picker while a query/mutation is pending. */
   isDisabled?: boolean;
@@ -546,7 +545,7 @@ export function FilterButton({
   size = "sm",
   className,
 }: FilterControlProps & {
-  /** Accessible name for the filter button; provide it when the control needs a clear label. */
+  /** Text of the button. @default "Filter" */
   label?: string;
   /** Button height, same values as `Button` `size`. Default `sm`; use `md` beside md fields (Select, SearchField) in a toolbar. The icon and the count follow it. */
   size?: ButtonProps["size"] }) {
@@ -566,9 +565,7 @@ export function FilterButton({
       >
         <ListFilter /> <span className="max-sm:sr-only">{label}</span>
         {count > 0 ? (
-          <span aria-hidden className={cn("rounded-pill bg-primary text-primary-foreground tabular-nums", size === "md" || size === "lg" ? "px-2 text-xs leading-5" : "px-1.5 text-2xs leading-4")}>
-            {count}
-          </span>
+          <CountChip count={count} tone="attention" size={size === "lg" ? "md" : "sm"} />
         ) : null}
       </Button>
       <Popover aria-label={t("Add filter")} size="xl" className="p-0">

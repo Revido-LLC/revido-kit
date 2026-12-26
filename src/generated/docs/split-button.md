@@ -1,6 +1,6 @@
 # SplitButton
 
-> Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.
+> Primary action plus alternatives in one button: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.
 
 - Status: **beta**
 - Category: Actions
@@ -8,7 +8,7 @@
 - Live docs: https://kit.revido.co/components/split-button
 
 A reusable primary-action-plus-options control: copy, save, export, create
-or merge. Both parts share Button's pill, variant and size; the chevron
+or merge. Both parts share Button's corners, variant and size; the chevron
 opens a Kit Menu at bottom end. Async actions get width-preserving pending
 feedback, a transient success label and accessible error/toast feedback.
 
@@ -55,7 +55,7 @@ and Select for choosing a form value.
 | `successLabel` | `string` |  | Completion label shown with a check and announced for 1.5 seconds. Default: "Done". |
 | `target` | `string` |  | Link target when `href` is supplied. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "ghost"` | `"primary"` | Button intent. Default: `primary`. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -164,7 +164,7 @@ Usage fragment · Supply the application values shown below.
 - `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button. (9999px)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
@@ -262,7 +262,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -313,7 +313,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onPress` — Event handler; use component events/actions with an app binding.
+- `onAction` — Event handler; use component events/actions with an app binding.

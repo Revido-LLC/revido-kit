@@ -3,7 +3,7 @@
   "name": "split-button",
   "type": "registry:ui",
   "title": "SplitButton",
-  "description": "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.",
+  "description": "Primary action plus alternatives in one button: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.",
   "dependencies": [
     "@revido/kit"
   ],

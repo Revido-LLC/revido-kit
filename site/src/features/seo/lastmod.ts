@@ -34,6 +34,7 @@ const PAGE_SOURCES: Record<string, string[]> = {
   '/': ['site/src/app/page.tsx', 'site/src/features/home/'],
   '/components': ['src/components/'],
   '/examples': ['site/src/app/examples/', 'site/src/features/examples/'],
+  '/playground': ['site/src/app/playground/', 'site/src/features/playground/'],
   '/docs': ['site/src/app/docs/'],
   '/build': ['site/src/app/build/'],
 };

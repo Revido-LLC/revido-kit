@@ -100,7 +100,7 @@ describe("Button", () => {
       </Button>,
     );
     const link = screen.getByRole("link", { name: "Go" });
-    expect(link.className).toContain("rounded-pill");
+    expect(link.className).toContain("rounded-button");
   });
 
   it("blocks presses and shows a spinner while loading", () => {
@@ -130,6 +130,21 @@ describe("Button", () => {
     expect(secondary).toHaveClass("hover:bg-secondary-hover", "pressed:bg-background-active");
     expect(danger).toHaveClass("hover:bg-destructive-subtle-hover", "pressed:bg-destructive/25");
     expect(link).toHaveClass("hover:text-primary-text-hover", "pressed:opacity-75");
+  });
+
+  it("takes the theme's depth on a live primary button only", () => {
+    const { rerender } = render(<Button>Save</Button>);
+    const classes = () => screen.getByRole("button", { name: "Save" });
+    expect(classes()).toHaveClass("shadow-button", "pressed:shadow-control-active");
+    for (const state of [{ disabled: true }, { loading: true }, { pending: true }, { disabled: true, disabledReason: "Not yet" }]) {
+      rerender(<Button {...state}>Save</Button>);
+      expect(classes(), JSON.stringify(state)).not.toHaveClass("shadow-button");
+      expect(classes(), JSON.stringify(state)).toHaveClass("shadow-none");
+    }
+    for (const variant of ["secondary", "outline", "primary-outline", "ghost", "quiet", "danger", "link"] as const) {
+      rerender(<Button variant={variant}>Save</Button>);
+      expect(classes(), variant).not.toHaveClass("shadow-button");
+    }
   });
 
   it("keeps tactile press shadow on filled variants only, and drops it while inert", () => {
@@ -596,5 +611,30 @@ describe("Button accessible name while busy", () => {
     expect(screen.getByRole("button")).toHaveAccessibleName("Save");
     // `invisible` (visibility: hidden) would remove the name for assistive technology.
     expect(screen.getByText("Save").closest(".invisible")).toBeNull();
+  });
+});
+
+describe("Button corners", () => {
+  it("follows the theme unless the button asks for a shape of its own", () => {
+    for (const size of ["md", "icon"] as const) expect(buttonVariants({ size }).split(" ")).toContain("rounded-button");
+    for (const [shape, corner] of [["pill", "rounded-pill"], ["control", "rounded-control"]] as const) {
+      const classes = buttonVariants({ shape }).split(" ");
+      expect(classes).toContain(corner);
+      expect(classes).not.toContain("rounded-button");
+    }
+    expect(buttonVariants({ variant: "link", shape: "pill" })).not.toMatch(/rounded-(button|pill)/);
+  });
+});
+
+describe("Button primary-outline", () => {
+  it("is an outlined button with brand text that stays at rest while disabled with a reason", () => {
+    render(<><Button variant="primary-outline">Assign</Button><Button variant="primary-outline" disabled disabledReason="No access">Locked</Button></>);
+    expect(screen.getByRole("button", { name: "Assign" })).toHaveClass("border-input", "bg-background-control", "text-primary-text", "hover:bg-primary-subtle");
+    expect(screen.getByRole("button", { name: "Locked" })).toHaveClass("aria-disabled:hover:bg-background-control", "aria-disabled:hover:text-primary-text");
+  });
+
+  it("holds a tint while pressed", () => {
+    render(<Button variant="primary-outline" aria-pressed>Assigned</Button>);
+    expect(screen.getByRole("button")).toHaveClass("aria-pressed:bg-primary/20");
   });
 });

@@ -21,9 +21,9 @@ import {
 
 /** A list page's item count after its title — the same badge on every page. */
 export function PageCount({ count, title }: {
-  /** Numeric total shown by page count; provide it when users need the size of the associated set. */
+  /** The number to show. */
   count: number;
-  /** Visible title of the page count; provide it when the item needs a named heading. */
+  /** What is counted, for the accessible name: "12 projects". */
   title: string }) {
   return (
     <Badge size="sm" tone="neutral" aria-label={`${count} ${title.toLowerCase()}`} className="min-w-(--size-step-5) justify-center tabular-nums">
@@ -249,11 +249,11 @@ export function PageHeader({
       {/* max-w-full keeps a non-stretching parent (align-items: flex-start) from sizing this column to max-content, so the title can truncate. */}
       <div className="flex min-w-0 max-w-full flex-col gap-1">
         <div className={cn("flex min-w-0 items-center gap-2", accessoryPlacement === "inline" ? "flex-nowrap" : "flex-wrap")}>
-          <h1 title={accessoryPlacement === "inline" ? title : undefined} className={cn("text-xl font-semibold text-foreground", accessoryPlacement === "inline" ? "min-w-0 truncate" : "break-words")}>{title}</h1>
+          <h1 title={accessoryPlacement === "inline" ? title : undefined} className={cn("m-0 text-xl font-semibold text-foreground", accessoryPlacement === "inline" ? "min-w-0 truncate" : "break-words")}>{title}</h1>
           {count !== undefined ? <PageCount count={count} title={title} /> : null}
           {accessoryPlacement === "inline" && accessory ? <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">{accessory}</span> : accessory}
         </div>
-        {description ? <p className="text-body text-foreground-secondary">{description}</p> : null}
+        {description ? <p className="m-0 text-body text-foreground-secondary">{description}</p> : null}
       </div>
       {hasCustom || hasStructured ? (
         <div className="flex shrink-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x sm:justify-end [&::-webkit-scrollbar]:hidden">

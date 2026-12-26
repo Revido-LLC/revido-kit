@@ -10,7 +10,7 @@ describe("ChatThread examples", () => {
     expect(meta.component).toBe("ChatThread");
     expect(meta.status).toBe("beta");
     expect(meta.keyboard?.join(" ")).toMatch(/Arrow|Up|Down/i);
-    expect(meta.tokens).toContain("primary-subtle");
+    expect(meta.tokens).toContain("chat-outgoing");
     expect(examples.length).toBeGreaterThanOrEqual(3);
     expect(examples.length).toBeLessThanOrEqual(5);
   });
@@ -42,7 +42,7 @@ describe("ChatThread examples", () => {
     const initialCount = screen.getAllByRole("article").length;
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Load older messages" })); });
     expect(screen.getAllByRole("article")).toHaveLength(initialCount + 1);
-    fireEvent.click(screen.getByRole("button", { name: "Reply to You: Let's keep the navigation simple." }));
+    fireEvent.click(screen.getByRole("button", { name: "Reply to You: Thursday between 14:00 and 16:00." }));
     expect(container.querySelector('[data-chat-message="yes"]')).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "🙌, 2 reactions" }));
     expect(screen.getByRole("button", { name: "🙌, 1 reactions" })).toHaveAttribute("aria-pressed", "false");
@@ -69,10 +69,10 @@ describe("ChatThread examples", () => {
 
   it("opens the attachment preview as a named dialog and closes with Escape", async () => {
     render(<ChatThreadExample />);
-    fireEvent.click(screen.getByRole("button", { name: "Open Onboarding.pdf" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open Invoice-48213.pdf" }));
     const dialog = screen.getByRole("dialog", { name: "Attachment preview" });
     expect(dialog).toHaveAccessibleDescription(/Local example preview/);
-    expect(screen.getByRole("img", { name: "Welcome screen wireframe" })).toBeVisible();
+    expect(screen.getByRole("img", { name: "Parcel on the doorstep" })).toBeVisible();
     fireEvent.keyDown(dialog, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Attachment preview" })).toBeNull());
   });

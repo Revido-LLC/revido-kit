@@ -17,7 +17,7 @@ describe("theme radius scale", () => {
   });
 
   it("keeps the semantic radii mapped to themselves and the larger scale fixed", () => {
-    for (const name of ["control", "card", "dialog", "pill"]) {
+    for (const name of ["control", "card", "dialog", "pill", "button", "badge"]) {
       expect(radius(css, name), name).toBe(`var(--radius-${name})`);
     }
     expect(radius(css, "xl")).toBe("0.75rem");
@@ -32,7 +32,7 @@ describe("theme radius scale", () => {
     expect(rem(revidoTheme.radius.control) - 0.125).toBe(0.25);
     expect(rem(revidoTheme.radius.control)).toBe(0.375);
     expect(rem(revidoTheme.radius.card)).toBe(0.5);
-    expect(revidoTheme.radius).toEqual({ control: 6, card: 8, dialog: 10 });
+    expect(revidoTheme.radius).toEqual({ control: 6, card: 8, dialog: 10, button: 9999, badge: 9999, composer: 18 });
   });
 
   it("follows a client theme's custom radius instead of a frozen rem value", () => {

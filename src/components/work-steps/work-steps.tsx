@@ -53,7 +53,7 @@ function StepIcon({ status }: { status: WorkStep["status"] }) {
 }
 
 function StepList({ steps, id }: { steps: readonly WorkStep[]; id: string }) {
-  return <ol id={id} data-slot="work-steps-list" className="flex flex-col gap-1 border-s border-border-subtle ps-3">
+  return <ol id={id} data-slot="work-steps-list" className="m-0 flex flex-col gap-1 border-s border-border-subtle ps-3">
     {steps.map((step, index) => (
       <li key={index} data-status={step.status} className={cn("flex items-center gap-2 text-xs", step.status === "running" ? "text-foreground" : "text-foreground-tertiary")}>
         <span className="flex size-(--size-step-3-5) shrink-0 items-center justify-center"><StepIcon status={step.status} /></span>
@@ -110,7 +110,7 @@ export function WorkSteps({
     const current = [...steps].reverse().find((step) => step.status === "running")?.label ?? (steps.length > 0 ? writingLabel : thinkingLabel);
     const elapsed = validStart ? formatWorkDuration(now - start) : null;
     return <div ref={ref} role="status" aria-label={ariaLabel} data-slot="work-steps" data-state="running" className={cn("flex flex-col gap-2", className)} {...props}>
-      <p className="flex items-center gap-2 text-xs text-foreground-tertiary">
+      <p className="m-0 flex items-center gap-2 text-xs text-foreground-tertiary">
         <Spinner size="sm" label="" />
         <span className="text-foreground">{current}…</span>
         {elapsed != null ? <span className="tabular-nums">{elapsed}</span> : null}

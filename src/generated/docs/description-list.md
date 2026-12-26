@@ -37,7 +37,8 @@ Use it inside `CardContent` for connection status, account details and similar f
 |---|---|---|---|
 | `items` (required) | `readonly DescriptionListItem[]` |  | The terms and details, in reading order. They fill rows left to right once there is room for two columns. |
 | `columns` | `DescriptionListColumns` | `"auto"` | How many columns to use, decided by the list's own container width. `"auto"` (default): one column, two from `md` (28rem). `1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem). |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `layout` | `"stacked" \| "inline"` | `"stacked"` | `stacked`: each term above its value. `inline`: terms in one column, values aligned in the next; `columns` does not apply. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -74,6 +75,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DescriptionList columns={2} items={items} />
+```
+
+### Term beside value
+
+layout="inline" puts short terms in one column and lines the values up in the next.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DescriptionList layout="inline" items={items} />
 ```
 
 ### Long and empty values
@@ -158,12 +169,21 @@ Usage fragment · Supply the application values shown below.
           "const": "auto"
         }
       ],
-      "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\r\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
+      "description": "How many columns to use, decided by the list's own container width. `\"auto\"` (default): one column, two from `md` (28rem).\n`1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem).",
       "default": "auto"
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "stacked",
+        "inline"
+      ],
+      "description": "`stacked`: each term above its value. `inline`: terms in one column, values aligned in the next; `columns` does not apply.",
+      "default": "stacked"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -183,5 +203,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.

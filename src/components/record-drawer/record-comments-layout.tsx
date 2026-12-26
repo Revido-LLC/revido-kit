@@ -142,7 +142,7 @@ export function RecordCommentStream({ items, composer, filter: controlledFilter,
 
   return <section data-slot="record-comment-stream" aria-label={t("Record activity")} className="flex flex-col gap-4">
     <div data-slot="record-stream-header" className="flex items-center justify-between gap-2">
-      <h3 className="text-body font-medium text-foreground">{t("Activity")}</h3>
+      <h3 className="m-0 text-body font-medium text-foreground">{t("Activity")}</h3>
       <MenuTrigger><Button variant="ghost" size="xs" aria-label={t("Activity filter")} className="text-foreground-tertiary">{{ all: t("All"), comments: t("Comments"), status: t("Status"), fields: t("Fields") }[filter]}<ChevronDown /></Button>
         <Menu aria-label={t("Activity filters")} selectionMode="single" selectedKeys={[filter]} onSelectionChange={(keys) => {
           if (keys === "all") return;

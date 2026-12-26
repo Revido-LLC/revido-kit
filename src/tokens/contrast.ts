@@ -1,82 +1,9 @@
+import { AVATAR_COLORS } from "./avatar-colors";
+import { clampToSrgb, compositeOver, contrastRatio, oklchToSrgb, parseOklch, type RgbColor } from "./color";
 import { defineTokens } from "./definitions";
 import type { Mode, ThemeInput } from "./types";
 
-/** OKLCH values emitted by the Kit ramp, including percent alpha. */
-const OKLCH = /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+)%)?\)$/;
-const fmt = (value: number, digits = 4) => Number(value.toFixed(digits)).toString();
-
-export interface OklchColor { l: number; c: number; h: number; alpha: number }
-export interface RgbColor { mode: "rgb"; r: number; g: number; b: number; alpha?: number }
-
-export function parseOklch(css: string): OklchColor {
-  const match = OKLCH.exec(css);
-  if (!match) throw new Error(`Unsupported colour: ${css}`);
-  return { l: Number(match[1]), c: Number(match[2]), h: Number(match[3]), alpha: match[4] === undefined ? 1 : Number(match[4]) / 100 };
-}
-
-/** CSS Color 4 OKLab → linear sRGB matrices; channels may be outside 0..1. */
-export function oklchToLinearSrgb({ l, c, h, alpha }: OklchColor): RgbColor {
-  const radians = h * Math.PI / 180;
-  const a = c * Math.cos(radians);
-  const b = c * Math.sin(radians);
-  const ll = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const mm = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const ss = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return {
-    mode: "rgb",
-    r: 4.0767416621 * ll - 3.3077115913 * mm + 0.2309699292 * ss,
-    g: -1.2684380046 * ll + 2.6097574011 * mm - 0.3413193965 * ss,
-    b: -0.0041960863 * ll - 0.7034186147 * mm + 1.707614701 * ss,
-    alpha,
-  };
-}
-
-function encode(channel: number): number {
-  return channel <= 0.0031308 ? 12.92 * channel : 1.055 * channel ** (1 / 2.4) - 0.055;
-}
-
-export function oklchToSrgb(color: OklchColor): RgbColor {
-  const linear = oklchToLinearSrgb(color);
-  return { mode: "rgb", r: encode(linear.r), g: encode(linear.g), b: encode(linear.b), alpha: color.alpha };
-}
-
-export function inSrgbGamut(rgb: RgbColor): boolean {
-  return [rgb.r, rgb.g, rgb.b].every((channel) => channel >= -0.000001 && channel <= 1.000001);
-}
-
-/** Reduce chroma while preserving the input lightness, hue and alpha. */
-export function clampToSrgb(css: string): string {
-  if (!OKLCH.test(css)) return css;
-  const color = parseOklch(css);
-  let chroma = color.c;
-  if (!inSrgbGamut(oklchToLinearSrgb(color))) {
-    let low = 0;
-    let high = chroma;
-    for (let i = 0; i < 30; i++) {
-      const mid = (low + high) / 2;
-      if (inSrgbGamut(oklchToLinearSrgb({ ...color, c: mid }))) low = mid;
-      else high = mid;
-    }
-    chroma = low;
-  }
-  const alpha = / \/ ([\d.]+)%\)$/.exec(css)?.[1];
-  const body = `${fmt(color.l)} ${fmt(chroma)} ${fmt(color.h, 2)}`;
-  return alpha === undefined ? `oklch(${body})` : `oklch(${body} / ${alpha}%)`;
-}
-
-function decode(channel: number): number {
-  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-}
-
-export function relativeLuminance(rgb: RgbColor): number {
-  return 0.2126 * decode(rgb.r) + 0.7152 * decode(rgb.g) + 0.0722 * decode(rgb.b);
-}
-
-export function contrastRatio(a: RgbColor, b: RgbColor): number {
-  const first = relativeLuminance(a);
-  const second = relativeLuminance(b);
-  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
-}
+export { clampToSrgb, contrastRatio, inSrgbGamut, oklchToLinearSrgb, oklchToSrgb, parseOklch, relativeLuminance, type OklchColor, type RgbColor } from "./color";
 
 /** Resolve semantic references, gamut-map, and composite alpha in encoded sRGB. */
 export function resolver(theme: ThemeInput, mode: Mode) {
@@ -105,9 +32,7 @@ export function resolver(theme: ThemeInput, mode: Mode) {
     const color = oklchToSrgb(parseOklch(value));
     const alpha = color.alpha ?? 1;
     if (alpha >= 1) return { ...color, alpha: 1 };
-    const base = solid(over);
-    const mix = (channel: "r" | "g" | "b") => color[channel] * alpha + base[channel] * (1 - alpha);
-    return { mode: "rgb", r: mix("r"), g: mix("g"), b: mix("b"), alpha: 1 };
+    return compositeOver(color, solid(over));
   };
   return { raw, solid };
 }
@@ -126,15 +51,19 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   ...(["primary", "destructive", "success", "warning", "info"] as const).map((fill) => ({ foreground: `${fill}-foreground`, background: fill, minimum: 4.5 })),
   ...(["destructive", "success", "warning", "info"] as const).map((role) => ({ foreground: role, background: `${role}-subtle`, minimum: 4.5 })),
   { foreground: "primary-text", background: "primary-subtle", minimum: 4.5 },
+  { foreground: "primary-text-hover", background: "primary-subtle", minimum: 4.5 },
   ...(["neutral", "primary", "success", "warning", "danger", "info"] as const).map((tone) => ({
     foreground: tone === "neutral" ? "foreground-secondary" : tone === "primary" ? "primary-text" : tone === "danger" ? "destructive" : tone,
     background: `badge-${tone}`,
     minimum: 4.5,
   })),
-  ...([1, 2, 3, 4] as const).flatMap((n) => [
+  ...[1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => [
     { foreground: `category-${n}`, background: `badge-category-${n}`, minimum: 4.5 },
     { foreground: `category-${n}`, background: "background", minimum: 4.5 },
     { foreground: `category-${n}`, background: "background-raised", minimum: 4.5 },
+    ...["background", "background-raised"].map((background) => ({ foreground: `category-${n}-dot`, background, minimum: 3 })),
+    // A chip without a ring sits right on its row.
+    ...["background-hover", "background-selected"].map((background) => ({ foreground: `category-${n}-dot`, background, over: "background-raised", minimum: 3 })),
   ]),
   { foreground: "muted-foreground", background: "muted", minimum: 4.5 },
   { foreground: "secondary-foreground", background: "secondary", minimum: 4.5 },
@@ -144,6 +73,23 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
     (["destructive-subtle", "destructive-subtle-hover"] as const).map((background) => ({ foreground: "destructive", background, over, minimum: 4.5 }))),
   ...CONTROL_SURFACES.map((background) => ({ foreground: "ring", background, minimum: 3 })),
   { foreground: "primary", background: "background", minimum: 3 },
+  // Parts a theme can give their own surface: the text the Kit puts on each.
+  ...(["foreground", "sidebar-foreground", "foreground-tertiary"] as const).map((foreground) => ({ foreground, background: "sidebar", minimum: 4.5 })),
+  ...(["sidebar-accent-foreground", "sidebar-accent-icon"] as const).map((foreground) => ({ foreground, background: "sidebar-accent", over: "sidebar", minimum: 4.5 })),
+  // Initials sit on a gradient: both ends pass, so everything between them does.
+  ...AVATAR_COLORS.flatMap((name) => [`avatar-${name}`, `avatar-${name}-end`].map((background) => ({ foreground: `avatar-${name}-foreground`, background, minimum: 4.5 }))),
+  ...(["foreground", "foreground-secondary", "foreground-tertiary"] as const).map((foreground) => ({ foreground, background: "chat", minimum: 4.5 })),
+  ...(["primary-text", "destructive"] as const).map((foreground) => ({ foreground, background: "chat", minimum: 4.5 })),
+  // Small text in a bubble is foreground-secondary: foreground-tertiary is too faint on a brand tint.
+  ...(["foreground", "foreground-secondary", "primary-text"] as const).map((foreground) => ({ foreground, background: "chat-incoming", minimum: 4.5 })),
+  // Sent bubbles carry their own text colours, also on the quieter layer behind a quote, a document or code.
+  ...(["chat-outgoing", "chat-success"] as const).flatMap((bubble) =>
+    (["foreground", "secondary", "accent"] as const).flatMap((role) => [
+      { foreground: `${bubble}-${role}`, background: bubble, minimum: 4.5 },
+      { foreground: `${bubble}-${role}`, background: `${bubble}-well`, over: bubble, minimum: 4.5 },
+    ])),
+  // An unsent message, and a selected row that covers other content.
+  ...(["foreground", "foreground-secondary", "primary-text"] as const).map((foreground) => ({ foreground, background: "background-brand", minimum: 4.5 })),
 ];
 
 export interface ContrastResult extends ContrastPair { mode: Mode; ratio: number; pass: boolean }

@@ -5,6 +5,7 @@
 export * from "./accordion";
 export * from "./alert-dialog";
 export * from "./announcement-badge";
+export * from "./app-frame";
 export * from "./auth-layout";
 export * from "./address-fields";
 export * from "./amount";
@@ -23,6 +24,7 @@ export * from "./calendar";
 export * from "./citation-marker";
 export * from "./card";
 export * from "./checkbox";
+export * from "./chip";
 export * from "./color-picker";
 export * from "./combobox";
 export * from "./country-flag";
@@ -36,6 +38,7 @@ export * from "./description-list";
 export * from "./dialog";
 export * from "./display-options";
 export * from "./editable-title";
+export * from "./email-message";
 export * from "./empty-state";
 export * from "./file-preview";
 export * from "./field";
@@ -96,6 +99,7 @@ export * from "./model-picker";
 export * from "./multi-combobox";
 export * from "./icon";
 export * from "./split-button";
+export * from "./recipient-field";
 export * from "./record-drawer";
 export * from "./records";
 export * from "./hover-card";
@@ -123,6 +127,10 @@ export * from "./chat";
 export * from "./draft-status";
 
 export * from "./message-preview";
+
+export * from "./composer-surface";
+export * from "./conversation-row";
+export * from "./thread-header";
 
 
 export * from "./responsive-panel";

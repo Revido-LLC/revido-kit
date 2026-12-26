@@ -21,7 +21,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: ["Finite result sets in tables and lists.", "Server pagination with a known total."],
     whenNotToUse: ["Infinite scrolling without a known total."],
     keyboard: ["Tab — focus page controls", "Enter / Space — change pages", "Arrow keys — choose rows per page in the Select"],
-    tokens: ["background-active", "foreground-tertiary", "radius-pill", "size-control-compact"],
+    tokens: ["background-active", "foreground-tertiary", "radius-button", "size-control-compact"],
     related: ["DataTable", "Select", "Button"],
     subcomponents: ["CursorPagination"],
     controls: {

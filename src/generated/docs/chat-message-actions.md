@@ -42,7 +42,7 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
 | `replyDisabledReason` | `string` |  | Explanation of the reply Disabled state; provide it when users need to know why the action is unavailable. |
 | `replyLabel` | `string` |  | Text for the reply control in the chat message actions; customize it for the surrounding action. |
 | `replyShortcut` | `boolean` |  | Opt in to R on the focused bubble. Never intercepts nested controls/editors. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -337,7 +337,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -385,8 +385,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `onReact` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onReply` — Event handlers are not settable props; use component events/actions with an app binding.
-- `items[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onEditShortcut` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `onReact` — Event handler; use component events/actions with an app binding.
+- `onReply` — Event handler; use component events/actions with an app binding.
+- `items[].onPress` — Event handler; use component events/actions with an app binding.
+- `onEditShortcut` — Event handler; use component events/actions with an app binding.

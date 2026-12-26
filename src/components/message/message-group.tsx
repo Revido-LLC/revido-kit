@@ -42,7 +42,7 @@ export function groupConversationTurns<T extends ConversationTurnMessage>(messag
 
 export interface MessageGroupProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
-  /** Content rendered inside the message group; provide it when composing its body or slots. */
+  /** The `Message`s of the group. */
   children: ReactNode;
   /** Markdown for the whole group, in reading order; record labels are resolved by the application. */
   copyText?: string | (() => string);

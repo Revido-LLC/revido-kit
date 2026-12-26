@@ -50,13 +50,13 @@ const PEEK_INSET = "var(--peek-inset, var(--drawer-inset))";
 type OverlayState = NonNullable<ContextType<typeof OverlayTriggerStateContext>>;
 
 export interface PeekProps {
-  /** Content rendered inside the peek; provide it when composing its body or slots. */
+  /** The panel's content. */
   children?: ReactNode;
-  /** Controlled open for the peek; provide it when the application owns this state. */
+  /** Open state, when the app controls it. */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the peek; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the peek; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. */
   onExitComplete?: () => void;
@@ -71,9 +71,9 @@ export interface PeekProps {
   size?: keyof typeof WIDTHS;
   /** Controlled expanded (full-width) state. */
   expanded?: boolean;
-  /** Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes. */
+  /** Starts expanded, when uncontrolled. */
   defaultExpanded?: boolean;
-  /** Receive expanded changes from the peek; use it to synchronize controlled state. */
+  /** Called when the panel expands or shrinks. */
   onExpandedChange?: (expanded: boolean) => void;
   className?: string;
 }
@@ -365,12 +365,12 @@ export function Peek({
   const maxWidthPx = Math.max(MIN_WIDTH_PX, Math.floor((typeof window === "undefined" ? 0 : window.innerWidth) * MAX_WIDTH_RATIO));
   const transition = reduceMotion ? { duration: 0 } : springs.panel;
   const style = {
-    top: PEEK_INSET,
+    top: `max(${PEEK_INSET}, var(--safe-top))`,
     // direction-exception: Peek is anchored to the physical right screen edge
-    right: PEEK_INSET,
-    bottom: PEEK_INSET,
+    right: `max(${PEEK_INSET}, var(--safe-right))`,
+    bottom: `max(${PEEK_INSET}, var(--safe-bottom))`,
     // direction-exception: expanding Peek reaches the physical left screen edge
-    left: expanded ? PEEK_INSET : undefined,
+    left: expanded ? `max(${PEEK_INSET}, var(--safe-left))` : undefined,
     width: expanded ? undefined : width === null ? `var(${WIDTHS[size]})` : `${width}px`,
     maxWidth: expanded ? undefined : `calc(100% - 2 * ${PEEK_INSET})`,
   } as CSSProperties;
@@ -393,7 +393,7 @@ export function Peek({
                 // `overflow-clip`, not `overflow-hidden`: floating children (Popover, Select, Menu…) portal into this
                 // panel, and a hidden-overflow box is still a scroll container, so focus or scrollIntoView on an
                 // overlay reaching past the bottom edge scrolled the whole drawer away. A clipped box never scrolls.
-                `fixed z-modal flex max-w-full flex-col overflow-clip ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
+                `screen-insets fixed z-modal flex max-w-full flex-col overflow-clip ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
                 // Always a floating panel (inset, border, dialog corners), on phones and expanded too.
                 "rounded-dialog border border-border",
                 className,

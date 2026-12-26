@@ -38,7 +38,7 @@ notes (TextField).
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name of the number input when there is no visible label. |
 | `autoFocus` | `boolean` |  | Moves focus to the number input on mount. |
-| `className` | `string` |  | Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `countries` | `readonly PhoneFieldCountry[]` |  | Restrict the country list to these codes, in this order. Defaults to every country, by localized name. |
 | `countryNames` | `CountryNames` |  | Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: "Shqipëri" }`) or a function. Needed for a language the browser has no names for; countries left out keep the browser's name. Keep the object or function stable between renders. |
 | `defaultCountry` | `PhoneFieldCountry` | `"NL"` | Country selected while the value doesn't name one (ISO 3166-1 alpha-2). |
@@ -137,7 +137,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "label": {
       "x-kit": "node",
@@ -153,7 +153,7 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
@@ -195,13 +195,13 @@ Usage fragment · Supply the application values shown below.
           }
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Country names for the list, its search and the picker's accessible name: a record by ISO code (`{ AL: \"Shqipëri\" }`)\nor a function. Needed for a language the browser has no names for; countries left out keep the browser's name.\nKeep the object or function stable between renders."
     },
     "validate": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
     },
     "isRequired": {
@@ -258,11 +258,6 @@ Usage fragment · Supply the application values shown below.
   "patternProperties": {
     "^aria-(label)$": {
       "type": "string"
-    }
-  },
-  "definitions": {
-    "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
     }
   }
 }
@@ -330,10 +325,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `countryNames` — Function/render prop requires application code; it is not a literal or binding.
-- `onCountryChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `validate` — Function/render prop requires application code; it is not a literal or binding.
-- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `errorMessage` — Function or render prop; needs app code.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `countryNames` — Function or render prop; needs app code.
+- `onCountryChange` — Event handler; use component events/actions with an app binding.
+- `validate` — Function or render prop; needs app code.
+- `onBlur` — Event handler; use component events/actions with an app binding.

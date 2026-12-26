@@ -10,7 +10,7 @@ import { Menu, MenuTrigger } from "../menu/menu";
 import { Spinner } from "../spinner/spinner";
 import { toast } from "../toast/toast";
 
-/** A primary action and its related options, sharing Kit Button's pill shape. */
+/** A primary action and its related options, sharing Kit Button's shape. */
 export interface SplitButtonProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   ref?: Ref<HTMLDivElement>;
   /** Visible and accessible name of the primary action. */
@@ -54,7 +54,7 @@ const DIVIDERS = {
   outline: "border-border",
   ghost: "border-border",
 } as const;
-// The group wrapper carries Button's surface for the shared pill. When both segments
+// The group wrapper carries Button's surface for the shared shape. When both segments
 // are disabled it must keep that resting surface on hover instead of lighting up.
 const DISABLED_WRAPPER_HOVER: Record<"primary" | "secondary" | "outline" | "ghost", string> = {
   primary: "has-[:disabled]:hover:bg-primary",
@@ -65,7 +65,7 @@ const DISABLED_WRAPPER_HOVER: Record<"primary" | "secondary" | "outline" | "ghos
 
 /**
  * A reusable primary-action-plus-options control: copy, save, export, create
- * or merge. Both parts share Button's pill, variant and size; the chevron
+ * or merge. Both parts share Button's corners, variant and size; the chevron
  * opens a Kit Menu at bottom end. Async actions get width-preserving pending
  * feedback, a transient success label and accessible error/toast feedback.
  *

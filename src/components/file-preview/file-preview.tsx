@@ -108,7 +108,7 @@ function TextBody({ blob, name, text, onError }: { blob?: Blob; name: string; te
     return () => { live = false; };
   }, [blob, text, onError]);
   if (content === undefined) return <div className="flex flex-col gap-2 p-4"><Skeleton className="h-(--size-step-3) w-3/4" /><Skeleton className="h-(--size-step-3) w-2/3" /><Skeleton className="h-(--size-step-3) w-1/2" /></div>;
-  return <pre tabIndex={0} aria-label={name} className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words bg-background p-4 font-mono text-xs text-foreground outline-none scrollbar-subtle focus-visible:ring-2 focus-visible:ring-ring">{content}</pre>;
+  return <pre tabIndex={0} aria-label={name} className="m-0 min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words bg-background p-4 font-mono text-xs text-foreground outline-none scrollbar-subtle focus-visible:ring-2 focus-visible:ring-ring">{content}</pre>;
 }
 
 /** Before hydration nobody knows which viewer will be used, so the server renders neither. */
@@ -218,7 +218,7 @@ function PdfPages({ blob, name, maxPages, onError }: { blob?: Blob; name: string
     <div data-slot="file-preview-toolbar" className="flex h-(--size-step-10) shrink-0 items-center justify-between gap-2 border-b border-border bg-background-raised px-3">
       <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground-secondary" aria-live="polite">{doc ? t(total === 1 ? "1 page" : "{count} pages", { count: total }) : t("Loading preview…")}</span>
       <div className="flex shrink-0 items-center gap-1.5">
-        <div className="inline-flex items-center gap-0.5 rounded-pill border border-border-subtle bg-background-sunken p-0.5">
+        <div className="inline-flex items-center gap-0.5 rounded-button-outer border border-border-subtle bg-background-sunken p-0.5">
           <Tooltip content={t("Zoom out")}>
             <Button variant="ghost" size="icon-xs" aria-label={t("Zoom out")} disabled={!doc || zoom === 0} onPress={() => setZoom(value => Math.max(0, value - 1))}><Minus /></Button>
           </Tooltip>
@@ -236,7 +236,7 @@ function PdfPages({ blob, name, maxPages, onError }: { blob?: Blob; name: string
     <div ref={scroller} tabIndex={0} aria-label={name} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto outline-none scrollbar-subtle focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
       {!doc ? <div className="self-center flex max-w-xl flex-col gap-3 p-4"><Skeleton className="aspect-[1/1.3] w-full rounded-control" /></div> : null}
       <div ref={pagesRef} className={cn("flex flex-col gap-3 p-4", ZOOMS[zoom]! <= 1 ? "items-center" : "items-start")} />
-      {doc && total > maxPages ? <p className="px-4 pb-4 text-center text-xs text-foreground-tertiary">{t("Showing {shown} of {total} pages. Download the file to see the rest.", { shown: maxPages, total })}</p> : null}
+      {doc && total > maxPages ? <p className="m-0 px-4 pb-4 text-center text-xs text-foreground-tertiary">{t("Showing {shown} of {total} pages. Download the file to see the rest.", { shown: maxPages, total })}</p> : null}
     </div>
   </div>;
 }

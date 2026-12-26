@@ -25,7 +25,7 @@ The Kit priority glyph family: increasing bars, an urgent alert, and no priority
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `level` (required) | `"none" \| "low" \| "medium" \| "high" \| "urgent"` |  | Priority level shown by priority icon; set it from the item priority. |
+| `level` (required) | `"none" \| "low" \| "medium" \| "high" \| "urgent"` |  | Priority to show. |
 
 See [Option](https://kit.revido.co/components/option.md) for the complete composition.
 
@@ -85,7 +85,7 @@ Usage fragment · Supply the application values shown below.
         "high",
         "urgent"
       ],
-      "description": "Priority level shown by priority icon; set it from the item priority."
+      "description": "Priority to show."
     }
   },
   "additionalProperties": false,

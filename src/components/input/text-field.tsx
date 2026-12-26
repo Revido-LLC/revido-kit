@@ -14,6 +14,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlInputVariants, controlMultilineVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { inputHints, type AutoCapitalizeProps } from "../../lib/input-hints";
 import { useClipboard } from "../../lib/use-clipboard";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
@@ -22,7 +23,7 @@ import { Icon } from "../icon/icon";
 import { Label } from "../label/label";
 import { singleLineStyles } from "./input";
 
-export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
+export interface TextFieldProps extends Omit<AriaTextFieldProps, "children">, AutoCapitalizeProps {
   /** Visible label. Without one, pass `aria-label`. */
   label?: ReactNode;
   /** Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). */
@@ -31,7 +32,7 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   description?: ReactNode;
   /** Shown when the field is invalid; defaults to the browser/validator message. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
-  /** Hint shown before a value is entered; use it to suggest the expected text field input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
   /** Render a multi-line TextArea instead of an input. */
   multiline?: boolean;
@@ -41,7 +42,7 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   size?: ControlSize;
   /** Visual treatment for the text field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Multiline stays `control`. */
   shape?: ControlShape;
   /** Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only. */
   startAdornment?: ReactNode;
@@ -116,6 +117,7 @@ export function TextField({
     <AriaTextField
       data-slot="text-field"
       className={cn("flex flex-col gap-1.5", className)}
+      {...inputHints(props.type)}
       {...props}
       onChange={(nextValue) => {
         if (props.value === undefined) setUncontrolledValue(nextValue);

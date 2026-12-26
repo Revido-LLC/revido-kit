@@ -5,15 +5,15 @@ import { recordKey } from "./types";
 import { RecordPeek } from "./record-peek";
 
 export interface RecordProviderProps {
-  /** Content rendered inside the record provider; provide it when composing its body or slots. */
+  /** The part of the app that shows records. */
   children: ReactNode;
-  /** Asynchronous batch loader for record summaries; provide it when record provider renders referenced records. */
+  /** Loads the summaries of the records on screen, in one batch. */
   loadSummaries: (refs: RecordRef[]) => Promise<RecordResult[]>;
-  /** Asynchronous loader for a record detail; provide it when record provider opens a record preview. */
+  /** Loads the detail of a record when its preview opens. */
   loadDetail: (ref: RecordRef) => Promise<RecordDetailResult>;
-  /** Handle open Page from the record provider; provide it when the application needs to respond to that interaction. */
+  /** Called for "Open page"; without it the record's `href` opens. */
   onOpenPage?: (summary: RecordSummary) => void;
-  /** Handle ask Rev from the record provider; provide it when the application needs to respond to that interaction. */
+  /** Shows "Ask Rev about this" and is called when it is chosen. */
   onAskRev?: (summary: RecordSummary) => void;
   /** Whether the current reader can use Rev; controls the panel action. */
   canAskRev?: boolean;

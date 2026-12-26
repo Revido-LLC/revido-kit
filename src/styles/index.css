@@ -6,7 +6,7 @@
  *
  * Pulls in the animation utilities and React Aria state variants the Kit's
  * classes use, every token (light + .dark), the Tailwind theme mapping, the
- * base typography layer, the Kit utilities (scrollbar-subtle, scroll-fade-x),
+ * base typography layer, the Kit utilities (scrollbar-subtle, scroll-fade-x, -y),
  * and tells Tailwind to scan the Kit's own files
  * (paths resolve relative to this file: src/ in the monorepo, dist/ when
  * installed). Non-Next apps also import `@revido/kit/css/fonts.css`.

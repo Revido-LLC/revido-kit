@@ -11,21 +11,21 @@ import { Popover } from "../popover/popover";
 import { PropertyControlContext, PropertyRailContext } from "./property-field";
 
 export interface PropertyLinkProps {
-  /** Accessible name for the property link; provide it when the control needs a clear label. */
+  /** Accessible name of the field and its edit button. */
   label: string;
   /** A URL or a short reference such as a branch name. */
   value: string;
-  /** Receive changes from the property link; use it to update controlled application state. */
+  /** Called with the text as the person types. */
   onChange: (value: string) => void;
   /** Existing auto-save consumers can commit on editor blur. */
   onBlur?: () => void;
-  /** Hint shown before a value is entered; use it to suggest the expected property link input. */
+  /** Hint shown while the field is empty. */
   placeholder?: string;
-  /** Text for the empty control in the property link; customize it for the surrounding action. */
+  /** Button text without a link. @default "Add link" */
   emptyLabel?: string;
-  /** Disable interaction with the property link; use it when the action is unavailable. */
+  /** Turns the field off. */
   isDisabled?: boolean;
-  /** Controls whether the property link required is shown or enabled; set it when that state applies. */
+  /** Marks the field as required. */
   isRequired?: boolean;
   /** Control size for the property link; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;

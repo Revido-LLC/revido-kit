@@ -1,13 +1,13 @@
 "use client";
 
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useIsPresent, useReducedMotion } from "motion/react";
 import {
   useEffect,
   useRef,
   useState,
+  type ComponentProps,
   type CSSProperties,
   type HTMLAttributes,
-  type PointerEvent as ReactPointerEvent,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -26,6 +26,7 @@ import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../li
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
+import { useSheetDrag } from "./use-sheet-drag";
 import {
   DialogBody,
   DialogClose,
@@ -41,16 +42,28 @@ import {
 const MotionModalOverlay = m.create(ModalOverlay);
 const MotionModal = m.create(Modal);
 
+/**
+ * Tells React Aria that the sheet is closing while it still slides out. Left "open" until it is gone, it would keep the
+ * page behind it inert and swallow the next clicks.
+ */
+function PresentOverlay(props: ComponentProps<typeof MotionModalOverlay>) {
+  const isPresent = useIsPresent();
+  return <MotionModalOverlay isOpen={isPresent} isExiting={!isPresent} {...props} />;
+}
+
 // Side sheets float: inset from the viewport edges (--drawer-inset) with dialog corners, border and shadow, at every
 // width. `overflow-clip` keeps the rounded corners clean without making the panel a scroll container.
+const FLOATING = "top-[max(var(--drawer-inset),var(--safe-top))] bottom-[calc(var(--keyboard)+max(var(--drawer-inset),var(--safe-bottom)))]";
 const SIDES = {
-  right:
+  right: cn(FLOATING,
   // direction-exception: sheet side names describe physical screen edges
-  "inset-y-(--drawer-inset) right-(--drawer-inset) overflow-clip rounded-dialog border",
-  left:
+  "right-[max(var(--drawer-inset),var(--safe-right))] overflow-clip rounded-dialog border"),
+  left: cn(FLOATING,
   // direction-exception: sheet side names describe physical screen edges
-  "inset-y-(--drawer-inset) left-(--drawer-inset) overflow-clip rounded-dialog border",
-  bottom: "inset-x-0 bottom-0 w-full rounded-t-dialog border-t",
+  "left-[max(var(--drawer-inset),var(--safe-left))] overflow-clip rounded-dialog border"),
+  bottom:
+  // position-exception: the fill below the edge shows when the sheet is pulled up past its place
+  "inset-x-0 bottom-(--keyboard) w-full px-[max(var(--safe-left),var(--safe-right))] pb-(--safe-bottom) rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-(--size-step-10) after:bg-inherit",
 } as const;
 
 const WIDTHS = {
@@ -72,7 +85,7 @@ export type SheetSide = keyof typeof SIDES;
 export type SheetSize = keyof typeof WIDTHS;
 
 export interface SheetProps {
-  /** Content rendered inside the sheet; provide it when composing its body or slots. */
+  /** The sheet's parts: header, body and footer. */
   children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
   /** Edge it slides in from. Default `right`. */
   side?: SheetSide;
@@ -91,17 +104,17 @@ export interface SheetProps {
   isKeyboardDismissDisabled?: boolean;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the sheet; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Element to focus when the surface opens instead of the first tabbable element. */
   initialFocusRef?: RefObject<HTMLElement | null>;
   /** Element to restore focus to when the surface closes (e.g., if the trigger unmounted). */
   finalFocusRef?: RefObject<HTMLElement | null>;
-  /** Maximum height of a bottom sheet. Defaults to `95vh`. */
+  /** Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off. */
   maxHeight?: CSSProperties["maxHeight"];
-  /** Called after a downward grabber swipe. Return `false` to keep the sheet open. */
+  /** Called when a bottom sheet is dragged or flicked down by its grabber. Return `false` to keep it open; it then slides back. */
   onRequestClose?: () => boolean | void;
   /** Accessible name when the sheet has no `SheetTitle`. */
   "aria-label"?: string;
@@ -132,7 +145,7 @@ export function Sheet({
   onOpenChange,
   initialFocusRef,
   finalFocusRef,
-  maxHeight = "95vh",
+  maxHeight = "95dvh",
   onRequestClose,
   className,
   "aria-label": ariaLabel,
@@ -141,22 +154,20 @@ export function Sheet({
   const reduceMotion = useReducedMotion();
   const { describedBy, value } = useDescriptionWiring();
   const [portalHost, setPortalHost] = useState<Element | null>(null);
-  const transition = reduceMotion ? { duration: 0 } : springs.panel;
-  const fade = reduceMotion ? { duration: 0 } : { duration: 0.18 };
+  const { draggedOut, grabberProps } = useSheetDrag({ isOpen: state.isOpen, reduceMotion: Boolean(reduceMotion), onRequestClose, close: state.close });
+  const instant = reduceMotion || draggedOut;
+  const transition = instant ? { duration: 0 } : springs.panel;
+  const fade = instant ? { duration: 0 } : { duration: 0.18 };
   // `pointer-events-auto` keeps the panel hittable when a nested Radix modal
   // popover sets `body { pointer-events: none }` — otherwise chrome clicks fall
   // through and React Aria dismisses the whole sheet.
   const panelClass = cn(
-    `pointer-events-auto fixed flex flex-col border-border ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
+    `screen-insets pointer-events-auto fixed flex flex-col border-border ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
     SIDES[side],
     side !== "bottom" && WIDTHS[size],
     className,
   );
-  const panelStyle = side === "bottom" ? { maxHeight } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
-  const requestSwipeClose = () => {
-    if (onRequestClose?.() !== false) state.close();
-  };
-
+  const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top)))` } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
   const content = (
     <DialogDescriptionProvider value={value}>
       <AriaDialog
@@ -170,8 +181,8 @@ export function Sheet({
         className="flex min-h-0 flex-1 flex-col justify-between outline-none"
       >
         {(opts) => <>
-          <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} />
-          {side === "bottom" ? <SheetGrabber onSwipeDown={requestSwipeClose} /> : null}
+          <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} panel={portalHost} />
+          {side === "bottom" ? <SheetGrabber {...grabberProps} /> : null}
           {typeof children === "function" ? children(opts) : children}
         </>}
       </AriaDialog>
@@ -184,6 +195,7 @@ export function Sheet({
         state={state}
         isDismissable={isDismissable ?? false}
         isKeyboardDismissDisabled={isKeyboardDismissDisabled}
+        finalFocusRef={finalFocusRef}
       >
         {(ref) => (
           <AnimatePresence>
@@ -211,9 +223,8 @@ export function Sheet({
   return (
     <AnimatePresence>
       {state.isOpen ? (
-        <MotionModalOverlay
+        <PresentOverlay
           key="sheet"
-          isOpen
           onOpenChange={state.setOpen}
           isDismissable={isDismissable ?? true}
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
@@ -221,7 +232,7 @@ export function Sheet({
           data-slot="sheet-overlay"
           // The fade runs on a custom property, never on inline `opacity`: React Aria saves and restores that one while
           // the overlay enters, and on touch it can put Motion's first value (0) back after the fade has finished.
-          className="pointer-events-auto fixed inset-0 z-modal bg-overlay opacity-(--sheet-overlay-opacity)"
+          className="pointer-events-auto fixed inset-0 z-modal bg-overlay opacity-(--sheet-overlay-opacity) exiting:pointer-events-none"
           // motion-exception: mounts after interaction
           initial={{ "--sheet-overlay-opacity": 0 }}
           animate={{ "--sheet-overlay-opacity": 1 }}
@@ -231,7 +242,7 @@ export function Sheet({
           <MotionModal
             ref={setPortalHost}
             data-slot="sheet-panel"
-            className={cn("z-modal", panelClass)}
+            className={cn("z-modal exiting:pointer-events-none", panelClass)}
             style={panelStyle}
             initial={OFFSCREEN[side]}
             animate={{ x: 0, y: 0 }}
@@ -240,34 +251,21 @@ export function Sheet({
           >
             <ModalPortalProvider panel={portalHost}>{content}</ModalPortalProvider>
           </MotionModal>
-        </MotionModalOverlay>
+        </PresentOverlay>
       ) : null}
     </AnimatePresence>
   );
 }
 
-function SheetGrabber({ onSwipeDown }: { onSwipeDown: () => void }) {
-  const start = useRef<{ pointerId: number; x: number; y: number } | null>(null);
-  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    start.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-  };
-  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const origin = start.current;
-    start.current = null;
-    if (!origin || origin.pointerId !== event.pointerId) return;
-    const dx = event.clientX - origin.x;
-    const dy = event.clientY - origin.y;
-    if (dy >= 72 && dy > Math.abs(dx) * 1.5) onSwipeDown();
-  };
+function SheetGrabber(props: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       data-slot="sheet-grabber"
       aria-hidden="true"
-      className="group/sheet-grabber flex h-(--size-step-7) shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
-      onPointerCancel={() => { start.current = null; }}
+      className={
+      // position-exception: the area above the panel belongs to the grabber too, so a thumb has 44px
+      "group/sheet-grabber relative flex h-(--size-step-7) shrink-0 cursor-grab touch-none items-center justify-center before:absolute before:inset-x-0 before:-top-4 before:bottom-0 active:cursor-grabbing"}
+      {...props}
     >
       <span className="h-(--size-step-1) w-(--size-step-9) rounded-full bg-foreground-tertiary transition-colors duration-(--duration-fast) ease-standard hover:bg-border-strong active:bg-foreground-tertiary group-hover/sheet-grabber:bg-border-strong group-active/sheet-grabber:bg-foreground-tertiary motion-reduce:transition-none" />
     </div>
@@ -276,17 +274,20 @@ function SheetGrabber({ onSwipeDown }: { onSwipeDown: () => void }) {
 
 /**
  * Non-modal shell: uses the active portal host, exposes the state to `SheetClose`,
- * closes on Escape from inside, and (opt-in) on a pointer-down outside.
+ * closes on Escape from inside, and (opt-in) on a pointer-down outside. Focus that
+ * was inside goes back to where it was before the sheet opened.
  */
 function NonModalSheet({
   state,
   isDismissable,
   isKeyboardDismissDisabled,
+  finalFocusRef,
   children,
 }: {
   state: OverlayState;
   isDismissable: boolean;
   isKeyboardDismissDisabled: boolean;
+  finalFocusRef?: RefObject<HTMLElement | null>;
   children: (ref: RefObject<HTMLDivElement | null>) => ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -294,7 +295,29 @@ function NonModalSheet({
   const { isOpen, close } = state;
   const { getContainer } = useUNSAFE_PortalContext();
 
+  // Read while rendering: a field with `autoFocus` has already taken focus when effects run.
+  const [opened, setOpened] = useState<{ isOpen: boolean; opener: Element | null; isBack: boolean }>({ isOpen: false, opener: null, isBack: false });
+  if (opened.isOpen !== isOpen) {
+    setOpened({
+      isOpen,
+      opener: isOpen && typeof document !== "undefined" ? document.activeElement : opened.opener,
+      // Opened again while it still slides out: the dialog does not mount again, so it does not take focus by itself.
+      isBack: isOpen && ref.current !== null,
+    });
+  }
+
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (opened.isBack && !ref.current?.contains(document.activeElement)) ref.current?.querySelector<HTMLElement>('[role="dialog"]')?.focus();
+    return () => {
+      const active = document.activeElement;
+      const isFocusLost = !active || active === document.body || ref.current?.contains(active);
+      const target = finalFocusRef?.current ?? opened.opener;
+      if (isFocusLost && target instanceof HTMLElement && target.isConnected) target.focus();
+    };
+  }, [isOpen, opened.opener, opened.isBack, finalFocusRef]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -335,7 +358,7 @@ export const SheetDescription = DialogDescription;
 export const SheetBody = DialogBody;
 /** Action row pinned to the bottom. Same as `DialogFooter`, with a top border. */
 export function SheetFooter({ className, role, "aria-label": ariaLabel, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <DialogFooter data-slot="sheet-footer" role={role ?? (ariaLabel ? "region" : undefined)} aria-label={ariaLabel} className={cn("shrink-0 border-t border-border-subtle pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]", className)} {...props} />;
+  return <DialogFooter data-slot="sheet-footer" role={role ?? (ariaLabel ? "region" : undefined)} aria-label={ariaLabel} className={cn("shrink-0 border-t border-border-subtle pt-3 pb-3", className)} {...props} />;
 }
 /** Closes the sheet. Same as `DialogClose`. */
 export const SheetClose = DialogClose;

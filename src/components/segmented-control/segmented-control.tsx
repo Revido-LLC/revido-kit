@@ -15,19 +15,19 @@ export interface SegmentedControlOption<T extends string> extends Omit<Option, "
 }
 
 export interface SegmentedControlProps<T extends string> {
-  /** Controlled value displayed by the segmented control; provide it when the application owns the current value. */
+  /** Value of the selected option. */
   value: T;
-  /** Receive changes from the segmented control; use it to update controlled application state. */
+  /** Called with the value of the option the person picks. */
   onChange: (value: T) => void;
-  /** Options rendered by the segmented control; provide them when configuring its content. */
+  /** The choices, in order. */
   options: ReadonlyArray<SegmentedControlOption<T>>;
-  /** Accessible name for the segmented control; provide it when the control needs a clear label. */
+  /** Accessible name of the group. */
   "aria-label": string;
   /** Control size for the segmented control; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: "sm" | "md" | "lg";
   /** Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment. */
   emphasis?: "neutral" | "primary";
-  /** Show only option icons in segmented control; use it when an accessible label is still provided. */
+  /** Shows only the icons; each label becomes the accessible name and a tooltip. */
   iconOnly?: boolean;
   /**
    * Hide the labels visually below this breakpoint (icons stay; the label stays

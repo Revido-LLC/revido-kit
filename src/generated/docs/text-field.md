@@ -30,6 +30,7 @@ owns the label and error rendering.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `autoCapitalize` | `"off" \| "none" \| "on" \| "sentences" \| "words" \| "characters"` |  | Which letters a phone's keyboard makes capitals by itself. |
 | `copyable` | `boolean` | `false` | Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? ""}${value}${suffix ?? ""}` from the live input; disabled when empty or disabled. |
 | `description` | `ReactNode` |  | Helper text under the field (linked via aria-describedby). |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only. |
@@ -38,9 +39,9 @@ owns the label and error rendering.
 | `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
 | `labelAction` | `ReactNode` |  | Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). |
 | `multiline` | `boolean` | `false` | Render a multi-line TextArea instead of an input. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected text field input. |
+| `placeholder` | `string` |  | Hint shown while the field is empty. |
 | `prefix` | `string` |  | Flush leading segment separated by a divider inside the field frame, such as `"https://"`. Single-line only; JSON-composable. |
-| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar. |
+| `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Multiline stays `control`. |
 | `size` | `ControlSize` | `"md"` | Control size for the text field; choose a compact size in dense layouts or a larger size for touch targets. |
 | `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as a currency symbol (`€`) or an icon. Single-line only. |
 | `suffix` | `string` |  | Flush trailing segment separated by a divider inside the field frame, such as `".revido.co"`. Single-line only; JSON-composable. |
@@ -48,7 +49,7 @@ owns the label and error rendering.
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoCorrect` | `string` |  | An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete). |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
-| `className` | `ClassNameOrFunction<TextFieldRenderProps>` | `'react-aria-TextField'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `ClassNameOrFunction<TextFieldRenderProps>` | `'react-aria-TextField'` | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultValue` | `string` |  | The default value (uncontrolled). |
 | `enterKeyHint` | `"enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send"` |  | An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint). |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
@@ -146,14 +147,14 @@ Usage fragment · Supply the application values shown below.
           "x-kit": "node"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Shown when the field is invalid; defaults to the browser/validator message."
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected text field input."
+      "description": "Hint shown while the field is empty."
     },
     "multiline": {
       "type": "boolean",
@@ -189,9 +190,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` (single-line only; multiline stays `control`) matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Multiline stays `control`.",
       "default": "control"
     },
     "startAdornment": {
@@ -214,6 +216,18 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Appends a localized copy button inside the end edge of a single-line field. Copies `${prefix ?? \"\"}${value}${suffix ?? \"\"}` from the live input; disabled when empty or disabled.",
       "default": false
+    },
+    "autoCapitalize": {
+      "type": "string",
+      "enum": [
+        "off",
+        "none",
+        "on",
+        "sentences",
+        "words",
+        "characters"
+      ],
+      "description": "Which letters a phone's keyboard makes capitals by itself."
     },
     "id": {
       "type": "string"
@@ -249,20 +263,15 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
       "default": "react-aria-TextField"
     }
   },
   "additionalProperties": false,
-  "x-kit-aria": true,
-  "definitions": {
-    "shared1": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-    }
-  }
+  "x-kit-aria": true
 }
 ```
 
@@ -276,6 +285,6 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `className` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `errorMessage` — Function or render prop; needs app code.
+- `className` — Function or render prop; needs app code.

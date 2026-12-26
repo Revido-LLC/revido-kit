@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { contrastRatio, resolver } from "../../tokens/contrast";
+import { themeVariables } from "../../tokens/render";
 import { createTheme, revidoTheme } from "../../tokens/theme";
 import { segmentStyles } from "./segment-styles";
 
@@ -19,6 +20,12 @@ describe("segment surfaces", () => {
     expect(segment).toContain("duration-(--duration-fast)");
     expect(segment).toContain("ease-standard");
     expect(segment).toContain("motion-reduce:transition-none");
+  });
+
+  it("draws the edge of the track in dark mode only", () => {
+    expect(segmentStyles.track).toContain("shadow-track");
+    expect(themeVariables(revidoTheme, "light")["--shadow-track"]).toBe("0 0 #0000");
+    expect(themeVariables(revidoTheme, "dark")["--shadow-track"]).toMatch(/^inset 0 0 0 1px /);
   });
 
   it("paints the selected pill on a different surface from its track, in every theme and mode", () => {

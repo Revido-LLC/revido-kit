@@ -19,7 +19,7 @@
 | Row states | `background-hover`, `background-active`, `background-selected` | Menu items, option items, list and table rows |
 | Backdrop | `overlay`, `overlay-heavy` | Modal backdrops |
 
-Choose a tier through `src/lib/surface-styles.ts`; do not choose a neighboring fill in each component. Controls use `radius-control`, cards `radius-card`, overlays `radius-dialog`, and pills `radius-pill`. Interactive controls use `focus-visible:ring-2 focus-visible:ring-ring` and disabled opacity 50%. The hover fill for interactive rows is `background-hover`.
+Choose a tier through `src/lib/surface-styles.ts`; do not choose a neighboring fill in each component. Controls use `radius-control`, cards `radius-card`, overlays `radius-dialog`, buttons, segmented tabs and button toolbars `radius-button`, and badges, tags and chips `radius-badge`. A theme can change each one. `radius-pill` is only for parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. Interactive controls use `focus-visible:ring-2 focus-visible:ring-ring` and disabled opacity 50%. The hover fill for interactive rows is `background-hover`.
 
 ## Motion
 
@@ -27,7 +27,7 @@ Server-rendered content must be visible without JavaScript. For an entrance, use
 
 ## Tables and compact labels
 
-DataTable, DataGrid and plain Table share `tableStyle`: 11px medium header and footer labels; only header bands use `background-sunken`, while body and footer rows use `background`; hover, press and selection use the shared row state tokens. `striped` still marks alternating rows for compatibility but no longer tints them. Badge and CountChip share `labelSize` (`sm` 20px, `md` 24px). Avatar has a separate 16–40px identity scale because it represents an image, not a text label.
+DataTable, DataGrid and plain Table share `tableStyle`: 11px medium header and footer labels; only header bands use `background-sunken`, while body and footer rows use `background`; hover, press and selection use the shared row state tokens. `striped` still marks alternating rows for compatibility but no longer tints them. Every chip takes its look from `src/lib/chip-styles.ts`: labels (Badge, CountChip) share `labelSize` (`sm` 20px, `md` 24px, 12px text), things (Chip, TagField, MultiComboBox, files) share one ring, and controls (FilterBar, choices) share one selected fill. Avatar has a separate 16–40px identity scale because it represents an image, not a text label.
 
 The source and slot guards live in `src/consistency-guard.test.ts`.
 

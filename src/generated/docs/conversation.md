@@ -41,8 +41,8 @@ arrives at the end; use ConversationEmpty before the first message exists.
 | `outline` | `readonly ConversationOutlineItem[]` |  | Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two. |
 | `scrollClassName` | `string` |  | Extra classes for the scrolling log element, for example padding or a background. |
 | `stickToBottom` | `boolean` | `true` | Keep the newest content in view while the reader is at the bottom. Never moves a reader who has scrolled up. |
-| `width` | `"readable" \| "full"` | `"readable"` | `readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels). |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `width` | `"readable" \| "wide" \| "full"` | `"readable"` | `readable` centres a 36rem column; `wide` a 784px one, for customer threads and email; `full` uses the whole width (side panels). |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -120,7 +120,7 @@ Usage fragment · Supply the application values shown below.
 - `--conversation-width` — Readable conversation column, shared by messages and composer. (36rem)
 - `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-pill` — Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. (9999px)
 - `--border-graphic` — Lines that carry meaning on their own, with no text beside them (outline ticks, markers): 3:1 on the page and canvas surfaces (WCAG 1.4.11). Decorative hairlines use border. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -161,9 +161,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "readable",
+        "wide",
         "full"
       ],
-      "description": "`readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels).",
+      "description": "`readable` centres a 36rem column; `wide` a 784px one, for customer threads and email; `full` uses the whole width (side panels).",
       "default": "readable"
     },
     "density": {
@@ -221,7 +222,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -260,8 +261,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
 - `logRef` — React refs point to mounted objects; wire them in the app.
 - `onLogScroll.payload` — UIEvent<HTMLDivElement, UIEvent> contains browser objects; bind the event in the app.
-- `onLogScroll` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onLogScroll` — Event handler; use component events/actions with an app binding.

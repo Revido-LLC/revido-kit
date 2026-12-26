@@ -35,27 +35,27 @@ label/empty-state props still take precedence. The complete catalog is in
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `createLabel` | `string` |  | Text for the create control in the multi combo box; customize it for the surrounding action. |
-| `defaultSelectedKeys` | `string[]` | `[]` | Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `createLabel` | `string` | `"Create"` | Text of the create action, before what was typed. |
+| `defaultSelectedKeys` | `string[]` | `[]` | Ids selected at first, when uncontrolled. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
-| `emptyState` | `string` |  | Content shown by multi combo box when there are no results; provide it to explain the next step. |
+| `emptyState` | `string` | `"No results"` | Text without results. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
-| `inputValue` | `string` |  | Controlled input Value for the multi combo box; provide it when the application owns this state. |
-| `isLoading` | `boolean` | `false` | Show the multi combo box loading state; set it while data is being fetched. |
+| `inputValue` | `string` |  | Search text, when the app controls it. |
+| `isLoading` | `boolean` | `false` | Shows the loading state. |
 | `items` | `MultiComboBoxOption[]` | `[]` | Include selected options here to preserve their labels across remote searches. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `loadError` | `string` |  | External async error; pair with onRetry when the application owns fetching. |
 | `loadOptions` | `((query: string, signal: AbortSignal) => Promise<MultiComboBoxOption[]>)` |  | Server search. Stale requests are aborted and ignored, including after unmount. |
 | `onCreate` | `((query: string) => void)` |  | Footer action. The application creates the record and updates the selection. |
-| `onInputChange` | `((query: string) => void)` |  | Receive input changes from the multi combo box; use it to synchronize controlled state. |
-| `onRetry` | `(() => void)` |  | Handle retry from the multi combo box; provide it when the application needs to respond to that interaction. |
-| `onSelectionChange` | `((keys: string[]) => void)` |  | Receive selection changes from the multi combo box; use it to synchronize controlled state. |
-| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected multi combo box input. |
-| `selectedKeys` | `string[]` |  | Controlled selected Keys for the multi combo box; provide it when the application owns this state. |
-| `shape` | `ControlShape` | `"control"` | Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar. |
-| `size` | `ControlSize` | `"md"` | Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. |
-| `variant` | `ControlVariant` | `"default"` | Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. |
+| `onInputChange` | `((query: string) => void)` |  | Called with the search text as the person types. |
+| `onRetry` | `(() => void)` |  | Called when the person tries again after `loadError`. |
+| `onSelectionChange` | `((keys: string[]) => void)` |  | Called with the ids of all selected options. |
+| `placeholder` | `string` |  | Hint shown while the field is empty. |
+| `selectedKeys` | `string[]` |  | Ids of the selected options, when the app controls them. |
+| `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame. |
+| `size` | `ControlSize` | `"md"` | Control height; `sm` for dense layouts. |
+| `variant` | `ControlVariant` | `"default"` | Look of the field frame. |
 | `allowsEmptyCollection` | `boolean` |  | Whether the combo box allows the menu to be open when the collection is empty. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
@@ -107,7 +107,7 @@ Usage fragment · Supply the application values shown below.
 - `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-badge` — Badges, tags and chips. A full pill unless the theme sets radius.badge. (9999px)
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 
 ## Related
@@ -144,14 +144,14 @@ Usage fragment · Supply the application values shown below.
           "type": "string"
         },
         {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          "x-kit-unsupported": "Function or render prop; needs app code."
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "items": {
       "type": "array",
@@ -171,6 +171,10 @@ Usage fragment · Supply the application values shown below.
               "category-2",
               "category-3",
               "category-4",
+              "category-5",
+              "category-6",
+              "category-7",
+              "category-8",
               "danger",
               "info",
               "neutral",
@@ -209,27 +213,27 @@ Usage fragment · Supply the application values shown below.
       "items": {
         "type": "string"
       },
-      "description": "Controlled selected Keys for the multi combo box; provide it when the application owns this state."
+      "description": "Ids of the selected options, when the app controls them."
     },
     "defaultSelectedKeys": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes.",
+      "description": "Ids selected at first, when uncontrolled.",
       "default": []
     },
     "inputValue": {
       "type": "string",
-      "description": "Controlled input Value for the multi combo box; provide it when the application owns this state."
+      "description": "Search text, when the app controls it."
     },
     "loadOptions": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Server search. Stale requests are aborted and ignored, including after unmount."
     },
     "isLoading": {
       "type": "boolean",
-      "description": "Show the multi combo box loading state; set it while data is being fetched.",
+      "description": "Shows the loading state.",
       "default": false
     },
     "loadError": {
@@ -238,11 +242,12 @@ Usage fragment · Supply the application values shown below.
     },
     "createLabel": {
       "type": "string",
-      "description": "Text for the create control in the multi combo box; customize it for the surrounding action."
+      "description": "Text of the create action, before what was typed.",
+      "default": "Create"
     },
     "placeholder": {
       "type": "string",
-      "description": "Hint shown before a value is entered; use it to suggest the expected multi combo box input."
+      "description": "Hint shown while the field is empty."
     },
     "size": {
       "type": "string",
@@ -252,7 +257,7 @@ Usage fragment · Supply the application values shown below.
         "lg",
         "compact"
       ],
-      "description": "Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets.",
+      "description": "Control height; `sm` for dense layouts.",
       "default": "md"
     },
     "variant": {
@@ -262,21 +267,23 @@ Usage fragment · Supply the application values shown below.
         "subtle",
         "ghost"
       ],
-      "description": "Visual treatment for the multi combo box; choose the variant that matches its context and emphasis.",
+      "description": "Look of the field frame.",
       "default": "default"
     },
     "shape": {
       "type": "string",
       "enum": [
         "control",
+        "button",
         "pill"
       ],
-      "description": "Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` suits a single row (a wrapped selection gets a very round frame); it matches SegmentedControl, FilterButton and Button in a toolbar.",
+      "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Keep the last two to a single row: a wrapped selection gets a very round frame.",
       "default": "control"
     },
     "emptyState": {
       "type": "string",
-      "description": "Content shown by multi combo box when there are no results; provide it to explain the next step."
+      "description": "Text without results.",
+      "default": "No results"
     },
     "id": {
       "type": "string"
@@ -394,12 +401,12 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onInputChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `loadOptions` — Function/render prop requires application code; it is not a literal or binding.
-- `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onCreate` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `errorMessage` — Function or render prop; needs app code.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onSelectionChange` — Event handler; use component events/actions with an app binding.
+- `onInputChange` — Event handler; use component events/actions with an app binding.
+- `loadOptions` — Function or render prop; needs app code.
+- `onRetry` — Event handler; use component events/actions with an app binding.
+- `onCreate` — Event handler; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

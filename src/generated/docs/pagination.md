@@ -38,8 +38,8 @@ Buttons and the size Select support Tab, Enter / Space and arrow keys.
 | `compact` | `boolean` | `false` | Always use ‹ page / count ›; otherwise compact at narrow container widths. |
 | `defaultPage` | `number` | `1` | Initial page when uncontrolled. |
 | `itemLabel` | `string` | `"rows"` | Plural noun used in the range summary. |
-| `onClearSelection` | `(() => void)` |  | Handle clear Selection from the pagination; provide it when the application needs to respond to that interaction. |
-| `onPageChange` | `((page: number) => void)` |  | Handle page Change from the pagination; provide it when the application needs to respond to that interaction. |
+| `onClearSelection` | `(() => void)` |  | Shows "Clear" beside the selection count; called when it is pressed. |
+| `onPageChange` | `((page: number) => void)` |  | Called with the new page number. |
 | `onPageSizeChange` | `((pageSize: number) => void)` |  | Called before onPageChange(1) when the size changes. |
 | `onPaginationChange` | `((pagination: { page: number; pageSize: number; }) => void)` |  | Atomic page/size update for URL state. Use instead of separate callbacks. |
 | `page` | `number` |  | Current page, starting at one (controlled). |
@@ -47,7 +47,7 @@ Buttons and the size Select support Tab, Enter / Space and arrow keys.
 | `pageSizeOptions` | `number[]` |  | Shows a Kit Select when supplied. |
 | `selectedCount` | `number` | `0` | Replaces the range with the selection count when greater than zero. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -111,7 +111,7 @@ Usage fragment · Supply the application values shown below.
 
 - `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button. (9999px)
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
 
 ## Related
@@ -178,7 +178,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -244,9 +244,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onPageChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onPageSizeChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onPaginationChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onClearSelection` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onPageChange` — Event handler; use component events/actions with an app binding.
+- `onPageSizeChange` — Event handler; use component events/actions with an app binding.
+- `onPaginationChange` — Event handler; use component events/actions with an app binding.
+- `onClearSelection` — Event handler; use component events/actions with an app binding.

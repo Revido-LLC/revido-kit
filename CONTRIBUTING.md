@@ -31,7 +31,8 @@ map package, and no type it publishes may need Google's types. Its examples run 
   Use React Aria hooks (`react-aria`) when you need a native element (see Button).
 - **Style with Kit tokens only**: `bg-background-raised`, `text-foreground-tertiary`,
   `border-input`, `rounded-control` (6px), `rounded-card` (8px), `rounded-dialog`
-  (10px), `rounded-pill`, `shadow-popover`, `h-control` (32), `h-control-compact` (28),
+  (10px), `rounded-button` and `rounded-badge` (pills unless the theme changes them),
+  `rounded-pill` (parts that are round in every theme), `shadow-popover`, `h-control` (32), `h-control-compact` (28),
   `text-body` (13), `text-xs`, `text-2xs` (11 = floor). No palette colours, no hex,
   no arbitrary px values, no `dark:` variants (tokens already switch per mode).
 - **Space with gaps, then container padding.** Use `flex` or `grid` with `gap-*`
@@ -81,8 +82,10 @@ map package, and no type it publishes may need Google's types. Its examples run 
   and `scroll-ps`/`scroll-pe`. Use `insetInlineStart`/`insetInlineEnd` in
   inline styles. Physical left/right is reserved for real viewport or chart
   coordinates, with an adjacent `// direction-exception: <reason>` comment.
-- **Motion**: menus/popovers use `popoverMotion` from `src/lib/overlay.ts` (CSS from
-  tw-animate-css, switched off for reduced motion) with `duration-(--duration-base)`.
+- **Motion**: menus/popovers use `popoverMotion` from `src/lib/overlay.ts` (CSS
+  transitions, never keyframes, so a layer closed while it opens turns around; switched off for
+  reduced motion) with `duration-(--duration-base)`. Panels that fold use `collapsiblePanel` from
+  `src/lib/collapsible-panel.ts`.
   Sheets, dialogs and the peek panel may use `motion/react` with `springs` from
   `src/motion.ts` (always respect reduced motion).
 - `className` merges last via `cn()` from `src/lib/cn.ts`. Accept `ref` as a prop

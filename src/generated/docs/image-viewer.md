@@ -35,7 +35,7 @@ single file of any type use FilePreview; for a thumbnail row use Attachment.
 |---|---|---|---|
 | `items` (required) | `ImageViewerItem[]` |  | Images shown in the lightbox, in order. |
 | `children` | `ReactNode` |  | Content around the lightbox, usually {@link ImageViewerTrigger} buttons. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `defaultIndex` | `number` | `0` | Initial image while uncontrolled. |
 | `defaultOpen` | `boolean` |  | Initial open state while uncontrolled. |
 | `index` | `number` |  | Controlled current image. Omit with `defaultIndex` to let the viewer keep it. |
@@ -168,7 +168,7 @@ const [index, setIndex] = useState(0);
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -203,5 +203,5 @@ const [index, setIndex] = useState(0);
 
 ## Unsupported props
 
-- `onIndexChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onIndexChange` — Event handler; use component events/actions with an app binding.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.

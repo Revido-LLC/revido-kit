@@ -11,7 +11,7 @@ The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
 Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
 put a `CommandInput` (it autofocuses) and a `CommandList` inside. Items
 close the palette when selected (`closeOnSelect`); search resets each time
-it opens.
+it opens. It opens and closes without animation.
 
 ## When to use
 
@@ -33,13 +33,13 @@ it opens.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | `ReactNode` |  | Content rendered inside the command dialog; provide it when composing its body or slots. |
-| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes. |
-| `isOpen` | `boolean` |  | Controlled open for the command dialog; provide it when the application owns this state. |
+| `children` | `ReactNode` |  | The `Command` content: input, list and groups. |
+| `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
+| `isOpen` | `boolean` |  | Open state, when the app controls it. |
 | `label` | `string` |  | Accessible name of the dialog and the search. Default "Command palette". |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the command dialog; use it to synchronize controlled state. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 | `size` | `CommandSize` | `"md"` | Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Command](https://kit.revido.co/components/command.md) for the complete composition.
 
@@ -99,15 +99,15 @@ useShortcut("mod+k", () => setOpen((o) => !o));
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the command dialog; provide it when composing its body or slots."
+      "description": "The `Command` content: input, list and groups."
     },
     "isOpen": {
       "type": "boolean",
-      "description": "Controlled open for the command dialog; provide it when the application owns this state."
+      "description": "Open state, when the app controls it."
     },
     "defaultOpen": {
       "type": "boolean",
-      "description": "Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes."
+      "description": "Starts open, when uncontrolled."
     },
     "label": {
       "type": "string",
@@ -124,7 +124,7 @@ useShortcut("mod+k", () => setOpen((o) => !o));
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -163,6 +163,6 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `onValueChange` — Event handler; use component events/actions with an app binding.

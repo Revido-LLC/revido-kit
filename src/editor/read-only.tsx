@@ -36,16 +36,16 @@ export function EditorReadOnly({
   sources: configuredSources,
   resolveMediaSrc,
 }: {
-  /** Controlled value displayed by the editor read only; provide it when the application owns the current value. */
+  /** The document, as editor JSON. */
   value?: RichDoc;
-  /** Markdown document rendered by editor read only; provide it when rich JSON content is unavailable. */
+  /** Markdown to show when there is no `value`. */
   markdown?: string;
   className?: string;
-  /** Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback. */
+  /** Text ranges with comments, and what happens when one is opened. */
   commentAnchors?: EditorProps["commentAnchors"];
-  /** Reference sources available to editor read only; provide them when mentions or linked records can be inserted. */
+  /** Sources that resolve mentions and linked records. */
   sources?: ReferenceSource[];
-  /** Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs. */
+  /** Turns a stored media path into a URL the browser can load, such as a signed one. */
   resolveMediaSrc?: MediaSrcResolver;
 }) {
   const t = useKitMessages();
@@ -150,22 +150,22 @@ export function EditorReadOnly({
         break;
       }
       case "paragraph":
-        content = <p style={["left", "center", "right", "justify"].includes(String(a.textAlign)) ? { textAlign: a.textAlign as "left" | "center" | "right" | "justify" } : undefined}>{children}</p>;
+        content = <p className="m-0" style={["left", "center", "right", "justify"].includes(String(a.textAlign)) ? { textAlign: a.textAlign as "left" | "center" | "right" | "justify" } : undefined}>{children}</p>;
         break;
       case "heading":
         content = createElement(`h${Number(a.level ?? 1)}`, null, children);
         break;
       case "blockquote":
-        content = <blockquote>{children}</blockquote>;
+        content = <blockquote className="m-0">{children}</blockquote>;
         break;
       case "bulletList":
-        content = <ul>{children}</ul>;
+        content = <ul className="m-0">{children}</ul>;
         break;
       case "orderedList":
-        content = <ol start={Number(a.start ?? 1)}>{children}</ol>;
+        content = <ol className="m-0" start={Number(a.start ?? 1)}>{children}</ol>;
         break;
       case "taskList":
-        content = <ul data-type="taskList">{children}</ul>;
+        content = <ul className="m-0" data-type="taskList">{children}</ul>;
         break;
       case "listItem":
         content = <li>{children}</li>;
@@ -183,7 +183,7 @@ export function EditorReadOnly({
         break;
       case "codeBlock":
         content = (
-          <pre>
+          <pre className="m-0">
             <code>{children}</code>
           </pre>
         );
@@ -192,7 +192,7 @@ export function EditorReadOnly({
         content = <br />;
         break;
       case "horizontalRule":
-        content = <hr />;
+        content = <hr className="m-0" />;
         break;
       case "image":
         content = <ReadOnlyImage attrs={a} />;

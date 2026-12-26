@@ -35,12 +35,12 @@ Read-only canonical JSON, with Markdown fallback for records awaiting backfill. 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback. |
-| `markdown` | `string` | `""` | Markdown document rendered by editor read only; provide it when rich JSON content is unavailable. |
-| `resolveMediaSrc` | `MediaSrcResolver` |  | Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs. |
-| `sources` | `ReferenceSource<unknown>[]` |  | Reference sources available to editor read only; provide them when mentions or linked records can be inserted. |
-| `value` | `RichDoc` |  | Controlled value displayed by the editor read only; provide it when the application owns the current value. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Text ranges with comments, and what happens when one is opened. |
+| `markdown` | `string` | `""` | Markdown to show when there is no `value`. |
+| `resolveMediaSrc` | `MediaSrcResolver` |  | Turns a stored media path into a URL the browser can load, such as a signed one. |
+| `sources` | `ReferenceSource<unknown>[]` |  | Sources that resolve mentions and linked records. |
+| `value` | `RichDoc` |  | The document, as editor JSON. |
 
 ## Examples
 
@@ -155,12 +155,12 @@ export default function DeliveryDecision() {
     },
     "markdown": {
       "type": "string",
-      "description": "Markdown document rendered by editor read only; provide it when rich JSON content is unavailable.",
+      "description": "Markdown to show when there is no `value`.",
       "default": ""
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "commentAnchors": {
       "type": "object",
@@ -193,7 +193,7 @@ export default function DeliveryDecision() {
         "anchors"
       ],
       "additionalProperties": false,
-      "description": "Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback."
+      "description": "Text ranges with comments, and what happens when one is opened."
     },
     "sources": {
       "type": "array",
@@ -225,7 +225,7 @@ export default function DeliveryDecision() {
             "$ref": "#/definitions/shared3"
           },
           "canOpen": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Override the menu's opening rule for this source."
           },
           "renderItem": {
@@ -235,7 +235,7 @@ export default function DeliveryDecision() {
             "$ref": "#/definitions/shared3"
           },
           "renderPreview": {
-            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "x-kit-unsupported": "Function or render prop; needs app code.",
             "description": "Optional context shown in a popover when a reader activates this reference. Return null to use the usual link or label."
           },
           "href": {
@@ -252,11 +252,11 @@ export default function DeliveryDecision() {
         ],
         "additionalProperties": false
       },
-      "description": "Reference sources available to editor read only; provide them when mentions or linked records can be inserted."
+      "description": "Sources that resolve mentions and linked records."
     },
     "resolveMediaSrc": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs."
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Turns a stored media path into a URL the browser can load, such as a signed one."
     }
   },
   "additionalProperties": false,
@@ -302,7 +302,7 @@ export default function DeliveryDecision() {
       }
     },
     "shared3": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function or render prop; needs app code."
     },
     "shared4": {
       "type": "object",
@@ -904,13 +904,13 @@ export default function DeliveryDecision() {
 
 ## Unsupported props
 
-- `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
-- `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
-- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].renderPreview` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
-- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
-- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
+- `commentAnchors.onCommentSelection` — Event handler; use component events/actions with an app binding.
+- `commentAnchors.onAnchorClick` — Event handler; use component events/actions with an app binding.
+- `sources[].search` — Function or render prop; needs app code.
+- `sources[].canOpen` — Function or render prop; needs app code.
+- `sources[].renderItem` — Function or render prop; needs app code.
+- `sources[].renderChip` — Function or render prop; needs app code.
+- `sources[].renderPreview` — Function or render prop; needs app code.
+- `sources[].href` — Function or render prop; needs app code.
+- `sources[].toMarkdown` — Function or render prop; needs app code.
+- `resolveMediaSrc` — Function or render prop; needs app code.

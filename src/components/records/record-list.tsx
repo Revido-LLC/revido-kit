@@ -8,15 +8,15 @@ import { useRecordProvider } from "./record-provider";
 import { recordKey, type RecordRef, type RecordResult, type RecordSummary } from "./types";
 
 export interface RecordListProps {
-  /** Record references rendered by record list; provide them when the list should resolve a set of records. */
+  /** The records to load and show. */
   refs: RecordRef[];
   /** Preloaded results in the same order as refs. When omitted, RecordProvider loads them. */
   results?: RecordResult[];
-  /** Handle open from the record list; provide it when the application needs to respond to that interaction. */
+  /** Called with the record when a row is pressed. */
   onOpen?: (summary: RecordSummary) => void;
   /** Row spacing for the record list; use compact in dense lists and default or comfortable where space allows. */
   density?: "compact" | "default";
-  /** Accessible name for the record list; provide it when the control needs a clear label. */
+  /** Accessible name of the list. */
   label?: string;
   className?: string;
 }
@@ -105,7 +105,7 @@ export function RecordList({ refs, results, onOpen, density = "compact", label, 
       })}
     </div>
     {renderable.length > 10 && !expanded ? <Button variant="ghost" onPress={() => setExpanded(true)}>{t("Show {count} more", { count: renderable.length - 10 })}</Button> : null}
-    {unavailable > 0 && !oneUnavailable ? <p className="px-3 text-xs text-foreground-secondary">{unavailable === 1 ? t("1 record isn't available to you") : t("{count} records aren't available to you", { count: unavailable })}</p> : null}
+    {unavailable > 0 && !oneUnavailable ? <p className="m-0 px-3 text-xs text-foreground-secondary">{unavailable === 1 ? t("1 record isn't available to you") : t("{count} records aren't available to you", { count: unavailable })}</p> : null}
     {errors > 0 ? <div role="status" className="px-3 text-xs"><span>{errorLabel}</span><Button variant="ghost" onPress={() => void retry(true)} disabled={retrying}>{retrying ? t("Retrying…") : t("Retry")}</Button></div> : null}
   </div>;
 }

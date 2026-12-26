@@ -14,7 +14,8 @@ page's h1 by default), the page's count, the page's actions (from `PageHeader`, 
 `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
 collapses to a back link to the parent and the title.
 The title keeps its full text on hover and keyboard focus when truncated.
-The breadcrumb/title gutter matches PageContent: 16px, 24px from md.
+The breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and
+to the edge, so more of the title fits.
 
 Needs a `PageProvider` above both the bar and the pages. The root carries
 `group/page-bar`, so trailing controls can compact themselves while a page
@@ -37,7 +38,7 @@ has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-b
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `crumbs` (required) | `BreadcrumbItem[]` |  | Where the page sits: ancestors first, the current page last. Usually built from the route. The last item is the fallback title; a `PageHeader` title replaces it (e.g. a record's name instead of "Details"). |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. |
 | `leading` | `ReactNode` |  | Before the title, e.g. `<SidebarTrigger />` (shown below md). |
 | `titleSize` | `PageBarTitleSize` | `"default"` | Type of the page title and of the ancestor trail before it, as one line. `default` is the compact 13px bar title; `large` is the page-title size (as PageHeader's h1) for apps whose bar is the page's only visible title. |
@@ -47,34 +48,21 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### List page
+### Edge to edge
 
 Shows PageBar in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-// app shell, once
-<PageProvider>
-  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
-  <PageContent>{children}</PageContent>
-</PageProvider>
-
-// a page
-<Page>
-  <PageHeader
-    title="Deals"
-    count={deals.length}
-    secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
-    primaryAction={{ label: "New deal", onPress: openNewDeal }}
-  />
-  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
-    <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
-    <FilterButton fields={fields} value={filters} onChange={setFilters} />
-  </ViewToolbar>
-  <PageSummary items={[{ value: "€48,000", label: "pipeline" }, { value: "€21,300", label: "forecast", tone: "primary" }]} />
-  <DealList deals={deals} />
-</Page>
+<SidebarProvider>
+  <div className="flex h-dvh">
+    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
+      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
+      <PageContent>{children}</PageContent>
+    </AppFrame>
+  </div>
+</SidebarProvider>
 ```
 
 ## Tokens
@@ -164,7 +152,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -180,4 +168,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `crumbs[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `crumbs[].onAction` — Event handler; use component events/actions with an app binding.

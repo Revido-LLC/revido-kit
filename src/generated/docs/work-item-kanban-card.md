@@ -27,13 +27,13 @@ The standard work-item card: id + menu, title, priority + tags, client, SP, avat
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` (required) | `ReactNode` |  | Visible title of the work item kanban card; provide it when the item needs a named heading. |
+| `title` (required) | `ReactNode` |  | Title of the work item. |
 | `accent` | `{ color: string; width?: 2 \| 3; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
 | `assignee` | `ReactNode` |  | Footer right: assignee avatar. |
 | `children` | `ReactNode` |  | Extra rows between the tags and the footer (progress, expanded content). |
 | `client` | `ReactNode` |  | Footer left: client / project / value. |
 | `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
-| `displayId` | `ReactNode` |  | Human-readable record ID shown by work item kanban card; provide it when the record has an external reference. |
+| `displayId` | `ReactNode` |  | Readable record ID, such as `ENG-123`. |
 | `isDragging` | `boolean` |  | Card is being dragged in place (dimmed). |
 | `isOverlay` | `boolean` |  | Card is the floating drag preview. |
 | `isSelected` | `boolean` |  | The current selection in the consuming board. |
@@ -44,7 +44,7 @@ The standard work-item card: id + menu, title, priority + tags, client, SP, avat
 | `setNodeRef` | `((node: HTMLDivElement) => void)` |  | Optional app drag ref; standard React ref is also supported. |
 | `tags` | `ReactNode` |  | Outline tags, e.g. `<KanbanCardTag>Bug</KanbanCardTag>`. |
 | `variant` | `"default" \| "interactive"` |  | Surface interaction treatment; use interactive when the card contains or opens a link or button. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the complete composition.
 
@@ -174,7 +174,7 @@ Usage fragment · Supply the application values shown below.
       "description": "The current selection in the consuming board."
     },
     "setNodeRef": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Optional app drag ref; standard React ref is also supported."
     },
     "isOverlay": {
@@ -183,7 +183,7 @@ Usage fragment · Supply the application values shown below.
     },
     "displayId": {
       "x-kit": "node",
-      "description": "Human-readable record ID shown by work item kanban card; provide it when the record has an external reference."
+      "description": "Readable record ID, such as `ENG-123`."
     },
     "menu": {
       "x-kit": "node",
@@ -191,7 +191,7 @@ Usage fragment · Supply the application values shown below.
     },
     "title": {
       "x-kit": "node",
-      "description": "Visible title of the work item kanban card; provide it when the item needs a named heading."
+      "description": "Title of the work item."
     },
     "priority": {
       "x-kit": "node",
@@ -219,7 +219,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -239,5 +239,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `setNodeRef` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `setNodeRef` — Function or render prop; needs app code.

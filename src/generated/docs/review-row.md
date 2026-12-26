@@ -25,12 +25,12 @@ Review a prepared action beside its source. Container width, not device width, d
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `context` (required) | `ReactNode` |  | Context column of review row; provide it when reviewers need the source of a change. |
+| `context` (required) | `ReactNode` |  | What is reviewed, with its source. |
 | `review` | `ReactNode` |  | Review content shown by review row; provide it for the proposed change being inspected. |
-| `selected` | `boolean` |  | Whether review row represents the current selection; set it from selection state. |
-| `summary` | `ReactNode` |  | Summary data rendered by review row; provide it when the record has been loaded. |
+| `selected` | `boolean` |  | Marks the current row. |
+| `summary` | `ReactNode` |  | Facts beside it, such as extracted values. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -71,11 +71,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "context": {
       "x-kit": "node",
-      "description": "Context column of review row; provide it when reviewers need the source of a change."
+      "description": "What is reviewed, with its source."
     },
     "summary": {
       "x-kit": "node",
-      "description": "Summary data rendered by review row; provide it when the record has been loaded."
+      "description": "Facts beside it, such as extracted values."
     },
     "review": {
       "x-kit": "node",
@@ -83,14 +83,14 @@ Usage fragment · Supply the application values shown below.
     },
     "selected": {
       "type": "boolean",
-      "description": "Whether review row represents the current selection; set it from selection state."
+      "description": "Marks the current row."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -110,4 +110,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

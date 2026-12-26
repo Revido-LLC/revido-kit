@@ -15,6 +15,7 @@ const shortcutKey = 'mod+k';
 const pages = [
   {slug:'components', component:'Components', description:'Browse the component catalog', category:'catalog', href:'/components'},
   {slug:'examples', component:'Examples', description:'Try ready-made pages', category:'starters', href:'/examples'},
+  {slug:'playground', component:'Playground', description:'See any component in your theme', category:'starters', href:'/playground'},
   {slug:'quickstart', component:'Quickstart', description:'Install and set up Kit in React', category:'docs', href:'/docs'},
   {slug:'builder', component:'Page builder', description:'Build a React page by chatting', category:'studio', href:'/build'},
   {slug:'coding-agents', component:'Coding agent guide', description:'Use Kit with Codex, Claude Code, and Cursor', category:'docs', href:'/docs#coding-agents'},

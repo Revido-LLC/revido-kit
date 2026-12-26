@@ -27,10 +27,10 @@ Single-record answer with up to three summary fields. Boards should keep KanbanC
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `summary` (required) | `RecordSummary` |  | Summary data rendered by record card; provide it when the record has been loaded. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `summary` (required) | `RecordSummary` |  | The loaded record. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record card; use compact in dense lists and default or comfortable where space allows. |
-| `onOpen` | `((summary: RecordSummary) => void)` |  | Handle open from the record card; provide it when the application needs to respond to that interaction. |
+| `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when the card is pressed. |
 
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
@@ -248,7 +248,7 @@ Usage fragment · Supply the application values shown below.
         "fields"
       ],
       "additionalProperties": false,
-      "description": "Summary data rendered by record card; provide it when the record has been loaded."
+      "description": "The loaded record."
     },
     "density": {
       "type": "string",
@@ -261,7 +261,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -487,7 +487,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onOpen.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
-- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpen.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpen` — Event handler; use component events/actions with an app binding.
+- `ref` — DOM escape hatch or mounted reference; not settable.

@@ -36,7 +36,7 @@ Shared lane-card surface; app links, press handlers and drag sensors stay with t
 | `setNodeRef` | `((node: HTMLDivElement) => void)` |  | Optional app drag ref; standard React ref is also supported. |
 | `variant` | `"default" \| "interactive"` |  | Surface interaction treatment; use interactive when the card contains or opens a link or button. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the complete composition.
 
@@ -162,7 +162,7 @@ Usage fragment · Supply the application values shown below.
       "description": "The current selection in the consuming board."
     },
     "setNodeRef": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Optional app drag ref; standard React ref is also supported."
     },
     "isOverlay": {
@@ -174,7 +174,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -191,5 +191,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `setNodeRef` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `setNodeRef` — Function or render prop; needs app code.

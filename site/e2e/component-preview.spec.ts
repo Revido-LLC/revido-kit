@@ -47,6 +47,9 @@ test.describe('every component page, as shipped',()=>{
      for(const width of [1280,375]){
       await tab.setViewportSize({width,height:900});
       for(const problem of await tab.evaluate(scanStages))problems.push(`${slug} at ${width}px: ${problem}`);
+      // The page keeps room free for a preview that is still loading, so nothing below moves when it arrives.
+      const outgrown=await tab.evaluate(()=>{const box=document.querySelector<HTMLElement>('.preview-content');return box&&box.offsetHeight-parseFloat(getComputedStyle(box).minBlockSize)>8?box.querySelector<HTMLElement>('.preview-stage')!.offsetHeight:0;});
+      if(outgrown)problems.push(`${slug} at ${width}px: the preview is ${outgrown}px high and has no room kept for it; set it in preview-heights.ts`);
       const extra=await overflow(tab);
       if(extra>0)problems.push(`${slug} at ${width}px: the page scrolls sideways by ${extra}px`);
      }
@@ -87,7 +90,7 @@ test.describe('every component page, as shipped',()=>{
 
  test('no other page scrolls sideways on a phone',async({page})=>{
   await page.setViewportSize({width:375,height:812});
-  for(const path of ['/','/docs','/components','/examples','/examples/invoice-review','/examples/event-explorer','/examples/monitor-settings','/build','/share']){
+  for(const path of ['/','/docs','/components','/examples','/examples/inbox','/examples/invoice-review','/examples/event-explorer','/examples/monitor-settings','/build','/share']){
    await page.goto(path);
    await expect(page.locator('#main-content')).toBeVisible();
    expect(await overflow(page),path).toBeLessThanOrEqual(0);

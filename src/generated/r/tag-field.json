@@ -8,6 +8,7 @@
     "@revido/kit"
   ],
   "registryDependencies": [
+    "recipient-field",
     "multi-combo-box",
     "text-field",
     "badge"

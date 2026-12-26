@@ -1,14 +1,14 @@
 # Button
 
-> Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
+> Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Primary, quieter and soft-tint danger intents; corners follow the theme's radius.button, a pill in the Revido theme. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
 
 - Status: **stable**
 - Category: Actions
 - Import: `import { Button, HoldToConfirmButton } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/button
 
-The action primitive: pill-shaped, 32px by default, cobalt `primary`,
-soft-tint `danger`. A default-tone Icon follows the label color.
+The action primitive: 32px by default, cobalt `primary`, soft-tint `danger`,
+with corners from the theme's `radius.button` (a pill unless the theme changes it). A default-tone Icon follows the label color.
 
 Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
 toggle; the pressed state is styled and announced. Don't pair it with
@@ -37,6 +37,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 
 - The main action of a view or dialog (one primary per area).
 - Secondary actions next to a primary one (secondary, outline or ghost).
+- The same main action repeated on every row or card, beside one filled primary (primary-outline).
 - Navigation that should look like an action — pass `href`.
 - A target that must be a real page load (an API route that sets a cookie and redirects, a download, a sign-out) — pass `href` with `reloadDocument`.
 
@@ -64,11 +65,11 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `pending` | `boolean` | `false` | An action is in flight. Sets `aria-busy="true"` and `aria-disabled="true"`, shows a spinner before the label, and ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed. Replace the label while it is set (for example "Checking outcome…"); the spinner is decorative and adds no name. With an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it; no effect with `asChild`. |
 | `reloadDocument` | `boolean` | `false` | With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the page unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download or a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating, unfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a button. It brings `target`, `rel` and `download`, which apply only here: `target="_blank"` also adds `rel="noopener noreferrer"` (merged with your `rel`) and a screen-reader note that it opens in a new tab; `download` (true, or a file name) downloads the target. |
-| `shape` | `"pill" \| "control"` | `"pill"` | Pill by default. Use control to align shape with form and toolbar controls. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
-| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` | Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. |
+| `shape` | `"button" \| "pill" \| "control"` | `"button"` | `button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` | Button height: a compact size in dense toolbars, an icon size for icon-only buttons. |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -243,7 +244,7 @@ Usage fragment · Supply the application values shown below.
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button. (9999px)
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
@@ -276,6 +277,7 @@ Usage fragment · Supply the application values shown below.
             "primary",
             "secondary",
             "outline",
+            "primary-outline",
             "ghost",
             "quiet",
             "danger",
@@ -286,7 +288,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+      "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
       "default": "primary"
     },
     "size": {
@@ -308,7 +310,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
+      "description": "Button height: a compact size in dense toolbars, an icon size for icon-only buttons.",
       "default": "md"
     },
     "shape": {
@@ -316,6 +318,7 @@ Usage fragment · Supply the application values shown below.
         {
           "type": "string",
           "enum": [
+            "button",
             "pill",
             "control"
           ]
@@ -324,8 +327,8 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Pill by default. Use control to align shape with form and toolbar controls.",
-      "default": "pill"
+      "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round.",
+      "default": "button"
     },
     "asChild": {
       "type": "boolean",
@@ -360,7 +363,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -457,10 +460,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onPress` — Event handler; use component events/actions with an app binding.
 - `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
-- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart` — Event handler; use component events/actions with an app binding.
 - `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
-- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd` — Event handler; use component events/actions with an app binding.

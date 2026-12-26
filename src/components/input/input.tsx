@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { controlInputVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { inputHints } from "../../lib/input-hints";
 import type { FieldSize } from "../field/field";
 
 /**
@@ -25,7 +26,7 @@ export type InputProps = Omit<ComponentProps<"input">, "size"> & {
   size?: FieldSize | number;
   /** Visual treatment for the input; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
-  /** Corner radius of the frame, same names as Button `shape`. `control` (default, 6px) suits forms; `pill` matches SegmentedControl, FilterButton and Button in a toolbar. */
+  /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
 };
 
@@ -47,6 +48,7 @@ export function Input({ className, type, size = "md", variant = "default", shape
       data-slot="input"
       data-size={fieldSize}
       className={cn(controlInputVariants({ size: fieldSize, variant, shape }), singleLineStyles, className)}
+      {...inputHints(type)}
       {...props}
     />
   );

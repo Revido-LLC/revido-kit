@@ -27,7 +27,7 @@ Inline property-bar group for progress or a compact summary, immediately after t
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the record property bar end; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode` |  | Progress or a compact summary, right after the chips. |
 
 See [RecordDrawer](https://kit.revido.co/components/record-drawer.md) for the complete composition.
 
@@ -82,7 +82,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the record property bar end; provide it when composing its body or slots."
+      "description": "Progress or a compact summary, right after the chips."
     }
   },
   "additionalProperties": false,

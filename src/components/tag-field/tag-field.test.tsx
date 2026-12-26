@@ -64,7 +64,7 @@ describe("TagField", () => {
     press("Backspace");
     expect(onValue).toHaveBeenLastCalledWith(["a", "b"]);
     const remove = screen.getByRole("button", { name: "Remove a" });
-    expect(remove).toHaveClass("size-(--size-step-4)", "text-current", "hover:bg-background-hover", "active:bg-background-active", "[&_svg]:size-(--size-step-3)", "duration-(--duration-fast)", "ease-standard", "motion-reduce:transition-none");
+    expect(remove).toHaveClass("size-(--size-step-5)", "text-foreground-tertiary", "hover:bg-background-hover", "active:bg-background-active", "duration-(--duration-fast)", "ease-standard", "motion-reduce:transition-none");
     fireEvent.click(remove);
     expect(onValue).toHaveBeenLastCalledWith(["b"]);
   });

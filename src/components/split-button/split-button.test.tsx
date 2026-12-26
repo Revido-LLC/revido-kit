@@ -37,7 +37,7 @@ describe("SplitButton", () => {
     const trigger = screen.getByRole("button", { name: "More options" });
     expect(group).toBe(screen.getByTestId("save-actions"));
     expect(ref.current).toBe(group);
-    expect(group).toHaveClass("inline-flex", "rounded-pill", "gap-0", "self-start");
+    expect(group).toHaveClass("inline-flex", "rounded-button", "gap-0", "self-start");
     expect(primary.parentElement).toBe(group);
     expect(trigger.parentElement).toBe(group);
     expect(primary).toHaveClass("rounded-e-none", "h-full");
@@ -216,7 +216,7 @@ describe("SplitButton", () => {
     ["ghost", "text-foreground", "border-border"],
   ] as const)("uses Button's %s variant and a matching divider tone", (variant, surface, divider) => {
     render(<SplitButton label="Save" variant={variant}><MenuItem>Save and close</MenuItem></SplitButton>);
-    expect(screen.getByRole("group")).toHaveClass(surface, "rounded-pill");
+    expect(screen.getByRole("group")).toHaveClass(surface, "rounded-button");
     expect(screen.getByRole("button", { name: "Save" })).toHaveClass(surface);
     expect(screen.getByRole("button", { name: "More options" })).toHaveClass(surface, divider);
   });

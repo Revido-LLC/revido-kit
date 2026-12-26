@@ -12,14 +12,14 @@ import { SearchField } from "./search-field";
 const TOOLBAR_SCOPES = [{ id: "open", label: "All open orders" }, { id: "late", label: "Late orders" }];
 const TOOLBAR_TABS = [{ value: "all", label: "All" }, { value: "mine", label: "Mine" }] as const;
 
-function PillToolbar() {
+function MatchedToolbar() {
   const [tab, setTab] = useState<"all" | "mine">("all");
   const [filters, setFilters] = useState<FilterValue>({});
   return (
     <div role="toolbar" aria-label="Orders toolbar" className="flex flex-wrap items-center gap-2">
-      <Select shape="pill" aria-label="Order scope" className="w-(--size-step-56)" items={TOOLBAR_SCOPES} defaultSelectedKey="open" />
+      <Select shape="button" aria-label="Order scope" className="w-(--size-step-56)" items={TOOLBAR_SCOPES} defaultSelectedKey="open" />
       <SegmentedControl aria-label="Owner" value={tab} onChange={setTab} options={TOOLBAR_TABS} />
-      <SearchField shape="pill" aria-label="Search orders" placeholder="Search orders" className="w-(--size-step-56)" />
+      <SearchField shape="button" aria-label="Search orders" placeholder="Search orders" className="w-(--size-step-56)" />
       <FilterButton size="md" fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
     </div>
   );
@@ -64,13 +64,13 @@ export const { meta, examples } = defineExamples(
       code: `<SearchField aria-label="Search" size="compact" />`,
     },
     {
-      name: "Toolbar with pill fields",
-      description: "Set shape=\"pill\" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares one radius and one height (fields and FilterButton at md, SegmentedControl sm; both 32px). Forms keep the default control radius.",
-      render: () => <PillToolbar />,
+      name: "Toolbar with matching corners",
+      description: "Set shape=\"button\" on fields that sit beside SegmentedControl, FilterButton and Buttons, so every control in the toolbar shares the theme's button radius and one height (fields and FilterButton at md, SegmentedControl sm; both 32px). Forms keep the default control radius.",
+      render: () => <MatchedToolbar />,
       code: `<div role="toolbar" aria-label="Orders toolbar" className="flex items-center gap-2">
-  <Select shape="pill" aria-label="Order scope" items={scopes} defaultSelectedKey="open" />
+  <Select shape="button" aria-label="Order scope" items={scopes} defaultSelectedKey="open" />
   <SegmentedControl aria-label="Owner" value={tab} onChange={setTab} options={tabs} />
-  <SearchField shape="pill" aria-label="Search orders" />
+  <SearchField shape="button" aria-label="Search orders" />
   <FilterButton size="md" fields={fields} value={filters} onChange={setFilters} />
 </div>`,
     },

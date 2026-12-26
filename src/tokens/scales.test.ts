@@ -43,7 +43,8 @@ describe("frozen semantic baseline", () => {
   // Deliberate dark-mode changes: the four feedback roles were re-tuned, and muted/secondary
   // were lifted a step because they equalled the card/popover surfaces they sit on. Control borders and
   // tertiary text (placeholders) went up for 3:1 and 4.5:1 on every surface: see "theme controls" in contrast.test.ts.
-  const DARK_CHANGES = /^(destructive|success|warning|info)|^(muted|secondary|input|foreground-tertiary|muted-foreground)$/;
+  // shadow-card is an invisible shadow instead of `none`, which cancelled every ring stacked with it.
+  const DARK_CHANGES = /^(destructive|success|warning|info)|^(muted|secondary|input|foreground-tertiary|muted-foreground|shadow-card)$/;
   // Deliberate interactive-state token changes in both modes (Hendriks audit):
   // border-strong separated from input, and hover/active/selected steps widened.
   // primary-hover now moves away from its label colour, so the label keeps AA for any brand.
@@ -177,11 +178,13 @@ describe("scale emission and semantic refs", () => {
   });
   it("keeps JSON resolved and references every opaque scale-derived semantic token", () => {
     const entries = new Map(scaleEntries(revidoTheme).map(({ name, value }) => [value, name]));
+    const steps = new Set(entries.values());
     for (const token of defineTokens(revidoTheme).filter((token) => token.type === "color")) {
       for (const mode of MODES) {
         const value = mode === "dark" ? token.dark! : token.light;
         if (entries.has(value)) expect(token.ref?.[mode], `${token.name} ${mode}`).toBeDefined();
-        if (value.includes(" / ")) expect(token.ref?.[mode], `${token.name} ${mode}`).toBeUndefined();
+        // A scale step has no opacity; a translucent token may follow another token, never a step.
+        if (value.includes(" / ")) expect(steps.has(token.ref?.[mode] ?? ""), `${token.name} ${mode}`).toBe(false);
       }
     }
     const json = JSON.parse(renderTokensJson(revidoTheme, clampColors));

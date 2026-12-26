@@ -23,7 +23,7 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
   actionVariant?: ButtonProps["variant"];
   /** Disabled actions remain focusable so their explanation can be read. */
   isActionDisabled?: boolean;
-  /** Explain why the empty state cannot be used; provide it when disabling an available-looking action. */
+  /** Why the action cannot be used, for assistive technology. */
   actionDisabledReason?: string;
   /** `inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. */
   density?: EmptyStateDensity;
@@ -82,9 +82,9 @@ export function EmptyState({
           strokeWidth={1.5}
         /> : null}
       </div> : null}
-      <div className={cn("flex min-w-0 flex-col gap-1", !inline && "items-center")}>
-        {inline ? <span className="text-xs text-foreground-tertiary">{title}</span> : <h3 className={compact ? "text-body font-medium text-foreground-secondary" : "text-sm font-medium text-foreground"}>{title}</h3>}
-        {description != null ? <p className="max-w-sm text-body text-foreground-tertiary">{description}</p> : null}
+      <div className={cn("flex min-w-0 flex-col gap-1 wrap-anywhere", !inline && "items-center")}>
+        {inline ? <span className="text-xs text-foreground-tertiary">{title}</span> : <h3 className={cn("m-0", compact ? "text-body font-medium text-foreground-secondary" : "text-sm font-medium text-foreground")}>{title}</h3>}
+        {description != null ? <p className="m-0 max-w-sm text-body text-foreground-tertiary">{description}</p> : null}
       </div>
       {showAction ? (
         <Button size="sm" variant={inline ? "ghost" : actionVariant} aria-disabled={isActionDisabled || undefined} aria-description={isActionDisabled ? actionDisabledReason : undefined} className="aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed" onPress={() => { if (!isActionDisabled) onAction?.(); }}>

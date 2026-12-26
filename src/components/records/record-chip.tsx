@@ -13,17 +13,17 @@ export interface RecordChipProps {
   type: RecordChipType;
   /** Resolved display label, or the saved label while loading. Omit the mention prefix. */
   label: string;
-  /** Human-readable record ID shown by record chip; provide it when the record has an external reference. */
+  /** Readable record ID, such as `ENG-123`. */
   displayId?: string;
-  /** Navigation destination used by record chip; set it when the item should open a route or resource. */
+  /** Where the chip links to. */
   href?: string;
-  /** Handle open from the record chip; provide it when the application needs to respond to that interaction. */
+  /** Called on a press, instead of following `href`. */
   onOpen?: (event: { type: RecordChipType }) => void;
-  /** Show the record chip loading state; set it while data is being fetched. */
+  /** Shows the loading state. */
   loading?: boolean;
-  /** Preview content shown by record chip; provide it when hovering should reveal record context. */
+  /** Record preview shown on hover or focus. */
   preview?: ReactNode;
-  /** Avatar image URL shown by record chip; provide it when the record has an owner or person image. */
+  /** Picture of the person or company. */
   avatarUrl?: string;
 }
 

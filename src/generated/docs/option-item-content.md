@@ -27,23 +27,23 @@ Custom lists can use textSlots for React Aria or ordinary spans otherwise.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `ReactNode` |  | Accessible name for the option item content; provide it when the control needs a clear label. |
-| `description` | `ReactNode` |  | Supporting description below the command item title; provide it when the title needs context. |
-| `descriptionId` | `string` |  | ID of supporting description text for option item content; provide it to connect the option to accessible help. |
-| `disabledReason` | `string` |  | Explain why the command item cannot be used; provide it when disabling an available-looking action. |
-| `hasSubmenu` | `boolean` |  | Controls whether the option item content submenu is shown or enabled; set it when that state applies. |
-| `hideLabel` | `boolean` | `false` | Text for the hide control in the option item content; customize it for the surrounding action. |
+| `label` (required) | `ReactNode` |  | Text of the option. |
+| `description` | `ReactNode` |  | Supporting line below the text. |
+| `descriptionId` | `string` |  | Element id of the description, for `aria-describedby`. |
+| `disabledReason` | `string` |  | Why the option cannot be chosen; shown below the text. |
+| `hasSubmenu` | `boolean` |  | Shows the arrow of an item that opens a submenu. |
+| `hideLabel` | `boolean` | `false` | Leaves the text out, for an icon-only control that has its own accessible name. |
 | `inheritIconColor` | `boolean` |  | Match a selected control's foreground instead of the icon's default muted tone. |
-| `isSelected` | `boolean` | `false` | Controlled selected for the command item; provide it when the application owns this state. |
-| `labelClassName` | `string` |  | Layout classes for the label in option item content; use them only when the parent layout requires placement. |
-| `leading` | `OptionLeading` |  | Content placed before the main label in command item; use it for an icon, avatar or other identifier. |
+| `isSelected` | `boolean` | `false` | Shows the option as selected. |
+| `labelClassName` | `string` |  | Placement classes for the label. |
+| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual before the text. |
 | `meta` | `string` |  | Neutral role/category chip, shown beside the name in lists only. |
 | `presentation` | `"list" \| "value"` | `"list"` | Closed controls omit description, shortcut and selection chrome. |
-| `selectionMode` | `"none" \| "single" \| "multiple"` | `"none"` | Single or multiple selection treatment for command item; set it to match the owning picker. |
-| `shortcut` | `string` |  | Keyboard shortcut displayed by option item content; set it when the same action also has a registered shortcut. |
+| `selectionMode` | `"none" \| "single" \| "multiple"` | `"none"` | Selection mark that matches the owning picker. |
+| `shortcut` | `string` |  | Shows a keyboard shortcut; the app registers the shortcut itself. |
 | `textSlots` | `boolean` | `false` | RAC list primitives associate Text slots with their accessible labels. |
-| `tone` | `"default" \| "danger"` | `"default"` | Semantic colour treatment for the command item; choose it to convey status or action intent. |
-| `trailing` | `ReactNode` |  | Content placed after the main label in command item; use it for metadata or a secondary control. |
+| `tone` | `"default" \| "danger"` | `"default"` | Colour by intent: `danger` for a destructive action. |
+| `trailing` | `ReactNode` |  | Metadata or a control after the text. |
 
 See [Option](https://kit.revido.co/components/option.md) for the complete composition.
 
@@ -94,11 +94,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "label": {
       "x-kit": "node",
-      "description": "Accessible name for the option item content; provide it when the control needs a clear label."
+      "description": "Text of the option."
     },
     "description": {
       "x-kit": "node",
-      "description": "Supporting description below the command item title; provide it when the title needs context."
+      "description": "Supporting line below the text."
     },
     "meta": {
       "type": "string",
@@ -284,15 +284,15 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Content placed before the main label in command item; use it for an icon, avatar or other identifier."
+      "description": "Icon, avatar, status or other visual before the text."
     },
     "shortcut": {
       "type": "string",
-      "description": "Keyboard shortcut displayed by option item content; set it when the same action also has a registered shortcut."
+      "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
     },
     "disabledReason": {
       "type": "string",
-      "description": "Explain why the command item cannot be used; provide it when disabling an available-looking action."
+      "description": "Why the option cannot be chosen; shown below the text."
     },
     "tone": {
       "type": "string",
@@ -300,7 +300,7 @@ Usage fragment · Supply the application values shown below.
         "default",
         "danger"
       ],
-      "description": "Semantic colour treatment for the command item; choose it to convey status or action intent.",
+      "description": "Colour by intent: `danger` for a destructive action.",
       "default": "default"
     },
     "selectionMode": {
@@ -310,12 +310,12 @@ Usage fragment · Supply the application values shown below.
         "single",
         "multiple"
       ],
-      "description": "Single or multiple selection treatment for command item; set it to match the owning picker.",
+      "description": "Selection mark that matches the owning picker.",
       "default": "none"
     },
     "isSelected": {
       "type": "boolean",
-      "description": "Controlled selected for the command item; provide it when the application owns this state.",
+      "description": "Shows the option as selected.",
       "default": false
     },
     "presentation": {
@@ -334,15 +334,15 @@ Usage fragment · Supply the application values shown below.
     },
     "labelClassName": {
       "type": "string",
-      "description": "Layout classes for the label in option item content; use them only when the parent layout requires placement."
+      "description": "Placement classes for the label."
     },
     "descriptionId": {
       "type": "string",
-      "description": "ID of supporting description text for option item content; provide it to connect the option to accessible help."
+      "description": "Element id of the description, for `aria-describedby`."
     },
     "hideLabel": {
       "type": "boolean",
-      "description": "Text for the hide control in the option item content; customize it for the surrounding action.",
+      "description": "Leaves the text out, for an icon-only control that has its own accessible name.",
       "default": false
     },
     "inheritIconColor": {
@@ -351,11 +351,11 @@ Usage fragment · Supply the application values shown below.
     },
     "hasSubmenu": {
       "type": "boolean",
-      "description": "Controls whether the option item content submenu is shown or enabled; set it when that state applies."
+      "description": "Shows the arrow of an item that opens a submenu."
     },
     "trailing": {
       "x-kit": "node",
-      "description": "Content placed after the main label in command item; use it for metadata or a secondary control."
+      "description": "Metadata or a control after the text."
     }
   },
   "additionalProperties": false,

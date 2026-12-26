@@ -5,9 +5,9 @@ import { interactiveMotion, surfaceTier } from "../../lib/surface-styles";
 import { Button, type ButtonProps } from "../button/button";
 
 export interface CommandTriggerProps extends Omit<ButtonProps, "children"> {
-  /** Accessible name for the command trigger; provide it when the control needs a clear label. */
+  /** Visible text and accessible name. */
   label: string;
-  /** Keyboard shortcut displayed by command trigger; set it when the same action also has a registered shortcut. */
+  /** Shows a keyboard shortcut; the app registers the shortcut itself. */
   shortcut?: string;
   /** Type-to-search while focused. The consumer opens its palette with this initial text. */
   onSearchText?: (text: string) => void;

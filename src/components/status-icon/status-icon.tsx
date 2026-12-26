@@ -76,7 +76,7 @@ function Glyph({ category, maskId, customColor }: { category: StatusCategory; ma
 
 export interface StatusIconProps extends Omit<SVGAttributes<SVGSVGElement>, "color"> {
   ref?: Ref<SVGSVGElement>;
-  /** Category that selects the matching visual and label for status icon; set it from the item status. */
+  /** Status category; sets the glyph and its colour. */
   category: StatusCategory;
   /** Any CSS colour or `var(--token)`. Defaults to the category's token colour. */
   color?: string;
@@ -124,7 +124,7 @@ export function StatusIcon({ category, color, progress, size = 14, label, classN
 
 export interface StatusLabelProps extends HTMLAttributes<HTMLSpanElement> {
   ref?: Ref<HTMLSpanElement>;
-  /** Category that selects the matching visual and label for status label; set it from the item status. */
+  /** Status category; sets the glyph and its colour. */
   category: StatusCategory;
   /** Icon colour (any CSS colour or `var(--token)`); the text stays neutral. */
   color?: string;

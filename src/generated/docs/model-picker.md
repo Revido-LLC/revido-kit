@@ -33,22 +33,22 @@ offers several models; a fixed model needs only a text label.
 | `models` (required) | `ModelOption[]` |  | Choices in display order. |
 | `onChange` (required) | `(id: string) => void` |  | Called with the selected model ID. |
 | `value` (required) | `string` |  | Selected model ID. |
-| `contextLabel` | `((amount: string) => string)` | `` (amount) => `${amount} context` `` | Formats the context line. Pass a translation for non-English UIs. |
-| `defaultLabel` | `string` | `"Default"` | Badge for the default model. Pass a translation for non-English UIs. |
+| `contextLabel` | `((amount: string) => string)` | `` (amount) => `${amount} context` `` | Formats the context line. |
+| `defaultLabel` | `string` | `"Default"` | Badge for the default model. |
 | `defaultModel` | `string` |  | Model ID marked as the default choice. |
 | `disabled` | `boolean` | `false` | Disables opening and selection. |
-| `emptyLabel` | `string` | `"No models match"` | Empty search result. Pass a translation for non-English UIs. |
-| `listLabel` | `string` | `"Models"` | Accessible name of the choice list. Pass a translation for non-English UIs. |
+| `emptyLabel` | `string` | `"No models match"` | Empty search result. |
+| `listLabel` | `string` | `"Models"` | Accessible name of the choice list. |
 | `loading` | `boolean` | `false` | Shows a skeleton inside the picker. |
-| `loadingLabel` | `string` | `"Loading models…"` | Loading status. Pass a translation for non-English UIs. |
-| `priceLabel` | `((input: string, output: string) => string)` | `` (input, output) => `$${input} / $${output} per M` `` | Formats the input/output prices. Pass a translation for non-English UIs. |
-| `searchLabel` | `string` | `"Search models"` | Search label and placeholder. Pass a translation for non-English UIs. |
-| `selectLabel` | `string` | `"Select model"` | Fallback when no value matches. Pass a translation for non-English UIs. |
+| `loadingLabel` | `string` | `"Loading models…"` | Loading status. |
+| `priceLabel` | `((input: string, output: string) => string)` | `` (input, output) => `$${input} / $${output} per M` `` | Formats the input/output prices. |
+| `searchLabel` | `string` | `"Search models"` | Search label and placeholder. |
+| `selectLabel` | `string` | `"Select model"` | Fallback when no value matches. |
 | `size` | `ControlSize` | `"sm"` | Small toolbar or standard trigger. |
-| `triggerLabel` | `((label: string) => string)` | `` (label) => `Model: ${label}` `` | Accessible trigger name. Pass a translation for non-English UIs. |
+| `triggerLabel` | `((label: string) => string)` | `` (label) => `Model: ${label}` `` | Accessible trigger name. |
 | `variant` | `ControlVariant` | `"ghost"` | Visual treatment for the model picker; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -132,7 +132,9 @@ Usage fragment · Supply the application values shown below.
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button. (9999px)
+- `--radius-badge` — Badges, tags and chips. A full pill unless the theme sets radius.badge. (9999px)
+- `--radius-pill` — Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. (9999px)
 
 ## Related
 
@@ -254,45 +256,45 @@ Usage fragment · Supply the application values shown below.
       "default": "ghost"
     },
     "triggerLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Accessible trigger name. Pass a translation for non-English UIs."
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Accessible trigger name."
     },
     "selectLabel": {
       "type": "string",
-      "description": "Fallback when no value matches. Pass a translation for non-English UIs.",
+      "description": "Fallback when no value matches.",
       "default": "Select model"
     },
     "searchLabel": {
       "type": "string",
-      "description": "Search label and placeholder. Pass a translation for non-English UIs.",
+      "description": "Search label and placeholder.",
       "default": "Search models"
     },
     "emptyLabel": {
       "type": "string",
-      "description": "Empty search result. Pass a translation for non-English UIs.",
+      "description": "Empty search result.",
       "default": "No models match"
     },
     "loadingLabel": {
       "type": "string",
-      "description": "Loading status. Pass a translation for non-English UIs.",
+      "description": "Loading status.",
       "default": "Loading models…"
     },
     "defaultLabel": {
       "type": "string",
-      "description": "Badge for the default model. Pass a translation for non-English UIs.",
+      "description": "Badge for the default model.",
       "default": "Default"
     },
     "contextLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Formats the context line. Pass a translation for non-English UIs."
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Formats the context line."
     },
     "priceLabel": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Formats the input/output prices. Pass a translation for non-English UIs."
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Formats the input/output prices."
     },
     "listLabel": {
       "type": "string",
-      "description": "Accessible name of the choice list. Pass a translation for non-English UIs.",
+      "description": "Accessible name of the choice list.",
       "default": "Models"
     },
     "children": {
@@ -300,7 +302,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -334,9 +336,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `triggerLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `contextLabel` — Function/render prop requires application code; it is not a literal or binding.
-- `priceLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onChange` — Event handler; use component events/actions with an app binding.
+- `triggerLabel` — Function or render prop; needs app code.
+- `contextLabel` — Function or render prop; needs app code.
+- `priceLabel` — Function or render prop; needs app code.

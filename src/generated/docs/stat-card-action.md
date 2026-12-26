@@ -27,11 +27,11 @@ Prefer this over `Button variant="link"` inside metric cards.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the stat card action; provide it when composing its body or slots. |
-| `aria-label` | `string` |  | Accessible name for the stat card action; provide it when the control needs a clear label. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `children` (required) | `ReactNode` |  | Text or icon of the action. |
+| `aria-label` | `string` |  | Accessible name, needed for an icon alone. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `href` | `string` |  | Navigate through the Kit router when set. |
-| `isDisabled` | `boolean` |  | Disable interaction with the stat card action; use it when the action is unavailable. |
+| `isDisabled` | `boolean` |  | Turns the action off. |
 | `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
 
 See [StatCard](https://kit.revido.co/components/stat-card.md) for the complete composition.
@@ -60,7 +60,7 @@ Usage fragment · Supply the application values shown below.
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
-- `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
+- `--shadow-card` — Card elevation, scaled by the theme's shadow.card. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark 0 0 #0000)
 
 ## Related
 
@@ -86,7 +86,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the stat card action; provide it when composing its body or slots."
+      "description": "Text or icon of the action."
     },
     "href": {
       "type": "string",
@@ -94,11 +94,11 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disable interaction with the stat card action; use it when the action is unavailable."
+      "description": "Turns the action off."
     }
   },
   "additionalProperties": false,
@@ -135,4 +135,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPress` — Event handler; use component events/actions with an app binding.

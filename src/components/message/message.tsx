@@ -337,11 +337,11 @@ export function Message({
         {hasBody(children) ? <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed text-foreground">{children}</div> : null}
         {files}
         {status === "cancelled" ? (
-          <p role="status" data-slot="message-status" className="flex items-center gap-1.5 text-xs text-foreground-tertiary">
+          <p role="status" data-slot="message-status" className="m-0 flex items-center gap-1.5 text-xs text-foreground-tertiary">
             <Ban aria-hidden className="size-(--size-step-3-5) shrink-0" strokeWidth={1.5} />{cancelledLabel}
           </p>
         ) : status === "failed" ? (
-          <p role="status" data-slot="message-status" className="flex items-center gap-1.5 text-xs text-warning">
+          <p role="status" data-slot="message-status" className="m-0 flex items-center gap-1.5 text-xs text-warning">
             <AlertTriangle aria-hidden className="size-(--size-step-3-5) shrink-0" strokeWidth={1.5} />{failedLabel}
           </p>
         ) : null}

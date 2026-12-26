@@ -1,6 +1,6 @@
 {
   "name": "@revido/kit",
-  "version": "0.36.2",
+  "version": "0.37.0",
   "description": "Revido Kit — tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
   "license": "MIT",
   "author": {
@@ -234,13 +234,14 @@
     "eval": "tsx evals/kit/run.ts",
     "changeset": "changeset",
     "version:kit": "changeset version && pnpm build",
-    "playground": "pnpm --filter @revido-kit/playground dev"
+    "playground": "pnpm --filter @revido-kit/playground dev",
+    "look": "pnpm --filter @revido-kit/site look"
   },
   "peerDependencies": {
     "eslint": "^9 || ^10",
     "eslint-plugin-better-tailwindcss": "^4.9.0",
     "lucide-react": "^1.54.0",
-    "motion": "^14.0.0 || ^15.0.0",
+    "motion": "^14.14.0 || ^15.0.0",
     "next": "^16",
     "react": "^19",
     "react-dom": "^19",
@@ -368,7 +369,7 @@
     "eslint-plugin-better-tailwindcss": "^4.9.0",
     "jsdom": "^29.0.0",
     "lucide-react": "^1.54.0",
-    "motion": "^14.0.0",
+    "motion": "^14.14.0",
     "next": "^16.4.6",
     "pdfjs-dist": "^6.2.108",
     "publint": "^0.3.25",

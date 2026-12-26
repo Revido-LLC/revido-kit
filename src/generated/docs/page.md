@@ -43,9 +43,9 @@ body is inset or reaches the panel edge (scrolling surfaces preserve it).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the page; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode` |  | The page's header and content. |
 | `bleed` | `boolean` | `false` | Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge, or a Kanban board — break out to the horizontal panel edges. The page itself keeps the shell padding, so headers, tables, cards and custom rows need no spacing of their own. Ignored with narrow or after another Page / Tabs has consumed the nearest gutter. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `fill` | `boolean` | `false` | Fill the panel height and let the content scroll inside (boards, split views). Default: the page grows and the shell scrolls. |
 | `width` | `"full" \| "narrow"` | `"full"` | `full` (default): use all available width inside the shell gutter. `narrow`: forms, settings, documents — centered, readable width. |
 
@@ -205,7 +205,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the page; provide it when composing its body or slots."
+      "description": "The page's header and content."
     },
     "width": {
       "type": "string",
@@ -228,7 +228,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -248,4 +248,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.

@@ -27,11 +27,11 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the hover card; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode` |  | The preview. |
 | `trigger` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | Element that opens hover card; provide it so hover and focus can reveal the preview. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `delay` | `number` | `400` | Milliseconds before opening on hover; use the 400 ms default for record previews. |
-| `loaded` | `boolean` | `true` | Whether preview content has finished loading; set it when hover card can expose its full description. |
+| `loaded` | `boolean` | `true` | The preview has loaded, so with `mention` it can describe the trigger. |
 | `mention` | `boolean` | `false` | Treat the trigger as a mention when its loaded preview describes the linked entity. |
 | `triggerOpensDialog` | `boolean` | `true` | Whether activating a mention trigger opens a dialog; set false for a hover-only preview. |
 
@@ -89,7 +89,7 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the hover card; provide it when composing its body or slots."
+      "description": "The preview."
     },
     "mention": {
       "type": "boolean",
@@ -103,7 +103,7 @@ Usage fragment · Supply the application values shown below.
     },
     "loaded": {
       "type": "boolean",
-      "description": "Whether preview content has finished loading; set it when hover card can expose its full description.",
+      "description": "The preview has loaded, so with `mention` it can describe the trigger.",
       "default": true
     },
     "delay": {
@@ -113,7 +113,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

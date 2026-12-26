@@ -15,25 +15,25 @@ export type OptionLeading =
 
 /** One choice or action. Its visual meaning is independent of the control. */
 export interface Option {
-  /** Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key. */
+  /** Stable identifier, used for selection, links and accessibility. */
   id: string;
-  /** Accessible name for the option; provide it when the control needs a clear label. */
+  /** Visible text of the option, and its accessible name. */
   label: string;
-  /** Supporting description below the option title; provide it when the title needs context. */
+  /** Supporting line, for a label that needs context. */
   description?: string;
-  /** Compact list-only metadata, such as a person's project or organization role. */
+  /** Short extra text in lists, such as a person's role. */
   meta?: string;
-  /** Content placed before the main label in option; use it for an icon, avatar or other identifier. */
+  /** Icon, avatar, status or other visual before the label. */
   leading?: OptionLeading;
-  /** Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut. */
+  /** Shows a keyboard shortcut; the app registers the shortcut itself. */
   shortcut?: string;
-  /** Disable interaction with the option; use it when the action is unavailable. */
+  /** The option cannot be chosen now. */
   isDisabled?: boolean;
-  /** Explain why the option cannot be used; provide it when disabling an available-looking action. */
+  /** With `isDisabled`, why the option cannot be chosen. */
   disabledReason?: string;
-  /** Semantic colour treatment for the option; choose it to convey status or action intent. */
+  /** Colour by intent: `danger` for a destructive action. */
   tone?: "default" | "danger";
-  /** Extra search terms for option; provide them when users may search by synonyms. */
+  /** Extra search terms, such as synonyms. */
   keywords?: string[];
 }
 

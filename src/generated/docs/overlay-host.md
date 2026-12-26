@@ -32,7 +32,7 @@ content element. Kit Dialogs/Sheets don't need it.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | Content rendered inside the overlay host; provide it when composing its body or slots. |
+| `children` (required) | `ReactNode` |  | The part of the app whose overlays open in this host. |
 
 ## Examples
 
@@ -68,7 +68,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "Content rendered inside the overlay host; provide it when composing its body or slots."
+      "description": "The part of the app whose overlays open in this host."
     }
   },
   "additionalProperties": false,

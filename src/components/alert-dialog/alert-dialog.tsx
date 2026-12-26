@@ -61,9 +61,9 @@ export interface AlertDialogProps {
   onCancel?: () => void;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
   isOpen?: boolean;
-  /** Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes. */
+  /** Starts open, when uncontrolled. */
   defaultOpen?: boolean;
-  /** Receive open changes from the alert dialog; use it to synchronize controlled state. */
+  /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
   className?: string;
 }
@@ -131,7 +131,7 @@ export function AlertDialog({
           {hold ? (
             // Sighted hint; screen readers get the same instruction on the button itself.
             // Spacing from optional body children comes from DialogBody's flex gap.
-            <p aria-hidden data-slot="alert-dialog-hold-hint" className="text-xs text-foreground-tertiary">
+            <p aria-hidden data-slot="alert-dialog-hold-hint" className="m-0 text-xs text-foreground-tertiary">
               {t("Press and hold the button for {seconds} seconds to confirm.", { seconds: formatSeconds(holdDurationMs) })}
             </p>
           ) : null}

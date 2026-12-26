@@ -95,7 +95,7 @@ describe("PageBar", () => {
   });
   it("aligns its breadcrumb gutter with the shell content at both breakpoints", () => {
     render(<Shell />);
-    expect(screen.getByRole("banner").firstElementChild).toHaveClass("px-4", "md:px-6");
+    expect(screen.getByRole("banner").firstElementChild).toHaveClass("ps-4", "md:px-6");
   });
   it("titles every page: the last crumb is the h1 even without a PageHeader", () => {
     render(<Shell crumbs={[{ label: "Settings", href: "/settings" }, { label: "Appearance" }]} />);

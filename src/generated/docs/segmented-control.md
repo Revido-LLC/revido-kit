@@ -34,14 +34,14 @@ each edge that hides more, and keeps the selected choice in view.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-label` (required) | `string` |  | Accessible name for the segmented control; provide it when the control needs a clear label. |
-| `onChange` (required) | `(value: T) => void` |  | Receive changes from the segmented control; use it to update controlled application state. |
-| `options` (required) | `readonly SegmentedControlOption<T>[]` |  | Options rendered by the segmented control; provide them when configuring its content. |
-| `value` (required) | `T` |  | Controlled value displayed by the segmented control; provide it when the application owns the current value. |
-| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `aria-label` (required) | `string` |  | Accessible name of the group. |
+| `onChange` (required) | `(value: T) => void` |  | Called with the value of the option the person picks. |
+| `options` (required) | `readonly SegmentedControlOption<T>[]` |  | The choices, in order. |
+| `value` (required) | `T` |  | Value of the selected option. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `emphasis` | `"neutral" \| "primary"` | `"neutral"` | Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment. |
 | `hideLabelsBelow` | `"sm" \| "md"` |  | Hide the labels visually below this breakpoint (icons stay; the label stays the accessible name). For view switches in tight toolbars on small screens. Every option needs a `leading` visual. |
-| `iconOnly` | `boolean` | `false` | Show only option icons in segmented control; use it when an accessible label is still provided. |
+| `iconOnly` | `boolean` | `false` | Shows only the icons; each label becomes the accessible name and a tooltip. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control size for the segmented control; choose a compact size in dense layouts or a larger size for touch targets. |
 
 ## Examples
@@ -118,9 +118,9 @@ Usage fragment · Supply the application values shown below.
 
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
+- `--shadow-card` — Card elevation, scaled by the theme's shadow.card. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark 0 0 #0000)
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button. (9999px)
 
 ## Related
 
@@ -142,7 +142,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "value": {
       "type": "string",
-      "description": "Controlled value displayed by the segmented control; provide it when the application owns the current value."
+      "description": "Value of the selected option."
     },
     "options": {
       "type": "array",
@@ -151,15 +151,15 @@ Usage fragment · Supply the application values shown below.
         "properties": {
           "label": {
             "type": "string",
-            "description": "Accessible name for the option; provide it when the control needs a clear label."
+            "description": "Visible text of the option, and its accessible name."
           },
           "description": {
             "type": "string",
-            "description": "Supporting description below the option title; provide it when the title needs context."
+            "description": "Supporting line, for a label that needs context."
           },
           "meta": {
             "type": "string",
-            "description": "Compact list-only metadata, such as a person's project or organization role."
+            "description": "Short extra text in lists, such as a person's role."
           },
           "leading": {
             "oneOf": [
@@ -341,19 +341,19 @@ Usage fragment · Supply the application values shown below.
                 "additionalProperties": false
               }
             ],
-            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+            "description": "Icon, avatar, status or other visual before the label."
           },
           "shortcut": {
             "type": "string",
-            "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+            "description": "Shows a keyboard shortcut; the app registers the shortcut itself."
           },
           "isDisabled": {
             "type": "boolean",
-            "description": "Disable interaction with the option; use it when the action is unavailable."
+            "description": "The option cannot be chosen now."
           },
           "disabledReason": {
             "type": "string",
-            "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+            "description": "With `isDisabled`, why the option cannot be chosen."
           },
           "tone": {
             "type": "string",
@@ -361,14 +361,14 @@ Usage fragment · Supply the application values shown below.
               "default",
               "danger"
             ],
-            "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+            "description": "Colour by intent: `danger` for a destructive action."
           },
           "keywords": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Extra search terms for option; provide them when users may search by synonyms."
+            "description": "Extra search terms, such as synonyms."
           },
           "value": {
             "type": "string"
@@ -380,7 +380,7 @@ Usage fragment · Supply the application values shown below.
         ],
         "additionalProperties": false
       },
-      "description": "Options rendered by the segmented control; provide them when configuring its content."
+      "description": "The choices, in order."
     },
     "size": {
       "type": "string",
@@ -403,7 +403,7 @@ Usage fragment · Supply the application values shown below.
     },
     "iconOnly": {
       "type": "boolean",
-      "description": "Show only option icons in segmented control; use it when an accessible label is still provided.",
+      "description": "Shows only the icons; each label becomes the accessible name and a tooltip.",
       "default": false
     },
     "hideLabelsBelow": {
@@ -416,7 +416,7 @@ Usage fragment · Supply the application values shown below.
     },
     "className": {
       "type": "string",
-      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -453,4 +453,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Unsupported props
 
-- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChange` — Event handler; use component events/actions with an app binding.

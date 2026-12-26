@@ -37,6 +37,7 @@ export const { meta, examples } = defineExamples(
       "foreground-tertiary",
       "foreground-quaternary",
       "border-subtle",
+      "radius-button",
       "radius-pill",
     ],
     subcomponents: ["RangeCalendar"],

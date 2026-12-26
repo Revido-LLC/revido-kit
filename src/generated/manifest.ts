@@ -3,7 +3,7 @@ import type { KitManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const manifest: KitManifest = {
-  "kitVersion": "0.37.0",
+  "kitVersion": "0.37.1",
   "schemaVersion": 1,
   "components": [
     {

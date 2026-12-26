@@ -25,6 +25,7 @@ import {
 import { cn } from "../../lib/cn";
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
+import { useRememberOpeners } from "../../lib/openers";
 import { kitLayerStyle, popoverSurface, popoverWidths, useOverlayPlacement } from "../../lib/overlay";
 
 const menuListClass = "max-h-[inherit] min-w-(--menu-min-width) overflow-auto py-1 outline-none";
@@ -102,7 +103,7 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
       className={cn(popoverSurface, popoverWidths[size], className)}
       style={kitLayerStyle}
     >
-      <AriaMenu data-slot="menu" className={menuListClass} {...props} />
+      <MenuList data-slot="menu" {...props} />
     </AriaPopover>
   );
 }
@@ -297,8 +298,13 @@ export function ContextMenu<T extends object>({
         className={cn(popoverSurface, className)}
         style={kitLayerStyle}
       >
-        <AriaMenu aria-label={ariaLabel} autoFocus="first" onClose={onClose} className={menuListClass} {...props} />
+        <MenuList aria-label={ariaLabel} autoFocus="first" onClose={onClose} {...props} />
       </AriaPopover>
     </>
   );
+}
+
+/** The list itself. A sheet or dialog opened from one of its items gives focus back to what opened this menu. */
+function MenuList<T extends object>(props: AriaMenuProps<T>) {
+  return <AriaMenu ref={useRememberOpeners()} className={menuListClass} {...props} />;
 }

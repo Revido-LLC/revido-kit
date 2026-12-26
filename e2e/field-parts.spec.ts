@@ -174,3 +174,28 @@ test("a language Chromium has no data for reads 3,80 as 3.8 and shows the app's 
   await expect(dialog.locator("th").first()).toHaveText(/Hën|Die/);
   await expect(dialog.locator("header").getByRole("button", { name: "Para" })).toBeVisible();
 });
+
+test("a required field turns red after a mistake or a submit, not before", async ({ page }) => {
+  await page.goto("/field-parts.html");
+  const form = page.getByRole("form", { name: "Sign in" });
+  const fields = { email: form.getByLabel("Work email"), reason: form.getByLabel("Reason"), password: form.getByLabel("Password") };
+  // Against the border of a field in an error, so the test does not repeat the color.
+  const red = await fields.email.evaluate((input) => {
+    input.setAttribute("aria-invalid", "true");
+    input.getAnimations().forEach((each) => each.finish());
+    const color = getComputedStyle(input).borderTopColor;
+    input.removeAttribute("aria-invalid");
+    return color;
+  });
+  for (const field of Object.values(fields)) await expect(field).not.toHaveCSS("border-top-color", red);
+  await fields.email.fill("sam");
+  await expect(fields.email).not.toHaveCSS("border-top-color", red);
+  await fields.email.blur();
+  await expect(fields.email).toHaveCSS("border-top-color", red);
+  await fields.email.fill("sam@example.com");
+  await expect(fields.email).not.toHaveCSS("border-top-color", red);
+  await expect(fields.reason).not.toHaveCSS("border-top-color", red);
+  await form.getByRole("button", { name: "Sign in" }).click();
+  await expect(fields.reason).toHaveCSS("border-top-color", red);
+  await expect(fields.password).toHaveCSS("border-top-color", red);
+});

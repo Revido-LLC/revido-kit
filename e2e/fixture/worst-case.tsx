@@ -114,6 +114,8 @@ PARTS.table = () => (
 
 const root = createRoot(document.getElementById("root")!);
 const part = params.get("part") ?? "rows";
+const show = Object.hasOwn(PARTS, part) ? PARTS[part] : undefined;
+if (part !== "frame" && typeof show !== "function") throw new Error(`There is no part ${part}. Use frame, ${Object.keys(PARTS).join(", ")}.`);
 const nav = (
   <Sidebar aria-label="Main">
     <SidebarHeader><SidebarToggle /></SidebarHeader>
@@ -127,6 +129,6 @@ const nav = (
 root.render(
   <KitProvider locale={rtl ? "ar-EG" : "en-GB"} motion={false}>
     {part === "frame" ? <SidebarProvider><div className="flex h-dvh"><AppFrame sidebar={nav}><header className="flex items-center gap-2 p-2"><SidebarTrigger /><ThreadHeader className="min-w-0 flex-1" title={LONG} description={EMAIL} /></header><Conversation width="wide" aria-label="Messages" footer={PARTS.composer!()}>{PARTS.chat!()}</Conversation></AppFrame></div></SidebarProvider>
-      : <main className="min-h-screen bg-background p-4 text-foreground"><Boundary>{PARTS[part]!()}</Boundary></main>}
+      : <main className="min-h-screen bg-background p-4 text-foreground"><Boundary>{typeof show === "function" ? show() : null}</Boundary></main>}
   </KitProvider>,
 );

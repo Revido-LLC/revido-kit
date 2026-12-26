@@ -144,7 +144,8 @@ export function ConversationRow({
               // Beside the description, not in it: a button is not part of the row's name.
               <div
                 data-slot="conversation-row-notice-action"
-                className="col-start-3 row-start-4 flex items-center justify-self-end ps-3 pt-1"
+                // A long label takes two lines before the button leaves a small screen.
+                className="col-start-3 row-start-4 flex items-center justify-self-end ps-3 pt-1 *:h-auto *:min-h-control-height-sm *:shrink *:whitespace-normal"
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={(event) => event.stopPropagation()}
               >

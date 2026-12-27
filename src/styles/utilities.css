@@ -101,17 +101,19 @@
  * The row says it for everything inside: a Button does not mark its own focus.
  * On touch neither state applies: they simply show.
  * The hidden actions stay in the page, so the keyboard and screen readers always reach them.
+ * The selectors end in the class itself, never in `:has(…) *`: with that, a browser styles the whole page again
+ * for every small change anywhere on it.
  */
 @custom-variant row-actions-idle {
   @media (hover: hover) and (pointer: fine) {
-    &:is([data-slot="conversation-row"]:not(:hover, [data-focus-visible], [data-focus-visible-within]):not(:has([aria-expanded="true"])) *) {
+    [data-slot="conversation-row"]:not(:hover, [data-focus-visible], [data-focus-visible-within]):not(:has([aria-expanded="true"])) & {
       @slot;
     }
   }
 }
 @custom-variant row-actions-shown {
   @media (hover: hover) and (pointer: fine) {
-    &:is([data-slot="conversation-row"]:is(:hover, [data-focus-visible], [data-focus-visible-within]) *, [data-slot="conversation-row"]:has([aria-expanded="true"]) *) {
+    [data-slot="conversation-row"]:is(:hover, [data-focus-visible], [data-focus-visible-within], :has([aria-expanded="true"])) & {
       @slot;
     }
   }

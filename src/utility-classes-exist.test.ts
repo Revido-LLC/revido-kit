@@ -112,6 +112,31 @@ describe("every Kit utility class resolves to real CSS", () => {
     // One Tailwind build per class: a few seconds, and more on a busy machine.
   }, 30_000);
 
+  it("never makes a browser style the whole page again for a small change", () => {
+    // After `:has(…)`, a selector must end in a class or attribute. With `*` or a bare tag at the end, Chrome styles every
+    // element (or every one with that tag) again whenever anything on the page changes that the `:has()` might ask about.
+    const slow = (selector: string) => {
+      let text = selector.replace(/\\./g, "_");
+      for (let at = text.indexOf(":has("); at >= 0; at = text.indexOf(":has(")) {
+        let depth = 0;
+        let end = at + 4;
+        do depth += text[end] === "(" ? 1 : text[end] === ")" ? -1 : 0; while (depth > 0 && ++end < text.length);
+        text = `${text.slice(0, at)}§${text.slice(end + 1)}`;
+      }
+      return /§[^,{]*[\s>+~](?:\*|[a-z][a-z0-9-]*)(?=\s*(?:[),]|$))/.test(text);
+    };
+    expect(["._:is(.row:has(a) *)", ".x:not(:has([y=\"1\"])) *", ".x>div:has(>.y)>p"].map(slow)).toEqual([true, true, true]);
+    expect([".row:has(a *) ._", ".x:has(>p:last-child)+[data-y]", ".x:has(a), .y *", ".x:has(a) &", ".x:has(.y)"].map(slow)).toEqual([false, false, false, false, false]);
+
+    // Every word of the sources, comments too: an app's Tailwind reads those as well.
+    const words = files(SRC).flatMap((file) => readFileSync(file, "utf8").split(/[\s"'`]+/)).filter((word) => /has|row-actions/.test(word));
+    const css = build([...new Set(words)]).replace(/\/\*[\s\S]*?\*\//g, "");
+    const selectors = [...css.matchAll(/(?:^|[{};])\s*([^{};@]*:has\([^{};]*)\{/g)].map((match) => match[1]!.trim());
+    expect(selectors.filter(slow)).toEqual([]);
+    // Nested as Tailwind writes them: `&` is the class itself.
+    expect(selectors.filter((selector) => selector.includes("conversation-row") && selector.endsWith("&")).length).toBeGreaterThan(1);
+  });
+
   it("only references CSS variables that the tokens define", () => {
     const defined = new Set(
       [readFileSync(join(SRC, "generated/tokens.css"), "utf8"), readFileSync(join(SRC, "generated/theme.css"), "utf8"), readFileSync(join(SRC, "styles/base.css"), "utf8"), readFileSync(join(SRC, "styles/utilities.css"), "utf8")]

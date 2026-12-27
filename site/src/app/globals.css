@@ -232,8 +232,6 @@
 /* The theme editor is a tool of its own, and its plain views show only the components, for screenshots. */
 body:has([data-playground]) :is(.nav,.site-footer){display:none}
 .playground-code .code-block{margin:0;max-block-size:min(24rem,45dvh);padding:14px 16px;overflow:auto;border-radius:var(--radius-card);background:var(--background-sunken);font-family:var(--font-mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-/* A theme's font starts where the theme does, not at the page's body. */
-:is([data-slot=kit-theme-scope],[data-slot=kit-theme-portals]){font-family:var(--font-sans),sans-serif}
 [data-playground=stage]{--stage-accent:var(--primary);--stage-on-accent:var(--primary-foreground)}
 /* While parts can be chosen, the app does not react to the pointer. */
 [data-playground=stage][data-editing]{user-select:none}

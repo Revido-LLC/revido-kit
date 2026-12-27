@@ -37,7 +37,7 @@ export function PageCount({ count, title }: {
  * renders nothing — for record pages whose body shows its own record heading
  * (an editable title, a hero). Outside a PageProvider it does nothing.
  */
-export function PageTitle({ title, count, accessory, ancestors }: Omit<PageRegistration, "id">) {
+export function PageTitle({ title, count, accessory, ancestors }: Omit<PageRegistration, "id" | "hasActions">) {
   const id = useId();
   usePageRegistration({ id, title, count, accessory, ancestors });
   return null;
@@ -212,12 +212,12 @@ export function PageHeader({
 }: PageHeaderProps) {
   const id = useId();
   const context = usePageContext();
-  usePageRegistration({ id, title, count, accessory, accessoryPlacement, ancestors });
+  const hasCustom = Children.toArray(children).length > 0;
+  const hasStructured = Boolean(primaryAction) || secondaryActions.length > 0 || overflowActions.length > 0 || Boolean(overflowMenuLeading);
+  usePageRegistration({ id, title, count, accessory, accessoryPlacement, hasActions: hasCustom || hasStructured, ancestors });
   const active = useActivePage();
   const mounted = useMounted();
   const isDesktop = useIsDesktopBar();
-  const hasCustom = Children.toArray(children).length > 0;
-  const hasStructured = Boolean(primaryAction) || secondaryActions.length > 0 || overflowActions.length > 0 || Boolean(overflowMenuLeading);
 
   const fullActions = (
     <>

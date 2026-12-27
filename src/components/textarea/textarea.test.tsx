@@ -24,7 +24,20 @@ describe("Textarea", () => {
     const className = screen.getByRole("textbox").className;
     expect(className).toContain("rounded-control");
     expect(screen.getByRole("textbox")).toHaveAttribute("rows", "4");
-    expect(className).not.toContain("min-h-(--size-step-20)");
+    expect(className).not.toContain("min-h-");
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("style");
     expect(className).toContain("aria-invalid:border-destructive");
+  });
+
+  it("makes room for the rows it is given, and lets the caller decide otherwise", () => {
+    render(<Textarea aria-label="Notes" rows={6} style={{ color: "red" }} />);
+    const textarea = screen.getByRole("textbox");
+    expect(textarea).toHaveAttribute("rows", "6");
+    expect(textarea.style.getPropertyValue("--textarea-rows")).toBe("6");
+    expect(textarea.style.color).toBe("red");
+    expect(textarea.className).toContain("min-h-[calc(var(--textarea-rows)*1lh");
+    cleanup();
+    render(<Textarea aria-label="Notes" rows={6} className="min-h-0" />);
+    expect(screen.getByRole("textbox").className.match(/min-h-\S+/g)).toEqual(["min-h-0"]);
   });
 });

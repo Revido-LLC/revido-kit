@@ -120,3 +120,17 @@ test("SidebarContent lg gives items the list row height and leaves nested and fo
   const row = await variable(page, "var(--size-row)", "height");
   expect(await heights()).toEqual({ Home: row, Users: "28px", Settings: row });
 });
+
+test("a scoped theme uses its own font and letter shapes, in its menus too, and leaves the page's", async ({ page }) => {
+  await page.goto("/theme-parts.html");
+  const type = ["font-family", "font-feature-settings"];
+  const trigger = page.getByRole("button", { name: "Serif" });
+  expect(await styles(trigger, ...type)).toEqual(["Georgia, serif", "normal"]);
+  await trigger.click();
+  expect(await styles(page.getByRole("menuitem", { name: "Open" }), ...type)).toEqual(["Georgia, serif", "normal"]);
+  const outside = await styles(page.getByTestId("label"), ...type);
+  expect(outside[0]).toContain("Inter");
+  expect(outside[1]).toContain("cv11");
+  // A caller's class wins over the theme's font.
+  expect(await styles(page.getByTestId("own-font"), "font-family")).toEqual(["Courier"]);
+});

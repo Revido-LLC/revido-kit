@@ -169,6 +169,16 @@ describe("PageBar", () => {
     expect(within(screen.getByRole("main")).queryByRole("button", { name: "New deal" })).toBeNull();
   });
 
+  it("tells the bar's other controls whether the page has actions", () => {
+    const page = (actions?: React.ReactNode) => <Shell><PageHeader title="Deals">{actions}</PageHeader></Shell>;
+    const { rerender } = render(page());
+    expect(screen.getByRole("banner")).not.toHaveAttribute("data-has-actions");
+    rerender(page(<Button>New deal</Button>));
+    expect(screen.getByRole("banner")).toHaveAttribute("data-has-actions");
+    rerender(page());
+    expect(screen.getByRole("banner")).not.toHaveAttribute("data-has-actions");
+  });
+
   it("keeps page actions as a right-aligned row in the page below md", () => {
     desktop = false;
     render(
@@ -228,6 +238,15 @@ describe("PageBar titleSize", () => {
     expect(nav.querySelector("ol")).toHaveClass("text-xl", "font-semibold");
     expect(within(nav).getByRole("link", { name: "Settings" })).toHaveClass("h-(--size-step-8)");
     expect(screen.getByRole("banner")).toHaveAttribute("data-title-size", "large");
+  });
+
+  it("has a size between the two, for the title and the trail alike", () => {
+    render(<PageProvider><PageBar titleSize="medium" crumbs={CRUMBS} /></PageProvider>);
+    expect(screen.getByRole("heading", { level: 1, name: "My details" })).toHaveClass("text-base", "font-semibold");
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(nav.querySelector("ol")).toHaveClass("text-base", "font-semibold");
+    expect(within(nav).getByRole("link", { name: "Settings" })).toHaveClass("h-(--size-step-7)");
+    expect(screen.getByRole("banner")).toHaveAttribute("data-title-size", "medium");
   });
 
   it("keeps the large type when a PageHeader supplies the title", () => {

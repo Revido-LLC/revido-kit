@@ -11,11 +11,12 @@ import { PageCount } from "./page-header";
 import { useActivePage, usePageContext } from "./page-context";
 
 /** Type of the page bar title and its ancestor trail. */
-export type PageBarTitleSize = "default" | "large";
+export type PageBarTitleSize = "default" | "medium" | "large";
 
 /** The heading type for each `titleSize`; the one place a title style lives. */
 const PAGE_BAR_TITLE_TYPE: Record<PageBarTitleSize, string> = {
   default: "text-body font-medium",
+  medium: "text-base font-semibold",
   large: "text-xl font-semibold",
 };
 
@@ -34,8 +35,9 @@ export interface PageBarProps {
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /**
    * Type of the page title and of the ancestor trail before it, as one line.
-   * `default` is the compact 13px bar title; `large` is the page-title size (as
-   * PageHeader's h1) for apps whose bar is the page's only visible title.
+   * `default` is the compact 13px bar title; `large` is the 20px page-title size (as
+   * PageHeader's h1) for apps whose bar is the page's only visible title; `medium`
+   * is 16px, for such a bar where the title shares its row with other controls.
    */
   titleSize?: PageBarTitleSize;
   className?: string;
@@ -51,8 +53,10 @@ export interface PageBarProps {
  * to the edge, so more of the title fits.
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
- * `group/page-bar`, so trailing controls can compact themselves while a page
- * has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.
+ * `group/page-bar` and, while a page has bar actions, `data-has-actions`, so trailing controls can compact
+ * themselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).
+ * Do not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every
+ * small change on it.
  */
 export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize = "default", className }: PageBarProps) {
   const t = useKitMessages();
@@ -77,6 +81,7 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
       role={headingLevel === 1 ? "banner" : "none"}
       data-slot="page-bar"
       data-title-size={titleSize}
+      data-has-actions={active?.hasActions || undefined}
       className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}
     >
       <div className="flex min-h-(--header-height) items-center justify-between gap-1 ps-4 pe-2 py-1 md:gap-3 md:px-6">

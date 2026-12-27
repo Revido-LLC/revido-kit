@@ -60,6 +60,9 @@ function FieldParts() {
           <Checkbox>Check</Checkbox>
         </section>
       ))}
+      <section aria-label="Rows" className="flex flex-col gap-3">
+        {(["sm", "md", "lg"] as const).map((size) => [undefined, 1, 5].map((rows) => <Textarea key={`${size}${rows}`} aria-label={`${size} ${rows ?? "none"}`} size={size} rows={rows} />))}
+      </section>
       <form aria-label="Sign in" className="flex flex-col gap-4" onSubmit={(event) => event.preventDefault()}>
         <Input aria-label="Work email" type="email" required />
         <Textarea aria-label="Reason" required />

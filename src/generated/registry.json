@@ -3012,7 +3012,7 @@
         },
         {
           "name": "Large",
-          "description": "`size=\"large\"` sets the whole trail to the page-title size. PageBar passes it for `titleSize=\"large\"`.",
+          "description": "`size=\"large\"` sets the whole trail to the page-title size. `medium` sits between that and the compact default. PageBar passes its `titleSize` on.",
           "code": "<Breadcrumbs size=\"large\" items={trail} />"
         },
         {
@@ -3064,7 +3064,7 @@
           "type": "BreadcrumbsSize",
           "required": false,
           "default": "\"default\"",
-          "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
+          "description": "Type of the trail. `medium` and `large` match a page title of that size (PageBar `titleSize`). Default `\"default\"`.",
           "source": "kit"
         }
       ]
@@ -18999,7 +18999,7 @@
       "category": "layout",
       "status": "beta",
       "description": "Apply one Kit theme to a region and the overlays it opens.",
-      "docs": "Scope a theme to a subtree and its overlays. The overlay host escapes\nclipping containers and stays inside an existing modal boundary.",
+      "docs": "Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes\nclipping containers and stays inside an existing modal boundary.\nThe app loads the font's files itself.",
       "whenToUse": [
         "Show a themed preview or embed a differently themed app in an existing page."
       ],
@@ -24861,6 +24861,11 @@
           "code": "<PageProvider>\n  <PageBar titleSize=\"large\" crumbs={[{ label: \"Settings\", href: \"/settings\" }, { label: \"My details\" }]} />\n  <PageContent>{children}</PageContent>\n</PageProvider>"
         },
         {
+          "name": "Medium page title",
+          "description": "`titleSize=\"medium\"` sets the bar title and its ancestor trail to 16px, between the compact bar and a large title.",
+          "code": "<PageProvider>\n  <PageBar titleSize=\"medium\" crumbs={[{ label: \"Settings\", href: \"/settings\" }, { label: \"My details\" }]} />\n  <PageContent>{children}</PageContent>\n</PageProvider>"
+        },
+        {
           "name": "Long record title",
           "description": "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
           "code": "<PageProvider>\n  <PageBar crumbs={[{ label: \"Projects\", href: \"/projects\" }, { label: record.name }]} />\n  <PageContent><Page><PageHeader title={record.name} /></Page></PageContent>\n</PageProvider>"
@@ -24913,7 +24918,7 @@
       "category": "layout",
       "status": "stable",
       "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
-      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.",
+      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar` and, while a page has bar actions, `data-has-actions`, so trailing controls can compact\nthemselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).\nDo not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every\nsmall change on it.",
       "whenToUse": [
         "Use PageBar when composing Page.",
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
@@ -24988,7 +24993,7 @@
           "type": "PageBarTitleSize",
           "required": false,
           "default": "\"default\"",
-          "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+          "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the 20px page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title; `medium`\nis 16px, for such a bar where the title shares its row with other controls.",
           "source": "kit"
         },
         {
@@ -38698,7 +38703,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Multi-line native text input styled like Input; grows with its content.",
-      "docs": "Multi-line text input: a native `<textarea>` (every textarea prop and\n`ref`) styled like Input, with four rows by default and growing with its content\nwhere `field-sizing` is supported.\n\nFor new forms with a label and validation, use `<TextField multiline>`.",
+      "docs": "Multi-line text input: a native `<textarea>` (every textarea prop and\n`ref`) styled like Input. It starts at `rows` lines, or at one without `rows`, and\ngrows with its content. A browser without `field-sizing` keeps it at `rows` lines, or four.\n\nFor new forms with a label and validation, use `<TextField multiline>`.",
       "whenToUse": [
         "Notes, descriptions and comments — free text longer than one line."
       ],
@@ -38746,12 +38751,24 @@
           "code": "<Label htmlFor=\"notes\">Notes</Label>\n<Textarea id=\"notes\" placeholder=\"Add a note…\" />"
         },
         {
+          "name": "Rows",
+          "description": "`rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.",
+          "code": "<Textarea aria-label=\"Short reply\" />\n<Textarea aria-label=\"Description\" rows={5} />"
+        },
+        {
           "name": "States",
           "description": "Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.",
           "code": "<Textarea aria-invalid />\n<Textarea disabled />"
         }
       ],
       "props": [
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it.",
+          "source": "kit"
+        },
         {
           "name": "size",
           "type": "ControlSize",

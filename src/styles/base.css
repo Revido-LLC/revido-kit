@@ -30,7 +30,10 @@
 }
 
 @layer base {
-  html {
+  /* A scoped theme sets the font again: text takes it from the page, where the page's own theme is already filled in. */
+  html,
+  [data-slot="kit-theme-scope"],
+  [data-slot="kit-theme-portals"] {
     font-family: var(--font-sans);
     font-feature-settings: var(--font-features);
     font-optical-sizing: auto;

@@ -1,5 +1,17 @@
 # @revido/kit
 
+## 0.37.2
+
+### Patch Changes
+
+- cfca2ad: Large pages respond faster. Some Kit styles made the browser style every element on the page again after each small change, such as a menu that opens or a row that is added. Those styles now only touch the few elements they are about: in an inbox with 200 conversations, about 270 instead of 7,700.
+
+  `PageBar` carries `data-has-actions` while its page has actions, so controls in the bar can compact themselves with an `md:group-data-has-actions/page-bar:` class. The docs suggested a `group-has-[…]` class for this, which has the same cost: replace it if your app uses it.
+
+- fbdb82c: `PageBar` has `titleSize="medium"`: a 16px title and trail, between the compact bar and `large`. `Breadcrumbs` has the same `size="medium"`.
+- fbdb82c: `Textarea` makes room for the `rows` you give it: `rows={5}` starts at five lines and grows with its text. Until now browsers that size a field by its content ignored it and showed one line. This is a minimum height, so it wins over a smaller `h-*` or `max-h-*` class; add `min-h-0` where you want that. Without `rows` nothing changes.
+- fbdb82c: `KitThemeScope` uses its theme's own font, also in menus and dialogs opened from it. It showed the font of the page around it. The scope does not load the font's files. If your app sets a font on the page without the theme, put that font in the scope's theme too (`createTheme({ font: { sans: … } })`).
+
 ## 0.37.1
 
 ### Patch Changes

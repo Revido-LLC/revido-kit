@@ -12,6 +12,8 @@ const overlayRoots = new Set(["popover", "menu", "dialog", "sheet", "peek", "too
 const positionedRoots = new Set(["count-chip", "responsive-panel"]);
 // Roots whose size is their own state (sidebar rail vs full width): token values only, with a `// size-exception:` reason.
 const stateSizedRoots = new Set(["sidebar"]);
+// Roots with a prop that is a size, as on the native element: only a height made from that prop, with the same comment.
+const propSizedRoots = new Map([["textarea", "min-h-[calc(var(--textarea-rows)*1lh"]]);
 const readingSurfaces = new Set(["conversation-empty", "prose"]);
 const dimension = /(?:^|:)(?:!?-?)(?:w|h|min-w|max-w|min-h|max-h|size)-(.+)$/;
 const rawFixed = /(?:^|:)(?:!?-?)(?:w|h|min-w|max-w|min-h|max-h|size)-(?:\d+(?:\.\d+)?|\[\d+(?:\.\d+)?(?:px|rem|em|%)\])(?:!|$)/;
@@ -60,7 +62,9 @@ function violations(file: string, source: string): string[] {
             const readingCap = readingSurfaces.has(stem ?? "") && token.startsWith("max-w-");
             const overlayCap = overlayRoots.has(stem ?? "") && (value.startsWith("(") || value === "full");
             const stateSize = stateSizedRoots.has(stem ?? "") && value.startsWith("(--") && classes.getText(parsed).includes("// size-exception:");
-            if (!readingCap && !overlayCap && !stateSize) errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(classes.getStart(parsed)).line + 1}: root ${token}`);
+            const sizeProp = propSizedRoots.get(stem ?? "");
+            const propSize = sizeProp !== undefined && token.startsWith(sizeProp) && classes.getText(parsed).includes("// size-exception:");
+            if (!readingCap && !overlayCap && !stateSize && !propSize) errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(classes.getStart(parsed)).line + 1}: root ${token}`);
           }
           if (overlays.has(tag) && /^(?:\d|\[)/.test(value)) errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(classes.getStart(parsed)).line + 1}: overlay ${token}`);
         }

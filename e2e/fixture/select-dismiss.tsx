@@ -4,7 +4,7 @@ import { KitProvider } from "../../src/providers/kit-provider";
 import { Button } from "../../src/components/button/button";
 import { Popover, PopoverTrigger } from "../../src/components/popover/popover";
 import { Select } from "../../src/components/select/select";
-import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../../src/components/sheet/sheet";
+import { Sheet, SheetBody, SheetHeader, SheetTitle } from "../../src/components/sheet/sheet";
 import "./style.css";
 
 const CURRENCIES = [{ id: "eur", label: "Euro" }, { id: "usd", label: "US dollar" }];
@@ -16,6 +16,24 @@ function Behind({ label }: { label: string }) {
   return <div data-testid={label} onPointerDown={add} onMouseDown={add} onClick={add} className="w-(--size-step-64) bg-background-sunken p-4">{label}: {count}</div>;
 }
 
+function WithSheet() {
+  const [isOpen, setOpen] = useState(false);
+  return <>
+    <Button variant="outline" onPress={() => setOpen(true)}>Open sheet</Button>
+    <Sheet isOpen={isOpen} onOpenChange={setOpen}>
+      <SheetHeader><SheetTitle>Sheet</SheetTitle></SheetHeader>
+      <SheetBody>
+        <div className="flex flex-col items-start gap-6">
+          <PopoverTrigger>
+            <Button variant="outline">Open popover</Button>
+            <Popover aria-label="Options"><div className="flex flex-col gap-3"><Behind label="Inner" /><Select label="Unit" items={CURRENCIES} /></div></Popover>
+          </PopoverTrigger>
+        </div>
+      </SheetBody>
+    </Sheet>
+  </>;
+}
+
 createRoot(document.getElementById("root")!).render(
   <KitProvider locale="en-US">
     <div className="flex flex-col items-start gap-6 p-6">
@@ -23,20 +41,7 @@ createRoot(document.getElementById("root")!).render(
       <div className="w-(--size-step-64)"><Select label="Currency" items={CURRENCIES} /></div>
       <div className="h-(--size-step-24)" />
       <Behind label="Row" />
-      <SheetTrigger>
-        <Button variant="outline">Open sheet</Button>
-        <SheetContent>
-          <SheetHeader><SheetTitle>Sheet</SheetTitle></SheetHeader>
-          <SheetBody>
-            <div className="flex flex-col items-start gap-6">
-              <PopoverTrigger>
-                <Button variant="outline">Open popover</Button>
-                <Popover aria-label="Options"><div className="flex flex-col gap-3"><Behind label="Inner" /><Select label="Unit" items={CURRENCIES} /></div></Popover>
-              </PopoverTrigger>
-            </div>
-          </SheetBody>
-        </SheetContent>
-      </SheetTrigger>
+      <WithSheet />
     </div>
   </KitProvider>,
 );

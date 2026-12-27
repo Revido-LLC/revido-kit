@@ -9,6 +9,7 @@ import { SelectItem } from "../components/select/select";
 import { kitLayerStyle, popoverSurface } from "../lib/overlay";
 import { choice, choiceButton } from "../lib/chip-styles";
 import { cn } from "../lib/cn";
+import { useResizeObserver } from "../lib/use-resize-observer";
 import type { SuggestionMenuState } from "./extensions/suggestions";
 
 export type MenuPlacement = "auto" | "top" | "bottom";
@@ -103,12 +104,7 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
   useLayoutEffect(measure, [state, placement, anchorRef]);
   // The list sizes itself under the cap; place the actual box before paint.
   useLayoutEffect(position);
-  useEffect(() => {
-    if (!menuRef.current || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(position);
-    observer.observe(menuRef.current);
-    return () => observer.disconnect();
-  }, [state, placement, anchorRef, Boolean(layout)]);
+  useResizeObserver(menuRef, position, [state, placement, anchorRef, Boolean(layout)]);
   useEffect(() => {
     const visual = window.visualViewport;
     visual?.addEventListener("resize", measure);

@@ -3,6 +3,7 @@
 import { ExternalLink, Minus, Plus, ScanLine } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import { useResizeObserver } from "../../lib/use-resize-observer";
 import { useKitMessages } from "../../providers/kit-messages";
 import { AudioPlayer } from "../audio-player/audio-player";
 import { Button } from "../button/button";
@@ -177,11 +178,7 @@ function PdfPages({ blob, name, maxPages, onError }: { blob?: Blob; name: string
     })();
     return () => { live = false; release(); };
   }, [blob, onError]);
-  useEffect(() => {
-    const node = scroller.current; if (!node) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry!.contentRect.width)));
-    observer.observe(node); return () => observer.disconnect();
-  }, []);
+  useResizeObserver(scroller, (_, [entry]) => setWidth(Math.round(entry!.contentRect.width)), []);
   useEffect(() => {
     const host = pagesRef.current; if (!doc || !host || width < 40) return;
     let live = true; const tasks: Array<{ cancel(): void }> = [];

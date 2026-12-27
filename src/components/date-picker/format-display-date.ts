@@ -1,4 +1,5 @@
 import { dateTemplateParts, type DateText, type DateTextPart } from "../../lib/date-names";
+import { cachedDateTimeFormat } from "../../lib/intl-formatters";
 
 export type DisplayFormat = "numeric" | "month-day" | "day-month";
 type DateFields = { year: number; month: number; day: number };
@@ -20,7 +21,7 @@ export function displayField(field: Field, value: number, format: Exclude<Displa
   if (field === "month") {
     const custom = dateText?.customMonth(value, "short");
     if (custom) return custom;
-    const name = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" })
+    const name = cachedDateTimeFormat(locale, { month: "short", timeZone: "UTC" })
       .format(new Date(Date.UTC(2000, value - 1, 1)))
       .replace(/\.$/, "");
     return new Intl.Locale(locale).language === "en" && name === "Sept" ? "Sep" : name;

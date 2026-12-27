@@ -25,6 +25,7 @@ import type { OptionLeading } from "../option/option";
 import { cn } from "../../lib/cn";
 import { useKitMessages } from "../../providers/kit-messages";
 import { interactiveMotion } from "../../lib/surface-styles";
+import { observeResize } from "../../lib/use-resize-observer";
 import { Menu, MenuItem } from "../menu/menu";
 import { SegmentIndicator, useSegmentIndicator } from "./segment-indicator";
 import { segmentStyles } from "./segment-styles";
@@ -330,18 +331,13 @@ export function TabList<T extends object>({ className, children, items, overflow
       setCollapsed(next);
     }
     measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver((entries) => {
+    return observeResize([list, parent, ...list.querySelectorAll(SEGMENT_SELECTOR)], (entries) => {
       const entry = entries.find((item) => item.target === parent) ?? entries.find((item) => item.target === list);
       if (entry && entry.contentRect.width > 0) {
         availableWidth.current = entry.contentRect.width - (entry.target === parent ? padding(list) : 0);
       }
       measure();
     });
-    observer.observe(list);
-    if (parent) observer.observe(parent);
-    for (const segment of list.querySelectorAll(SEGMENT_SELECTOR)) observer.observe(segment);
-    return () => observer.disconnect();
   }, [tabs, explicit, selectedKey, setCollapsed, state, size, variant, showMore, triggerRef, refolds]);
 
   const close = () => {

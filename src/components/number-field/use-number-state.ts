@@ -1,6 +1,7 @@
 import { NumberParser } from "@internationalized/number";
 import { useMemo, useRef, useState } from "react";
 import { useNumberFieldState, type NumberFieldState, type NumberFieldStateOptions } from "react-stately/useNumberFieldState";
+import { cachedNumberFormat } from "../../lib/intl-formatters";
 import { decimalIndex, endsWord, findEdit, findNumber, formatWithSeparators, isSeparator, joinsNumbers, latinDigits, plainSigns, readDigits, resolveSeparators, withoutPoint, type IsTyped, type NumberSeparators, type TextEdit } from "../../lib/number-text";
 
 /** Adds without the noise of binary fractions: 0.1 + 0.2 is 0.3. */
@@ -188,7 +189,7 @@ function unitsOf(format: Intl.NumberFormat): string[] {
 
 /** Reads and writes numbers for one locale, format and set of separators. @internal */
 export function createNumberText(locale: string, formatOptions: Intl.NumberFormatOptions, custom: NumberSeparators) {
-  const format = new Intl.NumberFormat(locale, formatOptions);
+  const format = cachedNumberFormat(locale, formatOptions);
   const { style, currency, notation, maximumFractionDigits } = format.resolvedOptions();
   const separators = resolveSeparators(locale, custom, formatOptions);
   const isCustom = custom.decimal !== undefined || custom.group !== undefined;

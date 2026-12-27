@@ -3,6 +3,7 @@
 import { MoreHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import { observeResize } from "../../lib/use-resize-observer";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Menu, MenuTrigger } from "../menu/menu";
@@ -71,10 +72,9 @@ export function BulkActionBar({ ref, count, onClear, actions, overflowActions, i
     const root = document.documentElement;
     const publish = () => root.style.setProperty(BULK_ACTION_BAR_HEIGHT_VAR, `${node.parentElement!.offsetHeight}px`);
     publish();
-    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(publish);
-    observer?.observe(node);
+    const stopObserving = observeResize([node], publish);
     return () => {
-      observer?.disconnect();
+      stopObserving();
       root.style.removeProperty(BULK_ACTION_BAR_HEIGHT_VAR);
     };
   }, [mounted, open]);

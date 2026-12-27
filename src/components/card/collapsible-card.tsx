@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useDisclosure } from "react-aria";
 import { useDisclosureState } from "react-stately";
+import { usePersistedExpanded } from "../../hooks/use-persisted-expanded";
 import { cn } from "../../lib/cn";
 import { collapsiblePanel } from "../../lib/collapsible-panel";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
@@ -76,31 +77,7 @@ function CollapsibleCardRegion({
   const expandLabel = expandLabelOverride === undefined ? t("Show details") : expandLabelOverride;
   const collapseLabel = collapseLabelOverride === undefined ? t("Hide details") : collapseLabelOverride;
 
-  const [localExpanded, setLocalExpanded] = useState(() => {
-    try {
-      if (persistenceKey && typeof window !== "undefined") {
-        const stored = window.localStorage.getItem(`kit:card:${persistenceKey}`);
-        if (stored !== null) return stored === "true";
-      }
-    } catch {
-      /* Storage may be unavailable in private browsing; disclosure still works. */
-    }
-    return defaultExpanded;
-  });
-
-  const expanded = isExpanded ?? localExpanded;
-
-  function setExpanded(next: boolean) {
-    setLocalExpanded(next);
-    onExpandedChange?.(next);
-    try {
-      if (persistenceKey && typeof window !== "undefined") {
-        window.localStorage.setItem(`kit:card:${persistenceKey}`, String(next));
-      }
-    } catch {
-      /* Persistence is a convenience, never a requirement. */
-    }
-  }
+  const [expanded, setExpanded] = usePersistedExpanded({ storageKey: persistenceKey ? `kit:card:${persistenceKey}` : undefined, defaultExpanded, isExpanded, onExpandedChange });
 
   const panelRef = useRef<HTMLDivElement>(null);
   const { panelProps } = useDisclosure({ isExpanded: expanded }, useDisclosureState({ isExpanded: expanded }), panelRef);

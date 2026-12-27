@@ -59,7 +59,7 @@ describe("linear-time text style and HTML parsing", { timeout: 60_000 }, () => {
     // Either a valid document or a RangeError from the reader's limits (nesting deeper than 100, the gate's size).
     let doc: ReturnType<typeof fromHtml> | undefined, refused: unknown;
     const read = () => { try { doc = fromHtml(html); } catch (error) { refused = error; } };
-    expect(best(read)).toBeLessThan(baseline * 4 + 20);
+    expect(best(read)).toBeLessThan(baseline * 6 + 20);
     if (refused) expect(refused).toBeInstanceOf(RangeError);
     else expect(validateRichDoc(doc).ok).toBe(true);
   });

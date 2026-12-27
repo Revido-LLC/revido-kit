@@ -3,7 +3,7 @@ import { AVATAR_COLORS, avatarShades } from "./avatar-colors";
 import { COMPOSER_SHADOW } from "./composer-shadow";
 import { clampToSrgb, compositeOver, contrastRatio, hexToOklch, oklchToSrgb, parseOklch } from "./color";
 import { accent, hued, neutral, oklch, scale, scaleEntries, SCALE_STEPS, type ScaleName, type ScaleStep } from "./ramp";
-import { createTheme, inMode } from "./theme";
+import { createTheme, inMode, revidoTheme } from "./theme";
 import type { CurrentItemLook, Mode, PerMode, Strength, SurfaceName, ThemeInput, TokenDef } from "./types";
 
 /**
@@ -24,6 +24,8 @@ const FEEDBACK = {
   warning: { scale: "warning", hue: 70, darkLightness: 0.82 },
   info: { scale: "info", hue: 245, darkLightness: 0.76 },
 } as const;
+
+interface OklchChannels { l: number; c: number; h: number }
 
 const CATEGORICAL_HUES = [264, 150, 75, 300, 27, 190, 50, 350] as const;
 
@@ -345,8 +347,17 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   ];
 
   // ── Feedback ─────────────────────────────────────────────────────────────
+  /** The soft tint of a status. Its hue turns as far as the theme's color did from the Kit's own, and a grayer color has a grayer tint. */
+  const softened = ({ scale: name, hue }: (typeof FEEDBACK)[keyof typeof FEEDBACK]) => {
+    const [own, kit] = [theme.colors[name], revidoTheme.colors[name]].map((value) => typeof value === "string" ? hexToOklch(value) : value) as [OklchChannels, OklchChannels];
+    // A gray has no hue to follow.
+    const turned = own.c < 0.02 ? hue : (hue + own.h - kit.h + 360) % 360;
+    const chroma = 0.15 * Math.min(own.c / kit.c, 1);
+    return (lightness: number, alpha?: number) => hued(lightness, chroma, turned, alpha);
+  };
   for (const [role, spec] of Object.entries(FEEDBACK)) {
     const scaleName = spec.scale as ScaleName;
+    const soft = softened(spec);
     const darkStep = (Object.keys(SCALE_STEPS).map(Number) as ScaleStep[]).reduce((closest, step) => {
       const lightness = Number(/^oklch\(([\d.]+)/.exec(scale(theme, scaleName, step))![1]);
       const closestLightness = Number(/^oklch\(([\d.]+)/.exec(scale(theme, scaleName, closest))![1]);
@@ -355,22 +366,27 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     tokens.push(
       color(role, `color.${role}.default`, scale(theme, scaleName, 500), scale(theme, scaleName, darkStep),
         `${role} text, icons and solid fills (AA on surfaces).`),
-      color(`${role}-subtle`, `color.${role}.subtle`, hued(0.6, 0.15, spec.hue, 0.1), hued(0.65, 0.15, spec.hue, 0.18),
+      color(`${role}-subtle`, `color.${role}.subtle`, soft(0.6, 0.1), soft(0.65, 0.18),
         `Soft ${role} tint for badges, callouts and the soft-tint ${role === "destructive" ? "danger button" : "chip"}.`),
       // Dark-mode feedback colours are light enough to read as text on dark
       // surfaces, so text ON a solid fill flips to near-black there.
       color(`${role}-foreground`, `color.${role}.foreground`, n(0), n(1000),
         `Text on a solid ${role} fill.`),
       color(`badge-${role === "destructive" ? "danger" : role}`, `color.badge.${role === "destructive" ? "danger" : role}`,
-        `color-mix(in srgb, ${hued(0.6, 0.15, spec.hue)} 10%, ${page})`,
-        `color-mix(in srgb, ${hued(0.65, 0.15, spec.hue)} 18%, ${darkPage})`,
+        `color-mix(in srgb, ${soft(0.6)} 10%, ${page})`,
+        `color-mix(in srgb, ${soft(0.65)} 18%, ${darkPage})`,
         `Opaque ${role} soft badge surface, including overlaid counts.`),
     );
   }
 
+  const danger = softened(FEEDBACK.destructive);
+  /** As strong as the hover can be while the theme's own error color still reads on it; never as faint as at rest. */
+  let dangerHover = 0.18;
+  const dangerReads = () => contrastRatio(rgbOf(scale(theme, "error", 500)), compositeOver(rgbOf(danger(0.6, dangerHover)), rgbOf(page))) >= 4.52;
+  while (dangerHover > 0.11 && !dangerReads()) dangerHover = Number((dangerHover - 0.01).toFixed(2));
   tokens.push(
     color("destructive-subtle-hover", "color.destructive.subtleHover",
-      hued(0.6, 0.15, 27, 0.18), hued(0.65, 0.15, 27, 0.28),
+      danger(0.6, dangerHover), danger(0.65, 0.28),
       "Hovered soft destructive button fill."),
   );
 

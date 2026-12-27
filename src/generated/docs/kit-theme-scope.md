@@ -9,7 +9,7 @@
 
 Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes
 clipping containers and stays inside an existing modal boundary.
-The app loads the font's files itself.
+The font needs the Kit's stylesheet on the page (`@revido/kit/css` or `@revido/kit/css/base.css`); the app loads its files itself.
 
 ## When to use
 

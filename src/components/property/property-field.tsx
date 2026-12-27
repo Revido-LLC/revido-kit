@@ -29,7 +29,7 @@ export interface PropertyGridProps {
 export function PropertyGrid({ columns = 1, children, className }: PropertyGridProps) {
   const inRail = useContext(PropertyRailContext);
   // App pickers can wrap a select with an error message; carry subgrid through that wrapper.
-  return <PropertyGridContext.Provider value={inRail}><div data-slot="property-grid" style={inRail ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={cn("grid min-w-0 gap-x-2 gap-y-0.5", inRail ? "[&>*]:col-span-full [&>div:has(>[data-slot=property-select])]:grid [&>div:has(>[data-slot=property-select])]:grid-cols-subgrid [&>div>[data-slot=property-select]~p]:col-span-full" : columns === 2 ? "grid-cols-2" : "grid-cols-1", className)}>{children}</div></PropertyGridContext.Provider>;
+  return <PropertyGridContext.Provider value={inRail}><div data-slot="property-grid" style={inRail ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={cn("grid min-w-0 gap-x-2 gap-y-0.5", inRail ? "[&>*]:col-span-full [&>div:has(>[data-slot=property-select])]:grid [&>div:has(>[data-slot=property-select])]:grid-cols-subgrid [&>div>[data-slot=property-select]~p]:col-span-full [&>div>p:has(~[data-slot=property-select])]:col-span-full" : columns === 2 ? "grid-cols-2" : "grid-cols-1", className)}>{children}</div></PropertyGridContext.Provider>;
 }
 
 export interface PropertyFieldProps {

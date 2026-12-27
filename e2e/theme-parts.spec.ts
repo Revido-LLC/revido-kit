@@ -133,4 +133,14 @@ test("a scoped theme uses its own font and letter shapes, in its menus too, and 
   expect(outside[1]).toContain("cv11");
   // A caller's class wins over the theme's font.
   expect(await styles(page.getByTestId("own-font"), "font-family")).toEqual(["Courier"]);
+  // How the page draws its letters is not the theme's business.
+  await page.addStyleTag({ content: "html { -webkit-font-smoothing: auto; font-optical-sizing: none }" });
+  expect(await styles(trigger, "-webkit-font-smoothing", "font-optical-sizing")).toEqual(["auto", "none"]);
+});
+
+test("a hint above a picker in a details panel has the whole width", async ({ page }) => {
+  await page.goto("/theme-parts.html");
+  const picker = page.getByTestId("picker");
+  const [whole, hint] = [await picker.boundingBox(), await picker.locator("p").boundingBox()];
+  expect(hint!.width).toBe(whole!.width);
 });

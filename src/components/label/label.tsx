@@ -30,7 +30,7 @@ const labelStyles = cva(
     "flex items-center gap-0.5 leading-none font-medium wrap-anywhere select-none",
     "data-[required]:after:text-destructive data-[required]:after:content-['*']",
     "group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50",
-    "after-disabled:cursor-not-allowed after-disabled:opacity-50",
+    "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
   ],
   {
     variants: {

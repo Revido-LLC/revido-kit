@@ -90,7 +90,8 @@
   [data-slot="record-rail"] > :not([data-slot="record-section"]) {
     padding-inline: var(--size-step-4);
   }
-  /* Written out in full: with `:is(…)` in front of `+ *`, Chrome styles the whole page again for every element added to it. */
+  /* Written out in full: with `:is(…)` in front, Chrome styles everything after a Kit part again when
+     that part is added or removed (e2e/restyle.spec.ts measures it). */
   [data-slot="record-main-content"] > [data-slot="record-section"] + *,
   [data-slot="record-rail"] > [data-slot="record-section"] + *,
   [data-slot="record-main-content"] > * + [data-slot="record-section"],

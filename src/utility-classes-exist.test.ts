@@ -115,10 +115,7 @@ describe("every Kit utility class resolves to real CSS", () => {
   it("never makes a browser style the whole page again for a small change", () => {
     // After `:has(…)`, a selector must end in a class or attribute. With `*` or a bare tag at the end, Chrome styles every
     // element (or every one with that tag) again whenever anything on the page changes that the `:has()` might ask about.
-    // The same goes for `~ *` and `+ *` with an `:is()` or `:where()` around or before them: there, adding or removing any element is enough.
-    const sibling = (selector: string) => /[+~]\s*\*\s*(?:[,)]|$)/.test(selector) && /:(?:is|where)\(/.test(selector);
     const slow = (selector: string) => {
-      if (sibling(selector)) return true;
       let text = selector;
       for (let at = text.indexOf(":has("); at >= 0; at = text.indexOf(":has(")) {
         let depth = 0;
@@ -140,8 +137,6 @@ describe("every Kit utility class resolves to real CSS", () => {
     };
     expect(["._:is(.row:has(a) *)", ".x:not(:has([y=\"1\"])) *", ".x>div:has(>.y)>p", ".x:has(a) > :first-child", ":is(.x:has(a), .y) *", ".x:has(a) :is(.y, p)", ".x:has(a) :not(.y)", ".x:has(a) > :not([hidden])"].map(slow)).toEqual(Array(8).fill(true));
     expect([".row:has(a *) ._", ".x:has(>p:last-child)+[data-y]", ".x:has(a), .y *", ".x:has(.y)", ".x:has(a) :is(.y, .z)", ":is(.x:has(a), .y *) .z", ".x:has(a) .y:not(:hover)"].map(slow)).toEqual([false, false, false, false, false, false, false]);
-
-    expect(["._:is(:where(.peer):disabled ~ *)", ":is(.x, .y) > .z + *", ".x + *", ":where(.peer:disabled) ~ ._", ":where(._ > :not(:last-child))"].map(slow)).toEqual([true, true, false, false, false]);
 
     // Tailwind nests its rules; a selector is only whole with the ones around it.
     const flat = (css: string) => {

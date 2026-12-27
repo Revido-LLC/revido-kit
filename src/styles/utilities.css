@@ -120,16 +120,6 @@
 }
 
 /*
- * A label after a disabled control with the class `peer`. Tailwind's own variant for this ends in `~ *`, and with that
- * a browser can style much of the page again when a menu closes. No weight of its own, so an app's classes still win.
- */
-@custom-variant after-disabled {
-  :where(.peer:is([data-rac][data-disabled], :not([data-rac]):disabled)) ~ & {
-    @slot;
-  }
-}
-
-/*
  * Letters on the raised composer. The editor turns ligatures off, to place the caret between letters, and
  * with that the theme's own letter shapes; the same settings on both keep every word in its place when editing starts.
  * Important, because the editor adds its own unlayered styles.

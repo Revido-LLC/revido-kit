@@ -383,7 +383,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   /** As strong as the hover can be while the theme's own error color still reads on it; never as faint as at rest. */
   let dangerHover = 0.18;
   const dangerReads = () => contrastRatio(rgbOf(scale(theme, "error", 500)), compositeOver(rgbOf(danger(0.6, dangerHover)), rgbOf(page))) >= 4.52;
-  while (dangerHover > 0.13 && !dangerReads()) dangerHover = Number((dangerHover - 0.01).toFixed(2));
+  while (dangerHover > 0.11 && !dangerReads()) dangerHover = Number((dangerHover - 0.01).toFixed(2));
   tokens.push(
     color("destructive-subtle-hover", "color.destructive.subtleHover",
       danger(0.6, dangerHover), danger(0.65, 0.28),

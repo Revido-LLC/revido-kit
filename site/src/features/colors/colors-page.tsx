@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo, useState, type CSSProperties, type ReactNode} from 'react';
+import {useDeferredValue, useEffect, useMemo, useState, type CSSProperties, type ReactNode} from 'react';
 import {Button, Icon, Link, MessageCopyButton} from '@revido/kit';
 import type {Mode} from '@revido/kit/tokens';
 import {ArrowRight, Check} from 'lucide-react';
@@ -12,7 +12,7 @@ import {parsePlayground, themeFromLook, type Look} from '../playground/model';
 import {ProblemNote} from '../playground/panels';
 import {useProblems} from '../playground/use-problems';
 import {ValueControl} from '../playground/value-controls';
-import {ColorPreview, ColorSample} from './color-preview';
+import {bothModes, ColorPreview, ColorSample} from './color-preview';
 import {ScaleStrip} from './scale-strip';
 import {lookSearch, scalesOf, shadeOf, whatIs, type Scale} from './scales';
 import styles from './colors.module.css';
@@ -57,6 +57,9 @@ export function ColorsPage() {
 
   const theme = useMemo(() => themeFromLook(look), [look]);
   const scales = useMemo(() => scalesOf(theme), [theme]);
+  const modes = useMemo(() => bothModes(theme), [theme]);
+  // While somebody drags through a color picker, the big examples below wait until the color itself is drawn.
+  const later = useDeferredValue(modes);
   const problems = useProblems(look);
   const shades = scales.reduce((sum, scale) => sum + scale.shades.length, 0);
   // The code always names the brand, also when it is still the Kit's: that is the line to change.
@@ -70,7 +73,7 @@ export function ColorsPage() {
 
     <div className={`${styles.inner} ${styles.body}`}>
       <Part id="your-colors" title="Your colors" text="Change one and everything on this page follows. Press a shade to see where it is used, or to copy it.">
-        <div className={styles.scales}>{scales.map(scale => <Row key={scale.path} scale={scale} sample={scale.path === 'colors.brand' && <ColorSample theme={theme} />}>
+        <div className={styles.scales}>{scales.map(scale => <Row key={scale.path} scale={scale} sample={scale.path === 'colors.brand' && <ColorSample modes={modes} />}>
           <ValueControl path={scale.path} scope="both" look={look} onChange={setLook}
             note={<>
               <p className={styles.note}>{FOR[scale.path]}</p>
@@ -81,7 +84,7 @@ export function ColorsPage() {
       </Part>
 
       <Part id="colors-preview" title="Light and dark, from the same colors" text="Ordinary Kit components. None of them has a color of its own.">
-        <ColorPreview theme={theme} />
+        <ColorPreview modes={later} />
       </Part>
 
       <Part id="roles" title="You write the role, not the shade" text={<>In your app you write <code>bg-primary</code> or <code>text-foreground-secondary</code>. The Kit picks the shade that reads well in each mode. Lines, hovers and soft tints are the same colors, made see-through.</>}>

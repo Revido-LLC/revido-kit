@@ -14,7 +14,7 @@
 
   The colors `createKitThemeSnapshot` returns are the same as those in the stylesheet, also where a color is outside sRGB.
 
-- 5d47f7b: Opening or closing a menu, a dialog or a select no longer makes the browser style the whole page again. One Kit style did that on every page, for each element an app added or removed: about 1,200 elements in a test page, now 2. `Label` no longer uses Tailwind's `peer-disabled` classes for the same reason; it still dims after a disabled control with the class `peer`.
+- 5d47f7b: Adding or removing a part above others is much cheaper, such as a new row at the top of a list or a notice above the page. One Kit style made Chrome style everything after it again, with all its contents: about 600 elements in a test page, now 2.
 
 - 5d47f7b: The soft tints of a status follow the theme's own color. With a teal `success` or a magenta `error`, badges, callouts and soft danger buttons still had the Kit's green and red behind the text. Now their hue turns with the color you chose, and a gray status has a gray tint. The Kit's own look does not change.
 

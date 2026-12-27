@@ -28,7 +28,7 @@ test.describe('the colors page', () => {
 
   test('a shade says where it is used and copies its class, by mouse and by keyboard', async ({page,context}) => {
     await context.grantPermissions(['clipboard-read','clipboard-write']);
-    await open(page);
+    await open(page,'?colors.brand=%230F766E');
     const brand = shades(page,'Brand');
     await brand.locator('[data-shade=brand-500]').click();
     const details = page.getByRole('dialog',{name:'brand-500'});
@@ -77,7 +77,7 @@ test.describe('the colors page', () => {
 test('the header keeps every control in view at any width', async ({page}) => {
   for (const path of ['/colors','/components']) {
     await page.goto(path);
-    for (const width of [320,767,768,1024,1099,1100,1279,1280]) {
+    for (const width of [320,767,768,1024,1119,1120,1279,1280]) {
       await page.setViewportSize({width,height:900});
       const start = page.locator('header.nav').getByRole('link',{name:'Start building'});
       await expect.poll(async () => { const box = (await start.boundingBox())!; return box.x + box.width; },{message:`${path} at ${width}`}).toBeLessThanOrEqual(width);

@@ -74,7 +74,7 @@ test('Spotlight keeps the current reading position when opened from the sticky h
   expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(position,0);
 });
 
-for (const {width, dir} of [{width: 1058, dir: 'ltr'}, {width: 1600, dir: 'ltr'}, {width: 1058, dir: 'rtl'}]) {
+for (const {width, dir} of [{width: 1120, dir: 'ltr'}, {width: 1600, dir: 'ltr'}, {width: 1120, dir: 'rtl'}]) {
   test(`catalog nav and content share both gutters at ${width}px (${dir})`, async ({page}) => {
     await page.setViewportSize({width, height: 614});
     for (const path of ['/components', '/components/button']) {

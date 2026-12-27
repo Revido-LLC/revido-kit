@@ -133,7 +133,7 @@
   .nav .site-search-trigger{justify-content:center;inline-size:36px;min-block-size:36px;padding:0}
   .nav .site-search-trigger>span,.nav .site-search-trigger>kbd{display:none}
 }
-@media(max-width:1099px){
+@media(max-width:1119px){
   .nav .mobile-menu-toggle{display:inline-flex;min-inline-size:36px;min-block-size:36px}
   .nav-content>nav{display:none}
 }

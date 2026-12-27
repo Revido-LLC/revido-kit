@@ -102,7 +102,7 @@ test.describe("touch", () => {
   });
 });
 
-// Opening again while the last one still fades out keeps the same list, so nothing gives it focus on its own.
+// Opening again while the last one still fades out keeps the same content, so nothing gives it focus on its own.
 for (const [name, trigger, inside] of [["Select", /Currency/, "listbox"], ["Menu", "Actions", "menu"], ["Popover", "Details", "dialog"]] as const) {
   test(`a ${name} opened again while it closes has focus and closes with Escape @webkit`, async ({ page }) => {
     await page.addStyleTag({ content: "[data-exiting] { animation-duration: 1.5s !important; transition-duration: 1.5s !important; }" });
@@ -112,6 +112,8 @@ for (const [name, trigger, inside] of [["Select", /Currency/, "listbox"], ["Menu
     const hasFocus = () => layer.evaluate((el) => el.contains(document.activeElement));
     await press();
     await expect.poll(hasFocus).toBe(true);
+    // Closing halfway through the opening is over too soon to press in.
+    await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
     await page.keyboard.press("Escape");
     await expect(page.locator("[data-exiting]").first()).toBeAttached();
     await press();

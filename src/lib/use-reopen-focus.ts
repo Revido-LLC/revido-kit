@@ -2,8 +2,8 @@ import { useContext, useEffect, useRef } from "react";
 import { OverlayTriggerStateContext } from "react-aria-components";
 
 /**
- * Ref for the list inside a popover. React Aria focuses a list when it mounts, but a popover that opens again while
- * it still closes keeps the same list. Without this, focus is nowhere then, and the arrow keys and Escape do nothing.
+ * Ref for the list or dialog inside a popover. React Aria focuses it when it mounts, but a popover that opens again
+ * while it still closes keeps the same one. Without this, focus is nowhere then, and the arrow keys and Escape do nothing.
  * A submenu opens under the pointer without taking focus, so it passes `false`.
  * @internal
  */

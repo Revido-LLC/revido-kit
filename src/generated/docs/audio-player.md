@@ -50,8 +50,8 @@ Use for voice messages, call recordings and other single sounds; in a chat, an a
 | `onPlay` | `(() => void)` |  | The sound started, from this player or a media key. |
 | `peaks` | `readonly number[]` |  | Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even. |
 | `preload` | `"none" \| "metadata" \| "auto"` | `"none"` | What the browser may load before the first press. Keep "none" in a list or chat: browsers stop loading after some dozens of players on one page. |
-| `recordingId` | `string` |  | Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id then waits until the old one is no longer in use, and does not interrupt the sound. |
-| `src` | `string` |  | Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable. |
+| `recordingId` | `string` |  | Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was. |
+| `src` | `string` |  | Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
@@ -129,11 +129,11 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "src": {
       "type": "string",
-      "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+      "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable."
     },
     "recordingId": {
       "type": "string",
-      "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id then waits until the old one is no longer in use, and does not interrupt the sound."
+      "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was."
     },
     "label": {
       "type": "string",

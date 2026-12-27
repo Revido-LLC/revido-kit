@@ -1688,11 +1688,11 @@ export const manifest: KitManifest = {
         "properties": {
           "src": {
             "type": "string",
-            "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+            "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable."
           },
           "recordingId": {
             "type": "string",
-            "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id then waits until the old one is no longer in use, and does not interrupt the sound."
+            "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was."
           },
           "label": {"type":"string","description":"Accessible name, for example \"Voice message from Jan\". Defaults to `name`, then \"Audio\"."},
           "name": {"type":"string","description":"File name, used for the download."},
@@ -3753,7 +3753,7 @@ export const manifest: KitManifest = {
                   "properties": {
                     "src": {
                       "type": "string",
-                      "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+                      "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable."
                     },
                     "name": {"type":"string","description":"File name, used for the download."},
                     "duration": {"type":"number","description":"Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."},

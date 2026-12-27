@@ -113,11 +113,14 @@ describe("AudioPlayer", () => {
     rerender(player("/a.ogg?key=3"));
     expect(audio).toHaveAttribute("src", "/a.ogg?key=2");
     expect(screen.getByRole("group")).toHaveAttribute("data-state", "playing");
-    fireEvent.error(audio);
+    await act(async () => { fireEvent.error(audio); });
     expect(audio).toHaveAttribute("src", "/a.ogg?key=3");
     expect(clockOf("Voice message")).toHaveTextContent("0:07 / 0:20");
+    expect(screen.getByRole("group")).toHaveAttribute("data-state", "playing");
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
     rerender(player("/b.ogg", "r2"));
     expect(audio).toHaveAttribute("src", "/b.ogg");
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
     expect(clockOf("Voice message")).toHaveTextContent(/^0:20$/);
   });
 
@@ -136,6 +139,7 @@ describe("AudioPlayer", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Can't be played");
     expect(screen.getByRole("link", { name: "Download voice.ogg" })).toHaveAttribute("download", "voice.ogg");
     expect(onError).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("button", { name: /Speed/ })).toBeNull();
     press("Try again");
     expect(HTMLMediaElement.prototype.load).toHaveBeenCalledOnce();
     fireEvent.error(audioOf("Voice message"));

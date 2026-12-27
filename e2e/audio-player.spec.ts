@@ -116,6 +116,18 @@ test("a file that cannot be played says so, keeps the download and can be tried 
   await expect(player(page, "Broken")).toHaveAttribute("data-state", "failed");
 });
 
+test("a renewed address continues the sound where it was @webkit", async ({ page }) => {
+  await open(page);
+  const track = player(page, "Renewed").getByRole("slider");
+  await track.scrollIntoViewIfNeeded();
+  const box = (await track.boundingBox())!;
+  await page.mouse.click(box.x + box.width * 0.52, box.y + 8);
+  await expect(time(page, "Renewed")).toHaveText("0:10 / 0:20");
+  await player(page, "Renewed").getByRole("button", { name: "Play", exact: true }).click();
+  await expect(player(page, "Renewed")).toHaveAttribute("data-state", "playing");
+  await expect(time(page, "Renewed")).toHaveText(/^0:1[1-9] \/ 0:20$/);
+});
+
 test("measures the real waveform and length of a recording", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "Measure" }).click();

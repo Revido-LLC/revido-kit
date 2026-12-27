@@ -23,6 +23,11 @@ function Measured() {
   </div>;
 }
 
+function Renewed() {
+  const [src, setSrc] = useState("/broken-expired.wav");
+  return <AudioPlayer src={src} recordingId="r1" label="Renewed" duration={20} onError={() => setSrc("/sound.wav")} />;
+}
+
 createRoot(document.getElementById("root")!).render(
   <KitProvider locale={params.has("rtl") ? "ar" : params.has("nl") ? "nl-NL" : "en-GB"} messages={params.has("nl") ? NL : undefined} motion={false}>
     <main className="flex min-h-screen flex-col gap-6 bg-background p-4 text-foreground">
@@ -39,6 +44,7 @@ createRoot(document.getElementById("root")!).render(
       <AudioPlayer label="No source" onDownload={() => undefined} />
       <div className="w-(--size-step-48) bg-background-sunken"><AudioPlayer {...sound} label="Narrow" /></div>
       <Measured />
+      <Renewed />
     </main>
   </KitProvider>,
 );

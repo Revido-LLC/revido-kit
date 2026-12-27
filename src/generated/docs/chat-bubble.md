@@ -324,7 +324,7 @@ Usage fragment · Supply the application values shown below.
             "properties": {
               "src": {
                 "type": "string",
-                "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+                "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable."
               },
               "name": {
                 "type": "string",

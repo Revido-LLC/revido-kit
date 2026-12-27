@@ -16,9 +16,9 @@ const SPEEDS = [1, 1.5, 2] as const;
 
 export interface AudioPlayerProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | keyof AudioEvents>, AudioEvents {
   ref?: Ref<HTMLDivElement>;
-  /** Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable. */
+  /** Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable. */
   src?: string;
-  /** Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id then waits until the old one is no longer in use, and does not interrupt the sound. */
+  /** Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was. */
   recordingId?: string;
   /** Accessible name, for example "Voice message from Jan". Defaults to `name`, then "Audio". */
   label?: string;
@@ -109,10 +109,12 @@ function SeekTrack({ trackRef, peaks, position, duration = 0, isPlaying, isDisab
     return duration * (getComputedStyle(event.currentTarget).direction === "rtl" ? 1 - share : share);
   };
   const release = (event: PointerEvent<HTMLDivElement>, isSeek: boolean) => {
-    if (pointer.current?.id !== event.pointerId) return;
+    const start = pointer.current;
+    if (start?.id !== event.pointerId) return;
     pointer.current = undefined;
     onScrub(undefined);
-    if (isSeek) seek(placeOf(event));
+    // A finger that went up or down wanted to scroll, also where nothing can.
+    if (isSeek && (start.isScrubbing || Math.abs(event.clientY - start.y) < 10)) seek(placeOf(event));
   };
   return (
     <div
@@ -257,8 +259,8 @@ export function AudioPlayer({ src: givenSrc, recordingId, label, name, duration:
             />
             <div className="flex min-h-(--size-step-4) min-w-0 items-center text-2xs leading-4">
               {/* Always there, so a screen reader hears a problem the moment it is written. */}
-              <span role="status" className="flex min-w-0 items-center gap-1">
-                {problem ? <><Icon as={CircleAlert} size="xs" tone="inherit" /><span className="min-w-0 wrap-anywhere">{problem}</span></> : null}
+              <span role="status" className="flex min-w-0 items-start gap-1">
+                {problem ? <><span className="flex h-(--size-step-4) items-center"><Icon as={CircleAlert} size="xs" tone="inherit" /></span><span className="min-w-0 wrap-anywhere">{problem}</span></> : null}
               </span>
               {problem ? null : <span data-slot="audio-player-time" className="flex h-(--size-step-4) min-w-0 flex-wrap overflow-hidden whitespace-pre tabular-nums text-foreground-secondary">
                 {/* In a very narrow place the total falls on the second line, which is not shown. */}
@@ -269,10 +271,10 @@ export function AudioPlayer({ src: givenSrc, recordingId, label, name, duration:
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1 pointer-coarse:gap-4">
-          <Button variant="secondary" size="xs" shape="pill" disabled={Boolean(problem)} aria-label={t("Speed {speed}×", { speed })} onPress={() => changeRate(SPEEDS[(SPEEDS.indexOf(rate as (typeof SPEEDS)[number]) + 1) % SPEEDS.length]!)} className="w-(--size-step-10) px-0 tabular-nums">
+          {problem ? null : <Button variant="secondary" size="xs" shape="pill" aria-label={t("Speed {speed}×", { speed })} onPress={() => changeRate(SPEEDS[(SPEEDS.indexOf(rate as (typeof SPEEDS)[number]) + 1) % SPEEDS.length]!)} className="w-(--size-step-10) px-0 tabular-nums">
             {speed}×
-          </Button>
-          {downloadHref ? <Button {...downloadProps} href={downloadHref} target={/^https?:/i.test(downloadHref) ? "_blank" : undefined} reloadDocument download={name ?? true}><Icon as={Download} tone="inherit" /></Button>
+          </Button>}
+          {downloadHref ? <Button {...downloadProps} href={downloadHref} target={/^(https?:)?\/\//i.test(downloadHref) ? "_blank" : undefined} reloadDocument download={name ?? true}><Icon as={Download} tone="inherit" /></Button>
             : onDownload ? <Button {...downloadProps}><Icon as={Download} tone="inherit" /></Button> : null}
         </div>
       </div>

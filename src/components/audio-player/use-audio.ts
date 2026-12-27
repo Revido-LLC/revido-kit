@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type AudioHTMLAttributes, type RefObject } from "react";
+import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 
 export interface AudioEvents {
   onPlay?: () => void;
@@ -16,6 +17,9 @@ interface AudioOptions extends AudioEvents {
   /** Gets `--played` on every frame while the sound plays, so the track moves smoothly without a render. */
   trackRef: RefObject<HTMLElement | null>;
 }
+
+/** How long after a failure a renewed address still continues the sound, in milliseconds. */
+const RESUME_WITHIN = 10_000;
 
 const length = (seconds: number | undefined) => (seconds !== undefined && Number.isFinite(seconds) && seconds > 0 ? seconds : undefined);
 export const playedShare = (position: number, duration: number | undefined) => `${duration ? Math.min(100, Math.max(0, (position / duration) * 100)) : 0}%`;
@@ -44,10 +48,17 @@ export function useAudio({ src: givenSrc, recordingId, duration: knownDuration, 
     setMeasured(undefined);
     if (!isSameRecording) setPosition(0);
   }
-  const resumeAt = useRef(0);
-  useEffect(() => { resumeAt.current = position; });
-  // The browser starts a new address at zero: another recording belongs there, a renewed one where it was.
-  useEffect(() => { pendingPosition.current = resumeAt.current || undefined; }, [src]);
+  /** The sound that broke off, and when. */
+  const broken = useRef<{ id: string; at: number } | undefined>(undefined);
+  // The browser starts a new address at zero: another recording belongs there, a renewed one where it was. Set before
+  // the browser reports that zero.
+  useIsomorphicLayoutEffect(() => {
+    pendingPosition.current = position || undefined;
+    // Whoever was listening still is, for a moment. Later a sound that starts by itself would be a surprise.
+    const wasListening = broken.current && broken.current.id === id && performance.now() - broken.current.at < RESUME_WITHIN;
+    broken.current = undefined;
+    if (wasListening) play();
+  }, [src]);
 
   // One sound at a time, whoever owns the other player. A muted video makes no sound.
   useEffect(() => {
@@ -72,6 +83,7 @@ export function useAudio({ src: givenSrc, recordingId, duration: knownDuration, 
   }, [isPlaying, duration, trackRef]);
 
   const fail = () => {
+    if (isPlaying && recordingId !== undefined) broken.current = { id: recordingId, at: performance.now() };
     setPlaying(false);
     setWaiting(false);
     setFailed(true);

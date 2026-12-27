@@ -7,7 +7,7 @@
 - Import: `import { KitThemeScope } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/kit-theme-scope
 
-Scope a theme to a subtree and its overlays. The overlay host escapes
+Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes
 clipping containers and stays inside an existing modal boundary.
 
 ## When to use

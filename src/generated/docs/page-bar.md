@@ -43,7 +43,7 @@ small change on it.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. |
 | `leading` | `ReactNode` |  | Before the title, e.g. `<SidebarTrigger />` (shown below md). |
-| `titleSize` | `PageBarTitleSize` | `"default"` | Type of the page title and of the ancestor trail before it, as one line. `default` is the compact 13px bar title; `large` is the page-title size (as PageHeader's h1) for apps whose bar is the page's only visible title. |
+| `titleSize` | `PageBarTitleSize` | `"default"` | Type of the page title and of the ancestor trail before it, as one line. `default` is the compact 13px bar title; `large` is the 20px page-title size (as PageHeader's h1) for apps whose bar is the page's only visible title; `medium` is 16px, for such a bar where the title shares its row with other controls. |
 | `trailing` | `ReactNode` |  | After the page actions: app-wide controls (search, notifications, account). |
 
 See [Page](https://kit.revido.co/components/page.md) for the complete composition.
@@ -147,9 +147,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "default",
+        "medium",
         "large"
       ],
-      "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+      "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the 20px page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title; `medium`\nis 16px, for such a bar where the title shares its row with other controls.",
       "default": "default"
     },
     "className": {

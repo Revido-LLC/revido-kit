@@ -8,8 +8,8 @@
 - Live docs: https://kit.revido.co/components/textarea
 
 Multi-line text input: a native `<textarea>` (every textarea prop and
-`ref`) styled like Input, with four rows by default and growing with its content
-where `field-sizing` is supported.
+`ref`) styled like Input. It starts at `rows` lines, or at one without `rows`, and
+grows with its content. A browser without `field-sizing` keeps it at `rows` lines, or four.
 
 For new forms with a label and validation, use `<TextField multiline>`.
 
@@ -31,6 +31,7 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `rows` | `number` |  | Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line. |
 | `size` | `ControlSize` | `"md"` | Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the textarea; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
@@ -47,6 +48,17 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <Label htmlFor="notes">Notes</Label>
 <Textarea id="notes" placeholder="Add a note…" />
+```
+
+### Rows
+
+`rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Textarea aria-label="Short reply" />
+<Textarea aria-label="Description" rows={5} />
 ```
 
 ### States
@@ -87,6 +99,10 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "rows": {
+      "type": "number",
+      "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line."
+    },
     "size": {
       "type": "string",
       "enum": [
@@ -155,10 +171,6 @@ Usage fragment · Supply the application values shown below.
     "required": {
       "type": "boolean"
     },
-    "rows": {
-      "type": "number",
-      "default": 4
-    },
     "value": {
       "anyOf": [
         {
@@ -183,6 +195,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `textarea/rows#short-reply` — `rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.
+- `textarea/rows#description` — `rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.
 - `textarea/states#textarea` — Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
 - `textarea/states#textarea-2` — Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
 

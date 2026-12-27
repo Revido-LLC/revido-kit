@@ -5623,7 +5623,7 @@ Usage fragment · Supply the application values shown below.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `endsAtCurrent` | `boolean` | `true` | The last item is the current page (default). Pass false when the trail holds only ancestors and the page renders its own title (PageBar): every item stays a link and a chevron follows the last one. |
 | `maxItems` | `number` | `4` | Most items shown before the middle collapses into a "…" menu. Default 4: with more, it shows the first item, "…", and the last two. |
-| `size` | `BreadcrumbsSize` | `"default"` | Type of the trail. `large` matches a large page title (PageBar `titleSize="large"`). Default `"default"`. |
+| `size` | `BreadcrumbsSize` | `"default"` | Type of the trail. `medium` and `large` match a page title of that size (PageBar `titleSize`). Default `"default"`. |
 
 ## Examples
 
@@ -5655,7 +5655,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Large
 
-`size="large"` sets the whole trail to the page-title size. PageBar passes it for `titleSize="large"`.
+`size="large"` sets the whole trail to the page-title size. `medium` sits between that and the compact default. PageBar passes its `titleSize` on.
 
 Usage fragment · Supply the application values shown below.
 
@@ -5742,9 +5742,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "default",
+        "medium",
         "large"
       ],
-      "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
+      "description": "Type of the trail. `medium` and `large` match a page title of that size (PageBar `titleSize`). Default `\"default\"`.",
       "default": "default"
     },
     "className": {
@@ -38601,7 +38602,7 @@ Usage fragment · Supply the application values shown below.
 - Import: `import { KitThemeScope } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/kit-theme-scope
 
-Scope a theme to a subtree and its overlays. The overlay host escapes
+Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes
 clipping containers and stays inside an existing modal boundary.
 
 ## When to use
@@ -47807,6 +47808,19 @@ Usage fragment · Supply the application values shown below.
 </PageProvider>
 ```
 
+### Medium page title
+
+`titleSize="medium"` sets the bar title and its ancestor trail to 16px, between the compact bar and a large title.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<PageProvider>
+  <PageBar titleSize="medium" crumbs={[{ label: "Settings", href: "/settings" }, { label: "My details" }]} />
+  <PageContent>{children}</PageContent>
+</PageProvider>
+```
+
 ### Long record title
 
 A narrow record frame preserves the full title on pointer hover and keyboard focus.
@@ -47941,7 +47955,7 @@ small change on it.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. |
 | `leading` | `ReactNode` |  | Before the title, e.g. `<SidebarTrigger />` (shown below md). |
-| `titleSize` | `PageBarTitleSize` | `"default"` | Type of the page title and of the ancestor trail before it, as one line. `default` is the compact 13px bar title; `large` is the page-title size (as PageHeader's h1) for apps whose bar is the page's only visible title. |
+| `titleSize` | `PageBarTitleSize` | `"default"` | Type of the page title and of the ancestor trail before it, as one line. `default` is the compact 13px bar title; `large` is the 20px page-title size (as PageHeader's h1) for apps whose bar is the page's only visible title; `medium` is 16px, for such a bar where the title shares its row with other controls. |
 | `trailing` | `ReactNode` |  | After the page actions: app-wide controls (search, notifications, account). |
 
 See [Page](https://kit.revido.co/components/page.md) for the complete composition.
@@ -48045,9 +48059,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "default",
+        "medium",
         "large"
       ],
-      "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+      "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the 20px page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title; `medium`\nis 16px, for such a bar where the title shares its row with other controls.",
       "default": "default"
     },
     "className": {
@@ -74357,8 +74372,8 @@ Usage fragment · Supply the application values shown below.
 - Live docs: https://kit.revido.co/components/textarea
 
 Multi-line text input: a native `<textarea>` (every textarea prop and
-`ref`) styled like Input, with four rows by default and growing with its content
-where `field-sizing` is supported.
+`ref`) styled like Input. It starts at `rows` lines, or at one without `rows`, and
+grows with its content. A browser without `field-sizing` keeps it at `rows` lines, or four.
 
 For new forms with a label and validation, use `<TextField multiline>`.
 
@@ -74380,6 +74395,7 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `rows` | `number` |  | Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line. |
 | `size` | `ControlSize` | `"md"` | Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the textarea; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
@@ -74396,6 +74412,17 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <Label htmlFor="notes">Notes</Label>
 <Textarea id="notes" placeholder="Add a note…" />
+```
+
+### Rows
+
+`rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Textarea aria-label="Short reply" />
+<Textarea aria-label="Description" rows={5} />
 ```
 
 ### States
@@ -74436,6 +74463,10 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "rows": {
+      "type": "number",
+      "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line."
+    },
     "size": {
       "type": "string",
       "enum": [
@@ -74504,10 +74535,6 @@ Usage fragment · Supply the application values shown below.
     "required": {
       "type": "boolean"
     },
-    "rows": {
-      "type": "number",
-      "default": 4
-    },
     "value": {
       "anyOf": [
         {
@@ -74532,6 +74559,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `textarea/rows#short-reply` — `rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.
+- `textarea/rows#description` — `rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.
 - `textarea/states#textarea` — Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
 - `textarea/states#textarea-2` — Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
 

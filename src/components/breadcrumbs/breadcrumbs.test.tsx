@@ -129,6 +129,12 @@ describe("Breadcrumbs size", () => {
     expect(screen.getByRole("navigation").querySelector("ol")).toHaveClass("text-xl", "font-semibold");
   });
 
+  it("medium sits between the two", () => {
+    render(<Breadcrumbs size="medium" items={LONG} />);
+    expect(screen.getByRole("navigation").querySelector("ol")).toHaveClass("text-base", "font-semibold");
+    expect(screen.getByRole("button", { name: "Show hidden breadcrumbs" })).toHaveClass("size-(--size-step-7)");
+  });
+
   it("large sizes the overflow button too", () => {
     render(<Breadcrumbs size="large" items={LONG} />);
     expect(screen.getByRole("button", { name: "Show hidden breadcrumbs" })).toHaveClass("size-(--size-step-8)");

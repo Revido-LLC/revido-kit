@@ -2,7 +2,9 @@ import { Home, Inbox, Settings } from "lucide-react";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ChatBubble, ChatThread } from "../../src/components/chat";
+import { Button } from "../../src/components/button/button";
 import { Command, CommandGroup, CommandItem, CommandList } from "../../src/components/command/command";
+import { Menu, MenuItem, MenuTrigger } from "../../src/components/menu/menu";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarProvider, SidebarSection } from "../../src/components/sidebar";
 import { cn } from "../../src/lib/cn";
 import { KitProvider } from "../../src/providers/kit-provider";
@@ -61,6 +63,9 @@ createRoot(document.getElementById("root")!).render(
       <Navigation />
       <section data-testid="conversation" className="flex w-(--size-step-96) flex-col"><Conversation /></section>
       <KitThemeScope theme={{ version: 1, mode: "light", variables: older }}><section data-testid="older" className="flex flex-col"><Conversation /></section></KitThemeScope>
+      <KitThemeScope theme={createKitThemeSnapshot(createTheme({ name: "serif", font: { sans: "Georgia, serif", features: "normal" } }))}>
+        <MenuTrigger><Button>Serif</Button><Menu><MenuItem>Open</MenuItem></Menu></MenuTrigger>
+      </KitThemeScope>
       <div className="flex flex-col gap-2 text-2xs">
         <p data-testid="label" className="label-case">Label</p>
         <p data-testid="before" className="uppercase tracking-wide">Label</p>

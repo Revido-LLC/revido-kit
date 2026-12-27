@@ -1,8 +1,10 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 
 export type TextareaProps = ComponentProps<"textarea"> & {
+  /** Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line. */
+  rows?: number;
   /** Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;
   /** Visual treatment for the textarea; choose the variant that matches its context and emphasis. */
@@ -11,17 +13,24 @@ export type TextareaProps = ComponentProps<"textarea"> & {
 
 /**
  * Multi-line text input: a native `<textarea>` (every textarea prop and
- * `ref`) styled like Input, with four rows by default and growing with its content
- * where `field-sizing` is supported.
+ * `ref`) styled like Input. It starts at `rows` lines, or at one without `rows`, and
+ * grows with its content. A browser without `field-sizing` keeps it at `rows` lines, or four.
  *
  * For new forms with a label and validation, use `<TextField multiline>`.
  */
-export function Textarea({ className, rows = 4, size = "md", variant = "default", ...props }: TextareaProps) {
+export function Textarea({ className, rows, size = "md", variant = "default", style, ...props }: TextareaProps) {
   return (
     <textarea
       data-slot="textarea"
-      className={cn(controlMultilineVariants({ size, variant }), "flex field-sizing-content py-1.5", className)}
-      rows={rows}
+      className={cn(
+        controlMultilineVariants({ size, variant }),
+        "flex field-sizing-content py-1.5",
+        // A field sized by its content ignores the `rows` attribute, so the lines are its smallest height: text, padding and border.
+        rows !== undefined && "min-h-[calc(var(--textarea-rows)*1lh+var(--size-step-3)+2px)]",
+        className,
+      )}
+      style={rows === undefined ? style : { "--textarea-rows": rows, ...style } as CSSProperties}
+      rows={rows ?? 4}
       {...props}
     />
   );

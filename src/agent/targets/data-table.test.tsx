@@ -2,11 +2,11 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useEffect } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { manifest } from "../manifest";
-import { dataTableActions } from "../components/data-table/data-table.actions";
-import { AgentBridge, useAgentBridge } from "./bridge";
-import { AgentDataTable } from "./data-table-target";
-import type { AgentCommand, AgentResult } from "./types";
+import { manifest } from "../../manifest";
+import { dataTableActions } from "../../components/data-table/data-table.actions";
+import { AgentBridge, useAgentBridge } from "../bridge";
+import { AgentDataTable } from "./data-table";
+import type { AgentCommand, AgentResult } from "../types";
 
 afterEach(cleanup);
 const actor = { kind: "agent" as const, id: "rev", name: "Rev" };

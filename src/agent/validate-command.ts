@@ -1,4 +1,4 @@
-import type { JSONSchema7, KitManifest } from "../manifest/types";
+import type { AgentManifest, JSONSchema7 } from "../manifest/types";
 import type { AgentCommand, AgentValidation } from "./types";
 import { jsonSafetyErrors, validateSchema } from "./validate-schema";
 
@@ -16,7 +16,7 @@ export const agentCommandSchema: JSONSchema7 = {
 };
 
 /** Validate shape only. Apps supply current versions, authorize and persist separately. */
-export function validateCommand(manifest: KitManifest, input: unknown, currentVersion?: number): AgentValidation {
+export function validateCommand<M extends AgentManifest>(manifest: M, input: unknown, currentVersion?: number): AgentValidation<M["components"][number]> {
   const unsafe = jsonSafetyErrors(input);
   if (unsafe.length) return { ok: false, errors: unsafe };
   const envelopeErrors = validateSchema(agentCommandSchema, input, "command");
@@ -24,7 +24,7 @@ export function validateCommand(manifest: KitManifest, input: unknown, currentVe
   const command = input as AgentCommand;
   if (command.kitVersion !== undefined && command.kitVersion !== manifest.kitVersion) return { ok: false, errors: [{ path: "kitVersion", code: "kit_version", message: `Command targets Kit ${command.kitVersion}; this manifest is Kit ${manifest.kitVersion}.` }] };
   if (command.schemaVersion !== undefined && command.schemaVersion !== manifest.schemaVersion) return { ok: false, errors: [{ path: "schemaVersion", code: "schema_version", message: `Command requires schema ${command.schemaVersion}; this manifest uses ${manifest.schemaVersion}.` }] };
-  const matches = manifest.components.flatMap((component) => component.actions.filter((action) => action.name === command.action).map((action) => ({ component, action })));
+  const matches = manifest.components.flatMap((component: M["components"][number]) => component.actions.filter((action) => action.name === command.action).map((action) => ({ component, action })));
   if (matches.length !== 1) return { ok: false, errors: [{ path: "action", code: "unknown_action", message: `${matches.length ? "Ambiguous" : "Unknown"} action ${command.action}. Read kit.describe_component for declared actions.` }] };
   const { component, action } = matches[0]!;
   const targetErrors = validateSchema(action.kind === "data" ? recordTarget : viewTarget, command.target, "target");

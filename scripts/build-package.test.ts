@@ -24,6 +24,7 @@ describe("longLines", () => {
   it("allows the manifest less than other files", () => {
     const code = `short\n${"x".repeat(5_000)}\n`;
     expect(longLines("generated/manifest.js", code)).toEqual(["generated/manifest.js: a line of 5000 characters, more than 2000"]);
+    expect(longLines("generated/manifest.runtime.js", code)).toHaveLength(1);
     expect(longLines("tokens/definitions.js", code)).toEqual([]);
     expect(longLines("tokens/definitions.js", "x".repeat(10_001))).toHaveLength(1);
   });

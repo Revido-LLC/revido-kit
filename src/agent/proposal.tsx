@@ -74,13 +74,13 @@ function useProposalDecision({ proposal, reviewer, onDecision }: ProposalProps) 
 export function PropertyProposal(props: ProposalProps) {
   const t = useKitMessages();
   const { pending, error, human, decide } = useProposalDecision(props);
-  return <div data-slot="property-proposal" className="space-y-1">
+  return <div data-slot="property-proposal" className="flex flex-col gap-1">
     <div role="status" className="flex flex-wrap items-center justify-end gap-2 rounded-control border border-primary/20 bg-primary-subtle px-2 py-1 text-xs text-foreground-secondary">
       <span>{t("{actor} suggests", { actor: props.proposal.actor.name })} <span data-slot="agent-ghost-value" className="font-medium text-primary-text">{props.proposal.value ?? props.proposal.description}</span></span>
       <Button variant="ghost" size="xs" aria-label={t("Reject suggestion")} disabled={!human || pending} onPress={() => { void decide("rejected"); }}>{t("Reject")}</Button>
       <Button variant="secondary" size="xs" aria-label={t("Accept suggestion")} disabled={!human || pending} loading={pending} onPress={() => { void decide("accepted"); }}>{t("Accept")}</Button>
     </div>
-    {error ? <p role="alert" className="text-xs text-destructive">{t("Couldn't save the decision. {error}", { error })}</p> : null}
+    {error ? <p role="alert" className="m-0 text-xs text-destructive">{t("Couldn't save the decision. {error}", { error })}</p> : null}
   </div>;
 }
 
@@ -90,8 +90,8 @@ export function RecordProposal(props: ProposalProps) {
   const { pending, error, human, decide } = useProposalDecision(props);
   const blocked = !human || pending;
   const complete = async (decision: AgentProposalEvent["decision"]) => { if (!await decide(decision)) throw new Error("Could not save the decision"); };
-  return <div data-slot="record-proposal" className="space-y-1">
+  return <div data-slot="record-proposal" className="flex flex-col gap-1">
     <RecordDecisionBar message={t("{actor} suggests {description}", { actor: props.proposal.actor.name, description: props.proposal.description })} secondary={{ label: t("Reject"), isDisabled: blocked, disabledReason: !human ? t("A person must review this suggestion") : undefined, onPress: () => complete("rejected") }} primary={{ label: t("Accept"), isDisabled: blocked, disabledReason: !human ? t("A person must review this suggestion") : undefined, onPress: () => complete("accepted") }} />
-    {error ? <p role="alert" className="text-xs text-destructive">{t("Couldn't save the decision. {error}", { error })}</p> : null}
+    {error ? <p role="alert" className="m-0 text-xs text-destructive">{t("Couldn't save the decision. {error}", { error })}</p> : null}
   </div>;
 }

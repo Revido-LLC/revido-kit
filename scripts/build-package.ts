@@ -119,7 +119,7 @@ export function pdfPackageFields(manifest: object): string[] {
 
 /** Package scanners report code in very long lines as obfuscated. Returns what is over the limit. */
 export function longLines(file: string, code: string): string[] {
-  const limit = file === "generated/manifest.js" ? 2_000 : 10_000;
+  const limit = /^generated\/manifest(?:\.\w+)?\.js$/.test(file) ? 2_000 : 10_000;
   const longest = Math.max(...code.split("\n").map((line) => line.length));
   return longest > limit ? [`${file}: a line of ${longest} characters, more than ${limit}`] : [];
 }
@@ -151,7 +151,7 @@ export function verify(): string[] {
     }
   }
 
-  for (const entry of ["generated/examples.js", "generated/examples.d.ts", "generated/registry.json", "generated/docs/index.json", "generated/docs/button.md", "generated/r.json", "generated/llms.txt", "generated/llms-full.txt", "generated/search-index.json", "compose/index.js", "compose/index.d.ts", "compose/editor-component-map.js", "compose/editor-component-map.d.ts", "agent/index.js", "agent/index.d.ts", "editor/index.js", "editor/index.d.ts", "map/index.js", "map/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
+  for (const entry of ["generated/examples.js", "generated/examples.d.ts", "generated/manifest.js", "generated/manifest.agent.js", "generated/manifest.runtime.js", "generated/manifest.versions.js", "generated/registry.json", "generated/docs/index.json", "generated/docs/button.md", "generated/r.json", "generated/llms.txt", "generated/llms-full.txt", "generated/search-index.json", "compose/index.js", "compose/index.d.ts", "compose/editor-component-map.js", "compose/editor-component-map.d.ts", "agent/index.js", "agent/index.d.ts", "editor/index.js", "editor/index.d.ts", "map/index.js", "map/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
     if (!files.includes(entry)) problems.push(`optional entry is missing ${entry}`);
   }
   for (const barrel of ["index.js", "components/index.js", "components/amount/index.js", "components/amount/format-amount.js", "next/font.js", "editor/index.js", "map/index.js", "agent/index.js", "compose/index.js"]) {

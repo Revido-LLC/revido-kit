@@ -73,6 +73,10 @@ if (!result.ok) console.error(result.errors);
 - `data` and `state` resolve bindings. `onAction` or the per-action `actions`
   map receives the validated command.
 
+- The renderer knows every Kit component by itself. Pass `manifest` only for a
+  vocabulary of your own (`extendManifest`): importing `@revido/kit/manifest`
+  adds the complete manifest, over a megabyte, to the bundle.
+
 ## Compose with bounded decisions
 
 `composePage({ manifest, candidates, prompt, decide, limits, signal })` offers

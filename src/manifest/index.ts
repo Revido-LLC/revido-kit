@@ -2,7 +2,7 @@ import { manifest } from "../generated/manifest";
 import type { KitManifest, ManifestComponent } from "./types";
 
 export { manifest };
-export type { Candidate, CandidateEvent, JSONSchema7, KitManifest, ManifestAction, ManifestComponent } from "./types";
+export type { AgentManifest, AgentManifestComponent, Candidate, CandidateEvent, JSONSchema7, KitManifest, ManifestAction, ManifestComponent, RuntimeManifest, RuntimeManifestComponent } from "./types";
 
 /** Extend a project's vocabulary without changing the published base manifest. */
 export function extendManifest(base: KitManifest, entries: ManifestComponent[]): KitManifest {

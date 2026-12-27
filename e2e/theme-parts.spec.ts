@@ -131,4 +131,6 @@ test("a scoped theme uses its own font and letter shapes, in its menus too, and 
   const outside = await styles(page.getByTestId("label"), ...type);
   expect(outside[0]).toContain("Inter");
   expect(outside[1]).toContain("cv11");
+  // A caller's class wins over the theme's font.
+  expect(await styles(page.getByTestId("own-font"), "font-family")).toEqual(["Courier"]);
 });

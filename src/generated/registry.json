@@ -18999,7 +18999,7 @@
       "category": "layout",
       "status": "beta",
       "description": "Apply one Kit theme to a region and the overlays it opens.",
-      "docs": "Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes\nclipping containers and stays inside an existing modal boundary.",
+      "docs": "Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes\nclipping containers and stays inside an existing modal boundary.\nThe app loads the font's files itself.",
       "whenToUse": [
         "Show a themed preview or embed a differently themed app in an existing page."
       ],
@@ -38766,7 +38766,7 @@
           "name": "rows",
           "type": "number",
           "required": false,
-          "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line.",
+          "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it.",
           "source": "kit"
         },
         {

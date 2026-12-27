@@ -19,14 +19,6 @@ it("gives a snapshot from before the control border variables borders of its own
   expect(style.getPropertyValue("--input-active")).toBe("color-mix(in oklab, #136f53 75%, transparent)");
 });
 
-it("sets the theme's own font on the region and on its overlays, unless the caller picks one", () => {
-  render(<KitThemeScope theme={createKitThemeSnapshot()}><p>Inside</p></KitThemeScope>);
-  for (const slot of ["kit-theme-scope", "kit-theme-portals"]) expect(document.querySelector(`[data-slot="${slot}"]`), slot).toHaveClass("font-sans", "[font-feature-settings:var(--font-features)]");
-  cleanup();
-  render(<KitThemeScope theme={createKitThemeSnapshot()} className="font-mono"><p>Inside</p></KitThemeScope>);
-  expect(screen.getByText("Inside").parentElement).not.toHaveClass("font-sans");
-});
-
 it("leaves a snapshot with its own borders as it is", () => {
   const theme = createKitThemeSnapshot(undefined, "dark");
   expect(styleOf(theme).getPropertyValue("--input-hover")).toBe(theme.variables["--input-hover"]);

@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn";
 import { controlMultilineVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 
 export type TextareaProps = ComponentProps<"textarea"> & {
-  /** Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line. */
+  /** Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. */
   rows?: number;
   /** Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;
@@ -25,7 +25,8 @@ export function Textarea({ className, rows, size = "md", variant = "default", st
       className={cn(
         controlMultilineVariants({ size, variant }),
         "flex field-sizing-content py-1.5",
-        // A field sized by its content ignores the `rows` attribute, so the lines are its smallest height: text, padding and border.
+        // size-exception: the caller asks for this height with `rows`, which a field sized by its content ignores. It is
+        // the smallest height for that many lines: text, padding and border.
         rows !== undefined && "min-h-[calc(var(--textarea-rows)*1lh+var(--size-step-3)+2px)]",
         className,
       )}

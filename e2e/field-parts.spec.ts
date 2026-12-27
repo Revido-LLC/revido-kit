@@ -203,6 +203,14 @@ test("a required field turns red after a mistake or a submit, not before", async
   await expect(fields.password).toHaveCSS("border-top-color", red);
 });
 
+test.describe("text area rows on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test("follow the larger text there", async ({ page }) => {
+    await page.goto("/field-parts.html");
+    for (const size of ["sm", "md", "lg"]) expect((await box(page.getByRole("textbox", { name: `${size} 5`, exact: true }))).height, size).toBe(24 * 5 + 14);
+  });
+});
+
 test("a text area has room for its rows, starts at one line without them, and grows with its text", async ({ page }) => {
   await page.goto("/field-parts.html");
   const rows = page.getByRole("region", { name: "Rows" });

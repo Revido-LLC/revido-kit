@@ -25,6 +25,7 @@ describe("Textarea", () => {
     expect(className).toContain("rounded-control");
     expect(screen.getByRole("textbox")).toHaveAttribute("rows", "4");
     expect(className).not.toContain("min-h-");
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("style");
     expect(className).toContain("aria-invalid:border-destructive");
   });
 

@@ -9,6 +9,7 @@
 
 Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes
 clipping containers and stays inside an existing modal boundary.
+The app loads the font's files itself.
 
 ## When to use
 

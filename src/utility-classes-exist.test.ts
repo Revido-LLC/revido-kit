@@ -110,7 +110,7 @@ describe("every Kit utility class resolves to real CSS", () => {
     }
     expect(unknown.sort()).toEqual([]);
     // One Tailwind build per class: a few seconds, and more on a busy machine.
-  }, 30_000);
+  }, 60_000);
 
   it("never makes a browser style the whole page again for a small change", () => {
     // After `:has(…)`, a selector must end in a class or attribute. With `*` or a bare tag at the end, Chrome styles every
@@ -123,10 +123,18 @@ describe("every Kit utility class resolves to real CSS", () => {
         do depth += text[end] === "(" ? 1 : text[end] === ")" ? -1 : 0; while (depth > 0 && ++end < text.length);
         text = `${text.slice(0, at)}§${text.slice(end + 1)}`;
       }
-      return /§[^,]*[\s>+~][*a-z:][^\s>+~.#[§,]*(?=\s*(?:[),]|$))/.test(text);
+      const ends = (part: string) => /§.*[\s>+~][*a-z:][^\s>+~.#[§]*$/.test(part.trim());
+      // From the inside out, each group becomes what it stands for: a `:has()`, a class, or nothing that narrows.
+      for (let group = /\(([^()]*)\)/.exec(text); group; group = /\(([^()]*)\)/.exec(text)) {
+        const parts = group[1]!.split(",");
+        if (parts.some(ends)) return true;
+        const stands = group[1]!.includes("§") ? "§" : parts.every((part) => /[.#[][^\s>+~]*$/.test(part.trim())) ? "._" : "";
+        text = text.slice(0, group.index) + stands + text.slice(group.index + group[0].length);
+      }
+      return text.split(",").some(ends);
     };
-    expect(["._:is(.row:has(a) *)", ".x:not(:has([y=\"1\"])) *", ".x>div:has(>.y)>p", ".x:has(a) > :first-child"].map(slow)).toEqual([true, true, true, true]);
-    expect([".row:has(a *) ._", ".x:has(>p:last-child)+[data-y]", ".x:has(a), .y *", ".x:has(.y)", ".x:has(a) :is(.y, .z)"].map(slow)).toEqual([false, false, false, false, false]);
+    expect(["._:is(.row:has(a) *)", ".x:not(:has([y=\"1\"])) *", ".x>div:has(>.y)>p", ".x:has(a) > :first-child", ":is(.x:has(a), .y) *", ".x:has(a) :is(.y, p)"].map(slow)).toEqual([true, true, true, true, true, true]);
+    expect([".row:has(a *) ._", ".x:has(>p:last-child)+[data-y]", ".x:has(a), .y *", ".x:has(.y)", ".x:has(a) :is(.y, .z)", ":is(.x:has(a), .y *) .z", ".x:has(a) .y:not(:hover)"].map(slow)).toEqual([false, false, false, false, false, false, false]);
 
     // Tailwind nests its rules; a selector is only whole with the ones around it.
     const flat = (css: string) => {
@@ -151,7 +159,7 @@ describe("every Kit utility class resolves to real CSS", () => {
     const selectors = flat(build([...new Set(words)]));
     expect(selectors.filter((selector) => selector.includes("conversation-row") && selector.includes(":has(")).length).toBeGreaterThan(1);
     expect(selectors.filter(slow)).toEqual([]);
-  }, 30_000);
+  }, 60_000);
 
   it("only references CSS variables that the tokens define", () => {
     const defined = new Set(

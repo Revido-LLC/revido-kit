@@ -55,12 +55,10 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
   };
 }
 
-/** Text takes its font from the page, where another theme's font is already filled in, so a scope sets its own again. */
-const TYPE = "font-sans [font-feature-settings:var(--font-features)]";
-
 /**
  * Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes
  * clipping containers and stays inside an existing modal boundary.
+ * The app loads the font's files itself.
  */
 export function KitThemeScope({ theme, children, className }: KitThemeScopeProps) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
@@ -74,11 +72,11 @@ export function KitThemeScope({ theme, children, className }: KitThemeScopeProps
 
   return (
     <UNSAFE_PortalProvider getContainer={getContainer}>
-      <div data-slot="kit-theme-scope" data-theme={theme.mode} className={cn(TYPE, dark, className)} style={style}>
+      <div data-slot="kit-theme-scope" data-theme={theme.mode} className={cn(dark, className)} style={style}>
         {children}
       </div>
       {mounted && createPortal(
-        <div data-slot="kit-theme-portals" data-theme={theme.mode} ref={setHost} className={cn(TYPE, dark)} style={style} />,
+        <div data-slot="kit-theme-portals" data-theme={theme.mode} ref={setHost} className={dark} style={style} />,
         modal ?? parentPortal?.() ?? document.body,
       )}
     </UNSAFE_PortalProvider>

@@ -3,7 +3,7 @@ import type { KitManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const manifest: KitManifest = {
-  "kitVersion": "0.37.1",
+  "kitVersion": "0.37.2",
   "schemaVersion": 1,
   "components": [
     {
@@ -29560,7 +29560,10 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "rows": {"type":"number","description":"Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line."},
+          "rows": {
+            "type": "number",
+            "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it."
+          },
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],

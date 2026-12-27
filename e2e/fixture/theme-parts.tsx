@@ -63,6 +63,7 @@ createRoot(document.getElementById("root")!).render(
       <Navigation />
       <section data-testid="conversation" className="flex w-(--size-step-96) flex-col"><Conversation /></section>
       <KitThemeScope theme={{ version: 1, mode: "light", variables: older }}><section data-testid="older" className="flex flex-col"><Conversation /></section></KitThemeScope>
+      <KitThemeScope className="font-[Courier]" theme={createKitThemeSnapshot()}><p data-testid="own-font">Text</p></KitThemeScope>
       <KitThemeScope theme={createKitThemeSnapshot(createTheme({ name: "serif", font: { sans: "Georgia, serif", features: "normal" } }))}>
         <MenuTrigger><Button>Serif</Button><Menu><MenuItem>Open</MenuItem></Menu></MenuTrigger>
       </KitThemeScope>

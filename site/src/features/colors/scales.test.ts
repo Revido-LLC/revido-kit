@@ -1,7 +1,7 @@
-import {createTheme,defineTokens,revidoTheme} from '@revido/kit/tokens';
+import {createTheme,defineTokens,revidoTheme,scaleEntries} from '@revido/kit/tokens';
 import {describe,expect,it} from 'vitest';
 import {MAIN_COLORS,themeFromLook} from '../playground/model';
-import {scalesOf,shadeOf} from './scales';
+import {hexOf,scalesOf,shadeOf} from './scales';
 
 const scales=scalesOf(revidoTheme);
 
@@ -9,6 +9,7 @@ describe('the scales of a theme',()=>{
  it('makes 80 shades from six colors, from light to dark',()=>{
   expect(scales.map(({path,shades})=>[path,shades.length])).toEqual(MAIN_COLORS.map(({path})=>[path,path==='colors.gray'?20:12]));
   for(const {shades} of scales)for(const {hex} of shades)expect(hex).toMatch(/^#[\dA-F]{6}$/);
+  expect(scales.some(({chosen})=>chosen)).toBe(false);
   expect(scales[1]!.shades[0]).toMatchObject({name:'gray-0',hex:'#FFFFFF'});
  });
 
@@ -17,6 +18,10 @@ describe('the scales of a theme',()=>{
   for(const color of ['#0F766E','#FFC107','#1C1A18','#00FF00']){
    const [brand]=scalesOf(themeFromLook({'colors.brand':color}));
    expect(brand!.shades.filter(shade=>shade.yours).map(({name,hex})=>[name,hex])).toEqual([['brand-500',color]]);
+   expect(brand!.chosen).toBe(true);
+   // The variable an app gets is that color too, not only its label here. Its rounding is at most one of 255 steps.
+   const written=hexOf(scaleEntries(themeFromLook({'colors.brand':color})).find(({name})=>name==='brand-500')!.value);
+   for(const at of [1,3,5])expect(Math.abs(parseInt(written.slice(at,at+2),16)-parseInt(color.slice(at,at+2),16)),`${color} ${written}`).toBeLessThanOrEqual(1);
   }
  });
 

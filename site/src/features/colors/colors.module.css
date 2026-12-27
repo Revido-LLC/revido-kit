@@ -14,13 +14,15 @@
 
 .scales{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.4vw,28px)}
 .row{display:grid;grid-template-columns:15rem minmax(0,1fr);align-items:start;gap:12px 32px;font-size:.8125rem;line-height:1.125rem}
-.choice{min-inline-size:0}
+.choice,.made{min-inline-size:0}
+.made{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.brandSample{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;block-size:100%;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--background);color:var(--foreground)}
 .note{color:var(--foreground-tertiary);font-size:.75rem;line-height:1.0625rem}
 .status{display:flex;align-items:center;gap:6px;min-block-size:1.25rem;color:var(--foreground-secondary);font-size:.8125rem}
 
 .previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.scope{min-inline-size:0;border:1px solid var(--border);border-radius:var(--radius-dialog);background:var(--background);color:var(--foreground)}
-.preview{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:clamp(16px,2.2vw,28px)}
+.preview{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;block-size:100%;border:1px solid var(--border);border-radius:var(--radius-dialog);background:var(--background);color:var(--foreground);padding:clamp(16px,2.2vw,28px)}
 .preview h3{color:var(--foreground-tertiary);font-size:.75rem;font-weight:500}
 .sample{display:grid;gap:14px;font-size:.8125rem;line-height:1.25rem}
 .sample p{color:var(--foreground-secondary)}
@@ -34,6 +36,7 @@
 .roleShade{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
 .roleShade>span{flex:none;inline-size:20px;block-size:20px;border-radius:6px;background:var(--shade);box-shadow:inset 0 0 0 1px var(--border)}
 
+.codes{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .code{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
 .code pre{margin:0;padding:18px 56px 18px 20px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--background-sunken);font-family:var(--font-mono);font-size:13px;line-height:1.6}
 .code pre code{font-size:inherit}
@@ -45,7 +48,7 @@
   .row{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:767px){
-  .previews{grid-template-columns:minmax(0,1fr)}
+  .samples,.previews{grid-template-columns:minmax(0,1fr)}
 }
 /* On a phone the two shades of a role stand below what it is for. */
 @media(max-width:620px){

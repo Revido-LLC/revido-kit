@@ -28,8 +28,9 @@ const acme = createTheme({
 
 ## Colors
 
-Choose one to six main colors; the Kit makes every other color. Often the brand is enough.
-Never pick a hover, border, tint, text or dark-mode color yourself.
+Choose one to six main colors; the Kit makes the rest of the interface from
+them. Often the brand is enough. Never pick a hover, border, tint, text or dark-mode color
+yourself. (Category and avatar colors have their own fixed hues.)
 
 | Value | Default | Colors |
 |---|---|---|
@@ -39,10 +40,12 @@ Never pick a hover, border, tint, text or dark-mode color yourself.
 | `colors.categories` | eight colors | Optional: up to 8 hex colors for the kinds of things in your app |
 
 - A color is a hex string or `{ l, c, h }` OKLCH channels (`{ hue, chroma }` for the gray).
-- Each one becomes a scale like Tailwind's: 12 steps from `25` (lightest) to `950` (darkest),
-  and 20 for gray, from `0` (white) to `1000`. They are CSS variables such as
-  `--brand-500` and utilities such as `bg-brand-500`.
-- Your own color is used exactly as you give it for the main button, also in dark mode
+- Each one becomes a scale like Tailwind's: 12 steps from `25` to `950`, and 20 for gray, from
+  `0` (white) to `1000`. They are CSS variables such as `--brand-500` and utilities such as
+  `bg-brand-500`.
+- Step `500` is your color exactly as you give it. The other steps have a fixed lightness, from
+  light to dark, so with a very light or very dark color `500` stands out of order.
+- The main button has your own color, also in dark mode
   unless it is too dark to see there.
 - Roles such as `primary`, `foreground` or `border` point at a step per mode. Use the role
   (`bg-primary`, `text-foreground-secondary`) in app code, not the step, so dark mode and
@@ -181,13 +184,15 @@ import { writeFileSync } from "node:fs";
 import { clampToSrgb, contrastReport, createTheme, renderTokensCss } from "@revido/kit/tokens";
 
 const theme = createTheme({ name: "acme", colors: { brand: "#16A34A" }, radius: { button: 8 } });
-writeFileSync("src/kit-theme.css", renderTokensCss([theme], clampToSrgb));
+// Next to your global stylesheet:
+writeFileSync("src/app/kit-theme.css", renderTokensCss([theme], clampToSrgb));
 for (const { mode, foreground, background, ratio, minimum } of contrastReport(theme).filter(({ pass }) => !pass)) {
   console.warn(`Faint in ${mode}: ${foreground} on ${background} is ${ratio}:1, WCAG AA asks ${minimum}:1`);
 }
 ```
 
 ```css
+/* src/app/globals.css */
 @import "tailwindcss";
 @import "@revido/kit/css";
 @import "./kit-theme.css"; /* after the Kit, so its values win */

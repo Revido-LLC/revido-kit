@@ -1,5 +1,6 @@
 import {Button, Card, Icon, Link, MessageCopyButton, PageInset, Prose} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
+import {importText, scriptText} from '../../features/playground/export-theme';
 import {CodeBlock} from '../../features/catalog/code-block';
 import {StructuredData} from '../../features/seo/json-ld';
 import {pageMetadata} from '../../features/seo/metadata';
@@ -47,9 +48,9 @@ export default function Docs() {
       <p>The Kit stylesheet includes its tokens, theme and source scanning. For dark mode, put the <code>dark</code> class on the document&apos;s <code>html</code> element.</p>
       <h2 id="colors">2. Choose your colors</h2>
       <p>Your brand color is enough. The Kit makes every shade, hover, border and text color from it, for light and dark. Write your theme to a stylesheet with a small script, and run it again when a color changes:</p>
-      <CodeBlock label="Theme script code">{`// scripts/kit-theme.mjs, run with: node scripts/kit-theme.mjs\nimport { writeFileSync } from "node:fs";\nimport { clampToSrgb, createTheme, renderTokensCss } from "${installPackage}/tokens";\n\nconst theme = createTheme({\n  name: "my-theme",\n  colors: { brand: "#0F766E" },\n});\nwriteFileSync("src/kit-theme.css", renderTokensCss([theme], clampToSrgb));`}</CodeBlock>
+      <CodeBlock label="Theme script code">{scriptText({'colors.brand': '#0F766E'}, '', installPackage)}</CodeBlock>
       <p>Then import it after the Kit&apos;s own styles:</p>
-      <CodeBlock label="Theme stylesheet code">{`@import "tailwindcss";\n@import "${installPackage}/css";\n@import "./kit-theme.css";`}</CodeBlock>
+      <CodeBlock label="Theme stylesheet code">{importText(installPackage)}</CodeBlock>
       <p><Link href="/colors">See every shade of your colors</Link>, or <Link href="/playground">change corners, depth and font too</Link> in the theme editor. Without this step your app has the Kit&apos;s own look.</p>
       <h2>3. Load the font</h2>
       <p>For Next.js, load the Kit&apos;s self-hosted Inter font in the root layout:</p>

@@ -549,14 +549,15 @@ describe("a long line that marked reads in many pieces", () => {
     const { content } = fromMarkdown(`${mail.repeat(3)}==now== [see @[Ana](user:1) ==here==](https://example.com) ==then==`).content![0]!;
     const marked = (type: string) => content!.filter((node) => node.marks?.some((mark) => mark.type === type)).map((node) => node.text);
     expect(marked("highlight")).toEqual(["now", "here", "then"]);
-    expect(content!.filter((node) => node.type === "mention").map((node) => node.attrs?.label)).toEqual(["Ana"]);
+    expect(content!.filter((node) => node.type === "reference").map((node) => node.attrs?.label)).toEqual(["Ana"]);
   });
   it("takes about four times as long for four times the text, not sixteen times", () => {
-    const time = (pieces: number) => {
+    // The best of three, so one pause on a busy machine does not count.
+    const time = (pieces: number) => Math.min(...[1, 2, 3].map(() => {
       const start = performance.now();
       fromMarkdown(mail.repeat(pieces));
       return performance.now() - start;
-    };
+    }));
     time(500);
     expect(time(8000)).toBeLessThan(Math.max(time(2000), 15) * 10);
   });

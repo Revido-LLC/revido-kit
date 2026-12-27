@@ -53,7 +53,7 @@ export interface PageBarProps {
  * to the edge, so more of the title fits.
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
- * `group/page-bar` and, while its actions slot shows anything, `data-has-actions`, so trailing controls can compact
+ * `group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact
  * themselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).
  * It looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.
  * Do not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every

@@ -90,8 +90,11 @@
   [data-slot="record-rail"] > :not([data-slot="record-section"]) {
     padding-inline: var(--size-step-4);
   }
-  :is([data-slot="record-main-content"], [data-slot="record-rail"]) > [data-slot="record-section"] + *,
-  :is([data-slot="record-main-content"], [data-slot="record-rail"]) > * + [data-slot="record-section"] {
+  /* Written out in full: with `:is(…)` in front of `+ *`, Chrome styles the whole page again for every element added to it. */
+  [data-slot="record-main-content"] > [data-slot="record-section"] + *,
+  [data-slot="record-rail"] > [data-slot="record-section"] + *,
+  [data-slot="record-main-content"] > * + [data-slot="record-section"],
+  [data-slot="record-rail"] > * + [data-slot="record-section"] {
     border-block-start: 1px solid var(--color-border-subtle);
   }
 }

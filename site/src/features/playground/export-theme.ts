@@ -42,6 +42,18 @@ export function codeText(look: Look, name: string): string {
   return ["import { createTheme } from \"@revido/kit/tokens\";", ...(pack ? [`import "${pack}"; // where the app starts`] : []), '', `export const theme = ${themeCode(look, name)}`].join('\n');
 }
 
+/** The script that writes a theme to a stylesheet, as in the quickstart. */
+export const scriptText = (look: Look, name = '', kit = '@revido/kit') => [
+  '// scripts/kit-theme.mjs, run with: node scripts/kit-theme.mjs',
+  'import { writeFileSync } from "node:fs";',
+  `import { clampToSrgb, createTheme, renderTokensCss } from "${kit}/tokens";`,
+  '',
+  `const theme = ${themeCode(look, name)}`,
+  '// Next to your global stylesheet:',
+  'writeFileSync("src/app/kit-theme.css", renderTokensCss([theme], clampToSrgb));',
+].join('\n');
+export const importText = (kit = '@revido/kit') => `/* src/app/globals.css */\n@import "tailwindcss";\n@import "${kit}/css";\n@import "./kit-theme.css";`;
+
 /** The stylesheet an app imports after `@revido/kit/css`. The link in it opens the theme here again, exactly. */
 export function cssText(look: Look, name: string, link: string): string {
   const font = fontStep(look);

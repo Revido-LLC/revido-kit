@@ -6,8 +6,8 @@ import {hexToOklch, type Mode} from '@revido/kit/tokens';
 import type {Scale, Shade, Use} from './scales';
 import styles from './scale-strip.module.css';
 
-/** What a screen reader hears for a shade, and what its tooltip would say. */
-const nameOf = ({name, hex, yours}: Shade) => `${name}, ${hex}${yours ? ', your color' : ''}`;
+/** What a screen reader hears for a shade. */
+const nameOf = ({name, hex, yours}: Shade, chosen: boolean) => `${name}, ${hex}${yours && chosen ? ', your color' : ''}`;
 
 /**
  * Every shade of one color. Arrow keys walk through them; a press says what a shade is for and copies it.
@@ -41,15 +41,15 @@ export function ScaleStrip({scale, compact = false}: {scale: Scale; compact?: bo
 
   return <>
     <div ref={strip} role="toolbar" aria-label={`${scale.label} shades`} className={compact ? styles.compact : styles.strip} data-rows={scale.shades.length > 12 ? 'two' : undefined}>
-      {scale.shades.map((each, index) => <div key={each.name} role="button" tabIndex={index === current ? 0 : -1} aria-label={nameOf(each)} aria-haspopup="dialog" aria-expanded={each.name === open}
-        data-shade={each.name} data-ink={hexToOklch(each.hex).l > 0.62 ? 'dark' : 'light'} data-yours={each.yours || undefined} className={styles.shade} style={{'--shade': each.hex} as CSSProperties}
+      {scale.shades.map((each, index) => <div key={each.name} role="button" tabIndex={index === current ? 0 : -1} aria-label={nameOf(each, scale.chosen)} aria-haspopup="dialog" aria-expanded={each.name === open}
+        data-shade={each.name} data-ink={hexToOklch(each.hex).l > 0.57 ? 'dark' : 'light'} data-yours={each.yours || undefined} className={styles.shade} style={{'--shade': each.hex} as CSSProperties}
         onClick={event => show(each.name, event.currentTarget)} onFocus={() => setCurrent(index)} onKeyDown={event => walk(event, index)}>
-        {!compact && <><span className={styles.step}>{each.step}</span><span className={styles.hex}>{each.yours ? 'Yours' : each.hex}</span></>}
+        {!compact && <><span className={styles.step}>{each.step}</span><span className={styles.hex}>{each.yours && scale.chosen ? 'Yours' : each.hex}</span></>}
       </div>)}
     </div>
     {shade && <Popover isOpen isNonModal triggerRef={anchor} size="sm" placement="bottom" aria-label={shade.name}
       onOpenChange={isOpen => { if (!isOpen) setOpen(null); }} shouldCloseOnInteractOutside={element => !strip.current?.contains(element)}>
-      <ShadeDetails key={shade.name} shade={shade} />
+      <ShadeDetails key={shade.name} shade={shade} chosen={scale.chosen} />
     </Popover>}
   </>;
 }
@@ -64,12 +64,12 @@ function groups(uses: Record<Mode, readonly Use[]>): {title: string; uses: reado
   ].filter(group => group.uses.length > 0);
 }
 
-function ShadeDetails({shade}: {shade: Shade}) {
+function ShadeDetails({shade, chosen}: {shade: Shade; chosen: boolean}) {
   const used = groups(shade.uses);
   return <div className={styles.details}>
     <header className={styles.head}>
       <span className={styles.sample} style={{'--shade': shade.hex} as CSSProperties} />
-      <div><h3>{shade.name}</h3><p>{shade.yours ? 'Your color, exactly as you chose it' : 'Made from your color'}</p></div>
+      <div><h3>{shade.name}</h3><p>{shade.yours ? chosen ? 'Your color, exactly as you chose it' : 'The main color, until you choose yours' : chosen ? 'Made from your color' : 'Made from the main color'}</p></div>
     </header>
     {used.length === 0 && <p className={styles.none}>No part of the Kit needs this one. Use it for charts and illustrations.</p>}
     {used.map(({title, uses}) => <section key={title} aria-label={title}>

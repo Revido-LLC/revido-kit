@@ -1,4 +1,4 @@
-import {clampToSrgb, defineTokens, scaleEntries, type Mode, type ThemeInput} from '@revido/kit/tokens';
+import {clampToSrgb, defineTokens, revidoTheme, scaleEntries, type Mode, type ThemeInput} from '@revido/kit/tokens';
 import {DEFAULT_STATE, MAIN_COLORS, serializePlayground, type Look} from '../playground/model';
 import {oklchToHex} from '../playground/readability';
 
@@ -9,7 +9,7 @@ export interface Shade {
   name: string;
   step: number;
   hex: string;
-  /** The chosen color itself. The grays have none, because only the tint of theirs counts. */
+  /** The color itself, which the other shades are made around. The grays have none, because only the tint of theirs counts. */
   yours: boolean;
   uses: Record<Mode, readonly Use[]>;
 }
@@ -17,6 +17,8 @@ export interface Scale {
   /** Its place in `createTheme()`, such as `colors.brand`. */
   path: string;
   label: string;
+  /** Whether the color is somebody's choice, or still the Kit's own. */
+  chosen: boolean;
   shades: readonly Shade[];
 }
 
@@ -35,7 +37,7 @@ const WHAT: Record<string, string> = {
 };
 const LABELS = {brand: 'Brand', gray: 'Grays', success: 'Success', warning: 'Warning', error: 'Error', info: 'Info'} as const;
 
-function hexOf(css: string): string {
+export function hexOf(css: string): string {
   const [l, c, h] = clampToSrgb(css).slice('oklch('.length, -1).split(' ').map(Number) as [number, number, number];
   return oklchToHex({l, c, h})!;
 }
@@ -59,7 +61,7 @@ export function scalesOf(theme: ThemeInput): Scale[] {
   return MAIN_COLORS.map(({path}) => {
     const family = path.slice('colors.'.length) as keyof typeof LABELS;
     const own = theme.colors[family];
-    return {path, label: LABELS[family], shades: entries.filter(({name}) => name.startsWith(`${family}-`)).map(({name, value}) => {
+    return {path, label: LABELS[family], chosen: JSON.stringify(own) !== JSON.stringify(revidoTheme.colors[family]), shades: entries.filter(({name}) => name.startsWith(`${family}-`)).map(({name, value}) => {
       const step = Number(name.slice(family.length + 1));
       const yours = family !== 'gray' && step === 500;
       return {

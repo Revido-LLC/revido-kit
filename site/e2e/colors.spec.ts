@@ -5,6 +5,8 @@ const open = async (page: Page, search = '') => {
   await expect(page.locator('main[data-ready=true]')).toBeVisible({timeout:60_000});
 };
 const shades = (page: Page, name: string) => page.getByRole('toolbar',{name:`${name} shades`});
+/** #0F766E as the Kit writes it. */
+const BRAND = 'oklch(0.5109 0.0861 186.39)';
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
 test.describe('the colors page', () => {
@@ -16,10 +18,10 @@ test.describe('the colors page', () => {
     await field.fill('#0F766E');
     await field.press('Enter');
     await expect(shades(page,'Brand').getByRole('button',{name:'brand-500, #0F766E, your color'})).toBeVisible();
-    await expect(page.locator('pre',{hasText:'createTheme'})).toContainText('brand: "#0F766E"');
+    await expect(page.locator('pre',{hasText:'writeFileSync'})).toContainText('brand: "#0F766E"');
     await expect(page).toHaveURL(/\?colors\.brand=(%23)?0F766E$/i);
-    for (const button of await page.getByRole('button',{name:'Finish repair'}).all())
-      await expect(button).toHaveCSS('background-color','oklch(0.5109 0.0861 186.39)');
+    await expect(page.getByRole('region',{name:'Light mode',exact:true}).getByRole('button',{name:'Finish repair'})).toHaveCSS('background-color',BRAND);
+    await expect(page.getByRole('region',{name:'Your brand in light mode'}).getByRole('button',{name:'Save'})).toHaveCSS('background-color',BRAND);
     // The theme editor opens with the same colors.
     await expect(page.getByRole('link',{name:'Open in the theme editor'})).toHaveAttribute('href',/^\/playground\?colors\.brand=(%23)?0F766E$/i);
   });

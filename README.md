@@ -531,10 +531,12 @@ import { writeFileSync } from "node:fs";
 import { clampToSrgb, createTheme, renderTokensCss } from "@revido/kit/tokens";
 
 const theme = createTheme({ name: "acme", colors: { brand: "#16A34A" }, radius: { button: 8 } });
-writeFileSync("src/kit-theme.css", renderTokensCss([theme], clampToSrgb));
+// Next to your global stylesheet:
+writeFileSync("src/app/kit-theme.css", renderTokensCss([theme], clampToSrgb));
 ```
 
 ```css
+/* src/app/globals.css */
 @import "tailwindcss";
 @import "@revido/kit/css";
 @import "./kit-theme.css"; /* after the Kit, so its values win */

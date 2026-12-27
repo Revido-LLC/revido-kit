@@ -7,12 +7,12 @@ import {ArrowRight, Check} from 'lucide-react';
 import {CodeBlock} from '../catalog/code-block';
 import {colorOf} from '../playground/choices';
 import {CopyButton} from '../playground/copy-button';
-import {agentText, codeText} from '../playground/export-theme';
+import {agentText, importText, scriptText} from '../playground/export-theme';
 import {parsePlayground, themeFromLook, type Look} from '../playground/model';
 import {ProblemNote} from '../playground/panels';
 import {useProblems} from '../playground/use-problems';
 import {ValueControl} from '../playground/value-controls';
-import {ColorPreview} from './color-preview';
+import {ColorPreview, ColorSample} from './color-preview';
 import {ScaleStrip} from './scale-strip';
 import {lookSearch, scalesOf, shadeOf, whatIs, type Scale} from './scales';
 import styles from './colors.module.css';
@@ -70,7 +70,7 @@ export function ColorsPage() {
 
     <div className={`${styles.inner} ${styles.body}`}>
       <Part id="your-colors" title="Your colors" text="Change one and everything on this page follows. Press a shade to see where it is used, or to copy it.">
-        <div className={styles.scales}>{scales.map(scale => <Row key={scale.path} scale={scale}>
+        <div className={styles.scales}>{scales.map(scale => <Row key={scale.path} scale={scale} sample={scale.path === 'colors.brand' && <ColorSample theme={theme} />}>
           <ValueControl path={scale.path} scope="both" look={look} onChange={setLook}
             note={<>
               <p className={styles.note}>{FOR[scale.path]}</p>
@@ -81,7 +81,7 @@ export function ColorsPage() {
       </Part>
 
       <Part id="colors-preview" title="Light and dark, from the same colors" text="Ordinary Kit components. None of them has a color of its own.">
-        <div className={styles.previews}><ColorPreview theme={theme} mode="light" /><ColorPreview theme={theme} mode="dark" /></div>
+        <ColorPreview theme={theme} />
       </Part>
 
       <Part id="roles" title="You write the role, not the shade" text={<>In your app you write <code>bg-primary</code> or <code>text-foreground-secondary</code>. The Kit picks the shade that reads well in each mode. Lines, hovers and soft tints are the same colors, made see-through.</>}>
@@ -94,10 +94,10 @@ export function ColorsPage() {
         </div>
       </Part>
 
-      <Part id="use-them" title="Use them in your app" text={<>Write the theme to a stylesheet once, as in the <Link href="/docs#colors">quickstart</Link>. A coding agent can do it for you.</>}>
-        <div className={styles.code}>
-          <CodeBlock label="Theme code">{codeText(written, '')}</CodeBlock>
-          <div className={styles.copy}><MessageCopyButton text={codeText(written, '')} label="Copy the theme code" /></div>
+      <Part id="use-them" title="Use them in your app" text={<>Run this script once, and again when a color changes. Then import its stylesheet after the Kit&apos;s own. New to the Kit? Start with the <Link href="/docs">quickstart</Link>. A coding agent can do all of it for you.</>}>
+        <div className={styles.codes}>
+          <Code label="Theme script" text={scriptText(written)} />
+          <Code label="Global stylesheet" text={importText()} />
         </div>
         <div className={styles.next}>
           <CopyButton variant="primary" label="Copy for your agent" done="Copied for your agent" text={() => agentText(written, '', `https://kit.revido.co/playground${search}`)} />
@@ -115,8 +115,12 @@ function Part({id, title, text, children}: {id: string; title: string; text: Rea
   </section>;
 }
 
-function Row({scale, children}: {scale: Scale; children: ReactNode}) {
-  return <div className={styles.row}><div className={styles.choice}>{children}</div><ScaleStrip scale={scale} /></div>;
+function Row({scale, sample, children}: {scale: Scale; sample: ReactNode; children: ReactNode}) {
+  return <div className={styles.row}><div className={styles.choice}>{children}</div><div className={styles.made}><ScaleStrip scale={scale} />{sample}</div></div>;
+}
+
+function Code({label, text}: {label: string; text: string}) {
+  return <div className={styles.code}><CodeBlock label={label}>{text}</CodeBlock><div className={styles.copy}><MessageCopyButton text={text} label={`Copy: ${label.toLowerCase()}`} /></div></div>;
 }
 
 function RoleShade({scales, role, mode}: {scales: readonly Scale[]; role: string; mode: Mode}) {

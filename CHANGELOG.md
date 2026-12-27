@@ -4,9 +4,9 @@
 
 ### Patch Changes
 
-- `fromMarkdown` reads very long lines about ten times faster: a line of 100,000 characters full of email addresses takes 0.3 seconds instead of 3.
+- 5d47f7b: `fromMarkdown` reads very long lines about ten times faster: a line of 100,000 characters full of email addresses takes 0.3 seconds instead of 3.
 
-  `PageBar` sets `data-has-actions` from what is really in the bar. Actions that show nothing no longer count, and actions an app portals into `[data-slot=page-bar-actions]` now do.
+  `PageBar` sets `data-has-actions` from what is really in the bar. An empty action no longer counts, and actions an app portals into `[data-slot=page-bar-actions]` now do.
 
   A hint or an error above a `PropertySelect` uses the full width of the property row.
 
@@ -14,7 +14,9 @@
 
   The colors `createKitThemeSnapshot` returns are the same as those in the stylesheet, also where a color is outside sRGB.
 
-- The soft tints of a status follow the theme's own color. With a teal `success` or a magenta `error`, badges, callouts and soft danger buttons still had the Kit's green and red behind the text. Now their hue turns with the color you chose, and a gray status has a gray tint. The Kit's own look does not change.
+- 5d47f7b: Opening or closing a menu, a dialog or a select no longer makes the browser style the whole page again. One Kit style did that on every page, for each element an app added or removed: about 1,200 elements in a test page, now 2. `Label` no longer uses Tailwind's `peer-disabled` classes for the same reason; it still dims after a disabled control with the class `peer`.
+
+- 5d47f7b: The soft tints of a status follow the theme's own color. With a teal `success` or a magenta `error`, badges, callouts and soft danger buttons still had the Kit's green and red behind the text. Now their hue turns with the color you chose, and a gray status has a gray tint. The Kit's own look does not change.
 
 ## 0.37.2
 

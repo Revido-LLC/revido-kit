@@ -1,13 +1,14 @@
 import betterTailwind from "eslint-plugin-better-tailwindcss";
 import noKitRestyle from "./no-kit-restyle.js";
+import noMargin from "./no-margin.js";
 import { DEFAULT_DOCS, restrictions, withoutScales, SYNTAX_RULES } from "./restrictions.js";
 export { VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS, DEFAULT_DOCS, restrictions, withoutScales, designRestrictions, designRestrictionsWithoutScales, SYNTAX_RULES } from "./restrictions.js";
 import { DEFAULT_KIT_SOURCES } from "./restyle.js";
-export { classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS, DEFAULT_KIT_SOURCES } from "./restyle.js";
+export { classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS, DEFAULT_KIT_SOURCES, findMargins, marginHint } from "./restyle.js";
 
 // One plugin object for every kitEslint() block: ESLint refuses two different
 // objects under the same plugin name when blocks overlap.
-const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-restyle-strict": noKitRestyle } };
+const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-restyle-strict": noKitRestyle, "no-margin": noMargin } };
 
 /** @typedef {{ pattern: string, message: string, fix?: string }} DesignRestriction */
 /**
@@ -19,6 +20,7 @@ const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-resty
  * @property {string} [uiImportHint] Import path named in fix instructions.
  * @property {string} [docsHint] Where fix instructions point for token docs.
  * @property {"warn" | "error" | "off"} [restyle] Severity of no-kit-restyle (default "warn"); "off" does not disable strictRestyle components.
+ * @property {"warn" | "error" | "off"} [margins] Severity of no-margin (default "warn"): space comes from gaps and padding.
  * @property {string[]} [strictRestyle] Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
  * @property {string[]} [kitImportSources] Extra import sources whose components count as Kit components (for re-export shims). An entry ending in `*` is a prefix match, e.g. `"@/components/ui/*"`.
  */
@@ -39,6 +41,7 @@ export function kitEslint(options = {}) {
     uiImportHint = "@revido/kit",
     docsHint = DEFAULT_DOCS,
     restyle = "warn",
+    margins = "warn",
     strictRestyle = [],
     kitImportSources = [],
   } = options;
@@ -55,6 +58,7 @@ export function kitEslint(options = {}) {
     ...(tailwindEntry ? { settings: { "better-tailwindcss": { entryPoint: tailwindEntry } } } : {}),
     rules: {
       "revido-kit/no-kit-restyle": restyle === "off" ? "off" : [restyle, { importSources, except: strictRestyle }],
+      "revido-kit/no-margin": margins,
       ...(strictRestyle.length
         ? { "revido-kit/no-kit-restyle-strict": ["error", { importSources, only: strictRestyle }] }
         : {}),

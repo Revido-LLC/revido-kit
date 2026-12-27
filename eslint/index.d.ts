@@ -1,7 +1,7 @@
 import type { Linter } from "eslint";
 export { VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS, DEFAULT_DOCS, restrictions, withoutScales, designRestrictions, designRestrictionsWithoutScales, SYNTAX_RULES, type DesignRestriction, type SyntaxRule, type SyntaxRuleKind } from "./restrictions.js";
 
-export { classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS, DEFAULT_KIT_SOURCES, type RestyleGroup } from "./restyle.js";
+export { classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS, DEFAULT_KIT_SOURCES, findMargins, marginHint, type RestyleGroup } from "./restyle.js";
 
 export interface KitEslintOptions {
   files?: string[];
@@ -13,6 +13,11 @@ export interface KitEslintOptions {
   docsHint?: string;
   /** Severity of no-kit-restyle (default "warn"); "off" does not disable strictRestyle components. */
   restyle?: "warn" | "error" | "off";
+  /**
+   * Severity of `revido-kit/no-margin` (default "warn"). Space comes from the parent's `gap-*` and from padding; a margin
+   * needs a `spacing-exception: <reason>` comment on its line or the line above.
+   */
+  margins?: "warn" | "error" | "off";
   /**
    * Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when
    * restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to

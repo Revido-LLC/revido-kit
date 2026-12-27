@@ -18,8 +18,10 @@ The breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones t
 to the edge, so more of the title fits.
 
 Needs a `PageProvider` above both the bar and the pages. The root carries
-`group/page-bar`, so trailing controls can compact themselves while a page
-has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.
+`group/page-bar` and, while a page has bar actions, `data-has-actions`, so trailing controls can compact
+themselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).
+Do not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every
+small change on it.
 
 ## When to use
 

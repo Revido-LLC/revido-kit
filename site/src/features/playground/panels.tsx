@@ -1,16 +1,17 @@
 'use client';
 
-import {type ReactNode} from 'react';
-import {Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, Callout, Icon, Select, SelectItem} from '@revido/kit';
+import {useMemo, type ReactNode} from 'react';
+import {Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, Callout, Icon, Link, Select, SelectItem} from '@revido/kit';
 import {ChevronLeft, ChevronRight, ClipboardPaste, RotateCcw} from 'lucide-react';
 import {CORNERS, DEPTHS, STARTING_POINTS, applyChoice, cornersOf, depthOf, startFrom, startingPointOf, withColor} from './choices';
+import {lookSearch, scalesOf} from '../colors/scales';
 import {FONTS, fontById} from './fonts';
-import {CATEGORIES, MAIN_COLORS, VALUE_GROUPS, isChanged, valueOf, withValue, type Look, type Scope} from './model';
+import {CATEGORIES, MAIN_COLORS, VALUE_GROUPS, isChanged, themeFromLook, valueOf, withValue, type Look, type Scope} from './model';
 import type {Problem} from './readability';
 import type {PartInfo} from './stage-protocol';
 import {TileGroup} from './tile-group';
 import {fullName, listed, valueByPath} from './value-text';
-import {GrayChoice, ScopeChoice, ValueControl, type Change} from './value-controls';
+import {GrayChoice, ScopeChoice, StatusColor, ValueControl, type Change} from './value-controls';
 import styles from './editor.module.css';
 
 interface PanelProps {look: Look; scope: Scope; onScope: (scope: Scope) => void; onChange: Change; problems: readonly Problem[]}
@@ -49,8 +50,7 @@ export function ThemePanel({onPaste, onAll, ...props}: PanelProps & {onPaste: ()
       <TileGroup label="Start from" value={startingPointOf(look)} action={<Button size="xs" variant="ghost" className={styles.headEnd} onPress={onPaste}><Icon as={ClipboardPaste} size="xs" />Paste a theme</Button>}
         onChange={id => { const point = STARTING_POINTS.find(each => each.id === id)!; onChange(startFrom(point, look), `Start from ${point.label}`, `start ${id}`); }}
         tiles={STARTING_POINTS.map(point => ({id: point.id, label: point.label, picture: <PointPicture look={point.look} brand={brand} />}))} />
-      <ValueControl path="colors.brand" look={look} scope={scope} onChange={onChange} note={noteFor('colors.brand', props)} />
-      <GrayChoice look={look} onChange={onChange} note={noteFor('colors.gray', props)} />
+      <Colors {...props} />
       <TileGroup label="Corners" value={cornersOf(look)} onChange={id => { const choice = CORNERS.find(each => each.id === id)!; onChange(applyChoice(look, choice), `Corners ${choice.label.toLowerCase()}`, `corners ${id}`); }}
         tiles={CORNERS.map(choice => ({id: choice.id, label: choice.label, picture: <span className={styles.corner} style={{borderStartStartRadius: choice.corner}} />}))} />
       <TileGroup label="Depth" value={depthOf(look)} onChange={id => { const choice = DEPTHS.find(each => each.id === id)!; onChange(applyChoice(look, choice), `Depth ${choice.label.toLowerCase()}`, `depth ${id}`); }}
@@ -62,6 +62,18 @@ export function ThemePanel({onPaste, onAll, ...props}: PanelProps & {onPaste: ()
       <Button variant="ghost" className={styles.flushRow} onPress={onAll}><span>All settings{changed > 0 && <span className={styles.hint}> {changed} changed</span>}</span><Icon as={ChevronRight} size="sm" /></Button>
     </div>
   </>;
+}
+
+/** The few colors a person chooses, each with everything the Kit makes from it. */
+function Colors(props: PanelProps) {
+  const {look, scope, onChange} = props;
+  const [brand, gray, ...statuses] = useMemo(() => scalesOf(themeFromLook(look)), [look]);
+  return <section className={styles.colors} aria-labelledby="theme-colors">
+    <div className={styles.colorsHead}><h3 id="theme-colors">Colors</h3><p className={styles.small}>Choose a few. The Kit makes every shade from them, for light and dark. <Link href={`/colors${lookSearch(look)}`}>See them all</Link></p></div>
+    <ValueControl path="colors.brand" look={look} scope={scope} onChange={onChange} scale={brand} note={noteFor('colors.brand', props)} />
+    <GrayChoice look={look} onChange={onChange} scale={gray} note={noteFor('colors.gray', props)} />
+    {statuses.map(scale => <StatusColor key={scale.path} scale={scale} look={look} onChange={onChange} note={noteFor(scale.path, props)} />)}
+  </section>;
 }
 
 /** Every theme value by group, for who knows what they are looking for. */

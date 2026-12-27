@@ -36,6 +36,10 @@
   [data-slot="kit-theme-portals"] {
     font-family: var(--font-sans);
     font-feature-settings: var(--font-features);
+  }
+
+  /* How letters are drawn is the page's choice, so a scope leaves it alone. */
+  html {
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

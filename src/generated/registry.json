@@ -18999,7 +18999,7 @@
       "category": "layout",
       "status": "beta",
       "description": "Apply one Kit theme to a region and the overlays it opens.",
-      "docs": "Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes\nclipping containers and stays inside an existing modal boundary.\nThe app loads the font's files itself.",
+      "docs": "Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes\nclipping containers and stays inside an existing modal boundary.\nThe font needs the Kit's stylesheet on the page (`@revido/kit/css` or `@revido/kit/css/base.css`); the app loads its files itself.",
       "whenToUse": [
         "Show a themed preview or embed a differently themed app in an existing page."
       ],
@@ -24918,7 +24918,7 @@
       "category": "layout",
       "status": "stable",
       "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
-      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar` and, while a page has bar actions, `data-has-actions`, so trailing controls can compact\nthemselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).\nDo not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every\nsmall change on it.",
+      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar` and, while its actions slot shows anything, `data-has-actions`, so trailing controls can compact\nthemselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).\nIt looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.\nDo not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every\nsmall change on it.",
       "whenToUse": [
         "Use PageBar when composing Page.",
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
@@ -38766,7 +38766,7 @@
           "name": "rows",
           "type": "number",
           "required": false,
-          "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it.",
+          "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. The room is measured with the Kit's own padding: a class with more padding, such as `py-4`, takes it from the lines.",
           "source": "kit"
         },
         {

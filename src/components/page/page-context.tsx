@@ -23,7 +23,7 @@ export interface PageRegistration {
   accessory?: ReactNode;
   /** Keep title and accessory on one row, including in compact page bars. @default "below" */
   accessoryPlacement?: "below" | "inline";
-  /** The page has actions; the bar carries `data-has-actions` for it. */
+  /** The page declares actions of its own. For a control in the bar, `data-has-actions` on the bar says whether any are shown. */
   hasActions?: boolean;
   /** Replaces the route-derived ancestors in the bar (real names instead of ids or slugs). */
   ancestors?: Array<{ label: string; href?: string }>;

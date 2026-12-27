@@ -18,9 +18,6 @@ const acme = createTheme({
 - `createTheme` derives a client theme from the Revido defaults; override only
   what the brand needs (usually `colors.brand`, sometimes `colors.gray` and
   `font`).
-- A color is a hex string or `{ l, c, h }` OKLCH channels. The Kit generates a
-  12-step scale per color (20 for gray), emitted as `--brand-500` and Tailwind
-  utilities such as `bg-brand-500`.
 - Set `font.features: "normal"` when the client typeface lacks Inter's
   `cv11`/`ss01`.
 - The Kit picks white or dark text on the brand and keeps text, focus rings and dots
@@ -28,6 +25,33 @@ const acme = createTheme({
   that is faint against the page. `contrastReport(theme)` lists the pairs below WCAG AA;
   the script below prints them.
 - `createTheme` throws on a name or a value it does not know, with the place in the message.
+
+## Colors
+
+Choose one to six main colors; the Kit makes every other color. Often the brand is enough.
+Never pick a hover, border, tint, text or dark-mode color yourself.
+
+| Value | Default | Colors |
+|---|---|---|
+| `colors.brand` | cobalt | Primary buttons, links, focus, selection, charts |
+| `colors.gray` | warm gray | Pages, cards, text, lines. Only its tint counts: `"#7A818D"` makes every gray cool |
+| `colors.success`, `.warning`, `.error`, `.info` | green, amber, red, blue | Status text, icons, fills and badges |
+| `colors.categories` | eight colors | Optional: up to 8 hex colors for the kinds of things in your app |
+
+- A color is a hex string or `{ l, c, h }` OKLCH channels (`{ hue, chroma }` for the gray).
+- Each one becomes a scale like Tailwind's: 12 steps from `25` (lightest) to `950` (darkest),
+  and 20 for gray, from `0` (white) to `1000`. They are CSS variables such as
+  `--brand-500` and utilities such as `bg-brand-500`.
+- Your own color is used exactly as you give it for the main button, also in dark mode
+  unless it is too dark to see there.
+- Roles such as `primary`, `foreground` or `border` point at a step per mode. Use the role
+  (`bg-primary`, `text-foreground-secondary`) in app code, not the step, so dark mode and
+  contrast come for free. Steps are for charts and illustrations.
+- `scaleEntries(theme)` gives every step as `{ name, value }`.
+
+[kit.revido.co/colors](https://kit.revido.co/colors) shows all scales for any colors, with
+what each step is used for. It takes the same address as the theme editor:
+`https://kit.revido.co/colors?colors.brand=0F766E`.
 
 ## Look
 
@@ -148,7 +172,8 @@ tool, or take a screenshot, in both modes.
   `getColorModeScript()`) from `@revido/kit/next/theme-script` inside `<head>`
   for FOUC-free `light | dark | system` hydration sync.
 - **A subtree or preview:** use a snapshot and `KitThemeScope` so portalled
-  overlays keep the scoped theme.
+  overlays keep the scoped theme. Its font also needs the Kit's stylesheet on the page
+  (`@revido/kit/css`, or `@revido/kit/css/base.css`) and the font's own files.
 
 ```js
 // scripts/kit-theme.mjs, run with `node scripts/kit-theme.mjs` after a theme or Kit change

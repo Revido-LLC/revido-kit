@@ -543,6 +543,25 @@ describe("shared rich text SQL safety corpus", () => {
   });
 });
 
+describe("a long line that marked reads in many pieces", () => {
+  const mail = "ana@example.com, ";
+  it("finds the marker behind them, and one in a text inside a link", () => {
+    const { content } = fromMarkdown(`${mail.repeat(3)}==now== [see @[Ana](user:1) ==here==](https://example.com) ==then==`).content![0]!;
+    const marked = (type: string) => content!.filter((node) => node.marks?.some((mark) => mark.type === type)).map((node) => node.text);
+    expect(marked("highlight")).toEqual(["now", "here", "then"]);
+    expect(content!.filter((node) => node.type === "mention").map((node) => node.attrs?.label)).toEqual(["Ana"]);
+  });
+  it("takes about four times as long for four times the text, not sixteen times", () => {
+    const time = (pieces: number) => {
+      const start = performance.now();
+      fromMarkdown(mail.repeat(pieces));
+      return performance.now() - start;
+    };
+    time(500);
+    expect(time(8000)).toBeLessThan(Math.max(time(2000), 15) * 10);
+  });
+});
+
 describe("isSafeMediaUrl", () => {
   it.each([
     "https:///example.com/media",

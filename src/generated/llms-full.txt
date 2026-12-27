@@ -6,7 +6,7 @@ Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style wi
 
 Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: https://kit.revido.co/docs.
 
-Theme: one Kit, adjusted through `createTheme` from "@revido/kit/tokens", never by restyling components. Besides colors, font and density it takes independent look values: `radius` {control, card, dialog, button, badge} in px, `shadow` {card, hover, button} strength (0 = flat; card and hover default to 1, button, the depth of primary buttons, to 0), `border` {subtle, default, strong, input} strength (1 = default), `surface` light-mode gray steps {page: 0|25|50, canvas: 0|25|50|75|100}, `font.labels` "uppercase"|"sentence" for group labels. Parts with their own look: `chat` {surface, incoming, outgoing, border, radius}, where `outgoing` is "brand-solid" by default and also takes "brand" for a soft tint, and `sidebar` {surface, current: "neutral"|"brand"|"raised", marker: px}, where a surface is "page"|"canvas"|"raised"|"sunken"|"brand". `frame` {inset, radius} in px turns the page inside `AppFrame` into a raised sheet; `avatar` {color: "neutral"|"auto"} colors initials from the name. Strengths (except `shadow.card`), `sidebar.current`, `avatar.color` and part surfaces also take one value per mode: `border: { strong: { light: 0.6 } }`; a mode left out keeps its default. A field beside buttons takes `shape="button"` to follow `radius.button`. Softer look: `radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 }`. Apply to a whole app: write `renderTokensCss([theme], clampToSrgb)` to a CSS file imported after `@revido/kit/css`. See a theme on any component before using it: `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both&bare=1` (parameters are the `createTheme` paths; wait for `[data-playground][data-ready=true]`).
+Theme: one Kit, adjusted through `createTheme` from "@revido/kit/tokens", never by restyling components. Choose one to six main colors, `colors` {brand, gray, success, warning, error, info} as hex, often only `brand`: the Kit makes a 12-step scale of each (20 for gray, `--brand-25` to `--brand-950`) and from those every hover, tint, border, text and dark-mode color. Use roles such as `bg-primary` in app code, not steps or colors of your own; https://kit.revido.co/colors shows every step and what uses it. Besides colors, font and density it takes independent look values: `radius` {control, card, dialog, button, badge} in px, `shadow` {card, hover, button} strength (0 = flat; card and hover default to 1, button, the depth of primary buttons, to 0), `border` {subtle, default, strong, input} strength (1 = default), `surface` light-mode gray steps {page: 0|25|50, canvas: 0|25|50|75|100}, `font.labels` "uppercase"|"sentence" for group labels. Parts with their own look: `chat` {surface, incoming, outgoing, border, radius}, where `outgoing` is "brand-solid" by default and also takes "brand" for a soft tint, and `sidebar` {surface, current: "neutral"|"brand"|"raised", marker: px}, where a surface is "page"|"canvas"|"raised"|"sunken"|"brand". `frame` {inset, radius} in px turns the page inside `AppFrame` into a raised sheet; `avatar` {color: "neutral"|"auto"} colors initials from the name. Strengths (except `shadow.card`), `sidebar.current`, `avatar.color` and part surfaces also take one value per mode: `border: { strong: { light: 0.6 } }`; a mode left out keeps its default. A field beside buttons takes `shape="button"` to follow `radius.button`. Softer look: `radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 }`. Apply to a whole app: write `renderTokensCss([theme], clampToSrgb)` to a CSS file imported after `@revido/kit/css`. See a theme on any component before using it: `https://kit.revido.co/playground?show=button,badge&radius.button=8&shadow.card=0&mode=both&bare=1` (parameters are the `createTheme` paths; wait for `[data-playground][data-ready=true]`).
 
 Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido/kit/docs/localization.md`.
 
@@ -38604,7 +38604,7 @@ Usage fragment · Supply the application values shown below.
 
 Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes
 clipping containers and stays inside an existing modal boundary.
-The app loads the font's files itself.
+The font needs the Kit's stylesheet on the page (`@revido/kit/css` or `@revido/kit/css/base.css`); the app loads its files itself.
 
 ## When to use
 
@@ -47931,8 +47931,9 @@ The breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones t
 to the edge, so more of the title fits.
 
 Needs a `PageProvider` above both the bar and the pages. The root carries
-`group/page-bar` and, while a page has bar actions, `data-has-actions`, so trailing controls can compact
+`group/page-bar` and, while its actions slot shows anything, `data-has-actions`, so trailing controls can compact
 themselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).
+It looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.
 Do not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every
 small change on it.
 
@@ -74396,7 +74397,7 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `rows` | `number` |  | Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. |
+| `rows` | `number` |  | Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. The room is measured with the Kit's own padding: a class with more padding, such as `py-4`, takes it from the lines. |
 | `size` | `ControlSize` | `"md"` | Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the textarea; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
@@ -74466,7 +74467,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "rows": {
       "type": "number",
-      "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it."
+      "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. The room is measured with the Kit's own padding: a class with more padding, such as `py-4`, takes it from the lines."
     },
     "size": {
       "type": "string",

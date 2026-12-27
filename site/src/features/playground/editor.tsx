@@ -12,11 +12,11 @@ import type {History} from './history';
 import {cleanName, serializePlayground, type Look, type ModeView, type PlaygroundState, type Scope} from './model';
 import {CopyButton} from './copy-button';
 import {AllSettings, PartPanel, ProblemNote, ThemePanel, partValues} from './panels';
-import {lookForProblems, type Problem} from './readability';
 import {ScreenPicker} from './screen-picker';
 import {StageFrames, type Side} from './stage-frames';
 import {contentKey, undoOrRedo, type PartInfo, type StageMessage, type StageView} from './stage-protocol';
 import {PasteDialog, UseThemeDialog} from './theme-dialogs';
+import {useProblems} from './use-problems';
 import type {Change} from './value-controls';
 import styles from './editor.module.css';
 
@@ -30,23 +30,6 @@ const onSmall = (changed: () => void) => {
   return () => query.removeEventListener('change', changed);
 };
 type Sheet = 'closed' | 'half' | 'full';
-
-/** Finds what is hard to read once a change has settled, in steps that leave room for everything else. */
-function useProblems(look: Look): readonly Problem[] | null {
-  const [found, setFound] = useState<{look: Look; problems: readonly Problem[]} | null>(null);
-  useEffect(() => {
-    const work = lookForProblems(look);
-    let timer = setTimeout(function next() {
-      const end = performance.now() + 8;
-      let step = work.next();
-      while (!step.done && performance.now() < end) step = work.next();
-      if (step.done) setFound({look, problems: step.value});
-      else timer = setTimeout(next);
-    }, 200);
-    return () => clearTimeout(timer);
-  }, [look]);
-  return found && found.problems;
-}
 
 export interface EditorProps {
   entries: readonly PlaygroundEntry[];

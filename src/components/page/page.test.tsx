@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { ConversationOutlineMenu } from "../conversation";
@@ -169,14 +170,21 @@ describe("PageBar", () => {
     expect(within(screen.getByRole("main")).queryByRole("button", { name: "New deal" })).toBeNull();
   });
 
-  it("tells the bar's other controls whether the page has actions", () => {
+  it("tells the bar's other controls whether the page shows actions", async () => {
     const page = (actions?: React.ReactNode) => <Shell><PageHeader title="Deals">{actions}</PageHeader></Shell>;
     const { rerender } = render(page());
-    expect(screen.getByRole("banner")).not.toHaveAttribute("data-has-actions");
+    const bar = screen.getByRole("banner");
+    expect(bar).not.toHaveAttribute("data-has-actions");
     rerender(page(<Button>New deal</Button>));
-    expect(screen.getByRole("banner")).toHaveAttribute("data-has-actions");
-    rerender(page());
-    expect(screen.getByRole("banner")).not.toHaveAttribute("data-has-actions");
+    await waitFor(() => expect(bar).toHaveAttribute("data-has-actions"));
+    // An action that decides by itself to show nothing, such as one a person may not use.
+    const Hidden = () => null;
+    rerender(page(<Hidden />));
+    await waitFor(() => expect(bar).not.toHaveAttribute("data-has-actions"));
+    // An app can also put its own action straight into the slot.
+    const slot = bar.querySelector('[data-slot="page-bar-actions"]')!;
+    rerender(<Shell><PageTitle title="Deals" />{createPortal(<button>Share</button>, slot)}</Shell>);
+    await waitFor(() => expect(bar).toHaveAttribute("data-has-actions"));
   });
 
   it("keeps page actions as a right-aligned row in the page below md", () => {

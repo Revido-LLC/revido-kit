@@ -82,6 +82,7 @@ export function shareCards(): ShareCard[] {
     {id: 'components', eyebrow: 'Components', title: `${standalone} React components`, kicker: 'Themable and accessible', description: 'Live previews, props and copyable examples for Revido ERP and client apps. WCAG 2.2 AA in light and dark.', code: INSTALL},
     {id: 'examples', eyebrow: 'Examples', title: 'Working React workflows', kicker: 'Run them, then copy them', description: 'Invoice review, event explorer, monitor settings and more, built from Revido Kit components with sample data.', code: INSTALL},
     {id: 'docs', eyebrow: 'Quickstart', title: 'Install Revido Kit', kicker: 'React 19 and Tailwind CSS v4', description: 'Add the package, load the font and theme, or start from the Next.js starter. Includes a guide for coding agents.', code: INSTALL},
+    {id: 'colors', eyebrow: 'Colors', title: 'Choose a few colors', kicker: 'Get every shade', description: 'Your brand color is enough. Revido Kit makes every shade, hover, border and text color from it, readable in light and dark.', code: INSTALL},
     {id: 'build', eyebrow: 'Builder', title: 'Make a page by chatting', kicker: 'Then copy the React code', description: 'Describe a page and the builder composes it from Revido Kit components. Adjust it in conversation or share a link.', code: INSTALL},
     ...componentCards(),
     ...exampleCards(),

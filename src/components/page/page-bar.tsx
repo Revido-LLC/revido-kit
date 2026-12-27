@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronLeft } from "lucide-react";
-import { useCallback, type ReactNode } from "react";
+import { useCallback, useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Breadcrumbs, type BreadcrumbItem } from "../breadcrumbs/breadcrumbs";
 import { Button } from "../button/button";
@@ -53,8 +53,9 @@ export interface PageBarProps {
  * to the edge, so more of the title fits.
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
- * `group/page-bar` and, while a page has bar actions, `data-has-actions`, so trailing controls can compact
+ * `group/page-bar` and, while its actions slot shows anything, `data-has-actions`, so trailing controls can compact
  * themselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).
+ * It looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.
  * Do not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every
  * small change on it.
  */
@@ -64,7 +65,19 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
   const active = useActivePage();
   const setActionsSlot = context?.setActionsSlot;
   const setTitleActionsSlot = context?.setTitleActionsSlot;
-  const slotRef = useCallback((element: HTMLDivElement | null) => setActionsSlot?.(element), [setActionsSlot]);
+  const barRef = useRef<HTMLElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const slotRef = useCallback((element: HTMLDivElement | null) => { actionsRef.current = element; setActionsSlot?.(element); }, [setActionsSlot]);
+  // Set on the element, not through React: the page fills the slot in its own render, and this follows before it is drawn.
+  useLayoutEffect(() => {
+    const [bar, slot] = [barRef.current, actionsRef.current];
+    if (!bar || !slot) return;
+    const follow = () => { bar.toggleAttribute("data-has-actions", slot.childElementCount > 0); };
+    follow();
+    const observer = new MutationObserver(follow);
+    observer.observe(slot, { childList: true });
+    return () => observer.disconnect();
+  }, []);
   const titleSlotRef = useCallback((element: HTMLDivElement | null) => setTitleActionsSlot?.(element), [setTitleActionsSlot]);
 
   const current = crumbs.at(-1);
@@ -78,10 +91,10 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
     // Explicit banner: app shells nest the bar inside <main>, where a <header>
     // would otherwise lose its landmark role.
     <header
+      ref={barRef}
       role={headingLevel === 1 ? "banner" : "none"}
       data-slot="page-bar"
       data-title-size={titleSize}
-      data-has-actions={active?.hasActions || undefined}
       className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}
     >
       <div className="flex min-h-(--header-height) items-center justify-between gap-1 ps-4 pe-2 py-1 md:gap-3 md:px-6">

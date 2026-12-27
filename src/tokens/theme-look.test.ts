@@ -348,6 +348,24 @@ describe("theme look values", () => {
     expect(resolver(createTheme({ name: "acme", colors: { brand: "#DC2626" } }), "light").raw("primary-foreground")).toBe(resolver(createTheme({ name: "acme" }), "light").raw("primary-foreground"));
   });
 
+  it("gives the tint behind a status the hue of the theme's own color, and keeps it readable", () => {
+    const hue = (theme: ReturnType<typeof createTheme>, name: string, mode: "light" | "dark") => parseOklch(themeVariables(theme, mode)[`--${name}`]!);
+    const teal = createTheme({ name: "acme", colors: { success: "#0F766E", error: "#C026D3", info: "#555555" } });
+    for (const mode of ["light", "dark"] as const) {
+      for (const [role, scale] of [["success", "success"], ["destructive", "error"]] as const) {
+        expect(Math.abs(hue(teal, `${role}-subtle`, mode).h - hue(teal, `${scale}-500`, mode).h), `${role} ${mode}`).toBeLessThan(1);
+      }
+      expect(hue(teal, "destructive-subtle-hover", mode).h).toBe(hue(teal, "destructive-subtle", mode).h);
+      // A gray status has a gray tint, not the Kit's blue.
+      expect(hue(teal, "info-subtle", mode).c).toBeLessThan(0.01);
+      expect(themeVariables(teal, mode)["--badge-warning"]).toBe(themeVariables(createTheme({ name: "kit" }), mode)["--badge-warning"]);
+    }
+    for (const color of ["#0E6B63", "#137738", "#7E22CE", "#9D174D", "#1D4ED8", "#A21CAF", "#8A5600", "#374151"]) {
+      const theme = createTheme({ name: "acme", colors: { success: color, warning: color, error: color, info: color } });
+      expect(contrastReport(theme).filter(({ pass }) => !pass).map(({ mode, foreground, background, ratio }) => `${mode} ${foreground} on ${background} ${ratio}`), color).toEqual([]);
+    }
+  });
+
   it("names a part value it cannot use", () => {
     const refused = (overrides: object, message: string) => expect(() => createTheme({ name: "acme", ...overrides })).toThrow(message);
     refused({ border: { strong: { dark: -1 } } }, "border.strong.dark must be a number of 0 or more, not -1.");

@@ -82,8 +82,6 @@
   .nav-inner{gap:10px}
   .nav .brand{font-size:16px;gap:7px}
   .nav .brand-mark{inline-size:22px;block-size:22px}
-  .nav .site-search-trigger{justify-content:center;inline-size:36px;min-block-size:36px;padding:0}
-  .nav .site-search-trigger>span,.nav .site-search-trigger>kbd{display:none}
   .site-footer-inner{padding-block:22px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -130,13 +128,14 @@
 .nav-content>nav a:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 28%,transparent)}
 .nav-action[aria-current=page]{border-color:var(--primary)}
 .nav .nav-action{min-block-size:38px}
-@media(max-width:767px){
+/* The five links need room: first the search button gives up its words, then the links move into the menu. */
+@media(max-width:1279px){
+  .nav .site-search-trigger{justify-content:center;inline-size:36px;min-block-size:36px;padding:0}
+  .nav .site-search-trigger>span,.nav .site-search-trigger>kbd{display:none}
+}
+@media(max-width:1099px){
   .nav .mobile-menu-toggle{display:inline-flex;min-inline-size:36px;min-block-size:36px}
   .nav-content>nav{display:none}
-}
-@media(min-width:768px) and (max-width:960px){
-  .site[data-catalog] .nav .mobile-menu-toggle{display:inline-flex}
-  .site[data-catalog] .nav-content>nav{display:none}
 }
 @media(max-width:480px){
   .nav .theme-toggle{display:none}

@@ -52,8 +52,9 @@ export interface PageBarProps {
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
  * `group/page-bar` and, while a page has bar actions, `data-has-actions`, so trailing controls can compact
- * themselves with a `group-data-has-actions/page-bar:` class. Do not ask for the same with `:has()` on the bar: a
- * browser then styles the whole page again for every small change on it.
+ * themselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).
+ * Do not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every
+ * small change on it.
  */
 export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize = "default", className }: PageBarProps) {
   const t = useKitMessages();

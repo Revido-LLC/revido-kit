@@ -30,6 +30,8 @@ test("opens again after an outside press that never became a click", async ({ pa
   // Starting a native drag ends in no click; swallowing this one leaves the same state behind.
   await page.evaluate(() => window.addEventListener("click", (event) => event.stopImmediatePropagation(), { capture: true, once: true }));
   await page.mouse.click(other.x + 4, other.y + 4, { delay: 60 });
+  // Nothing was pressed, so the list stays; the next real press closes it.
+  await page.mouse.click(other.x + 4, other.y + 4, { delay: 60 });
   await expect(list(page)).toBeHidden();
   await pressTrigger();
   await page.waitForTimeout(250);
@@ -74,6 +76,7 @@ test("in a popover in a sheet, a press outside closes one layer at a time @webki
   await page.getByRole("button", { name: /Unit/ }).click();
   await page.getByRole("option", { name: "US dollar" }).click();
   await expect(page.getByRole("button", { name: /Unit/ })).toContainText("US dollar");
+  await expect(list(page)).toBeHidden();
   await page.getByRole("button", { name: /Unit/ }).click();
   await page.keyboard.press("Escape");
   await expect(list(page)).toBeHidden();
@@ -97,3 +100,23 @@ test.describe("touch", () => {
     await expect(list(page)).toBeVisible();
   });
 });
+
+// Opening again while the last one still fades out keeps the same list, so nothing gives it focus on its own.
+for (const [name, trigger, inside] of [["Select", /Currency/, "listbox"], ["Menu", "Actions", "menu"], ["Popover", "Details", "dialog"]] as const) {
+  test(`a ${name} opened again while it closes has focus and closes with Escape`, async ({ page }) => {
+    await page.addStyleTag({ content: "[data-exiting] { animation-duration: 1.5s !important; transition-duration: 1.5s !important; }" });
+    const box = (await page.getByRole("button", { name: trigger }).boundingBox())!;
+    const press = () => page.mouse.click(box.x + 20, box.y + box.height / 2);
+    const layer = page.getByRole(inside);
+    const hasFocus = () => layer.evaluate((el) => el.contains(document.activeElement));
+    await press();
+    await expect.poll(hasFocus).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("[data-exiting]").first()).toBeAttached();
+    await press();
+    await expect.poll(hasFocus).toBe(true);
+    await expect(page.locator("[data-exiting]")).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(layer).toBeHidden();
+  });
+}

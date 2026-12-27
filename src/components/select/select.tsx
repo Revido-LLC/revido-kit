@@ -25,6 +25,7 @@ import { surfaceTier } from "../../lib/surface-styles";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
 import { kitLayerStyle, popoverMotion, useOverlayPlacement } from "../../lib/overlay";
+import { useReopenFocus } from "../../lib/use-reopen-focus";
 import {
   FieldHelp,
   FieldLabel,
@@ -121,7 +122,7 @@ export interface SelectSectionProps {
 /** A titled group of SelectItems. */
 export function SelectSection({ id, title, children, className }: SelectSectionProps) {
   return (
-    <ListBoxSection id={id} className={cn("not-first:border-t not-first:border-border-subtle not-first:pt-1 not-first:border-t not-first:border-border-subtle not-first:pt-1", className)}>
+    <ListBoxSection id={id} className={cn("not-first:border-t not-first:border-border-subtle not-first:pt-1", className)}>
       {title ? <Header className="px-2 pt-1.5 pb-1 text-2xs font-medium text-foreground-tertiary">{title}</Header> : null}
       {children}
     </ListBoxSection>
@@ -169,6 +170,13 @@ function SelectedValue({ placeholder }: { placeholder: string }) {
       return <OptionItemContent presentation="value" label={option?.label ?? selectedText} leading={option?.leading ?? node?.props.leading} />;
     }}
   </SelectValue>;
+}
+
+function SelectList({ items, children }: Pick<SelectProps, "items" | "children">) {
+  const ref = useReopenFocus<HTMLDivElement>();
+  return items
+    ? <ListBox ref={ref} items={items} className={listBoxClassName}>{renderSelectItems}</ListBox>
+    : <ListBox ref={ref} className={listBoxClassName}>{children}</ListBox>;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -267,13 +275,7 @@ export function Select({
       </AriaButton>
       <FieldHelp description={description} errorMessage={errorMessage} />
       <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
-        {items ? (
-          <ListBox items={items} className={listBoxClassName}>
-            {renderSelectItems}
-          </ListBox>
-        ) : (
-          <ListBox className={listBoxClassName}>{children}</ListBox>
-        )}
+        <SelectList items={items}>{children}</SelectList>
       </Popover>
     </AriaSelect>
   );

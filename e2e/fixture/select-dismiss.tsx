@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { KitProvider } from "../../src/providers/kit-provider";
 import { Button } from "../../src/components/button/button";
+import { Menu, MenuItem, MenuTrigger } from "../../src/components/menu/menu";
 import { Popover, PopoverTrigger } from "../../src/components/popover/popover";
 import { Select } from "../../src/components/select/select";
 import { Sheet, SheetBody, SheetHeader, SheetTitle } from "../../src/components/sheet/sheet";
@@ -42,6 +43,8 @@ createRoot(document.getElementById("root")!).render(
       <div className="h-(--size-step-24)" />
       <Behind label="Row" />
       <WithSheet />
+      <MenuTrigger><Button variant="outline">Actions</Button><Menu aria-label="Actions"><MenuItem>Copy</MenuItem><MenuItem>Move</MenuItem></Menu></MenuTrigger>
+      <PopoverTrigger><Button variant="outline">Details</Button><Popover aria-label="Details"><Button>Save</Button></Popover></PopoverTrigger>
     </div>
   </KitProvider>,
 );

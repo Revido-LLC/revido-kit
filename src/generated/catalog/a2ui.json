@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.37.1:manifest:1",
+  "catalogId": "urn:revido-kit:0.37.2:manifest:1",
   "components": {
     "Accordion": {
       "type": "object",
@@ -1930,9 +1930,10 @@
           "type": "string",
           "enum": [
             "default",
+            "medium",
             "large"
           ],
-          "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
+          "description": "Type of the trail. `medium` and `large` match a page title of that size (PageBar `titleSize`). Default `\"default\"`.",
           "default": "default"
         },
         "className": {
@@ -19475,9 +19476,10 @@
           "type": "string",
           "enum": [
             "default",
+            "medium",
             "large"
           ],
-          "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+          "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the 20px page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title; `medium`\nis 16px, for such a bar where the title shares its row with other controls.",
           "default": "default"
         },
         "className": {
@@ -29096,6 +29098,10 @@
     "Textarea": {
       "type": "object",
       "properties": {
+        "rows": {
+          "type": "number",
+          "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it."
+        },
         "size": {
           "type": "string",
           "enum": [
@@ -29163,10 +29169,6 @@
         },
         "required": {
           "type": "boolean"
-        },
-        "rows": {
-          "type": "number",
-          "default": 4
         },
         "value": {
           "anyOf": [

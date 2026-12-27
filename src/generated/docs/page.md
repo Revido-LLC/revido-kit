@@ -163,6 +163,19 @@ Usage fragment · Supply the application values shown below.
 </PageProvider>
 ```
 
+### Medium page title
+
+`titleSize="medium"` sets the bar title and its ancestor trail to 16px, between the compact bar and a large title.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<PageProvider>
+  <PageBar titleSize="medium" crumbs={[{ label: "Settings", href: "/settings" }, { label: "My details" }]} />
+  <PageContent>{children}</PageContent>
+</PageProvider>
+```
+
 ### Long record title
 
 A narrow record frame preserves the full title on pointer hover and keyboard focus.

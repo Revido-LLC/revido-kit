@@ -3,7 +3,7 @@ import type { KitManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const manifest: KitManifest = {
-  "kitVersion": "0.37.1",
+  "kitVersion": "0.37.2",
   "schemaVersion": 1,
   "components": [
     {
@@ -2176,8 +2176,8 @@ export const manifest: KitManifest = {
           },
           "size": {
             "type": "string",
-            "enum": ["default","large"],
-            "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
+            "enum": ["default","medium","large"],
+            "description": "Type of the trail. `medium` and `large` match a page title of that size (PageBar `titleSize`). Default `\"default\"`.",
             "default": "default"
           },
           "className": {
@@ -18662,8 +18662,8 @@ export const manifest: KitManifest = {
           },
           "titleSize": {
             "type": "string",
-            "enum": ["default","large"],
-            "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title.",
+            "enum": ["default","medium","large"],
+            "description": "Type of the page title and of the ancestor trail before it, as one line.\n`default` is the compact 13px bar title; `large` is the 20px page-title size (as\nPageHeader's h1) for apps whose bar is the page's only visible title; `medium`\nis 16px, for such a bar where the title shares its row with other controls.",
             "default": "default"
           },
           "className": {
@@ -29560,6 +29560,10 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "rows": {
+            "type": "number",
+            "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it."
+          },
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
@@ -29586,7 +29590,6 @@ export const manifest: KitManifest = {
           "name": {"type":"string"},
           "readOnly": {"type":"boolean"},
           "required": {"type":"boolean"},
-          "rows": {"type":"number","default":4},
           "value": {"anyOf":[{"type":"string"},{"type":"array","items":{"type":"string"}},{"type":"number"}]}
         },
         "additionalProperties": false,
@@ -29603,6 +29606,16 @@ export const manifest: KitManifest = {
         "additionalProperties": false
       },
       "candidates": [
+        {
+          "id": "textarea/rows#short-reply",
+          "description": "`rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.",
+          "element": {"type":"Textarea","props":{"aria-label":"Short reply"}}
+        },
+        {
+          "id": "textarea/rows#description",
+          "description": "`rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.",
+          "element": {"type":"Textarea","props":{"aria-label":"Description","rows":5}}
+        },
         {
           "id": "textarea/states#textarea",
           "description": "Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.",

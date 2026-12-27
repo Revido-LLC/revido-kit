@@ -240,6 +240,15 @@ describe("PageBar titleSize", () => {
     expect(screen.getByRole("banner")).toHaveAttribute("data-title-size", "large");
   });
 
+  it("has a size between the two, for the title and the trail alike", () => {
+    render(<PageProvider><PageBar titleSize="medium" crumbs={CRUMBS} /></PageProvider>);
+    expect(screen.getByRole("heading", { level: 1, name: "My details" })).toHaveClass("text-base", "font-semibold");
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(nav.querySelector("ol")).toHaveClass("text-base", "font-semibold");
+    expect(within(nav).getByRole("link", { name: "Settings" })).toHaveClass("h-(--size-step-7)");
+    expect(screen.getByRole("banner")).toHaveAttribute("data-title-size", "medium");
+  });
+
   it("keeps the large type when a PageHeader supplies the title", () => {
     render(
       <PageProvider>

@@ -274,6 +274,15 @@ export const { meta, examples } = defineExamples(
 </PageProvider>`,
     },
     {
+      name: "Medium page title",
+      description: "`titleSize=\"medium\"` sets the bar title and its ancestor trail to 16px, between the compact bar and a large title.",
+      render: () => <div className="w-(--size-step-80) max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar headingLevel={4} titleSize="medium" crumbs={[{ label: "Settings", href: "#" }, { label: "My details" }]} /><PageContent><Page><p className="text-xs text-foreground-tertiary">The bar is this page's only visible title.</p></Page></PageContent></PageProvider></div>,
+      code: `<PageProvider>
+  <PageBar titleSize="medium" crumbs={[{ label: "Settings", href: "/settings" }, { label: "My details" }]} />
+  <PageContent>{children}</PageContent>
+</PageProvider>`,
+    },
+    {
       name: "Long record title",
       description: "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
       render: () => <div className="w-(--size-step-80) max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar headingLevel={4} crumbs={[{ label: "Projects", href: "#" }, { label: "Acme Mobile App — delivery and implementation" }]} /><PageContent><Page><PageHeader title="Acme Mobile App — delivery and implementation" count={12} /><p className="text-xs text-foreground-tertiary">Focus or hover the title to read the complete name.</p></Page></PageContent></PageProvider></div>,

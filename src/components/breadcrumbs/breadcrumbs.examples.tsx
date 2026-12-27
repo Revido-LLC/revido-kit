@@ -58,7 +58,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Large",
-      description: "`size=\"large\"` sets the whole trail to the page-title size. PageBar passes it for `titleSize=\"large\"`.",
+      description: "`size=\"large\"` sets the whole trail to the page-title size. `medium` sits between that and the compact default. PageBar passes its `titleSize` on.",
       render: () => <Breadcrumbs size="large" items={[TRAIL[3]!, TRAIL[4]!, TRAIL[5]!]} />,
       code: `<Breadcrumbs size="large" items={trail} />`,
     },

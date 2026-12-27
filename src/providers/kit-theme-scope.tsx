@@ -56,8 +56,9 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
 }
 
 /**
- * Scope a theme to a subtree and its overlays. The overlay host escapes
+ * Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes
  * clipping containers and stays inside an existing modal boundary.
+ * The app loads the font's files itself.
  */
 export function KitThemeScope({ theme, children, className }: KitThemeScopeProps) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);

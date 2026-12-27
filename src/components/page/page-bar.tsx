@@ -11,11 +11,12 @@ import { PageCount } from "./page-header";
 import { useActivePage, usePageContext } from "./page-context";
 
 /** Type of the page bar title and its ancestor trail. */
-export type PageBarTitleSize = "default" | "large";
+export type PageBarTitleSize = "default" | "medium" | "large";
 
 /** The heading type for each `titleSize`; the one place a title style lives. */
 const PAGE_BAR_TITLE_TYPE: Record<PageBarTitleSize, string> = {
   default: "text-body font-medium",
+  medium: "text-base font-semibold",
   large: "text-xl font-semibold",
 };
 
@@ -34,8 +35,9 @@ export interface PageBarProps {
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /**
    * Type of the page title and of the ancestor trail before it, as one line.
-   * `default` is the compact 13px bar title; `large` is the page-title size (as
-   * PageHeader's h1) for apps whose bar is the page's only visible title.
+   * `default` is the compact 13px bar title; `large` is the 20px page-title size (as
+   * PageHeader's h1) for apps whose bar is the page's only visible title; `medium`
+   * is 16px, for such a bar where the title shares its row with other controls.
    */
   titleSize?: PageBarTitleSize;
   className?: string;

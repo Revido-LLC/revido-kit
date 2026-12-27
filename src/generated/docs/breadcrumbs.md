@@ -32,7 +32,7 @@
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `endsAtCurrent` | `boolean` | `true` | The last item is the current page (default). Pass false when the trail holds only ancestors and the page renders its own title (PageBar): every item stays a link and a chevron follows the last one. |
 | `maxItems` | `number` | `4` | Most items shown before the middle collapses into a "…" menu. Default 4: with more, it shows the first item, "…", and the last two. |
-| `size` | `BreadcrumbsSize` | `"default"` | Type of the trail. `large` matches a large page title (PageBar `titleSize="large"`). Default `"default"`. |
+| `size` | `BreadcrumbsSize` | `"default"` | Type of the trail. `medium` and `large` match a page title of that size (PageBar `titleSize`). Default `"default"`. |
 
 ## Examples
 
@@ -64,7 +64,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Large
 
-`size="large"` sets the whole trail to the page-title size. PageBar passes it for `titleSize="large"`.
+`size="large"` sets the whole trail to the page-title size. `medium` sits between that and the compact default. PageBar passes its `titleSize` on.
 
 Usage fragment · Supply the application values shown below.
 
@@ -151,9 +151,10 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "enum": [
         "default",
+        "medium",
         "large"
       ],
-      "description": "Type of the trail. `large` matches a large page title (PageBar `titleSize=\"large\"`). Default `\"default\"`.",
+      "description": "Type of the trail. `medium` and `large` match a page title of that size (PageBar `titleSize`). Default `\"default\"`.",
       "default": "default"
     },
     "className": {

@@ -27,8 +27,8 @@ export interface BreadcrumbItem {
   onAction?: () => void;
 }
 
-/** Type of a breadcrumb trail: `default` is the compact 13px bar text, `large` matches a large page title. */
-export type BreadcrumbsSize = "default" | "large";
+/** Type of a breadcrumb trail: `default` is the compact 13px bar text, `medium` and `large` match a page title of that size. */
+export type BreadcrumbsSize = "default" | "medium" | "large";
 
 export interface BreadcrumbsProps {
   /** The trail, from the top level to the current page. */
@@ -46,7 +46,7 @@ export interface BreadcrumbsProps {
    * item stays a link and a chevron follows the last one.
    */
   endsAtCurrent?: boolean;
-  /** Type of the trail. `large` matches a large page title (PageBar `titleSize="large"`). Default `"default"`. */
+  /** Type of the trail. `medium` and `large` match a page title of that size (PageBar `titleSize`). Default `"default"`. */
   size?: BreadcrumbsSize;
   className?: string;
 }
@@ -90,6 +90,13 @@ const SIZES: Record<BreadcrumbsSize, { list: string; crumb: string; separator: s
     crumb: "h-(--size-step-6) px-1.5",
     separator: "size-(--size-step-3-5)",
     overflow: "size-(--size-step-6)",
+    ellipsis: "size-(--size-step-4)",
+  },
+  medium: {
+    list: "text-base font-semibold",
+    crumb: "h-(--size-step-7) px-1.5",
+    separator: "size-(--size-step-4)",
+    overflow: "size-(--size-step-7)",
     ellipsis: "size-(--size-step-4)",
   },
   large: {

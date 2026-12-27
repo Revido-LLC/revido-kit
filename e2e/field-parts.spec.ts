@@ -202,3 +202,25 @@ test("a required field turns red after a mistake or a submit, not before", async
   await expect(fields.reason).toHaveCSS("border-top-color", red);
   await expect(fields.password).toHaveCSS("border-top-color", red);
 });
+
+test.describe("text area rows on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test("follow the larger text there", async ({ page }) => {
+    await page.goto("/field-parts.html");
+    for (const size of ["sm", "md", "lg"]) expect((await box(page.getByRole("textbox", { name: `${size} 5`, exact: true }))).height, size).toBe(24 * 5 + 14);
+  });
+});
+
+test("a text area has room for its rows, starts at one line without them, and grows with its text", async ({ page }) => {
+  await page.goto("/field-parts.html");
+  const rows = page.getByRole("region", { name: "Rows" });
+  for (const [size, line] of [["sm", 16], ["md", 20], ["lg", 20]] as const) {
+    const height = async (name: string) => (await box(rows.getByRole("textbox", { name: `${size} ${name}`, exact: true }))).height;
+    // 6px of padding and a 1px border above and below.
+    expect([await height("none"), await height("1"), await height("5")], size).toEqual([line + 14, line + 14, line * 5 + 14]);
+    for (const [name, lines] of [["5", 5], ["5", 7], ["none", 3]] as const) {
+      await rows.getByRole("textbox", { name: `${size} ${name}`, exact: true }).fill(Array(lines).fill("x").join("\n"));
+      expect(await height(name), `${size}, ${lines} lines`).toBe(line * lines + 14);
+    }
+  }
+});

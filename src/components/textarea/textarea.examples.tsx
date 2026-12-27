@@ -43,6 +43,18 @@ export const { meta, examples } = defineExamples(
 <Textarea id="notes" placeholder="Add a note…" />`,
     },
     {
+      name: "Rows",
+      description: "`rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.",
+      render: () => (
+        <div className="flex w-(--size-step-80) flex-col gap-3">
+          <Textarea aria-label="Short reply" placeholder="Starts at one line" />
+          <Textarea aria-label="Description" rows={5} placeholder="Starts at five lines" />
+        </div>
+      ),
+      code: `<Textarea aria-label="Short reply" />
+<Textarea aria-label="Description" rows={5} />`,
+    },
+    {
       name: "States",
       description: "Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.",
       render: () => (

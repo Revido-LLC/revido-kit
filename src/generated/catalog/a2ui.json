@@ -22457,19 +22457,7 @@
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -22669,20 +22657,7 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ],
-          "description": "One of the 11 supported record types."
+          "description": "A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`."
         },
         "label": {
           "type": "string",
@@ -23667,19 +23642,7 @@
       "definitions": {
         "shared1": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "shared2": {
           "type": "object",
@@ -23710,19 +23673,7 @@
               "properties": {
                 "type": {
                   "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
                 },
                 "id": {
                   "type": "string"
@@ -23888,6 +23839,10 @@
           "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Loads the record's detail."
         },
+        "actions": {
+          "x-kit-unsupported": "Function or render prop; needs app code.",
+          "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+        },
         "returnToWorkspace": {
           "type": "object",
           "properties": {
@@ -23935,19 +23890,7 @@
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -24106,19 +24049,6 @@
         },
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ],
           "description": "Record or file type used by record preview; provide it so the correct preview and label can be chosen."
         },
         "displayId": {
@@ -24244,9 +24174,39 @@
           "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Loads the detail of a record when its preview opens."
         },
+        "recordTypes": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Readable name in the singular, such as \"Invoice\", already in the reader's language."
+              },
+              "contextLabel": {
+                "type": "string",
+                "description": "What `context` means for this type, such as \"Customer\". Previews leave the context of a new type out without it."
+              },
+              "icon": {
+                "x-kit": "node",
+                "description": "Icon of the type. Without it a new type gets the document icon and a known one keeps its own."
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon."
+        },
+        "actions": {
+          "x-kit-unsupported": "Function or render prop; needs app code.",
+          "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+        },
         "canAskRev": {
           "type": "boolean",
-          "description": "Whether the current reader can use Rev; controls the panel action.",
+          "description": "Whether the current reader can use Rev. Older name for leaving the entry out of `actions`.",
           "default": true
         },
         "returnToWorkspace": {
@@ -24279,19 +24239,7 @@
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"

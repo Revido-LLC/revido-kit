@@ -30385,7 +30385,8 @@
       "docs": "Single-record answer with up to three summary fields. Boards should keep KanbanCard.",
       "whenToUse": [
         "Use RecordCard when composing RecordRow.",
-        "Show mixed record summaries in a Rev reply or read-only record section."
+        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
         "Use RecordRow for the complete pattern rather than RecordCard alone.",
@@ -30536,7 +30537,7 @@
           "name": "type",
           "type": "RecordType",
           "required": true,
-          "description": "One of the 11 supported record types.",
+          "description": "A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`.",
           "source": "kit"
         },
         {
@@ -31202,7 +31203,8 @@
       "docs": "Reply surface: ordered mixed records, final-size loading rows, retry, and in-place expansion.",
       "whenToUse": [
         "Use RecordList when composing RecordRow.",
-        "Show mixed record summaries in a Rev reply or read-only record section."
+        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
         "Use RecordRow for the complete pattern rather than RecordList alone.",
@@ -31297,7 +31299,8 @@
       "docs": "Read-only record panel on RecordDrawer; host drawer handover uses returnToWorkspace.",
       "whenToUse": [
         "Use RecordPeek when composing RecordRow.",
-        "Show mixed record summaries in a Rev reply or read-only record section."
+        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
         "Use RecordRow for the complete pattern rather than RecordPeek alone.",
@@ -31359,10 +31362,17 @@
           "source": "kit"
         },
         {
+          "name": "actions",
+          "type": "((summary: RecordSummary) => RecordAction[])",
+          "required": false,
+          "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\".",
+          "source": "kit"
+        },
+        {
           "name": "onAskRev",
           "type": "((summary: RecordSummary) => void)",
           "required": false,
-          "description": "Shows \"Ask Rev about this\" and is called when it is chosen.",
+          "description": "Shows \"Ask Rev about this\" and is called when it is chosen. Older name for one entry in `actions`.",
           "source": "kit"
         },
         {
@@ -31373,10 +31383,18 @@
           "source": "kit"
         },
         {
+          "name": "onOpenRelated",
+          "type": "((summary: RecordSummary, back: () => void) => boolean)",
+          "required": false,
+          "default": "onOpenWorkspaceIssue",
+          "description": "Called for a related record in the panel. Return `true` after opening it in the app's own drawer; call `back` to restore this panel.",
+          "source": "kit"
+        },
+        {
           "name": "onOpenWorkspaceIssue",
           "type": "((summary: RecordSummary, back: () => void) => boolean)",
           "required": false,
-          "description": "Called for a related record; return `true` to open it in the app's own drawer.",
+          "description": "Older name for `onOpenRelated`.",
           "source": "kit"
         },
         {
@@ -31595,7 +31613,8 @@
       "docs": "Supplies Kit record surfaces with app-owned loading and actions, and hosts one read-only peek.",
       "whenToUse": [
         "Use RecordProvider when composing RecordRow.",
-        "Show mixed record summaries in a Rev reply or read-only record section."
+        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
         "Use RecordRow for the complete pattern rather than RecordProvider alone.",
@@ -31629,9 +31648,9 @@
       "source": "src/components/records/records.examples.tsx",
       "examples": [
         {
-          "name": "RecordProvider part",
+          "name": "Your own record types",
           "description": "Shows RecordProvider in the RecordRow pattern. Use it when composing that part of RecordRow.",
-          "code": "<RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>"
+          "code": "const recordTypes = {\n  invoice: { label: \"Invoice\", contextLabel: \"Customer\", icon: <Receipt /> },\n  patient: { label: \"Patient\", contextLabel: \"Practice\", icon: <Stethoscope /> },\n};\n\n<RecordProvider\n  recordTypes={recordTypes}\n  actions={(record) => record.type === \"invoice\"\n    ? [{ id: \"remind\", label: \"Send reminder\", icon: <Send />, onAction: () => sendReminder(record.id) }]\n    : []}\n  loadSummaries={loadSummaries}\n  loadDetail={loadDetail}\n>\n  <RecordList refs={[{ type: \"invoice\", id: \"i1\" }, { type: \"patient\", id: \"n1\" }]} />\n</RecordProvider>"
         }
       ],
       "props": [
@@ -31657,18 +31676,25 @@
           "source": "kit"
         },
         {
+          "name": "actions",
+          "type": "((summary: RecordSummary) => RecordAction[])",
+          "required": false,
+          "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\".",
+          "source": "kit"
+        },
+        {
           "name": "canAskRev",
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Whether the current reader can use Rev; controls the panel action.",
+          "description": "Whether the current reader can use Rev. Older name for leaving the entry out of `actions`.",
           "source": "kit"
         },
         {
           "name": "onAskRev",
           "type": "((summary: RecordSummary) => void)",
           "required": false,
-          "description": "Shows \"Ask Rev about this\" and is called when it is chosen.",
+          "description": "Shows \"Ask Rev about this\" and is called when it is chosen. Older name for one entry in `actions`.",
           "source": "kit"
         },
         {
@@ -31679,10 +31705,24 @@
           "source": "kit"
         },
         {
+          "name": "onOpenRelated",
+          "type": "((summary: RecordSummary, back: () => void) => boolean)",
+          "required": false,
+          "description": "Called for a related record in the panel. Return `true` after opening it in the app's own drawer; call `back` to restore this panel.",
+          "source": "kit"
+        },
+        {
           "name": "onOpenWorkspaceIssue",
           "type": "((summary: RecordSummary, back: () => void) => boolean)",
           "required": false,
-          "description": "Return true after the host opens an editable same-project issue; call back to restore this peek.",
+          "description": "Older name for `onOpenRelated`.",
+          "source": "kit"
+        },
+        {
+          "name": "recordTypes",
+          "type": "Readonly<Record<string, RecordTypeDefinition>>",
+          "required": false,
+          "description": "Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon.",
           "source": "kit"
         },
         {
@@ -31701,9 +31741,10 @@
       "category": "data-display",
       "status": "beta",
       "description": "A two-line record opener with a visible type word and full accessible name.",
-      "docs": "Two-line record opener for Rev lists. Use a plain ListRow for selectable work lists.",
+      "docs": "Two-line record opener for lists of mixed records. Use a plain ListRow for selectable work lists.",
       "whenToUse": [
-        "Show mixed record summaries in a Rev reply or read-only record section."
+        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
         "Use ListRow for selectable work lists and KanbanCard for board lanes."
@@ -31769,6 +31810,11 @@
           "name": "Unavailable contact",
           "description": "Shows unavailable contact with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
           "code": "<RecordRow summary={contactWithoutHref} />"
+        },
+        {
+          "name": "Your own record types",
+          "description": "Any app can use record surfaces: `recordTypes` gives invoices and patients their name, context label and icon in rows, cards, chips, previews and the panel, and `actions` adds what a reader can do with the open record.",
+          "code": "const recordTypes = {\n  invoice: { label: \"Invoice\", contextLabel: \"Customer\", icon: <Receipt /> },\n  patient: { label: \"Patient\", contextLabel: \"Practice\", icon: <Stethoscope /> },\n};\n\n<RecordProvider\n  recordTypes={recordTypes}\n  actions={(record) => record.type === \"invoice\"\n    ? [{ id: \"remind\", label: \"Send reminder\", icon: <Send />, onAction: () => sendReminder(record.id) }]\n    : []}\n  loadSummaries={loadSummaries}\n  loadDetail={loadDetail}\n>\n  <RecordList refs={[{ type: \"invoice\", id: \"i1\" }, { type: \"patient\", id: \"n1\" }]} />\n</RecordProvider>"
         }
       ],
       "props": [

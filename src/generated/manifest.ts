@@ -21950,7 +21950,10 @@ export const manifest: KitManifest = {
           "summary": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -22052,7 +22055,10 @@ export const manifest: KitManifest = {
           "payload": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -22074,10 +22080,7 @@ export const manifest: KitManifest = {
                   },
                   {
                     "type": "object",
-                    "properties": {
-                      "kind": {"type":"string","const":"icon"},
-                      "icon": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}
-                    },
+                    "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
                     "required": ["kind","icon"],
                     "additionalProperties": false
                   }
@@ -22112,7 +22115,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
+      "readinessReasons": [
+        "Prop summary is not a literal or binding.",
+        "Element div is outside the Kit catalog.",
+        "Prop refs is not a literal or binding.",
+        "Example requires local variables, functions or state."
+      ],
       "unsupported": [
         {"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -22134,8 +22142,7 @@ export const manifest: KitManifest = {
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"],
-            "description": "One of the 11 supported record types."
+            "description": "A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`."
           },
           "label": {"type":"string","description":"Resolved display label, or the saved label while loading. Omit the mention prefix."},
           "displayId": {"type":"string","description":"Readable record ID, such as `ENG-123`."},
@@ -22148,17 +22155,7 @@ export const manifest: KitManifest = {
         "required": ["type","label"]
       },
       "slots": ["preview"],
-      "events": [
-        {
-          "name": "onOpen",
-          "payload": {
-            "type": "object",
-            "properties": {"type":{"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}},
-            "required": ["type"],
-            "additionalProperties": false
-          }
-        }
-      ],
+      "events": [{"name":"onOpen","payload":{"type":"object","properties":{"type":{"type":"string"}},"required":["type"],"additionalProperties":false}}],
       "actions": [],
       "candidates": [
         {
@@ -22827,7 +22824,10 @@ export const manifest: KitManifest = {
         "additionalProperties": false,
         "required": ["refs"],
         "definitions": {
-          "shared1": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+          "shared1": {
+            "type": "string",
+            "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+          },
           "shared2": {"type":"object","properties":{"label":{"type":"string"},"value":{"type":"string"}},"required":["label","value"],"additionalProperties":false}
         }
       },
@@ -22838,7 +22838,10 @@ export const manifest: KitManifest = {
           "payload": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -22860,10 +22863,7 @@ export const manifest: KitManifest = {
                   },
                   {
                     "type": "object",
-                    "properties": {
-                      "kind": {"type":"string","const":"icon"},
-                      "icon": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}
-                    },
+                    "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
                     "required": ["kind","icon"],
                     "additionalProperties": false
                   }
@@ -22898,7 +22898,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
+      "readinessReasons": [
+        "Prop summary is not a literal or binding.",
+        "Element div is outside the Kit catalog.",
+        "Prop refs is not a literal or binding.",
+        "Example requires local variables, functions or state."
+      ],
       "unsupported": [
         {"prop":"results[].summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -22922,7 +22927,10 @@ export const manifest: KitManifest = {
               {
                 "type": "object",
                 "properties": {
-                  "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+                  "type": {
+                    "type": "string",
+                    "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+                  },
                   "id": {"type":"string"},
                   "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
                   "title": {"type":"string"},
@@ -23004,6 +23012,10 @@ export const manifest: KitManifest = {
             "description": "The record to show; `null` closes the panel."
           },
           "loadDetail": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Loads the record's detail."},
+          "actions": {
+            "x-kit-unsupported": "Function or render prop; needs app code.",
+            "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+          },
           "returnToWorkspace": {
             "type": "object",
             "properties": {"title":{"type":"string"}},
@@ -23026,7 +23038,10 @@ export const manifest: KitManifest = {
           "payload": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -23048,10 +23063,7 @@ export const manifest: KitManifest = {
                   },
                   {
                     "type": "object",
-                    "properties": {
-                      "kind": {"type":"string","const":"icon"},
-                      "icon": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}
-                    },
+                    "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
                     "required": ["kind","icon"],
                     "additionalProperties": false
                   }
@@ -23080,7 +23092,10 @@ export const manifest: KitManifest = {
           "payload": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -23102,10 +23117,7 @@ export const manifest: KitManifest = {
                   },
                   {
                     "type": "object",
-                    "properties": {
-                      "kind": {"type":"string","const":"icon"},
-                      "icon": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}
-                    },
+                    "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
                     "required": ["kind","icon"],
                     "additionalProperties": false
                   }
@@ -23130,14 +23142,17 @@ export const manifest: KitManifest = {
           }
         },
         {
-          "name": "onOpenWorkspaceIssue",
+          "name": "onOpenRelated",
           "payload": {
             "type": "object",
             "properties": {
               "summary": {
                 "type": "object",
                 "properties": {
-                  "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+                  "type": {
+                    "type": "string",
+                    "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+                  },
                   "id": {"type":"string"},
                   "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
                   "title": {"type":"string"},
@@ -23159,10 +23174,74 @@ export const manifest: KitManifest = {
                       },
                       {
                         "type": "object",
-                        "properties": {
-                          "kind": {"type":"string","const":"icon"},
-                          "icon": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}
-                        },
+                        "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
+                        "required": ["kind","icon"],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "status": {
+                    "type": "object",
+                    "properties": {"label":{"type":"string"},"category":{"type":"string"}},
+                    "required": ["label","category"],
+                    "additionalProperties": false
+                  },
+                  "context": {"type":"string"},
+                  "contextLabel": {"type":"string","description":"Label for context in record details; defaults to the relationship named by the record type."},
+                  "metric": {"type":"object","properties":{"label":{"type":"string"},"value":{"type":"string"}},"required":["label","value"],"additionalProperties":false},
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {"label":{"type":"string"},"value":{"type":"string"}},
+                      "required": ["label","value"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["type","id","title","leading","fields"],
+                "additionalProperties": false
+              },
+              "back": {"x-kit-unsupported":"Function or render prop; needs app code."}
+            },
+            "required": ["summary","back"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "onOpenWorkspaceIssue",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+                  },
+                  "id": {"type":"string"},
+                  "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
+                  "title": {"type":"string"},
+                  "identifier": {"type":"string"},
+                  "typeLabel": {"type":"string","const":"Contact","description":"Contact is a person record presented as a client contact."},
+                  "leading": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {"kind":{"type":"string","const":"status"},"category":{"type":"string","enum":["todo","in-progress","done","cancelled"]}},
+                        "required": ["kind","category"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {"kind":{"type":"string","const":"avatar"},"name":{"type":"string"},"src":{"type":"string"}},
+                        "required": ["kind","name"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
                         "required": ["kind","icon"],
                         "additionalProperties": false
                       }
@@ -23207,16 +23286,25 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
+      "readinessReasons": [
+        "Prop summary is not a literal or binding.",
+        "Element div is outside the Kit catalog.",
+        "Prop refs is not a literal or binding.",
+        "Example requires local variables, functions or state."
+      ],
       "unsupported": [
         {"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onClose","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"loadDetail","reason":"Function or render prop; needs app code."},
         {"prop":"onOpenPage.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpenPage","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"actions","reason":"Function or render prop; needs app code."},
         {"prop":"onAskRev.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onAskRev","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"returnToWorkspace.onBack","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenRelated.summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpenRelated.back","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenRelated","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onOpenWorkspaceIssue.summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpenWorkspaceIssue.back","reason":"Function or render prop; needs app code."},
         {"prop":"onOpenWorkspaceIssue","reason":"Event handler; use component events/actions with an app binding."}
@@ -23237,7 +23325,10 @@ export const manifest: KitManifest = {
           "summary": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -23315,11 +23406,7 @@ export const manifest: KitManifest = {
             "additionalProperties": false,
             "description": "Existing record views may pass their complete summary."
           },
-          "type": {
-            "type": "string",
-            "enum": ["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"],
-            "description": "Record or file type used by record preview; provide it so the correct preview and label can be chosen."
-          },
+          "type": {"type":"string","description":"Record or file type used by record preview; provide it so the correct preview and label can be chosen."},
           "displayId": {"type":"string","description":"Readable record ID; defaults to the summary's."},
           "title": {"type":"string","description":"Record title; defaults to the summary's."},
           "status": {
@@ -23417,7 +23504,29 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"The part of the app that shows records."},
           "loadSummaries": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Loads the summaries of the records on screen, in one batch."},
           "loadDetail": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Loads the detail of a record when its preview opens."},
-          "canAskRev": {"type":"boolean","description":"Whether the current reader can use Rev; controls the panel action.","default":true},
+          "recordTypes": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "label": {"type":"string","description":"Readable name in the singular, such as \"Invoice\", already in the reader's language."},
+                "contextLabel": {
+                  "type": "string",
+                  "description": "What `context` means for this type, such as \"Customer\". Previews leave the context of a new type out without it."
+                },
+                "icon": {"x-kit":"node","description":"Icon of the type. Without it a new type gets the document icon and a known one keeps its own."}
+              },
+              "required": ["label"],
+              "additionalProperties": false
+            },
+            "description": "Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon."
+          },
+          "actions": {
+            "x-kit-unsupported": "Function or render prop; needs app code.",
+            "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+          },
+          "canAskRev": {"type":"boolean","description":"Whether the current reader can use Rev. Older name for leaving the entry out of `actions`.","default":true},
           "returnToWorkspace": {
             "type": "object",
             "properties": {"title":{"type":"string"}},
@@ -23436,7 +23545,10 @@ export const manifest: KitManifest = {
           "payload": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -23458,10 +23570,7 @@ export const manifest: KitManifest = {
                   },
                   {
                     "type": "object",
-                    "properties": {
-                      "kind": {"type":"string","const":"icon"},
-                      "icon": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}
-                    },
+                    "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
                     "required": ["kind","icon"],
                     "additionalProperties": false
                   }
@@ -23490,7 +23599,10 @@ export const manifest: KitManifest = {
           "payload": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -23512,10 +23624,7 @@ export const manifest: KitManifest = {
                   },
                   {
                     "type": "object",
-                    "properties": {
-                      "kind": {"type":"string","const":"icon"},
-                      "icon": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}
-                    },
+                    "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
                     "required": ["kind","icon"],
                     "additionalProperties": false
                   }
@@ -23540,14 +23649,17 @@ export const manifest: KitManifest = {
           }
         },
         {
-          "name": "onOpenWorkspaceIssue",
+          "name": "onOpenRelated",
           "payload": {
             "type": "object",
             "properties": {
               "summary": {
                 "type": "object",
                 "properties": {
-                  "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+                  "type": {
+                    "type": "string",
+                    "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+                  },
                   "id": {"type":"string"},
                   "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
                   "title": {"type":"string"},
@@ -23569,10 +23681,74 @@ export const manifest: KitManifest = {
                       },
                       {
                         "type": "object",
-                        "properties": {
-                          "kind": {"type":"string","const":"icon"},
-                          "icon": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}
-                        },
+                        "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
+                        "required": ["kind","icon"],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "status": {
+                    "type": "object",
+                    "properties": {"label":{"type":"string"},"category":{"type":"string"}},
+                    "required": ["label","category"],
+                    "additionalProperties": false
+                  },
+                  "context": {"type":"string"},
+                  "contextLabel": {"type":"string","description":"Label for context in record details; defaults to the relationship named by the record type."},
+                  "metric": {"type":"object","properties":{"label":{"type":"string"},"value":{"type":"string"}},"required":["label","value"],"additionalProperties":false},
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {"label":{"type":"string"},"value":{"type":"string"}},
+                      "required": ["label","value"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["type","id","title","leading","fields"],
+                "additionalProperties": false
+              },
+              "back": {"x-kit-unsupported":"Function or render prop; needs app code."}
+            },
+            "required": ["summary","back"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "onOpenWorkspaceIssue",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+                  },
+                  "id": {"type":"string"},
+                  "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
+                  "title": {"type":"string"},
+                  "identifier": {"type":"string"},
+                  "typeLabel": {"type":"string","const":"Contact","description":"Contact is a person record presented as a client contact."},
+                  "leading": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {"kind":{"type":"string","const":"status"},"category":{"type":"string","enum":["todo","in-progress","done","cancelled"]}},
+                        "required": ["kind","category"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {"kind":{"type":"string","const":"avatar"},"name":{"type":"string"},"src":{"type":"string"}},
+                        "required": ["kind","name"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
                         "required": ["kind","icon"],
                         "additionalProperties": false
                       }
@@ -23617,15 +23793,24 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
+      "readinessReasons": [
+        "Prop summary is not a literal or binding.",
+        "Element div is outside the Kit catalog.",
+        "Prop refs is not a literal or binding.",
+        "Example requires local variables, functions or state."
+      ],
       "unsupported": [
         {"prop":"loadSummaries","reason":"Function or render prop; needs app code."},
         {"prop":"loadDetail","reason":"Function or render prop; needs app code."},
         {"prop":"onOpenPage.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpenPage","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"actions","reason":"Function or render prop; needs app code."},
         {"prop":"onAskRev.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onAskRev","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"returnToWorkspace.onBack","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onOpenRelated.summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onOpenRelated.back","reason":"Function or render prop; needs app code."},
+        {"prop":"onOpenRelated","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onOpenWorkspaceIssue.summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpenWorkspaceIssue.back","reason":"Function or render prop; needs app code."},
         {"prop":"onOpenWorkspaceIssue","reason":"Event handler; use component events/actions with an app binding."}
@@ -23638,7 +23823,10 @@ export const manifest: KitManifest = {
       "category": "data-display",
       "import": "@revido/kit",
       "description": "A two-line record opener with a visible type word and full accessible name.",
-      "whenToUse": ["Show mixed record summaries in a Rev reply or read-only record section."],
+      "whenToUse": [
+        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
+      ],
       "whenNotToUse": ["Use ListRow for selectable work lists and KanbanCard for board lanes."],
       "props": {
         "type": "object",
@@ -23646,7 +23834,10 @@ export const manifest: KitManifest = {
           "summary": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -23748,7 +23939,10 @@ export const manifest: KitManifest = {
           "payload": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {
+                "type": "string",
+                "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+              },
               "id": {"type":"string"},
               "href": {"type":"string","description":"Canonical page link. Omit when the reader has no page to open."},
               "title": {"type":"string"},
@@ -23770,10 +23964,7 @@ export const manifest: KitManifest = {
                   },
                   {
                     "type": "object",
-                    "properties": {
-                      "kind": {"type":"string","const":"icon"},
-                      "icon": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]}
-                    },
+                    "properties": {"kind":{"type":"string","const":"icon"},"icon":{"type":"string"}},
                     "required": ["kind","icon"],
                     "additionalProperties": false
                   }
@@ -23808,7 +23999,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Prop summary is not a literal or binding.","Element div is outside the Kit catalog.","Prop refs is not a literal or binding."],
+      "readinessReasons": [
+        "Prop summary is not a literal or binding.",
+        "Element div is outside the Kit catalog.",
+        "Prop refs is not a literal or binding.",
+        "Example requires local variables, functions or state."
+      ],
       "unsupported": [
         {"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},

@@ -1346,9 +1346,13 @@ Runtime export gaps: none.
 - `loadDetail` — Function or render prop; needs app code.
 - `onOpenPage.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenPage` — Event handler; use component events/actions with an app binding.
+- `actions` — Function or render prop; needs app code.
 - `onAskRev.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onAskRev` — Event handler; use component events/actions with an app binding.
 - `returnToWorkspace.onBack` — Event handler; use component events/actions with an app binding.
+- `onOpenRelated.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpenRelated.back` — Function or render prop; needs app code.
+- `onOpenRelated` — Event handler; use component events/actions with an app binding.
 - `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenWorkspaceIssue.back` — Function or render prop; needs app code.
 - `onOpenWorkspaceIssue` — Event handler; use component events/actions with an app binding.
@@ -1363,9 +1367,13 @@ Runtime export gaps: none.
 - `loadDetail` — Function or render prop; needs app code.
 - `onOpenPage.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenPage` — Event handler; use component events/actions with an app binding.
+- `actions` — Function or render prop; needs app code.
 - `onAskRev.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onAskRev` — Event handler; use component events/actions with an app binding.
 - `returnToWorkspace.onBack` — Event handler; use component events/actions with an app binding.
+- `onOpenRelated.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpenRelated.back` — Function or render prop; needs app code.
+- `onOpenRelated` — Event handler; use component events/actions with an app binding.
 - `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenWorkspaceIssue.back` — Function or render prop; needs app code.
 - `onOpenWorkspaceIssue` — Event handler; use component events/actions with an app binding.

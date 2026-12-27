@@ -9891,7 +9891,7 @@ export const runtimeManifest: RuntimeManifest = {
           "summary": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {"type":"string"},
               "id": {"type":"string"},
               "href": {"type":"string"},
               "title": {"type":"string"},
@@ -9987,7 +9987,7 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+          "type": {"type":"string"},
           "label": {"type":"string"},
           "displayId": {"type":"string"},
           "href": {"type":"string"},
@@ -10410,7 +10410,7 @@ export const runtimeManifest: RuntimeManifest = {
         "additionalProperties": false,
         "required": ["refs"],
         "definitions": {
-          "shared1": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+          "shared1": {"type":"string"},
           "shared2": {"type":"object","properties":{"label":{"type":"string"},"value":{"type":"string"}},"required":["label","value"],"additionalProperties":false}
         }
       },
@@ -10429,7 +10429,7 @@ export const runtimeManifest: RuntimeManifest = {
               {
                 "type": "object",
                 "properties": {
-                  "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+                  "type": {"type":"string"},
                   "id": {"type":"string"},
                   "href": {"type":"string"},
                   "title": {"type":"string"},
@@ -10510,6 +10510,7 @@ export const runtimeManifest: RuntimeManifest = {
             ]
           },
           "loadDetail": {"x-kit-unsupported":"Function or render prop; needs app code."},
+          "actions": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "returnToWorkspace": {"type":"object","properties":{"title":{"type":"string"}},"required":["title"],"additionalProperties":false}
         },
         "additionalProperties": false,
@@ -10519,7 +10520,7 @@ export const runtimeManifest: RuntimeManifest = {
         }
       },
       "slots": [],
-      "events": [{"name":"onClose"},{"name":"onOpenPage"},{"name":"onAskRev"},{"name":"onOpenWorkspaceIssue"}],
+      "events": [{"name":"onClose"},{"name":"onOpenPage"},{"name":"onAskRev"},{"name":"onOpenRelated"},{"name":"onOpenWorkspaceIssue"}],
       "actions": []
     },
     {
@@ -10531,7 +10532,7 @@ export const runtimeManifest: RuntimeManifest = {
           "summary": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {"type":"string"},
               "id": {"type":"string"},
               "href": {"type":"string"},
               "title": {"type":"string"},
@@ -10608,7 +10609,7 @@ export const runtimeManifest: RuntimeManifest = {
             "required": ["type","id","title","leading","fields"],
             "additionalProperties": false
           },
-          "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+          "type": {"type":"string"},
           "displayId": {"type":"string"},
           "title": {"type":"string"},
           "status": {
@@ -10653,6 +10654,17 @@ export const runtimeManifest: RuntimeManifest = {
           "children": {"x-kit":"node"},
           "loadSummaries": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "loadDetail": {"x-kit-unsupported":"Function or render prop; needs app code."},
+          "recordTypes": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "type": "object",
+              "properties": {"label":{"type":"string"},"contextLabel":{"type":"string"},"icon":{"x-kit":"node"}},
+              "required": ["label"],
+              "additionalProperties": false
+            }
+          },
+          "actions": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "canAskRev": {"type":"boolean"},
           "returnToWorkspace": {"type":"object","properties":{"title":{"type":"string"}},"required":["title"],"additionalProperties":false}
         },
@@ -10660,7 +10672,7 @@ export const runtimeManifest: RuntimeManifest = {
         "required": ["children","loadSummaries","loadDetail"]
       },
       "slots": ["children"],
-      "events": [{"name":"onOpenPage"},{"name":"onAskRev"},{"name":"onOpenWorkspaceIssue"}],
+      "events": [{"name":"onOpenPage"},{"name":"onAskRev"},{"name":"onOpenRelated"},{"name":"onOpenWorkspaceIssue"}],
       "actions": []
     },
     {
@@ -10672,7 +10684,7 @@ export const runtimeManifest: RuntimeManifest = {
           "summary": {
             "type": "object",
             "properties": {
-              "type": {"type":"string","enum":["person","client","deal","proposal","project","feature","module","task","bug","meeting","doc"]},
+              "type": {"type":"string"},
               "id": {"type":"string"},
               "href": {"type":"string"},
               "title": {"type":"string"},

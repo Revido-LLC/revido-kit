@@ -57236,19 +57236,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -57455,19 +57443,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -57540,20 +57516,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -57680,7 +57643,7 @@ Read-only inline record reference for message and document prose.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` (required) | `string` |  | Resolved display label, or the saved label while loading. Omit the mention prefix. |
-| `type` (required) | `RecordType` |  | One of the 11 supported record types. |
+| `type` (required) | `RecordType` |  | A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`. |
 | `avatarUrl` | `string` |  | Picture of the person or company. |
 | `displayId` | `string` |  | Readable record ID, such as `ENG-123`. |
 | `href` | `string` |  | Where the chip links to. |
@@ -57774,20 +57737,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "type": {
       "type": "string",
-      "enum": [
-        "person",
-        "client",
-        "deal",
-        "proposal",
-        "project",
-        "feature",
-        "module",
-        "task",
-        "bug",
-        "meeting",
-        "doc"
-      ],
-      "description": "One of the 11 supported record types."
+      "description": "A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`."
     },
     "label": {
       "type": "string",
@@ -57833,20 +57783,7 @@ Usage fragment · Supply the application values shown below.
       "type": "object",
       "properties": {
         "type": {
-          "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "type": "string"
         }
       },
       "required": [
@@ -59538,19 +59475,7 @@ Usage fragment · Supply the application values shown below.
   "definitions": {
     "shared1": {
       "type": "string",
-      "enum": [
-        "person",
-        "client",
-        "deal",
-        "proposal",
-        "project",
-        "feature",
-        "module",
-        "task",
-        "bug",
-        "meeting",
-        "doc"
-      ]
+      "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
     },
     "shared2": {
       "type": "object",
@@ -59583,19 +59508,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -59668,20 +59581,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -59808,9 +59708,11 @@ Read-only record panel on RecordDrawer; host drawer handover uses returnToWorksp
 | `loadDetail` (required) | `(ref: RecordRef) => Promise<RecordDetailResult>` |  | Loads the record's detail. |
 | `onClose` (required) | `() => void` |  | Called when the panel closes. |
 | `summary` (required) | `RecordSummary \| null` |  | The record to show; `null` closes the panel. |
-| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. |
+| `actions` | `((summary: RecordSummary) => RecordAction[])` |  | Your own actions for the open record, by record; they follow "Ask Rev about this" and precede "Open page". |
+| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. Older name for one entry in `actions`. |
 | `onOpenPage` | `((summary: RecordSummary) => void)` |  | Called for "Open page"; without it the record's `href` opens. |
-| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Called for a related record; return `true` to open it in the app's own drawer. |
+| `onOpenRelated` | `((summary: RecordSummary, back: () => void) => boolean)` | `onOpenWorkspaceIssue` | Called for a related record in the panel. Return `true` after opening it in the app's own drawer; call `back` to restore this panel. |
+| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Older name for `onOpenRelated`. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Goes back to the editable drawer this panel replaced. |
 
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
@@ -59864,19 +59766,7 @@ Usage fragment · Supply the application values shown below.
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -60042,6 +59932,10 @@ Usage fragment · Supply the application values shown below.
       "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Loads the record's detail."
     },
+    "actions": {
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+    },
     "returnToWorkspace": {
       "type": "object",
       "properties": {
@@ -60101,19 +59995,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -60186,20 +60068,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -60286,19 +60155,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -60371,20 +60228,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -60465,7 +60309,7 @@ Usage fragment · Supply the application values shown below.
     }
   },
   {
-    "name": "onOpenWorkspaceIssue",
+    "name": "onOpenRelated",
     "payload": {
       "type": "object",
       "properties": {
@@ -60474,19 +60318,7 @@ Usage fragment · Supply the application values shown below.
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -60559,20 +60391,180 @@ Usage fragment · Supply the application values shown below.
                       "const": "icon"
                     },
                     "icon": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "icon"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "status": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "context": {
+              "type": "string"
+            },
+            "contextLabel": {
+              "type": "string",
+              "description": "Label for context in record details; defaults to the relationship named by the record type."
+            },
+            "metric": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "title",
+            "leading",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        "back": {
+          "x-kit-unsupported": "Function or render prop; needs app code."
+        }
+      },
+      "required": [
+        "summary",
+        "back"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onOpenWorkspaceIssue",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+            },
+            "id": {
+              "type": "string"
+            },
+            "href": {
+              "type": "string",
+              "description": "Canonical page link. Omit when the reader has no page to open."
+            },
+            "title": {
+              "type": "string"
+            },
+            "identifier": {
+              "type": "string"
+            },
+            "typeLabel": {
+              "type": "string",
+              "const": "Contact",
+              "description": "Contact is a person record presented as a client contact."
+            },
+            "leading": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "status"
+                    },
+                    "category": {
                       "type": "string",
                       "enum": [
-                        "person",
-                        "client",
-                        "deal",
-                        "proposal",
-                        "project",
-                        "feature",
-                        "module",
-                        "task",
-                        "bug",
-                        "meeting",
-                        "doc"
+                        "todo",
+                        "in-progress",
+                        "done",
+                        "cancelled"
                       ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "category"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "avatar"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "src": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "icon"
+                    },
+                    "icon": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -60676,9 +60668,13 @@ Usage fragment · Supply the application values shown below.
 - `loadDetail` — Function or render prop; needs app code.
 - `onOpenPage.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenPage` — Event handler; use component events/actions with an app binding.
+- `actions` — Function or render prop; needs app code.
 - `onAskRev.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onAskRev` — Event handler; use component events/actions with an app binding.
 - `returnToWorkspace.onBack` — Event handler; use component events/actions with an app binding.
+- `onOpenRelated.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpenRelated.back` — Function or render prop; needs app code.
+- `onOpenRelated` — Event handler; use component events/actions with an app binding.
 - `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenWorkspaceIssue.back` — Function or render prop; needs app code.
 - `onOpenWorkspaceIssue` — Event handler; use component events/actions with an app binding.
@@ -60776,19 +60772,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -60947,19 +60931,6 @@ Usage fragment · Supply the application values shown below.
     },
     "type": {
       "type": "string",
-      "enum": [
-        "person",
-        "client",
-        "deal",
-        "proposal",
-        "project",
-        "feature",
-        "module",
-        "task",
-        "bug",
-        "meeting",
-        "doc"
-      ],
       "description": "Record or file type used by record preview; provide it so the correct preview and label can be chosen."
     },
     "displayId": {
@@ -61199,24 +61170,41 @@ Supplies Kit record surfaces with app-owned loading and actions, and hosts one r
 | `children` (required) | `ReactNode` |  | The part of the app that shows records. |
 | `loadDetail` (required) | `(ref: RecordRef) => Promise<RecordDetailResult>` |  | Loads the detail of a record when its preview opens. |
 | `loadSummaries` (required) | `(refs: RecordRef[]) => Promise<RecordResult[]>` |  | Loads the summaries of the records on screen, in one batch. |
-| `canAskRev` | `boolean` | `true` | Whether the current reader can use Rev; controls the panel action. |
-| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. |
+| `actions` | `((summary: RecordSummary) => RecordAction[])` |  | Your own actions for the open record, by record; they follow "Ask Rev about this" and precede "Open page". |
+| `canAskRev` | `boolean` | `true` | Whether the current reader can use Rev. Older name for leaving the entry out of `actions`. |
+| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. Older name for one entry in `actions`. |
 | `onOpenPage` | `((summary: RecordSummary) => void)` |  | Called for "Open page"; without it the record's `href` opens. |
-| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Return true after the host opens an editable same-project issue; call back to restore this peek. |
+| `onOpenRelated` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Called for a related record in the panel. Return `true` after opening it in the app's own drawer; call `back` to restore this panel. |
+| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Older name for `onOpenRelated`. |
+| `recordTypes` | `Readonly<Record<string, RecordTypeDefinition>>` |  | Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Used when a workspace's editable drawer hands its place to a read-only record. |
 
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
 
-### RecordProvider part
+### Your own record types
 
 Shows RecordProvider in the RecordRow pattern. Use it when composing that part of RecordRow.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>
+const recordTypes = {
+  invoice: { label: "Invoice", contextLabel: "Customer", icon: <Receipt /> },
+  patient: { label: "Patient", contextLabel: "Practice", icon: <Stethoscope /> },
+};
+
+<RecordProvider
+  recordTypes={recordTypes}
+  actions={(record) => record.type === "invoice"
+    ? [{ id: "remind", label: "Send reminder", icon: <Send />, onAction: () => sendReminder(record.id) }]
+    : []}
+  loadSummaries={loadSummaries}
+  loadDetail={loadDetail}
+>
+  <RecordList refs={[{ type: "invoice", id: "i1" }, { type: "patient", id: "n1" }]} />
+</RecordProvider>
 ```
 
 ## Tokens
@@ -61263,9 +61251,39 @@ Usage fragment · Supply the application values shown below.
       "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Loads the detail of a record when its preview opens."
     },
+    "recordTypes": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Readable name in the singular, such as \"Invoice\", already in the reader's language."
+          },
+          "contextLabel": {
+            "type": "string",
+            "description": "What `context` means for this type, such as \"Customer\". Previews leave the context of a new type out without it."
+          },
+          "icon": {
+            "x-kit": "node",
+            "description": "Icon of the type. Without it a new type gets the document icon and a known one keeps its own."
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon."
+    },
+    "actions": {
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+    },
     "canAskRev": {
       "type": "boolean",
-      "description": "Whether the current reader can use Rev; controls the panel action.",
+      "description": "Whether the current reader can use Rev. Older name for leaving the entry out of `actions`.",
       "default": true
     },
     "returnToWorkspace": {
@@ -61302,19 +61320,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -61387,20 +61393,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -61487,19 +61480,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -61572,20 +61553,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -61666,7 +61634,7 @@ Usage fragment · Supply the application values shown below.
     }
   },
   {
-    "name": "onOpenWorkspaceIssue",
+    "name": "onOpenRelated",
     "payload": {
       "type": "object",
       "properties": {
@@ -61675,19 +61643,7 @@ Usage fragment · Supply the application values shown below.
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -61760,20 +61716,180 @@ Usage fragment · Supply the application values shown below.
                       "const": "icon"
                     },
                     "icon": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "icon"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "status": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "context": {
+              "type": "string"
+            },
+            "contextLabel": {
+              "type": "string",
+              "description": "Label for context in record details; defaults to the relationship named by the record type."
+            },
+            "metric": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "title",
+            "leading",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        "back": {
+          "x-kit-unsupported": "Function or render prop; needs app code."
+        }
+      },
+      "required": [
+        "summary",
+        "back"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onOpenWorkspaceIssue",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+            },
+            "id": {
+              "type": "string"
+            },
+            "href": {
+              "type": "string",
+              "description": "Canonical page link. Omit when the reader has no page to open."
+            },
+            "title": {
+              "type": "string"
+            },
+            "identifier": {
+              "type": "string"
+            },
+            "typeLabel": {
+              "type": "string",
+              "const": "Contact",
+              "description": "Contact is a person record presented as a client contact."
+            },
+            "leading": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "status"
+                    },
+                    "category": {
                       "type": "string",
                       "enum": [
-                        "person",
-                        "client",
-                        "deal",
-                        "proposal",
-                        "project",
-                        "feature",
-                        "module",
-                        "task",
-                        "bug",
-                        "meeting",
-                        "doc"
+                        "todo",
+                        "in-progress",
+                        "done",
+                        "cancelled"
                       ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "category"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "avatar"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "src": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "icon"
+                    },
+                    "icon": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -61876,9 +61992,13 @@ Usage fragment · Supply the application values shown below.
 - `loadDetail` — Function or render prop; needs app code.
 - `onOpenPage.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenPage` — Event handler; use component events/actions with an app binding.
+- `actions` — Function or render prop; needs app code.
 - `onAskRev.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onAskRev` — Event handler; use component events/actions with an app binding.
 - `returnToWorkspace.onBack` — Event handler; use component events/actions with an app binding.
+- `onOpenRelated.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpenRelated.back` — Function or render prop; needs app code.
+- `onOpenRelated` — Event handler; use component events/actions with an app binding.
 - `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenWorkspaceIssue.back` — Function or render prop; needs app code.
 - `onOpenWorkspaceIssue` — Event handler; use component events/actions with an app binding.
@@ -61894,11 +62014,12 @@ Usage fragment · Supply the application values shown below.
 - Import: `import { RecordRow, RecordCard, RecordList, RecordPeek, RecordProvider } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/record-row
 
-Two-line record opener for Rev lists. Use a plain ListRow for selectable work lists.
+Two-line record opener for lists of mixed records. Use a plain ListRow for selectable work lists.
 
 ## When to use
 
 - Show mixed record summaries in a Rev reply or read-only record section.
+- Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider.
 
 ## When not to use
 
@@ -61981,6 +62102,30 @@ Usage fragment · Supply the application values shown below.
 <RecordRow summary={contactWithoutHref} />
 ```
 
+### Your own record types
+
+Any app can use record surfaces: `recordTypes` gives invoices and patients their name, context label and icon in rows, cards, chips, previews and the panel, and `actions` adds what a reader can do with the open record.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const recordTypes = {
+  invoice: { label: "Invoice", contextLabel: "Customer", icon: <Receipt /> },
+  patient: { label: "Patient", contextLabel: "Practice", icon: <Stethoscope /> },
+};
+
+<RecordProvider
+  recordTypes={recordTypes}
+  actions={(record) => record.type === "invoice"
+    ? [{ id: "remind", label: "Send reminder", icon: <Send />, onAction: () => sendReminder(record.id) }]
+    : []}
+  loadSummaries={loadSummaries}
+  loadDetail={loadDetail}
+>
+  <RecordList refs={[{ type: "invoice", id: "i1" }, { type: "patient", id: "n1" }]} />
+</RecordProvider>
+```
+
 ## Tokens
 
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
@@ -62016,19 +62161,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -62235,19 +62368,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -62320,20 +62441,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [

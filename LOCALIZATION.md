@@ -67,9 +67,15 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 <!-- generated:messages -->
 | Component / implementation | Message keys |
 |---|---|
-| agent/data-table-target | `clear row selection`; `clear the row filter`; `filter rows by “{query}”`; `select {count} rows`; `sort {column} ascending`; `sort {column} descending` |
 | agent/proposal | `A person must review this suggestion`; `Accept`; `Accept suggestion`; `Couldn't save the decision. {error}`; `Reject`; `Reject suggestion`; `The selection mode changed.`; `The suggested option is no longer available.`; `The suggested tab is no longer available.`; `The suggested value is outside the current bounds.`; `There is no record in the suggested direction.`; `This control is disabled.`; `This drawer is closed.`; `This record changed. Review a new suggestion.`; `This suggestion belongs to a different record or field.`; `This suggestion's target is no longer mounted.`; `Try again.`; `{actor} suggests`; `{actor} suggests {description}` |
-| agent/targets | `None`; `Step {current} of {total}`; `add a comment: {body}`; `close this record`; `collapse this section`; `expand this section`; `navigate to the next record`; `navigate to the previous record`; `open this record`; `select the {key} tab`; `set {label} to {value}` |
+| agent/targets/data-table | `clear row selection`; `clear the row filter`; `filter rows by “{query}”`; `select {count} rows`; `sort {column} ascending`; `sort {column} descending` |
+| agent/targets/disclosure | `collapse this section`; `expand this section` |
+| agent/targets/property-number | `None`; `set {label} to {value}` |
+| agent/targets/property-select | `None`; `set {label} to {value}` |
+| agent/targets/record-comments | `add a comment: {body}` |
+| agent/targets/record-drawer | `close this record`; `navigate to the next record`; `navigate to the previous record`; `open this record` |
+| agent/targets/step-dots | `Step {current} of {total}` |
+| agent/targets/tabs | `select the {key} tab` |
 | agent/use-agent-proposals | `Awaiting reviewer` |
 | address-fields/address-data | `MD` |
 | address-fields/address-fields | `Address`; `Choose an option from the list.`; `Country`; `This state doesn't match the postal code.`; `Use a format like {example}.`; `Use at most {maxLength} characters.`; `{label} is required.`; `{postcode} is in {state}.` |
@@ -143,11 +149,10 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | message/message | `+{count} more`; `Attachments`; `Copied`; `Copy`; `Couldn't copy`; `Edit`; `Message actions`; `This response did not finish. Review what was saved before retrying.`; `This response was cancelled. Any visible text is a saved partial response.` |
 | meter/meter | `Not started`; `Remaining`; `projected`; `{value} of {total}` |
 | model-picker/model-picker | `${input} / ${output} per M`; `Default`; `Loading models…`; `Model: {label}`; `Models`; `No models match`; `Search models`; `Select model`; `{amount} context` |
-| multi-combobox/multi-combobox | `Backspace`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
+| multi-combobox/multi-combobox | `Backspace`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Selected values`; `Show options` |
 | number-field/number-field | `Decrease {label}`; `Increase {label}` |
 | one-time-code-field/one-time-code-field | `Backspace`; `Digit {index} of {count}` |
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
-| option/use-remote-options | `Could not load options` |
 | page/page-bar | `Back to {label}`; `Breadcrumb`; `previous page` |
 | page/page-header | `Back`; `More page actions`; `Your questions` |
 | pagination/cursor-pagination | `Next results`; `Pagination`; `Previous results` |
@@ -221,6 +226,8 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | map/map-split | `List or map` |
 | map/map-view | `Check your connection and try again.`; `Couldn't load the map`; `Fit to view`; `Loading the map…`; `No connection`; `Retry`; `The map comes back by itself when you're online.`; `The map isn't available`; `The map isn't set up yet`; `You can keep working without it.`; `Zoom in`; `Zoom out` |
 | lib/date-names | `Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec`; `January, February, March, April, May, June, July, August, September, October, November, December`; `Mon, Tue, Wed, Thu, Fri, Sat, Sun`; `Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday`; `{month} {year}`; `{month}/{day}/{year}`; `{weekday}, {month} {day}`; `{weekday}, {month} {day}, {year}` |
+| lib/load-failure | `Retry` |
+| lib/use-remote-options | `Could not load options` |
 <!-- /generated:messages -->
 
 ## Existing overrides retained

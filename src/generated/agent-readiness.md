@@ -220,18 +220,18 @@
 - **RangeCalendar — composable:** No declared agent action or target adapter.
 - **RecipientField — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop suggestions is not a literal or binding.; Prop value is not a literal or binding.
 - **RecipientFields — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop suggestions is not a literal or binding.; Prop value is not a literal or binding.
-- **RecordCard — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordCard — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
 - **RecordChip — composable:** No declared agent action or target adapter.
 - **RecordCommentStream — agent-actionable:** comments.add.
 - **RecordDecisionBar — composable:** No declared agent action or target adapter.
 - **RecordDrawer — agent-actionable:** recordDrawer.open, recordDrawer.navigate, recordDrawer.close.
 - **RecordFooter — composable:** No declared agent action or target adapter.
-- **RecordList — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
-- **RecordPeek — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordList — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
+- **RecordPeek — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
 - **RecordPreview — documented:** No valid candidate tree: Element div is outside the Kit catalog.
 - **RecordPropertyBarEnd — composable:** No declared agent action or target adapter.
-- **RecordProvider — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
-- **RecordRow — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordProvider — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
+- **RecordRow — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
 - **RecordSection — composable:** No declared agent action or target adapter.
 - **ResizableGroup — composable:** No declared agent action or target adapter.
 - **ResizableHandle — composable:** No declared agent action or target adapter.

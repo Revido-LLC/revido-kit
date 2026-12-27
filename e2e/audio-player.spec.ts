@@ -140,6 +140,28 @@ test("measures the real waveform and length of a recording", async ({ page }) =>
   await expect(time(page, "Measured")).toHaveText("0:20");
 });
 
+for (const query of ["", "dark", "dark&tone=success"]) test(`the played part stands out from what is behind it (${query || "light"})`, async ({ page }) => {
+  await open(page, query);
+  for (const name of ["Received", "Sent", "Plain"]) {
+    const contrast = await player(page, name).locator(".audio-played").evaluate((layer) => {
+      const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+      const chain: Element[] = [];
+      for (let element: Element | null = layer; element; element = element.parentElement) chain.unshift(element);
+      const luminance = (colors: string[]) => {
+        context.fillStyle = "white";
+        context.fillRect(0, 0, 1, 1);
+        for (const color of colors) { context.fillStyle = color; context.fillRect(0, 0, 1, 1); }
+        const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data].map((value) => value / 255).map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * red! + 0.7152 * green! + 0.0722 * blue! + 0.05;
+      };
+      const behind = chain.map((element) => getComputedStyle(element).backgroundColor);
+      const [low, high] = [luminance(behind), luminance([...behind, getComputedStyle(layer).stroke])].sort((a, b) => a - b);
+      return high! / low!;
+    });
+    expect(contrast, name).toBeGreaterThanOrEqual(3);
+  }
+});
+
 test.describe("on a phone", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 

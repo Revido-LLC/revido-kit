@@ -73,7 +73,7 @@ export const Waveform = memo(function Waveform({ peaks }: { peaks?: readonly num
   return (
     <div ref={ref} data-slot="audio-player-waveform" data-measured={isMeasured || undefined} className="relative size-full rtl:rotate-180">
       {layer("audio-unplayed text-foreground/40")}
-      {layer("audio-played text-primary")}
+      {layer("audio-played text-primary-text")}
     </div>
   );
 });

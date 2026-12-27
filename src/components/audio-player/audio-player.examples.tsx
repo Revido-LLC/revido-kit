@@ -68,7 +68,7 @@ export const { meta, examples } = defineExamples({
   ],
   whenNotToUse: ["Video, playlists or background music.", "A sound that starts by itself.", "A file of any type: use FilePreview, which shows this player for audio."],
   keyboard: ["Enter / Space — play or pause, change the speed, download.", "On the waveform: Arrow keys — 1 second (5 in a recording over a minute); Page Up / Page Down — a larger step; Home / End — start and end."],
-  tokens: ["primary", "primary-foreground", "secondary", "foreground", "foreground-secondary", "ring"],
+  tokens: ["primary", "primary-foreground", "primary-text", "secondary", "foreground", "foreground-secondary", "ring"],
   related: ["ChatThread", "FilePreview", "AttachmentCard"],
   preview: () => <Melody>{(src) => <AudioPlayer src={src} label="Voice message" duration={MELODY_SECONDS} peaks={MELODY_PEAKS} />}</Melody>,
 }, [

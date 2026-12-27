@@ -2156,6 +2156,7 @@
       "tokens": [
         "primary",
         "primary-foreground",
+        "primary-text",
         "secondary",
         "foreground",
         "foreground-secondary",

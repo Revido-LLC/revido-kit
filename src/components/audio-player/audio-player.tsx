@@ -184,7 +184,7 @@ function SeekTrack({ trackRef, peaks, position, duration = 0, isPlaying, isDisab
         <span
           data-slot="audio-player-playhead"
           className={cn(
-            "h-full w-(--size-step-1) shrink-0 rounded-pill bg-primary transition-opacity duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+            "h-full w-(--size-step-1) shrink-0 rounded-pill bg-primary-text transition-opacity duration-(--duration-fast) ease-standard motion-reduce:transition-none",
             position > 0 ? "opacity-100" : "opacity-0 group-hover/track:opacity-100 group-focus-within/track:opacity-100 group-data-disabled/track:opacity-0",
             isFocusVisible && "ring-2 ring-ring ring-offset-2 ring-offset-background",
           )}

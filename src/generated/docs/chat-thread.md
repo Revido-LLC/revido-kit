@@ -101,14 +101,14 @@ Usage fragment · Supply the application values shown below.
 <ChatThread variant="direct" messageIds={messages.map(m => m.id)}>…</ChatThread>
 ```
 
-### Voice and video slots
+### Voice and video
 
-App-owned players, thumbnails and transcripts fit the same message surface; no network or media session is owned by the Kit.
+Audio with a `src` plays in AudioPlayer. Audio without one, and video, show what you pass as `children`: your own player, a thumbnail or a wait; no network or media session is owned by the Kit.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ChatBubble messageId="voice" sender="Jan" time="18:01" direction="in" attachments={[{ id: "v1", kind: "audio", label: "Voice note", children: <audio controls src={authorizedUrl} /> }]} />
+<ChatBubble messageId="voice" sender="Jan" time="18:01" direction="in" attachments={[{ id: "v1", kind: "audio", label: "Voice message", src: "/recordings/voice-message.ogg", duration: 18 }]} />
 ```
 
 ## Tokens

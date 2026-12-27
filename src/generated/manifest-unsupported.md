@@ -92,6 +92,16 @@ Runtime export gaps: none.
 - `sheetLabel` — Function or render prop; needs app code.
 - `ref` — DOM escape hatch or mounted reference; not settable.
 
+## AudioPlayer
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onDownload` — Event handler; use component events/actions with an app binding.
+- `onPlay` — Event handler; use component events/actions with an app binding.
+- `onPause` — Event handler; use component events/actions with an app binding.
+- `onEnded` — Event handler; use component events/actions with an app binding.
+- `onError` — Event handler; use component events/actions with an app binding.
+
 ## AuthLayout
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
@@ -208,6 +218,11 @@ Runtime export gaps: none.
 - `onQuoteClick` — Event handler; use component events/actions with an app binding.
 - `reactions[].onPress` — Event handler; use component events/actions with an app binding.
 - `attachments[].onOpen` — Event handler; use component events/actions with an app binding.
+- `attachments[].onDownload` — Event handler; use component events/actions with an app binding.
+- `attachments[].onPlay` — Event handler; use component events/actions with an app binding.
+- `attachments[].onPause` — Event handler; use component events/actions with an app binding.
+- `attachments[].onEnded` — Event handler; use component events/actions with an app binding.
+- `attachments[].onError` — Event handler; use component events/actions with an app binding.
 
 ## ChatComposerShell
 

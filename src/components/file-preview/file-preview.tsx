@@ -4,6 +4,7 @@ import { ExternalLink, Minus, Plus, ScanLine } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { useKitMessages } from "../../providers/kit-messages";
+import { AudioPlayer } from "../audio-player/audio-player";
 import { Button } from "../button/button";
 import { Skeleton } from "../skeleton/skeleton";
 import { Tooltip } from "../tooltip/tooltip";
@@ -58,7 +59,7 @@ export interface FilePreviewProps extends Omit<HTMLAttributes<HTMLDivElement>, "
 }
 
 /**
- * In-app file previewer: PDFs, images fitted with click-to-zoom, native video/audio, and text. Fills its parent;
+ * In-app file previewer: PDFs, images fitted with click-to-zoom, audio in `AudioPlayer`, native video, and text. Fills its parent;
  * put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).
  *
  * PDFs open in the browser's own viewer. For the full viewer (clean fit-to-width pages with zoom, the same in every
@@ -81,7 +82,7 @@ export function FilePreview({ src, name, type, blob, text, fallback, maxPages = 
     : kind === "pdf" ? <PdfPages blob={blob} name={name} maxPages={maxPages} onError={fail} />
     : kind === "image" ? <ZoomImage src={src} name={name} onError={fail} />
     : kind === "video" ? <div className="flex flex-1 items-center justify-center p-4"><video src={src} controls aria-label={name} className="max-h-full max-w-full rounded-card" onError={fail} /></div>
-    : kind === "audio" ? <div className="flex flex-1 items-center justify-center p-6"><audio src={src} controls aria-label={name} className="w-full max-w-md" onError={fail} /></div>
+    : kind === "audio" ? <div className="flex flex-1 items-center justify-center p-6"><AudioPlayer src={src} label={name} preload="metadata" onError={fail} className="w-full max-w-md" /></div>
     : <TextBody blob={blob} name={name} text={text} onError={fail} />;
   return <div {...props} ref={ref} data-slot="file-preview" data-kind={isUnavailable ? "none" : kind} className={cn("relative flex min-w-0 min-h-0 flex-1 flex-col overflow-hidden rounded-card border border-border bg-background-sunken", className)}>{body}</div>;
 }

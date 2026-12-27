@@ -26,6 +26,7 @@ import { MultiComboBox } from "../components/multi-combobox/multi-combobox";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/accordion/accordion";
 import { AlertDialog } from "../components/alert-dialog/alert-dialog";
 import { AnnouncementBadge } from "../components/announcement-badge/announcement-badge";
+import { AudioPlayer } from "../components/audio-player/audio-player";
 import { AttachmentChip } from "../components/attachment/attachment-chip";
 import { AttachmentCard } from "../components/attachment/attachment-card";
 import { AttachmentList } from "../components/attachment/attachment-list";
@@ -175,7 +176,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
-  AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, AppFrame, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  AlertDialog, AnnouncementBadge, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AudioPlayer, AuthLayout, Amount, AppFrame, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, ButtonGroup, Calendar, ComboChart, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,

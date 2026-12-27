@@ -16,7 +16,7 @@
     {
       "path": "components/sidebar-trigger.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: crumbs, children\nimport { SidebarTrigger, SidebarProvider, AppFrame, Sidebar, PageBar, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: SidebarColumn, Brand\nimport { SidebarTrigger, SidebarProvider, Sidebar, SidebarContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n        <SidebarTrigger className=\"inline-flex\" />\n        <span>Acme</span>\n      </div>\n      <SidebarColumn><Sidebar aria-label=\"Main\">\n        <Brand />\n        <SidebarContent>…</SidebarContent>\n      </Sidebar></SidebarColumn>\n    </SidebarProvider>\n  );\n}\n"
     }
   ],
   "meta": {

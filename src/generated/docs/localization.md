@@ -82,6 +82,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | attachment/attachment-chip | `Open {name}`; `Remove {name}`; `Retry {name}` |
 | attachment/attachment-list | `+{count} more`; `Attachments` |
 | attachment/attachment-preview | `Close`; `Could not preview this file`; `Download`; `Loading preview`; `Next file`; `Open in new tab`; `Preview unavailable`; `Previous file`; `Retry`; `Sheet {index}`; `Sheets`; `Showing the first part of this file.`; `{current} of {total}` |
+| audio-player/audio-player | `Audio`; `Audio unavailable`; `Can't be played`; `Download`; `Download {name}`; `Pause`; `Play`; `Playback position`; `Speed {speed}×`; `Try again`; `{current} of {total}` |
 | avatar/avatar | `{count} more` |
 | bar-chart/bar-chart | `Bar chart`; `Label`; `No data to display`; `Value`; `{name} data` |
 | breadcrumbs/breadcrumbs | `Breadcrumbs`; `Show hidden breadcrumbs` |

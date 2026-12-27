@@ -16,7 +16,7 @@
     {
       "path": "components/sidebar-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-provider\n// Supply your own: crumbs, children\nimport { SidebarProvider, AppFrame, Sidebar, PageBar, SidebarTrigger, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-dvh\">\n        <AppFrame sidebar={<Sidebar aria-label=\"Main\">…</Sidebar>}>\n          <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />\n          <PageContent>{children}</PageContent>\n        </AppFrame>\n      </div>\n    </SidebarProvider>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-provider\n// Supply your own: collapsed, saveToCookie, SidebarColumn\nimport { SidebarProvider, Sidebar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>\n      <SidebarColumn><Sidebar aria-label=\"Main\">…</Sidebar></SidebarColumn>\n    </SidebarProvider>\n  );\n}\n"
     }
   ],
   "meta": {

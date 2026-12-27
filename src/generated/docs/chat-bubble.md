@@ -66,14 +66,16 @@ See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the comple
 
 ## Examples
 
-### Message actions
+### Bubble states
 
 Shows ChatBubble in the ChatThread pattern. Use it when composing that part of ChatThread.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ChatBubble messageId="m1" sender="Jan" direction="in" time="17:57" text="See you tomorrow" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: "copy", label: "Copy", onPress: copy }]} />} />
+<ChatThread messageIds={["m1"]} className="h-(--size-step-72)">
+  <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="Your order is on its way." status="read" />
+</ChatThread>
 ```
 
 ## Tokens
@@ -267,7 +269,7 @@ Usage fragment · Supply the application values shown below.
     "attachments": {
       "type": "array",
       "items": {
-        "anyOf": [
+        "oneOf": [
           {
             "type": "object",
             "properties": {
@@ -320,15 +322,71 @@ Usage fragment · Supply the application values shown below.
           {
             "type": "object",
             "properties": {
+              "src": {
+                "type": "string",
+                "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+              },
+              "name": {
+                "type": "string",
+                "description": "File name, used for the download."
+              },
+              "duration": {
+                "type": "number",
+                "description": "Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."
+              },
+              "peaks": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+              },
+              "preload": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "metadata",
+                  "auto"
+                ],
+                "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page."
+              },
+              "downloadHref": {
+                "type": "string",
+                "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+              },
               "id": {
                 "type": "string"
               },
               "kind": {
                 "type": "string",
-                "enum": [
-                  "audio",
-                  "video"
-                ]
+                "const": "audio"
+              },
+              "label": {
+                "type": "string"
+              },
+              "children": {
+                "x-kit": "node"
+              },
+              "unavailable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "const": "video"
               },
               "label": {
                 "type": "string"
@@ -457,6 +515,7 @@ Usage fragment · Supply the application values shown below.
 
 - `chat-bubble/bubble-states` — Delivery states, retry, missing content and an unsent reply.
 - `chat-bubble/mixed-thread-nederlands` — Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.
+- `chat-bubble/voice-and-video` — Audio with a `src` plays in AudioPlayer. Audio without one, and video, show what you pass as `children`: your own player, a thumbnail or a wait; no network or media session is owned by the Kit.
 
 ## Unsupported props
 
@@ -469,3 +528,8 @@ Usage fragment · Supply the application values shown below.
 - `onQuoteClick` — Event handler; use component events/actions with an app binding.
 - `reactions[].onPress` — Event handler; use component events/actions with an app binding.
 - `attachments[].onOpen` — Event handler; use component events/actions with an app binding.
+- `attachments[].onDownload` — Event handler; use component events/actions with an app binding.
+- `attachments[].onPlay` — Event handler; use component events/actions with an app binding.
+- `attachments[].onPause` — Event handler; use component events/actions with an app binding.
+- `attachments[].onEnded` — Event handler; use component events/actions with an app binding.
+- `attachments[].onError` — Event handler; use component events/actions with an app binding.

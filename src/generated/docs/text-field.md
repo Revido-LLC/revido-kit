@@ -74,27 +74,15 @@ See [Input](https://kit.revido.co/components/input.md) for the complete composit
 
 ## Examples
 
-### Settings section
+### TextField
 
 Shows TextField in the Input pattern. Use it when composing that part of Input.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Card>
-  <CardHeader>
-    <CardTitle>Defaults</CardTitle>
-    <CardDescription>Applied to new projects.</CardDescription>
-  </CardHeader>
-  <CardContent className="flex flex-col gap-4">
-    <TextField label="Default hourly rate (€)" defaultValue="95" />
-    <TextField label="Proposal validity (days)" defaultValue="30" />
-  </CardContent>
-  <CardFooter>
-    <Button variant="ghost">Cancel</Button>
-    <Button>Save changes</Button>
-  </CardFooter>
-</Card>
+<TextField label="Project name" description="Visible to the client." />
+<TextField label="Email" type="email" isRequired errorMessage="Enter a valid email." />
 ```
 
 ## Tokens

@@ -38,51 +38,25 @@ See [Menu](https://kit.revido.co/components/menu.md) for the complete compositio
 
 ## Examples
 
-### Anatomy
+### Row actions
 
 Shows MenuTrigger in the Menu pattern. Use it when composing that part of Menu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Card className="w-full max-w-sm">
-  <CardHeader>
-    <CardTitle>Open proposals</CardTitle>
-    <CardDescription>Sent in the last 30 days</CardDescription>
-    <CardAction>
-      <MenuTrigger>
-        <Button variant="ghost" size="icon-sm" aria-label="More">
-          <MoreHorizontal />
-        </Button>
-        <Menu placement="bottom end" aria-label="Proposal actions">
-          <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
-          <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
-          <MenuSeparator />
-          <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
-        </Menu>
-      </MenuTrigger>
-    </CardAction>
-  </CardHeader>
-  <CardContent className="flex flex-col gap-3">
-    <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
-      <Badge variant="soft" tone="success">+12% vs last month</Badge>
-    </div>
-    <div className="flex items-center justify-between">
-      <AvatarGroup max={3} size="sm">
-        <Avatar name="Ana Silva" />
-        <Avatar name="Bram de Vries" />
-        <Avatar name="Chloé Martin" />
-        <Avatar name="Daan Jansen" />
-      </AvatarGroup>
-      <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
-    </div>
-  </CardContent>
-  <CardFooter>
-    <Button size="sm" variant="ghost">Dismiss</Button>
-    <Button size="sm">Review</Button>
-  </CardFooter>
-</Card>
+<MenuTrigger>
+  <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
+  <Menu onAction={(key) => run(key)}>
+    <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">Edit</MenuItem>
+    <SubmenuTrigger>
+      <MenuItem>Move to</MenuItem>
+      <Menu>…</Menu>
+    </SubmenuTrigger>
+    <MenuSeparator />
+    <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+  </Menu>
+</MenuTrigger>
 ```
 
 ## Tokens

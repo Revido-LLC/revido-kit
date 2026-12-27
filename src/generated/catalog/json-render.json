@@ -1600,6 +1600,78 @@
         "onNavigate"
       ]
     },
+    "AudioPlayer": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+          },
+          "recordingId": {
+            "type": "string",
+            "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id then waits until the old one is no longer in use, and does not interrupt the sound."
+          },
+          "label": {
+            "type": "string",
+            "description": "Accessible name, for example \"Voice message from Jan\". Defaults to `name`, then \"Audio\"."
+          },
+          "name": {
+            "type": "string",
+            "description": "File name, used for the download."
+          },
+          "duration": {
+            "type": "number",
+            "description": "Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."
+          },
+          "peaks": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+          },
+          "preload": {
+            "type": "string",
+            "enum": [
+              "none",
+              "metadata",
+              "auto"
+            ],
+            "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page.",
+            "default": "none"
+          },
+          "downloadHref": {
+            "type": "string",
+            "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "Content below the player, such as a transcript or a button that asks for one."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download.",
+      "events": [
+        "onDownload",
+        "onPlay",
+        "onPause",
+        "onEnded",
+        "onError"
+      ]
+    },
     "AuthLayout": {
       "props": {
         "type": "object",
@@ -3180,7 +3252,7 @@
           "attachments": {
             "type": "array",
             "items": {
-              "anyOf": [
+              "oneOf": [
                 {
                   "type": "object",
                   "properties": {
@@ -3233,15 +3305,71 @@
                 {
                   "type": "object",
                   "properties": {
+                    "src": {
+                      "type": "string",
+                      "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "File name, used for the download."
+                    },
+                    "duration": {
+                      "type": "number",
+                      "description": "Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."
+                    },
+                    "peaks": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+                    },
+                    "preload": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "metadata",
+                        "auto"
+                      ],
+                      "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page."
+                    },
+                    "downloadHref": {
+                      "type": "string",
+                      "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+                    },
                     "id": {
                       "type": "string"
                     },
                     "kind": {
                       "type": "string",
-                      "enum": [
-                        "audio",
-                        "video"
-                      ]
+                      "const": "audio"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "children": {
+                      "x-kit": "node"
+                    },
+                    "unavailable": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "const": "video"
                     },
                     "label": {
                       "type": "string"
@@ -35900,6 +36028,53 @@
       }
     },
     {
+      "id": "audio-player/with-and-without-a-waveform",
+      "description": "Peaks draw the real waveform. Without them the track is even.",
+      "spec": {
+        "kitVersion": "0.37.3",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AudioPlayer",
+            "props": {
+              "src": "/recordings/voice-message.ogg",
+              "label": "Voice message from Jan",
+              "name": "voice-message.ogg",
+              "duration": 14,
+              "peaks": [
+                0.2,
+                0.7,
+                1,
+                0.4,
+                0.6,
+                0.1
+              ],
+              "downloadHref": "/recordings/voice-message.ogg"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "audio-player/unavailable-and-in-a-narrow-place",
+      "description": "Without a `src` the player says so and keeps the download. In a narrow place speed and download move below.",
+      "spec": {
+        "kitVersion": "0.37.3",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AudioPlayer",
+            "props": {
+              "label": "Expired recording",
+              "downloadHref": "/recordings/voice-message.ogg"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "avatar/sizes-and-shapes#md",
       "description": "People are circles, companies rounded squares.",
       "spec": {
@@ -38245,6 +38420,35 @@
               "time": "17:57",
               "direction": "in",
               "deleted": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-bubble/voice-and-video",
+      "description": "Audio with a `src` plays in AudioPlayer. Audio without one, and video, show what you pass as `children`: your own player, a thumbnail or a wait; no network or media session is owned by the Kit.",
+      "spec": {
+        "kitVersion": "0.37.3",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ChatBubble",
+            "props": {
+              "messageId": "voice",
+              "sender": "Jan",
+              "time": "18:01",
+              "direction": "in",
+              "attachments": [
+                {
+                  "id": "v1",
+                  "kind": "audio",
+                  "label": "Voice message",
+                  "src": "/recordings/voice-message.ogg",
+                  "duration": 18
+                }
+              ]
             }
           }
         }

@@ -1496,6 +1496,66 @@
       },
       "description": "A focused dialog that previews app-supplied file content from a conversation attachment."
     },
+    "AudioPlayer": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+        },
+        "recordingId": {
+          "type": "string",
+          "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id then waits until the old one is no longer in use, and does not interrupt the sound."
+        },
+        "label": {
+          "type": "string",
+          "description": "Accessible name, for example \"Voice message from Jan\". Defaults to `name`, then \"Audio\"."
+        },
+        "name": {
+          "type": "string",
+          "description": "File name, used for the download."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."
+        },
+        "peaks": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+        },
+        "preload": {
+          "type": "string",
+          "enum": [
+            "none",
+            "metadata",
+            "auto"
+          ],
+          "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page.",
+          "default": "none"
+        },
+        "downloadHref": {
+          "type": "string",
+          "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "Content below the player, such as a transcript or a button that asks for one."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download."
+    },
     "AuthLayout": {
       "type": "object",
       "properties": {
@@ -2931,7 +2991,7 @@
         "attachments": {
           "type": "array",
           "items": {
-            "anyOf": [
+            "oneOf": [
               {
                 "type": "object",
                 "properties": {
@@ -2984,15 +3044,71 @@
               {
                 "type": "object",
                 "properties": {
+                  "src": {
+                    "type": "string",
+                    "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "File name, used for the download."
+                  },
+                  "duration": {
+                    "type": "number",
+                    "description": "Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."
+                  },
+                  "peaks": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+                  },
+                  "preload": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "metadata",
+                      "auto"
+                    ],
+                    "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page."
+                  },
+                  "downloadHref": {
+                    "type": "string",
+                    "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+                  },
                   "id": {
                     "type": "string"
                   },
                   "kind": {
                     "type": "string",
-                    "enum": [
-                      "audio",
-                      "video"
-                    ]
+                    "const": "audio"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "children": {
+                    "x-kit": "node"
+                  },
+                  "unavailable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "label"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "video"
                   },
                   "label": {
                     "type": "string"

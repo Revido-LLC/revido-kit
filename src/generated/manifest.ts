@@ -1669,6 +1669,105 @@ export const manifest: KitManifest = {
       ]
     },
     {
+      "name": "AudioPlayer",
+      "slug": "audio-player",
+      "status": "beta",
+      "category": "data-display",
+      "import": "@revido/kit",
+      "description": "One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download.",
+      "whenToUse": [
+        "Voice messages, call recordings and other single sounds.",
+        "In a chat: give the ChatBubble attachment of kind \"audio\" a `src`, with the same props. The player takes the colors of the bubble.",
+        "Pass `duration` when you know it: nothing is loaded before the first press, so without it the length shows after that.",
+        "For a real waveform pass `peaks`. `readAudioWave(blob)` measures both once, for example when a recording is sent or received; save the result. Without `peaks` the track is even, never invented.",
+        "Put a transcript, or a button that asks for one, in `children`."
+      ],
+      "whenNotToUse": ["Video, playlists or background music.","A sound that starts by itself.","A file of any type: use FilePreview, which shows this player for audio."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+          },
+          "recordingId": {
+            "type": "string",
+            "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id then waits until the old one is no longer in use, and does not interrupt the sound."
+          },
+          "label": {"type":"string","description":"Accessible name, for example \"Voice message from Jan\". Defaults to `name`, then \"Audio\"."},
+          "name": {"type":"string","description":"File name, used for the download."},
+          "duration": {"type":"number","description":"Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."},
+          "peaks": {
+            "type": "array",
+            "items": {"type":"number"},
+            "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+          },
+          "preload": {
+            "type": "string",
+            "enum": ["none","metadata","auto"],
+            "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page.",
+            "default": "none"
+          },
+          "downloadHref": {
+            "type": "string",
+            "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+          },
+          "children": {"x-kit":"node","description":"Content below the player, such as a transcript or a button that asks for one."},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "aria": true,
+      "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":271,"note":"standard attributes are accepted but not listed"},
+      "slots": ["children"],
+      "events": [
+        {"name":"onDownload","payload":{"type":"object","properties":{},"additionalProperties":false}},
+        {"name":"onPlay","payload":{"type":"object","properties":{},"additionalProperties":false}},
+        {"name":"onPause","payload":{"type":"object","properties":{},"additionalProperties":false}},
+        {"name":"onEnded","payload":{"type":"object","properties":{},"additionalProperties":false}},
+        {"name":"onError","payload":{"type":"object","properties":{},"additionalProperties":false}}
+      ],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "audio-player/with-and-without-a-waveform",
+          "description": "Peaks draw the real waveform. Without them the track is even.",
+          "element": {
+            "type": "AudioPlayer",
+            "props": {
+              "src": "/recordings/voice-message.ogg",
+              "label": "Voice message from Jan",
+              "name": "voice-message.ogg",
+              "duration": 14,
+              "peaks": [0.2,0.7,1,0.4,0.6,0.1],
+              "downloadHref": "/recordings/voice-message.ogg"
+            }
+          }
+        },
+        {
+          "id": "audio-player/unavailable-and-in-a-narrow-place",
+          "description": "Without a `src` the player says so and keeps the download. In a narrow place speed and download move below.",
+          "element": {"type":"AudioPlayer","props":{"label":"Expired recording","downloadHref":"/recordings/voice-message.ogg"}}
+        }
+      ],
+      "readiness": "composable",
+      "readinessReasons": ["Parent example does not contain AudioPlayer.","Element p is outside the Kit catalog."],
+      "unsupported": [
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onDownload","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onPlay","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onPause","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onEnded","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onError","reason":"Event handler; use component events/actions with an app binding."}
+      ]
+    },
+    {
       "name": "AuthLayout",
       "slug": "auth-layout",
       "status": "beta",
@@ -3636,7 +3735,7 @@ export const manifest: KitManifest = {
           "attachments": {
             "type": "array",
             "items": {
-              "anyOf": [
+              "oneOf": [
                 {
                   "type": "object",
                   "properties": {"id":{"type":"string"},"kind":{"type":"string","const":"image"},"src":{"type":"string"},"alt":{"type":"string"}},
@@ -3652,8 +3751,40 @@ export const manifest: KitManifest = {
                 {
                   "type": "object",
                   "properties": {
+                    "src": {
+                      "type": "string",
+                      "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. Without it the player says that the audio is unavailable."
+                    },
+                    "name": {"type":"string","description":"File name, used for the download."},
+                    "duration": {"type":"number","description":"Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."},
+                    "peaks": {
+                      "type": "array",
+                      "items": {"type":"number"},
+                      "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+                    },
+                    "preload": {
+                      "type": "string",
+                      "enum": ["none","metadata","auto"],
+                      "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page."
+                    },
+                    "downloadHref": {
+                      "type": "string",
+                      "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+                    },
                     "id": {"type":"string"},
-                    "kind": {"type":"string","enum":["audio","video"]},
+                    "kind": {"type":"string","const":"audio"},
+                    "label": {"type":"string"},
+                    "children": {"x-kit":"node"},
+                    "unavailable": {"type":"boolean"}
+                  },
+                  "required": ["id","kind","label"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {"type":"string"},
+                    "kind": {"type":"string","const":"video"},
                     "label": {"type":"string"},
                     "children": {"x-kit":"node"},
                     "unavailable": {"type":"boolean"}
@@ -3726,10 +3857,24 @@ export const manifest: KitManifest = {
             "props": {"locale":"nl-NL","messages":{"This message was deleted":"Dit bericht is verwijderd","Retry sending message":"Bericht opnieuw verzenden"}},
             "children": [{"type":"ChatBubble","props":{"messageId":"m1","sender":"Jan","time":"17:57","direction":"in","deleted":true}}]
           }
+        },
+        {
+          "id": "chat-bubble/voice-and-video",
+          "description": "Audio with a `src` plays in AudioPlayer. Audio without one, and video, show what you pass as `children`: your own player, a thumbnail or a wait; no network or media session is owned by the Kit.",
+          "element": {
+            "type": "ChatBubble",
+            "props": {
+              "messageId": "voice",
+              "sender": "Jan",
+              "time": "18:01",
+              "direction": "in",
+              "attachments": [{"id":"v1","kind":"audio","label":"Voice message","src":"/recordings/voice-message.ogg","duration":18}]
+            }
+          }
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": ["Prop messageIds is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -3739,7 +3884,12 @@ export const manifest: KitManifest = {
         {"prop":"onRetry","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onQuoteClick","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"reactions[].onPress","reason":"Event handler; use component events/actions with an app binding."},
-        {"prop":"attachments[].onOpen","reason":"Event handler; use component events/actions with an app binding."}
+        {"prop":"attachments[].onOpen","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"attachments[].onDownload","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"attachments[].onPlay","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"attachments[].onPause","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"attachments[].onEnded","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"attachments[].onError","reason":"Event handler; use component events/actions with an app binding."}
       ]
     },
     {
@@ -3795,7 +3945,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatComposerShell.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": ["Parent example does not contain ChatComposerShell.","Prop messageIds is not a literal or binding."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -3847,7 +3997,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatDaySeparator.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": ["Parent example does not contain ChatDaySeparator.","Prop messageIds is not a literal or binding."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -4064,7 +4214,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain ChatMessageGroup.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": ["Parent example does not contain ChatMessageGroup.","Prop messageIds is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -4263,7 +4413,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatSystemNotice.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": ["Parent example does not contain ChatSystemNotice.","Prop messageIds is not a literal or binding."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -4341,7 +4491,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop messageIds is not a literal or binding.","Parent example does not contain ChatThread.","Prop attachments is not a literal or binding."],
+      "readinessReasons": ["Prop messageIds is not a literal or binding.","Parent example does not contain ChatThread."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"onLoadOlder","reason":"Event handler; use component events/actions with an app binding."},
@@ -4400,7 +4550,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatUnreadDivider.","Prop messageIds is not a literal or binding.","Prop attachments is not a literal or binding."],
+      "readinessReasons": ["Parent example does not contain ChatUnreadDivider.","Prop messageIds is not a literal or binding."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {

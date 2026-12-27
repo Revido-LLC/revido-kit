@@ -138,6 +138,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'attachment-card': 'chat-and-assistants',
   'attachment-chip': 'chat-and-assistants',
   'attachment-preview': 'chat-and-assistants',
+  'audio-player': 'chat-and-assistants',
   'chat-message-actions': 'chat-and-assistants',
   'chat-reaction-picker': 'chat-and-assistants',
   'chat-reply-preview': 'chat-and-assistants',

@@ -822,7 +822,8 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
     .filter((name) => /^[A-Z]/.test(name) && name !== parent.component && !byName.has(name))
     .map((name) => {
       const info = types.get(name);
-      const sourceExamples = roots.flatMap((entry) => entry.examples).filter((example) => new RegExp(`<${name}(?:[\\s/>])`).test(example.code));
+      // The parent's own examples first: another component may use this part for something of its own.
+      const sourceExamples = [parent, ...roots].flatMap((entry) => entry.examples).filter((example) => new RegExp(`<${name}(?:[\\s/>])`).test(example.code));
       const namedPreview = childPreviews.get(parent.component)?.[name];
       const chosen = parent.examples.find(example => example.name === namedPreview) ?? sourceExamples[0];
       const description = info?.docs?.split(/\n\s*\n|(?<=\.)\s/)[0]?.trim() || `${name} is a part of ${parent.component}.`;

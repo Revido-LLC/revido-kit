@@ -7,7 +7,7 @@
 - Import: `import { FilePreview } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/file-preview
 
-In-app file previewer: PDFs, images fitted with click-to-zoom, native video/audio, and text. Fills its parent;
+In-app file previewer: PDFs, images fitted with click-to-zoom, audio in `AudioPlayer`, native video, and text. Fills its parent;
 put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).
 
 PDFs open in the browser's own viewer. For the full viewer (clean fit-to-width pages with zoom, the same in every

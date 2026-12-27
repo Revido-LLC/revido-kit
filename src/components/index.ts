@@ -6,6 +6,7 @@ export * from "./accordion";
 export * from "./alert-dialog";
 export * from "./announcement-badge";
 export * from "./app-frame";
+export * from "./audio-player";
 export * from "./auth-layout";
 export * from "./address-fields";
 export * from "./amount";

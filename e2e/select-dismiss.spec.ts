@@ -81,6 +81,7 @@ test("in a popover in a sheet, a press outside closes one layer at a time @webki
   await page.keyboard.press("Escape");
   await expect(list(page)).toBeHidden();
   await expect(page.getByTestId("Inner")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Unit/ })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("Inner")).toBeHidden();
   await expect(sheet).toBeVisible();
@@ -103,7 +104,7 @@ test.describe("touch", () => {
 
 // Opening again while the last one still fades out keeps the same list, so nothing gives it focus on its own.
 for (const [name, trigger, inside] of [["Select", /Currency/, "listbox"], ["Menu", "Actions", "menu"], ["Popover", "Details", "dialog"]] as const) {
-  test(`a ${name} opened again while it closes has focus and closes with Escape`, async ({ page }) => {
+  test(`a ${name} opened again while it closes has focus and closes with Escape @webkit`, async ({ page }) => {
     await page.addStyleTag({ content: "[data-exiting] { animation-duration: 1.5s !important; transition-duration: 1.5s !important; }" });
     const box = (await page.getByRole("button", { name: trigger }).boundingBox())!;
     const press = () => page.mouse.click(box.x + 20, box.y + box.height / 2);

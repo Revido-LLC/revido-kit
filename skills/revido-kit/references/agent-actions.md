@@ -29,13 +29,16 @@ performs no IO and registers no handler.
 ## Register the mounted target with `useAgentTarget`
 
 ```tsx
-useAgentTarget("Tabs", instanceId, {
+useAgentTarget(tabsActions, instanceId, {
   target: { view: "record-tabs" },
   version,
-  actions: { "tabs.select": (args, context) => setTab(args.id) },
+  actions: { "tabs.select": ({ id }) => setTab(id) },
 });
 ```
 
+- Pass the declaration to have TypeScript check the action names and arguments.
+  A component name (`useAgentTarget("Tabs", …)`) works too, with unchecked names
+  and `args: unknown`.
 - `target` identifies the record field or view instance; `version` lets the
   runtime reject stale commands.
 - Handlers return `{ status: "applied" }` or `{ status: "rejected", reason }`;
@@ -44,6 +47,9 @@ useAgentTarget("Tabs", instanceId, {
   authorization and persistence through `onCommand` / `onResult`; `policy`
   decides apply, propose, require approval or deny. Destructive actions always
   require approval.
+- `AgentBridge` knows every Kit action by itself. Pass `manifest` (see
+  `extendManifest` in `@revido/kit/manifest`) only for actions of your own;
+  that import adds the complete manifest to the bundle.
 - `useAgentBridge()` returns the nearest bridge (`run(command)`), if any.
 
 ## Validate commands

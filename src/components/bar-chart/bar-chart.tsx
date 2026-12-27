@@ -2,8 +2,8 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, Ref } from "react";
-import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
+import { ChartFrame, HorizontalPlot, useChartFormat, VerticalPlot } from "../../lib/chart-frame";
 import { chartAxis, drawnValue } from "../../lib/chart-scale";
 import { cn } from "../../lib/cn";
 import { Tooltip } from "../tooltip/tooltip";
@@ -38,8 +38,7 @@ export function BarChart({
   ...props
 }: BarChartProps) {
   const t = useKitMessages();
-  const { locale } = useLocale();
-  const format = valueFormat ?? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format;
+  const format = useChartFormat(valueFormat);
   const name = ariaLabel ?? title ?? t("Bar chart");
   const { axisMaximum, ticks, maximum } = chartAxis(data.map(({ value }) => drawnValue(value)));
   const maximumIndex = data.findIndex(({ value }) => value === maximum);
@@ -106,52 +105,28 @@ export function BarChart({
   }
 
   return (
-    <div ref={ref} data-slot="bar-chart" data-orientation={orientation} className={cn("min-w-0", className)} {...props}>
-      {/* Keep the summary separate: role=img would hide focusable descendants. */}
-      <div role="img" aria-label={`${name}. ${data.map(({ label, value }) => `${label}: ${format(value)}`).join("; ")}`} className="sr-only" />
-      {maximum === 0 ? (
-        <p data-slot="bar-chart-empty" className="m-0 py-8 text-center text-body text-foreground-tertiary">{t("No data to display")}</p>
-      ) : vertical ? (
-        <div className="flex gap-2 pt-5">
-          <div aria-hidden data-slot="bar-chart-axis" className={
-            // direction-exception: chart x axis uses physical coordinates
-            "relative h-(--size-step-40) w-(--size-step-12) shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
-          }>
-            {[...ticks].reverse().map((tick, index) => <span key={index} className={
-              // direction-exception: chart x axis uses physical coordinates
-
-              // position-exception: chart marks and gridlines overlay the numeric plot
-              "absolute right-0 -translate-y-1/2"
-            } style={{ top: `${index * 25}%` }}>{format(tick)}</span>)}
-          </div>
-          <div data-slot="bar-chart-scroll" className="min-w-0 flex-1 overflow-x-auto pb-1">
-            <div className="relative min-w-max">
-              <div aria-hidden className={
-                // position-exception: chart marks and gridlines overlay the numeric plot
-                "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40)"
-              }>
-                {ticks.slice(1).map((_, index) => (
-                  <div key={index} data-slot="bar-chart-gridline" className={
-                    // position-exception: chart marks and gridlines overlay the numeric plot
-                    "absolute inset-x-0 border-t border-border-subtle"
-                  } style={{ top: `${index * 25}%` }} />
-                ))}
-                <div data-slot="bar-chart-baseline" className={
-                  // position-exception: chart marks and gridlines overlay the numeric plot
-                  "absolute inset-x-0 bottom-0 border-t border-border-subtle"
-                } />
+    <ChartFrame
+      ref={ref}
+      slot="bar-chart"
+      orientation={orientation}
+      name={name}
+      summary={data.map(({ label, value }) => `${label}: ${format(value)}`).join("; ")}
+      isEmpty={maximum === 0}
+      table={{ head: [t("Label"), t("Value")], rows: data.map(({ label, value }) => ({ label, cells: [format(value)] })) }}
+      className={className}
+      {...props}
+    >
+      {vertical ? (
+        <VerticalPlot slot="bar-chart" ticks={ticks} format={format}>
+          <div className="relative flex gap-0.5">
+            {data.map((item, index) => (
+              <div key={`${item.label}-${index}`} className="flex min-w-(--size-step-8) flex-1 flex-col gap-2">
+                <div className="h-(--size-step-40)">{bar(item, index)}</div>
+                <div aria-hidden className="max-w-(--size-step-24) truncate text-center text-2xs text-foreground-tertiary" title={item.label}>{item.label}</div>
               </div>
-              <div className="relative flex gap-0.5">
-                {data.map((item, index) => (
-                  <div key={`${item.label}-${index}`} className="flex min-w-(--size-step-8) flex-1 flex-col gap-2">
-                    <div className="h-(--size-step-40)">{bar(item, index)}</div>
-                    <div aria-hidden className="max-w-(--size-step-24) truncate text-center text-2xs text-foreground-tertiary" title={item.label}>{item.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
+        </VerticalPlot>
       ) : (
         <div className="flex gap-3">
           <div aria-hidden className="flex w-(--size-step-28) shrink-0 flex-col gap-0.5">
@@ -161,43 +136,14 @@ export function BarChart({
             // direction-exception: chart x axis uses physical coordinates
             "flex min-w-0 flex-1 flex-col gap-2 pr-10"
           }>
-            <div className="relative">
-              <div aria-hidden className={
-                // position-exception: chart marks and gridlines overlay the numeric plot
-                "pointer-events-none absolute inset-0"
-              }>
-                {ticks.slice(1).map((_, index) => <div key={index} data-slot="bar-chart-gridline" className={
-                  // direction-exception: chart x axis uses physical coordinates
-
-                  // position-exception: chart marks and gridlines overlay the numeric plot
-                  "absolute inset-y-0 border-l border-border-subtle"
-                } style={{
-                    // direction-exception: chart gridlines use a physical x axis
-                    left: `${(index + 1) * 25}%` }} />)}
-                <div data-slot="bar-chart-baseline" className={
-                  // direction-exception: chart x axis uses physical coordinates
-
-                  // position-exception: chart marks and gridlines overlay the numeric plot
-                  "absolute inset-y-0 left-0 border-l border-border-subtle"
-                } />
-              </div>
+            <HorizontalPlot slot="bar-chart" ticks={ticks} format={format} gridInset="inset-0">
               <div className="relative flex flex-col gap-0.5">
                 {data.map((item, index) => <div key={`${item.label}-${index}`}>{bar(item, index)}</div>)}
               </div>
-            </div>
-            <div aria-hidden className="flex justify-between text-2xs tabular-nums text-foreground-tertiary">
-              {ticks.map((tick, index) => <span key={index} className={index % 2 ? "max-sm:hidden" : undefined}>{format(tick)}</span>)}
-            </div>
+            </HorizontalPlot>
           </div>
         </div>
       )}
-      {/* A table ignores the 1px width of sr-only and widens the page, so a wrapper hides it. */}
-      <div className="sr-only">
-        <table aria-label={t("{name} data", { name })}>
-          <thead><tr><th scope="col">{t("Label")}</th><th scope="col">{t("Value")}</th></tr></thead>
-          <tbody>{data.map(({ label, value }, index) => <tr key={`${label}-${index}`}><th scope="row">{label}</th><td>{format(value)}</td></tr>)}</tbody>
-        </table>
-      </div>
-    </div>
+    </ChartFrame>
   );
 }

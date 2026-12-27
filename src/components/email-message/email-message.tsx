@@ -5,6 +5,7 @@ import { useContext, useId, useRef, useState, type HTMLAttributes, type MouseEve
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
 import { linkedText } from "../link/linked-text";
+import { cachedListFormat } from "../../lib/intl-formatters";
 import { ScrollRegion } from "../../lib/scroll-region";
 import { useKitMessages } from "../../providers/kit-messages";
 import { AttachmentList } from "../attachment/attachment-list";
@@ -144,7 +145,7 @@ export function EmailMessage({
   /** "me", "me, Lisa", "me and 4 more": the reader first, two names at most. */
   const summary = (people: readonly EmailContact[]) => {
     const names = [...people].sort((a, b) => Number(b.isMe ?? false) - Number(a.isMe ?? false)).map((person) => person.isMe ? t("me") : recipientName(person));
-    return names.length > 2 ? t("{name} and {count} more", { name: names[0]!, count: names.length - 1 }) : new Intl.ListFormat(locale, { type: "unit", style: "short" }).format(names);
+    return names.length > 2 ? t("{name} and {count} more", { name: names[0]!, count: names.length - 1 }) : cachedListFormat(locale, { type: "unit", style: "short" }).format(names);
   };
   const direct = to.length > 0 ? t("to {recipients}", { recipients: summary(to) }) : undefined;
   const copies = [cc.length > 0 ? t("cc {recipients}", { recipients: summary(cc) }) : undefined, bcc.length > 0 ? t("bcc {recipients}", { recipients: summary(bcc) }) : undefined].filter(Boolean).join(", ");

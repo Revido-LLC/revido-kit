@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Info, Plus } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { observeResize } from "../../lib/use-resize-observer";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
 import { usePageGutter } from "../../lib/page-gutter";
@@ -36,16 +37,16 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
     if (!board) return;
     const measure = () => setScrollable(board.scrollWidth > board.clientWidth + 1);
     measure();
-    const resize = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    resize?.observe(board);
-    for (const child of board.children) resize?.observe(child);
+    const observe = () => observeResize([board, ...board.children], measure);
+    let stopObserving = observe();
     const mutation = new MutationObserver(() => {
-      for (const child of board.children) resize?.observe(child);
+      stopObserving();
+      stopObserving = observe();
       measure();
     });
     mutation.observe(board, { childList: true });
     window.addEventListener("resize", measure);
-    return () => { resize?.disconnect(); mutation.disconnect(); window.removeEventListener("resize", measure); };
+    return () => { stopObserving(); mutation.disconnect(); window.removeEventListener("resize", measure); };
   }, []);
 
   const board = (

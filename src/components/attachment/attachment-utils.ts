@@ -1,11 +1,12 @@
 import { File, FileSpreadsheet, FileText, FileType, Image, type LucideIcon } from "lucide-react";
+import { cachedNumberFormat } from "../../lib/intl-formatters";
 
 /** Human-readable base-1024 size using the requested locale's digits. */
 export function formatFileSize(bytes: number, locale?: string): string {
   const safe = Number.isFinite(bytes) ? Math.max(0, bytes) : 0;
-  if (safe < 1024) return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(safe)} B`;
-  if (safe < 1024 * 1024) return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(safe / 1024)} KB`;
-  return `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(safe / (1024 * 1024))} MB`;
+  if (safe < 1024) return `${cachedNumberFormat(locale, { maximumFractionDigits: 0 }).format(safe)} B`;
+  if (safe < 1024 * 1024) return `${cachedNumberFormat(locale, { maximumFractionDigits: 0 }).format(safe / 1024)} KB`;
+  return `${cachedNumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(safe / (1024 * 1024))} MB`;
 }
 
 /** An image by MIME type or filename extension. */

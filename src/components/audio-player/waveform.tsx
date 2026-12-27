@@ -2,7 +2,7 @@
 
 import { memo, useMemo, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
-import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { useResizeObserver } from "../../lib/use-resize-observer";
 
 /** One bar and the space after it. */
 const BAR_STEP = 4;
@@ -35,16 +35,9 @@ export function barHeights(peaks: readonly number[] | undefined, count: number):
 export const Waveform = memo(function Waveform({ peaks }: { peaks?: readonly number[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(SERVER_BARS);
-  useIsomorphicLayoutEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const measure = () => { if (element.clientWidth > 0) setCount(Math.max(1, Math.floor(element.clientWidth / BAR_STEP))); };
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+  useResizeObserver(ref, (element) => {
+    if (element.clientWidth > 0) setCount(Math.max(1, Math.floor(element.clientWidth / BAR_STEP)));
+  }, [], { measuresFirst: true });
 
   const { path, isMeasured } = useMemo(() => {
     const heights = barHeights(peaks, count);

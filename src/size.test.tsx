@@ -120,7 +120,7 @@ describe("Kit component sizing", () => {
     const files = [...["components", "lib", "map", "agent", "compose"].flatMap((dir) => filesUnder(resolve(root, "src", dir))), ...filesUnder(resolve(root, "src/editor")).filter((path) => path.endsWith(".examples.tsx"))];
     const rootErrors = files.flatMap((path) => violations(relative(root, path), readFileSync(path, "utf8")));
     expect(rootErrors, rootErrors.join("\n")).toEqual([]);
-    const rawErrors = ["components", "editor", "map", "agent", "compose"].flatMap((dir) => filesUnder(resolve(root, "src", dir))).flatMap((path) => rawInternalSizes(relative(root, path), readFileSync(path, "utf8")));
+    const rawErrors = ["components", "editor", "lib", "map", "agent", "compose"].flatMap((dir) => filesUnder(resolve(root, "src", dir))).flatMap((path) => rawInternalSizes(relative(root, path), readFileSync(path, "utf8")));
     expect(rawErrors, rawErrors.join("\n")).toEqual([]);
     const scale = defineTokens(revidoTheme);
     expect(scale.find((token) => token.name === "size-step-4")?.light).toBe("1rem");

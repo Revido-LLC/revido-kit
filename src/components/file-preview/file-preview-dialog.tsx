@@ -1,6 +1,7 @@
 "use client";
 
 import type { KitMessageKey } from "../../lib/messages";
+import { cachedNumberFormat } from "../../lib/intl-formatters";
 import { Download, FileText } from "lucide-react";
 import { type ReactNode } from "react";
 import { useLocale } from "react-aria";
@@ -35,7 +36,7 @@ function formatFileSize(bytes: number | null | undefined, locale: string): strin
     value /= 1024;
     unit += 1;
   }
-  const formatter = new Intl.NumberFormat(locale, {
+  const formatter = cachedNumberFormat(locale, {
     maximumFractionDigits: unit === 0 ? 0 : 1,
     minimumFractionDigits: unit === 0 ? 0 : 1,
   });

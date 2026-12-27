@@ -4,12 +4,10 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
   useCallback,
-  useContext,
   useEffect,
   useId,
   useRef,
   useState,
-  type ContextType,
   type CSSProperties,
   type ReactNode,
 } from "react";
@@ -20,8 +18,10 @@ import { surfaceTier } from "../../lib/surface-styles";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { springs } from "../../motion";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { useOverlayState } from "../../lib/overlay-state";
 import { currentOpeners, focusOpener, openersOf, rememberOpeners } from "../../lib/openers";
 import { getTabbables } from "../../lib/tabbable";
+import { observeResize } from "../../lib/use-resize-observer";
 import { inertCoveredControls, inertEverythingElse, isOverlayAbovePeek, reachablePageControls, releaseInert } from "./peek-containment";
 import {
   DialogBody,
@@ -46,8 +46,6 @@ const WIDTHS = {
 
 /** The drawer inset (the app shell inset when one is set), so Peek floats like a Sheet; `--peek-inset` overrides it. */
 const PEEK_INSET = "var(--peek-inset, var(--drawer-inset))";
-
-type OverlayState = NonNullable<ContextType<typeof OverlayTriggerStateContext>>;
 
 export interface PeekProps {
   /** The panel's content. */
@@ -91,31 +89,6 @@ function writeCookieWidth(name: string | undefined, width: number) {
   document.cookie = `${name}=${encodeURIComponent(String(Math.round(width)))}; path=/; max-age=${maxAge}; samesite=lax`;
 }
 
-function usePeekState({
-  isOpen,
-  defaultOpen,
-  onOpenChange,
-}: Pick<PeekProps, "isOpen" | "defaultOpen" | "onOpenChange">): OverlayState {
-  const context = useContext(OverlayTriggerStateContext);
-  const [uncontrolled, setUncontrolled] = useState(defaultOpen ?? false);
-  const useLocal = isOpen !== undefined || defaultOpen !== undefined || !context;
-  if (!useLocal) return context;
-  const open = isOpen ?? uncontrolled;
-  const setOpen = (next: boolean) => {
-    if (isOpen === undefined) setUncontrolled(next);
-    onOpenChange?.(next);
-  };
-  return {
-    isOpen: open,
-    setOpen,
-    open: () => setOpen(true),
-    close: () => setOpen(false),
-    toggle: () => setOpen(!open),
-    point: null,
-    setPoint: () => {},
-  };
-}
-
 /** Elements that handle Enter themselves; Peek only expands when Enter lands elsewhere. */
 const PEEK_INTERACTIVE_TARGETS =
   'a,button,input,textarea,select,[contenteditable="true"],[role="button"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="combobox"],[role="textbox"],[role="row"],[role="option"],[role="menuitem"],[role="tab"]';
@@ -152,7 +125,7 @@ export function Peek({
   className,
 }: PeekProps) {
   const t = useKitMessages();
-  const state = usePeekState({ isOpen, defaultOpen, onOpenChange });
+  const state = useOverlayState({ isOpen, defaultOpen, onOpenChange });
   const reduceMotion = useReducedMotion();
   const { describedBy, value } = useDescriptionWiring();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -226,11 +199,10 @@ export function Peek({
       setFullWidth(panel.offsetWidth >= window.innerWidth - 2 * inset - FULL_WIDTH_TOLERANCE_PX);
     };
     measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(panel);
+    const stopObserving = observeResize([panel], measure);
     window.addEventListener("resize", measure);
     return () => {
-      observer.disconnect();
+      stopObserving();
       window.removeEventListener("resize", measure);
       setFullWidth(false);
     };

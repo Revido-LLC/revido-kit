@@ -5,6 +5,7 @@ import { isKeyboardModality } from "./interaction-modality";
 import { cn } from "./cn";
 import { segmentStyles } from "./segment-styles";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect";
+import { observeResize } from "./use-resize-observer";
 
 /**
  * The sliding selected pill shared by `Tabs` and `SegmentedControl`. The two
@@ -46,12 +47,10 @@ export function useSegmentIndicator(
   useIsomorphicLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => measure());
+    let stopObserving = () => {};
     const observeSegments = () => {
-      if (!resizeObserver) return;
-      resizeObserver.disconnect();
-      resizeObserver.observe(track);
-      for (const segment of track.querySelectorAll(segmentSelector)) resizeObserver.observe(segment);
+      stopObserving();
+      stopObserving = observeResize([track, ...track.querySelectorAll(segmentSelector)], measure);
     };
     function measure() {
       const selected = track!.querySelector<HTMLElement>(`${segmentSelector}[data-selected="true"]`);
@@ -74,7 +73,7 @@ export function useSegmentIndicator(
     }
     measure();
     observeSegments();
-    if (typeof MutationObserver === "undefined") return () => resizeObserver?.disconnect();
+    if (typeof MutationObserver === "undefined") return () => stopObserving();
     const mutationObserver = new MutationObserver((records) => {
       if (records.some((record) => record.type === "childList")) observeSegments();
       measure();
@@ -82,7 +81,7 @@ export function useSegmentIndicator(
     mutationObserver.observe(track, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-selected"] });
     return () => {
       mutationObserver.disconnect();
-      resizeObserver?.disconnect();
+      stopObserving();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trackRef, segmentSelector, ...deps]);

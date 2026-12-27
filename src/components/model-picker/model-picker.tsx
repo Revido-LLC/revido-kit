@@ -7,6 +7,7 @@ import { Header, ListBox, ListBoxItem, ListBoxSection } from "react-aria-compone
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
 import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { cachedNumberFormat } from "../../lib/intl-formatters";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "../popover/popover";
@@ -93,7 +94,7 @@ export function ModelPicker({ models, value, onChange, defaultModel, loading = f
   const selected = models.find((model) => model.id === value);
   const shown = models.filter((model) => `${model.label} ${model.vendor} ${model.description ?? ""}`.toLocaleLowerCase(locale).includes(query.trim().toLocaleLowerCase(locale)));
   const vendors = [...new Set(shown.map((model) => model.vendor))];
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const number = cachedNumberFormat(locale, { maximumFractionDigits: 2 });
   const context = (length: number) => number.format(length >= 1_000_000 ? length / 1_000_000 : length / 1_000) + (length >= 1_000_000 ? "M" : "k");
   return <div ref={ref} data-slot="model-picker" className={cn("inline-flex min-w-0", className)} {...props}>
     <PopoverTrigger isOpen={open} onOpenChange={(next) => { setOpen(next); if (!next) setQuery(""); }}>

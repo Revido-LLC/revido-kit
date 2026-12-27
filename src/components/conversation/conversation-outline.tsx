@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ButtonHTMLAttributes, type HTMLAttrib
 import { useButton } from "react-aria";
 import { ListOrdered } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { observeResize } from "../../lib/use-resize-observer";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Menu, MenuItem, SubmenuTrigger } from "../menu/menu";
@@ -143,13 +144,10 @@ export function ConversationOutline({
     const schedule = () => { if (!frame) frame = requestAnimationFrame(compute); };
     compute();
     container.addEventListener("scroll", schedule, { passive: true });
-    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
-    resize?.observe(container);
-    const content = container.firstElementChild;
-    if (content) resize?.observe(content);
+    const stopObserving = observeResize([container, container.firstElementChild], schedule);
     return () => {
       container.removeEventListener("scroll", schedule);
-      resize?.disconnect();
+      stopObserving();
       if (frame) cancelAnimationFrame(frame);
     };
   }, [scrollContainer, targetKey]);

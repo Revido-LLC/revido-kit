@@ -5,6 +5,7 @@ import { useContext, useLayoutEffect, useRef, useState, type ComponentProps, typ
 import { mergeProps, useHover, useObjectRef } from "react-aria";
 import { cn } from "../../lib/cn";
 import { linkedText } from "../link/linked-text";
+import { observeResize } from "../../lib/use-resize-observer";
 import { useKitMessages } from "../../providers/kit-messages";
 import { AudioPlayer, type AudioPlayerProps } from "../audio-player/audio-player";
 import { Avatar } from "../avatar/avatar";
@@ -37,10 +38,9 @@ function ReactionSpace({ isOut, children }: { isOut: boolean; children: ReactNod
       if (height > 0) setReserve(Math.max(0, height - 8));
     };
     measure();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
-    observer?.observe(row);
+    const stopObserving = observeResize([row], measure);
     window.addEventListener("resize", measure);
-    return () => { observer?.disconnect(); window.removeEventListener("resize", measure); };
+    return () => { stopObserving(); window.removeEventListener("resize", measure); };
   }, []);
   return <div data-slot="chat-reaction-space" className="relative w-full" style={{ paddingBottom: reserve }}>
     <div ref={rowRef} data-slot="chat-reactions" className={

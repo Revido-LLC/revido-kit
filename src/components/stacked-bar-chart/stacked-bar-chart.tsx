@@ -2,9 +2,8 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, Ref } from "react";
-import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
-import { cn } from "../../lib/cn";
+import { ChartColumnLabel, ChartFrame, ChartLegend, ChartRowLabel, HorizontalPlot, seriesSummary, useChartFormat, useSeriesTable, VerticalPlot } from "../../lib/chart-frame";
 import {
   CHART_TONE_CLASS,
   chartAxis,
@@ -13,6 +12,7 @@ import {
   reportedValue,
   type ChartTone,
 } from "../../lib/chart-scale";
+import { cn } from "../../lib/cn";
 import { Tooltip } from "../tooltip/tooltip";
 
 export type StackedBarChartTone = ChartTone;
@@ -73,23 +73,13 @@ export function StackedBarChart({
   ...props
 }: StackedBarChartProps) {
   const t = useKitMessages();
-  const { locale } = useLocale();
-  const format =
-    valueFormat ?? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format;
+  const format = useChartFormat(valueFormat);
   const name = ariaLabel ?? title ?? t("Stacked bar chart");
   const vertical = orientation === "vertical";
   const totalOf = (category: StackedBarChartCategory) =>
     series.reduce((sum, item) => sum + drawnValue(category.values[item.id]), 0);
   const { maximum, axisMaximum, ticks } = chartAxis(data.map(totalOf));
-
-  const summary = data
-    .map((category) => {
-      const parts = series
-        .map((item) => `${item.label} ${format(reportedValue(category.values[item.id]))}`)
-        .join(", ");
-      return `${category.label}: ${parts}, total ${format(totalOf(category))}`;
-    })
-    .join("; ");
+  const table = useSeriesTable(data, series, format, totalOf);
 
   function segments(category: StackedBarChartCategory) {
     const dimmed = highlight !== undefined && highlight !== category.label;
@@ -189,30 +179,11 @@ export function StackedBarChart({
                 </div>
               </div>
             </div>
-            <div
-              aria-hidden
-              data-slot="stacked-bar-chart-category-label"
-              className={cn(
-                "w-full truncate text-center text-2xs",
-                categoryHighlighted ? "font-medium text-foreground" : "text-foreground-tertiary",
-              )}
-              title={category.label}
-            >
-              {category.label}
-            </div>
+            <ChartColumnLabel slot="stacked-bar-chart" label={category.label} isHighlighted={categoryHighlighted} />
           </>
         ) : (
           <div className="flex items-center gap-2">
-            <div
-              aria-hidden
-              title={category.label}
-              className={cn(
-                "flex h-control w-(--size-step-28) shrink-0 items-center text-xs",
-                categoryHighlighted ? "font-medium text-foreground" : "text-foreground-tertiary",
-              )}
-            >
-              <span className="truncate">{category.label}</span>
-            </div>
+            <ChartRowLabel label={category.label} isHighlighted={categoryHighlighted} />
             {/* The total follows the last segment; pr-14 keeps room for it when a bar spans the axis. */}
             <div className={
               // direction-exception: chart x axis uses physical coordinates
@@ -228,169 +199,45 @@ export function StackedBarChart({
   }
 
   return (
-    <div
+    <ChartFrame
       ref={ref}
-      data-slot="stacked-bar-chart"
-      data-orientation={orientation}
-      className={cn("flex min-w-0 flex-col gap-3", className)}
+      slot="stacked-bar-chart"
+      orientation={orientation}
+      name={name}
+      summary={seriesSummary(data, series, format, totalOf)}
+      legend={<ChartLegend series={series} />}
+      isEmpty={maximum === 0}
+      table={table}
+      className={className}
       {...props}
     >
-      <div role="img" aria-label={`${name}. ${summary}`} className="sr-only" />
-      <div className="flex flex-wrap gap-4 text-body text-foreground-secondary">
-        {series.map((item, index) => (
-          <span key={item.id} className="inline-flex items-center gap-1.5">
-            <span
-              aria-hidden
-              className={cn("size-(--size-step-2) rounded-sm", CHART_TONE_CLASS[chartToneFor(item.tone, index)].solid)}
-            />
-            {item.label}
-          </span>
-        ))}
-      </div>
-      {maximum === 0 ? (
-        <p
-          data-slot="stacked-bar-chart-empty"
-          className="m-0 py-8 text-center text-body text-foreground-tertiary"
-        >
-          {t("No data to display")}
-        </p>
-      ) : vertical ? (
-        <div className="flex gap-2 pt-5">
-          <div
-            aria-hidden
-            data-slot="stacked-bar-chart-axis"
-            className={
-              // direction-exception: chart x axis uses physical coordinates
-              "relative h-(--size-step-40) w-(--size-step-12) shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
-            }
-          >
-            {[...ticks].reverse().map((tick, index) => (
-              <span
-                key={index}
-                className={
-                  // direction-exception: chart x axis uses physical coordinates
-
-                  // position-exception: chart marks and gridlines overlay the numeric plot
-                  "absolute right-0 -translate-y-1/2"
-                }
-                style={{ top: `${index * 25}%` }}
-              >
-                {format(tick)}
-              </span>
-            ))}
+      {vertical ? (
+        <VerticalPlot slot="stacked-bar-chart" ticks={ticks} format={format}>
+          <div className="relative flex gap-2">
+            {data.map((category, index) => categoryGroup(category, index))}
           </div>
-          <div
-            data-slot="stacked-bar-chart-scroll"
-            className="min-w-0 flex-1 overflow-x-auto pb-1"
-          >
-            <div className="relative min-w-max">
-              <div aria-hidden className={
-                // position-exception: chart marks and gridlines overlay the numeric plot
-                "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40)"
-              }>
-                {ticks.slice(1).map((_, index) => (
-                  <div
-                    key={index}
-                    data-slot="stacked-bar-chart-gridline"
-                    className={
-                      // position-exception: chart marks and gridlines overlay the numeric plot
-                      "absolute inset-x-0 border-t border-border-subtle"
-                    }
-                    style={{ top: `${index * 25}%` }}
-                  />
-                ))}
-                <div
-                  data-slot="stacked-bar-chart-baseline"
-                  className={
-                    // position-exception: chart marks and gridlines overlay the numeric plot
-                    "absolute inset-x-0 bottom-0 border-t border-border-subtle"
-                  }
-                />
-              </div>
-              <div className="relative flex gap-2">
-                {data.map((category, index) => categoryGroup(category, index))}
-              </div>
-            </div>
-          </div>
-        </div>
+        </VerticalPlot>
       ) : (
         <div>
-          <div className="relative">
-            <div aria-hidden className={
+          <HorizontalPlot
+            slot="stacked-bar-chart"
+            ticks={ticks}
+            format={format}
+            gridInset={
               // direction-exception: chart x axis uses physical coordinates
-
-              // position-exception: chart marks and gridlines overlay the numeric plot
-              "pointer-events-none absolute inset-y-0 left-30 right-14"
-            }>
-              {ticks.slice(1).map((_, index) => (
-                <div
-                  key={index}
-                  data-slot="stacked-bar-chart-gridline"
-                  className={
-                    // direction-exception: chart x axis uses physical coordinates
-
-                    // position-exception: chart marks and gridlines overlay the numeric plot
-                    "absolute inset-y-0 border-l border-border-subtle"
-                  }
-                  style={{
-                    // direction-exception: chart gridlines use a physical x axis
-                    left: `${(index + 1) * 25}%` }}
-                />
-              ))}
-              <div
-                data-slot="stacked-bar-chart-baseline"
-                className={
-                  // direction-exception: chart x axis uses physical coordinates
-
-                  // position-exception: chart marks and gridlines overlay the numeric plot
-                  "absolute inset-y-0 left-0 border-l border-border-subtle"
-                }
-              />
-            </div>
+              "inset-y-0 left-30 right-14"
+            }
+            axisInset={
+              // direction-exception: chart x axis uses physical coordinates
+              "pl-30 pr-14 pt-2"
+            }
+          >
             <div className="relative flex flex-col gap-0.5">
               {data.map((category, index) => categoryGroup(category, index))}
             </div>
-          </div>
-          <div
-            aria-hidden
-            className={
-              // direction-exception: chart x axis uses physical coordinates
-              "flex justify-between pl-30 pr-14 pt-2 text-2xs tabular-nums text-foreground-tertiary"
-            }
-          >
-            {ticks.map((tick, index) => (
-              <span key={index} className={index % 2 ? "max-sm:hidden" : undefined}>{format(tick)}</span>
-            ))}
-          </div>
+          </HorizontalPlot>
         </div>
       )}
-      {/* A table ignores the 1px width of sr-only and widens the page, so a wrapper hides it. */}
-      <div className="sr-only">
-        <table aria-label={t("{name} data", { name })}>
-          <thead>
-            <tr>
-              <th scope="col">{t("Category")}</th>
-              {series.map((item) => (
-                <th key={item.id} scope="col">
-                  {item.label}
-                </th>
-              ))}
-              <th scope="col">{t("Total")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((category, index) => (
-              <tr key={`${category.label}-${index}`}>
-                <th scope="row">{category.label}</th>
-                {series.map((item) => (
-                  <td key={item.id}>{format(reportedValue(category.values[item.id]))}</td>
-                ))}
-                <td>{format(totalOf(category))}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    </ChartFrame>
   );
 }

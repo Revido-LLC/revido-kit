@@ -90,7 +90,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | attachment/attachment-preview | `Close`; `Could not preview this file`; `Download`; `Loading preview`; `Next file`; `Open in new tab`; `Preview unavailable`; `Previous file`; `Retry`; `Sheet {index}`; `Sheets`; `Showing the first part of this file.`; `{current} of {total}` |
 | audio-player/audio-player | `Audio`; `Audio unavailable`; `Can't be played`; `Download`; `Download {name}`; `Pause`; `Play`; `Playback position`; `Speed {speed}×`; `Try again`; `{current} of {total}` |
 | avatar/avatar | `{count} more` |
-| bar-chart/bar-chart | `Bar chart`; `Label`; `No data to display`; `Value`; `{name} data` |
+| bar-chart/bar-chart | `Bar chart`; `Label`; `Value` |
 | breadcrumbs/breadcrumbs | `Breadcrumbs`; `Show hidden breadcrumbs` |
 | bulk-action-bar/bulk-action-bar | `Bulk actions`; `Clear`; `Clear selection`; `More actions`; `{count} selected` |
 | button/button | `(opens in a new tab)`; `Enter` |
@@ -108,7 +108,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | chip/chip | `Backspace`; `Invalid`; `Remove`; `Remove {name}` |
 | citation-marker/citation-marker | `Source {number}: {title}` |
 | color-picker/color-picker | `Hex`; `Hue`; `Preset colors`; `Saturation and brightness`; `Use {color}` |
-| combo-chart/combo-chart | `Category`; `Combo chart`; `No data to display`; `{name} data` |
+| combo-chart/combo-chart | `Combo chart` |
 | combobox/combobox | `Enter`; `Loading`; `Loading…`; `No results` |
 | command/command | `Command palette`; `Loading…` |
 | context-meter/context-meter | `Context used`; `Estimating…` |
@@ -133,7 +133,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | file-preview/file-preview-dialog | `Download`; `Download the file to open it on your device.`; `Loading preview…`; `Preview isn't available for {type} files`; `Preview unavailable` |
 | file-preview/file-preview | `1 page`; `Archive`; `File`; `Fit to view`; `Fit to width`; `Loading preview…`; `Open in new tab`; `PDF`; `Page {page} of {total}`; `Presentation`; `Showing {shown} of {total} pages. Download the file to see the rest.`; `Spreadsheet`; `Zoom in`; `Zoom out`; `{count} pages` |
 | filter-bar/filter-bar | `Active filters`; `Add filter`; `All filters`; `Backspace`; `Clear`; `Clear all filters`; `Clear filters`; `Filter`; `Filters`; `Filter…`; `Loading options…`; `Next`; `Next results`; `No matching filters.`; `No matching options.`; `Previous`; `Previous results`; `Remove {label} filter`; `Search {label}…`; `is`; `is any of`; `is none of`; `is not`; `{count} selected`; `{count} selected in {label}`; `{label} operator`; `{label} values`; `{label} {operator} {values}`; `{label} · any of`; `{label}, {count} active` |
-| grouped-bar-chart/grouped-bar-chart | `Category`; `Grouped bar chart`; `No data to display`; `{name} data` |
+| grouped-bar-chart/grouped-bar-chart | `Grouped bar chart` |
 | hover-card/hover-card | `Preview` |
 | image-viewer/image-viewer | `Close`; `Image`; `Next`; `Previous` |
 | inline-add-row/inline-add-row | `Could not create the item. Try again.`; `Enter`; `Open full form` |
@@ -185,7 +185,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | sort-menu/sort-menu | `Ascending`; `Descending`; `Direction`; `Order by`; `Reset to default`; `Sort`; `Sort by`; `{label}: default order`; `{label}: {field}, {direction}` |
 | spinner/spinner | `Loading` |
 | split-button/split-button | `Done`; `More options`; `Unable to complete the action. Try again.`; `{label} actions` |
-| stacked-bar-chart/stacked-bar-chart | `Category`; `No data to display`; `Stacked bar chart`; `Total`; `{name} data` |
+| stacked-bar-chart/stacked-bar-chart | `Stacked bar chart` |
 | step-dots/step-dots | `Step {current} of {total}`; `Steps` |
 | steps/steps | `Completed`; `Not started`; `Progress`; `Step {current} of {total}` |
 | tabs/tabs | `Enter`; `More`; `More sections` |
@@ -225,6 +225,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | map/map-pin-picker | `Couldn't find your location. Tap the map instead.`; `Tap the map or use the arrow keys to move the point.`; `Tap the map to set the point.`; `Use my location`; `Use the center of the map` |
 | map/map-split | `List or map` |
 | map/map-view | `Check your connection and try again.`; `Couldn't load the map`; `Fit to view`; `Loading the map…`; `No connection`; `Retry`; `The map comes back by itself when you're online.`; `The map isn't available`; `The map isn't set up yet`; `You can keep working without it.`; `Zoom in`; `Zoom out` |
+| lib/chart-frame | `Category`; `No data to display`; `Total`; `{name} data` |
 | lib/date-names | `Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec`; `January, February, March, April, May, June, July, August, September, October, November, December`; `Mon, Tue, Wed, Thu, Fri, Sat, Sun`; `Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday`; `{month} {year}`; `{month}/{day}/{year}`; `{weekday}, {month} {day}`; `{weekday}, {month} {day}, {year}` |
 | lib/load-failure | `Retry` |
 | lib/use-remote-options | `Could not load options` |

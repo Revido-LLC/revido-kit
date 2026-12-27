@@ -3,8 +3,7 @@
 import { useKitMessages } from "../../providers/kit-messages";
 
 import { ChevronDown } from "lucide-react";
-import { useContext, useEffect, useId, useRef, type ComponentProps, type ReactNode, type Ref } from "react";
-import { useInteractOutside } from "react-aria";
+import { useContext, useId, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
   Collection,
@@ -13,21 +12,20 @@ import {
   ListBoxItem,
   ListBoxSection,
   Popover,
-  PopoverContext,
   Select as AriaSelect,
-  SelectValue,
   SelectStateContext,
+  SelectValue,
   type Key,
   type ListBoxItemProps,
   type SelectProps as AriaSelectProps,
-  useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
-import { surfaceTier } from "../../lib/surface-styles";
+import { listBoxClassName, listBoxPopoverClassName } from "../../lib/list-box-styles";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
-import { kitLayerStyle, popoverMotion, useOverlayPlacement } from "../../lib/overlay";
+import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { useReopenFocus } from "../../lib/use-reopen-focus";
 import {
   FieldHelp,
   FieldLabel,
@@ -57,15 +55,6 @@ export type SelectItems = Array<SelectOption | SelectOptionSection | OptionSecti
 
 const isSection = (entry: SelectOption | SelectOptionSection | OptionSection): entry is SelectOptionSection | OptionSection =>
   "items" in entry || "options" in entry;
-
-/** Popover surface for listbox overlays (Select, ComboBox). */
-export const listBoxPopoverClassName = cn(
-  `z-popover min-w-(--trigger-width) overflow-hidden rounded-control border border-border-subtle ${surfaceTier.popover} text-popover-foreground shadow-popover outline-none`,
-  popoverMotion,
-  "duration-(--duration-base)",
-);
-
-export const listBoxClassName = "max-h-(--size-step-72) overflow-auto p-1 outline-none";
 
 export interface SelectItemProps extends Omit<ListBoxItemProps<object>, "className" | "children" | "style"> {
   className?: string;
@@ -124,7 +113,7 @@ export interface SelectSectionProps {
 /** A titled group of SelectItems. */
 export function SelectSection({ id, title, children, className }: SelectSectionProps) {
   return (
-    <ListBoxSection id={id} className={cn("not-first:border-t not-first:border-border-subtle not-first:pt-1 not-first:border-t not-first:border-border-subtle not-first:pt-1", className)}>
+    <ListBoxSection id={id} className={cn("not-first:border-t not-first:border-border-subtle not-first:pt-1", className)}>
       {title ? <Header className="px-2 pt-1.5 pb-1 text-2xs font-medium text-foreground-tertiary">{title}</Header> : null}
       {children}
     </ListBoxSection>
@@ -172,6 +161,13 @@ function SelectedValue({ placeholder }: { placeholder: string }) {
       return <OptionItemContent presentation="value" label={option?.label ?? selectedText} leading={option?.leading ?? node?.props.leading} />;
     }}
   </SelectValue>;
+}
+
+function SelectList({ items, children }: Pick<SelectProps, "items" | "children">) {
+  const ref = useReopenFocus<HTMLDivElement>();
+  return items
+    ? <ListBox ref={ref} items={items} className={listBoxClassName}>{renderSelectItems}</ListBox>
+    : <ListBox ref={ref} className={listBoxClassName}>{children}</ListBox>;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -269,38 +265,9 @@ export function Select({
         <ChevronDown aria-hidden className="text-foreground-tertiary" />
       </AriaButton>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <SelectPopover {...placementProps}>
-        {items ? (
-          <ListBox items={items} className={listBoxClassName}>
-            {renderSelectItems}
-          </ListBox>
-        ) : (
-          <ListBox className={listBoxClassName}>{children}</ListBox>
-        )}
-      </SelectPopover>
+      <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+        <SelectList items={items}>{children}</SelectList>
+      </Popover>
     </AriaSelect>
   );
-}
-
-/**
- * Non-modal, so a Select nested in a Sheet or Dialog mounts no underlay that fights the parent modal (ComboBox sets
- * this through context). React Aria never dismisses a non-modal popover on an outside press, and as the topmost
- * overlay it also keeps a parent Popover open, so the list closes itself.
- */
-function SelectPopover(props: ComponentProps<typeof Popover>) {
-  const state = useContext(SelectStateContext);
-  const triggerRef = useSlottedContext(PopoverContext)?.triggerRef;
-  const ref = useRef<HTMLElement>(null);
-  const isOpen = state?.isOpen ?? false;
-  // Whether the press in progress began outside this open list. The hook reports a press on its click, which can come
-  // late or never (a drag), so without this a press that already closed the list would close it again once reopened.
-  const dismisses = useRef(false);
-  useEffect(() => { if (!isOpen) dismisses.current = false; }, [isOpen]);
-  useInteractOutside({
-    ref,
-    // A tap on the trigger toggles the list by itself; closing it here first would make that tap open it again.
-    onInteractOutsideStart: (event) => { dismisses.current = isOpen && !(event.pointerType === "touch" && triggerRef?.current?.contains(event.target as Node)); },
-    onInteractOutside: () => { if (dismisses.current) state?.close(); },
-  });
-  return <Popover {...props} ref={ref} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName} />;
 }

@@ -10,10 +10,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Kit spacing
 
-For Kit components and example render code, space siblings with a flex/grid
+In the site as in Kit, in classes and in CSS files, space siblings with a flex/grid
 `gap-*`. Use container padding for region insets. Do not use margin utilities or
-`space-x-*` / `space-y-*`. Only the marked `PageEdge` and `KanbanBoard` edge
-breakouts use negative margins because padding cannot widen a child.
+`space-x-*` / `space-y-*`. A margin that gaps and padding cannot replace needs a
+`spacing-exception: <reason>` comment. Center a frame with its parent's grid, or
+with `padding-inline: max(var(--edge), calc(50% - <half the width>))`.
+Guards: `src/spacing.test.ts` and the site's ESLint (`margins: 'error'`).
 
 ## Kit layers
 

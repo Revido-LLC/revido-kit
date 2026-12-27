@@ -4,8 +4,10 @@ import { Ban, Check, CheckCheck, CircleAlert, Clock3, FileText, ImageOff } from 
 import { useContext, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { mergeProps, useHover, useObjectRef } from "react-aria";
 import { cn } from "../../lib/cn";
-import { linkedText } from "../../lib/linked-text";
+import { linkedText } from "../link/linked-text";
+import { observeResize } from "../../lib/use-resize-observer";
 import { useKitMessages } from "../../providers/kit-messages";
+import { AudioPlayer, type AudioPlayerProps } from "../audio-player/audio-player";
 import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
@@ -36,10 +38,9 @@ function ReactionSpace({ isOut, children }: { isOut: boolean; children: ReactNod
       if (height > 0) setReserve(Math.max(0, height - 8));
     };
     measure();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
-    observer?.observe(row);
+    const stopObserving = observeResize([row], measure);
     window.addEventListener("resize", measure);
-    return () => { observer?.disconnect(); window.removeEventListener("resize", measure); };
+    return () => { stopObserving(); window.removeEventListener("resize", measure); };
   }, []);
   return <div data-slot="chat-reaction-space" className="relative w-full" style={{ paddingBottom: reserve }}>
     <div ref={rowRef} data-slot="chat-reactions" className={
@@ -48,11 +49,15 @@ function ReactionSpace({ isOut, children }: { isOut: boolean; children: ReactNod
     }>{children}</div>
   </div>;
 }
-/** Images open through app bindings; documents never guess a download URL. Audio/video are consumer-owned player slots. */
+/**
+ * Images open through app bindings; documents never guess a download URL. Audio with a `src` plays in `AudioPlayer`,
+ * with `children` (a transcript) below it. Audio without one, and video, show the player you pass as `children`.
+ */
 export type ChatAttachment =
   | { id: string; kind: "image"; src: string; alt: string; onOpen?: () => void }
   | { id: string; kind: "document"; name: string; size?: string; onOpen?: () => void }
-  | { id: string; kind: "audio" | "video"; label: string; children?: ReactNode; unavailable?: boolean }
+  | ({ id: string; kind: "audio"; label: string; children?: ReactNode; unavailable?: boolean } & Pick<AudioPlayerProps, "src" | "name" | "duration" | "peaks" | "preload" | "downloadHref" | "onDownload" | "onPlay" | "onPause" | "onEnded" | "onError">)
+  | { id: string; kind: "video"; label: string; children?: ReactNode; unavailable?: boolean }
   | { id: string; kind: "unavailable"; label?: string };
 
 export interface ChatBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
@@ -148,6 +153,11 @@ function Attachments({ attachments, isFirst, isLast }: { attachments: readonly C
   return <div data-slot="chat-attachments" aria-label={t("Message attachments")} className="flex min-w-0 flex-col gap-0.5">
     {images.length ? <div data-slot="chat-image-grid" className={cn("chat-inset grid w-(--size-step-80) max-w-full gap-0.5 overflow-hidden", isFirst && "chat-inset-top", isLast && "chat-inset-bottom", images.length === 1 ? "grid-cols-1" : "grid-cols-2")}>{images.map((a) => <ChatImage key={a.id} attachment={a} single={images.length === 1} />)}</div> : null}
     {attachments.filter((a) => a.kind !== "image").map((a, index) => {
+      if (a.kind === "audio" && a.src && !a.unavailable) {
+        const { id, kind: _kind, unavailable: _unavailable, ...player } = a;
+        // The empty line asks for the width of a photo; a wider bubble stretches the player further.
+        return <div key={id} data-slot="chat-audio" className="min-w-0 px-2 pt-2 pb-1 before:block before:h-0 before:w-(--size-step-80) before:max-w-full before:content-['']"><AudioPlayer {...player} recordingId={id} /></div>;
+      }
       if (a.kind === "unavailable" || ((a.kind === "audio" || a.kind === "video") && (a.unavailable || !a.children))) return <Unavailable key={a.id} label={a.label} className={insetClass(index)} />;
       if (a.kind === "document") {
         const type = /\.([a-z0-9]{2,4})$/i.exec(a.name)?.[1]?.toUpperCase();

@@ -15,7 +15,7 @@
 .device{position:relative;overflow:hidden;border-radius:.75rem;background:var(--background);box-shadow:0 0 0 1px var(--border),var(--shadow-dialog)}
 .frame{position:absolute;inset-block-start:0;left:0;border:0;transform-origin:0 0;color-scheme:auto}
 .sideName{position:absolute;inset-block-start:.625rem;padding:.125rem .5rem;border-radius:.375rem;background:var(--foreground);color:var(--background);font-size:.75rem;font-weight:500;pointer-events:none}
-.divider{position:absolute;inset-block:0;inline-size:2.75rem;margin-inline-start:-1.375rem;display:grid;place-items:center;cursor:ew-resize;touch-action:none;outline:none}
+.divider{position:absolute;inset-block:0;inline-size:2.75rem;translate:-50%;display:grid;place-items:center;cursor:ew-resize;touch-action:none;outline:none}
 .divider::before{content:"";position:absolute;inset-block:0;inline-size:2px;background:var(--primary)}
 .divider span{position:relative;display:grid;place-items:center;inline-size:1.75rem;block-size:1.75rem;border-radius:99px;background:var(--primary);color:var(--primary-foreground);box-shadow:var(--shadow-popover)}
 .divider:focus-visible span{outline:2px solid var(--ring);outline-offset:2px}
@@ -26,24 +26,26 @@
 .panelHead{display:flex;flex-direction:column;gap:.125rem;padding:1rem 1.25rem .75rem}
 .panelHead h2{margin:0;font-size:.875rem;font-weight:600;line-height:1.25rem;outline:none}
 .panelHead p{margin:0;color:var(--foreground-tertiary)}
-.panelHead>:global([data-slot=button]){margin-block-end:.125rem}
+.panelHead>:global([data-slot=button])+h2{padding-block-start:.125rem}
 .fields{display:flex;flex-direction:column;gap:1.125rem;padding:.25rem 1.25rem 1rem}
+/* spacing-exception: the titles line up with the fields, their hover background reaches past them */
 .settings{margin-inline:-.75rem}
 .problem{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
 .group{display:flex;flex-direction:column;gap:1rem;padding-block:.25rem .5rem}
 .field{display:flex;flex-direction:column;gap:.5rem;min-inline-size:0}
 .fieldHead{display:flex;align-items:center;gap:.5rem;min-block-size:1.25rem}
-.headEnd{margin-inline:auto -.5rem;margin-block:-.25rem}
-.fieldHead>.hint{margin-inline-start:auto}
+/* spacing-exception: a small button in a line of text, lined up by its own text and no taller than the line */
+.headEnd{margin-inline-end:-.5rem;margin-block:-.25rem}
+.fieldHead>:first-child{flex:1}
 .hint{color:var(--foreground-tertiary);font-weight:400;font-variant-numeric:tabular-nums}
 .sliderLabel{display:flex;justify-content:space-between;gap:.5rem}
 .field :global([data-slot=slider]) :global([data-slot=field-label]){flex:1}
 .segments{inline-size:100%}
 .segments>:global([data-slot=segmented-control-option]){flex:1;justify-content:center}
 .segments :global([data-slot=option-item-content]){flex:none}
-/* A ghost button lines up by its text, not by the edge it only shows on hover. */
+/* spacing-exception: a ghost button lines up by its text, not by the edge it only shows on hover */
 .flush{align-self:flex-start;margin-inline-start:-.75rem}
-.flushRow{align-self:stretch;justify-content:space-between;margin-inline:-.875rem}
+.flushRow{align-self:stretch;justify-content:space-between;margin-inline:-.875rem} /* spacing-exception: the same, on both sides */
 .small{margin:0;color:var(--foreground-tertiary);font-size:.75rem;line-height:1.0625rem}
 /* The colors are one group between two lines, because they belong together more than the fields around them do. */
 .colors{display:flex;flex-direction:column;gap:1rem;padding-block:1rem;border-block:1px solid var(--border-subtle)}
@@ -53,7 +55,7 @@
 .chips{display:flex;flex-wrap:wrap;gap:.375rem}
 .colorRow{display:flex;gap:.5rem}
 .foot{display:flex;align-items:center;gap:.5rem;min-block-size:3rem;padding:.375rem 1.25rem;border-block-start:1px solid var(--border)}
-.foot>:global([data-slot=button]){margin-inline-start:-.625rem}
+.foot:has(>:global([data-slot=button]:first-child)){padding-inline-start:.625rem}
 
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
 .tile{display:flex;flex-direction:column;align-items:center;gap:.3125rem;cursor:pointer;outline:none;color:var(--foreground-secondary);font-size:.75rem}
@@ -92,14 +94,13 @@
 }
 /* A phone: the app on top, the controls in a sheet from the bottom. */
 @media(max-width:767px){
-  .editor{--sheet-closed:5.25rem;grid-template:var(--bar-height) minmax(0,1fr) / minmax(0,1fr)}
+  .editor{--sheet-closed:5.25rem;grid-template:var(--bar-height) minmax(0,1fr) min(var(--sheet),46dvh) / minmax(0,1fr)}
   .editor[data-sheet=closed]{--sheet:var(--sheet-closed)}
   .editor[data-sheet=half]{--sheet:46dvh}
   .editor[data-sheet=full]{--sheet:calc(100dvh - 7rem)}
   .bar{grid-template-columns:auto minmax(0,1fr) auto;gap:.25rem;padding-inline:.5rem}
   .barStart{gap:0}.barMiddle{justify-content:center;gap:.25rem}.barEnd{gap:0}
   .modes{display:none}
-  .work{margin-block-end:min(var(--sheet),46dvh)}
   .stage{inset:0}
   .device[data-narrow]{border-radius:0;box-shadow:none}
   .panel{position:fixed;inset-inline:0;inset-block-end:0;z-index:var(--layer-sticky);block-size:max(var(--sheet-closed),calc(var(--sheet) - var(--sheet-drag,0px)));max-block-size:calc(100dvh - 4rem);padding-block-end:env(safe-area-inset-bottom);border:0;border-start-start-radius:1rem;border-start-end-radius:1rem;box-shadow:0 0 0 1px var(--border),var(--shadow-dialog);transition:block-size 260ms cubic-bezier(.32,.72,0,1)}

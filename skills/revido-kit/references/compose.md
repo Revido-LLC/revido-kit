@@ -24,7 +24,7 @@ A versioned, JSON-safe page graph: a flat element map, no executable code.
 
 ```json
 {
-  "kitVersion": "0.37.3",
+  "kitVersion": "0.38.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {
@@ -72,6 +72,12 @@ if (!result.ok) console.error(result.errors);
   `renderPlaceholder` for localized app copy.
 - `data` and `state` resolve bindings. `onAction` or the per-action `actions`
   map receives the validated command.
+
+- The renderer knows every Kit component by itself. Pass `manifest` only for a
+  vocabulary of your own: `extendManifest(runtimeManifest, [...])`, with
+  `runtimeManifest` from `@revido/kit/compose` and `extendManifest` from
+  `@revido/kit/manifest`. The complete `manifest` works too, but adds over a
+  megabyte to the bundle.
 
 ## Compose with bounded decisions
 

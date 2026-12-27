@@ -2,7 +2,7 @@
 
 import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { PageGutterProvider, usePageGutter } from "./page-gutter";
+import { PageGutterProvider, usePageGutter } from "../../lib/page-gutter";
 
 export interface PageProps extends ComponentProps<"div"> {
   /** The page's header and content. */

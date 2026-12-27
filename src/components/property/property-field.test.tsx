@@ -3,7 +3,8 @@ import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { useEffect, useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Badge } from "../badge/badge";
-import { PropertyField, PropertyGrid, PropertyRailContext } from "./property-field";
+import { PropertyField, PropertyGrid } from "./property-field";
+import { PropertyRailContext } from "../../lib/property-context";
 import { PropertyNumber } from "./property-number";
 import { PropertyValue } from "./property-value";
 

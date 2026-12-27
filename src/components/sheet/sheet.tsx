@@ -32,13 +32,12 @@ import {
   DialogBody,
   DialogClose,
   DialogDescription,
-  DialogDescriptionProvider,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  FocusTargets,
-  useDescriptionWiring,
 } from "../dialog/dialog";
+import { DialogDescriptionProvider, useDescriptionWiring } from "../../lib/dialog-description";
+import { FocusTargets } from "../../lib/focus-targets";
 
 const MotionModalOverlay = m.create(ModalOverlay);
 const MotionModal = m.create(Modal);

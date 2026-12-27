@@ -34,28 +34,14 @@ See [Kbd](https://kit.revido.co/components/kbd.md) for the complete composition.
 
 ## Examples
 
-### Palette dialog
+### Shortcuts
 
 Shows KbdGroup in the Kbd pattern. Use it when composing that part of Kbd.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-const [open, setOpen] = useState(false);
-useShortcut("mod+k", () => setOpen((o) => !o));
-
-<Button variant="outline" onPress={() => setOpen(true)}>
-  Search <KbdGroup shortcut="mod+k" />
-</Button>
-<CommandDialog isOpen={open} onOpenChange={setOpen} label="Search">
-  <CommandInput placeholder="Type a command or search…" />
-  <CommandList>
-    <CommandEmpty>No results.</CommandEmpty>
-    <CommandGroup heading="Navigate">
-      <CommandItem onSelect={() => router.push("/projects")}>Projects</CommandItem>
-    </CommandGroup>
-  </CommandList>
-</CommandDialog>
+<KbdGroup shortcut="mod+k" />
 ```
 
 ## Tokens

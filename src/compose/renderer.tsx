@@ -2,9 +2,9 @@
 
 import { Component, Suspense, createContext, useContext, createElement, type ReactNode } from "react";
 import { useKitMessages } from "../providers/kit-messages";
-import { manifest as publishedManifest } from "../manifest";
+import { runtimeManifest } from "../generated/manifest.runtime";
 import { blockedPropReason } from "../manifest/prop-policy";
-import type { KitManifest } from "../manifest/types";
+import type { RuntimeManifest } from "../manifest/types";
 import type { AgentCommand } from "../agent/types";
 import { componentMap, type ComponentMap } from "./component-map";
 import { resolveBindings } from "./bindings";
@@ -13,7 +13,8 @@ import type { PageSpec, SpecElement, SpecValidationError } from "./types";
 
 export interface KitRendererProps {
   spec: unknown;
-  manifest?: KitManifest;
+  /** The components a spec may use. To add your own, pass `extendManifest(runtimeManifest, [...])`. */
+  manifest?: RuntimeManifest;
   data?: unknown;
   state?: unknown;
   onAction?: (command: AgentCommand) => unknown;
@@ -53,9 +54,9 @@ function Placeholder({ type, messages }: { type: string; messages: string[] }) {
   const t = useKitMessages();
   const custom = useContext(PlaceholderContext);
   if (custom) return custom(type, messages);
-  return <div role="status" data-slot="kit-renderer-placeholder" className="rounded-card border border-border bg-background-raised p-3 text-body text-foreground-secondary">
+  return <div role="status" data-slot="kit-renderer-placeholder" className="flex flex-col gap-1 rounded-card border border-border bg-background-raised p-3 text-body text-foreground-secondary">
     <p className="m-0 font-medium">{t("Can't render {type}", { type })}</p>
-    {messages.map((message, index) => <p key={index} className="m-0 mt-1 text-xs">{message}</p>)}
+    {messages.map((message, index) => <p key={index} className="m-0 text-xs">{message}</p>)}
   </div>;
 }
 
@@ -70,7 +71,7 @@ class RenderBoundary extends Component<{ type: string; resetKey: string; childre
 
 type PreparedPage = { ok: true; spec: PageSpec; nodeErrors: Map<string, SpecValidationError[]>; errors: SpecValidationError[] } | { ok: false; type: string; messages: string[] };
 
-function preparePage(spec: unknown, manifest: KitManifest, sources: { data?: unknown; state?: unknown }): PreparedPage {
+function preparePage(spec: unknown, manifest: RuntimeManifest, sources: { data?: unknown; state?: unknown }): PreparedPage {
   const fail = (type: string, message: string): PreparedPage => ({ ok: false, type, messages: [message] });
   try {
     const root = ownValue(spec, "root");
@@ -157,7 +158,7 @@ export function KitRenderer({ renderPlaceholder, ...props }: KitRendererProps) {
   return <PlaceholderContext.Provider value={renderPlaceholder}><Renderer {...props} /></PlaceholderContext.Provider>;
 }
 
-function Renderer({ spec, manifest = publishedManifest, data, state, onAction, actions, components = componentMap }: KitRendererProps) {
+function Renderer({ spec, manifest = runtimeManifest, data, state, onAction, actions, components = componentMap }: KitRendererProps) {
   const prepared = preparePage(spec, manifest, { data, state });
   if (!prepared.ok) return <Placeholder type={prepared.type} messages={prepared.messages} />;
   const { spec: { root, elements }, errors, nodeErrors } = prepared;

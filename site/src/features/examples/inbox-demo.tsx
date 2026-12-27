@@ -63,7 +63,7 @@ function InboxList({selected, onSelect}: {selected: string; onSelect: (id: strin
   const [query, setQuery] = useState('');
   const shown = items.filter(item => `${item.name} ${item.preview}`.toLowerCase().includes(query.trim().toLowerCase()));
   return <>
-    <div className="flex h-(--size-step-16) shrink-0 items-center gap-2 px-4"><SidebarTrigger /><h2 className="shrink-0 text-base font-semibold">Inbox</h2><SearchField aria-label="Search the inbox" placeholder="Search" value={query} onChange={setQuery} className="ms-auto w-full max-w-(--size-step-48)" /></div>
+    <div className="flex h-(--size-step-16) shrink-0 items-center gap-2 px-4"><SidebarTrigger /><h2 className="shrink-0 text-base font-semibold">Inbox</h2><div className="flex min-w-0 flex-1 justify-end"><SearchField aria-label="Search the inbox" placeholder="Search" value={query} onChange={setQuery} className="w-full max-w-(--size-step-48)" /></div></div>
     <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
       {/* Pressing the open row clears the selection. On a phone that row must open again, so an empty selection keeps the current one. */}
       <ListView aria-label="Conversations" selectionMode="single" selectedKeys={[selected]} onSelectionChange={keys => onSelect(String([...keys][0] ?? selected))} renderEmptyState={() => <p className="p-4 text-body text-foreground-tertiary">Nothing found.</p>}>

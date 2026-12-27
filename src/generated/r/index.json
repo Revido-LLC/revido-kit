@@ -82,6 +82,12 @@
       "description": "A focused dialog that previews app-supplied file content from a conversation attachment."
     },
     {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "AudioPlayer",
+      "description": "One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download."
+    },
+    {
       "name": "auth-layout",
       "type": "registry:ui",
       "title": "AuthLayout",

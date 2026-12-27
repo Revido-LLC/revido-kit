@@ -35,7 +35,7 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Destructive
+### Sizes
 
 Shows DialogTrigger in the Dialog pattern. Use it when composing that part of Dialog.
 
@@ -43,14 +43,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger>
-  <Button variant="danger">Delete project</Button>
-  <AlertDialog
-    danger
-    title="Delete Website redesign?"
-    description="Its 48 tasks are removed for everyone. This can't be undone."
-    confirmLabel="Delete project"
-    onConfirm={deleteProject}
-  />
+  <Button variant="outline">Open</Button>
+  <Dialog size="lg">…</Dialog>
 </DialogTrigger>
 ```
 

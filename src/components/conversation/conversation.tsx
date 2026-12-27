@@ -2,9 +2,10 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowDown } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref, type UIEvent } from "react";
+import { useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref, type UIEvent } from "react";
 import { cn } from "../../lib/cn";
 import { threadColumn } from "../../lib/thread-styles";
+import { canObserveResize, useResizeObserver } from "../../lib/use-resize-observer";
 import { Button } from "../button/button";
 import { ConversationOutline, type ConversationOutlineItem } from "./conversation-outline";
 
@@ -92,19 +93,10 @@ export function Conversation({
   // Growth is followed by the ResizeObserver below. Re-measuring after every render instead would
   // force a layout read per streamed token, so this fallback runs only where ResizeObserver is missing.
   useLayoutEffect(() => {
-    if (typeof ResizeObserver === "undefined") pinToBottom();
+    if (!canObserveResize()) pinToBottom();
   });
 
-  useEffect(() => {
-    const content = contentRef.current;
-    if (!content || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => {
-      const log = logRef.current;
-      if (log && stickToBottom && pinned.current) log.scrollTop = log.scrollHeight;
-    });
-    observer.observe(content);
-    return () => observer.disconnect();
-  }, [stickToBottom]);
+  useResizeObserver(contentRef, pinToBottom, [stickToBottom]);
 
   const jumpToLatest = () => {
     const log = logRef.current;

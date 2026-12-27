@@ -3,5 +3,6 @@ export type { PageSpec, SpecElement, SpecAction, SpecBinding, SpecLimits, SpecVa
 export { validateSpec, specFromCandidate, isSpecBinding } from "./validate-spec";
 export { fromJsonRenderSpec, toJsonRenderSpec, fromA2UI } from "./adapters";
 export { composePage } from "./compose-page";
+export { runtimeManifest } from "../generated/manifest.runtime";
 export { KitRenderer, type KitRendererProps } from "./renderer";
 export { componentMap, type ComponentMap } from "./component-map";

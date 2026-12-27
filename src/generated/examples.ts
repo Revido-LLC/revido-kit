@@ -12,6 +12,7 @@ import * as appFrameExamples from "../components/app-frame/app-frame.examples";
 import * as attachmentCardExamples from "../components/attachment/attachment-card.examples";
 import * as attachmentChipExamples from "../components/attachment/attachment.examples";
 import * as attachmentPreviewExamples from "../components/attachment/attachment-preview.examples";
+import * as audioPlayerExamples from "../components/audio-player/audio-player.examples";
 import * as authLayoutExamples from "../components/auth-layout/auth-layout.examples";
 import * as avatarExamples from "../components/avatar/avatar.examples";
 import * as badgeExamples from "../components/badge/badge.examples";
@@ -189,6 +190,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "attachment-chip": attachmentChipExamples,
   "attachment-list": subcomponentExamples(attachmentChipExamples.meta, attachmentChipExamples.examples, "AttachmentList"),
   "attachment-preview": attachmentPreviewExamples,
+  "audio-player": audioPlayerExamples,
   "auth-layout": authLayoutExamples,
   "avatar": avatarExamples,
   "avatar-image": subcomponentExamples(avatarExamples.meta, avatarExamples.examples, "AvatarImage"),

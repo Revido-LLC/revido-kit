@@ -2,9 +2,8 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { useState, type HTMLAttributes, type Ref } from "react";
-import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
-import { cn } from "../../lib/cn";
+import { ChartColumnLabel, ChartFrame, ChartLegend, seriesSummary, useChartFormat, useSeriesTable, VerticalPlot } from "../../lib/chart-frame";
 import {
   CHART_TONE_CLASS,
   chartToneFor,
@@ -12,6 +11,7 @@ import {
   signedChartAxis,
   type ChartTone,
 } from "../../lib/chart-scale";
+import { cn } from "../../lib/cn";
 import { Tooltip } from "../tooltip/tooltip";
 
 export type ComboChartTone = ChartTone;
@@ -81,9 +81,8 @@ export function ComboChart({
   ...props
 }: ComboChartProps) {
   const t = useKitMessages();
-  const { locale } = useLocale();
-  const format =
-    valueFormat ?? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format;
+  const format = useChartFormat(valueFormat);
+  const table = useSeriesTable(data, series, format);
   const name = ariaLabel ?? title ?? t("Combo chart");
 
   const [hiddenIds, setHiddenIds] = useState<ReadonlySet<string>>(() => new Set());
@@ -111,7 +110,6 @@ export function ComboChart({
     ),
   );
   const span = axis.axisMax - axis.axisMin || 1;
-  const hasNegatives = axis.axisMin < 0;
 
   function yFraction(value: number): number {
     return (axis.axisMax - value) / span;
@@ -130,33 +128,7 @@ export function ComboChart({
     (item) => item.mark === "line" || item.mark === "both",
   );
 
-  const summary = data
-    .map((category) => {
-      const parts = activeSeries
-        .map((item) => `${item.label} ${format(reportedValue(category.values[item.id]))}`)
-        .join(", ");
-      return `${category.label}: ${parts}`;
-    })
-    .join("; ");
-
   const svgWidth = Math.max(data.length, 1) * SVG_COL_WIDTH;
-
-  function renderLegendSwatch(item: ComboChartSeries, tone: (typeof CHART_TONE_CLASS)[ChartTone]) {
-    const mark = item.mark ?? "bar";
-    if (mark === "line") {
-      return (
-        <span
-          aria-hidden
-          className={cn(
-            "inline-block w-(--size-step-3) border-t-2",
-            tone.text,
-            item.dashed ? "border-dashed border-current" : "border-solid border-current",
-          )}
-        />
-      );
-    }
-    return <span aria-hidden className={cn("size-(--size-step-2) rounded-sm", tone.solid)} />;
-  }
 
   function buildCategoryColumn(category: ComboChartCategory, categoryIndex: number) {
     const categoryHighlighted = highlight === category.label;
@@ -248,217 +220,89 @@ export function ComboChart({
             })}
           </AriaButton>
         </Tooltip>
-        <div
-          aria-hidden
-          data-slot="combo-chart-category-label"
-          className={cn(
-            "w-full truncate text-center text-2xs",
-            categoryHighlighted ? "font-medium text-foreground" : "text-foreground-tertiary",
-          )}
-          title={category.label}
-        >
-          {category.label}
-        </div>
+        <ChartColumnLabel slot="combo-chart" label={category.label} isHighlighted={categoryHighlighted} />
       </div>
     );
   }
 
   return (
-    <div
+    <ChartFrame
       ref={ref}
-      data-slot="combo-chart"
-      className={cn("flex min-w-0 flex-col gap-3", className)}
+      slot="combo-chart"
+      name={name}
+      summary={seriesSummary(data, activeSeries, format)}
+      legend={<ChartLegend slot="combo-chart-legend" gap="gap-3" series={series} toggle={interactiveLegend ? { hiddenIds, onToggle: toggleSeries } : undefined} />}
+      isEmpty={!axis.hasData || data.length === 0}
+      table={table}
+      className={className}
       {...props}
     >
-      <div role="img" aria-label={`${name}. ${summary}`} className="sr-only" />
-      <div
-        data-slot="combo-chart-legend"
-        className="flex flex-wrap gap-3 text-body text-foreground-secondary"
-      >
-        {series.map((item, index) => {
-          const tone = CHART_TONE_CLASS[chartToneFor(item.tone, index)];
-          const visible = !hiddenIds.has(item.id);
-          if (!interactiveLegend) {
-            return (
-              <span key={item.id} className="inline-flex items-center gap-1.5">
-                {renderLegendSwatch(item, tone)}
-                {item.label}
-              </span>
-            );
-          }
-          return (
-            <AriaButton
-              key={item.id}
-              aria-pressed={visible}
-              onPress={() => toggleSeries(item.id)}
-              className={cn(
-                "inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-1 py-0.5 text-body outline-none transition-opacity hover:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring",
-                visible ? "text-foreground-secondary" : "text-foreground-tertiary opacity-45",
-              )}
-            >
-              {renderLegendSwatch(item, tone)}
-              {item.label}
-            </AriaButton>
-          );
-        })}
-      </div>
+      <VerticalPlot slot="combo-chart" ticks={axis.ticks} positionOf={yFraction} format={format}>
+        <div className="relative flex gap-2">
+          {data.map((category, index) => buildCategoryColumn(category, index))}
+        </div>
 
-      {!axis.hasData || data.length === 0 ? (
-        <p
-          data-slot="combo-chart-empty"
-          className="m-0 py-8 text-center text-body text-foreground-tertiary"
-        >
-          {t("No data to display")}
-        </p>
-      ) : (
-        <div className="flex gap-2 pt-5">
-          <div
-            aria-hidden
-            data-slot="combo-chart-axis"
+        {lineSeries.length > 0 && (
+          <svg
+            aria-hidden="true"
+            data-slot="combo-chart-overlay"
+            viewBox={`0 0 ${svgWidth} ${SVG_HEIGHT}`}
+            preserveAspectRatio="none"
             className={
-              // direction-exception: chart x axis uses physical coordinates
-              "relative h-(--size-step-40) w-(--size-step-12) shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+              // position-exception: chart marks and gridlines overlay the numeric plot
+              "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40) w-full overflow-visible"
             }
           >
-            {[...axis.ticks].reverse().map((tick, index) => (
-              <span
-                key={`${tick}-${index}`}
-                className={
-                  // direction-exception: chart x axis uses physical coordinates
-                  // position-exception: chart marks and gridlines overlay the numeric plot
-                  "absolute right-0 -translate-y-1/2"
-                }
-                style={{ top: `${yFraction(tick) * 100}%` }}
-              >
-                {format(tick)}
-              </span>
+            {/* A page-coloured edge under every line keeps it readable where it crosses a bar. */}
+            {lineSeries.map((item) => (
+              <polyline
+                key={item.id}
+                data-slot="combo-chart-line-edge"
+                fill="none"
+                className="stroke-background"
+                strokeWidth={5}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                points={pointsAttribute(linePoints(item))}
+              />
             ))}
-          </div>
-          <div
-            data-slot="combo-chart-scroll"
-            className="min-w-0 flex-1 overflow-x-auto pb-1"
-          >
-            <div className="relative min-w-max">
-              <div
-                aria-hidden
-                className={
-                  // position-exception: chart marks and gridlines overlay the numeric plot
-                  "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40)"
-                }
-              >
-                {axis.ticks.map((tick, index) => {
-                  const isZero = tick === 0;
-                  const emphasizeZero = isZero && hasNegatives;
-                  return (
-                    <div
-                      key={`${tick}-${index}`}
-                      data-slot={isZero ? "combo-chart-zero-line" : "combo-chart-gridline"}
-                      className={cn(
-                        // position-exception: chart marks and gridlines overlay the numeric plot
-                        "absolute inset-x-0 border-t",
-                        emphasizeZero ? "border-border-strong" : "border-border-subtle",
-                      )}
-                      style={{ top: `${yFraction(tick) * 100}%` }}
-                    />
-                  );
-                })}
-              </div>
-
-              <div className="relative flex gap-2">
-                {data.map((category, index) => buildCategoryColumn(category, index))}
-              </div>
-
-              {lineSeries.length > 0 && (
-                <svg
-                  aria-hidden="true"
-                  data-slot="combo-chart-overlay"
-                  viewBox={`0 0 ${svgWidth} ${SVG_HEIGHT}`}
-                  preserveAspectRatio="none"
-                  className={
-                    // position-exception: chart marks and gridlines overlay the numeric plot
-                    "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40) w-full overflow-visible"
-                  }
-                >
-                  {/* A page-coloured edge under every line keeps it readable where it crosses a bar. */}
-                  {lineSeries.map((item) => (
-                    <polyline
-                      key={item.id}
-                      data-slot="combo-chart-line-edge"
-                      fill="none"
-                      className="stroke-background"
-                      strokeWidth={5}
-                      strokeLinejoin="round"
-                      strokeLinecap="round"
+            {lineSeries.map((item) => {
+              const toneIndex = seriesIndexById.get(item.id) ?? 0;
+              const tone = CHART_TONE_CLASS[chartToneFor(item.tone, toneIndex)];
+              const points = linePoints(item);
+              return (
+                <g key={item.id} className={tone.text}>
+                  <polyline
+                    data-slot="combo-chart-line"
+                    data-series={item.id}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                    strokeDasharray={item.dashed ? "5 3" : undefined}
+                    vectorEffect="non-scaling-stroke"
+                    points={pointsAttribute(points)}
+                  />
+                  {points.map((pt, pointIndex) => (
+                    <circle
+                      key={`${item.id}-${pointIndex}`}
+                      data-slot="combo-chart-dot"
+                      data-series={item.id}
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={3}
+                      fill="currentColor"
                       vectorEffect="non-scaling-stroke"
-                      points={pointsAttribute(linePoints(item))}
                     />
                   ))}
-                  {lineSeries.map((item) => {
-                    const toneIndex = seriesIndexById.get(item.id) ?? 0;
-                    const tone = CHART_TONE_CLASS[chartToneFor(item.tone, toneIndex)];
-                    const points = linePoints(item);
-
-                    return (
-                      <g key={item.id} className={tone.text}>
-                        <polyline
-                          data-slot="combo-chart-line"
-                          data-series={item.id}
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                          strokeLinejoin="round"
-                          strokeLinecap="round"
-                          strokeDasharray={item.dashed ? "5 3" : undefined}
-                          vectorEffect="non-scaling-stroke"
-                          points={pointsAttribute(points)}
-                        />
-                        {points.map((pt, pointIndex) => (
-                          <circle
-                            key={`${item.id}-${pointIndex}`}
-                            data-slot="combo-chart-dot"
-                            data-series={item.id}
-                            cx={pt.x}
-                            cy={pt.y}
-                            r={3}
-                            fill="currentColor"
-                            vectorEffect="non-scaling-stroke"
-                          />
-                        ))}
-                      </g>
-                    );
-                  })}
-                </svg>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* A table ignores the 1px width of sr-only and widens the page, so a wrapper hides it. */}
-      <div className="sr-only">
-        <table aria-label={t("{name} data", { name })}>
-          <thead>
-            <tr>
-              <th scope="col">{t("Category")}</th>
-              {series.map((item) => (
-                <th key={item.id} scope="col">
-                  {item.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((category, index) => (
-              <tr key={`${category.label}-${index}`}>
-                <th scope="row">{category.label}</th>
-                {series.map((item) => (
-                  <td key={item.id}>{format(reportedValue(category.values[item.id]))}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+                </g>
+              );
+            })}
+          </svg>
+        )}
+      </VerticalPlot>
+    </ChartFrame>
   );
 }

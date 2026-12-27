@@ -1,17 +1,9 @@
 "use client";
 
-import { createContext, useContext, useId, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useContext, useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { PropertyControlContext, PropertyGridContext, PropertyRailContext } from "../../lib/property-context";
 import { railValueSlot } from "../../lib/rail-value";
-
-/** Internal rail placement: rail groups always use a single aligned row column. */
-export const PropertyRailContext = createContext(false);
-
-/** Internal shared-track placement; standalone rail rows keep their own two tracks. */
-export const PropertyGridContext = createContext(false);
-
-/** Internal label association shared by the property controls. */
-export const PropertyControlContext = createContext<string | undefined>(undefined);
 
 export interface PropertyGridProps {
   /** One or two columns; a drawer rail always has one. @default 1 */

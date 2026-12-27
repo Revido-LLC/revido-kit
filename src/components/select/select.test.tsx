@@ -231,7 +231,8 @@ describe("Select outside press", () => {
   it("leaves its own trigger to toggle the list", async () => {
     render(<Select label="Layout" items={LAYOUTS} />);
     open("Layout");
-    pressOn(screen.getByRole("button", { name: /Layout/ }));
+    // Like a menu, an open list is all there is for assistive tech.
+    pressOn(screen.getByRole("button", { name: /Layout/, hidden: true }));
     await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   });
 });

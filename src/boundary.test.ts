@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import ts from "typescript";
@@ -54,6 +54,20 @@ describe("Kit boundary", () => {
     expect(Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies }).filter((name) => AI_PACKAGE.test(name))).toEqual([]);
   });
 
+  it("keeps the full manifest out of the agent and compose entries", () => {
+    // It is over a megabyte; apps that want it import /manifest and pass it in.
+    for (const entry of ["agent/index.ts", "agent/validate-command.ts", "compose/index.ts", "compose/editor-component-map.ts", "compose/validate-spec.ts"]) {
+      expect(importPath(entry, "generated/manifest.ts"), entry).toBeUndefined();
+    }
+    for (const large of ["generated/manifest.ts", "generated/manifest.runtime.ts"]) expect(importPath("compose/adapters.ts", large), large).toBeUndefined();
+    expect(importPath("agent/index.ts", "generated/manifest.runtime.ts")).toBeUndefined();
+    // The walk does find what an entry reaches, and leaves types out.
+    expect(importPath("manifest/index.ts", "generated/manifest.ts")).toEqual(["manifest/index.ts", "generated/manifest.ts"]);
+    expect(importPath("agent/bridge.tsx", "generated/manifest.agent.ts")).toBeDefined();
+    expect(importPath("compose/renderer.tsx", "generated/manifest.runtime.ts")).toBeDefined();
+    expect(importPath("generated/manifest.agent.ts", "manifest/types.ts")).toBeUndefined();
+  });
+
   it("keeps the core framework-agnostic and app-independent", () => {
     const violations: string[] = [];
     for (const file of files(SRC)) {
@@ -64,6 +78,37 @@ describe("Kit boundary", () => {
     expect(violations).toEqual([]);
   });
 });
+
+const isTypeOnly = (node: ts.ImportDeclaration | ts.ExportDeclaration): boolean => {
+  if (ts.isExportDeclaration(node)) return node.isTypeOnly || Boolean(node.exportClause && ts.isNamedExports(node.exportClause) && node.exportClause.elements.length && node.exportClause.elements.every((item) => item.isTypeOnly));
+  const clause = node.importClause;
+  return Boolean(clause?.isTypeOnly || clause && !clause.name && clause.namedBindings && ts.isNamedImports(clause.namedBindings) && clause.namedBindings.elements.length && clause.namedBindings.elements.every((item) => item.isTypeOnly));
+};
+const staticImports = new Map<string, string[]>();
+/** The files of src/ that a file loads with it: no types, and no `import()`. */
+function importsOf(file: string): string[] {
+  const known = staticImports.get(file);
+  if (known) return known;
+  const { statements } = ts.createSourceFile(file, readFileSync(join(SRC, file), "utf8"), ts.ScriptTarget.Latest);
+  const found = statements.flatMap((node) => {
+    if (!ts.isImportDeclaration(node) && !ts.isExportDeclaration(node) || isTypeOnly(node)) return [];
+    if (!node.moduleSpecifier || !ts.isStringLiteral(node.moduleSpecifier) || !node.moduleSpecifier.text.startsWith(".")) return [];
+    const base = join(dirname(file), node.moduleSpecifier.text.replace(/\.js$/, "")).replaceAll("\\", "/");
+    return [`${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`].filter((path) => existsSync(join(SRC, path))).slice(0, 1);
+  });
+  staticImports.set(file, found);
+  return found;
+}
+/** The shortest chain of static imports from one file to another, so a failure names the import to remove. */
+function importPath(from: string, to: string): string[] | undefined {
+  const seen = new Set([from]);
+  const queue = [[from]];
+  for (const path of queue) {
+    if (path.at(-1) === to) return path;
+    for (const next of importsOf(path.at(-1)!)) if (!seen.has(next)) { seen.add(next); queue.push([...path, next]); }
+  }
+  return undefined;
+}
 
 const MAP_PACKAGE = /^(?:@googlemaps\/|@react-google-maps\/|@vis\.gl\/|google-map|@mapbox\/|mapbox-gl|maplibre-gl|leaflet|react-leaflet)/;
 /** The optional entry itself, seen from another folder of src/: `./map`, `../map/…`, never a file that is called map. */

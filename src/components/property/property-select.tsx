@@ -7,7 +7,7 @@ import { Autocomplete, Collection, ListBox, useFilter } from "react-aria-compone
 import { cn } from "../../lib/cn";
 import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { railValueControl } from "../../lib/rail-value";
-import { optionMatches } from "../option/option-filter";
+import { optionMatches } from "../../lib/option-filter";
 import { OptionItemContent, OptionLeadingContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
 import { Icon } from "../icon/icon";
@@ -18,7 +18,7 @@ import { Popover } from "../popover/popover";
 import { SearchField } from "../search-field/search-field";
 import { SelectItem, SelectSection } from "../select/select";
 import { Tooltip } from "../tooltip/tooltip";
-import { PropertyControlContext, PropertyGridContext, PropertyRailContext } from "./property-field";
+import { PropertyControlContext, PropertyGridContext, PropertyRailContext } from "../../lib/property-context";
 
 /** A record property uses the same option model as every other picker. */
 export type PropertyOption = Option;

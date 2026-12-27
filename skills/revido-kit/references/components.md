@@ -62,6 +62,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **AnnouncementBadge**: Release callouts, beta banners, or hero changelog links without hand-assembling Badge + Icon + Link. Not for: Single status tags or counts — use Badge or CountChip.
 - **AttachmentCard**: Show a sent file below message text. Not for: Draft uploads that need progress, retry or remove controls — use AttachmentChip.
 - **AttachmentChip**: Show queued files beside a draft or cards below a sent message. Not for: Use a full preview when inspecting the file contents.
+- **AudioPlayer**: Voice messages, call recordings and other single sounds. Not for: Video, playlists or background music.
 - **Avatar**: Assignees, authors, attendees and owners — `shape="person"`. Not for: Generic icons or status — use an icon or StatusIcon.
 - **Badge**: What kind something is, with a category tone (dot). Not for: Work-item status: use StatusLabel.
 - **BarChart**: Compare categories in workflow order or values over a short sequence. Not for: Repeating headline numbers already shown in StatCard.

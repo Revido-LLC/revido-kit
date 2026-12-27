@@ -9,9 +9,8 @@
   grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
   align-items: center;
   gap: clamp(26px, 5.5vw, 92px);
-  max-inline-size: 1520px;
-  margin-inline: auto;
-  padding: clamp(44px, 6.4vw, 96px) clamp(18px, 5.4vw, 92px);
+  --edge: clamp(18px, 5.4vw, 92px);
+  padding: clamp(44px, 6.4vw, 96px) max(var(--edge), calc(50% - 760px + var(--edge)));
 }
 
 .intro {
@@ -68,7 +67,7 @@
   background-color: var(--site-stage);
 }
 
-.panel { inline-size: 100%; max-inline-size: 31rem; margin-inline: auto; }
+.panel { inline-size: 100%; max-inline-size: 31rem; justify-self: center; }
 
 .windowBar {
   display: flex;

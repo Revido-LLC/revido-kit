@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audio-player",
+  "type": "registry:ui",
+  "title": "AudioPlayer",
+  "description": "One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "chat-thread",
+    "file-preview",
+    "attachment-card"
+  ],
+  "files": [
+    {
+      "path": "components/audio-player.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/audio-player\nimport { AudioPlayer } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AudioPlayer src=\"/recordings/voice-message.ogg\" label=\"Voice message from Jan\" name=\"voice-message.ogg\" duration={14} peaks={[0.2, 0.7, 1, 0.4, 0.6, 0.1]} downloadHref=\"/recordings/voice-message.ogg\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/audio-player",
+    "import": "import { AudioPlayer } from \"@revido/kit\";"
+  }
+}

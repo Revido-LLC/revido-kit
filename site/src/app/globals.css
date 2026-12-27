@@ -2,6 +2,7 @@
 @import "@revido/kit/css";
 /* Defaults for what sits in a preview stage. They stay in the base layer so a preview's own utilities win. */
 @layer base{
+  /* spacing-exception: a preview can be inline text or a block, and only this centers both */
   :where(.preview-stage>*){margin-inline:auto;text-align:start}
   :where(.preview-stage>.flex:not([data-slot],.flex-col)){justify-content:safe center}
 }
@@ -40,11 +41,14 @@
   background-position: center;
   background-size: var(--site-grid-size);
 }
-.nav{position:sticky;inset-block-start:0;z-index:var(--layer-sticky-header);block-size:var(--site-nav-height);border-block-end:1px solid var(--site-brand-border);background:var(--site-brand-paper)}
-.nav-inner{display:flex;align-items:center;gap:clamp(18px,4vw,64px);max-inline-size:var(--site-frame-width);block-size:100%;margin-inline:auto}
-.nav-content{display:flex;justify-content:space-between;align-items:center;gap:var(--size-step-4);min-inline-size:0;flex:1}
-.nav-content>nav{display:flex;align-items:center;gap:clamp(16px,2.5vw,30px);font-size:13px;color:var(--site-muted);font-weight:600;white-space:nowrap}
-.nav-end{display:flex;align-items:center;gap:clamp(4px,1.1vw,16px);margin-inline-start:auto;min-inline-size:0}
+/* A frame of limited width stands in the middle because its parent puts it there. */
+:is(.nav,.site-footer,.document,.document-hero,.components-frame){display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+:is(.nav-inner,.site-footer-inner,.document-hero,.document-head,.document-body,.full-preview-header,.components-shell){inline-size:100%}
+.nav{grid-template-rows:minmax(0,1fr);position:sticky;inset-block-start:0;z-index:var(--layer-sticky-header);block-size:var(--site-nav-height);border-block-end:1px solid var(--site-brand-border);background:var(--site-brand-paper)}
+.nav-inner{display:flex;align-items:center;gap:clamp(18px,4vw,64px);max-inline-size:var(--site-frame-width);block-size:100%}
+.nav-content{display:flex;justify-content:flex-end;align-items:center;gap:var(--size-step-4);min-inline-size:0;flex:1}
+.nav-content>nav{flex:1;display:flex;align-items:center;gap:clamp(16px,2.5vw,30px);font-size:13px;color:var(--site-muted);font-weight:600;white-space:nowrap}
+.nav-end{display:flex;align-items:center;gap:clamp(4px,1.1vw,16px);min-inline-size:0}
 .brand{color:var(--foreground);display:flex;align-items:center;gap:9px;font-family:var(--site-display-font);font-size:19px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;flex:none}
 .brand b{color:var(--foreground-secondary);font-weight:550}
 .brand[data-hovered]{color:var(--primary-text)}
@@ -69,7 +73,7 @@
 .site-appearance-presets [aria-pressed=true] .appearance-swatch{box-shadow:inset 0 0 0 2px var(--swatch-neutral,transparent),0 0 0 1px var(--ring)}
 .site-appearance-actions{border-block-start:1px solid var(--site-brand-border);padding-block-start:8px}
 .site-footer{border-block-start:1px solid var(--site-brand-border);background:var(--site-brand-paper)}
-.site-footer-inner{max-inline-size:var(--site-frame-width);margin-inline:auto;padding-block:28px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;color:var(--site-muted);font-size:12px}
+.site-footer-inner{max-inline-size:var(--site-frame-width);padding-block:28px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;color:var(--site-muted);font-size:12px}
 .site-skip{position:fixed;inset-block-start:8px;inset-inline-start:16px;z-index:var(--layer-modal)}
 .site-skip:not(:focus-within){clip-path:inset(50%);pointer-events:none}
 #main-content{scroll-margin-block-start:var(--site-nav-height)}
@@ -85,9 +89,9 @@
   .site-footer-inner{padding-block:22px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-.document{min-block-size:calc(100dvh - var(--site-nav-height));padding-block-end:clamp(36px,6vw,88px)}
+.document{align-content:start;min-block-size:calc(100dvh - var(--site-nav-height));padding-block-end:clamp(36px,6vw,88px)}
 .document-hero{background:var(--site-brand-paper);border-block-end:1px solid var(--site-brand-border)}
-.document-head,.document-body{max-inline-size:54rem;margin-inline:auto}
+.document-head,.document-body{max-inline-size:54rem}
 .document-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;padding-block:clamp(32px,6vw,66px)}
 .document-head h1{font:740 clamp(40px,6vw,76px)/.98 var(--site-display-font);letter-spacing:-.053em;text-wrap:balance}
 .document-head p{max-inline-size:55ch;color:var(--site-muted);font-size:clamp(15px,1.4vw,18px);line-height:1.5}
@@ -99,7 +103,7 @@
 .document-body [id]{scroll-margin-block-start:calc(var(--site-nav-height) + 20px)}
 .share-body{max-inline-size:var(--site-frame-width)}
 .share-body [role=alert],.share-body [role=status]{padding:12px 16px;border-radius:var(--radius-control);background:var(--background-raised);color:var(--site-muted)}
-.full-preview-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding-block:14px;max-inline-size:var(--site-frame-width);margin-inline:auto}
+.full-preview-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding-block:14px;max-inline-size:var(--site-frame-width)}
 .full-preview-header h1{font:690 clamp(18px,2.2vw,28px)/1.1 var(--site-display-font);letter-spacing:-.03em}
 .doc-preview{border:1px solid var(--site-brand-border);border-radius:var(--radius-dialog);background:var(--background-raised)}
 .preview-label{padding:13px 18px;border-block-end:1px solid var(--site-brand-border);border-start-start-radius:inherit;border-start-end-radius:inherit;background:var(--site-brand-paper);font-size:11px;letter-spacing:.08em;color:var(--site-muted);font-weight:650}
@@ -109,7 +113,7 @@
    their natural width, never less than the floor. Two kinds of part have no natural width: one that measures its container
    (Tailwind's @container) and one drawn along a track (a slider, meter, progress bar or resize handle). A preview holding
    either takes the whole stage. */
-.preview-stage{inline-size:fit-content;min-inline-size:min(100%,10rem);max-inline-size:100%;margin-inline:auto;text-align:center}
+.preview-stage{inline-size:fit-content;min-inline-size:min(100%,10rem);max-inline-size:100%;justify-self:center;text-align:center}
 .preview-stage:has([class*="@container"],input[type=range],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){inline-size:100%}
 
 .mobile-menu-toggle{display:none}
@@ -144,7 +148,7 @@
 }
 
 /* The catalog uses the same outer frame and sidebar width as the header. PageContent owns the body gutter. */
-.components-shell{display:flex;align-items:flex-start;max-inline-size:var(--site-frame-width);margin-inline:auto}
+.components-shell{display:flex;align-items:flex-start;max-inline-size:var(--site-frame-width)}
 .components-rail{position:sticky;inset-block-start:var(--site-nav-height);align-self:flex-start;block-size:calc(100dvh - var(--site-nav-height));border-inline-end:1px solid var(--site-brand-border)}
 .catalog-sidebar {
   --sidebar: var(--site-brand-paper);
@@ -195,7 +199,7 @@
 .components-card-link{display:flex;flex-direction:column;gap:2px;font-size:13px}
 .components-card-link span:not([data-slot=badge]){color:var(--site-muted);font-size:12px}
 .components-card-link .components-card-part{font-weight:600}
-.components-card-link .components-card-use{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;margin-block:2px}
+.components-card-link .components-card-use{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;padding-block:2px}
 .components-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .components-toolbar{display:flex;flex-direction:column;gap:10px;padding-block:10px;background:var(--site-surface);border-block-end:1px solid var(--site-brand-border)}
 /* Sticky only where everything fits in two rows; narrower screens get a taller toolbar that scrolls away. A focused card link keeps clear of the nav and the toolbar through a scroll margin on the link itself: a scroll padding on the root would also act on the toolbar's own buttons, and focusing one would scroll the page. */

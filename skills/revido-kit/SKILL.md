@@ -1,6 +1,6 @@
 ---
 name: revido-kit
-description: Use when building, editing, or composing React UI screens, forms, dashboards, or JSON specs with @revido/kit, or when fixing revido-kit/no-kit-restyle lint errors.
+description: Use when building, editing, or composing React UI screens, forms, dashboards, or JSON specs with @revido/kit, or when fixing revido-kit/no-kit-restyle or revido-kit/no-margin lint errors.
 ---
 
 # Revido Kit
@@ -74,7 +74,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.37.3",
+  "kitVersion": "0.38.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {
@@ -90,7 +90,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 | Rationalization | Reality | Fix |
 |---|---|---|
-| "`mt-4` is placement, so outer margins on a Kit component are fine." | Kit enforces zero outer margins on components and examples; parent layouts own spacing. | Move spacing to parent `flex`/`grid` `gap-*` and omit `mt-*`. |
+| "`mt-4` is placement, so outer margins on a Kit component are fine." | Parent layouts own spacing; `revido-kit/no-margin` reports margins and `space-x/y-*` on every element. | Move spacing to parent `flex`/`grid` `gap-*`, then padding. Only when neither can do it: a `spacing-exception: <reason>` comment. |
 | "Add `p-0` to `CardHeader` / `CardContent` inside `<Card padding=\"md\">`." | Mixing `Card` padding props with `p-0` resets conflicts with owned slot spacing. | Omit `p-0` and omit extra padding overrides on `CardHeader` / `CardContent`. |
 | "Keep `variant=\"destructive\"` or `text-blue-600` to ship fast." | Kit never uses `"destructive"` or Tailwind palette colors; both fail lint and contrast tokens. | Use `variant="danger"` or semantic props (`tone`, `variant`). |
 | "Compose isn't flexible enough without a `valueFormatter` callback." | Functions cannot serialize in `PageSpec` JSON and are stripped as unsupported. | Pass formatted string props (`valueText`, `caption`) and kebab `IconName` strings. |
@@ -107,7 +107,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ## Verification Gate
 
-1. Run `kitEslint` with `--max-warnings 0` (treats `revido-kit/no-kit-restyle` warnings as errors).
+1. Run `kitEslint` with `--max-warnings 0` (treats `revido-kit/no-kit-restyle` and `revido-kit/no-margin` warnings as errors).
 2. Run TypeScript check (`tsc --noEmit`).
 3. Run the project's tests, then complete the main interaction in a browser at desktop and phone widths.
 4. Verify light and dark themes render with no console errors.

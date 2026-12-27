@@ -13,6 +13,7 @@ export const previewMap = {
   "attachment-chip": () => import('@revido/kit/examples/attachment-chip'),
   "attachment-list": () => import('@revido/kit/examples/attachment-list'),
   "attachment-preview": () => import('@revido/kit/examples/attachment-preview'),
+  "audio-player": () => import('@revido/kit/examples/audio-player'),
   "auth-layout": () => import('@revido/kit/examples/auth-layout'),
   "avatar": () => import('@revido/kit/examples/avatar'),
   "avatar-fallback": () => import('@revido/kit/examples/avatar-fallback'),

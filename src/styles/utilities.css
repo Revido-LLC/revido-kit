@@ -433,3 +433,14 @@
   text-underline-offset: 0.2em;
 }
 [data-bubble="draft"][data-tone] { box-shadow: var(--bubble-ring, 0 0 #0000); }
+
+/*
+ * The two layers of an audio track, cut at --played. A cut on both keeps the gray from showing through the round ends.
+ * In right-to-left text the whole waveform is turned, so the cuts turn with it.
+ */
+@utility audio-played {
+  clip-path: inset(0 calc(100% - var(--played)) 0 0);
+}
+@utility audio-unplayed {
+  clip-path: inset(0 0 0 var(--played));
+}

@@ -18,9 +18,9 @@ import {
   FieldHelp,
   FieldLabel,
   fieldStyles,
-  splitDataAttributes,
   type FieldChromeProps,
 } from "../field/field";
+import { splitDataAttributes } from "../../lib/split-data-attributes";
 
 /** Classes for the 16px box, computed from React Aria's render state. */
 export function checkboxBoxClassName({

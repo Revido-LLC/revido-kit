@@ -18,7 +18,7 @@
     {
       "path": "components/record-provider.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-provider\n// Supply your own: loadSummaries, loadDetail, recordRefs\nimport { RecordProvider, RecordList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-provider\n// Supply your own: sendReminder, loadSummaries, loadDetail\nimport { RecordProvider, RecordList } from \"@revido/kit\";\nimport { Receipt, Stethoscope, Send } from \"lucide-react\";\n\nexport function Example() {\n  const recordTypes = {\n    invoice: { label: \"Invoice\", contextLabel: \"Customer\", icon: <Receipt /> },\n    patient: { label: \"Patient\", contextLabel: \"Practice\", icon: <Stethoscope /> },\n  };\n\n  return (\n    <RecordProvider\n      recordTypes={recordTypes}\n      actions={(record) => record.type === \"invoice\"\n        ? [{ id: \"remind\", label: \"Send reminder\", icon: <Send />, onAction: () => sendReminder(record.id) }]\n        : []}\n      loadSummaries={loadSummaries}\n      loadDetail={loadDetail}\n    >\n      <RecordList refs={[{ type: \"invoice\", id: \"i1\" }, { type: \"patient\", id: \"n1\" }]} />\n    </RecordProvider>\n  );\n}\n"
     }
   ],
   "meta": {

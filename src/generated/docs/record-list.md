@@ -331,19 +331,7 @@ Usage fragment · Supply the application values shown below.
   "definitions": {
     "shared1": {
       "type": "string",
-      "enum": [
-        "person",
-        "client",
-        "deal",
-        "proposal",
-        "project",
-        "feature",
-        "module",
-        "task",
-        "bug",
-        "meeting",
-        "doc"
-      ]
+      "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
     },
     "shared2": {
       "type": "object",
@@ -376,19 +364,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -461,20 +437,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [

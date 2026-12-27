@@ -5,8 +5,9 @@ import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProp
 import { cn } from "../../lib/cn";
 import { controlHeight, type ControlSize } from "../../lib/control-styles";
 import { railValueInset } from "../../lib/rail-value";
-import { FieldDescription, splitDataAttributes } from "../field/field";
-import { PropertyControlContext, PropertyRailContext } from "../property/property-field";
+import { FieldDescription } from "../field/field";
+import { splitDataAttributes } from "../../lib/split-data-attributes";
+import { PropertyControlContext, PropertyRailContext } from "../../lib/property-context";
 
 /** A labelled switch is as high as the controls beside it, and grows with a label of several lines. */
 const labelledHeight = {

@@ -1,6 +1,6 @@
 .page{min-block-size:calc(100dvh - var(--site-nav-height));padding-block-end:clamp(40px,7vw,96px)}
 .page :is(h1,h2,h3,p){margin:0}
-.inner{max-inline-size:1180px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+.inner{--edge:clamp(16px,4vw,48px);padding-inline:max(var(--edge),calc(50% - 590px + var(--edge)))}
 .hero{border-block-end:1px solid var(--site-brand-border);background:var(--site-brand-paper)}
 .hero .inner{display:grid;justify-items:start;gap:16px;padding-block:clamp(32px,5vw,64px)}
 .hero h1{max-inline-size:20ch;font:740 clamp(38px,6vw,72px)/.98 var(--site-display-font);letter-spacing:-.05em;text-wrap:balance}

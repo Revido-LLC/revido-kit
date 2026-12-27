@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentProps, type Key
 import { useObjectRef } from "react-aria";
 import { cn } from "../../lib/cn";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { useResizeObserver } from "../../lib/use-resize-observer";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -111,13 +112,7 @@ export function ChatThread({ messageIds, variant = "group", onLoadOlder, hasOlde
     const active = nodes && Array.from(nodes).some((node) => node.dataset.chatMessage === focusedId.current) ? focusedId.current : nodes?.[0]?.dataset.chatMessage;
     nodes?.forEach((node) => { node.tabIndex = node.dataset.chatMessage === active ? 0 : -1; });
   });
-  useEffect(() => {
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => restore());
-    if (contentRef.current) observer.observe(contentRef.current);
-    if (scrollRef.current) observer.observe(scrollRef.current);
-    return () => observer.disconnect();
-  }, [restore, scrollRef]);
+  useResizeObserver(scrollRef, () => restore(), [restore, scrollRef], { also: () => [contentRef.current] });
   useEffect(() => {
     mounted.current = true;
     return () => { mounted.current = false; clearTimeout(announceTimer.current); };

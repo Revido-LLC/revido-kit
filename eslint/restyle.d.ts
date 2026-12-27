@@ -28,3 +28,7 @@ export declare function findRestyle(
   component: string,
   classes: string[],
 ): { classes: string[]; hints: string[]; notes: string[] } | null;
+/** The classes that make space with a margin (`mt-4`, `-mx-2`, `mx-auto`, `space-y-2`), in order and without doubles. */
+export declare function findMargins(classes: string[]): string[];
+/** What to write in place of these margins. */
+export declare function marginHint(classes: string[]): string;

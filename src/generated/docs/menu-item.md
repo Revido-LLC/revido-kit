@@ -59,15 +59,25 @@ See [Menu](https://kit.revido.co/components/menu.md) for the complete compositio
 
 ## Examples
 
-### With a selection
+### Row actions
 
 Shows MenuItem in the Menu pattern. Use it when composing that part of Menu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div style={useBulkActionBarInset()}>…rows…</div>
-<BulkActionBar count={selected.length} onClear={clear} actions={<Button size="sm">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />
+<MenuTrigger>
+  <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
+  <Menu onAction={(key) => run(key)}>
+    <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">Edit</MenuItem>
+    <SubmenuTrigger>
+      <MenuItem>Move to</MenuItem>
+      <Menu>…</Menu>
+    </SubmenuTrigger>
+    <MenuSeparator />
+    <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+  </Menu>
+</MenuTrigger>
 ```
 
 ## Tokens

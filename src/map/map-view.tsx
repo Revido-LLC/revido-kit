@@ -8,6 +8,7 @@ import { Spinner } from "../components/spinner/spinner";
 import { cn } from "../lib/cn";
 import { surfaceTier } from "../lib/surface-styles";
 import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
+import { observeResize, useResizeObserver } from "../lib/use-resize-observer";
 import { useKitMessages } from "../providers/kit-messages";
 import { cameraFor, roundPoint, samePoint, type Camera } from "./geometry";
 import { GoogleMapContext } from "./map-context";
@@ -99,15 +100,7 @@ export function MapView({
   });
 
   // A map in a closed tab or a hidden pane has no size: it can neither be drawn nor fitted yet.
-  useIsomorphicLayoutEffect(() => {
-    const host = hostRef.current;
-    if (!host) return;
-    const update = () => setIsVisible(host.clientWidth > 0 && host.clientHeight > 0);
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(host);
-    return () => observer.disconnect();
-  }, []);
+  useResizeObserver(hostRef, (host) => setIsVisible(host.clientWidth > 0 && host.clientHeight > 0), [], { measuresFirst: true });
 
   useEffect(() => {
     const host = hostRef.current;
@@ -175,13 +168,11 @@ export function MapView({
   useEffect(() => {
     const host = hostRef.current;
     if (!map || !host) return;
-    const observer = new ResizeObserver(() => {
+    return observeResize([host], () => {
       const last = lastFitRef.current, center = map.getCenter();
       if (!last || !center || (last.width === host.clientWidth && last.height === host.clientHeight)) return;
       if (map.getZoom() === last.camera.zoom && samePoint(center.toJSON(), last.camera.center)) fit();
     });
-    observer.observe(host);
-    return () => observer.disconnect();
   }, [map, fit]);
 
   const zoomBy = (steps: number) => map?.setZoom((map.getZoom() ?? defaultZoom) + steps);

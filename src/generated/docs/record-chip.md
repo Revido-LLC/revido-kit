@@ -29,7 +29,7 @@ Read-only inline record reference for message and document prose.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` (required) | `string` |  | Resolved display label, or the saved label while loading. Omit the mention prefix. |
-| `type` (required) | `RecordType` |  | One of the 11 supported record types. |
+| `type` (required) | `RecordType` |  | A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`. |
 | `avatarUrl` | `string` |  | Picture of the person or company. |
 | `displayId` | `string` |  | Readable record ID, such as `ENG-123`. |
 | `href` | `string` |  | Where the chip links to. |
@@ -123,20 +123,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "type": {
       "type": "string",
-      "enum": [
-        "person",
-        "client",
-        "deal",
-        "proposal",
-        "project",
-        "feature",
-        "module",
-        "task",
-        "bug",
-        "meeting",
-        "doc"
-      ],
-      "description": "One of the 11 supported record types."
+      "description": "A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`."
     },
     "label": {
       "type": "string",
@@ -182,20 +169,7 @@ Usage fragment · Supply the application values shown below.
       "type": "object",
       "properties": {
         "type": {
-          "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "type": "string"
         }
       },
       "required": [

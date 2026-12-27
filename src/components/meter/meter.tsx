@@ -1,11 +1,13 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
+import { useRef, useState, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { Focusable, ProgressBar } from "react-aria-components";
 import { mergeProps, useFocusRing, useLocale, usePress } from "react-aria";
 import { cn } from "../../lib/cn";
+import { cachedNumberFormat } from "../../lib/intl-formatters";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { observeResize, useResizeObserver } from "../../lib/use-resize-observer";
 import { Tooltip } from "../tooltip/tooltip";
 import { meterTooltipOffset } from "./meter-tooltip-offset";
 
@@ -173,7 +175,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   const touchInteraction = useRef(false);
   const tapOpen = useRef<boolean | undefined>(undefined);
   const { locale } = useLocale();
-  const localeFormat = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format, [locale]);
+  const localeFormat = cachedNumberFormat(locale, { maximumFractionDigits: 6 }).format;
   const number = valueFormat ?? localeFormat;
   const marks = [...(target ? [target] : []), ...(markers ?? [])];
   const markLabels = useRef<HTMLDivElement>(null);
@@ -226,16 +228,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   const tooltipOffset = meterTooltipOffset(targets, activeId, scaleMax, barWidth);
   const cancelTouch = () => { tapped.current = null; tapOpen.current = undefined; touchInteraction.current = false; setActiveId(null); setOpen(tooltip && focused.current); };
   const thickness = size === "sm" ? "h-(--size-step-1)" : "h-(--size-step-2)";
-  useIsomorphicLayoutEffect(() => {
-    const element = barRef.current;
-    if (!element) return;
-    const measure = () => setBarWidth(element.getBoundingClientRect().width);
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [tooltip]);
+  useResizeObserver(barRef, (element) => setBarWidth(element.getBoundingClientRect().width), [tooltip], { measuresFirst: true });
   useIsomorphicLayoutEffect(() => {
     const container = markLabels.current;
     if (!container) { setCollidingLabels(NO_COLLISIONS); return; }
@@ -244,12 +237,8 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
       setCollidingLabels((previous) => sameKeys(previous, next) ? previous : next);
     };
     measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(container);
     // A label can change width without the container changing (a web font loads, the text changes).
-    for (const labelElement of container.querySelectorAll("[data-meter-mark-label]")) observer.observe(labelElement);
-    return () => observer.disconnect();
+    return observeResize([container, ...container.querySelectorAll("[data-meter-mark-label]")], measure);
   }, [showMarkLabels, markLayout, scaleMax]);
   const bar = <ProgressBar ref={barRef}
     value={value} minValue={0} maxValue={scaleMax} valueLabel={accessibleText} aria-label={label}

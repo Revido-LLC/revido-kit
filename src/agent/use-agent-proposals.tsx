@@ -16,6 +16,9 @@ export interface AgentProposalTargetProps extends AgentTargetProps {
   onProposalDecision?: (event: AgentProposalEvent) => Promise<void> | void;
 }
 
+/** Props of an adapter whose commands only change the view: nobody has to be named to review them. */
+export type AgentViewTargetProps = AgentTargetProps & Partial<Pick<AgentProposalTargetProps, "reviewer" | "onProposalDecision">>;
+
 type HandlerContext = { command: AgentCommand; decision: "apply" | "propose" | "requireApproval" | "deny"; signal: AbortSignal };
 interface PendingProposal {
   proposal: AgentProposal;
@@ -32,7 +35,7 @@ function identityOf({ instanceId, target }: AgentTargetProps): string {
 }
 
 /** Shared proposal lifecycle for optional adapters: retain drafts, prevent stale acceptance and emit human audit events. */
-export function useAgentProposals(props: AgentTargetProps & Partial<Pick<AgentProposalTargetProps, "reviewer" | "onProposalDecision">>) {
+export function useAgentProposals(props: AgentViewTargetProps) {
   const t = useKitMessages();
   const [pending, setPending] = useState<PendingProposal | null>(null);
   const current = useRef(props);

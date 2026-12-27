@@ -38,9 +38,11 @@ map package, and no type it publishes may need Google's types. Its examples run 
 - **Space with gaps, then container padding.** Use `flex` or `grid` with `gap-*`
   between siblings. If a region needs an inset, put padding on the region that
   owns it. Never put an outer margin on a component root or use `space-x-*` /
-  `space-y-*`. The only margin utilities in Kit are the marked edge breakouts
-  in `PageEdge` and `KanbanBoard`, where padding cannot make a child wider than
-  its padded parent. This applies to example render code and rich text too.
+  `space-y-*`. A margin is an exception for what gaps and padding cannot do, such as
+  the edge breakouts in `PageEdge` and `KanbanBoard`, and needs a
+  `spacing-exception: <reason>` comment on the same line or the line above. This
+  applies everywhere: examples, rich text, emails, the site and the test apps,
+  in classes and in CSS files. `src/spacing.test.ts` checks it.
 - **States via React Aria render-prop data attributes** with the
   `tailwindcss-react-aria-components` variants: `hover:`, `focus:`, `pressed:`,
   `focus-visible:`, `selected:`, `disabled:`, `invalid:`, `open:`, `entering:`,

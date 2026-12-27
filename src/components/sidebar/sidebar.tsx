@@ -28,7 +28,7 @@ import { MenuTrigger } from "../menu/menu";
 import { Spinner } from "../spinner/spinner";
 import { CountChip } from "../count-chip/count-chip";
 import { Sheet } from "../sheet/sheet";
-import { SegmentIndicator, useSegmentIndicator } from "../tabs/segment-indicator";
+import { SegmentIndicator, useSegmentIndicator } from "../../lib/segment-indicator";
 import { Tooltip } from "../tooltip/tooltip";
 
 /* ------------------------------------------------------------------------- */

@@ -3,7 +3,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { useState } from "react";
 import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { PropertyField, PropertyGrid, PropertyRailContext } from "./property-field";
+import { PropertyField, PropertyGrid } from "./property-field";
+import { PropertyRailContext } from "../../lib/property-context";
 import { PropertyNumber } from "./property-number";
 import { PropertyLink } from "./property-link";
 import { PropertySelect } from "./property-select";

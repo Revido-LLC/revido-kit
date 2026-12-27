@@ -6,7 +6,7 @@ import { Info, Plus } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
-import { usePageGutter } from "../page/page-gutter";
+import { usePageGutter } from "../../lib/page-gutter";
 import { StatusIcon, type StatusCategory } from "../status-icon/status-icon";
 import { Tooltip } from "../tooltip/tooltip";
 

@@ -15,8 +15,9 @@ import { chipRemoveButton, focusRing } from "../../lib/surface-styles";
 import { Badge, type BadgeTone } from "../badge/badge";
 import { BadgeDot } from "../badge/badge-dot";
 import { FieldHelp, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, type FieldChromeProps } from "../field/field";
-import { listBoxClassName, listBoxPopoverClassName } from "../select/select";
-import { useRemoteOptions } from "../option/use-remote-options";
+import { listBoxClassName, listBoxPopoverClassName } from "../../lib/list-box-styles";
+import { LoadFailure } from "../../lib/load-failure";
+import { useRemoteOptions } from "../../lib/use-remote-options";
 import { Spinner } from "../spinner/spinner";
 
 /** Searchable option; semantic tones are shared with Badge and DataGrid. */
@@ -162,15 +163,6 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
       {onCreate && query.trim() ? <CreateAction query={query.trim()} label={createLabel} isDisabled={!!locked || loading} onCreate={onCreate} /> : null}
     </Popover>
   </AriaComboBox>;
-}
-
-/** A failed search with a retry, inside a React Aria combo box. @internal */
-export function LoadFailure({ message, isDisabled, onRetry }: { message: string; isDisabled: boolean; onRetry: () => void }) {
-  const t = useKitMessages();
-  return <div role="alert" className="flex items-center gap-2 text-xs text-destructive">{message}
-    <AriaButton slot={null} isDisabled={isDisabled} onPress={onRetry}
-      className="rounded-button px-1.5 underline outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">{t("Retry")}</AriaButton>
-  </div>;
 }
 
 function CreateAction({ query, label, isDisabled, onCreate }: { query: string; label: string; isDisabled: boolean; onCreate: (query: string) => void }) {

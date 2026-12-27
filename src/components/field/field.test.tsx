@@ -2,7 +2,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { Input, TextField } from "react-aria-components";
 import { afterEach, describe, expect, it } from "vitest";
-import { FieldDescription, FieldError, FieldLabel, fieldControlVariants, splitDataAttributes } from "./field";
+import { FieldDescription, FieldError, FieldLabel, fieldControlVariants } from "./field";
+import { splitDataAttributes } from "../../lib/split-data-attributes";
 
 afterEach(cleanup);
 

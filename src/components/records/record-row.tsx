@@ -7,8 +7,8 @@ import { cn } from "../../lib/cn";
 import { interactiveRow, rowPadding } from "../../lib/surface-styles";
 import { Button } from "../button/button";
 import { RecordTypeIcon } from "./record-type-icon";
-import { useRecordProvider } from "./record-provider";
-import { recordTypeLabel, type RecordSummary } from "./types";
+import { useRecordProvider, useRecordTypes } from "./record-context";
+import { recordTypeLabel, type RecordSummary, type RecordTypes } from "./types";
 
 export interface RecordRowProps {
   /** The loaded record. */
@@ -23,10 +23,10 @@ export interface RecordRowProps {
 /** Two-line record content: leading glyph, title line with metadata, and the type/context line. */
 export function RecordRowVisual({ summary }: { summary: RecordSummary }) {
   const t = useKitMessages();
-  const type = recordTypeLabel(summary, t);
+  const type = recordTypeLabel(summary, t, useRecordTypes());
   return <>
     <span aria-hidden className="flex shrink-0 items-center justify-center self-start pt-0.5">
-      <RecordTypeIcon type={summary.type} label={summary.title} avatarUrl={summary.leading.kind === "avatar" ? summary.leading.src : undefined} />
+      <RecordTypeIcon type={summary.type} label={summary.title} avatarUrl={summary.leading.kind === "avatar" ? summary.leading.src : undefined} hasAvatar={summary.leading.kind === "avatar"} />
     </span>
     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className="flex min-w-0 items-center gap-2">
@@ -42,11 +42,11 @@ export function RecordRowVisual({ summary }: { summary: RecordSummary }) {
     </span>
   </>;
 }
-function description(summary: RecordSummary, t: KitMessageFormatter) { return [recordTypeLabel(summary, t), summary.context, summary.metric?.value].filter(Boolean).join(". ") + "."; }
-/** Two-line record opener for Rev lists. Use a plain ListRow for selectable work lists. */
+function description(summary: RecordSummary, t: KitMessageFormatter, recordTypes?: RecordTypes) { return [recordTypeLabel(summary, t, recordTypes), summary.context, summary.metric?.value].filter(Boolean).join(". ") + "."; }
+/** Two-line record opener for lists of mixed records. Use a plain ListRow for selectable work lists. */
 export function RecordRow({ summary, density = "compact", onOpen, className, ref }: RecordRowProps) {
   const provider = useRecordProvider();
-  const desc = description(summary, useKitMessages());
+  const desc = description(summary, useKitMessages(), provider?.recordTypes);
   const name = [summary.title, summary.identifier, summary.status?.label].filter(Boolean).join(", ");
   const open = () => (onOpen ?? provider?.openRecord)?.(summary);
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); event.currentTarget.focus(); open(); } };

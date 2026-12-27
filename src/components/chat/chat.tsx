@@ -4,7 +4,7 @@ import { Ban, Check, CheckCheck, CircleAlert, Clock3, FileText, ImageOff } from 
 import { useContext, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { mergeProps, useHover, useObjectRef } from "react-aria";
 import { cn } from "../../lib/cn";
-import { linkedText } from "../../lib/linked-text";
+import { linkedText } from "../link/linked-text";
 import { useKitMessages } from "../../providers/kit-messages";
 import { AudioPlayer, type AudioPlayerProps } from "../audio-player/audio-player";
 import { Avatar } from "../avatar/avatar";

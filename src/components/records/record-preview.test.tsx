@@ -2,14 +2,14 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { RecordPreview } from "./record-preview";
-import type { RecordSummary, RecordType } from "./types";
+import type { KnownRecordType, RecordSummary } from "./types";
 
 afterEach(cleanup);
 describe("RecordPreview direct props", () => {
   it("uses the copy table's context labels, never Context, and respects summary overrides", () => {
-    const labels: Record<RecordType, string> = { person: "Role", client: "Main contact", deal: "Client", proposal: "Client", project: "Client", feature: "Project", module: "Project", task: "Assignee", bug: "Project", meeting: "Client", doc: "Folder" };
+    const labels: Record<KnownRecordType, string> = { person: "Role", client: "Main contact", deal: "Client", proposal: "Client", project: "Client", feature: "Project", module: "Project", task: "Assignee", bug: "Project", meeting: "Client", doc: "Folder" };
     const summary: RecordSummary = { type: "deal", id: "1", title: "Record", leading: { kind: "icon", icon: "deal" }, context: "Acme", fields: [] };
-    for (const [type, label] of Object.entries(labels) as [RecordType, string][]) {
+    for (const [type, label] of Object.entries(labels) as [KnownRecordType, string][]) {
       const { container, unmount } = render(<RecordPreview summary={{ ...summary, type }} />);
       expect(container.querySelector('[data-slot="property-grid"]')).toHaveTextContent(`${label}Acme`);
       expect(screen.queryByText("Context")).toBeNull();

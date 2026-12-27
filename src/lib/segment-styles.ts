@@ -1,5 +1,5 @@
-import { controlHeight, controlIconSize } from "../../lib/control-styles";
-import { interactiveMotion, surfaceTier } from "../../lib/surface-styles";
+import { controlHeight, controlIconSize } from "./control-styles";
+import { interactiveMotion, surfaceTier } from "./surface-styles";
 
 /**
  * Shared visual contract for Tabs and exclusive segmented controls. The static

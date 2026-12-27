@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import { PropertyRailContext } from "../property/property-field";
+import { PropertyRailContext } from "../../lib/property-context";
 import { cn } from "../../lib/cn";
 import { Disclosure, type DisclosureProps } from "../disclosure/disclosure";
 

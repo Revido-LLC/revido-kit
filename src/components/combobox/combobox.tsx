@@ -18,7 +18,7 @@ import {
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
 import { controlAffordanceVariants } from "../../lib/control-styles";
-import { optionMatches, optionRank } from "../option/option-filter";
+import { optionMatches, optionRank } from "../../lib/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
 import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
@@ -32,13 +32,12 @@ import {
   type FieldSize,
 } from "../field/field";
 import {
-  listBoxClassName,
-  listBoxPopoverClassName,
   renderSelectItems,
   type SelectItems,
   type SelectOption,
   type SelectOptionSection,
 } from "../select/select";
+import { listBoxClassName, listBoxPopoverClassName } from "../../lib/list-box-styles";
 
 type Entry = SelectOption | SelectOptionSection | OptionSection;
 import { Spinner } from "../spinner/spinner";

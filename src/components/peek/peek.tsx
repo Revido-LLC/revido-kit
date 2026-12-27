@@ -27,12 +27,11 @@ import {
   DialogBody,
   DialogClose,
   DialogDescription,
-  DialogDescriptionProvider,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  useDescriptionWiring,
 } from "../dialog/dialog";
+import { DialogDescriptionProvider, useDescriptionWiring } from "../../lib/dialog-description";
 const MIN_WIDTH_PX = 320;
 const MAX_WIDTH_RATIO = 0.9;
 const RESIZE_STEP_PX = 24;

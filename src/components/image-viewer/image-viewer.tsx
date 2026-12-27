@@ -22,7 +22,7 @@ import { stillUntilReady } from "../../lib/overlay";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
-import { FocusTargets } from "../dialog/dialog";
+import { FocusTargets } from "../../lib/focus-targets";
 
 /** One image in an {@link ImageViewer}: the source, its alternative text and an optional caption. */
 export interface ImageViewerItem {

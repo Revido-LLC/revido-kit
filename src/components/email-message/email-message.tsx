@@ -4,7 +4,7 @@ import { Check, ChevronDown, CircleAlert, Clock3, Ellipsis, Paperclip, PencilLin
 import { useContext, useId, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactElement, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
-import { linkedText } from "../../lib/linked-text";
+import { linkedText } from "../link/linked-text";
 import { ScrollRegion } from "../../lib/scroll-region";
 import { useKitMessages } from "../../providers/kit-messages";
 import { AttachmentList } from "../attachment/attachment-list";

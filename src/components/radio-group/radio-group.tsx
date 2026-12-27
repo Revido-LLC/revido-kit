@@ -16,9 +16,9 @@ import {
   FieldDescription,
   FieldHelp,
   FieldLabel,
-  splitDataAttributes,
   type FieldChromeProps,
 } from "../field/field";
+import { splitDataAttributes } from "../../lib/split-data-attributes";
 
 /** Classes for the 16px circle, computed from React Aria's render state. */
 export function radioCircleClassName({

@@ -4,7 +4,8 @@ import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { personOption, type OptionLeading } from "../option/option";
 import { PropertySelect } from "./property-select";
-import { PropertyGrid, PropertyRailContext } from "./property-field";
+import { PropertyGrid } from "./property-field";
+import { PropertyRailContext } from "../../lib/property-context";
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 // React Aria distinguishes real pointer presses from virtual clicks.

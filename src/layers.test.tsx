@@ -66,7 +66,7 @@ describe("Kit semantic layers", () => {
   });
 
   it("keeps component and example code on the named tiers", () => {
-    expect(["src/components", "src/map", "src/agent", "src/compose"].flatMap((dir) => filesUnder(resolve(root, dir))).flatMap((path) => violations(relative(root, path), readFileSync(path, "utf8")))).toEqual([]);
+    expect(["src/components", "src/lib", "src/map", "src/agent", "src/compose"].flatMap((dir) => filesUnder(resolve(root, dir))).flatMap((path) => violations(relative(root, path), readFileSync(path, "utf8")))).toEqual([]);
   });
 
   it("mounts a popover inside its dialog panel", () => {

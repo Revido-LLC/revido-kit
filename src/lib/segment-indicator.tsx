@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
-import { isKeyboardModality } from "../../lib/interaction-modality";
-import { cn } from "../../lib/cn";
+import { isKeyboardModality } from "./interaction-modality";
+import { cn } from "./cn";
 import { segmentStyles } from "./segment-styles";
-import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect";
 
 /**
  * The sliding selected pill shared by `Tabs` and `SegmentedControl`. The two

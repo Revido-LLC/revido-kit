@@ -7,6 +7,7 @@ import { cn } from "../lib/cn";
 import { useModalPortalContainer } from "../lib/overlay";
 import { CATEGORY_COUNT, categoryColors } from "../tokens/categories";
 import { AVATAR_COLORS, avatarShades } from "../tokens/avatar-colors";
+import { clampToSrgb } from "../tokens/color";
 import { COMPOSER_SHADOW } from "../tokens/composer-shadow";
 import type { KitThemeSnapshot } from "../tokens/theme-snapshot";
 
@@ -39,11 +40,11 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
   const categories = Object.fromEntries(Array.from({ length: CATEGORY_COUNT }, (_, index) => {
     const { text, dot, tint: [color, percent] } = categoryColors(index, mode);
     const name = `--category-${index + 1}` as const;
-    return [[name, text], [`${name}-dot`, variables[name] ?? dot], ...(page ? [[`--badge-category-${index + 1}`, `color-mix(in srgb, ${color} ${percent}%, ${page})`]] : [])];
+    return [[name, clampToSrgb(text)], [`${name}-dot`, variables[name] ?? clampToSrgb(dot)], ...(page ? [[`--badge-category-${index + 1}`, `color-mix(in srgb, ${color} ${percent}%, ${page})`]] : [])];
   }).flat());
   const initials = Object.fromEntries(AVATAR_COLORS.flatMap((name) => {
     const { start, end, text } = avatarShades(name, mode);
-    return [[`--avatar-${name}`, start], [`--avatar-${name}-end`, end], [`--avatar-${name}-foreground`, text]];
+    return [[`--avatar-${name}`, start], [`--avatar-${name}-end`, end], [`--avatar-${name}-foreground`, text]].map(([key, shade]) => [key, clampToSrgb(shade!)]);
   }));
   const flat = "0 0 #0000";
   return {
@@ -58,7 +59,7 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
 /**
  * Scope a theme, with its font, to a subtree and its overlays. The overlay host escapes
  * clipping containers and stays inside an existing modal boundary.
- * The app loads the font's files itself.
+ * The font needs the Kit's stylesheet on the page (`@revido/kit/css` or `@revido/kit/css/base.css`); the app loads its files itself.
  */
 export function KitThemeScope({ theme, children, className }: KitThemeScopeProps) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);

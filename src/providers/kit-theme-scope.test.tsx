@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
+import { clampToSrgb } from "../tokens/color";
+import { renderTokensCss } from "../tokens/render";
 import { createTheme } from "../tokens/theme";
 import { createKitThemeSnapshot, type KitThemeSnapshot } from "../tokens/theme-snapshot";
 import { KitThemeScope } from "./kit-theme-scope";
@@ -29,6 +31,13 @@ it("keeps the pill buttons and badges of a snapshot from before they followed th
   const style = styleOf({ version: 1, mode: "light", variables: older });
   expect(style.getPropertyValue("--radius-button")).toBe("9999px");
   expect(style.getPropertyValue("--radius-badge")).toBe("9999px");
+});
+
+it("has the same colors as the stylesheet of that theme, also for a color most screens cannot show", () => {
+  const theme = createTheme({ name: "acme", colors: { brand: "#00FF00", success: { l: 0.6, c: 0.3, h: 150 } } });
+  const css = renderTokensCss([theme], clampToSrgb).split(".dark {")[0]!;
+  const written = Object.fromEntries([...css.matchAll(/^ {2}(--[\w-]+): (.+?);/gm)].map((match) => [match[1], match[2]]));
+  expect(createKitThemeSnapshot(theme).variables).toEqual(written);
 });
 
 it("applies the corners of a snapshot that has them", () => {

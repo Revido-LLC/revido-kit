@@ -31,7 +31,7 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `rows` | `number` |  | Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. |
+| `rows` | `number` |  | Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. The room is measured with the Kit's own padding: a class with more padding, such as `py-4`, takes it from the lines. |
 | `size` | `ControlSize` | `"md"` | Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the textarea; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
@@ -101,7 +101,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "rows": {
       "type": "number",
-      "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it."
+      "description": "Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. The room is measured with the Kit's own padding: a class with more padding, such as `py-4`, takes it from the lines."
     },
     "size": {
       "type": "string",

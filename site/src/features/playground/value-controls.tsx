@@ -3,6 +3,8 @@
 import {useState, type ReactNode} from 'react';
 import {Button, ColorPicker, FieldLabel, SegmentedControl, Select, SelectItem, Slider, TextField} from '@revido/kit';
 import {BRANDS, GRAYS, colorOf, withColor} from './choices';
+import {ScaleStrip} from '../colors/scale-strip';
+import type {Scale} from '../colors/scales';
 import {readColor} from './import-theme';
 import {CATEGORIES, PILL, differs, isChoice, readValue, valueOf, withValue, type ChoiceValue, type Look, type NumberValue, type Scope} from './model';
 import {currentText, fullName, optionLabel, valueByPath, valueText} from './value-text';
@@ -59,7 +61,7 @@ function ValueChoice({value, look, scope, onChange, label = value.label, note}: 
 }
 
 /** A color as a swatch and as text. What is typed stays as typed; the theme takes it once it is a color. */
-function ColorField({path, look, onChange, label = fullName(path), note}: Omit<ControlProps, 'scope'>) {
+function ColorField({path, look, onChange, label = fullName(path), note, scale}: Omit<ControlProps, 'scope'> & {scale?: Scale}) {
   const color = colorOf(look, path);
   const [draft, setDraft] = useState({text: '', from: ''});
   const text = draft.from === color ? draft.text : color;
@@ -80,6 +82,21 @@ function ColorField({path, look, onChange, label = fullName(path), note}: Omit<C
       }} />
     </div>
     {path === 'colors.brand' && <Dots label="Brand color quick picks" colors={BRANDS.map(brand => ({...brand, id: brand.color}))} value={color} onChange={set} />}
+    {scale && <ScaleStrip scale={scale} compact />}
+    {note}
+  </div>;
+}
+
+/** A status color in one line with its shades below: chosen once, then rarely touched. */
+export function StatusColor({scale, look, onChange, note}: {scale: Scale; look: Look; onChange: Change; note?: ReactNode}) {
+  const {path, label} = scale;
+  const color = colorOf(look, path);
+  return <div className={styles.status}>
+    <div className={styles.fieldHead}>
+      <ColorPicker size="sm" aria-label={`Pick ${label.toLowerCase()} color`} value={color} onChange={hex => onChange(withColor(look, path, hex), `${label} ${hex.toUpperCase()}`, path)} />
+      <FieldLabel elementType="span">{label}</FieldLabel><span className={styles.hint}>{color}</span>
+    </div>
+    <ScaleStrip scale={scale} compact />
     {note}
   </div>;
 }
@@ -90,7 +107,7 @@ export function Dots({label, colors, value, onChange}: {label: string; colors: r
     tiles={colors.map(each => ({id: each.id, label: each.label, picture: <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="12" fill={each.color} /></svg>}))} />;
 }
 
-export function GrayChoice({look, onChange, note}: {look: Look; onChange: Change; note?: ReactNode}) {
+export function GrayChoice({look, onChange, note, scale}: {look: Look; onChange: Change; note?: ReactNode; scale?: Scale}) {
   const color = colorOf(look, 'colors.gray');
   const known = GRAYS.find(gray => gray.color === color);
   const set = (hex: string) => onChange(withColor(look, 'colors.gray', hex), `Grays ${GRAYS.find(gray => gray.color === hex)?.label.toLowerCase() ?? hex}`, 'colors.gray');
@@ -98,6 +115,7 @@ export function GrayChoice({look, onChange, note}: {look: Look; onChange: Change
     <TileGroup label="Grays" hint={known?.label ?? color} shape="dot" value={known?.id} onChange={id => set(GRAYS.find(gray => gray.id === id)!.color)}
       tiles={GRAYS.map(gray => ({id: gray.id, label: gray.label, picture: <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="12" fill={gray.color} /></svg>}))}
       after={<ColorPicker size="sm" aria-label="Pick a tint for the grays" value={color} onChange={set} />} />
+    {scale && <ScaleStrip scale={scale} compact />}
     {note}
   </div>;
 }
@@ -119,7 +137,7 @@ function CategoryColors({look, onChange, note}: {look: Look; onChange: Change; n
 }
 
 /** The right control for any theme value. */
-export function ValueControl({path, chips = false, ...props}: ControlProps & {chips?: boolean}) {
+export function ValueControl({path, chips = false, ...props}: ControlProps & {chips?: boolean; /** Shows every shade below a main color. */ scale?: Scale}) {
   if (path === CATEGORIES) return <CategoryColors {...props} />;
   if (path === 'colors.gray') return <GrayChoice {...props} />;
   if (path.startsWith('colors.')) return <ColorField path={path} {...props} />;

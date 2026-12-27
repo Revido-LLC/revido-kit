@@ -15,6 +15,7 @@ const shortcutKey = 'mod+k';
 const pages = [
   {slug:'components', component:'Components', description:'Browse the component catalog', category:'catalog', href:'/components'},
   {slug:'examples', component:'Examples', description:'Try ready-made pages', category:'starters', href:'/examples'},
+  {slug:'colors', component:'Colors', description:'Choose a few colors and get every shade, hover, border and text color', category:'starters', href:'/colors'},
   {slug:'playground', component:'Theme editor', description:'Click any part of an app and make it look like yours', category:'starters', href:'/playground'},
   {slug:'quickstart', component:'Quickstart', description:'Install and set up Kit in React', category:'docs', href:'/docs'},
   {slug:'builder', component:'Page builder', description:'Build a React page by chatting', category:'studio', href:'/build'},
@@ -100,7 +101,7 @@ export function SpotlightSearch({components}: {components: readonly SearchCompon
   useShortcut(shortcutKey, () => onOpenChange(!open));
 
   const searching = open && Boolean(query.trim());
-  const matchingPages = searching ? searchComponents(query, pages) : pages.slice(0, 4);
+  const matchingPages = searching ? searchComponents(query, pages) : pages.slice(0, 5);
   const matchingComponents = searching
     ? searchComponents(query, components).slice(0, 20)
     : suggested.flatMap(slug => components.find(component => component.slug === slug) ?? []);

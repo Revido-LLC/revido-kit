@@ -5,6 +5,9 @@ import { ChatBubble, ChatThread } from "../../src/components/chat";
 import { Button } from "../../src/components/button/button";
 import { Command, CommandGroup, CommandItem, CommandList } from "../../src/components/command/command";
 import { Menu, MenuItem, MenuTrigger } from "../../src/components/menu/menu";
+import { PropertyField, PropertyGrid, PropertyRailContext } from "../../src/components/property/property-field";
+import { PropertySelect } from "../../src/components/property/property-select";
+import { PropertyValue } from "../../src/components/property/property-value";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarProvider, SidebarSection } from "../../src/components/sidebar";
 import { cn } from "../../src/lib/cn";
 import { KitProvider } from "../../src/providers/kit-provider";
@@ -68,6 +71,10 @@ createRoot(document.getElementById("root")!).render(
         <MenuTrigger><Button>Serif</Button><Menu><MenuItem>Open</MenuItem></Menu></MenuTrigger>
       </KitThemeScope>
       <div className="flex flex-col gap-2 text-2xs">
+        <PropertyRailContext value><PropertyGrid>
+          <PropertyField label="Owner"><PropertyValue>Ana</PropertyValue></PropertyField>
+          <div data-testid="picker"><p>Pick who checks this work before it goes out.</p><PropertySelect label="Reviewer" layout="field" value={null} options={[]} onChange={() => {}} /></div>
+        </PropertyGrid></PropertyRailContext>
         <p data-testid="label" className="label-case">Label</p>
         <p data-testid="before" className="uppercase tracking-wide">Label</p>
         <p data-testid="caller" className={cn("label-case", "normal-case tracking-tight")}>Label</p>

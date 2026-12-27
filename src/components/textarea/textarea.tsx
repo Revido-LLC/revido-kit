@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn";
 import { controlMultilineVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 
 export type TextareaProps = ComponentProps<"textarea"> & {
-  /** Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. */
+  /** Lines the empty field has room for; longer text makes it grow. Without it the field starts at one line, or at four in a browser that cannot grow it. The room is measured with the Kit's own padding: a class with more padding, such as `py-4`, takes it from the lines. */
   rows?: number;
   /** Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;

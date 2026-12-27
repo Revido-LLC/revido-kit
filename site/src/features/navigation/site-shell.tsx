@@ -13,6 +13,7 @@ import {RevidoMark} from '../brand/revido-mark';
 const links = [
   {href: '/components', label: 'Components'},
   {href: '/examples', label: 'Examples'},
+  {href: '/colors', label: 'Colors'},
   {href: '/playground', label: 'Theme editor'},
   {href: '/docs', label: 'Quickstart'},
 ] as const;

@@ -36,6 +36,10 @@
   [data-slot="kit-theme-portals"] {
     font-family: var(--font-sans);
     font-feature-settings: var(--font-features);
+  }
+
+  /* How letters are drawn is the page's choice, so a scope leaves it alone. */
+  html {
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -86,8 +90,12 @@
   [data-slot="record-rail"] > :not([data-slot="record-section"]) {
     padding-inline: var(--size-step-4);
   }
-  :is([data-slot="record-main-content"], [data-slot="record-rail"]) > [data-slot="record-section"] + *,
-  :is([data-slot="record-main-content"], [data-slot="record-rail"]) > * + [data-slot="record-section"] {
+  /* Written out in full: with `:is(…)` in front, Chrome styles everything after a Kit part again when
+     that part is added or removed (e2e/restyle.spec.ts measures it). */
+  [data-slot="record-main-content"] > [data-slot="record-section"] + *,
+  [data-slot="record-rail"] > [data-slot="record-section"] + *,
+  [data-slot="record-main-content"] > * + [data-slot="record-section"],
+  [data-slot="record-rail"] > * + [data-slot="record-section"] {
     border-block-start: 1px solid var(--color-border-subtle);
   }
 }

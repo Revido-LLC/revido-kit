@@ -128,12 +128,14 @@ describe("every Kit utility class resolves to real CSS", () => {
       for (let group = /\(([^()]*)\)/.exec(text); group; group = /\(([^()]*)\)/.exec(text)) {
         const parts = group[1]!.split(",");
         if (parts.some(ends)) return true;
-        const stands = group[1]!.includes("§") ? "§" : parts.every((part) => /[.#[][^\s>+~]*$/.test(part.trim())) ? "._" : "";
+        // `:not(.y)` says what an element is not, so it narrows nothing.
+        const isNot = text.slice(0, group.index).endsWith(":not");
+        const stands = group[1]!.includes("§") ? "§" : !isNot && parts.every((part) => /[.#[][^\s>+~]*$/.test(part.trim())) ? "._" : "";
         text = text.slice(0, group.index) + stands + text.slice(group.index + group[0].length);
       }
       return text.split(",").some(ends);
     };
-    expect(["._:is(.row:has(a) *)", ".x:not(:has([y=\"1\"])) *", ".x>div:has(>.y)>p", ".x:has(a) > :first-child", ":is(.x:has(a), .y) *", ".x:has(a) :is(.y, p)"].map(slow)).toEqual([true, true, true, true, true, true]);
+    expect(["._:is(.row:has(a) *)", ".x:not(:has([y=\"1\"])) *", ".x>div:has(>.y)>p", ".x:has(a) > :first-child", ":is(.x:has(a), .y) *", ".x:has(a) :is(.y, p)", ".x:has(a) :not(.y)", ".x:has(a) > :not([hidden])"].map(slow)).toEqual(Array(8).fill(true));
     expect([".row:has(a *) ._", ".x:has(>p:last-child)+[data-y]", ".x:has(a), .y *", ".x:has(.y)", ".x:has(a) :is(.y, .z)", ":is(.x:has(a), .y *) .z", ".x:has(a) .y:not(:hover)"].map(slow)).toEqual([false, false, false, false, false, false, false]);
 
     // Tailwind nests its rules; a selector is only whole with the ones around it.

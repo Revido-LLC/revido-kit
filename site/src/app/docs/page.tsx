@@ -1,5 +1,6 @@
 import {Button, Card, Icon, Link, MessageCopyButton, PageInset, Prose} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
+import {importText, scriptText} from '../../features/playground/export-theme';
 import {CodeBlock} from '../../features/catalog/code-block';
 import {StructuredData} from '../../features/seo/json-ld';
 import {pageMetadata} from '../../features/seo/metadata';
@@ -45,17 +46,23 @@ export default function Docs() {
       <p>Import Tailwind and the Kit styles once in your global stylesheet:</p>
       <CodeBlock label="Global stylesheet code">{`@import "tailwindcss";\n@import "${installPackage}/css";`}</CodeBlock>
       <p>The Kit stylesheet includes its tokens, theme and source scanning. For dark mode, put the <code>dark</code> class on the document&apos;s <code>html</code> element.</p>
-      <h2>2. Load the font</h2>
+      <h2 id="colors">2. Choose your colors</h2>
+      <p>Your brand color is enough. The Kit makes every shade, hover, border and text color from it, for light and dark. Write your theme to a stylesheet with a small script, and run it again when a color changes:</p>
+      <CodeBlock label="Theme script code">{scriptText({'colors.brand': '#0F766E'}, '', installPackage)}</CodeBlock>
+      <p>Then import it after the Kit&apos;s own styles:</p>
+      <CodeBlock label="Theme stylesheet code">{importText(installPackage)}</CodeBlock>
+      <p><Link href="/colors">See every shade of your colors</Link>, or <Link href="/playground">change corners, depth and font too</Link> in the theme editor. Without this step your app has the Kit&apos;s own look.</p>
+      <h2>3. Load the font</h2>
       <p>For Next.js, load the Kit&apos;s self-hosted Inter font in the root layout:</p>
       <CodeBlock label="Next.js font code">{`import { revidoFont } from "${installPackage}/next/font";\n\n<html className={revidoFont.variable}>\n  {/* Your application */}\n</html>`}</CodeBlock>
       <p>For other React setups, import the font stylesheet in your global CSS instead:</p>
       <CodeBlock label="Font stylesheet code">{`@import "${installPackage}/css/fonts.css";`}</CodeBlock>
-      <h2>3. Wrap your app</h2>
+      <h2>4. Wrap your app</h2>
       <p>The provider connects Kit navigation to your router and sets up motion. For Next.js App Router, wrap your application with the adapter:</p>
       <CodeBlock label="Next.js provider code">{`import { NextKitProvider } from "${installPackage}/next";\n\n<NextKitProvider>{children}</NextKitProvider>`}</CodeBlock>
       <p>For other React apps, use <code>KitProvider</code>. Pass its <code>navigate</code> callback to use your router for links and buttons with an <code>href</code>.</p>
       <CodeBlock label="React provider code">{`import { KitProvider } from "${installPackage}";\n\n<KitProvider navigate={(href) => router.push(href)}>\n  {children}\n</KitProvider>`}</CodeBlock>
-      <h2>4. Use a component</h2>
+      <h2>5. Use a component</h2>
       <CodeBlock label="Button example code">{`import { Button } from "${installPackage}";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</CodeBlock>
       <p>Use labels for form fields and accessible names for icon-only controls. Each component reference includes its documented keyboard behavior and usage guidance where available.</p>
       <Link href="/components">Browse components <Icon as={ArrowUpRight} size="sm" /></Link>

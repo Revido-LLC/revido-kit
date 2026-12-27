@@ -28,7 +28,7 @@ import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
 import { Tooltip } from "../tooltip/tooltip";
-import { PropertyRailContext } from "../property/property-field";
+import { PropertyRailContext } from "../../lib/property-context";
 import {
   FieldHelp,
   FieldLabel,

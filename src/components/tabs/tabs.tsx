@@ -26,9 +26,9 @@ import { cn } from "../../lib/cn";
 import { useKitMessages } from "../../providers/kit-messages";
 import { interactiveMotion } from "../../lib/surface-styles";
 import { Menu, MenuItem } from "../menu/menu";
-import { SegmentIndicator, useSegmentIndicator } from "./segment-indicator";
-import { segmentStyles } from "./segment-styles";
-import { PageGutterBoundary } from "../page/page-gutter";
+import { SegmentIndicator, useSegmentIndicator } from "../../lib/segment-indicator";
+import { segmentStyles } from "../../lib/segment-styles";
+import { PageGutterBoundary } from "../../lib/page-gutter";
 
 type TabsSize = "sm" | "md";
 

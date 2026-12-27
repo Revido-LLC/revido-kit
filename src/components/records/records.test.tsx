@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { RecordCard, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow, useRecordHistory } from "./index";
+import { RecordCard, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow, recordTypeLabel, useRecordHistory } from "./index";
 import { RecordChip } from "./record-chip";
-import type { RecordRef, RecordSummary } from "./types";
+import type { RecordAction } from "../record-drawer";
+import type { RecordRef, RecordSummary, RecordTypes } from "./types";
 import { KitProvider } from "../../providers/kit-provider";
 afterEach(cleanup);
 const summary: RecordSummary = { type: "deal", id: "d1", href: "/deals/d1", title: "Acme Mobile App", identifier: "ACME-D1", leading: { kind: "status", category: "done" }, status: { label: "Won", category: "done" }, context: "Acme Corp", metric: { label: "Value", value: "€12,000" }, fields: [{ key: "owner", label: "Owner", value: "Sales User" }] };
@@ -98,6 +99,17 @@ describe("Record surfaces", () => {
     rerender(<RecordList refs={refs.slice(0, 2)} results={[{ status: "ok", summary: first }, { status: "unavailable" }]} />);
     await waitFor(() => expect(document.activeElement).toBe(screen.getByText("This record isn't available to you")));
   });
+  it("moves between rows that open no page, which are buttons", async () => {
+    const own = (id: string): RecordSummary => ({ ...summary, id, type: "invoice", title: `Invoice ${id}`, href: undefined });
+    const own12 = refs.map(({ id }) => own(id));
+    render(<RecordList refs={own12} results={own12.map((record) => ({ status: "ok", summary: record }))} />);
+    const first = screen.getByRole("button", { name: /Invoice d0/ });
+    first.focus();
+    fireEvent.keyDown(first, { key: "ArrowDown" });
+    expect(screen.getByRole("button", { name: /Invoice d1,/ })).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Show 2 more" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: /Invoice d10/ })).toHaveFocus());
+  });
   it("localizes list announcements and uses theme tokens in light and dark", () => {
     for (const theme of ["light", "dark"]) {
       const view = render(<div data-theme={theme}><KitProvider motion={false} messages={{ "1 record isn't available to you": "One unavailable record", "{count} records": "{count} entries" }}><RecordList refs={refs.slice(0, 2)} results={[{ status: "ok", summary }, { status: "unavailable" }]} /></KitProvider></div>);
@@ -189,12 +201,79 @@ describe("unsafe record links", () => {
   });
 });
 
-
 describe("record types this Kit does not know", () => {
-  it("shows the type as it came instead of failing", () => {
-    const summary = { type: "invoice", id: "1", title: "INV-204", leading: { kind: "status", category: "todo" }, context: "Harbor Studio", fields: [] } as unknown as RecordSummary;
-    render(<RecordPreview summary={summary} />);
-    expect(screen.getByText("invoice")).toBeInTheDocument();
-    expect(screen.getByText("INV-204")).toBeInTheDocument();
+  const invoice: RecordSummary = { type: "invoice", id: "1", href: "/invoices/1", title: "Website redesign", identifier: "INV-204", leading: { kind: "icon", icon: "invoice" }, context: "Harbor Studio", fields: [] };
+  const recordTypes: RecordTypes = { invoice: { label: "Invoice", contextLabel: "Customer", icon: <svg data-testid="invoice-icon" /> }, patient: { label: "Patient" } };
+  const loaders = { loadSummaries: async () => [], loadDetail: async () => ({ status: "ok" as const, detail: { sections: [] } }) };
+  const glyphOf = (container: HTMLElement, slot: string) => container.querySelector(`[data-slot="${slot}"] svg`);
+
+  it("shows the type as it came, with the document icon, instead of failing", () => {
+    const { container } = render(<><RecordRow summary={invoice} /><RecordPreview summary={invoice} /><RecordChip type="constructor" label="Odd" /></>);
+    expect(screen.getAllByText("invoice")).toHaveLength(2);
+    expect(glyphOf(container, "record-row")).toHaveClass("lucide-file-text");
+    expect(glyphOf(container, "record-chip")).toHaveClass("lucide-file-text");
+    expect(screen.queryByText("Customer")).toBeNull();
+  });
+  it("reads the app's label, context label and icon in every surface", async () => {
+    const { container } = render(<RecordProvider {...loaders} recordTypes={recordTypes}>
+      <RecordRow summary={invoice} /><RecordCard summary={invoice} /><RecordPreview summary={invoice} /><RecordPreview type="invoice" title="INV-205" />
+      <RecordChip type="invoice" label="Website redesign" onOpen={() => {}} /><RecordList refs={[invoice]} results={[{ status: "ok", summary: invoice }]} />
+    </RecordProvider>);
+    expect(screen.queryByText("invoice")).toBeNull();
+    for (const slot of ["record-row", "record-card", "record-preview", "record-chip", "record-list"]) expect(glyphOf(container, slot), slot).toHaveAttribute("data-testid", "invoice-icon");
+    expect(container.querySelector('[data-slot="record-row"]')).toHaveAttribute("aria-description", "Invoice. Harbor Studio.");
+    expect(container.querySelector('[data-slot="record-card"] a')).toHaveAttribute("aria-description", "Invoice. Harbor Studio");
+    expect(container.querySelector('[data-slot="property-grid"]')).toHaveTextContent("CustomerHarbor Studio");
+    expect(screen.getByRole("button", { name: "Website redesign, Invoice" })).toHaveAttribute("data-type", "invoice");
+    fireEvent.click(container.querySelector('[data-slot="record-row"]')!);
+    expect(await screen.findByRole("heading", { name: "Website redesign, Invoice" })).toBeInTheDocument();
+  });
+  it("replaces the name and icon of a type the Kit knows and leaves the rest alone", () => {
+    const { container } = render(<RecordProvider {...loaders} recordTypes={{ deal: { label: "Opportunity" }, client: { label: "Customer", icon: <svg data-testid="customer-icon" /> } }}>
+      <RecordPreview summary={summary} /><RecordChip type="client" label="Acme" onOpen={() => {}} /><RecordRow summary={{ ...summary, type: "task" }} />
+    </RecordProvider>);
+    expect(screen.getByText("Opportunity")).toBeInTheDocument();
+    expect(glyphOf(container, "record-preview")).toHaveClass("lucide-handshake");
+    expect(container.querySelector('[data-slot="property-grid"]')).toHaveTextContent("ClientAcme Corp");
+    expect(screen.getByRole("button", { name: "Acme, Customer" })).toContainElement(screen.getByTestId("customer-icon"));
+    expect(screen.getByText("Task")).toBeInTheDocument();
+  });
+  it("shows initials for an own type that brings an avatar, and the avatar of a chip", () => {
+    const patient: RecordSummary = { ...invoice, type: "patient", title: "Noor Haddad", leading: { kind: "avatar", name: "Noor Haddad" } };
+    const { container } = render(<RecordProvider {...loaders} recordTypes={recordTypes}><RecordRow summary={patient} /><RecordChip type="patient" label="Noor Haddad" avatarUrl="/noor.png" /></RecordProvider>);
+    expect(container.querySelector('[data-slot="record-row"] [aria-hidden="true"]')).toHaveTextContent("NH");
+    expect(container.querySelector('[data-slot="record-chip"] img')).toHaveAttribute("src", "/noor.png");
+  });
+  it("labels a record outside React with the app's types", () => {
+    expect(recordTypeLabel(invoice)).toBe("invoice");
+    expect(recordTypeLabel(invoice, undefined, recordTypes)).toBe("Invoice");
+    expect(recordTypeLabel({ ...invoice, type: "constructor" }, undefined, recordTypes)).toBe("constructor");
+  });
+  it("opens a panel for a type whose name cannot be part of a cookie name", async () => {
+    render(<RecordPeek summary={{ ...invoice, type: "purchase (order" }} onClose={vi.fn()} loadDetail={loaders.loadDetail} />);
+    expect(await screen.findByRole("heading", { name: "Website redesign, purchase (order" })).toBeInTheDocument();
+  });
+});
+
+describe("record actions of the app", () => {
+  const loaders = { loadSummaries: async () => [], loadDetail: async () => ({ status: "ok" as const, detail: { sections: [] } }) };
+  it("puts them between Ask Rev and Open page, for the record that is open", async () => {
+    const remind = vi.fn();
+    const actions = vi.fn((record: RecordSummary): RecordAction[] => [{ id: "remind", label: "Send reminder", icon: <svg />, onAction: () => remind(record.id) }]);
+    render(<RecordProvider {...loaders} actions={actions} onAskRev={vi.fn()}><RecordRow summary={summary} /></RecordProvider>);
+    fireEvent.click(screen.getByRole("link", { name: /Acme Mobile App/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "Send reminder" }));
+    expect(remind).toHaveBeenCalledWith("d1");
+    expect(actions).toHaveBeenCalledWith(summary);
+    expect(screen.getByRole("button", { name: "Ask Rev about this" })).toBeInTheDocument();
+  });
+  it("hands a related record over through onOpenRelated, before the older name", async () => {
+    const related = { ...summary, id: "d2", title: "Next deal" };
+    const onOpenRelated = vi.fn(() => true), older = vi.fn(() => true);
+    render(<RecordProvider {...loaders} loadDetail={async () => ({ status: "ok", detail: { sections: [{ key: "r", title: "Related", records: [related] }] } })} onOpenRelated={onOpenRelated} onOpenWorkspaceIssue={older}><RecordRow summary={summary} /></RecordProvider>);
+    fireEvent.click(screen.getByRole("link", { name: /Acme Mobile App/ }));
+    fireEvent.click(await screen.findByRole("link", { name: /Next deal/ }));
+    expect(onOpenRelated).toHaveBeenCalledWith(related, expect.any(Function));
+    expect(older).not.toHaveBeenCalled();
   });
 });

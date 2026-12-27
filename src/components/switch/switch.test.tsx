@@ -3,7 +3,8 @@ import { act, cleanup, createEvent, fireEvent, render, screen } from "@testing-l
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Switch, switchTrackClassName } from "./switch";
-import { PropertyField, PropertyRailContext } from "../property/property-field";
+import { PropertyField } from "../property/property-field";
+import { PropertyRailContext } from "../../lib/property-context";
 
 afterEach(cleanup);
 

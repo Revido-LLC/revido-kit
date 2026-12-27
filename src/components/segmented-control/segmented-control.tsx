@@ -7,8 +7,8 @@ import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effec
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option } from "../option/option";
 import { Tooltip } from "../tooltip/tooltip";
-import { SegmentIndicator, useSegmentIndicator } from "../tabs/segment-indicator";
-import { segmentStyles } from "../tabs/segment-styles";
+import { SegmentIndicator, useSegmentIndicator } from "../../lib/segment-indicator";
+import { segmentStyles } from "../../lib/segment-styles";
 
 export interface SegmentedControlOption<T extends string> extends Omit<Option, "id"> {
   value: T;

@@ -1,10 +1,11 @@
 "use client";
 import { defineExamples } from "../../lib/examples";
-import { RecordChip, type RecordChipType } from "./record-chip";
+import { RecordChip } from "./record-chip";
 import { RecordPreview } from "./record-preview";
+import type { KnownRecordType } from "./types";
 
-const types: RecordChipType[] = ["person", "client", "deal", "proposal", "project", "feature", "module", "task", "bug", "meeting", "doc"];
-const names: Record<RecordChipType, string> = { person: "Ana Costa", client: "Acme", deal: "Renewal", proposal: "Platform proposal", project: "Mobile app", feature: "Navigation", module: "Billing", task: "Review scope", bug: "Login fails", meeting: "Planning", doc: "Requirements" };
+const types: KnownRecordType[] = ["person", "client", "deal", "proposal", "project", "feature", "module", "task", "bug", "meeting", "doc"];
+const names: Record<KnownRecordType, string> = { person: "Ana Costa", client: "Acme", deal: "Renewal", proposal: "Platform proposal", project: "Mobile app", feature: "Navigation", module: "Billing", task: "Review scope", bug: "Login fails", meeting: "Planning", doc: "Requirements" };
 const preview = <RecordPreview type="feature" displayId="HBR-WEB-1" title="Navigation" status={{ label: "In review", tone: "info" }} properties={[{ label: "Project", value: "Harbor Web" }, { label: "Owner", value: "Ana Costa" }]} href="/features/navigation" />;
 
 export const { meta, examples } = defineExamples({

@@ -1,8 +1,15 @@
-import type { Option } from "./option";
+/** The searchable part of an `Option`. */
+interface FilterableOption {
+  label: string;
+  /** Compact text beside the label in the list. */
+  meta?: string;
+  /** Other words that find it. */
+  keywords?: string[];
+}
 
 /** Match one option's label, list metadata and aliases, preserving identity when labels repeat. */
 export function optionMatches(
-  option: Pick<Option, "label" | "keywords" | "meta">,
+  option: FilterableOption,
   query: string,
   match: (text: string, query: string) => boolean,
 ): boolean {
@@ -14,7 +21,7 @@ export function optionMatches(
  * one starts with it, 2 otherwise. A list shows the lowest first.
  */
 export function optionRank(
-  option: Pick<Option, "label" | "keywords">,
+  option: FilterableOption,
   query: string,
   startsWith: (text: string, query: string) => boolean,
 ): 0 | 1 | 2 {

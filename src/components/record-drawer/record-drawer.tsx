@@ -8,7 +8,7 @@ import { useShortcut } from "../kbd/use-shortcut";
 import { Peek } from "../peek/peek";
 import { RecordHeader } from "./record-header";
 import { RecordSectionPlacementContext } from "./record-section";
-import { PropertyRailContext } from "../property/property-field";
+import { PropertyRailContext } from "../../lib/property-context";
 import { RecordEditsContext, usePendingEdits } from "./use-pending-edits";
 
 export interface RecordNavigation {

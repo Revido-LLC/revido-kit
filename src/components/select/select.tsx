@@ -24,10 +24,10 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
-import { surfaceTier } from "../../lib/surface-styles";
+import { listBoxClassName, listBoxPopoverClassName } from "../../lib/list-box-styles";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
-import { kitLayerStyle, popoverMotion, useOverlayPlacement } from "../../lib/overlay";
+import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
 import {
   FieldHelp,
   FieldLabel,
@@ -57,15 +57,6 @@ export type SelectItems = Array<SelectOption | SelectOptionSection | OptionSecti
 
 const isSection = (entry: SelectOption | SelectOptionSection | OptionSection): entry is SelectOptionSection | OptionSection =>
   "items" in entry || "options" in entry;
-
-/** Popover surface for listbox overlays (Select, ComboBox). */
-export const listBoxPopoverClassName = cn(
-  `z-popover min-w-(--trigger-width) overflow-hidden rounded-control border border-border-subtle ${surfaceTier.popover} text-popover-foreground shadow-popover outline-none`,
-  popoverMotion,
-  "duration-(--duration-base)",
-);
-
-export const listBoxClassName = "max-h-(--size-step-72) overflow-auto p-1 outline-none";
 
 export interface SelectItemProps extends Omit<ListBoxItemProps<object>, "className" | "children" | "style"> {
   className?: string;

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "../components/link/link";
+import { Link } from "./link";
 
 /** Where a link in a text ends: a full stop after it, or a bracket around it, is not part of it. */
 function linkLength(part: string): number {

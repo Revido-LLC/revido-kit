@@ -8,7 +8,7 @@ import { DatePicker, DateRangePicker } from "./date-picker";
 import { meta } from "./date-picker.examples";
 import { parseDateTime, type CalendarDateTime } from "./index";
 import { ModalPortalContext } from "../../lib/overlay";
-import { PropertyRailContext } from "../property/property-field";
+import { PropertyRailContext } from "../../lib/property-context";
 
 afterEach(cleanup);
 

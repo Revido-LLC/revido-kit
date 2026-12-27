@@ -117,7 +117,7 @@ describe("Kit component sizing", () => {
   });
 
   it("keeps Kit roots parent sized and overlay widths token mapped", () => {
-    const files = [...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/map")), ...filesUnder(resolve(root, "src/editor")).filter((path) => path.endsWith(".examples.tsx")), resolve(root, "src/lib/example-matrix.tsx")];
+    const files = [...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/map")), ...filesUnder(resolve(root, "src/editor")).filter((path) => path.endsWith(".examples.tsx")), ...filesUnder(resolve(root, "src/lib"))];
     const rootErrors = files.flatMap((path) => violations(relative(root, path), readFileSync(path, "utf8")));
     expect(rootErrors, rootErrors.join("\n")).toEqual([]);
     const rawErrors = [...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/editor")), ...filesUnder(resolve(root, "src/map"))].flatMap((path) => rawInternalSizes(relative(root, path), readFileSync(path, "utf8")));

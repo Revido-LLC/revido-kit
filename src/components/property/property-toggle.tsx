@@ -7,7 +7,7 @@ import { controlHeight, type ControlSize, type ControlVariant } from "../../lib/
 import { interactiveChip, pressShadow } from "../../lib/surface-styles";
 import { Button } from "../button/button";
 import { Switch } from "../switch/switch";
-import { PropertyControlContext, PropertyRailContext } from "./property-field";
+import { PropertyControlContext, PropertyRailContext } from "../../lib/property-context";
 
 export interface PropertyToggleProps {
   /** Visible label of a chip; accessible name of a switch. */

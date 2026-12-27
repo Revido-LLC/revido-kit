@@ -10,12 +10,30 @@ docs site, generated docs and tests depend on it. Reference implementation:
 src/components/<name>/
   <name>.tsx            # the component(s)
   <name>.examples.tsx   # REQUIRED — meta + examples (drives the hub, docs, llms.txt)
-  <name>.test.tsx       # behaviour tests (jsdom: `// @vitest-environment jsdom`)
+  <name>.test.tsx       # behaviour tests (jsdom: `// @vitest-environment jsdom`); `<name>.<topic>.test.tsx` splits a long one
+  <part>.tsx, <part>.ts # optional: a part, context, hook or helper of this folder; tests of plain code are <part>.test.ts
+  <name>.actions.ts     # optional: its agent actions (`defineAgentActions`), without React
+  <name>.recipe.tsx     # optional: a complete example that imports from `@revido/kit`, shown in the docs and compiled against the package
+  <name>.demo.tsx       # optional: a larger demo that several examples files share; never exported
   <slug>.guide.md       # optional: set-up that fits no prop or example; added to the component's docs page and llms-full.txt
   index.ts              # public exports of this folder only
 ```
 
 Register the folder once in `src/components/index.ts` (`export * from "./<name>";`).
+
+## Structure
+
+`src/structure.test.ts` checks these rules.
+
+- **Layers**: `src/lib`, `src/hooks` and `src/providers` never import `src/components` at run time
+  (`import type` is fine). What needs a component lives in that component's folder.
+- **No cycles**: files never import each other at run time, directly or through others. Move what both
+  need, often a context, into a file of its own (`records/record-context.ts`).
+- **Folders are closed**: another component folder may import only what your `index.ts` exports. What
+  several folders share without being public goes in `src/lib`. The few existing exceptions are listed in
+  the test, and that list only shrinks.
+- **Barrel**: `src/components/index.ts` lists every folder once, in alphabetical order.
+- **File endings**: only the ones under "Files" above.
 
 `src/editor/` and `src/map/` are optional package entries (`/editor`, `/map`) with their own flat
 folder. The same rules and guard tests apply. Nothing outside `src/map/` may import it, it needs no

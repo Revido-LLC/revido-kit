@@ -8,7 +8,7 @@ import { railValueControl } from "../../lib/rail-value";
 import { Button } from "../button/button";
 import { TextField } from "../input/text-field";
 import { Popover } from "../popover/popover";
-import { PropertyControlContext, PropertyRailContext } from "./property-field";
+import { PropertyControlContext, PropertyRailContext } from "../../lib/property-context";
 
 export interface PropertyLinkProps {
   /** Accessible name of the field and its edit button. */

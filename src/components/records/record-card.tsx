@@ -8,7 +8,7 @@ import { KanbanCard } from "../kanban/kanban-card";
 import { PropertyValue } from "../property/property-value";
 import { RecordRowVisual } from "./record-row";
 import { recordTypeLabel, type RecordSummary } from "./types";
-import { useRecordProvider } from "./record-provider";
+import { useRecordProvider } from "./record-context";
 
 export interface RecordCardProps {
   /** The loaded record. */
@@ -27,7 +27,7 @@ export function RecordCard({ summary, density = "compact", onOpen, className, re
   const open = () => (onOpen ?? provider?.openRecord)?.(summary);
   const fields = summary.fields.filter((field) => field.value).slice(0, 3);
   const title = [summary.title, summary.identifier, summary.status?.label].filter(Boolean).join(", ");
-  const description = [recordTypeLabel(summary, t), summary.context, summary.metric?.value].filter(Boolean).join(". ");
+  const description = [recordTypeLabel(summary, t, provider?.recordTypes), summary.context, summary.metric?.value].filter(Boolean).join(". ");
   const content = <><span className="flex min-w-0 gap-2"><RecordRowVisual summary={summary} /></span>{fields.length ? <span aria-hidden className="flex max-h-(--size-step-14) flex-wrap gap-x-3 gap-y-0 overflow-hidden ps-6 text-xs text-foreground-secondary">{fields.map((field) => <PropertyValue key={field.key}>{field.label} {field.value}</PropertyValue>)}</span> : null}</>;
   const classes = cn("flex h-auto min-h-(--size-step-11) w-full flex-col items-stretch justify-start gap-1.5 rounded-card p-3 text-start text-body font-normal whitespace-normal text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring", density === "default" && "py-4");
   const click = (event: MouseEvent<HTMLAnchorElement>) => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); event.currentTarget.focus(); open(); } };

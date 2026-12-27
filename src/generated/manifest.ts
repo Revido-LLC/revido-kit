@@ -1692,7 +1692,7 @@ export const manifest: KitManifest = {
           },
           "recordingId": {
             "type": "string",
-            "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was."
+            "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was; when the new one fails too, it waits for a press."
           },
           "label": {"type":"string","description":"Accessible name, for example \"Voice message from Jan\". Defaults to `name`, then \"Audio\"."},
           "name": {"type":"string","description":"File name, used for the download."},

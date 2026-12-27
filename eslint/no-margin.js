@@ -6,9 +6,12 @@
 import { classStrings, classTokens } from "./class-strings.js";
 import { findMargins, marginHint } from "./restyle.js";
 
-const CLASS_ATTRIBUTE = /class(?:Name)?$/i;
+const CLASS_ATTRIBUTE = /class(?:Names?)?$/i;
 const CLASS_HELPERS = new Set(["cn", "clsx", "cx", "cva", "tv", "twMerge", "twJoin", "classNames"]);
 const REASON = /spacing-exception:\s*\S/;
+
+/** The object behind `{ … } as CSSProperties` and `satisfies`. */
+const plain = (node) => (/^TS(?:As|Satisfies|NonNull)Expression$/.test(node?.type) ? plain(node.expression) : node);
 
 /** @type {import("eslint").Rule.RuleModule} */
 const noMargin = {
@@ -44,8 +47,9 @@ const noMargin = {
       JSXAttribute(node) {
         const name = node.name.type === "JSXIdentifier" ? node.name.name : "";
         if (CLASS_ATTRIBUTE.test(name)) return check(node.value, [node, node.parent]);
-        if (name !== "style" || node.value?.expression?.type !== "ObjectExpression") return;
-        for (const property of node.value.expression.properties) {
+        const styles = name === "style" ? plain(node.value?.expression) : undefined;
+        if (styles?.type !== "ObjectExpression") return;
+        for (const property of styles.properties) {
           const key = property.type === "Property" && !property.computed ? String(property.key.name ?? property.key.value) : "";
           if (!key.startsWith("margin") || /^0(?:px|rem|em)?$/.test(String(property.value.value)) || isExcused([property, node, node.parent])) continue;
           context.report({ node: property, messageId: "margin", data: { classes: key, hint: marginHint([]) } });

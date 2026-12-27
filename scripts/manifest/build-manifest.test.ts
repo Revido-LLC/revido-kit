@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderAllDocs, type RegistryComponent } from "../build-docs";
 import { buildManifest, candidateFromExample, candidatesFromExample, renderCatalogs } from "./build-manifest";
+import { toAgentManifest, toRuntimeManifest } from "./small-manifests";
 import { extendManifest, getComponent } from "../../src/manifest/index";
 import type { KitManifest } from "../../src/manifest/types";
 
@@ -238,6 +239,10 @@ describe("extendManifest", () => {
     expect(getComponent("missing", extended)).toBeUndefined();
     expect(base.components.some((entry) => entry.name === "AppCard")).toBe(false);
     expect(() => extendManifest(base, [base.components[0]!])).toThrow(/duplicate/i);
+    const small = toRuntimeManifest(base);
+    expect(extendManifest(small, [app]).components.at(-1)).toBe(app);
+    expect(() => extendManifest(small, [base.components[0]!])).toThrow(/duplicate/i);
+    expect(extendManifest(toAgentManifest(base), [{ name: "AppCard", actions: [] }]).components.at(-1)!.name).toBe("AppCard");
     expect(() => extendManifest(base, [{ ...app, slug: base.components[0]!.slug }])).toThrow(/duplicate/i);
   }, 120_000);
 });

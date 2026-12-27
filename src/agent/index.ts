@@ -2,6 +2,7 @@ export { defineAgentActions } from "./definitions";
 export type { AgentActionDeclaration, AgentActionDefinition } from "./definitions";
 export { validateCommand, agentCommandSchema } from "./validate-command";
 export { resolvePolicy } from "./policy";
+export { agentManifest } from "../generated/manifest.agent";
 export { AgentBridge, useAgentBridge, useAgentTarget, kit } from "./bridge";
 export type { AgentBridgeProps } from "./bridge";
 export type { AgentCommand, AgentResult, AgentDecision, AgentPolicy, AgentValidation, AgentValidationError, AgentActionContext, AgentActionArgs, AgentActionHandler, AgentActionHandlers, AgentTargetHandlers } from "./types";

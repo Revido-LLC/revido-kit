@@ -13,7 +13,7 @@ import type { PageSpec, SpecElement, SpecValidationError } from "./types";
 
 export interface KitRendererProps {
   spec: unknown;
-  /** The components a spec may use. Pass a `KitManifest` that includes your own to extend them. */
+  /** The components a spec may use. To add your own, pass `extendManifest(runtimeManifest, [...])`. */
   manifest?: RuntimeManifest;
   data?: unknown;
   state?: unknown;

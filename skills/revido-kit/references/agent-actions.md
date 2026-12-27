@@ -47,9 +47,10 @@ useAgentTarget(tabsActions, instanceId, {
   authorization and persistence through `onCommand` / `onResult`; `policy`
   decides apply, propose, require approval or deny. Destructive actions always
   require approval.
-- `AgentBridge` knows every Kit action by itself. Pass `manifest` (see
-  `extendManifest` in `@revido/kit/manifest`) only for actions of your own;
-  that import adds the complete manifest to the bundle.
+- `AgentBridge` knows every Kit action by itself. Pass `manifest` only for
+  actions of your own: `extendManifest(agentManifest, [...])`, with `agentManifest`
+  from `@revido/kit/agent` and `extendManifest` from `@revido/kit/manifest`. The
+  complete `manifest` works too, but adds over a megabyte to the bundle.
 - `useAgentBridge()` returns the nearest bridge (`run(command)`), if any.
 
 ## Validate commands

@@ -124,6 +124,35 @@ describe("AudioPlayer", () => {
     expect(clockOf("Voice message")).toHaveTextContent(/^0:20$/);
   });
 
+  it("does not keep asking for a new address when that one fails too, until the next press", async () => {
+    const renew = vi.fn();
+    const player = (key: number) => <AudioPlayer src={`/a.ogg?key=${key}`} recordingId="r1" label="Voice message" duration={20} onError={renew} />;
+    const { rerender } = render(player(1));
+    const audio = audioOf("Voice message");
+    const failAndRenew = async (key: number) => { await act(async () => { fireEvent.error(audio); }); await act(async () => rerender(player(key))); };
+    await act(async () => press("Play"));
+    await failAndRenew(2);
+    expect(screen.getByRole("group")).toHaveAttribute("data-state", "playing");
+    await failAndRenew(3);
+    expect(renew).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("button", { name: "Play" })).toBeVisible();
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
+    // Once it has been heard, a later failure may continue again.
+    await act(async () => press("Play"));
+    fireEvent.playing(audio);
+    await failAndRenew(4);
+    expect(screen.getByRole("group")).toHaveAttribute("data-state", "playing");
+  });
+
+  it("stops when its address is taken away", async () => {
+    const { rerender } = render(<AudioPlayer src="/a.ogg" label="Voice message" duration={20} />);
+    await act(async () => press("Play"));
+    rerender(<AudioPlayer label="Voice message" duration={20} />);
+    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledOnce();
+    expect(HTMLMediaElement.prototype.load).toHaveBeenCalledOnce();
+    expect(screen.getByText("Audio unavailable")).toBeVisible();
+  });
+
   it("opens a download of another site in a new tab, and one of its own in place", () => {
     const { rerender } = render(<AudioPlayer src="/a.ogg" downloadHref="https://files.example/a.ogg" />);
     expect(screen.getByRole("link")).toHaveAttribute("target", "_blank");

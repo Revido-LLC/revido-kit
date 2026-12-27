@@ -105,7 +105,7 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
       className={cn(popoverSurface, popoverWidths[size], className)}
       style={kitLayerStyle}
     >
-      <MenuList data-slot="menu" {...props} />
+      <MenuList data-slot="menu" isSubmenu={isSubmenu} {...props} />
     </AriaPopover>
   );
 }
@@ -307,9 +307,9 @@ export function ContextMenu<T extends object>({
 }
 
 /** The list itself. A sheet or dialog opened from one of its items gives focus back to what opened this menu. */
-function MenuList<T extends object>({ ref, ...props }: AriaMenuProps<T> & { ref?: Ref<HTMLDivElement> }) {
+function MenuList<T extends object>({ ref, isSubmenu, ...props }: AriaMenuProps<T> & { ref?: Ref<HTMLDivElement>; isSubmenu?: boolean }) {
   const remember = useRememberOpeners();
-  const reopened = useReopenFocus<HTMLDivElement>();
+  const reopened = useReopenFocus<HTMLDivElement>(!isSubmenu);
   const refs = useMemo(() => mergeRefs<HTMLDivElement>(remember, reopened, ref), [remember, reopened, ref]);
   return <AriaMenu ref={refs} className={menuListClass} {...props} />;
 }

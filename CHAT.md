@@ -199,9 +199,9 @@ Attachment forms (all have stable `id`):
   to four. Without a caption the time stands on the image. Supply a separate bubble
   for additional images. Broken URLs show the unavailable state.
 - `{ kind: "document", name, size?, onOpen? }`: filename, icon and formatted size.
-- `{ kind: "audio", label, src, name?, duration?, peaks?, downloadHref?, onDownload?, onEnded?, children? }`:
+- `{ kind: "audio", label, src, name?, duration?, peaks?, preload?, downloadHref?, onDownload?, onPlay?, onPause?, onEnded?, onError?, children? }`:
   plays in `AudioPlayer`, in the colors of the bubble; `children` (a transcript) go below it. A renewed
-  `src` with the same `id`, such as a signed link that expired, does not interrupt the sound.
+  `src` with the same `id`, such as a signed link that expired, does not interrupt the sound. Renew an expired link in `onError`; the sound then continues where it was.
 - `{ kind: "audio" | "video", label, children?, unavailable? }`: consumer player,
   voice note or video-thumbnail slot. Without content it shows unavailable media.
 - `{ kind: "unavailable", label? }`: an explicit expired/missing media state.

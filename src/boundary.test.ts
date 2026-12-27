@@ -63,8 +63,8 @@ describe("Kit boundary", () => {
     expect(importPath("agent/index.ts", "generated/manifest.runtime.ts")).toBeUndefined();
     // The walk does find what an entry reaches, and leaves types out.
     expect(importPath("manifest/index.ts", "generated/manifest.ts")).toEqual(["manifest/index.ts", "generated/manifest.ts"]);
-    expect(importPath("agent/index.ts", "generated/manifest.agent.ts")).toContain("agent/bridge.tsx");
-    expect(importPath("compose/index.ts", "generated/manifest.runtime.ts")).toContain("compose/renderer.tsx");
+    expect(importPath("agent/bridge.tsx", "generated/manifest.agent.ts")).toBeDefined();
+    expect(importPath("compose/renderer.tsx", "generated/manifest.runtime.ts")).toBeDefined();
     expect(importPath("generated/manifest.agent.ts", "manifest/types.ts")).toBeUndefined();
   });
 

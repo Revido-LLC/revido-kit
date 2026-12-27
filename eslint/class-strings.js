@@ -13,16 +13,21 @@ export function classTokens(node) {
   return tokens;
 }
 
+/** Strings that are compared or looked up, not used as classes: `view === "my-tasks"`, `styles["m-1"]`. */
+const NOT_CLASSES = { SwitchCase: ["test"], MemberExpression: ["property"] };
+const isComparison = (node) => node.type === "BinaryExpression" && /^[!=]==?$/.test(node.operator);
+
 /** Every string and template part under a node: cn() arguments, object keys and conditionals alike. */
 export function classStrings(node, found = [], seen = new Set()) {
   if (!node || typeof node.type !== "string" || seen.has(node)) return found;
   seen.add(node);
+  if (isComparison(node)) return found;
   if (node.type === "Literal" || node.type === "TemplateElement") {
     found.push(node);
     return found;
   }
   for (const key of Object.keys(node)) {
-    if (key === "parent" || key === "loc" || key === "range") continue;
+    if (key === "parent" || key === "loc" || key === "range" || NOT_CLASSES[node.type]?.includes(key)) continue;
     const child = node[key];
     if (Array.isArray(child)) child.forEach((each) => classStrings(each, found, seen));
     else if (child && typeof child === "object") classStrings(child, found, seen);

@@ -76,7 +76,7 @@ export const Specimen = memo(function Specimen({slug, name, parent, variants, ex
             {variants.map(variant => <figure key={variant.id} data-look={variant.id} className="flex min-w-0 flex-col gap-1.5">
               {variants.length > 1 && <figcaption className="text-2xs text-foreground-tertiary">{variant.label}</figcaption>}
               <KitThemeScope theme={variant.theme} className="flex min-w-0 flex-1">
-                <div className="min-w-0 flex-1 overflow-x-auto rounded-card border border-border bg-background p-6 text-body text-foreground"><KitProvider>
+                <div className="grid min-w-0 flex-1 grid-cols-1 items-start overflow-x-auto rounded-card border border-border bg-background p-6 text-body text-foreground"><KitProvider>
                   <PreviewStage><PreviewBoundary fallback={<span data-problem>This preview could not be drawn.</span>}>{piece.render()}</PreviewBoundary></PreviewStage>
                 </KitProvider></div>
               </KitThemeScope>

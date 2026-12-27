@@ -2136,7 +2136,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download.",
-      "docs": "Plays one recording, in the familiar form of a voice message: play and pause, a waveform to press or drag, the time,\nthe speed and a quiet download. It takes the colors of what it stands on, such as a sent or received chat bubble, and\nfits from about 200px wide, below about 230px in two rows. Nothing is loaded before the first press, and starting one\npauses every other player on the page.\n\nUse for voice messages, call recordings and other single sounds; in a chat, an attachment of kind `audio` with a\n`src` shows it. Not for video, playlists or a sound that starts by itself.",
+      "docs": "Plays one recording, in the familiar form of a voice message: play and pause, a waveform to press or drag, the time,\nthe speed and a quiet download. It takes the colors of what it stands on, such as a sent or received chat bubble, and\nfits from about 200px wide, below about 230px in two rows. Nothing is loaded before the first press, and starting one\npauses every other player on the page. It gives way itself to any other sound of an `<audio>` or `<video>` element on\nthe page that is not muted.\n\nUse for voice messages, call recordings and other single sounds; in a chat, an attachment of kind `audio` with a\n`src` shows it. Not for video, playlists or a sound that starts by itself.",
       "whenToUse": [
         "Voice messages, call recordings and other single sounds.",
         "In a chat: give the ChatBubble attachment of kind \"audio\" a `src`, with the same props. The player takes the colors of the bubble.",
@@ -2248,7 +2248,7 @@
           "name": "onError",
           "type": "(() => void)",
           "required": false,
-          "description": "The file could not be loaded or played. The player shows this and offers another try.",
+          "description": "The file could not be loaded or played. The player shows this and offers another try. The place to renew an expired address, see `recordingId`.",
           "source": "kit"
         },
         {
@@ -2284,7 +2284,7 @@
           "name": "recordingId",
           "type": "string",
           "required": false,
-          "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was.",
+          "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was; when the new one fails too, it waits for a press.",
           "source": "kit"
         },
         {

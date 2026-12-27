@@ -96,7 +96,7 @@ describe("Kit spacing", () => {
 
   it("takes the browser margin off every heading, paragraph and list of its own", () => {
     expect(withBrowserMargin("a.tsx", 'const a = <><p>Text</p><h2 className={cn("m-0 truncate", look)}>Title</h2></>;')).toEqual(["a.tsx:1: <p>"]);
-    const files = ["components", "editor", "map", "compose", "next", "providers", "lib"].flatMap((dir) => filesUnder(resolve(root, "src", dir)))
+    const files = ["components", "editor", "map", "agent", "compose", "next", "providers", "lib"].flatMap((dir) => filesUnder(resolve(root, "src", dir)))
       .filter((path) => !/\.(?:test|examples|demo|recipe)\.tsx$/.test(path));
     expect(files.flatMap((path) => withBrowserMargin(relative(root, path), readFileSync(path, "utf8")))).toEqual([]);
   });

@@ -323,10 +323,10 @@ specs load neither the agent runtime nor TipTap. To render editor specs, install
 the Kit's optional editor peers and register `editorComponentMap` from
 `@revido/kit/compose/editor`. Its fixed lazy entries load the editor engine
 only when an editor node renders; ordinary `/compose` consumers do not need those peers.
-The renderer knows every Kit component without the `manifest` prop; import
-`@revido/kit/manifest`, over a megabyte, in the browser only when you need it there.
-Apps can extend the manifest
-and pass an explicit `components` map to register their own React components.
+The renderer knows every Kit component without the `manifest` prop. For components
+of your own, pass `extendManifest(runtimeManifest, [...])`, with `runtimeManifest` from
+`/compose` and `extendManifest` from `/manifest`; the complete `manifest` works too, but
+adds over a megabyte to the bundle. Also pass an explicit `components` map to register their own React components.
 The map replaces the defaults; import `componentMap` from `/compose` and pass
 `components={{ ...componentMap, MyComponent }}` to explicitly extend them.
 For editor specs, use `components={{ ...componentMap, ...editorComponentMap }}`.

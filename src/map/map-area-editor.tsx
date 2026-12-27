@@ -295,8 +295,9 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], d
       return true;
     };
     if (go()) return;
-    const stopObserving = observeResize([map.getDiv()], () => { if (go()) stopObserving(); });
-    return stopObserving;
+    let stopObserving = () => {};
+    stopObserving = observeResize([map.getDiv()], () => { if (go()) stopObserving(); });
+    return () => stopObserving();
   }, [map, corners, othersKey]);
   // Another map, as for another theme, has new markers: the one that was dragged is gone.
   useEffect(() => dropDrag, [map, isDisabled, dropDrag]);

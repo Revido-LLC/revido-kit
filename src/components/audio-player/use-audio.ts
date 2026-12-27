@@ -50,14 +50,23 @@ export function useAudio({ src: givenSrc, recordingId, duration: knownDuration, 
   }
   /** The sound that broke off, and when. */
   const broken = useRef<{ id: string; at: number } | undefined>(undefined);
+  /** Off once a renewed address continues by itself, until sound is heard: when that one fails too, trying stops. */
+  const mayResume = useRef(true);
   // The browser starts a new address at zero: another recording belongs there, a renewed one where it was. Set before
   // the browser reports that zero.
   useIsomorphicLayoutEffect(() => {
+    // Taking the address away does not stop what is loaded, and nothing on the page could stop it after this.
+    if (!src && audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+      audioRef.current.load();
+    }
     pendingPosition.current = position || undefined;
     // Whoever was listening still is, for a moment. Later a sound that starts by itself would be a surprise.
     const wasListening = broken.current && broken.current.id === id && performance.now() - broken.current.at < RESUME_WITHIN;
     broken.current = undefined;
-    if (wasListening) play();
+    if (!wasListening) return;
+    play();
+    mayResume.current = false;
   }, [src]);
 
   // One sound at a time, whoever owns the other player. A muted video makes no sound.
@@ -83,7 +92,7 @@ export function useAudio({ src: givenSrc, recordingId, duration: knownDuration, 
   }, [isPlaying, duration, trackRef]);
 
   const fail = () => {
-    if (isPlaying && recordingId !== undefined) broken.current = { id: recordingId, at: performance.now() };
+    if (isPlaying && mayResume.current && recordingId !== undefined) broken.current = { id: recordingId, at: performance.now() };
     setPlaying(false);
     setWaiting(false);
     setFailed(true);
@@ -103,6 +112,7 @@ export function useAudio({ src: givenSrc, recordingId, duration: knownDuration, 
       audio.load();
     }
     applyRate(audio, rate);
+    mayResume.current = true;
     setPlaying(true);
     audio.play().catch((error: unknown) => {
       // Paused or replaced before it began, or the browser wants another press. Neither says anything about the file.
@@ -133,7 +143,7 @@ export function useAudio({ src: givenSrc, recordingId, duration: knownDuration, 
 
   const audioProps: AudioHTMLAttributes<HTMLAudioElement> = {
     onPlay: () => { setPlaying(true); onPlay?.(); },
-    onPlaying: () => setWaiting(false),
+    onPlaying: () => { mayResume.current = true; setWaiting(false); },
     onWaiting: () => setWaiting(true),
     onCanPlay: arrive,
     onPause: () => {

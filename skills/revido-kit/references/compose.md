@@ -74,8 +74,10 @@ if (!result.ok) console.error(result.errors);
   map receives the validated command.
 
 - The renderer knows every Kit component by itself. Pass `manifest` only for a
-  vocabulary of your own (`extendManifest`): importing `@revido/kit/manifest`
-  adds the complete manifest, over a megabyte, to the bundle.
+  vocabulary of your own: `extendManifest(runtimeManifest, [...])`, with
+  `runtimeManifest` from `@revido/kit/compose` and `extendManifest` from
+  `@revido/kit/manifest`. The complete `manifest` works too, but adds over a
+  megabyte to the bundle.
 
 ## Compose with bounded decisions
 

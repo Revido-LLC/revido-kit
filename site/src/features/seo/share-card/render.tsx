@@ -40,25 +40,25 @@ export async function renderShareCard(card: ShareCard): Promise<ImageResponse> {
   const [inter500, inter640, bricolage] = await Promise.all([font('inter-500.ttf'), font('inter-640.ttf'), font('bricolage-760.ttf')]);
   const size = titleSize(card.title);
   return new ImageResponse(
-    <div style={{display: 'flex', width: '100%', height: '100%', background: PAPER, color: INK, fontFamily: 'Inter'}}>
-      <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, padding: '58px 40px 58px 68px'}}>
+    <div style={{display: 'flex', width: '100%', height: '100%', background: PAPER, color: INK, fontFamily: 'Inter', padding: '58px 58px 58px 68px', gap: 40}}>
+      <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 16, fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em'}}>
           <svg width="52" height="52" viewBox="0 0 1600 1600" fill="none">
             <circle cx="800" cy="800" r="800" fill={BLUE} />
             <path d={MARK_PATH} fill={PAPER} transform="translate(-48, 0)" />
           </svg>
-          <span style={{display: 'flex'}}>Revido<span style={{color: '#55555e', fontWeight: 500, marginLeft: 10}}>Kit</span></span>
+          <span style={{display: 'flex', gap: 10}}>Revido<span style={{color: '#55555e', fontWeight: 500}}>Kit</span></span>
         </div>
         <div style={{display: 'flex', flexDirection: 'column', gap: 18}}>
           <div style={{display: 'flex', fontSize: 24, fontWeight: 600, color: BLUE, textTransform: 'uppercase', letterSpacing: '0.08em'}}>{card.eyebrow}</div>
-          <div style={{display: 'flex', flexDirection: 'column', fontFamily: 'Bricolage', fontWeight: 700, fontSize: size, lineHeight: 0.92, letterSpacing: '-0.05em'}}>
+          <div style={{display: 'flex', flexDirection: 'column', gap: 10, fontFamily: 'Bricolage', fontWeight: 700, fontSize: size, lineHeight: 0.92, letterSpacing: '-0.05em'}}>
             <span>{card.title}</span>
-            {card.kicker && <span style={{color: BLUE, fontSize: Math.max(34, Math.round(size * 0.52)), letterSpacing: '-0.03em', marginTop: 10}}>{card.kicker}</span>}
+            {card.kicker && <span style={{color: BLUE, fontSize: Math.max(34, Math.round(size * 0.52)), letterSpacing: '-0.03em'}}>{card.kicker}</span>}
           </div>
         </div>
         <div style={{display: 'flex', fontSize: 27, lineHeight: 1.35, color: MUTED, letterSpacing: '-0.01em', maxWidth: 720}}>{card.description}</div>
       </div>
-      <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 300, margin: '58px 58px 58px 0', padding: 20, borderRadius: 18, border: '1px solid #aab6e0', backgroundColor: '#a8b8e2', backgroundImage: 'linear-gradient(#6579ac33 1px, transparent 1px), linear-gradient(90deg, #6579ac33 1px, transparent 1px)', backgroundSize: '25px 25px'}}>
+      <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 300, padding: 20, borderRadius: 18, border: '1px solid #aab6e0', backgroundColor: '#a8b8e2', backgroundImage: 'linear-gradient(#6579ac33 1px, transparent 1px), linear-gradient(90deg, #6579ac33 1px, transparent 1px)', backgroundSize: '25px 25px'}}>
         <div style={{display: 'flex', flexDirection: 'column', gap: 6, padding: '16px 18px', borderRadius: 10, background: INK, fontSize: codeSize(card.code), fontWeight: 500, lineHeight: 1.3}}>
           {card.code.map((line, row) => <div key={row} style={{display: 'flex', flexWrap: 'wrap'}}>
             {line.map((token, index) => <span key={index} style={{color: CODE_TONE[token.tone], whiteSpace: 'pre', wordBreak: 'break-all'}}>{token.text}</span>)}

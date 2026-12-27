@@ -7,9 +7,11 @@ import "./index.css";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <KitProvider navigate={(href) => window.history.pushState(null, "", href)}>
-      <Card data-testid="server-card" className="m-6 p-4">
-        <Badge tone="success">Server badge</Badge>
-      </Card>
+      <div className="p-6">
+        <Card data-testid="server-card" padding="md">
+          <Badge tone="success">Server badge</Badge>
+        </Card>
+      </div>
       <Demo />
     </KitProvider>
   </StrictMode>,

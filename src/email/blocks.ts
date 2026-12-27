@@ -9,6 +9,8 @@ import { emailHtml, hasEmailContent, safeEmailUrl, toEmailMarkup, type EmailCont
 const c = emailPalette.light;
 const TABLE = emailHtml`role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"`;
 const EMPTY = emailHtml``;
+/** Marks a row that is one line of a group, so the plain text puts no empty line after it. */
+const LINE = "rk-row";
 
 export type EmailTone = "neutral" | "info" | "success" | "warning" | "danger";
 
@@ -26,6 +28,12 @@ export function emailStack(blocks: readonly EmailContent[], gap = 24): EmailHtml
   if (rows.length === 0) return EMPTY;
   return emailHtml`<table ${TABLE}>${rows.map((block, index) =>
     emailHtml`<tr><td style="padding: ${index === 0 ? 0 : gap}px 0 0 0;">${block}</td></tr>`)}</table>`;
+}
+
+/** Lines that belong together, close to each other: each its own row, because not every mail client keeps space around text. */
+function emailLines(lines: readonly EmailContent[], gap: number): EmailHtml {
+  return emailHtml`<table ${TABLE}>${lines.filter(hasEmailContent).map((line, index) =>
+    emailHtml`<tr class="${LINE}"><td style="padding: ${index === 0 ? 0 : gap}px 0 0 0;">${line}</td></tr>`)}</table>`;
 }
 
 export interface EmailTextOptions {
@@ -115,8 +123,9 @@ export function emailNotice(notice: { title?: string; body: EmailContent; tone?:
   const tone = notice.tone ?? "neutral";
   const { text, fill } = TONES[tone];
   if (!hasEmailContent(notice.body) && !notice.title) return EMPTY;
-  const title = notice.title && emailHtml`<p class="rk-tone-${tone}" style="margin: 0 0 4px 0; font-size: 14px; line-height: 1.5; font-weight: 600; color: ${text};">${notice.title}</p>`;
-  return emailHtml`<table ${TABLE}><tr><td class="rk-fill-${tone}" style="padding: 14px 16px; border-radius: 8px; background-color: ${fill};">${title}<div class="rk-text" style="font-size: 14px; line-height: 1.6; color: ${c.foreground}; overflow-wrap: anywhere;">${notice.body}</div></td></tr></table>`;
+  const title = notice.title && emailHtml`<p class="rk-tone-${tone}" style="margin: 0; font-size: 14px; line-height: 1.5; font-weight: 600; color: ${text};">${notice.title}</p>`;
+  const body = hasEmailContent(notice.body) && emailHtml`<div class="rk-text" style="font-size: 14px; line-height: 1.6; color: ${c.foreground}; overflow-wrap: anywhere;">${notice.body}</div>`;
+  return emailHtml`<table ${TABLE}><tr><td class="rk-fill-${tone}" style="padding: 14px 16px; border-radius: 8px; background-color: ${fill};">${emailLines([title, body], 4)}</td></tr></table>`;
 }
 
 const MARKS = { bullet: "•", check: "✓" } as const;
@@ -144,7 +153,13 @@ export function emailItems(items: readonly EmailItem[]): EmailHtml {
   return emailHtml`<table ${TABLE}>${items.map((item) => {
     const meta = (item.meta ?? []).filter(hasEmailContent).map((part, index) => (index === 0 ? part : emailHtml` · ${part}`));
     const link = safeEmailUrl(item.href) && emailLink(item.linkLabel ?? "Open", item.href);
-    return emailHtml`<tr><td class="rk-line" style="padding: 12px 0; border-top: 1px solid ${c.border};"><p class="rk-text" style="margin: 0; font-size: 15px; line-height: 1.5; color: ${c.foreground}; overflow-wrap: anywhere;">${item.title}</p>${meta.length > 0 && emailHtml`<p class="rk-muted" style="margin: 2px 0 0 0; font-size: 13px; line-height: 1.5; color: ${c["foreground-tertiary"]};">${meta}</p>`}${link && emailHtml`<p style="margin: 4px 0 0 0; font-size: 14px; line-height: 1.5;">${link}</p>`}</td></tr>`;
+    return emailHtml`<tr><td class="rk-line" style="padding: 12px 0; border-top: 1px solid ${c.border};">${emailLines([
+      emailLines([
+        emailHtml`<p class="rk-text" style="margin: 0; font-size: 15px; line-height: 1.5; color: ${c.foreground}; overflow-wrap: anywhere;">${item.title}</p>`,
+        meta.length > 0 && emailHtml`<p class="rk-muted" style="margin: 0; font-size: 13px; line-height: 1.5; color: ${c["foreground-tertiary"]};">${meta}</p>`,
+      ], 2),
+      link && emailHtml`<p style="margin: 0; font-size: 14px; line-height: 1.5;">${link}</p>`,
+    ], 4)}</td></tr>`;
   })}</table>`;
 }
 
@@ -153,7 +168,10 @@ export function emailStats(stats: readonly { value: string | number; label: stri
   if (stats.length === 0) return EMPTY;
   const width = `${Math.floor(100 / stats.length)}%`;
   return emailHtml`<table ${TABLE}><tr>${stats.map((stat) =>
-    emailHtml`<td valign="top" width="${width}" class="rk-line" style="padding: 14px 12px 0 0; border-top: 1px solid ${c.border};"><p class="rk-text" style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: ${c.foreground};">${stat.value}</p><p class="rk-muted" style="margin: 4px 0 0 0; font-size: 13px; line-height: 1.5; color: ${c["foreground-tertiary"]};">${stat.label}</p></td>`)}</tr></table>`;
+    emailHtml`<td valign="top" width="${width}" class="rk-line" style="padding: 14px 12px 0 0; border-top: 1px solid ${c.border};">${emailLines([
+      emailHtml`<p class="rk-text" style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: ${c.foreground};">${stat.value}</p>`,
+      emailHtml`<p class="rk-muted" style="margin: 0; font-size: 13px; line-height: 1.5; color: ${c["foreground-tertiary"]};">${stat.label}</p>`,
+    ], 4)}</td>`)}</tr></table>`;
 }
 
 export interface EmailImage {
@@ -195,6 +213,7 @@ export function emailMarkupToText(content: EmailContent): string {
   const markup = toEmailMarkup(content);
   let out = "";
   let link: { href: string; start: number } | null = null;
+  const rows: boolean[] = [];
   let at = 0;
   while (at < markup.length) {
     const open = markup.indexOf("<", at);
@@ -210,6 +229,10 @@ export function emailMarkupToText(content: EmailContent): string {
       const label = out.slice(link.start).trim();
       out = out.slice(0, link.start) + (!label || label === link.href ? label : `${label}: ${link.href}`);
       link = null;
+    } else if (tag === "tr" || tag.startsWith("tr ")) {
+      rows.push(tag === `tr class="${LINE}"`);
+    } else if (tag === "/tr" && rows.pop()) {
+      out = `${out.trimEnd()}\n`;
     } else if (tag === "br" || ["/p", "/h1", "/h2", "/tr", "/div"].includes(tag)) {
       out += "\n";
     } else if (tag === "/td") {

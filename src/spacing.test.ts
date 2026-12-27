@@ -9,10 +9,14 @@ const breakoutFiles = new Set([
   "src/components/kanban/kanban.tsx",
 ]);
 
-function filesUnder(dir: string): string[] {
+/** Build output and installed packages: nobody writes those by hand. */
+const SKIP = new Set(["node_modules", "generated", "dist", "out", ".next", ".look", "test-results"]);
+
+function filesUnder(dir: string, match = /\.tsx$/): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = resolve(dir, entry.name);
-    return entry.isDirectory() ? filesUnder(path) : entry.name.endsWith(".tsx") ? [path] : [];
+    if (entry.isDirectory()) return SKIP.has(entry.name) ? [] : filesUnder(path, match);
+    return match.test(entry.name) ? [path] : [];
   });
 }
 
@@ -64,7 +68,32 @@ function withBrowserMargin(file: string, source: string): string[] {
   return results;
 }
 
+/** Margins in a stylesheet that make space, without a `spacing-exception: <reason>` on the line or in the comment above it. */
+function cssMargins(file: string, source: string): string[] {
+  const lines = source.split(/\r?\n/);
+  const excused = (at: number) => {
+    if (/spacing-exception:\s*\S/.test(lines[at]!)) return true;
+    // The comment may take several lines; it ends right above the rule.
+    let line = at - 1;
+    if (!lines[line]?.trimEnd().endsWith("*/")) return false;
+    while (line > 0 && !lines[line]!.includes("/*")) line -= 1;
+    return /spacing-exception:\s*\S/.test(lines.slice(line, at).join(" "));
+  };
+  return lines.flatMap((line, at) => [...line.replace(/\/\*.*?\*\//g, "").matchAll(/(?:^|[;{\s])(margin[a-z-]*)\s*:\s*([^;}]+)/g)]
+    .filter(([, , value]) => !/^0(?:px)?(?:\s*!important)?$/.test(value!.trim()) && !excused(at))
+    .map(([, name, value]) => `${file}:${at + 1}: ${name}: ${value!.trim()}`));
+}
+
 describe("Kit spacing", () => {
+  it("keeps every stylesheet of the Kit and the site free of margins, except with a reason", () => {
+    expect(cssMargins("a.css", ".a{margin:0;padding:4px}\n.b{scroll-margin-block-start:4px}\n/* spacing-exception: optical */\n.c{margin:4px}")).toEqual([]);
+    expect(cssMargins("a.css", "/* spacing-exception: one\n   of two lines */\n.c{margin:4px}\n.d { margin-inline: auto; }")).toEqual(["a.css:4: margin-inline: auto"]);
+    expect(cssMargins("a.css", ".a{gap:1px;margin:0 0 4px}")).toEqual(["a.css:1: margin: 0 0 4px"]);
+    const files = ["src", "site/src", "playground", "smoke", "e2e"].flatMap((dir) => filesUnder(resolve(root, dir), /\.css$/));
+    expect(files.length).toBeGreaterThan(10);
+    expect(files.flatMap((path) => cssMargins(relative(root, path), readFileSync(path, "utf8")))).toEqual([]);
+  });
+
   it("takes the browser margin off every heading, paragraph and list of its own", () => {
     expect(withBrowserMargin("a.tsx", 'const a = <><p>Text</p><h2 className={cn("m-0 truncate", look)}>Title</h2></>;')).toEqual(["a.tsx:1: <p>"]);
     const files = ["components", "editor", "map", "compose", "next", "providers"].flatMap((dir) => filesUnder(resolve(root, "src", dir)))
@@ -92,13 +121,11 @@ describe("Kit spacing", () => {
     expect(violations("src/components/page/page.tsx", marked)).toHaveLength(2);
   });
 
-  it("keeps component, editor, map and example code free of margins and space utilities", () => {
+  it("keeps all Kit, site and test app code free of margins and space utilities", () => {
     const files = [
-      ...filesUnder(resolve(root, "src/components")),
-      ...filesUnder(resolve(root, "src/editor")),
-      ...filesUnder(resolve(root, "src/map")),
-      ...filesUnder(resolve(root, "scripts")).filter((path) => path.endsWith(".examples.tsx")),
-      resolve(root, "src/lib/rich-text-styles.ts"),
+      ...filesUnder(resolve(root, "src"), /(?<!\.test)\.tsx?$/),
+      ...["site/src", "playground", "smoke", "e2e/fixture"].flatMap((dir) => filesUnder(resolve(root, dir))),
+      ...filesUnder(resolve(root, "scripts"), /\.examples\.tsx$/),
     ];
     const errors = files.flatMap((path) => {
       const file = relative(root, path);

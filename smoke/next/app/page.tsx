@@ -6,8 +6,8 @@ import { Demo } from "./demo";
 
 export default function Page() {
   return (
-    <main>
-      <Card data-testid="server-card" className={cn("m-6 p-4", "gap-2")}>
+    <main className="flex flex-col p-6">
+      <Card data-testid="server-card" padding="md" className={cn("flex flex-col", "gap-2")}>
         <Badge tone="success">Server badge</Badge>
         <p data-testid="server-amount">{formatAmount(-5, { locale: "en-US", format: { style: "currency", currency: "USD" } })}</p>
       </Card>

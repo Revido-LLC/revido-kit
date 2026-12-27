@@ -49,6 +49,40 @@ test("closes with a second click on its trigger and with a press on empty space"
   await expect(list(page)).toBeHidden();
 });
 
+test("a press outside only closes the list, and the next one reaches what is there @webkit", async ({ page }) => {
+  await trigger(page).click();
+  await expect(list(page)).toBeVisible();
+  const row = (await page.getByTestId("Row").boundingBox())!;
+  const pressRow = () => page.mouse.click(row.x + row.width - 8, row.y + 8);
+  await pressRow();
+  await expect(list(page)).toBeHidden();
+  await expect(page.getByTestId("Row")).toHaveText("Row: 0");
+  await pressRow();
+  await expect(page.getByTestId("Row")).toHaveText("Row: 3");
+});
+
+test("in a popover in a sheet, a press outside closes one layer at a time @webkit", async ({ page }) => {
+  await page.getByRole("button", { name: "Open sheet" }).click();
+  await page.getByRole("button", { name: "Open popover" }).click();
+  const inner = (await page.getByTestId("Inner").boundingBox())!;
+  const sheet = page.getByRole("heading", { name: "Sheet" });
+  await page.getByRole("button", { name: /Unit/ }).click();
+  await expect(list(page)).toBeVisible();
+  await page.mouse.click(inner.x + inner.width - 8, inner.y + 6);
+  await expect(list(page)).toBeHidden();
+  await expect(page.getByTestId("Inner")).toHaveText("Inner: 0");
+  await page.getByRole("button", { name: /Unit/ }).click();
+  await page.getByRole("option", { name: "US dollar" }).click();
+  await expect(page.getByRole("button", { name: /Unit/ })).toContainText("US dollar");
+  await page.getByRole("button", { name: /Unit/ }).click();
+  await page.keyboard.press("Escape");
+  await expect(list(page)).toBeHidden();
+  await expect(page.getByTestId("Inner")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("Inner")).toBeHidden();
+  await expect(sheet).toBeVisible();
+});
+
 test.describe("touch", () => {
   test.use({ hasTouch: true });
   test("a second tap on the trigger closes it", async ({ page }) => {

@@ -123,6 +123,14 @@ describe("renderEmailText", () => {
     const typed = "if a < b && c > d, use <script> or &lt;";
     expect(renderEmailText({ ...base, body: [emailText(typed), emailImage({ src: "https://a.test/x.png", alt: "Shot", href: "https://a.test" })] })).toBe(`Title\n\n${typed}`);
   });
+  it("keeps a title, its facts and its link on lines that follow each other", () => {
+    const body = [emailNotice({ title: "Late", body: "It is late." }), emailItems([{ title: "First", meta: ["Task", "Sam"], href: "https://a.test/1", linkLabel: "Open task" }, { title: "Second" }]), emailStats([{ value: 12, label: "Open" }])];
+    expect(renderEmailText({ ...base, body })).toBe("Title\n\nLate\nIt is late.\n\nFirst\nTask · Sam\nOpen task: https://a.test/1\n\nSecond\n\n12\nOpen");
+  });
+  it("spaces with rows and padding, never with a margin", () => {
+    const html = renderEmail({ ...base, body: [emailNotice({ title: "Late", body: "x" }), emailItems([{ title: "First", meta: ["Task"], href: "https://a.test" }]), emailStats([{ value: 1, label: "Open" }]), emailSection("More", "text")] });
+    expect([...html.matchAll(/margin[a-z-]*:\s*([^;"]+)/g)].map((match) => match[1]!.trim()).filter((value) => value !== "0")).toEqual([]);
+  });
   it("reads in order, with addresses written out and no markup", () => {
     const text = renderEmailText({
       ...base, context: "Boekuwzending", reference: "BOE-F33", title: "DPD & GLS", byline: "Request from Margreet", badge: { label: "High priority" }, footer: "Why you get this",

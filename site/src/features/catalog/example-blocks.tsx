@@ -132,9 +132,9 @@ function ExampleBlock({example, loading, onDemand, previewAbove}: {example: Pair
   const copy = () => { void navigator.clipboard.writeText(example.code).then(() => setCopied(true)).catch(() => undefined); };
   const withPreview = !previewAbove && (loading || Boolean(example.render));
   const code = <div className="example-code">
-    <div className="example-code-tools">
+    <div className={`example-code-tools ${example.runnable ? 'justify-end' : 'justify-between'}`}>
       {!example.runnable && <p className="example-note">Usage fragment. Supply the application values shown below.</p>}
-      <Button variant="outline" size="sm" shape="control" className="example-copy" onPress={copy}>{copied ? 'Copied' : example.runnable ? 'Copy runnable example' : 'Copy fragment'}</Button>
+      <Button variant="outline" size="sm" shape="control" onPress={copy}>{copied ? 'Copied' : example.runnable ? 'Copy runnable example' : 'Copy fragment'}</Button>
     </div>
     <CodeBlock label={`${example.name} code`}>{example.code}</CodeBlock>
   </div>;

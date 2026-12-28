@@ -34,7 +34,7 @@ See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete comp
 
 ## Examples
 
-### Edge to edge
+### Mobile
 
 Shows SidebarTrigger in the Sidebar pattern. Use it when composing that part of Sidebar.
 
@@ -42,12 +42,14 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider>
-  <div className="flex h-dvh">
-    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-      <PageContent>{children}</PageContent>
-    </AppFrame>
+  <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
+    <SidebarTrigger className="inline-flex" />
+    <span>Acme</span>
   </div>
+  <SidebarColumn><Sidebar aria-label="Main">
+    <Brand />
+    <SidebarContent>…</SidebarContent>
+  </Sidebar></SidebarColumn>
 </SidebarProvider>
 ```
 

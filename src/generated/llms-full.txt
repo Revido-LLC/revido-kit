@@ -116,6 +116,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [AttachmentCard](https://kit.revido.co/components/attachment-card.md) [beta]: A sent file card with a type and size, or a thumbnail when an image preview is available.
 - [AttachmentChip](https://kit.revido.co/components/attachment-chip.md) [beta]: Compact draft chips and sent file cards with type and size.
 - [AttachmentList](https://kit.revido.co/components/attachment-list.md) [beta]: A wrapping row of draft chips or sent file cards.
+- [AudioPlayer](https://kit.revido.co/components/audio-player.md) [beta]: One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download.
 - [Avatar](https://kit.revido.co/components/avatar.md): Picture of a person (circle) or company (rounded square) with an initials fallback, and an optional badge.
 - [AvatarFallback](https://kit.revido.co/components/avatar-fallback.md): Initials (or an icon) shown while the image loads, or when there is none.
 - [AvatarGroup](https://kit.revido.co/components/avatar-group.md): Overlapping stack of Avatars with a `+N` overflow chip.
@@ -4343,6 +4344,259 @@ Usage fragment · Supply the application values shown below.
 - `positionLabel` — Function or render prop; needs app code.
 - `sheetLabel` — Function or render prop; needs app code.
 - `ref` — DOM escape hatch or mounted reference; not settable.
+
+---
+
+# AudioPlayer
+
+> One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { AudioPlayer } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/audio-player
+
+Plays one recording, in the familiar form of a voice message: play and pause, a waveform to press or drag, the time,
+the speed and a quiet download. It takes the colors of what it stands on, such as a sent or received chat bubble, and
+fits from about 200px wide, below about 230px in two rows. Nothing is loaded before the first press, and starting one
+pauses every other player on the page. It gives way itself to any other sound of an `<audio>` or `<video>` element on
+the page that is not muted.
+
+Use for voice messages, call recordings and other single sounds; in a chat, an attachment of kind `audio` with a
+`src` shows it. Not for video, playlists or a sound that starts by itself.
+
+## When to use
+
+- Voice messages, call recordings and other single sounds.
+- In a chat: give the ChatBubble attachment of kind "audio" a `src`, with the same props. The player takes the colors of the bubble.
+- Pass `duration` when you know it: nothing is loaded before the first press, so without it the length shows after that.
+- For a real waveform pass `peaks`. `readAudioWave(blob)` measures both once, for example when a recording is sent or received; save the result. Without `peaks` the track is even, never invented.
+- Put a transcript, or a button that asks for one, in `children`.
+
+## When not to use
+
+- Video, playlists or background music.
+- A sound that starts by itself.
+- A file of any type: use FilePreview, which shows this player for audio.
+
+## Keyboard
+
+- Enter / Space — play or pause, change the speed, download.
+- On the waveform: Arrow keys — 1 second (5 in a recording over a minute); Page Up / Page Down — a larger step; Home / End — start and end.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  | Content below the player, such as a transcript or a button that asks for one. |
+| `downloadHref` | `string` |  | Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab. |
+| `duration` | `number` |  | Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it. |
+| `label` | `string` |  | Accessible name, for example "Voice message from Jan". Defaults to `name`, then "Audio". |
+| `name` | `string` |  | File name, used for the download. |
+| `onDownload` | `(() => void)` |  | Shows a download button that calls this. |
+| `onEnded` | `(() => void)` |  | The sound played to its end. |
+| `onError` | `(() => void)` |  | The file could not be loaded or played. The player shows this and offers another try. The place to renew an expired address, see `recordingId`. |
+| `onPause` | `(() => void)` |  | The sound was paused before its end. |
+| `onPlay` | `(() => void)` |  | The sound started, from this player or a media key. |
+| `peaks` | `readonly number[]` |  | Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even. |
+| `preload` | `"none" \| "metadata" \| "auto"` | `"none"` | What the browser may load before the first press. Keep "none" in a list or chat: browsers stop loading after some dozens of players on one page. |
+| `recordingId` | `string` |  | Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was; when the new one fails too, it waits for a press. |
+| `src` | `string` |  | Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### With and without a waveform
+
+Peaks draw the real waveform. Without them the track is even.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<AudioPlayer src="/recordings/voice-message.ogg" label="Voice message from Jan" name="voice-message.ogg" duration={14} peaks={[0.2, 0.7, 1, 0.4, 0.6, 0.1]} downloadHref="/recordings/voice-message.ogg" />
+```
+
+### In a chat
+
+An audio attachment with a `src`. The player takes the colors of a received and a sent bubble.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<ChatBubble messageId="m1" sender="Jan" direction="in" time="18:01" attachments={[{ id: "a1", kind: "audio", label: "Voice message from Jan", src: "/recordings/voice-message.ogg", name: "voice-message.ogg", duration: 14, peaks: [0.2, 0.7, 1, 0.4], downloadHref: "/recordings/voice-message.ogg" }]} />
+```
+
+### Transcript
+
+Your own content below the player.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<AudioPlayer src="/recordings/voice-message.ogg" label="Voice message from Jan" duration={14}>
+  <p className="text-xs text-foreground-secondary">Hi, the pallets arrived this morning.</p>
+</AudioPlayer>
+```
+
+### Unavailable, and in a narrow place
+
+Without a `src` the player says so and keeps the download. In a narrow place speed and download move below.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<AudioPlayer label="Expired recording" downloadHref="/recordings/voice-message.ogg" />
+```
+
+## Tokens
+
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--secondary` — Role: neutral control fill tier, visible on popovers and dialogs. Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+
+## Related
+
+- [ChatThread](https://kit.revido.co/components/chat-thread.md)
+- [FilePreview](https://kit.revido.co/components/file-preview.md)
+- [AttachmentCard](https://kit.revido.co/components/attachment-card.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "src": {
+      "type": "string",
+      "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable."
+    },
+    "recordingId": {
+      "type": "string",
+      "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was; when the new one fails too, it waits for a press."
+    },
+    "label": {
+      "type": "string",
+      "description": "Accessible name, for example \"Voice message from Jan\". Defaults to `name`, then \"Audio\"."
+    },
+    "name": {
+      "type": "string",
+      "description": "File name, used for the download."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."
+    },
+    "peaks": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+    },
+    "preload": {
+      "type": "string",
+      "enum": [
+        "none",
+        "metadata",
+        "auto"
+      ],
+      "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page.",
+      "default": "none"
+    },
+    "downloadHref": {
+      "type": "string",
+      "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "Content below the player, such as a transcript or a button that asks for one."
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onDownload",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onPlay",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onPause",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onEnded",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onError",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `audio-player/with-and-without-a-waveform` — Peaks draw the real waveform. Without them the track is even.
+- `audio-player/unavailable-and-in-a-narrow-place` — Without a `src` the player says so and keeps the download. In a narrow place speed and download move below.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onDownload` — Event handler; use component events/actions with an app binding.
+- `onPlay` — Event handler; use component events/actions with an app binding.
+- `onPause` — Event handler; use component events/actions with an app binding.
+- `onEnded` — Event handler; use component events/actions with an app binding.
+- `onError` — Event handler; use component events/actions with an app binding.
 
 ---
 
@@ -8746,14 +9000,16 @@ See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the comple
 
 ## Examples
 
-### Message actions
+### Bubble states
 
 Shows ChatBubble in the ChatThread pattern. Use it when composing that part of ChatThread.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ChatBubble messageId="m1" sender="Jan" direction="in" time="17:57" text="See you tomorrow" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: "copy", label: "Copy", onPress: copy }]} />} />
+<ChatThread messageIds={["m1"]} className="h-(--size-step-72)">
+  <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="Your order is on its way." status="read" />
+</ChatThread>
 ```
 
 ## Tokens
@@ -8947,7 +9203,7 @@ Usage fragment · Supply the application values shown below.
     "attachments": {
       "type": "array",
       "items": {
-        "anyOf": [
+        "oneOf": [
           {
             "type": "object",
             "properties": {
@@ -9000,15 +9256,71 @@ Usage fragment · Supply the application values shown below.
           {
             "type": "object",
             "properties": {
+              "src": {
+                "type": "string",
+                "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable."
+              },
+              "name": {
+                "type": "string",
+                "description": "File name, used for the download."
+              },
+              "duration": {
+                "type": "number",
+                "description": "Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."
+              },
+              "peaks": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+              },
+              "preload": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "metadata",
+                  "auto"
+                ],
+                "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page."
+              },
+              "downloadHref": {
+                "type": "string",
+                "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+              },
               "id": {
                 "type": "string"
               },
               "kind": {
                 "type": "string",
-                "enum": [
-                  "audio",
-                  "video"
-                ]
+                "const": "audio"
+              },
+              "label": {
+                "type": "string"
+              },
+              "children": {
+                "x-kit": "node"
+              },
+              "unavailable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "const": "video"
               },
               "label": {
                 "type": "string"
@@ -9137,6 +9449,7 @@ Usage fragment · Supply the application values shown below.
 
 - `chat-bubble/bubble-states` — Delivery states, retry, missing content and an unsent reply.
 - `chat-bubble/mixed-thread-nederlands` — Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.
+- `chat-bubble/voice-and-video` — Audio with a `src` plays in AudioPlayer. Audio without one, and video, show what you pass as `children`: your own player, a thumbnail or a wait; no network or media session is owned by the Kit.
 
 ## Unsupported props
 
@@ -9149,6 +9462,11 @@ Usage fragment · Supply the application values shown below.
 - `onQuoteClick` — Event handler; use component events/actions with an app binding.
 - `reactions[].onPress` — Event handler; use component events/actions with an app binding.
 - `attachments[].onOpen` — Event handler; use component events/actions with an app binding.
+- `attachments[].onDownload` — Event handler; use component events/actions with an app binding.
+- `attachments[].onPlay` — Event handler; use component events/actions with an app binding.
+- `attachments[].onPause` — Event handler; use component events/actions with an app binding.
+- `attachments[].onEnded` — Event handler; use component events/actions with an app binding.
+- `attachments[].onError` — Event handler; use component events/actions with an app binding.
 
 ---
 
@@ -10527,14 +10845,14 @@ Usage fragment · Supply the application values shown below.
 <ChatThread variant="direct" messageIds={messages.map(m => m.id)}>…</ChatThread>
 ```
 
-### Voice and video slots
+### Voice and video
 
-App-owned players, thumbnails and transcripts fit the same message surface; no network or media session is owned by the Kit.
+Audio with a `src` plays in AudioPlayer. Audio without one, and video, show what you pass as `children`: your own player, a thumbnail or a wait; no network or media session is owned by the Kit.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ChatBubble messageId="voice" sender="Jan" time="18:01" direction="in" attachments={[{ id: "v1", kind: "audio", label: "Voice note", children: <audio controls src={authorizedUrl} /> }]} />
+<ChatBubble messageId="voice" sender="Jan" time="18:01" direction="in" attachments={[{ id: "v1", kind: "audio", label: "Voice message", src: "/recordings/voice-message.ogg", duration: 18 }]} />
 ```
 
 ## Tokens
@@ -22059,7 +22377,7 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Destructive
+### Sizes
 
 Shows DialogTrigger in the Dialog pattern. Use it when composing that part of Dialog.
 
@@ -22067,14 +22385,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger>
-  <Button variant="danger">Delete project</Button>
-  <AlertDialog
-    danger
-    title="Delete Website redesign?"
-    description="Its 48 tasks are removed for everyone. This can't be undone."
-    confirmLabel="Delete project"
-    onConfirm={deleteProject}
-  />
+  <Button variant="outline">Open</Button>
+  <Dialog size="lg">…</Dialog>
 </DialogTrigger>
 ```
 
@@ -32201,7 +32513,7 @@ Usage fragment · Supply the application values shown below.
 - Import: `import { FilePreview } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/file-preview
 
-In-app file previewer: PDFs, images fitted with click-to-zoom, native video/audio, and text. Fills its parent;
+In-app file previewer: PDFs, images fitted with click-to-zoom, audio in `AudioPlayer`, native video, and text. Fills its parent;
 put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails in lists (use an attachment chip).
 
 PDFs open in the browser's own viewer. For the full viewer (clean fit-to-width pages with zoom, the same in every
@@ -38397,28 +38709,14 @@ See [Kbd](https://kit.revido.co/components/kbd.md) for the complete composition.
 
 ## Examples
 
-### Palette dialog
+### Shortcuts
 
 Shows KbdGroup in the Kbd pattern. Use it when composing that part of Kbd.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-const [open, setOpen] = useState(false);
-useShortcut("mod+k", () => setOpen((o) => !o));
-
-<Button variant="outline" onPress={() => setOpen(true)}>
-  Search <KbdGroup shortcut="mod+k" />
-</Button>
-<CommandDialog isOpen={open} onOpenChange={setOpen} label="Search">
-  <CommandInput placeholder="Type a command or search…" />
-  <CommandList>
-    <CommandEmpty>No results.</CommandEmpty>
-    <CommandGroup heading="Navigate">
-      <CommandItem onSelect={() => router.push("/projects")}>Projects</CommandItem>
-    </CommandGroup>
-  </CommandList>
-</CommandDialog>
+<KbdGroup shortcut="mod+k" />
 ```
 
 ## Tokens
@@ -42496,15 +42794,25 @@ See [Menu](https://kit.revido.co/components/menu.md) for the complete compositio
 
 ## Examples
 
-### With a selection
+### Row actions
 
 Shows MenuItem in the Menu pattern. Use it when composing that part of Menu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div style={useBulkActionBarInset()}>…rows…</div>
-<BulkActionBar count={selected.length} onClear={clear} actions={<Button size="sm">Archive</Button>} overflowActions={<MenuItem>Delete</MenuItem>} />
+<MenuTrigger>
+  <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
+  <Menu onAction={(key) => run(key)}>
+    <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">Edit</MenuItem>
+    <SubmenuTrigger>
+      <MenuItem>Move to</MenuItem>
+      <Menu>…</Menu>
+    </SubmenuTrigger>
+    <MenuSeparator />
+    <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+  </Menu>
+</MenuTrigger>
 ```
 
 ## Tokens
@@ -43015,51 +43323,25 @@ See [Menu](https://kit.revido.co/components/menu.md) for the complete compositio
 
 ## Examples
 
-### Anatomy
+### Row actions
 
 Shows MenuSeparator in the Menu pattern. Use it when composing that part of Menu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Card className="w-full max-w-sm">
-  <CardHeader>
-    <CardTitle>Open proposals</CardTitle>
-    <CardDescription>Sent in the last 30 days</CardDescription>
-    <CardAction>
-      <MenuTrigger>
-        <Button variant="ghost" size="icon-sm" aria-label="More">
-          <MoreHorizontal />
-        </Button>
-        <Menu placement="bottom end" aria-label="Proposal actions">
-          <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
-          <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
-          <MenuSeparator />
-          <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
-        </Menu>
-      </MenuTrigger>
-    </CardAction>
-  </CardHeader>
-  <CardContent className="flex flex-col gap-3">
-    <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
-      <Badge variant="soft" tone="success">+12% vs last month</Badge>
-    </div>
-    <div className="flex items-center justify-between">
-      <AvatarGroup max={3} size="sm">
-        <Avatar name="Ana Silva" />
-        <Avatar name="Bram de Vries" />
-        <Avatar name="Chloé Martin" />
-        <Avatar name="Daan Jansen" />
-      </AvatarGroup>
-      <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
-    </div>
-  </CardContent>
-  <CardFooter>
-    <Button size="sm" variant="ghost">Dismiss</Button>
-    <Button size="sm">Review</Button>
-  </CardFooter>
-</Card>
+<MenuTrigger>
+  <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
+  <Menu onAction={(key) => run(key)}>
+    <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">Edit</MenuItem>
+    <SubmenuTrigger>
+      <MenuItem>Move to</MenuItem>
+      <Menu>…</Menu>
+    </SubmenuTrigger>
+    <MenuSeparator />
+    <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+  </Menu>
+</MenuTrigger>
 ```
 
 ## Tokens
@@ -43144,51 +43426,25 @@ See [Menu](https://kit.revido.co/components/menu.md) for the complete compositio
 
 ## Examples
 
-### Anatomy
+### Row actions
 
 Shows MenuTrigger in the Menu pattern. Use it when composing that part of Menu.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Card className="w-full max-w-sm">
-  <CardHeader>
-    <CardTitle>Open proposals</CardTitle>
-    <CardDescription>Sent in the last 30 days</CardDescription>
-    <CardAction>
-      <MenuTrigger>
-        <Button variant="ghost" size="icon-sm" aria-label="More">
-          <MoreHorizontal />
-        </Button>
-        <Menu placement="bottom end" aria-label="Proposal actions">
-          <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
-          <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
-          <MenuSeparator />
-          <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
-        </Menu>
-      </MenuTrigger>
-    </CardAction>
-  </CardHeader>
-  <CardContent className="flex flex-col gap-3">
-    <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
-      <Badge variant="soft" tone="success">+12% vs last month</Badge>
-    </div>
-    <div className="flex items-center justify-between">
-      <AvatarGroup max={3} size="sm">
-        <Avatar name="Ana Silva" />
-        <Avatar name="Bram de Vries" />
-        <Avatar name="Chloé Martin" />
-        <Avatar name="Daan Jansen" />
-      </AvatarGroup>
-      <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
-    </div>
-  </CardContent>
-  <CardFooter>
-    <Button size="sm" variant="ghost">Dismiss</Button>
-    <Button size="sm">Review</Button>
-  </CardFooter>
-</Card>
+<MenuTrigger>
+  <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
+  <Menu onAction={(key) => run(key)}>
+    <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">Edit</MenuItem>
+    <SubmenuTrigger>
+      <MenuItem>Move to</MenuItem>
+      <Menu>…</Menu>
+    </SubmenuTrigger>
+    <MenuSeparator />
+    <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+  </Menu>
+</MenuTrigger>
 ```
 
 ## Tokens
@@ -47964,21 +48220,34 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### Edge to edge
+### List page
 
 Shows PageBar in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider>
-  <div className="flex h-dvh">
-    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-      <PageContent>{children}</PageContent>
-    </AppFrame>
-  </div>
-</SidebarProvider>
+// app shell, once
+<PageProvider>
+  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
+  <PageContent>{children}</PageContent>
+</PageProvider>
+
+// a page
+<Page>
+  <PageHeader
+    title="Deals"
+    count={deals.length}
+    secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
+    primaryAction={{ label: "New deal", onPress: openNewDeal }}
+  />
+  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+    <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
+    <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  </ViewToolbar>
+  <PageSummary items={[{ value: "€48,000", label: "pipeline" }, { value: "€21,300", label: "forecast", tone: "primary" }]} />
+  <DealList deals={deals} />
+</Page>
 ```
 
 ## Tokens
@@ -48126,21 +48395,34 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### Edge to edge
+### List page
 
 Shows PageContent in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider>
-  <div className="flex h-dvh">
-    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-      <PageContent>{children}</PageContent>
-    </AppFrame>
-  </div>
-</SidebarProvider>
+// app shell, once
+<PageProvider>
+  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
+  <PageContent>{children}</PageContent>
+</PageProvider>
+
+// a page
+<Page>
+  <PageHeader
+    title="Deals"
+    count={deals.length}
+    secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
+    primaryAction={{ label: "New deal", onPress: openNewDeal }}
+  />
+  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+    <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
+    <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  </ViewToolbar>
+  <PageSummary items={[{ value: "€48,000", label: "pipeline" }, { value: "€21,300", label: "forecast", tone: "primary" }]} />
+  <DealList deals={deals} />
+</Page>
 ```
 
 ## Tokens
@@ -51138,14 +51420,24 @@ See [Popover](https://kit.revido.co/components/popover.md) for the complete comp
 
 ## Examples
 
-### Quick reactions
+### Quick edit
 
 Shows PopoverTrigger in the Popover pattern. Use it when composing that part of Popover.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>
+const [points, setPoints] = useState(3);
+const [open, setOpen] = useState(false);
+<PopoverTrigger isOpen={open} onOpenChange={setOpen}>
+  <Button variant="outline" size="sm">Estimate: {points} pts</Button>
+  <Popover aria-label="Edit estimate">
+    {[1, 2, 3, 5, 8].map((v) => (
+      <Button key={v} variant={v === points ? "primary" : "outline"} aria-pressed={v === points}
+        onPress={() => { setPoints(v); setOpen(false); }}>{v}</Button>
+    ))}
+  </Popover>
+</PopoverTrigger>
 ```
 
 ## Tokens
@@ -56945,19 +57237,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -57164,19 +57444,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -57249,20 +57517,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -57389,7 +57644,7 @@ Read-only inline record reference for message and document prose.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` (required) | `string` |  | Resolved display label, or the saved label while loading. Omit the mention prefix. |
-| `type` (required) | `RecordType` |  | One of the 11 supported record types. |
+| `type` (required) | `RecordType` |  | A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`. |
 | `avatarUrl` | `string` |  | Picture of the person or company. |
 | `displayId` | `string` |  | Readable record ID, such as `ENG-123`. |
 | `href` | `string` |  | Where the chip links to. |
@@ -57483,20 +57738,7 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "type": {
       "type": "string",
-      "enum": [
-        "person",
-        "client",
-        "deal",
-        "proposal",
-        "project",
-        "feature",
-        "module",
-        "task",
-        "bug",
-        "meeting",
-        "doc"
-      ],
-      "description": "One of the 11 supported record types."
+      "description": "A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`."
     },
     "label": {
       "type": "string",
@@ -57542,20 +57784,7 @@ Usage fragment · Supply the application values shown below.
       "type": "object",
       "properties": {
         "type": {
-          "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "type": "string"
         }
       },
       "required": [
@@ -59247,19 +59476,7 @@ Usage fragment · Supply the application values shown below.
   "definitions": {
     "shared1": {
       "type": "string",
-      "enum": [
-        "person",
-        "client",
-        "deal",
-        "proposal",
-        "project",
-        "feature",
-        "module",
-        "task",
-        "bug",
-        "meeting",
-        "doc"
-      ]
+      "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
     },
     "shared2": {
       "type": "object",
@@ -59292,19 +59509,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -59377,20 +59582,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -59517,9 +59709,11 @@ Read-only record panel on RecordDrawer; host drawer handover uses returnToWorksp
 | `loadDetail` (required) | `(ref: RecordRef) => Promise<RecordDetailResult>` |  | Loads the record's detail. |
 | `onClose` (required) | `() => void` |  | Called when the panel closes. |
 | `summary` (required) | `RecordSummary \| null` |  | The record to show; `null` closes the panel. |
-| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. |
+| `actions` | `((summary: RecordSummary) => RecordAction[])` |  | Your own actions for the open record, by record; they follow "Ask Rev about this" and precede "Open page". |
+| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. Older name for one entry in `actions`. |
 | `onOpenPage` | `((summary: RecordSummary) => void)` |  | Called for "Open page"; without it the record's `href` opens. |
-| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Called for a related record; return `true` to open it in the app's own drawer. |
+| `onOpenRelated` | `((summary: RecordSummary, back: () => void) => boolean)` | `onOpenWorkspaceIssue` | Called for a related record in the panel. Return `true` after opening it in the app's own drawer; call `back` to restore this panel. |
+| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Older name for `onOpenRelated`. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Goes back to the editable drawer this panel replaced. |
 
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
@@ -59573,19 +59767,7 @@ Usage fragment · Supply the application values shown below.
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -59751,6 +59933,10 @@ Usage fragment · Supply the application values shown below.
       "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Loads the record's detail."
     },
+    "actions": {
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+    },
     "returnToWorkspace": {
       "type": "object",
       "properties": {
@@ -59810,19 +59996,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -59895,20 +60069,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -59995,19 +60156,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -60080,20 +60229,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -60174,7 +60310,7 @@ Usage fragment · Supply the application values shown below.
     }
   },
   {
-    "name": "onOpenWorkspaceIssue",
+    "name": "onOpenRelated",
     "payload": {
       "type": "object",
       "properties": {
@@ -60183,19 +60319,7 @@ Usage fragment · Supply the application values shown below.
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -60268,20 +60392,180 @@ Usage fragment · Supply the application values shown below.
                       "const": "icon"
                     },
                     "icon": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "icon"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "status": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "context": {
+              "type": "string"
+            },
+            "contextLabel": {
+              "type": "string",
+              "description": "Label for context in record details; defaults to the relationship named by the record type."
+            },
+            "metric": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "title",
+            "leading",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        "back": {
+          "x-kit-unsupported": "Function or render prop; needs app code."
+        }
+      },
+      "required": [
+        "summary",
+        "back"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onOpenWorkspaceIssue",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+            },
+            "id": {
+              "type": "string"
+            },
+            "href": {
+              "type": "string",
+              "description": "Canonical page link. Omit when the reader has no page to open."
+            },
+            "title": {
+              "type": "string"
+            },
+            "identifier": {
+              "type": "string"
+            },
+            "typeLabel": {
+              "type": "string",
+              "const": "Contact",
+              "description": "Contact is a person record presented as a client contact."
+            },
+            "leading": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "status"
+                    },
+                    "category": {
                       "type": "string",
                       "enum": [
-                        "person",
-                        "client",
-                        "deal",
-                        "proposal",
-                        "project",
-                        "feature",
-                        "module",
-                        "task",
-                        "bug",
-                        "meeting",
-                        "doc"
+                        "todo",
+                        "in-progress",
+                        "done",
+                        "cancelled"
                       ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "category"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "avatar"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "src": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "icon"
+                    },
+                    "icon": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -60385,9 +60669,13 @@ Usage fragment · Supply the application values shown below.
 - `loadDetail` — Function or render prop; needs app code.
 - `onOpenPage.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenPage` — Event handler; use component events/actions with an app binding.
+- `actions` — Function or render prop; needs app code.
 - `onAskRev.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onAskRev` — Event handler; use component events/actions with an app binding.
 - `returnToWorkspace.onBack` — Event handler; use component events/actions with an app binding.
+- `onOpenRelated.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpenRelated.back` — Function or render prop; needs app code.
+- `onOpenRelated` — Event handler; use component events/actions with an app binding.
 - `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenWorkspaceIssue.back` — Function or render prop; needs app code.
 - `onOpenWorkspaceIssue` — Event handler; use component events/actions with an app binding.
@@ -60485,19 +60773,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -60656,19 +60932,6 @@ Usage fragment · Supply the application values shown below.
     },
     "type": {
       "type": "string",
-      "enum": [
-        "person",
-        "client",
-        "deal",
-        "proposal",
-        "project",
-        "feature",
-        "module",
-        "task",
-        "bug",
-        "meeting",
-        "doc"
-      ],
       "description": "Record or file type used by record preview; provide it so the correct preview and label can be chosen."
     },
     "displayId": {
@@ -60908,24 +61171,41 @@ Supplies Kit record surfaces with app-owned loading and actions, and hosts one r
 | `children` (required) | `ReactNode` |  | The part of the app that shows records. |
 | `loadDetail` (required) | `(ref: RecordRef) => Promise<RecordDetailResult>` |  | Loads the detail of a record when its preview opens. |
 | `loadSummaries` (required) | `(refs: RecordRef[]) => Promise<RecordResult[]>` |  | Loads the summaries of the records on screen, in one batch. |
-| `canAskRev` | `boolean` | `true` | Whether the current reader can use Rev; controls the panel action. |
-| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. |
+| `actions` | `((summary: RecordSummary) => RecordAction[])` |  | Your own actions for the open record, by record; they follow "Ask Rev about this" and precede "Open page". |
+| `canAskRev` | `boolean` | `true` | Whether the current reader can use Rev. Older name for leaving the entry out of `actions`. |
+| `onAskRev` | `((summary: RecordSummary) => void)` |  | Shows "Ask Rev about this" and is called when it is chosen. Older name for one entry in `actions`. |
 | `onOpenPage` | `((summary: RecordSummary) => void)` |  | Called for "Open page"; without it the record's `href` opens. |
-| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Return true after the host opens an editable same-project issue; call back to restore this peek. |
+| `onOpenRelated` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Called for a related record in the panel. Return `true` after opening it in the app's own drawer; call `back` to restore this panel. |
+| `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Older name for `onOpenRelated`. |
+| `recordTypes` | `Readonly<Record<string, RecordTypeDefinition>>` |  | Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Used when a workspace's editable drawer hands its place to a read-only record. |
 
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
 
-### RecordProvider part
+### Your own record types
 
 Shows RecordProvider in the RecordRow pattern. Use it when composing that part of RecordRow.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>
+const recordTypes = {
+  invoice: { label: "Invoice", contextLabel: "Customer", icon: <Receipt /> },
+  patient: { label: "Patient", contextLabel: "Practice", icon: <Stethoscope /> },
+};
+
+<RecordProvider
+  recordTypes={recordTypes}
+  actions={(record) => record.type === "invoice"
+    ? [{ id: "remind", label: "Send reminder", icon: <Send />, onAction: () => sendReminder(record.id) }]
+    : []}
+  loadSummaries={loadSummaries}
+  loadDetail={loadDetail}
+>
+  <RecordList refs={[{ type: "invoice", id: "i1" }, { type: "patient", id: "n1" }]} />
+</RecordProvider>
 ```
 
 ## Tokens
@@ -60972,9 +61252,39 @@ Usage fragment · Supply the application values shown below.
       "x-kit-unsupported": "Function or render prop; needs app code.",
       "description": "Loads the detail of a record when its preview opens."
     },
+    "recordTypes": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Readable name in the singular, such as \"Invoice\", already in the reader's language."
+          },
+          "contextLabel": {
+            "type": "string",
+            "description": "What `context` means for this type, such as \"Customer\". Previews leave the context of a new type out without it."
+          },
+          "icon": {
+            "x-kit": "node",
+            "description": "Icon of the type. Without it a new type gets the document icon and a known one keeps its own."
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon."
+    },
+    "actions": {
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+    },
     "canAskRev": {
       "type": "boolean",
-      "description": "Whether the current reader can use Rev; controls the panel action.",
+      "description": "Whether the current reader can use Rev. Older name for leaving the entry out of `actions`.",
       "default": true
     },
     "returnToWorkspace": {
@@ -61011,19 +61321,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -61096,20 +61394,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -61196,19 +61481,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -61281,20 +61554,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -61375,7 +61635,7 @@ Usage fragment · Supply the application values shown below.
     }
   },
   {
-    "name": "onOpenWorkspaceIssue",
+    "name": "onOpenRelated",
     "payload": {
       "type": "object",
       "properties": {
@@ -61384,19 +61644,7 @@ Usage fragment · Supply the application values shown below.
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -61469,20 +61717,180 @@ Usage fragment · Supply the application values shown below.
                       "const": "icon"
                     },
                     "icon": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "icon"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "status": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "context": {
+              "type": "string"
+            },
+            "contextLabel": {
+              "type": "string",
+              "description": "Label for context in record details; defaults to the relationship named by the record type."
+            },
+            "metric": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "title",
+            "leading",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        "back": {
+          "x-kit-unsupported": "Function or render prop; needs app code."
+        }
+      },
+      "required": [
+        "summary",
+        "back"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onOpenWorkspaceIssue",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
+            },
+            "id": {
+              "type": "string"
+            },
+            "href": {
+              "type": "string",
+              "description": "Canonical page link. Omit when the reader has no page to open."
+            },
+            "title": {
+              "type": "string"
+            },
+            "identifier": {
+              "type": "string"
+            },
+            "typeLabel": {
+              "type": "string",
+              "const": "Contact",
+              "description": "Contact is a person record presented as a client contact."
+            },
+            "leading": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "status"
+                    },
+                    "category": {
                       "type": "string",
                       "enum": [
-                        "person",
-                        "client",
-                        "deal",
-                        "proposal",
-                        "project",
-                        "feature",
-                        "module",
-                        "task",
-                        "bug",
-                        "meeting",
-                        "doc"
+                        "todo",
+                        "in-progress",
+                        "done",
+                        "cancelled"
                       ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "category"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "avatar"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "src": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "icon"
+                    },
+                    "icon": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -61585,9 +61993,13 @@ Usage fragment · Supply the application values shown below.
 - `loadDetail` — Function or render prop; needs app code.
 - `onOpenPage.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenPage` — Event handler; use component events/actions with an app binding.
+- `actions` — Function or render prop; needs app code.
 - `onAskRev.payload.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onAskRev` — Event handler; use component events/actions with an app binding.
 - `returnToWorkspace.onBack` — Event handler; use component events/actions with an app binding.
+- `onOpenRelated.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
+- `onOpenRelated.back` — Function or render prop; needs app code.
+- `onOpenRelated` — Event handler; use component events/actions with an app binding.
 - `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatch or mounted reference; not settable.
 - `onOpenWorkspaceIssue.back` — Function or render prop; needs app code.
 - `onOpenWorkspaceIssue` — Event handler; use component events/actions with an app binding.
@@ -61603,11 +62015,12 @@ Usage fragment · Supply the application values shown below.
 - Import: `import { RecordRow, RecordCard, RecordList, RecordPeek, RecordProvider } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/record-row
 
-Two-line record opener for Rev lists. Use a plain ListRow for selectable work lists.
+Two-line record opener for lists of mixed records. Use a plain ListRow for selectable work lists.
 
 ## When to use
 
 - Show mixed record summaries in a Rev reply or read-only record section.
+- Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider.
 
 ## When not to use
 
@@ -61690,6 +62103,30 @@ Usage fragment · Supply the application values shown below.
 <RecordRow summary={contactWithoutHref} />
 ```
 
+### Your own record types
+
+Any app can use record surfaces: `recordTypes` gives invoices and patients their name, context label and icon in rows, cards, chips, previews and the panel, and `actions` adds what a reader can do with the open record.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const recordTypes = {
+  invoice: { label: "Invoice", contextLabel: "Customer", icon: <Receipt /> },
+  patient: { label: "Patient", contextLabel: "Practice", icon: <Stethoscope /> },
+};
+
+<RecordProvider
+  recordTypes={recordTypes}
+  actions={(record) => record.type === "invoice"
+    ? [{ id: "remind", label: "Send reminder", icon: <Send />, onAction: () => sendReminder(record.id) }]
+    : []}
+  loadSummaries={loadSummaries}
+  loadDetail={loadDetail}
+>
+  <RecordList refs={[{ type: "invoice", id: "i1" }, { type: "patient", id: "n1" }]} />
+</RecordProvider>
+```
+
 ## Tokens
 
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
@@ -61725,19 +62162,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -61944,19 +62369,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -62029,20 +62442,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [
@@ -68461,20 +68861,15 @@ See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete comp
 
 ## Examples
 
-### Edge to edge
+### Icon rail
 
 Shows SidebarProvider in the Sidebar pattern. Use it when composing that part of Sidebar.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider>
-  <div className="flex h-dvh">
-    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-      <PageContent>{children}</PageContent>
-    </AppFrame>
-  </div>
+<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
+  <SidebarColumn><Sidebar aria-label="Main">…</Sidebar></SidebarColumn>
 </SidebarProvider>
 ```
 
@@ -68845,7 +69240,7 @@ See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete comp
 
 ## Examples
 
-### Edge to edge
+### Mobile
 
 Shows SidebarTrigger in the Sidebar pattern. Use it when composing that part of Sidebar.
 
@@ -68853,12 +69248,14 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <SidebarProvider>
-  <div className="flex h-dvh">
-    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-      <PageContent>{children}</PageContent>
-    </AppFrame>
+  <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
+    <SidebarTrigger className="inline-flex" />
+    <span>Acme</span>
   </div>
+  <SidebarColumn><Sidebar aria-label="Main">
+    <Brand />
+    <SidebarContent>…</SidebarContent>
+  </Sidebar></SidebarColumn>
 </SidebarProvider>
 ```
 
@@ -71440,22 +71837,16 @@ See [StatusIcon](https://kit.revido.co/components/status-icon.md) for the comple
 
 ## Examples
 
-### With property slots
+### Workflow positions
 
 Shows StatusLabel in the StatusIcon pattern. Use it when composing that part of StatusIcon.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ListView aria-label="Tasks" items={tasks} selectionMode="single">
-  {(item) => (
-    <ListRow
-      id={item.id}
-      title={item.title}
-      trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}
-    />
-  )}
-</ListView>
+<StatusLabel category="in-progress" color="var(--warning)" progress={0.25}>In Progress</StatusLabel>
+<StatusLabel category="in-progress" color="var(--info)" progress={0.5}>PR Open</StatusLabel>
+<StatusLabel category="in-review" color="var(--primary-text)" progress={0.75}>Final Review</StatusLabel>
 ```
 
 ## Tokens
@@ -74648,27 +75039,15 @@ See [Input](https://kit.revido.co/components/input.md) for the complete composit
 
 ## Examples
 
-### Settings section
+### TextField
 
 Shows TextField in the Input pattern. Use it when composing that part of Input.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Card>
-  <CardHeader>
-    <CardTitle>Defaults</CardTitle>
-    <CardDescription>Applied to new projects.</CardDescription>
-  </CardHeader>
-  <CardContent className="flex flex-col gap-4">
-    <TextField label="Default hourly rate (€)" defaultValue="95" />
-    <TextField label="Proposal validity (days)" defaultValue="30" />
-  </CardContent>
-  <CardFooter>
-    <Button variant="ghost">Cancel</Button>
-    <Button>Save changes</Button>
-  </CardFooter>
-</Card>
+<TextField label="Project name" description="Visible to the client." />
+<TextField label="Email" type="email" isRequired errorMessage="Enter a valid email." />
 ```
 
 ## Tokens
@@ -76535,7 +76914,7 @@ See [Toolbar](https://kit.revido.co/components/toolbar.md) for the complete comp
 
 ## Examples
 
-### View toolbar (filter · sort · display · reset)
+### View controls
 
 Shows ToolbarSeparator in the Toolbar pattern. Use it when composing that part of Toolbar.
 
@@ -76548,8 +76927,6 @@ Usage fragment · Supply the application values shown below.
   <ToolbarSeparator />
   <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
-{modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
-<FilterChips fields={fields} value={filters} onChange={setFilters} />
 ```
 
 ## Tokens

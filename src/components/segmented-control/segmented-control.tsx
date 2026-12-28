@@ -4,11 +4,12 @@ import { useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ToggleButton, ToggleButtonGroup } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { observeResize } from "../../lib/use-resize-observer";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option } from "../option/option";
 import { Tooltip } from "../tooltip/tooltip";
-import { SegmentIndicator, useSegmentIndicator } from "../tabs/segment-indicator";
-import { segmentStyles } from "../tabs/segment-styles";
+import { SegmentIndicator, useSegmentIndicator } from "../../lib/segment-indicator";
+import { segmentStyles } from "../../lib/segment-styles";
 
 export interface SegmentedControlOption<T extends string> extends Omit<Option, "id"> {
   value: T;
@@ -72,11 +73,10 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
     };
     update();
     track.addEventListener("scroll", update, { passive: true });
-    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
-    resizeObserver?.observe(track);
+    const stopObserving = observeResize([track], update);
     return () => {
       track.removeEventListener("scroll", update);
-      resizeObserver?.disconnect();
+      stopObserving();
     };
   }, deps);
 

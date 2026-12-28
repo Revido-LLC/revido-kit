@@ -1,9 +1,9 @@
-import { manifest } from "../manifest";
+import { manifestVersions } from "../generated/manifest.versions";
 import { jsonSafetyErrors } from "../manifest/validate-schema";
 import type { PageSpec, SpecElement } from "./types";
 
 type Versions = { kitVersion: string; schemaVersion: 1 };
-const defaults: Versions = { kitVersion: manifest.kitVersion, schemaVersion: manifest.schemaVersion };
+const defaults: Versions = manifestVersions;
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);
 function safe(value: unknown) {
   const errors = jsonSafetyErrors(value, "adapter");

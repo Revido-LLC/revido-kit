@@ -34,7 +34,7 @@ See [Toolbar](https://kit.revido.co/components/toolbar.md) for the complete comp
 
 ## Examples
 
-### View toolbar (filter · sort · display · reset)
+### View controls
 
 Shows ToolbarSeparator in the Toolbar pattern. Use it when composing that part of Toolbar.
 
@@ -47,8 +47,6 @@ Usage fragment · Supply the application values shown below.
   <ToolbarSeparator />
   <DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 </Toolbar>
-{modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
-<FilterChips fields={fields} value={filters} onChange={setFilters} />
 ```
 
 ## Tokens

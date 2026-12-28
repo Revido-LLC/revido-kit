@@ -1,47 +1,15 @@
 // `revido-kit/no-kit-restyle`: reports utility classes passed to a Kit
 // component via `className` that override what the component owns (colour,
-// type, spacing, size, shape). Placement classes are always fine. Only static
-// strings are checked; dynamic values are ignored.
+// type, spacing, size, shape). Placement classes are fine here; margins have
+// their own rule, `revido-kit/no-margin`. Only static strings are checked.
 
+import { classStrings, classTokens } from "./class-strings.js";
 import { classifyClass, DEFAULT_KIT_SOURCES, findRestyle } from "./restyle.js";
 
 function matchesSource(source, sources) {
   return sources.some((entry) =>
     entry.endsWith("*") ? source.startsWith(entry.slice(0, -1)) : source === entry,
   );
-}
-
-/**
- * Collect static class tokens from every string under a node. Every static
- * string under the className value is collected on purpose (cn() args, object
- * keys, conditionals).
- */
-function collectClasses(node, out, seen = new Set()) {
-  if (!node || typeof node.type !== "string" || seen.has(node)) return;
-  seen.add(node);
-  if (node.type === "Literal") {
-    if (typeof node.value === "string") out.push(...node.value.split(/\s+/).filter(Boolean));
-    return;
-  }
-  if (node.type === "TemplateElement") {
-    const text = node.value.cooked ?? node.value.raw ?? "";
-    const quasis = node.parent?.quasis ?? [node];
-    const first = quasis[0] === node;
-    const last = quasis[quasis.length - 1] === node;
-    const tokens = text.split(/\s+/).filter(Boolean);
-    // Keep only tokens delimited by whitespace or a template edge: a fragment
-    // touching an expression (`p-${n}`, `${a}p-4`) is not a known class.
-    if (tokens.length && !first && !/^\s/.test(text)) tokens.shift();
-    if (tokens.length && !last && !/\s$/.test(text)) tokens.pop();
-    out.push(...tokens);
-    return;
-  }
-  for (const key of Object.keys(node)) {
-    if (key === "parent" || key === "loc" || key === "range") continue;
-    const child = node[key];
-    if (Array.isArray(child)) child.forEach((c) => collectClasses(c, out, seen));
-    else if (child && typeof child === "object") collectClasses(child, out, seen);
-  }
 }
 
 /** Prop suggestions as one "Use …." sentence, then each note as written. */
@@ -67,7 +35,7 @@ const noKitRestyle = {
     ],
     messages: {
       restyle:
-        "`{{component}}` owns {{groups}}: {{classes}}. {{hint}}Placement classes (margin, width, position) are fine. If no prop fits, keep it with `// eslint-disable-next-line {{rule}} -- reason`.",
+        "`{{component}}` owns {{groups}}: {{classes}}. {{hint}}Placement classes (width, position, order) are fine; space with the parent's `gap-*`. If no prop fits, keep it with `// eslint-disable-next-line {{rule}} -- reason`.",
     },
   },
   create(context) {
@@ -103,9 +71,7 @@ const noKitRestyle = {
         if (except.includes(component)) return;
         for (const attr of node.attributes) {
           if (attr.type !== "JSXAttribute" || attr.name.name !== "className" || !attr.value) continue;
-          const classes = [];
-          collectClasses(attr.value, classes);
-          const found = findRestyle(component, classes);
+          const found = findRestyle(component, classStrings(attr.value).flatMap(classTokens));
           if (!found) continue;
           const groups = [];
           for (const cls of found.classes) {

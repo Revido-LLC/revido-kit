@@ -116,6 +116,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [AttachmentCard](https://kit.revido.co/components/attachment-card.md) [beta]: A sent file card with a type and size, or a thumbnail when an image preview is available.
 - [AttachmentChip](https://kit.revido.co/components/attachment-chip.md) [beta]: Compact draft chips and sent file cards with type and size.
 - [AttachmentList](https://kit.revido.co/components/attachment-list.md) [beta]: A wrapping row of draft chips or sent file cards.
+- [AudioPlayer](https://kit.revido.co/components/audio-player.md) [beta]: One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download.
 - [Avatar](https://kit.revido.co/components/avatar.md): Picture of a person (circle) or company (rounded square) with an initials fallback, and an optional badge.
 - [AvatarFallback](https://kit.revido.co/components/avatar-fallback.md): Initials (or an icon) shown while the image loads, or when there is none.
 - [AvatarGroup](https://kit.revido.co/components/avatar-group.md): Overlapping stack of Avatars with a `+N` overflow chip.

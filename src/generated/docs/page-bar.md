@@ -51,21 +51,34 @@ See [Page](https://kit.revido.co/components/page.md) for the complete compositio
 
 ## Examples
 
-### Edge to edge
+### List page
 
 Shows PageBar in the Page pattern. Use it when composing that part of Page.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider>
-  <div className="flex h-dvh">
-    <AppFrame sidebar={<Sidebar aria-label="Main">…</Sidebar>}>
-      <PageBar crumbs={crumbs} leading={<SidebarTrigger />} />
-      <PageContent>{children}</PageContent>
-    </AppFrame>
-  </div>
-</SidebarProvider>
+// app shell, once
+<PageProvider>
+  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
+  <PageContent>{children}</PageContent>
+</PageProvider>
+
+// a page
+<Page>
+  <PageHeader
+    title="Deals"
+    count={deals.length}
+    secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
+    primaryAction={{ label: "New deal", onPress: openNewDeal }}
+  />
+  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+    <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
+    <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  </ViewToolbar>
+  <PageSummary items={[{ value: "€48,000", label: "pipeline" }, { value: "€21,300", label: "forecast", tone: "primary" }]} />
+  <DealList deals={deals} />
+</Page>
 ```
 
 ## Tokens

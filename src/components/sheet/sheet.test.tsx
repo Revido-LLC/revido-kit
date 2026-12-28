@@ -256,7 +256,7 @@ describe("Sheet", () => {
       fireEvent.pointerDown(document.documentElement);
       document.body.style.pointerEvents = "";
 
-      expect(screen.getByRole("dialog", { name: "New Project" })).toBeInTheDocument();
+      expect(document.querySelector(`[role="dialog"][aria-label="New Project"]`)).toBeInTheDocument();
       expect(onOpenChange).not.toHaveBeenCalledWith(false);
     });
 

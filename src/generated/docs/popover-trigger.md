@@ -33,14 +33,24 @@ See [Popover](https://kit.revido.co/components/popover.md) for the complete comp
 
 ## Examples
 
-### Quick reactions
+### Quick edit
 
 Shows PopoverTrigger in the Popover pattern. Use it when composing that part of Popover.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>
+const [points, setPoints] = useState(3);
+const [open, setOpen] = useState(false);
+<PopoverTrigger isOpen={open} onOpenChange={setOpen}>
+  <Button variant="outline" size="sm">Estimate: {points} pts</Button>
+  <Popover aria-label="Edit estimate">
+    {[1, 2, 3, 5, 8].map((v) => (
+      <Button key={v} variant={v === points ? "primary" : "outline"} aria-pressed={v === points}
+        onPress={() => { setPoints(v); setOpen(false); }}>{v}</Button>
+    ))}
+  </Popover>
+</PopoverTrigger>
 ```
 
 ## Tokens

@@ -7,11 +7,12 @@
 - Import: `import { RecordRow, RecordCard, RecordList, RecordPeek, RecordProvider } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/record-row
 
-Two-line record opener for Rev lists. Use a plain ListRow for selectable work lists.
+Two-line record opener for lists of mixed records. Use a plain ListRow for selectable work lists.
 
 ## When to use
 
 - Show mixed record summaries in a Rev reply or read-only record section.
+- Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider.
 
 ## When not to use
 
@@ -94,6 +95,30 @@ Usage fragment · Supply the application values shown below.
 <RecordRow summary={contactWithoutHref} />
 ```
 
+### Your own record types
+
+Any app can use record surfaces: `recordTypes` gives invoices and patients their name, context label and icon in rows, cards, chips, previews and the panel, and `actions` adds what a reader can do with the open record.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const recordTypes = {
+  invoice: { label: "Invoice", contextLabel: "Customer", icon: <Receipt /> },
+  patient: { label: "Patient", contextLabel: "Practice", icon: <Stethoscope /> },
+};
+
+<RecordProvider
+  recordTypes={recordTypes}
+  actions={(record) => record.type === "invoice"
+    ? [{ id: "remind", label: "Send reminder", icon: <Send />, onAction: () => sendReminder(record.id) }]
+    : []}
+  loadSummaries={loadSummaries}
+  loadDetail={loadDetail}
+>
+  <RecordList refs={[{ type: "invoice", id: "i1" }, { type: "patient", id: "n1" }]} />
+</RecordProvider>
+```
+
 ## Tokens
 
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
@@ -129,19 +154,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -348,19 +361,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -433,20 +434,7 @@ Usage fragment · Supply the application values shown below.
                   "const": "icon"
                 },
                 "icon": {
-                  "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "type": "string"
                 }
               },
               "required": [

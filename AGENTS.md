@@ -37,6 +37,12 @@ picker in `skills/revido-kit/references/components.md` and the `kitVersion`
 values in the skill. CI runs `pnpm check:generated` and fails when any of them
 is out of date. `docs/automation.md` describes what is refreshed automatically.
 
+The manifest is written more than once: `manifest.ts` is complete and only
+`@revido/kit/manifest` loads it; `manifest.agent.ts`, `manifest.runtime.ts` and
+`manifest.versions.ts` hold just what `AgentBridge`, `KitRenderer` and the
+adapters read, so an app does not ship the rest. When one of those needs another
+field, add it in `scripts/manifest/small-manifests.ts`.
+
 ## Core commands
 
 | Command | Purpose |
@@ -97,13 +103,18 @@ the whole view (`site/src/features/playground/model.ts`). A new theme value belo
 1. Declare portable actions with `defineAgentActions("<Component>", { ... })`;
    every action needs a constrained JSON schema, `kind`, `risk`, `reversible`
    and `describe`.
-2. Register the mounted identity with
-   `useAgentTarget("<Component>", instanceId, { target, version, actions })`.
-3. Verify readiness in `src/generated/agent-readiness.md` (regenerate with
+   It lives next to the component, in `<name>.actions.ts`.
+2. Write the adapter in its own file, `src/agent/targets/<name>.tsx`, and export
+   it from `src/agent/targets/index.ts` and `src/agent/index.ts`.
+3. Register the mounted identity with
+   `useAgentTarget(<name>Actions, instanceId, { target, version, actions })`.
+   Pass the declaration, not the component name: TypeScript then checks the
+   action names and the arguments of every handler.
+4. Verify readiness in `src/generated/agent-readiness.md` (regenerate with
    `pnpm build:docs`): `agent-actionable` requires the declared action, target
    adapter, documented props and examples, keyboard guidance and a valid
    candidate tree.
-4. Run `pnpm test` (includes `src/manifest/readiness.test.ts`) and document the
+5. Run `pnpm test` (includes `src/manifest/readiness.test.ts`) and document the
    action in the component's examples.
 
 ## More context

@@ -36,22 +36,16 @@ See [StatusIcon](https://kit.revido.co/components/status-icon.md) for the comple
 
 ## Examples
 
-### With property slots
+### Workflow positions
 
 Shows StatusLabel in the StatusIcon pattern. Use it when composing that part of StatusIcon.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ListView aria-label="Tasks" items={tasks} selectionMode="single">
-  {(item) => (
-    <ListRow
-      id={item.id}
-      title={item.title}
-      trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}
-    />
-  )}
-</ListView>
+<StatusLabel category="in-progress" color="var(--warning)" progress={0.25}>In Progress</StatusLabel>
+<StatusLabel category="in-progress" color="var(--info)" progress={0.5}>PR Open</StatusLabel>
+<StatusLabel category="in-review" color="var(--primary-text)" progress={0.75}>Final Review</StatusLabel>
 ```
 
 ## Tokens

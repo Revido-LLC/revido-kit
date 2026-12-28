@@ -15,9 +15,10 @@
 [data-rows] .shade:nth-child(11){border-end-start-radius:inherit}
 .shade:hover,.shade[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
 .shade:focus-visible{z-index:var(--layer-raised);outline:2px solid var(--ring);outline-offset:2px}
-/* The color itself stands apart: a very light or dark one does not fit in the row from light to dark. */
-.strip [data-yours]{margin-inline:.25rem;border-radius:.375rem}
-.compact [data-yours]{margin-inline:.125rem;border-radius:.1875rem}
+/* The color itself stands apart: a very light or dark one does not fit in the row from light to dark.
+   spacing-exception: one color stands apart in a row that has no gaps */
+.strip [data-yours]{margin-inline:var(--apart,.25rem);border-radius:.375rem}
+.compact [data-yours]{--apart:.125rem;border-radius:.1875rem}
 .step{font-weight:600}
 .hex{overflow:hidden;white-space:nowrap}
 .compact [data-yours]::before{content:"";inline-size:.375rem;block-size:.375rem;border-radius:99px;background:currentColor}

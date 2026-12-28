@@ -2,9 +2,10 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowLeft, ChevronDown, ChevronUp, Copy, Maximize2, Minimize2, MoreHorizontal, X } from "lucide-react";
-import { useContext, useEffect, useId, useRef, useState } from "react";
+import { useContext, useId, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 import { interactiveMotion } from "../../lib/surface-styles";
+import { useResizeObserver } from "../../lib/use-resize-observer";
 import { BreadcrumbCurrentActionContext } from "../breadcrumbs/breadcrumbs";
 import { Button } from "../button/button";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
@@ -39,13 +40,8 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
   const [narrow, setNarrow] = useState(false);
   const copyBusy = useRef(false);
   const [copying, setCopying] = useState(false);
-  useEffect(() => {
-    if (!headerRef.current || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(([entry]) => {
-      if (entry && entry.contentRect.width > 0) setNarrow(entry.contentRect.width < NARROW_HEADER_WIDTH);
-    });
-    observer.observe(headerRef.current);
-    return () => observer.disconnect();
+  useResizeObserver(headerRef, (_, [entry]) => {
+    if (entry && entry.contentRect.width > 0) setNarrow(entry.contentRect.width < NARROW_HEADER_WIDTH);
   }, []);
   const available = actions.filter((action) => !action.isHidden);
   const normal = available.filter((action) => action.tone !== "danger");

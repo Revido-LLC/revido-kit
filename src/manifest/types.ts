@@ -91,3 +91,23 @@ export interface ManifestAction {
   args: JSONSchema7;
   describe: string;
 }
+
+/** One component as `AgentBridge` and `validateCommand` read it. */
+export type AgentManifestComponent = Pick<ManifestComponent, "name" | "actions">;
+
+/** What `AgentBridge` and `validateCommand` read. A full `KitManifest` fits. */
+export interface AgentManifest extends Pick<KitManifest, "kitVersion" | "schemaVersion"> {
+  components: AgentManifestComponent[];
+}
+
+/** One component as `KitRenderer` and `validateSpec` read it. */
+export interface RuntimeManifestComponent extends Pick<ManifestComponent, "name" | "import" | "props" | "aria" | "slots"> {
+  inherits?: Pick<NonNullable<ManifestComponent["inherits"]>, "from">;
+  events: Pick<ManifestComponent["events"][number], "name">[];
+  actions: Pick<ManifestAction, "name" | "kind" | "args">[];
+}
+
+/** What `KitRenderer` and `validateSpec` read. A full `KitManifest` fits. */
+export interface RuntimeManifest extends Pick<KitManifest, "kitVersion" | "schemaVersion"> {
+  components: RuntimeManifestComponent[];
+}

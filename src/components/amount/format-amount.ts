@@ -52,7 +52,7 @@ function digitValueMap(locale: string): Map<string, string> {
 }
 
 function buildDigitValueMap(locale: string): Map<string, string> {
-  const formatter = new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 0 });
+  const formatter = cachedNumberFormat(locale, { useGrouping: false, maximumFractionDigits: 0 });
   const digits = new Map<string, string>();
   for (let value = 0; value <= 9; value += 1) {
     const integer = formatter.formatToParts(value).find((part) => part.type === "integer")?.value;

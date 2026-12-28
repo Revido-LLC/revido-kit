@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import {
   Dialog as AriaDialog,
   Popover as AriaPopover,
@@ -8,9 +8,11 @@ import {
   type DialogRenderProps,
   type PopoverProps as AriaPopoverProps,
 } from "react-aria-components";
+import { mergeRefs } from "react-aria/mergeRefs";
 import { cn } from "../../lib/cn";
 import { useRememberOpeners } from "../../lib/openers";
 import { kitLayerStyle, popoverSurface, popoverWidths, useOverlayPlacement } from "../../lib/overlay";
+import { useReopenFocus } from "../../lib/use-reopen-focus";
 import { DialogTrigger, type DialogTriggerProps } from "../dialog/dialog";
 
 // Shared overlay styling lives in lib/overlay (Menu, Select, Tooltip… use it
@@ -73,7 +75,10 @@ export function Popover({
 
 /** The dialog inside. A sheet opened from it gives focus back to what opened this popover. */
 function PopoverDialog(props: DialogProps) {
-  return <AriaDialog ref={useRememberOpeners()} className="outline-none" {...props} />;
+  const remember = useRememberOpeners();
+  const reopened = useReopenFocus<HTMLElement>();
+  const refs = useMemo(() => mergeRefs<HTMLElement>(remember, reopened), [remember, reopened]);
+  return <AriaDialog ref={refs} className="outline-none" {...props} />;
 }
 
 /**

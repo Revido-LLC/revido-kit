@@ -29,6 +29,11 @@ describe('verifyReleaseArtifact', () => {
   it('accepts the restyle lint files and shipped AI skill', async () => {
     const input=fixture({...entries,'package/eslint/restyle.js':'x','package/eslint/restyle.d.ts':'x','package/eslint/no-kit-restyle.js':'x','package/eslint/no-kit-restyle.d.ts':'x','package/skills/revido-kit/SKILL.md':'# Revido Kit','package/skills/revido-kit/references/agent-actions.md':'# Agent','package/skills/revido-kit/references/compose.md':'# Compose','package/skills/revido-kit/references/email.md':'# Email','package/skills/revido-kit/references/pdf.md':'# PDF','package/skills/revido-kit/references/theming.md':'# Theming'}); await expect(verifyReleaseArtifact(input)).resolves.toMatchObject({name:'@revido/kit'});
   });
+  it('accepts every lint file in this repository', () => {
+    const files = readdirSync(fileURLToPath(new URL('../eslint/', import.meta.url))).map(name => `package/eslint/${name}`);
+    expect(files).toContain('package/eslint/no-margin.js');
+    expect(files.filter(path => !allowedArtifactPath.test(path))).toEqual([]);
+  });
   it('accepts every file of the skill in this repository', () => {
     const skill = fileURLToPath(new URL('../skills/', import.meta.url));
     const files = readdirSync(skill, {recursive:true, withFileTypes:true}).filter(entry => entry.isFile()).map(entry => `package/skills/${relative(skill, join(entry.parentPath, entry.name))}`);

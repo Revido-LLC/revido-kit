@@ -190,3 +190,27 @@ export function findRestyle(component, classes) {
   }
   return { classes: reported, hints, notes };
 }
+
+const MARGIN = /^(?:m[trblxyse]?|space-[xy])-|^\[margin/;
+// Zero adds no space: it takes away a margin the browser, or a smaller screen, put there.
+const NO_SPACE = /^(?:m[trblxyse]?|space-[xy])-(?:0|\[0(?:px|rem|em)?\])$|^space-[xy]-reverse$|^\[margin[a-z-]*:0(?:px|rem|em)?\]$/;
+
+/** The classes that make space with a margin (`mt-4`, `-mx-2`, `mx-auto`, `space-y-2`), in order and without doubles. */
+export function findMargins(classes) {
+  return [...new Set(classes)].filter((token) => {
+    const base = baseUtility(token);
+    return MARGIN.test(base) && !NO_SPACE.test(base);
+  });
+}
+
+/** What to write in place of these margins. */
+export function marginHint(classes) {
+  const bases = classes.map((token) => [token, baseUtility(token)]);
+  const isAuto = ([, base]) => /-auto$/.test(base);
+  const isNegative = ([token, base]) => token.replaceAll("!", "").endsWith(`-${base}`);
+  const hints = [];
+  if (bases.some(isAuto)) hints.push("Align on the parent: `justify-center` or `items-center` to center, `justify-between` to push apart.");
+  if (bases.some(isNegative)) hints.push("Put the padding on the parts that need it, so nothing has to reach out of it.");
+  if (hints.length === 0 || bases.some((each) => !isAuto(each) && !isNegative(each))) hints.push("Put `gap-*` on the parent `flex` or `grid`, or padding on the container that owns the inset.");
+  return hints.join(" ");
+}

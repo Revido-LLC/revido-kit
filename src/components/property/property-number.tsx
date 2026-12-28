@@ -5,7 +5,7 @@ import { I18nProvider } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import type { ControlSize, ControlVariant } from "../../lib/control-styles";
 import { NumberField } from "../number-field/number-field";
-import { PropertyControlContext } from "./property-field";
+import { PropertyControlContext } from "../../lib/property-context";
 
 export interface PropertyNumberProps {
   /** Accessible name of the field. */

@@ -7,6 +7,7 @@ import { useLocale } from "react-aria";
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
 import { chipSurface, fileFrame, filePadding, pressableFill, pressableFrame } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
+import { cachedNumberFormat } from "../../lib/intl-formatters";
 import { chipRemoveButton } from "../../lib/surface-styles";
 import { Button } from "../button/button";
 import { formatFileSize, middleName } from "./attachment-utils";
@@ -68,7 +69,7 @@ export function AttachmentChip({ item, onRemove, onRetry, onOpen, openLabel, rem
   const size = formatFileSize(item.size, locale);
   const pressable = Boolean(onOpen || item.href);
   const detail = status === "error" && item.error ? item.error : status === "uploading" ? (
-    <>{size} · <span role="progressbar" aria-label={item.name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>{new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(percent)}%</span></>
+    <>{size} · <span role="progressbar" aria-label={item.name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>{cachedNumberFormat(locale, { maximumFractionDigits: 0 }).format(percent)}%</span></>
   ) : size;
   const body = <>
     <FileTile item={item} picture={pictureUrl ? <img src={pictureUrl} alt={item.name} onError={onPictureError} /> : null} />

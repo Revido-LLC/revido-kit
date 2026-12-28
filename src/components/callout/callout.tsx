@@ -3,7 +3,8 @@
 import { useKitMessages } from "../../providers/kit-messages";
 
 import { ChevronDown, CircleCheck, Info, OctagonAlert, TriangleAlert, X, type LucideIcon } from "lucide-react";
-import { Children, Fragment, isValidElement, useId, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { Children, Fragment, isValidElement, useId, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { usePersistedExpanded } from "../../hooks/use-persisted-expanded";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -92,23 +93,7 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
   const collapseLabel = collapseLabelMessageOverride === undefined ? t("Hide details") : collapseLabelMessageOverride;
   const titleId = useId();
   const panelId = useId();
-  const [localExpanded, setLocalExpanded] = useState(() => {
-    try {
-      if (persistenceKey && typeof window !== "undefined") {
-        const stored = window.localStorage.getItem(`kit:callout:${persistenceKey}`);
-        if (stored !== null) return stored === "true";
-      }
-    } catch { /* Private browsing may deny storage; disclosure still works. */ }
-    return defaultExpanded;
-  });
-  const expanded = isExpanded ?? localExpanded;
-  function setExpanded(next: boolean) {
-    setLocalExpanded(next);
-    onExpandedChange?.(next);
-    try {
-      if (persistenceKey && typeof window !== "undefined") window.localStorage.setItem(`kit:callout:${persistenceKey}`, String(next));
-    } catch { /* Persistence is a convenience, never a requirement. */ }
-  }
+  const [expanded, setExpanded] = usePersistedExpanded({ storageKey: persistenceKey ? `kit:callout:${persistenceKey}` : undefined, defaultExpanded, isExpanded, onExpandedChange });
   const treatment = TONES[tone];
   const glyph = icon === undefined ? treatment.icon : icon;
   // Without a title there is no heading row to hang the body under, so the whole body sits beside the icon.

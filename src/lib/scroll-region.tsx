@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type HTMLAttributes } from "react";
+import { useRef, useState, type HTMLAttributes } from "react";
 import { cn } from "./cn";
 import { getTabbables } from "./tabbable";
+import { useResizeObserver } from "./use-resize-observer";
 
 export interface ScrollRegionProps extends HTMLAttributes<HTMLDivElement> {
   /** Leave the region out of the tab order when something in it takes focus, as the keyboard then scrolls it already. */
@@ -17,17 +18,9 @@ export interface ScrollRegionProps extends HTMLAttributes<HTMLDivElement> {
 export function ScrollRegion({ children, className, skipWhenTabbable = false, ...props }: ScrollRegionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isStop, setIsStop] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || typeof ResizeObserver === "undefined") return;
-    const measure = () => {
-      const scrolls = element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1;
-      setIsStop(scrolls && !(skipWhenTabbable && getTabbables(element).length > 0));
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    for (const child of element.children) observer.observe(child);
-    return () => observer.disconnect();
-  }, [children, skipWhenTabbable]);
+  useResizeObserver(ref, (element) => {
+    const scrolls = element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1;
+    setIsStop(scrolls && !(skipWhenTabbable && getTabbables(element).length > 0));
+  }, [children, skipWhenTabbable], { also: (element) => element.children });
   return <div {...props} ref={ref} tabIndex={isStop ? 0 : undefined} className={cn("min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-ring", isStop && "scrollbar-subtle", className)}>{children}</div>;
 }

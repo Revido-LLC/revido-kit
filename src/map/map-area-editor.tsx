@@ -5,6 +5,7 @@ import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSync
 import { Button } from "../components/button/button";
 import { cn } from "../lib/cn";
 import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
+import { observeResize } from "../lib/use-resize-observer";
 import { useKitMessages } from "../providers/kit-messages";
 import { areaProblem, cleanCorners, HANDLE_TARGET, insertIndex, isTooFew, maxAreaCorners, roomyMiddles, sameShape, sideMiddle, withCorner } from "./area-geometry";
 import { AreaMarker, type DragPhase } from "./area-marker";
@@ -294,9 +295,9 @@ export function MapAreaEditor({ value, onChange, label, tone = 1, others = [], d
       return true;
     };
     if (go()) return;
-    const observer = new ResizeObserver(() => { if (go()) observer.disconnect(); });
-    observer.observe(map.getDiv());
-    return () => observer.disconnect();
+    let stopObserving = () => {};
+    stopObserving = observeResize([map.getDiv()], () => { if (go()) stopObserving(); });
+    return () => stopObserving();
   }, [map, corners, othersKey]);
   // Another map, as for another theme, has new markers: the one that was dragged is gone.
   useEffect(() => dropDrag, [map, isDisabled, dropDrag]);

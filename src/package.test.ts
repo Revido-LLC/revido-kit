@@ -261,9 +261,14 @@ describe("kitEslint", () => {
       expect(rules["revido-kit/no-kit-restyle-strict"]).toBeUndefined();
     });
 
+    it("asks for gaps instead of margins, as a warning unless the app says otherwise", () => {
+      expect(kitEslint()[0]!.rules["revido-kit/no-margin"]).toBe("warn");
+      expect(kitEslint({ margins: "error" })[0]!.rules["revido-kit/no-margin"]).toBe("error");
+    });
+
     it("registers both rule names and re-exports the classifier", () => {
       const plugin = kitEslint()[0]!.plugins["revido-kit"] as { rules: Record<string, unknown> };
-      expect(Object.keys(plugin.rules).sort()).toEqual(["no-kit-restyle", "no-kit-restyle-strict"]);
+      expect(Object.keys(plugin.rules).sort()).toEqual(["no-kit-restyle", "no-kit-restyle-strict", "no-margin"]);
       expect(plugin.rules["no-kit-restyle"]).toBe(plugin.rules["no-kit-restyle-strict"]);
       expect([classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS].every(Boolean)).toBe(true);
       expect(DEFAULT_KIT_SOURCES).toEqual(DEFAULT_SOURCES);

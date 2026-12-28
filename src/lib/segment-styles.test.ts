@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { contrastRatio, resolver } from "../../tokens/contrast";
-import { themeVariables } from "../../tokens/render";
-import { createTheme, revidoTheme } from "../../tokens/theme";
+import { contrastRatio, resolver } from "../tokens/contrast";
+import { themeVariables } from "../tokens/render";
+import { createTheme, revidoTheme } from "../tokens/theme";
 import { segmentStyles } from "./segment-styles";
 
 const themes = [revidoTheme, ...["#16A34A", "#7C3AED"].map((brand) => createTheme({ name: "acme", colors: { brand } }))];

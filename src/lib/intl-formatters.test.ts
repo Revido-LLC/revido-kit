@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { cachedDateTimeFormat, cachedRelativeTimeFormat, INTL_FORMATTER_CACHE_SIZE, intlFormatterCacheSizes } from "./intl-formatters";
+import { cachedDateTimeFormat, cachedListFormat, cachedRelativeTimeFormat, INTL_FORMATTER_CACHE_SIZE, intlFormatterCacheSizes } from "./intl-formatters";
 
 describe("cached Intl formatters", () => {
   it("reuses one formatter per locale and options", () => {
     expect(cachedDateTimeFormat("en-US", { dateStyle: "medium" })).toBe(cachedDateTimeFormat("en-US", { dateStyle: "medium" }));
     expect(cachedRelativeTimeFormat("nl-NL")).toBe(cachedRelativeTimeFormat("nl-NL"));
+    expect(cachedListFormat("nl-NL", { type: "unit" })).toBe(cachedListFormat("nl-NL", { type: "unit" }));
+    expect(cachedListFormat("nl-NL", { type: "unit" })).not.toBe(cachedListFormat("nl-NL", { type: "conjunction" }));
     expect(cachedDateTimeFormat("en-US", { dateStyle: "medium" })).not.toBe(cachedDateTimeFormat("nl-NL", { dateStyle: "medium" }));
   });
 

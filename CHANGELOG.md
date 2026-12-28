@@ -1,5 +1,29 @@
 # @revido/kit
 
+## 0.38.0
+
+### Minor Changes
+
+- 02266d0: New `AudioPlayer`: one recording in the familiar form of a voice message, with play and pause, a waveform to press or drag, the time, speed and a quiet download. It loads nothing before the first press, pauses every other player on the page, takes the colors of a received or sent bubble and fits from about 200px wide. `readAudioWave(blob)` measures a recording's real waveform and length; without one the track is even.
+
+  A chat attachment of kind `audio` with a `src` plays in it, with `children` (such as a transcript) below; without a `src`, `children` stay your own player as before. `FilePreview` shows it for audio files instead of the browser's own controls.
+
+- ab2143c: `AgentBridge`, `KitRenderer` and the compose adapters no longer bring the whole component manifest into your app: they default to small generated ones with only what they read. If you pass the Kit's own `manifest` to `AgentBridge` or `KitRenderer`, remove that prop: it still works, but then your app ships both. For components or actions of your own, use `extendManifest(runtimeManifest, [...])` with the new `runtimeManifest` from `@revido/kit/compose`, or `agentManifest` from `@revido/kit/agent`; `extendManifest` now takes any of the three.
+
+  `useAgentTarget` also takes the declaration from `defineAgentActions` instead of a component name. Action names and handler arguments are then type-checked, so a misspelt action no longer waits until run time. Existing calls keep working.
+
+- 179eb42: New ESLint rule `revido-kit/no-margin`: margins and `space-x/y-*` as spacing are reported on every element, in classes and inline styles. Space with the parent's `gap-*`, then padding. An exception needs a `spacing-exception: <reason>` comment on the same line or the line above. It is part of `kitEslint()` as a warning; set `margins: "error"` or `"off"` to change that. If you lint with `--max-warnings 0`, existing margins now need a fix, a reason or `margins: "off"`.
+
+  Kit follows the rule everywhere itself, including its emails.
+
+- 5b0d15a: Record surfaces work for any app. `RecordProvider` takes `recordTypes`, the label, context label and icon of your own types such as `invoice` or `patient`, and every row, card, chip, preview and panel inside reads them; an entry for a type the Kit knows replaces its name and icon. `RecordType` now accepts any text and still suggests the known names, which are `KnownRecordType`: a `Record<RecordType, …>` or a `switch` that has to cover every name uses `KnownRecordType` instead. `actions` adds your own actions to the open record, and `onOpenRelated` is the general name of `onOpenWorkspaceIssue`. The props you use now keep working.
+
+  In a `RecordList`, the arrow keys and "Show more" now also reach records without a page link.
+
+- 179eb42: `Select`: a press outside an open list only closes it, as `Menu` does. Before, the same press also activated what was under the pointer. While the list is open, as with a `Menu`, the page does not scroll, focus stays in the list and the rest of the page is hidden from assistive technology. Tests can notice: something behind an open list needs `hidden: true`, and the list's popover has the role `dialog`.
+
+  `Select`, `Menu` and `Popover`: opened again while the last one still fades out, they have focus, so the arrow keys and Escape work.
+
 ## 0.37.3
 
 ### Patch Changes

@@ -1,10 +1,10 @@
-import type { KitManifest } from "../manifest/types";
+import type { AgentManifest } from "../manifest/types";
 import { resolvePolicy } from "./policy";
 import { validateCommand } from "./validate-command";
 import type { AgentCommand, AgentPolicy, AgentResult, AgentTargetHandlers } from "./types";
 
 export interface AgentRuntimeOptions {
-  manifest: KitManifest;
+  manifest: AgentManifest;
   policy?: AgentPolicy;
   onCommand?: (command: AgentCommand) => AgentResult | void | Promise<AgentResult | void>;
   onResult?: (command: AgentCommand, result: AgentResult) => void;

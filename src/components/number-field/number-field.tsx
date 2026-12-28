@@ -25,6 +25,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, controlLargeAffordance, type ControlShape, type ControlVariant } from "../../lib/control-styles";
+import { cachedNumberFormat } from "../../lib/intl-formatters";
 import type { NumberSeparators } from "../../lib/number-text";
 import { useKitTranslation } from "../../providers/kit-messages";
 import {
@@ -234,6 +235,6 @@ function defaultInputMode(locale: string, formatOptions?: Intl.NumberFormatOptio
   // Phone decimal/numeric keypads have no minus key: a field that explicitly allows
   // negatives gets the full keyboard. Fields without a minValue keep the keypad.
   if (minValue !== undefined && minValue < 0) return "text";
-  const fractions = new Intl.NumberFormat(locale, formatOptions).resolvedOptions().maximumFractionDigits ?? 0;
+  const fractions = cachedNumberFormat(locale, formatOptions).resolvedOptions().maximumFractionDigits ?? 0;
   return fractions > 0 ? "decimal" : "numeric";
 }

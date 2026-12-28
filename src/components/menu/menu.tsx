@@ -28,6 +28,7 @@ import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
 import { useRememberOpeners } from "../../lib/openers";
 import { kitLayerStyle, popoverSurface, popoverWidths, useOverlayPlacement } from "../../lib/overlay";
+import { useReopenFocus } from "../../lib/use-reopen-focus";
 
 const menuListClass = "max-h-[inherit] min-w-(--menu-min-width) overflow-auto py-1 outline-none";
 
@@ -104,7 +105,7 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
       className={cn(popoverSurface, popoverWidths[size], className)}
       style={kitLayerStyle}
     >
-      <MenuList data-slot="menu" {...props} />
+      <MenuList data-slot="menu" isSubmenu={isSubmenu} {...props} />
     </AriaPopover>
   );
 }
@@ -306,8 +307,9 @@ export function ContextMenu<T extends object>({
 }
 
 /** The list itself. A sheet or dialog opened from one of its items gives focus back to what opened this menu. */
-function MenuList<T extends object>({ ref, ...props }: AriaMenuProps<T> & { ref?: Ref<HTMLDivElement> }) {
+function MenuList<T extends object>({ ref, isSubmenu, ...props }: AriaMenuProps<T> & { ref?: Ref<HTMLDivElement>; isSubmenu?: boolean }) {
   const remember = useRememberOpeners();
-  const refs = useMemo(() => mergeRefs<HTMLDivElement>(remember, ref), [remember, ref]);
+  const reopened = useReopenFocus<HTMLDivElement>(!isSubmenu);
+  const refs = useMemo(() => mergeRefs<HTMLDivElement>(remember, reopened, ref), [remember, reopened, ref]);
   return <AriaMenu ref={refs} className={menuListClass} {...props} />;
 }

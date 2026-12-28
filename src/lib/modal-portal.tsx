@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { ModalPortalContext } from "./overlay";
+import { observeResize } from "./use-resize-observer";
 
 /** Margin kept between a floating layer and the edge of the viewport or panel: React Aria's own default, in px. */
 const EDGE_PX = 12;
@@ -37,10 +38,7 @@ export function ModalPortalProvider({ panel, children }: { panel: Element | null
       setMeasured({ width: Math.round(panel.getBoundingClientRect().width), padding: EDGE_PX + (inset < EDGE_PX * 2 ? inset : 0) });
     };
     measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(panel);
-    return () => observer.disconnect();
+    return observeResize([panel], measure);
   }, [panel]);
 
   const value = useMemo(() => ({ host, width: measured?.width, padding: measured?.padding }), [host, measured]);

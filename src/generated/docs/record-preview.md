@@ -89,19 +89,7 @@ Usage fragment · Supply the application values shown below.
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "id": {
           "type": "string"
@@ -260,19 +248,6 @@ Usage fragment · Supply the application values shown below.
     },
     "type": {
       "type": "string",
-      "enum": [
-        "person",
-        "client",
-        "deal",
-        "proposal",
-        "project",
-        "feature",
-        "module",
-        "task",
-        "bug",
-        "meeting",
-        "doc"
-      ],
       "description": "Record or file type used by record preview; provide it so the correct preview and label can be chosen."
     },
     "displayId": {

@@ -83,7 +83,7 @@ export function ComponentsShell({components, children}: {components: readonly In
   });
 
   return <SidebarProvider>
-    <div className="components-shell">
+    <div className="components-frame"><div className="components-shell">
       <Sidebar aria-label="Components" className="components-rail">
         <div className="catalog-sidebar">
           {onIndex ? null : (
@@ -116,6 +116,6 @@ export function ComponentsShell({components, children}: {components: readonly In
           {children}
         </PageContent>
       </div>
-    </div>
+    </div></div>
   </SidebarProvider>;
 }

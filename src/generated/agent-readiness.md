@@ -15,6 +15,7 @@
 - **AttachmentChip — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
 - **AttachmentList — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
 - **AttachmentPreview — documented:** No valid candidate tree: Prop item is not a literal or binding.
+- **AudioPlayer — composable:** No declared agent action or target adapter.
 - **AuthLayout — documented:** No valid candidate tree: Prop header is not a literal or binding.; Element WorkspaceChooser is outside the Kit catalog.
 - **Avatar — composable:** No declared agent action or target adapter.
 - **AvatarFallback — composable:** No declared agent action or target adapter.
@@ -37,15 +38,15 @@
 - **CardHeader — composable:** No declared agent action or target adapter.
 - **CardTitle — composable:** No declared agent action or target adapter.
 - **ChatBubble — composable:** No declared agent action or target adapter.
-- **ChatComposerShell — documented:** No valid candidate tree: Parent example does not contain ChatComposerShell.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
-- **ChatDaySeparator — documented:** No valid candidate tree: Parent example does not contain ChatDaySeparator.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatComposerShell — documented:** No valid candidate tree: Parent example does not contain ChatComposerShell.; Prop messageIds is not a literal or binding.
+- **ChatDaySeparator — documented:** No valid candidate tree: Parent example does not contain ChatDaySeparator.; Prop messageIds is not a literal or binding.
 - **ChatMessageActions — documented:** No valid candidate tree: Prop actions is not a literal or binding.; Prop onReply is not settable; use component events/actions.
 - **ChatMessageGroup — composable:** No declared agent action or target adapter.
 - **ChatReactionPicker — documented:** No valid candidate tree: Prop value is not a literal or binding.; Prop triggerRef is not a literal or binding.
 - **ChatReplyPreview — composable:** No declared agent action or target adapter.
-- **ChatSystemNotice — documented:** No valid candidate tree: Parent example does not contain ChatSystemNotice.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatSystemNotice — documented:** No valid candidate tree: Parent example does not contain ChatSystemNotice.; Prop messageIds is not a literal or binding.
 - **ChatThread — composable:** No declared agent action or target adapter.
-- **ChatUnreadDivider — documented:** No valid candidate tree: Parent example does not contain ChatUnreadDivider.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatUnreadDivider — documented:** No valid candidate tree: Parent example does not contain ChatUnreadDivider.; Prop messageIds is not a literal or binding.
 - **Checkbox — composable:** No declared agent action or target adapter.
 - **CheckboxGroup — composable:** No declared agent action or target adapter.
 - **CheckboxIndicator — composable:** No declared agent action or target adapter.
@@ -219,18 +220,18 @@
 - **RangeCalendar — composable:** No declared agent action or target adapter.
 - **RecipientField — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop suggestions is not a literal or binding.; Prop value is not a literal or binding.
 - **RecipientFields — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop suggestions is not a literal or binding.; Prop value is not a literal or binding.
-- **RecordCard — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordCard — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
 - **RecordChip — composable:** No declared agent action or target adapter.
 - **RecordCommentStream — agent-actionable:** comments.add.
 - **RecordDecisionBar — composable:** No declared agent action or target adapter.
 - **RecordDrawer — agent-actionable:** recordDrawer.open, recordDrawer.navigate, recordDrawer.close.
 - **RecordFooter — composable:** No declared agent action or target adapter.
-- **RecordList — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
-- **RecordPeek — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordList — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
+- **RecordPeek — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
 - **RecordPreview — documented:** No valid candidate tree: Element div is outside the Kit catalog.
 - **RecordPropertyBarEnd — composable:** No declared agent action or target adapter.
-- **RecordProvider — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
-- **RecordRow — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordProvider — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
+- **RecordRow — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.; Example requires local variables, functions or state.
 - **RecordSection — composable:** No declared agent action or target adapter.
 - **ResizableGroup — composable:** No declared agent action or target adapter.
 - **ResizableHandle — composable:** No declared agent action or target adapter.

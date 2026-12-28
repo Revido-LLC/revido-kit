@@ -4,7 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { RecordCard } from "./record-card";
 import { RecordRow } from "./record-row";
-import { useRecordProvider } from "./record-provider";
+import { useRecordProvider } from "./record-context";
 import { recordKey, type RecordRef, type RecordResult, type RecordSummary } from "./types";
 
 export interface RecordListProps {
@@ -46,7 +46,7 @@ export function RecordList({ refs, results, onOpen, density = "compact", label, 
   }, [results, provider?.load, refSignature]);
 
   useLayoutEffect(() => {
-    if (expanded) document.querySelector<HTMLElement>('[data-record-new="true"] [data-slot="record-row"], [data-record-new="true"] [data-slot="record-card"] > a, [data-record-new="true"] [data-slot="record-card"] > button, [data-record-new="true"][data-unavailable-index]')?.focus();
+    if (expanded) document.querySelector<HTMLElement>('[data-record-new="true"] :is(a, button), [data-record-new="true"][data-unavailable-index]')?.focus();
   }, [expanded]);
   useLayoutEffect(() => {
     if (current && previous.current && focusIndex.current !== null) {
@@ -74,7 +74,7 @@ export function RecordList({ refs, results, onOpen, density = "compact", label, 
   };
   const onArrow = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-    const targets = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[data-slot="record-row"], [data-slot="record-card"] > a, [data-slot="record-card"] > button, [data-unavailable-index]'));
+    const targets = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[data-record-key] :is(a, button), [data-unavailable-index]'));
     const index = targets.findIndex((target) => target === document.activeElement);
     if (index < 0) return;
     event.preventDefault();

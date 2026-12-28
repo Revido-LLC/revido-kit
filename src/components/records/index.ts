@@ -6,4 +6,4 @@ export { RecordList, type RecordListProps } from "./record-list";
 export { RecordPeek, type RecordPeekProps } from "./record-peek";
 export { RecordProvider, useRecordProvider, type RecordProviderProps, type RecordContextValue } from "./record-provider";
 export { useRecordHistory, type RecordHistory } from "./use-record-history";
-export { recordTypeLabel, recordKey, type RecordType, type RecordRef, type RecordSummary, type RecordResult, type RecordDetail, type RecordDetailResult, type RecordSectionData } from "./types";
+export { recordTypeLabel, recordKey, type KnownRecordType, type RecordType, type RecordTypeDefinition, type RecordTypes, type RecordRef, type RecordSummary, type RecordResult, type RecordDetail, type RecordDetailResult, type RecordSectionData } from "./types";

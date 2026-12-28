@@ -243,8 +243,20 @@ Options:
 - `strictRestyle`: components that always error (`revido-kit/no-kit-restyle-strict`),
   even when `restyle` is `"off"`. When you add a component here, rename its disable
   comments to `revido-kit/no-kit-restyle-strict`.
+- `margins`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-margin`, below.
 - `kitImportSources`: extra import paths (re-export shims) whose components count as
   Kit components; an entry ending in `*` is a prefix match.
+
+`revido-kit/no-margin` reports margins as spacing, on every element: `m-*`, `mt-*`,
+`-mx-*`, `space-x-*`, `space-y-*` and margins in an inline `style`. Space siblings with
+the parent's `gap-*`, then use padding on the container that owns the inset. Zero values
+such as `m-0` are fine. When only a margin can do it, say why on the same line or the
+line above:
+
+```tsx
+{/* spacing-exception: the table runs to the edge of its padded page */}
+<div className="-mx-4">
+```
 
 ## For coding agents
 
@@ -266,9 +278,10 @@ only when no prop fits. `validate_kit_snippet` does not check restyles, so run E
 with `--max-warnings 0`.
 
 For layout spacing, use a parent `gap-*` first, then padding on the container
-that owns an inset. Component roots have no outer margins. `space-x-*` and
-`space-y-*` are disallowed. The only Kit margins are the marked `PageEdge` and
-`KanbanBoard` breakouts; padding cannot widen those children through a page gutter.
+that owns an inset. Margins, `space-x-*` and `space-y-*` are not used for spacing:
+`revido-kit/no-margin` reports them. An exception needs a `spacing-exception: <reason>`
+comment. Kit's own are few, such as the `PageEdge` and `KanbanBoard` breakouts, where
+padding cannot widen a child through a page gutter.
 
 Input-like controls use `size="sm" | "md" | "lg"` and
 `variant="default" | "subtle" | "ghost"` where applicable. Follow the
@@ -310,8 +323,10 @@ specs load neither the agent runtime nor TipTap. To render editor specs, install
 the Kit's optional editor peers and register `editorComponentMap` from
 `@revido/kit/compose/editor`. Its fixed lazy entries load the editor engine
 only when an editor node renders; ordinary `/compose` consumers do not need those peers.
-Apps can extend the manifest
-and pass an explicit `components` map to register their own React components.
+The renderer knows every Kit component without the `manifest` prop. For components
+of your own, pass `extendManifest(runtimeManifest, [...])`, with `runtimeManifest` from
+`/compose` and `extendManifest` from `/manifest`; the complete `manifest` works too, but
+adds over a megabyte to the bundle. Also pass an explicit `components` map to register their own React components.
 The map replaces the defaults; import `componentMap` from `/compose` and pass
 `components={{ ...componentMap, MyComponent }}` to explicitly extend them.
 For editor specs, use `components={{ ...componentMap, ...editorComponentMap }}`.

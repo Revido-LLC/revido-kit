@@ -9,6 +9,7 @@ export const INTL_FORMATTER_CACHE_SIZE = 64;
 const dateTimeFormats = createBoundedCache<Intl.DateTimeFormat>(INTL_FORMATTER_CACHE_SIZE);
 const relativeTimeFormats = createBoundedCache<Intl.RelativeTimeFormat>(INTL_FORMATTER_CACHE_SIZE);
 const numberFormats = createBoundedCache<Intl.NumberFormat>(INTL_FORMATTER_CACHE_SIZE);
+const listFormats = createBoundedCache<Intl.ListFormat>(INTL_FORMATTER_CACHE_SIZE);
 
 /**
  * Cached `Intl.DateTimeFormat`: building one per row is slow on long histories.
@@ -27,8 +28,13 @@ export function cachedRelativeTimeFormat(locale: string): Intl.RelativeTimeForma
  * Cached `Intl.NumberFormat`. An undefined locale is the runtime default.
  * @throws RangeError for an invalid option, such as an unknown currency (nothing is cached).
  */
-export function cachedNumberFormat(locale: string | undefined, options: Intl.NumberFormatOptions): Intl.NumberFormat {
+export function cachedNumberFormat(locale: string | undefined, options: Intl.NumberFormatOptions = {}): Intl.NumberFormat {
   return numberFormats.get(`${locale ?? ""}|${JSON.stringify(options)}`, () => new Intl.NumberFormat(locale, options));
+}
+
+/** Cached `Intl.ListFormat`, for names or figures in one line. */
+export function cachedListFormat(locale: string, options: Intl.ListFormatOptions): Intl.ListFormat {
+  return listFormats.get(`${locale}|${JSON.stringify(options)}`, () => new Intl.ListFormat(locale, options));
 }
 
 /** Current entry counts, for tests. */

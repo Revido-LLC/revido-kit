@@ -11,10 +11,11 @@ view.
 
 ## Steps
 
-1. Declare portable actions, no IO and no handlers:
+1. Declare portable actions in `<name>.actions.ts` next to the component, no IO
+   and no handlers:
 
 ```ts
-export const actions = defineAgentActions("Widget", {
+export const widgetActions = defineAgentActions("Widget", {
   "widget.set": {
     kind: "data", risk: "medium", reversible: true,
     describe: "Set the widget value.",
@@ -23,13 +24,16 @@ export const actions = defineAgentActions("Widget", {
 });
 ```
 
-2. Register the live identity from the component:
+2. Register the live identity in an adapter with its own file,
+   `src/agent/targets/<name>.tsx`, exported from `src/agent/targets/index.ts` and
+   `src/agent/index.ts`. Pass the declaration: a misspelt action or argument is
+   then a type error.
 
 ```tsx
-useAgentTarget("Widget", instanceId, {
+useAgentTarget(widgetActions, instanceId, {
   target: { record: { type: "project", id }, field: "status" },
   version,
-  actions: { "widget.set": (args, context) => apply(args, context) },
+  actions: { "widget.set": ({ value }, context) => apply(value, context) },
 });
 ```
 

@@ -1,4 +1,4 @@
-import type { Candidate, JSONSchema7, KitManifest, ManifestComponent } from "../manifest/types";
+import type { Candidate, JSONSchema7, KitManifest, RuntimeManifest, RuntimeManifestComponent } from "../manifest/types";
 import { ariaValueMatches, blockedPropReason } from "../manifest/prop-policy";
 import { jsonSafetyErrors, validateSchema } from "../manifest/validate-schema";
 import type { PageSpec, SpecElement, SpecLimits, SpecValidation, SpecValidationError } from "./types";
@@ -25,7 +25,7 @@ function bindingErrors(value: unknown, path: string): SpecValidationError[] {
 }
 
 /** Validate JSON shape and graph only. Applications authorize actions and supply bound data. */
-export function validateSpec(manifest: KitManifest, input: unknown, options: { limits?: SpecLimits; resolved?: boolean } = {}): SpecValidation {
+export function validateSpec(manifest: RuntimeManifest, input: unknown, options: { limits?: SpecLimits; resolved?: boolean } = {}): SpecValidation {
   const unsafe = jsonSafetyErrors(input, "spec");
   if (unsafe.length) return { ok: false, errors: unsafe };
   const errors: SpecValidationError[] = [];
@@ -108,7 +108,7 @@ export function validateSpec(manifest: KitManifest, input: unknown, options: { l
   return errors.length ? { ok: false, errors } : { ok: true };
 }
 
-function validateProps(component: ManifestComponent, props: Record<string, unknown>, element: Record<string, unknown>, path: string, errors: SpecValidationError[], allowBindings: boolean) {
+function validateProps(component: RuntimeManifestComponent, props: Record<string, unknown>, element: Record<string, unknown>, path: string, errors: SpecValidationError[], allowBindings: boolean) {
   const declared = component.props.properties ?? {};
   const allows = (schema: JSONSchema7, name: string, root = component.props, seen = new Set<JSONSchema7>()): boolean => {
     if (seen.has(schema)) return false;
@@ -146,7 +146,7 @@ function validateProps(component: ManifestComponent, props: Record<string, unkno
   for (const error of issues) if (!errors.some((existing) => existing.path === error.path && ["invalid_prop", "required"].includes(existing.code))) errors.push({ ...error, code: "invalid_prop", message: `${component.name}: ${error.message}` });
 }
 
-function validateEvents(manifest: KitManifest, component: ManifestComponent, on: unknown, path: string, errors: SpecValidationError[], allowBindings: boolean) {
+function validateEvents(manifest: RuntimeManifest, component: RuntimeManifestComponent, on: unknown, path: string, errors: SpecValidationError[], allowBindings: boolean) {
   if (on === undefined) return;
   if (!record(on)) { errors.push({ path: `${path}.on`, code: "shape", message: "on must map declared event names to action envelopes." }); return; }
   for (const [event, command] of Object.entries(on)) {
@@ -168,7 +168,7 @@ function validateEvents(manifest: KitManifest, component: ManifestComponent, on:
 }
 
 /** Flatten one manifest candidate; preserve only its literal/bound values and copy. */
-export function specFromCandidate(manifest: KitManifest, candidate: Candidate): PageSpec {
+export function specFromCandidate(manifest: Pick<KitManifest, "kitVersion" | "schemaVersion">, candidate: Candidate): PageSpec {
   const unsafe = jsonSafetyErrors(candidate, "candidate");
   if (unsafe.length) throw new TypeError(unsafe[0]!.message);
   const elements: Record<string, SpecElement> = {};

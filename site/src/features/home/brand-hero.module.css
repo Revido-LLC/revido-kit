@@ -22,10 +22,9 @@
   align-items: center;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   gap: clamp(32px, 5.4vw, 98px);
-  max-inline-size: 1520px;
+  --edge: clamp(24px, 5.4vw, 92px);
   min-block-size: min(740px, calc(100svh - 125px));
-  margin-inline: auto;
-  padding: clamp(40px, 6.4vw, 96px) clamp(24px, 5.4vw, 92px);
+  padding: clamp(40px, 6.4vw, 96px) max(var(--edge), calc(50% - 760px + var(--edge)));
 }
 
 .intro, .headline, .controls, .prompt { display: flex; flex-direction: column; }
@@ -123,7 +122,8 @@
 }
 .stageLabel, .palette { display: flex; align-items: center; gap: 10px; padding: 14px clamp(12px, 2.1vw, 22px); }
 .stageLabel { border-block-end: 1px solid var(--stage-line); font-size: 14px; font-weight: 670; }
-.live { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; font-size: 12px; font-weight: 550; white-space: nowrap; }
+.stageLabel > span:first-of-type { flex: 1; }
+.live { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 550; white-space: nowrap; }
 .live span { inline-size: 7px; block-size: 7px; border-radius: 50%; background: currentColor; }
 .stageBody {
   display: grid;

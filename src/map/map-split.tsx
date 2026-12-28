@@ -6,6 +6,7 @@ import { SegmentedControl } from "../components/segmented-control/segmented-cont
 import { useControllableState } from "../hooks/use-controllable-state";
 import { cn } from "../lib/cn";
 import { useIsomorphicLayoutEffect } from "../lib/use-isomorphic-layout-effect";
+import { useResizeObserver } from "../lib/use-resize-observer";
 import { useKitMessages } from "../providers/kit-messages";
 
 export interface MapSplitProps {
@@ -50,14 +51,10 @@ export function MapSplit({ list, map, listLabel, mapLabel, view: controlledView,
     const side = listRef.current;
     if (!side) return;
     const save = () => { if (scrollRef.current.isShown && side.clientHeight > 0) scrollRef.current.top = side.scrollTop; };
-    const observer = new ResizeObserver(restoreScroll);
     side.addEventListener("scroll", save, { passive: true });
-    observer.observe(side);
-    return () => {
-      side.removeEventListener("scroll", save);
-      observer.disconnect();
-    };
-  }, [restoreScroll]);
+    return () => side.removeEventListener("scroll", save);
+  }, []);
+  useResizeObserver(listRef, restoreScroll, [restoreScroll]);
   // Before the effects of the app, which may scroll to a row of the list it just opened.
   useIsomorphicLayoutEffect(restoreScroll, [view, restoreScroll]);
 

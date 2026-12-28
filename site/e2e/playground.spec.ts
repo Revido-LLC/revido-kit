@@ -328,6 +328,18 @@ test.describe('the editor', () => {
     await expect(stage(page).getByText('Choose something to see it in this theme.')).toBeVisible();
   });
 
+  test('a small component stands in the middle, on the stage and in the plain view', async ({page}) => {
+    const offCenter = (preview: Locator) => preview.evaluate(element => {
+      const own = element.getBoundingClientRect(), place = element.parentElement!.getBoundingClientRect();
+      return Math.round(Math.abs(own.left + own.right - place.left - place.right));
+    });
+    await open(page,'?show=button');
+    await expect.poll(() => offCenter(stage(page).locator('.preview-stage').first())).toBeLessThanOrEqual(1);
+    await page.goto('/playground?show=button&bare=1');
+    await expect(page.locator('.preview-stage').first()).toBeVisible({timeout:60_000});
+    expect(await offCenter(page.locator('.preview-stage').first())).toBeLessThanOrEqual(1);
+  });
+
   test('it works with the keyboard alone', async ({page}) => {
     await open(page);
     await send(page).focus();

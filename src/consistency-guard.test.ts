@@ -58,7 +58,7 @@ describe("input family contract", () => {
     }
   });
   it("ties Button, segments and labelled toggles to the control height map", () => {
-    for (const path of ["components/button/button.tsx", "components/tabs/segment-styles.ts", "components/switch/switch.tsx"]) {
+    for (const path of ["components/button/button.tsx", "lib/segment-styles.ts", "components/switch/switch.tsx"]) {
       expect(source(path), path).toContain("controlHeight");
     }
   });
@@ -91,7 +91,6 @@ describe("surface tier contract", () => {
     "peek/peek": ["overlay"],
     "tooltip/tooltip": ["popover"],
     "command/command": ["popover"],
-    "select/select": ["popover"],
     "data-table/data-table": ["header", "row", "groupHeader", "footer"],
     "data-grid/data-grid": ["header", "row"],
     "table/table": ["header", "row", "footer"],
@@ -103,6 +102,9 @@ describe("surface tier contract", () => {
         expect(body, `${path}: ${tier}`).toContain(tier === "header" || tier === "row" || tier === "groupHeader" || tier === "footer" ? `tableStyle.${tier}` : `surfaceTier.${tier}`);
       }
     }
+    // Select, ComboBox, MultiComboBox and RecipientField share one list surface.
+    expect(source("lib/list-box-styles.ts")).toContain("surfaceTier.popover");
+    for (const path of ["select/select", "combobox/combobox", "multi-combobox/multi-combobox", "recipient-field/recipient-line"]) expect(source(`components/${path}.tsx`), path).toContain("className={listBoxPopoverClassName}");
     expect(surfaceTier.control).toBe("bg-background-control");
     expect(surfaceTier.overlay).toBe("bg-background-dialog");
     expect(tableStyle.header).toContain("text-2xs font-medium text-foreground-secondary");

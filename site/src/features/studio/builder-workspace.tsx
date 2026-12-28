@@ -191,12 +191,12 @@ export function BuilderWorkspace({home = false}: {home?: boolean}) {
           <div className={`site-grid ${styles.canvas}`} style={previewStyle} data-brand-preview={previewGuide ? previewMode : undefined}>
             <StudioSlot mode={home?'embedded':'workspace'} initialSeed={home?'projects':undefined} previewTheme={previewTheme} />
             {!mounted && (home || unavailable) && <ProjectWorkspace />}
-            {!mounted && !home && !unavailable && <Card className={styles.empty} padding="sm">
+            {!mounted && !home && !unavailable && <div className={styles.emptyPlace}><Card className={styles.empty} padding="sm">
               <CardHeader>
                 <CardTitle>{error ? 'Preview unavailable' : 'Your page will appear here'}</CardTitle>
                 <CardDescription>{error ? 'Refresh the page to reconnect.' : 'Send a message to start building.'}</CardDescription>
               </CardHeader>
-            </Card>}
+            </Card></div>}
           </div>
         </Card>
       </div>

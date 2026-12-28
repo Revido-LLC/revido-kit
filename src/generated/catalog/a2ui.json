@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.37.3:manifest:1",
+  "catalogId": "urn:revido-kit:0.38.0:manifest:1",
   "components": {
     "Accordion": {
       "type": "object",
@@ -1496,6 +1496,66 @@
       },
       "description": "A focused dialog that previews app-supplied file content from a conversation attachment."
     },
+    "AudioPlayer": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable."
+        },
+        "recordingId": {
+          "type": "string",
+          "description": "Your own id of the recording, for addresses that change, such as signed links that expire. A new `src` with the same id does not interrupt the sound: it waits until the old one is no longer in use. When the old one has just failed, for example because you renew it in `onError`, the sound continues where it was; when the new one fails too, it waits for a press."
+        },
+        "label": {
+          "type": "string",
+          "description": "Accessible name, for example \"Voice message from Jan\". Defaults to `name`, then \"Audio\"."
+        },
+        "name": {
+          "type": "string",
+          "description": "File name, used for the download."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."
+        },
+        "peaks": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+        },
+        "preload": {
+          "type": "string",
+          "enum": [
+            "none",
+            "metadata",
+            "auto"
+          ],
+          "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page.",
+          "default": "none"
+        },
+        "downloadHref": {
+          "type": "string",
+          "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "Content below the player, such as a transcript or a button that asks for one."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "One recording, in the familiar form of a voice message: play, a waveform to press or drag, time, speed and download."
+    },
     "AuthLayout": {
       "type": "object",
       "properties": {
@@ -2931,7 +2991,7 @@
         "attachments": {
           "type": "array",
           "items": {
-            "anyOf": [
+            "oneOf": [
               {
                 "type": "object",
                 "properties": {
@@ -2984,15 +3044,71 @@
               {
                 "type": "object",
                 "properties": {
+                  "src": {
+                    "type": "string",
+                    "description": "Address of the recording. A new address is a new recording, unless `recordingId` says otherwise. The server must accept range requests, or a browser can only play from the start. Without it the player says that the audio is unavailable."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "File name, used for the download."
+                  },
+                  "duration": {
+                    "type": "number",
+                    "description": "Length in seconds, when you know it. Shown before the file is loaded; the file's own length replaces it."
+                  },
+                  "peaks": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "Loudness from start to end, in any scale and number: draws the real waveform. `readAudioWave` measures it. Without it the track is even."
+                  },
+                  "preload": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "metadata",
+                      "auto"
+                    ],
+                    "description": "What the browser may load before the first press. Keep \"none\" in a list or chat: browsers stop loading after some dozens of players on one page."
+                  },
+                  "downloadHref": {
+                    "type": "string",
+                    "description": "Shows a download button that opens this address. Browsers save a file of another site only when its server says `Content-Disposition: attachment`; without that it opens in a new tab."
+                  },
                   "id": {
                     "type": "string"
                   },
                   "kind": {
                     "type": "string",
-                    "enum": [
-                      "audio",
-                      "video"
-                    ]
+                    "const": "audio"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "children": {
+                    "x-kit": "node"
+                  },
+                  "unavailable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "label"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "video"
                   },
                   "label": {
                     "type": "string"
@@ -22341,19 +22457,7 @@
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -22553,20 +22657,7 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ],
-          "description": "One of the 11 supported record types."
+          "description": "A type the Kit knows (`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`), or your own from the `recordTypes` of `RecordProvider`."
         },
         "label": {
           "type": "string",
@@ -23551,19 +23642,7 @@
       "definitions": {
         "shared1": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ]
+          "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
         },
         "shared2": {
           "type": "object",
@@ -23594,19 +23673,7 @@
               "properties": {
                 "type": {
                   "type": "string",
-                  "enum": [
-                    "person",
-                    "client",
-                    "deal",
-                    "proposal",
-                    "project",
-                    "feature",
-                    "module",
-                    "task",
-                    "bug",
-                    "meeting",
-                    "doc"
-                  ]
+                  "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
                 },
                 "id": {
                   "type": "string"
@@ -23772,6 +23839,10 @@
           "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Loads the record's detail."
         },
+        "actions": {
+          "x-kit-unsupported": "Function or render prop; needs app code.",
+          "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+        },
         "returnToWorkspace": {
           "type": "object",
           "properties": {
@@ -23819,19 +23890,7 @@
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"
@@ -23990,19 +24049,6 @@
         },
         "type": {
           "type": "string",
-          "enum": [
-            "person",
-            "client",
-            "deal",
-            "proposal",
-            "project",
-            "feature",
-            "module",
-            "task",
-            "bug",
-            "meeting",
-            "doc"
-          ],
           "description": "Record or file type used by record preview; provide it so the correct preview and label can be chosen."
         },
         "displayId": {
@@ -24128,9 +24174,39 @@
           "x-kit-unsupported": "Function or render prop; needs app code.",
           "description": "Loads the detail of a record when its preview opens."
         },
+        "recordTypes": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Readable name in the singular, such as \"Invoice\", already in the reader's language."
+              },
+              "contextLabel": {
+                "type": "string",
+                "description": "What `context` means for this type, such as \"Customer\". Previews leave the context of a new type out without it."
+              },
+              "icon": {
+                "x-kit": "node",
+                "description": "Icon of the type. Without it a new type gets the document icon and a known one keeps its own."
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon."
+        },
+        "actions": {
+          "x-kit-unsupported": "Function or render prop; needs app code.",
+          "description": "Your own actions for the open record, by record; they follow \"Ask Rev about this\" and precede \"Open page\"."
+        },
         "canAskRev": {
           "type": "boolean",
-          "description": "Whether the current reader can use Rev; controls the panel action.",
+          "description": "Whether the current reader can use Rev. Older name for leaving the entry out of `actions`.",
           "default": true
         },
         "returnToWorkspace": {
@@ -24163,19 +24239,7 @@
           "properties": {
             "type": {
               "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "description": "`person`, `client`, `deal`, `proposal`, `project`, `feature`, `module`, `task`, `bug`, `meeting`, `doc`, or a type of your own."
             },
             "id": {
               "type": "string"

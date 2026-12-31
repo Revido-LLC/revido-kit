@@ -39,6 +39,7 @@ describe("formatDate", () => {
     // 14:05 UTC is already 31 December in Auckland.
     expect(write("2026-12-31", { timeZone: "Pacific/Auckland" })).toBe("today");
     expect(write("2026-12-31")).toBe("tomorrow");
+    expect(write("2026-12-31", { now: new Date("2026-12-30T23:59:30Z") })).toBe("tomorrow");
     expect(write("2026-12-29")).toBe("yesterday");
     expect(write("2026-12-24")).toBe("6 days ago");
     expect(write("2026-12-23")).toBe("23 Dec 2026");

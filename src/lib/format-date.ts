@@ -126,7 +126,7 @@ export function dateWords(value: DateValueInput, { format = "auto", locale = "en
   if (format === "time") return timeOfDay(date, locale, timeZone);
   let current = new Date(now);
   // The clock of a page ticks twice a minute and a server's may run ahead: what just happened is "now", not "in 20 seconds".
-  if (date > current && date.getTime() - current.getTime() < 60_000) current = date;
+  if (!isDay && date > current && date.getTime() - current.getTime() < 60_000) current = date;
   const days = daysBetween(dayKey(current, reader), isDay ? (value as string) : dayKey(date, reader));
   if (format === "auto" && (isDay ? days > 1 || days <= -7 : date > current || days <= -7)) return shortDate(date, words);
   // A day has no hour: it is "today" until midnight, and "yesterday" the whole next day.

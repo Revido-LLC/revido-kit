@@ -98,7 +98,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 11%) / dark oklch(1 0 75 / 14%))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 
 ## Related
 

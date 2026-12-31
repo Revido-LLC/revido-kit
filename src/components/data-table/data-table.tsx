@@ -16,7 +16,7 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { ChevronDown, ChevronUp, ChevronsUpDown } from "lucide-react";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   Button as AriaButton,
   Cell,
@@ -29,24 +29,73 @@ import {
   TableHeader,
   type PressEvent,
   type Selection,
+  useLocale,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { cachedCollator } from "../../lib/intl-formatters";
 import { touchTarget } from "../../lib/control-styles";
-import { rowState, tableStyle } from "../../lib/surface-styles";
-import { checkboxBoxClassName, CheckboxIndicator } from "../checkbox/checkbox";
+import { tableFrame, rowState, tableStyle } from "../../lib/surface-styles";
+import { sameView } from "../../lib/view-control";
+import { rootRem } from "../../lib/root-rem";
+import { useResizeObserver } from "../../lib/use-resize-observer";
+import { Checkbox, checkboxBoxClassName, CheckboxIndicator } from "../checkbox/checkbox";
 import { Pagination } from "../pagination/pagination";
 import { Skeleton } from "../skeleton/skeleton";
+import { SortMenu, type SortValue } from "../sort-menu/sort-menu";
 
 const selectionWidth = "2.5rem";
 // The opaque base blocks scrolled content; the overlay preserves translucent row states.
 // Hover is added only for interactive rows, so disabled/static rows never tint.
 const stickyCellClassName =
 // position-exception: sticky cell state and scroll fade overlay table cells
-"sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
+"sticky isolate z-sticky bg-background-raised before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
 const stickyCellHoverClassName = "group-hover/row:before:bg-background-hover";
 const stickyShadowClassName =
 // position-exception: sticky cell state and scroll fade overlay table cells
 "after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-(--size-step-2) after:bg-linear-to-r rtl:after:bg-linear-to-l after:from-border-strong/30 after:to-transparent";
+
+/** Rem. Narrower than this a table with more than two columns stacks its rows. Matches the `stacked:` variant. */
+const STACK_BELOW = 32;
+const STACK_FROM_COLUMNS = 3;
+const UNSORTED: SortValue = { field: "", direction: "asc" };
+/**
+ * A stacked row reads like a line in a list: the title with the `end` values beside it, then the other values in one
+ * wrapping line. The row's own `::after` breaks between the two. Every cell gives up its column width and border.
+ */
+const stackedRow =
+// position-exception: the checkbox and the fill of a row are placed against the row itself
+"stacked:relative stacked:flex stacked:h-auto stacked:flex-wrap stacked:items-start stacked:gap-x-1.5 stacked:gap-y-0.5 stacked:border-b stacked:border-border-subtle stacked:px-4 stacked:py-3 stacked:last:border-b-0 stacked:after:order-3 stacked:after:basis-full stacked:after:content-['']";
+const stackedCell = "stacked:block stacked:h-auto stacked:w-auto! stacked:min-w-0! stacked:max-w-none! stacked:border-0 stacked:p-0 stacked:text-start stacked:whitespace-normal stacked:wrap-anywhere";
+/** The name of the column before a value. It is CSS content with empty alternative text: the grid already names each column. */
+const stackedLabel = "stacked:data-label:before:font-normal stacked:data-label:before:text-foreground-tertiary stacked:data-label:before:content-[attr(data-label)_'_'_/_'']";
+/** A dot after each value that another one follows. */
+const stackedMeta = "stacked:order-4 stacked:leading-5 stacked:[&>*]:align-top stacked:text-foreground-tertiary stacked:empty:hidden stacked:[&:has(~[data-narrow=meta]:not(:empty))]:after:ps-1.5 stacked:[&:has(~[data-narrow=meta]:not(:empty))]:after:text-foreground-quaternary stacked:[&:has(~[data-narrow=meta]:not(:empty))]:after:content-['·'_/_'']";
+const stackedTitle = "stacked:order-1 stacked:flex-1 stacked:basis-1/2 stacked:leading-6";
+/** The link of a title answers to a tap anywhere on its row. Other controls in the row stay above it. */
+const stackedLink =
+// position-exception: the tap area of the title link covers its row
+"stacked:[&_[data-slot=link]:only-of-type]:after:absolute stacked:[&_[data-slot=link]:only-of-type]:after:inset-y-0 stacked:[&_[data-slot=link]:only-of-type]:after:inset-x-0 stacked:[&_[data-slot=link]:only-of-type]:after:content-[''] stacked:[&_[data-slot=link]:only-of-type:active]:after:bg-background-active";
+const stackedControls =
+// position-exception: controls beside the title lie above the tap area of its link
+"stacked:[&_:is(a,button,label)]:relative stacked:[&_:is(a,button,label)]:z-raised";
+const stackedEnd = "stacked:order-2 stacked:shrink-0 stacked:ps-3 stacked:leading-6 stacked:text-foreground-secondary stacked:tabular-nums stacked:empty:hidden";
+/** A second value at the end closes the line under the title. */
+const stackedEndBelow = "stacked:order-5 stacked:grow stacked:ps-3 stacked:text-end stacked:leading-5 stacked:text-foreground-secondary stacked:tabular-nums stacked:empty:hidden";
+const stackedPlaces = { title: cn(stackedTitle, stackedLink), meta: cn(stackedMeta, stackedControls), end: cn(stackedEnd, stackedControls), endBelow: cn(stackedEndBelow, stackedControls), hidden: "stacked:hidden" } as const;
+const stackedSelection =
+// position-exception: the checkbox stands before the text, over the full height of its row
+"stacked:absolute stacked:inset-y-0 stacked:start-0 stacked:z-raised stacked:w-(--size-step-11)! stacked:pt-4 stacked:ps-3.5! stacked:[&>*]:justify-start";
+
+/** On a Card the first and last column keep to the edge of the CardHeader above them. */
+const cardEdge = (index: number, count: number, selectable: boolean) => cn(index === 0 && !selectable && "card-flush:ps-(--card-inset)", index === count - 1 && "card-flush:pe-(--card-inset)");
+
+/** Text sorts as people read it: `apple` before `Zebra`, `Task 2` before `Task 10` and `é` beside `e`. An empty value (`null` or `undefined`) comes last. */
+const compareValues = (locale: string) => (rowA: { getValue: (id: string) => unknown }, rowB: { getValue: (id: string) => unknown }, columnId: string) => {
+  const [a, b] = [rowA.getValue(columnId), rowB.getValue(columnId)].map((value) => value instanceof Date ? value.getTime() : value ?? null) as [string, string];
+  if (a === b) return 0;
+  if (a === null || b === null) return a === null ? 1 : -1;
+  return typeof a === "string" && typeof b === "string" ? cachedCollator(locale).compare(a, b) : a > b ? 1 : -1;
+};
 
 const features = tableFeatures({
   rowSortingFeature,
@@ -88,6 +137,12 @@ export type DataTableColumnWidth =
 /** Horizontal alignment of a column's header, cells and footer cells. "end" is for numbers and amounts. */
 export type DataTableAlign = "start" | "end";
 
+/**
+ * Place of a value in a stacked row: `meta` in the line under the title, `labelled` there with the name of its column,
+ * `end` beside the title (a second one closes the line under it), or `hidden`.
+ */
+export type DataTableNarrowPlace = "meta" | "labelled" | "end" | "hidden";
+
 /** Column helper typed to Kit DataTable features — use for `columns` defs. */
 export function createDataTableColumnHelper<TData extends RowData>() {
   return createColumnHelper<DataTableFeatures, TData>();
@@ -128,10 +183,24 @@ export interface DataTableProps<TData extends { id: string }> {
   hidePagination?: boolean;
   /** Plural noun in the range summary. @default "rows" */
   itemLabel?: string;
-  /** Add room for multi-line data and embedded meters. @default "compact" */
+  /** Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values. @default "comfortable" */
   density?: "compact" | "comfortable";
-  /** Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface. @default false */
+  /** Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface. @default false */
   striped?: boolean;
+  /**
+   * What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the
+   * rows into a list without a frame: the first column is the title, the other values follow in one line, and a menu
+   * above sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for
+   * tables that are read across columns.
+   * @default "stack", or "scroll" with `stickyFirstColumn`
+   */
+  narrowLayout?: "stack" | "scroll";
+  /**
+   * Where a value goes in a stacked row, per column id. By default text follows the title on its own, an "end" aligned
+   * number has the name of its column before it, and a last column without a name (row actions) stands beside the title.
+   * Use `end` for the one value people look for, such as an amount.
+   */
+  narrowColumns?: Readonly<Partial<Record<string, DataTableNarrowPlace>>>;
   /** Pin the first data column and any selection column during horizontal scroll. */
   stickyFirstColumn?: boolean;
   /** Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName. */
@@ -251,6 +320,8 @@ interface FooterCellLayout {
   align: DataTableAlign;
   /** Set when the cell starts in a pinned column (selection or first data column). */
   insetInlineStart?: number | string;
+  /** Index of the first column it covers, the selection column included. */
+  start: number;
   /** The cell's right edge is the pinned column's edge, where the scroll divider belongs. */
   edgeOfPinnedColumns: boolean;
 }
@@ -270,7 +341,7 @@ function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly
     const align = cell.align ?? (columnId === undefined ? undefined : columnAlign?.[columnId]) ?? "start";
     // A cell that reaches past the pinned columns would drag unpinned columns over the scroll area: leave it unpinned.
     const pinned = pinFirstColumns && start <= firstDataColumn && start + span <= firstDataColumn + 1;
-    const layout = { cell, align, insetInlineStart: pinned ? (start === 0 ? 0 : selectionWidth) : undefined, edgeOfPinnedColumns: pinned && start + span > firstDataColumn };
+    const layout = { cell, align, start, insetInlineStart: pinned ? (start === 0 ? 0 : selectionWidth) : undefined, edgeOfPinnedColumns: pinned && start + span > firstDataColumn };
     start += span;
     return layout;
   });
@@ -300,9 +371,11 @@ export function DataTable<TData extends { id: string }>({
   pageSizeOptions,
   hidePagination = false,
   itemLabel,
-  density = "compact",
+  density = "comfortable",
   striped = false,
   stickyFirstColumn = false,
+  narrowLayout = stickyFirstColumn ? "scroll" : "stack",
+  narrowColumns,
   stickyHeader: stickyHeaderProp,
   stickyBottomRowId,
   stickyFooter: stickyFooterProp,
@@ -334,6 +407,9 @@ export function DataTable<TData extends { id: string }>({
   const [uncontrolledSorting, setSorting] = useState<SortingState>([]);
   const sorting = controlledSorting ?? uncontrolledSorting;
   const [scrolled, setScrolled] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [narrow, setNarrow] = useState<boolean>();
+  useResizeObserver(rootRef, (root) => { if (root.clientWidth > 0) setNarrow(root.clientWidth < STACK_BELOW * rootRem()); }, [], { measuresFirst: true });
   const [previousPageSize, setPreviousPageSize] = useState(pageSize);
   const [uncontrolledSelection, setUncontrolledSelection] = useState<RowSelectionState>({});
   const [uncontrolledPagination, setPagination] = useState<PaginationState>({
@@ -383,6 +459,8 @@ export function DataTable<TData extends { id: string }>({
   const showShadow = stickyFirstColumn && scrolled;
   const selectedCount = selectable ? Object.values(rowSelection).filter(Boolean).length : 0;
   const rowHeight = density === "comfortable" ? "h-(--size-step-12)" : "h-row";
+  // The row height is a minimum: a cell with two lines keeps this room above and below. An icon button is as high as one line may be.
+  const cellSpace = density === "comfortable" ? "py-2 has-[[data-size^=icon]]:py-1" : "py-1 has-[[data-size^=icon]]:py-0.5";
 
   function changeSelection(next: RowSelectionState) {
     if (controlledSelection === undefined) setUncontrolledSelection(next);
@@ -394,11 +472,14 @@ export function DataTable<TData extends { id: string }>({
     onPaginationChange?.(next);
   }
 
+  const { locale } = useLocale();
+  const defaultColumn = useMemo(() => ({ sortFn: compareValues(locale) }), [locale]);
   const table = useTable(
     {
       features,
       data,
       columns,
+      defaultColumn,
       manualSorting,
       manualPagination,
       getRowId: (row) => row.id,
@@ -422,17 +503,51 @@ export function DataTable<TData extends { id: string }>({
   const columnIds = [...(selectable ? [undefined] : []), ...(headerGroup?.headers.map((header) => header.column.id) ?? [])];
   const stickyHeader = stickyHeaderProp ?? maxHeight !== undefined;
   const stickyFooter = stickyFooterProp ?? maxHeight !== undefined;
+  const headers = headerGroup?.headers ?? [];
+  const stacks = narrowLayout === "stack" && headers.length >= STACK_FROM_COLUMNS;
+  const labelOf = (index: number) => {
+    const header = headers[index]?.column.columnDef.header;
+    return typeof header === "string" && header.trim() ? header : undefined;
+  };
+  /** Where the value of a column goes in a stacked row, and whether the name of the column stands before it. */
+  function narrowPlace(index: number): { place: keyof typeof stackedPlaces; label?: string } {
+    const id = headers[index]!.column.id;
+    if (index === 0) return { place: "title" };
+    const choice = narrowColumns?.[id];
+    // A last column without a name holds the actions of the row.
+    if (!choice) return index === headers.length - 1 && labelOf(index) === undefined ? { place: "end" } : { place: "meta", label: columnAlign?.[id] === "end" ? labelOf(index) : undefined };
+    if (choice === "end" && headers.slice(1, index).some((header) => narrowColumns?.[header.column.id] === "end")) return { place: "endBelow" };
+    return choice === "labelled" ? { place: "meta", label: labelOf(index) } : { place: choice };
+  }
+  const sortOptions = headers.filter((header) => header.column.getCanSort()).map((header) => ({ id: header.column.id, label: typeof header.column.columnDef.header === "string" ? header.column.columnDef.header : header.column.id }));
+  const selectableIds = selectable ? rows.flatMap((row) => isRowDisabled?.(row.original) ? [] : [row.id]) : [];
+  const edge = (index: number) => cardEdge(index, headerGroup?.headers.length ?? 0, selectable);
+  /** The checkbox stands under the title of the Card too; pinned columns have a fixed width. */
+  const selectionEdge = !stickyFirstColumn && "card-flush:ps-(--card-inset)";
+  const selectedOnPage = selectableIds.filter((id) => rowSelection[id]).length;
+  /** Without pages below them, the bar above the rows of a phone counts them. */
+  const hasPages = !hidePagination && (totalRows > effectivePageSize || pageSizeOptions !== undefined || (selectedCount > 0 && !hideSelectionSummary));
   const footerRow = footer && !loading ? footerLayout(footer, columnIds, columnAlign, stickyFooter && stickyFirstColumn, selectable) : null;
 
   return (
-    <div data-slot="data-table" aria-busy={loading || undefined} className={cn("flex min-w-0 flex-col gap-3", className)}>
+    <div ref={rootRef} data-slot="data-table" data-stacked={stacks ? (narrow ?? "auto") : undefined} aria-busy={loading || undefined} className={cn(tableFrame, "flex min-w-0 flex-col overflow-hidden", className)}>
       {loading ? <span role="status" className="sr-only">{t("Loading {label}", { label: ariaLabel })}</span> : null}
+      {stacks && (selectable || sortOptions.length > 0) && (loading || totalRows > 1 || selectable) ? <div data-slot="data-table-narrow-bar" className="hidden min-h-(--size-step-11) items-center justify-between gap-4 border-b border-border-subtle px-4 stacked:flex">
+        {selectable ? <Checkbox isDisabled={loading || selectableIds.length === 0} isSelected={selectableIds.length > 0 && selectedOnPage === selectableIds.length} isIndeterminate={selectedOnPage > 0 && selectedOnPage < selectableIds.length} onChange={(isSelected) => changeSelection(selectionToRowState(isSelected ? "all" : new Set<string>(), rowSelection, selectableIds, rowKey))}>{t("Select all rows")}</Checkbox> : hasPages ? null : <span className="text-xs text-foreground-tertiary tabular-nums">{loading ? null : itemLabel ? `${totalRows} ${itemLabel}` : t("{count} items", { count: totalRows })}</span>}
+        {sortOptions.length > 0 && !loading ? <SortMenu
+          options={sortOptions}
+          value={sorting[0] ? { field: sorting[0].id, direction: sorting[0].desc ? "desc" : "asc" } : UNSORTED}
+          defaultValue={UNSORTED}
+          onChange={(next) => table.setSorting(sameView(next, UNSORTED) ? [] : [{ id: next.field || sortOptions[0]!.id, desc: next.direction === "desc" }])}
+          className="border-transparent bg-transparent px-0 text-foreground-secondary shadow-none hover:bg-transparent"
+        /> : null}
+      </div> : null}
       <div
         data-slot="data-table-scroll"
         style={maxHeight ? { maxHeight } : undefined}
         onScroll={(event) => setScrolled(event.currentTarget.scrollLeft !== 0)}
         // `relative` keeps hidden text for screen readers inside: in a wide table it would make the page itself scroll.
-        className={cn("relative isolate overflow-auto rounded-card border border-border scrollbar-subtle", scrollClassName)}
+        className={cn("relative isolate overflow-auto scrollbar-subtle", scrollClassName)}
       >
         <Table
           aria-label={ariaLabel}
@@ -450,21 +565,22 @@ export function DataTable<TData extends { id: string }>({
                   const next = selectionToRowState(
                     selection,
                     rowSelection,
-                    rows.flatMap((row) => isRowDisabled?.(row.original) ? [] : [row.id]),
+                    selectableIds,
                     rowKey,
                   );
                   changeSelection(next);
                 }
               : undefined
           }
-          className="w-full border-separate border-spacing-0 bg-background text-body"
+          className="w-full border-separate border-spacing-0 bg-background-raised text-body stacked:block"
         >
-          <TableHeader className={tableStyle.header}>
+          <TableHeader className={cn(tableStyle.header, "stacked:block stacked:[&>tr]:flex stacked:[&>tr]:items-center stacked:[&>tr]:px-3.5 stacked:[&>tr]:gap-4 stacked:[&>tr]:overflow-x-auto stacked:[&>tr]:border-b stacked:[&>tr]:border-border stacked:[&>tr]:scrollbar-none", // Stacked, the bar above sorts and selects. The header stays for its column names, and shows while the keyboard is in it.
+            "stacked:not-focus-within:sr-only")}>
             {selectable ? (
               <Column
                 key="select"
                 style={selectionStyle}
-                className={cn("relative h-row w-(--size-step-10) border-b border-border px-2", tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
+                className={cn("relative h-(--size-step-10) w-(--size-step-10) border-b border-border px-2 stacked:flex stacked:w-auto stacked:shrink-0 stacked:items-center stacked:border-0 stacked:px-0", selectionEdge, tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
                 <AriaCheckbox slot="selection" isDisabled={loading} className={selectionBox}>
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
@@ -485,7 +601,8 @@ export function DataTable<TData extends { id: string }>({
               </Column>
             ) : null}
             {headerGroup?.headers.map((header, index) => {
-              const canSort = !loading && header.column.getCanSort();
+              const sortable = header.column.getCanSort();
+              const canSort = !loading && sortable;
               const sorted = header.column.getIsSorted();
               const end = columnAlign?.[header.column.id] === "end";
               const headerText = typeof header.column.columnDef.header === "string" ? header.column.columnDef.header : undefined;
@@ -498,7 +615,9 @@ export function DataTable<TData extends { id: string }>({
                   style={columnStyle(index, header.column.id)}
                   data-sticky-shadow={(index === 0 && showShadow) || undefined}
                   className={cn(
-                    "h-row border-b border-border px-3 text-start whitespace-nowrap", tableStyle.header,
+                    "h-(--size-step-10) border-b border-border px-4 text-start whitespace-nowrap", tableStyle.header, edge(index),
+                    // The name of a column that cannot be sorted is above each of its values already.
+                    stacks && (sortable ? "stacked:flex stacked:w-auto! stacked:min-w-0! stacked:max-w-none! stacked:shrink-0 stacked:items-center stacked:border-0 stacked:px-0" : "stacked:sr-only"),
                     end && "text-end",
                     index === 0 && stickyFirstColumn && "sticky z-sticky",
                     stickyHeader && "sticky top-0 z-sticky",
@@ -510,7 +629,7 @@ export function DataTable<TData extends { id: string }>({
                     <AriaButton
                       type="button"
                       slot={null}
-                      className={cn(touchTarget, "group/sort relative inline-flex max-w-full cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
+                      className={cn(touchTarget, "group/sort relative inline-flex max-w-full align-middle cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
                       onPress={(event) => header.column.toggleSorting(undefined, event.shiftKey)}
                     >
                       <span className="min-w-0 truncate" title={headerText}><table.FlexRender header={header} /></span>
@@ -519,7 +638,7 @@ export function DataTable<TData extends { id: string }>({
                       ) : sorted === "desc" ? (
                         <ChevronDown className="size-(--size-step-3-5) shrink-0" aria-hidden />
                       ) : (
-                        <ChevronsUpDown className="size-(--size-step-3-5) shrink-0 text-foreground-quaternary transition-colors group-hover/sort:text-foreground" aria-hidden />
+                        <ChevronsUpDown className="size-(--size-step-3-5) shrink-0 text-foreground-quaternary transition-colors duration-(--duration-fast) group-hover/sort:text-foreground-secondary" aria-hidden />
                       )}
                     </AriaButton>
                   ) : headerText ? <div className="truncate" title={headerText}>{headerText}</div> : (
@@ -529,12 +648,12 @@ export function DataTable<TData extends { id: string }>({
               );
             })}
           </TableHeader>
-          <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? t("No rows")}</div>}>
-            {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className={rowHeight} textValue={t("Loading")} isDisabled>
-              {selectable ? <Cell key="select" style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
+          <TableBody className="stacked:block stacked:data-empty:[&>tr]:block stacked:data-empty:[&>tr>td]:block" renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? t("No rows")}</div>}>
+            {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className={cn(rowHeight, stackedRow, selectable && "stacked:ps-(--size-step-11)")} textValue={t("Loading")} isDisabled>
+              {selectable ? <Cell key="select" style={selectionStyle} className={cn("border-b border-border-subtle px-2", selectionEdge, stackedCell, stackedSelection, stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
-                return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3")} /></Cell>;
+                return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-4", edge(cellIndex), end && "text-end", stackedCell, stacks && (cellIndex === 0 ? stackedTitle : cn("stacked:order-4 stacked:py-0.5", narrowPlace(cellIndex).place === "hidden" && "stacked:hidden")), cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3", cellIndex === 0 && "stacked:w-2/3")} /></Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);
@@ -544,8 +663,8 @@ export function DataTable<TData extends { id: string }>({
               const interactive = !disabled && Boolean(onRowAction || onRowPress);
               const stickyBottom = row.original.id === stickyBottomRowId;
               return [
-              groupHeader != null && groupHeader !== false ? <Row key={`${auxiliaryRowPrefix}-group-${row.id}`} id={`${auxiliaryRowPrefix}-group-${row.id}`} data-slot="data-table-group" isDisabled>
-                <Cell colSpan={columnCount} className={cn("border-b border-border px-3 py-2", tableStyle.groupHeader)}>{groupHeader}</Cell>
+              groupHeader != null && groupHeader !== false ? <Row key={`${auxiliaryRowPrefix}-group-${row.id}`} id={`${auxiliaryRowPrefix}-group-${row.id}`} data-slot="data-table-group" className="stacked:block" isDisabled>
+                <Cell colSpan={columnCount} className={cn("border-b border-border px-3 py-2 stacked:block stacked:px-4", tableStyle.groupHeader)}>{groupHeader}</Cell>
               </Row> : null,
               <Row
                 {...rowDataAttributes?.(row.original)}
@@ -557,7 +676,7 @@ export function DataTable<TData extends { id: string }>({
                 onAction={onRowPress && !disabled ? () => undefined : undefined}
                 onPress={onRowPress && !disabled ? (event) => onRowPress(row.original, Object.assign(event, { currentTarget: event.target as HTMLTableRowElement })) : undefined}
                 className={cn(
-                  "group/row", rowHeight, tableStyle.row,
+                  "group/row", rowHeight, stackedRow, selectable && "stacked:ps-(--size-step-11)", tableStyle.row,
                   "outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
                   disabled
                     ? "selected:bg-background-selected"
@@ -568,7 +687,7 @@ export function DataTable<TData extends { id: string }>({
                 )}
               >
                 {selectable ? (
-                  <Cell key="select" style={selectionStyle} className={cn("relative w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
+                  <Cell key="select" style={selectionStyle} className={cn("relative w-(--size-step-10) border-b border-border-subtle px-2", !footerRow && rowIndex === rows.length - 1 && details == null && "border-b-0", selectionEdge, stackedCell, stackedSelection, stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background-raised", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
                     <AriaCheckbox slot="selection" className={selectionBox} aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
@@ -590,24 +709,28 @@ export function DataTable<TData extends { id: string }>({
                 {row.getAllCells().map((cell, index) => {
                   const value = cell.getValue();
                   const cap = columnCap(index, cell.column.id);
+                  const narrowAs = stacks ? narrowPlace(index) : undefined;
                   return (
                     <Cell
                       key={cell.id}
                       style={columnStyle(index, cell.column.id)}
+                      data-narrow={narrowAs?.place}
+                      data-label={narrowAs?.label}
                       data-sticky-shadow={(index === 0 && showShadow) || undefined}
                       className={cn(
-                        "border-b border-border-subtle px-3 text-foreground",
+                        "border-b border-border-subtle px-4 [&>[data-slot=badge]]:align-middle", cellSpace, edge(index), index === 0 ? "font-medium text-foreground [&_[data-slot=link]]:text-foreground" : columnAlign?.[cell.column.id] === "end" ? "text-foreground" : "text-foreground-secondary", !footerRow && rowIndex === rows.length - 1 && details == null && "border-b-0",
                         columnAlign?.[cell.column.id] === "end" && endAlignClassName,
+                        stackedCell, stackedLabel, narrowAs && stackedPlaces[narrowAs.place],
                         stickyFirstColumn && "whitespace-nowrap",
                         index === 0 && stickyFirstColumn && stickyCellClassName,
                         index === 0 && stickyFirstColumn && interactive && stickyCellHoverClassName,
                         index === 0 && showShadow && stickyShadowClassName,
-                        stickyBottom && "sticky bottom-0 z-sticky bg-background",
+                        stickyBottom && "sticky bottom-0 z-sticky bg-background-raised",
                         index === 0 && stickyFirstColumn && stickyBottom && "z-sticky-corner",
                       )}
                     >
                       {cap ? (
-                        <div className="truncate" style={{ maxWidth: `calc(${cap} - 1.5rem)` }} title={typeof value === "string" || typeof value === "number" ? String(value) : undefined}>
+                        <div className="truncate stacked:max-w-none! stacked:whitespace-normal" style={{ maxWidth: `calc(${cap} - 1.5rem)` }} title={typeof value === "string" || typeof value === "number" ? String(value) : undefined}>
                           <table.FlexRender cell={cell} />
                         </div>
                       ) : <table.FlexRender cell={cell} />}
@@ -615,21 +738,22 @@ export function DataTable<TData extends { id: string }>({
                   );
                 })}
               </Row>,
-              details != null && details !== false ? <Row key={`${auxiliaryRowPrefix}-details-${row.id}`} id={`${auxiliaryRowPrefix}-details-${row.id}`} data-slot="data-table-details" isDisabled>
-                <Cell colSpan={columnCount} className={cn("border-b border-border-subtle p-4 text-body text-foreground", tableStyle.row)}>{details}</Cell>
+              details != null && details !== false ? <Row key={`${auxiliaryRowPrefix}-details-${row.id}`} id={`${auxiliaryRowPrefix}-details-${row.id}`} data-slot="data-table-details" className="stacked:block" isDisabled>
+                <Cell colSpan={columnCount} className={cn("border-b border-border-subtle p-4 text-body text-foreground stacked:block stacked:px-4", tableStyle.row)}>{details}</Cell>
               </Row> : null,
               ];
             })}
           </TableBody>
-          {footerRow ? <TableFooter data-slot="data-table-footer">
-            <Row {...footerDataAttributes} key={`${auxiliaryRowPrefix}-footer`} id={`${auxiliaryRowPrefix}-footer`} isDisabled>
-              {footerRow.map(({ cell, align, insetInlineStart, edgeOfPinnedColumns }, index) => <Cell
+          {footerRow ? <TableFooter data-slot="data-table-footer" className="stacked:block">
+            <Row {...footerDataAttributes} key={`${auxiliaryRowPrefix}-footer`} id={`${auxiliaryRowPrefix}-footer`} className={cn(stackedRow, "stacked:border-b-0 stacked:border-t stacked:border-border stacked:after:hidden stacked:gap-x-4")} isDisabled>
+              {footerRow.map(({ cell, align, start, insetInlineStart, edgeOfPinnedColumns }, index) => <Cell
                 key={`footer-${index}`}
                 colSpan={cell.colSpan}
-                style={insetInlineStart === undefined ? undefined : { insetInlineStart }}
+                style={{ insetInlineStart }}
+                data-label={stacks && index > 0 ? labelOf(start - (selectable ? 1 : 0)) : undefined}
                 data-sticky-shadow={(edgeOfPinnedColumns && showShadow) || undefined}
                 className={cn(
-                  "border-t border-border px-3 py-2", tableStyle.footer,
+                  "border-t border-border-subtle px-4 py-3", tableStyle.footer, cardEdge(index, footerRow.length, false), stackedCell, stackedLabel, index === 0 && "stacked:flex-1", stacks && (cell.content == null || cell.content === "") && "stacked:hidden",
                   align === "end" && endAlignClassName,
                   stickyFooter && "sticky bottom-0 z-sticky",
                   insetInlineStart !== undefined && "z-sticky-corner",
@@ -649,7 +773,7 @@ export function DataTable<TData extends { id: string }>({
         selectedCount={hideSelectionSummary ? 0 : selectedCount}
         onClearSelection={() => changeSelection({})}
         onPaginationChange={({ page, pageSize: nextSize }) => changePagination({ pageIndex: page - 1, pageSize: nextSize })}
-        className="px-3"
+        className="border-t border-border px-4 py-2.5 card-flush:px-(--card-inset) card-flush:stacked:px-4"
       /> : null}
     </div>
   );

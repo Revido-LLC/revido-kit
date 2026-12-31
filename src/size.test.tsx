@@ -14,6 +14,8 @@ const positionedRoots = new Set(["count-chip", "responsive-panel"]);
 const stateSizedRoots = new Set(["sidebar"]);
 // Roots with a prop that is a size, as on the native element: only a height made from that prop, with the same comment.
 const propSizedRoots = new Map([["textarea", "min-h-[calc(var(--textarea-rows)*1lh"]]);
+// A native table is only as wide as its content, whatever its parent says: it has to ask for the full width itself.
+const fillingRoots = new Set(["table"]);
 const readingSurfaces = new Set(["conversation-empty", "prose"]);
 const dimension = /(?:^|:)(?:!?-?)(?:w|h|min-w|max-w|min-h|max-h|size)-(.+)$/;
 const rawFixed = /(?:^|:)(?:!?-?)(?:w|h|min-w|max-w|min-h|max-h|size)-(?:\d+(?:\.\d+)?|\[\d+(?:\.\d+)?(?:px|rem|em|%)\])(?:!|$)/;
@@ -64,7 +66,8 @@ function violations(file: string, source: string): string[] {
             const stateSize = stateSizedRoots.has(stem ?? "") && value.startsWith("(--") && classes.getText(parsed).includes("// size-exception:");
             const sizeProp = propSizedRoots.get(stem ?? "");
             const propSize = sizeProp !== undefined && token.startsWith(sizeProp) && classes.getText(parsed).includes("// size-exception:");
-            if (!readingCap && !overlayCap && !stateSize && !propSize) errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(classes.getStart(parsed)).line + 1}: root ${token}`);
+            const fills = fillingRoots.has(stem ?? "") && token === "w-full";
+            if (!readingCap && !overlayCap && !stateSize && !propSize && !fills) errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(classes.getStart(parsed)).line + 1}: root ${token}`);
           }
           if (overlays.has(tag) && /^(?:\d|\[)/.test(value)) errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(classes.getStart(parsed)).line + 1}: overlay ${token}`);
         }
@@ -90,7 +93,7 @@ function rawInternalSizes(file: string, source: string): string[] {
   const visit = (node: ts.Node) => {
     if (ts.isStringLiteralLike(node) || ts.isTemplateLiteralToken(node)) {
       for (const token of node.text.split(/\s+/)) {
-        if (rawFixed.test(token) && !/(?:^|:)(?:w|h|min-w|min-h|size)-0$/.test(token)) {
+        if (rawFixed.test(token) && !/(?:^|:)(?:w|h|min-w|min-h|size)-0!?$/.test(token)) {
           errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(node.getStart(parsed)).line + 1}: ${token}`);
         }
       }

@@ -177,8 +177,9 @@ describe("RecordDrawer", () => {
     expect(screen.getByText("Description").parentElement).toBe(content);
     expect(content.querySelectorAll(':scope > [data-slot="record-section"]')).toHaveLength(2);
     expect(screen.getByRole("button", { name: /^Features\s*1 items$/ }).closest('[data-slot="record-section"]')?.parentElement).toBe(content);
-    expect(horizontalInsets(screen.getByRole("heading", { name: "Onboarding" }), header)).toEqual({ left: 6, right: 6 });
-    expect(horizontalInsets(screen.getByRole("navigation", { name: "Breadcrumbs" }), header)).toEqual({ left: 6, right: 6 });
+    for (const slot of ["record-header-title", "record-property-bar", "record-comments"]) expect(screen.getByRole("dialog").querySelector(`[data-slot="${slot}"]`), slot).toHaveClass("px-(--record-gutter)");
+    // The text of the first crumb, not its hover box, stands on the gutter.
+    expect(header.querySelector('[data-slot="record-header-toolbar"]')).toHaveClass("ps-[calc(var(--record-gutter)-var(--size-step-1-5))]");
     expect(screen.getByText("Feature list").compareDocumentPosition(screen.getByText("Comment composer")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -188,10 +189,10 @@ describe("RecordDrawer", () => {
     const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
     const title = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
     expect(header).toHaveClass("@container");
-    expect(title).toHaveClass("px-6", "@[44rem]:w-2/3", "@[66rem]:w-[calc(100%-22rem)]");
+    expect(title).toHaveClass("px-(--record-gutter)", "@[44rem]:w-2/3", "@[66rem]:w-[calc(100%-22rem)]");
     rerender(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" breadcrumb={breadcrumb}>Description</RecordDrawer>);
     const fullTitle = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
-    expect(fullTitle).toHaveClass("px-6");
+    expect(fullTitle).toHaveClass("px-(--record-gutter)");
     expect(fullTitle).not.toHaveClass("@[44rem]:w-2/3");
   });
 
@@ -254,13 +255,13 @@ describe("RecordDrawer", () => {
   it("aligns banners with the title and property gutter", () => {
     render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="feature" title="t" banner={<p role="status">Waiting for QA</p>}>x</RecordDrawer>);
     expect(screen.getByRole("status").parentElement).toHaveAttribute("data-slot", "record-banner");
-    expect(screen.getByRole("status").parentElement).toHaveClass("px-6", "pt-3");
+    expect(screen.getByRole("status").parentElement).toHaveClass("px-(--record-gutter)", "py-3");
   });
   function renderMeasuredHeader(width: number) {
     let resize!: ResizeObserverCallback;
     vi.stubGlobal("ResizeObserver", class {
       constructor(private callback: ResizeObserverCallback) {}
-      observe(target: Element) { if (target.getAttribute("data-slot") === "record-header") resize = this.callback; }
+      observe(target: Element) { if (target.parentElement?.getAttribute("data-slot") === "record-drawer") resize = this.callback; }
       unobserve() {}
       disconnect() {}
     });
@@ -277,6 +278,23 @@ describe("RecordDrawer", () => {
     renderMeasuredHeader(479);
     expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
     expect(screen.getByRole("navigation", { name: "Breadcrumbs" }).parentElement).not.toHaveClass("basis-full");
+  });
+  it("keeps the name in the toolbar of a narrow record while its title renders again", () => {
+    let report!: IntersectionObserverCallback;
+    const observed = vi.fn();
+    vi.stubGlobal("IntersectionObserver", class { constructor(callback: IntersectionObserverCallback) { report = callback; } observe = observed; disconnect() {} });
+    let resize!: ResizeObserverCallback;
+    vi.stubGlobal("ResizeObserver", class { constructor(private callback: ResizeObserverCallback) {} observe(target: Element) { if (target.parentElement?.getAttribute("data-slot") === "record-drawer") resize = this.callback; } unobserve() {} disconnect() {} });
+    const record = (width: string) => <RecordDrawer isOpen onOpenChange={vi.fn()} recordType="task" title={<span>Login page</span>} recordId={{ label: "REQ-1", copyValue: "/1" }}>{width}</RecordDrawer>;
+    const { rerender } = render(record("a"));
+    act(() => resize([{ contentRect: { width: 390 } } as ResizeObserverEntry], {} as ResizeObserver));
+    const times = observed.mock.calls.length;
+    act(() => report([{ isIntersecting: false, boundingClientRect: { bottom: -10 }, rootBounds: { top: 0 } } as IntersectionObserverEntry], {} as IntersectionObserver));
+    const name = () => document.querySelector('[data-slot="record-toolbar-title"]');
+    expect(name()).toHaveTextContent("Login page");
+    rerender(record("b"));
+    expect(name()).toHaveTextContent("Login page");
+    expect(observed).toHaveBeenCalledTimes(times);
   });
   it("moves every record action into the menu at phone width and keeps the breadcrumbs on the same row", () => {
     renderMeasuredHeader(390);
@@ -397,12 +415,12 @@ describe("RecordDrawer", () => {
     expect(main.lastElementChild).toHaveAttribute("data-slot", "record-comments");
     expect(main.parentElement).toBe(rail.parentElement);
     expect(body).toContainElement(bar as HTMLElement);
-    expect(bar).toHaveClass("flex-wrap", "items-center", "px-6");
+    expect(bar).toHaveClass("flex-wrap", "items-center", "px-(--record-gutter)");
     // A hairline closes the bar within the main column only; it never spans the rail.
     expect(bar).toHaveClass("border-b", "border-border-subtle");
     expect(main.className).toContain("@[44rem]:overflow-y-auto");
     expect(rail.className).toContain("@[44rem]:overflow-y-auto");
-    expect(rail).toHaveClass("bg-background-sunken");
+    expect(rail).toHaveClass("bg-background-input-subtle");
     expect(bar.compareDocumentPosition(screen.getByText("Comments")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText("Description").compareDocumentPosition(screen.getByText("Comments")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText("Description").compareDocumentPosition(rail) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

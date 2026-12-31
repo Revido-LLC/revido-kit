@@ -37,7 +37,7 @@ export function checkboxBoxClassName({
   const pressed = active && isPressed;
   const hovered = active && isHovered && !isPressed;
   return cn(
-    "inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-control border",
+    "inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-[min(0.25rem,var(--radius-control))] border",
     "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
     filled
       ? cn("border-primary bg-primary text-primary-foreground shadow-none", pressed && "bg-primary-hover brightness-90")

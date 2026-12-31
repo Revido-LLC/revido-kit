@@ -305,7 +305,7 @@ describe("PropertySelect", () => {
     const chip = screen.getByRole("button", { name: "Due date: Set due date" });
     expect(within(chip).getByTestId("calendar").closest('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(chip).toHaveTextContent("Set due date");
-    expect(chip).toHaveClass("border", "border-input", "h-control-height-sm", "rounded-control");
+    expect(chip).toHaveClass("border", "border-input", "h-control-height-sm", "rounded-button");
     expect(chip.querySelector('[data-slot="option-label"]')).toHaveClass("leading-4");
   });
 
@@ -318,12 +318,23 @@ describe("PropertySelect", () => {
     expect(chip.querySelector('[data-slot="option-label"]')).toHaveClass("leading-4");
   });
 
-  it("uses a neutral None visual in both the chip and list instead of the property icon", () => {
+  it("names an empty chip with the property icon, also when None is a choice", () => {
     render(<PropertySelect label="Assignee" icon={<svg data-testid="property-icon" />} value={null} options={[]} onChange={vi.fn()} allowNone noneLabel="Unassigned" />);
+    const chip = screen.getByRole("button", { name: "Assignee: Unassigned" });
+    expect(within(chip).getByTestId("property-icon")).toBeInTheDocument();
+  });
+
+  it("shows the property icon of an empty field once, beside its label", () => {
+    render(<PropertySelect layout="field" label="Assignee" icon={<svg data-testid="property-icon" />} value={null} options={[]} onChange={vi.fn()} allowNone noneLabel="Unassigned" />);
+    expect(screen.getAllByTestId("property-icon")).toHaveLength(1);
+    expect(screen.getByTestId("property-icon").closest('[data-slot="property-label"]')).toBeInTheDocument();
+  });
+
+  it("uses a neutral None visual in both the chip and list without a property icon", () => {
+    render(<PropertySelect label="Assignee" value={null} options={[]} onChange={vi.fn()} allowNone noneLabel="Unassigned" />);
     const chip = screen.getByRole("button", { name: "Assignee: Unassigned" });
     expect(chip.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
     expect(chip.querySelector('[data-slot="option-leading"] svg')).toHaveClass("text-foreground-tertiary");
-    expect(within(chip).queryByTestId("property-icon")).toBeNull();
     open(chip);
     expect(screen.getByRole("option", { name: "Unassigned" }).querySelector('[data-slot="option-leading"]')?.innerHTML).toBe(chip.querySelector('[data-slot="option-leading"]')?.innerHTML);
   });

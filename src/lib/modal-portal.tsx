@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { ModalPortalContext } from "./overlay";
+import { PageGutterRoot } from "./page-gutter";
 import { observeResize } from "./use-resize-observer";
 
 /** Margin kept between a floating layer and the edge of the viewport or panel: React Aria's own default, in px. */
@@ -44,7 +45,7 @@ export function ModalPortalProvider({ panel, children }: { panel: Element | null
   const value = useMemo(() => ({ host, width: measured?.width, padding: measured?.padding }), [host, measured]);
   return (
     <ModalPortalContext.Provider value={value}>
-      {children}
+      <PageGutterRoot>{children}</PageGutterRoot>
       <div
         ref={setHost}
         data-slot="overlay-host"

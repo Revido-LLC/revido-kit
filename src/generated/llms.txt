@@ -26,7 +26,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - Colors: Semantic colour roles for surfaces, text, lines, accent, feedback and charts — light and dark.
 - Typography: Inter type scale (11px floor, 13px body), weights and tabular numerals.
 - Spacing & sizes: Control and row heights, layout sizes and the 4px spacing grid.
-- Radius: Pill buttons and badges, 6px controls, 8px cards, 10px dialogs; a theme can change each one.
+- Radius: 8px buttons and controls, 12px cards, 16px dialogs, pill badges; a theme can change each one.
 - Elevation: Card, popover and dialog shadows; dark mode separates by lightness + border.
 - Motion: Durations, easings and spring presets; reduced motion respected.
 - Z-index: Overlay tiers: drawer < dialog < lightbox < confirmation < popover < toast.
@@ -196,13 +196,14 @@ property slots.
 - [StatGroup](https://kit.revido.co/components/stat-group.md): Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows.
 - [StatusIcon](https://kit.revido.co/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.
 - [StatusLabel](https://kit.revido.co/components/status-label.md): Status icon + status name — the standard way to show a work item's status.
-- [Table](https://kit.revido.co/components/table.md): A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid.
+- [Table](https://kit.revido.co/components/table.md): A plain semantic table with the same light header band and rows as DataTable and DataGrid.
 - [TableBody](https://kit.revido.co/components/table-body.md): TableBody is a part of Table.
 - [TableCell](https://kit.revido.co/components/table-cell.md): TableCell is a part of Table.
 - [TableFooter](https://kit.revido.co/components/table-footer.md): TableFooter is a part of Table.
 - [TableHead](https://kit.revido.co/components/table-head.md): TableHead is a part of Table.
 - [TableHeader](https://kit.revido.co/components/table-header.md): TableHeader is a part of Table.
 - [TableRow](https://kit.revido.co/components/table-row.md): TableRow is a part of Table.
+- [TableTitle](https://kit.revido.co/components/table-title.md): First cell of a row that carries two lines: the title, a Link or text, over a quieter detail.
 - [Timeline](https://kit.revido.co/components/timeline.md): Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.
 - [TimelineItem](https://kit.revido.co/components/timeline-item.md): Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list.
 - [WorkItemList](https://kit.revido.co/components/work-item-list.md): Quiet, divider-free collection of related tasks, features, bugs or dependencies.
@@ -237,12 +238,12 @@ property slots.
 - [ContextMenu](https://kit.revido.co/components/context-menu.md): A `Menu` opened at the pointer by right-click.
 - [Dialog](https://kit.revido.co/components/dialog.md): Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
 - [DialogBody](https://kit.revido.co/components/dialog-body.md): Scrollable content area between header and footer.
-- [DialogClose](https://kit.revido.co/components/dialog-close.md): A Kit `Button` (secondary by default) that closes the surrounding Dialog,
+- [DialogClose](https://kit.revido.co/components/dialog-close.md): A Kit `Button` (outline by default) that closes the surrounding Dialog,
 Sheet or Popover.
 - [DialogDescription](https://kit.revido.co/components/dialog-description.md): Supporting text under the title; wired to the dialog's `aria-describedby`.
-- [DialogFooter](https://kit.revido.co/components/dialog-footer.md): Actions right-aligned; primary action last (rightmost).
+- [DialogFooter](https://kit.revido.co/components/dialog-footer.md): Actions at the end, primary action last.
 - [DialogHeader](https://kit.revido.co/components/dialog-header.md): Title + description block at the top of a Dialog or Sheet.
-- [DialogTitle](https://kit.revido.co/components/dialog-title.md): The dialog's accessible name (16px semibold).
+- [DialogTitle](https://kit.revido.co/components/dialog-title.md): The dialog's accessible name (16px semibold), at the start of the header.
 - [DialogTrigger](https://kit.revido.co/components/dialog-trigger.md): Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its
 trigger (a Kit `Button` or any React Aria pressable).
 - [FilePreviewDialog](https://kit.revido.co/components/file-preview-dialog.md) [beta]: Spotlight preview dialog wrapping FilePreview with a file-type badge, metadata subtitle, loading/error states, and download action.
@@ -270,7 +271,8 @@ Space or ArrowDown.
 - [RecordCommentStream](https://kit.revido.co/components/record-comment-stream.md): One chronological conversation after the record body: quiet interleaved events, expandable history, composer last.
 - [RecordDecisionBar](https://kit.revido.co/components/record-decision-bar.md): The current viewer's decision: one primary, one secondary and a concise reason.
 - [RecordDrawer](https://kit.revido.co/components/record-drawer.md): Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.
-- [RecordFooter](https://kit.revido.co/components/record-footer.md): Record create/edit footer: leading danger action, then cancel and primary.
+- [RecordFooter](https://kit.revido.co/components/record-footer.md): Record create/edit footer: leading danger action, then cancel and primary at the end, side by side as in a
+DialogFooter.
 - [RecordPropertyBarEnd](https://kit.revido.co/components/record-property-bar-end.md): Inline property-bar group for progress or a compact summary, immediately after the chips.
 - [Sheet](https://kit.revido.co/components/sheet.md): Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard.
 - [SheetBody](https://kit.revido.co/components/sheet-body.md): Scrollable content area.
@@ -304,6 +306,7 @@ added automatically), the second the nested `Menu`.
 plus **Clear filters**.
 - [Link](https://kit.revido.co/components/link.md): Inline text link through the Kit router; external URLs open in a new tab with ↗.
 - [ListRowButton](https://kit.revido.co/components/list-row-button.md) [beta]: A consistent list row opener with title, summary and metadata.
+- [ListRows](https://kit.revido.co/components/list-rows.md) [beta]: The column around `ListRowButton`s and `RecordRow`s in a `Card`, a pane or a drawer.
 - [Pagination](https://kit.revido.co/components/pagination.md): A shared table and list footer with a range, page numbers and container-aware compact navigation.
 - [SegmentedControl](https://kit.revido.co/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.
 - [Sidebar](https://kit.revido.co/components/sidebar.md): App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.

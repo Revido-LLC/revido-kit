@@ -142,7 +142,7 @@ Usage fragment · Supply the application values shown below.
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 
 ## Related
 

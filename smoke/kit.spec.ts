@@ -69,7 +69,7 @@ test("default icons match action labels while explicit semantic tones keep their
 test("the packed Kit exposes working component examples and shared controls", async ({ page }) => {
   const demo = page.getByRole("region", {name: "Packaged component examples"});
   const action = demo.getByTestId("control-shape");
-  await expect(action).toHaveCSS("border-radius", "6px");
+  await expect(action).toHaveCSS("border-radius", "8px");
   await expect(action.locator("[data-rev-icon]")).toBeVisible();
   const country = demo.getByRole("combobox", {name: "Country"});
   await expect(country).toHaveValue("Netherlands");

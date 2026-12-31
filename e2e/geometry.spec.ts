@@ -53,7 +53,8 @@ for (const theme of ["light", "dark"] as const) {
       const children = (root: Element) => Array.from(root.children);
       const sections = (root: Element) => children(root).filter((item) => item.getAttribute("data-slot") === "record-section");
       const names = (root: Element) => sections(root).map((item) => item.querySelector('button[slot="trigger"]')?.textContent?.trim() ?? "");
-      const dividers = (root: Element) => children(root).map((item) => Number.parseFloat(getComputedStyle(item).borderBlockStartWidth));
+      // The line above each child: its own, or that of the section before it. A section draws both, so loose content keeps its own border.
+      const dividers = (root: Element) => children(root).map((item) => Number.parseFloat(getComputedStyle(item).borderBlockStartWidth) + (item.previousElementSibling ? Number.parseFloat(getComputedStyle(item.previousElementSibling).borderBlockEndWidth) : 0));
       const sectionBoxes = (root: Element) => sections(root).map((item) => ({ x: x(item), width: box(item).width }));
       const valueNodes = [
         ...rail.querySelectorAll('[data-slot="property-field"]:not([data-slot="record-section"] [data-slot="record-section"] *) > [data-slot="property-control"]'),
@@ -135,20 +136,18 @@ for (const theme of ["light", "dark"] as const) {
       const box = (sel: string) => root.querySelector(sel)!.getBoundingClientRect();
       const header = box('[data-slot="callout-header"]');
       const mid = (b: DOMRect) => b.y + b.height / 2;
-      const icon = box('[data-slot="callout-lead"] svg');
-      const title = box('[data-slot="callout-lead"] > [id]');
+      const icon = box('[data-slot="icon-tile"]');
+      const title = box('[data-slot="card-title"]');
       const badge = box('[data-slot="badge"]');
       const buttons = [...root.querySelectorAll('[data-slot="callout-controls"] button')].map((b) => b.getBoundingClientRect());
       const panel = box('[data-slot="callout-panel"] > div');
       const style = getComputedStyle(root);
-      const badgeBorder = getComputedStyle(root.querySelector('[data-slot="badge"]')!).borderTopColor;
       return {
         headerHeight: header.height, headerMid: mid(header),
         mids: [icon, title, badge, ...buttons].map(mid),
         badgeGap: badge.x - (title.x + title.width),
         panelX: panel.x, titleX: title.x,
         pad: [style.paddingTop, style.paddingBottom],
-        badgeBorder,
       };
     });
     // One row: the tallest part is the 28px sm control, everything shares its centre line.
@@ -156,10 +155,9 @@ for (const theme of ["light", "dark"] as const) {
     for (const m of r.mids) expect(Math.abs(m - r.headerMid)).toBeLessThanOrEqual(1);
     // The summary sits next to the title, not pushed to the far end beside the actions.
     expect(r.badgeGap).toBeLessThanOrEqual(8.5);
-    expect(r.pad).toEqual(["8px", "8px"]);
+    expect(r.pad).toEqual(["12px", "12px"]);
     // Expanded details start under the title, not under the icon.
     expect(Math.abs(r.panelX - r.titleX)).toBeLessThanOrEqual(0.5);
-    expect(r.badgeBorder).not.toBe("rgba(0, 0, 0, 0)");
   });
 }
 

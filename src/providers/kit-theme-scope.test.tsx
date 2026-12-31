@@ -80,10 +80,10 @@ it("fills in the categories of a snapshot from before there were eight, on its o
 });
 
 it("keeps the flat, edge-to-edge look of a snapshot from before the app frame, raised items and colored initials", () => {
-  const now = createKitThemeSnapshot(createTheme({ name: "acme", colors: { brand: "#136f53" }, sidebar: { current: "brand" } }), "dark").variables;
-  const later = /^--(frame-inset|radius-frame|shadow-(frame|button|sidebar-accent)|sidebar-accent-icon|avatar-.*)$/;
+  const now = createKitThemeSnapshot(createTheme({ name: "acme", colors: { brand: "#136f53" }, shadow: { button: 0, control: 0 }, sidebar: { current: "brand" } }), "dark").variables;
+  const later = /^--(frame-inset|radius-frame|shadow-(frame|button|control|sidebar-accent)|sidebar-accent-icon|avatar-.*)$/;
   const older = Object.fromEntries(Object.entries(now).filter(([name]) => !later.test(name)));
-  expect(Object.keys(now).length - Object.keys(older).length).toBe(6 + 1 + 3 * 8);
+  expect(Object.keys(now).length - Object.keys(older).length).toBe(7 + 1 + 3 * 8);
   const style = styleOf({ version: 1, mode: "dark", variables: older });
   for (const [name, value] of Object.entries(now)) {
     if (later.test(name)) expect(style.getPropertyValue(name), name).toBe(value);

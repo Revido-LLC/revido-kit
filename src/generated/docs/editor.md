@@ -467,9 +467,9 @@ import { EditorReadOnly } from "@revido/kit/editor";
 - `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
-- `--warning-subtle` — Soft warning tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.13 70 / 10%) / dark oklch(0.65 0.1408 70 / 18%))
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
+- `--warning-subtle` — Soft warning tint for badges, callouts and the soft-tint chip. (oklch(0.82 0.15 80 / 16%) / dark oklch(0.65 0.1346 80 / 18%))
+- `--radius-card` — Cards and panels. (0.75rem)
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 
 ## Related

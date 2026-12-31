@@ -148,6 +148,7 @@
 - **ListRow — composable:** No declared agent action or target adapter.
 - **ListRowButton — documented:** No valid candidate tree: Prop description is not a literal or binding.
 - **ListRowGroup — composable:** No declared agent action or target adapter.
+- **ListRows — documented:** No valid candidate tree: Prop description is not a literal or binding.
 - **ListView — composable:** No declared agent action or target adapter.
 - **MapArea — documented:** No valid candidate tree: Prop defaultCenter is not a literal or binding.
 - **MapAreaEditor — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop value is not a literal or binding.; Prop disabled is not a literal or binding.
@@ -287,10 +288,11 @@
 - **Table — composable:** No declared agent action or target adapter.
 - **TableBody — composable:** No declared agent action or target adapter.
 - **TableCell — composable:** No declared agent action or target adapter.
-- **TableFooter — documented:** No valid candidate tree: Parent example does not contain TableFooter.
+- **TableFooter — documented:** No valid candidate tree: Mixed text and element children need explicit slots.; Parent example does not contain TableFooter.
 - **TableHead — composable:** No declared agent action or target adapter.
 - **TableHeader — composable:** No declared agent action or target adapter.
 - **TableRow — composable:** No declared agent action or target adapter.
+- **TableTitle — documented:** No valid candidate tree: Mixed text and element children need explicit slots.; Parent example does not contain TableTitle.
 - **TabList — composable:** No declared agent action or target adapter.
 - **TabPanel — composable:** No declared agent action or target adapter.
 - **Tabs — agent-actionable:** tabs.select.

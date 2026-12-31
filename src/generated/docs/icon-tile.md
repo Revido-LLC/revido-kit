@@ -35,10 +35,10 @@ supplies the existing background/foreground pair. Dot markers need no glyph.
 | `iconSize` | `"lg" \| "md" \| "sm" \| "xl" \| "xs"` |  | Optional glyph size; otherwise sm/md/lg tiles use xs/md/lg icons. |
 | `label` | `string` |  | Accessible name. Omit when nearby text already names the marker. |
 | `name` | `"bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "folder-kanban" \| …` |  | Registered Lucide kebab name for JSON composition. Supply name or as. |
-| `shape` | `IconTileShape` | `"square"` | square (control/card radius) or circle. |
+| `shape` | `IconTileShape` | `"square"` | square (control radius) or circle. |
 | `size` | `IconTileSize` | `"md"` | Container: sm 24px, md 32px (default), lg 40px. |
 | `tone` | `"danger" \| "default" \| "info" \| "primary" \| "secondary" \| "success" \| "tertiary" \| "warning"` | `"default"` | Semantic role; default/secondary/tertiary use neutral surfaces. |
-| `variant` | `IconTileVariant` | `"soft"` | soft tint (default), outline, solid with on-colour glyph, ring with a layered semantic halo, or an 8px dot without a glyph. |
+| `variant` | `IconTileVariant` | `"soft"` | soft tint (default), outline (a raised tile with a line and a small shadow; the glyph carries the tone), solid with on-colour glyph, ring with a soft halo inside the tile's own size, or an 8px dot without a glyph. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Icon](https://kit.revido.co/components/icon.md) for the complete composition.
@@ -69,8 +69,8 @@ Usage fragment · Supply the application values shown below.
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
+- `--radius-card` — Cards and panels. (0.75rem)
 - `--radius-pill` — Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. (9999px)
 
 ## Related
@@ -151,7 +151,7 @@ Usage fragment · Supply the application values shown below.
         "square",
         "circle"
       ],
-      "description": "square (control/card radius) or circle.",
+      "description": "square (control radius) or circle.",
       "default": "square"
     },
     "variant": {
@@ -163,7 +163,7 @@ Usage fragment · Supply the application values shown below.
         "ring",
         "dot"
       ],
-      "description": "soft tint (default), outline, solid with on-colour glyph, ring with a layered semantic halo, or an 8px dot without a glyph.",
+      "description": "soft tint (default), outline (a raised tile with a line and a small shadow; the glyph carries the tone), solid with on-colour glyph, ring with a soft halo inside the tile's own size, or an 8px dot without a glyph.",
       "default": "soft"
     },
     "tone": {
@@ -220,7 +220,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `icon-tile/named-glyphs#primary` — Registered Lucide kebab names compose from JSON without importing components.
-- `icon-tile/ring` — Layered border and soft outer halo for hero headers and empty states.
+- `icon-tile/ring` — A soft halo and a thin line for hero headers and empty states. The halo stays inside the tile, so it lines up with other tiles.
 
 ## Unsupported props
 

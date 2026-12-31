@@ -31,7 +31,7 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 |---|---|---|---|
 | `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "q…` |  | Button or link beside the text. |
 | `actionLayout` | `"surface" \| "separate"` | `"surface"` | Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable. |
-| `emphasis` | `"quiet" \| "strong"` | `"quiet"` | `quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says). |
+| `emphasis` | `"quiet" \| "strong"` | `"quiet"` | `quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a Card with the icon tile of the tone, like Callout, and a real action button (always separate, whatever `actionLayout` says). |
 | `showIcon` | `boolean` | `true` | Shows the tone's icon. |
 | `tone` | `NoticeTone` | `"neutral"` | Colour and icon by meaning. |
 | `children` | `ReactNode` |  |  |
@@ -82,10 +82,10 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
-- `--warning-subtle` — Soft warning tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.13 70 / 10%) / dark oklch(0.65 0.1408 70 / 18%))
+- `--warning-subtle` — Soft warning tint for badges, callouts and the soft-tint chip. (oklch(0.82 0.15 80 / 16%) / dark oklch(0.65 0.1346 80 / 18%))
 - `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
-- `--info-subtle` — Soft info tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.15 245 / 10%) / dark oklch(0.65 0.15 245 / 18%))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--info-subtle` — Soft info tint for badges, callouts and the soft-tint chip. (oklch(0.7 0.15 245 / 12%) / dark oklch(0.65 0.15 245 / 18%))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 
 ## Related
 
@@ -178,7 +178,7 @@ Usage fragment · Supply the application values shown below.
         "quiet",
         "strong"
       ],
-      "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says).",
+      "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a Card with the icon tile of the tone, like Callout, and a real action button (always separate, whatever `actionLayout` says).",
       "default": "quiet"
     },
     "children": {

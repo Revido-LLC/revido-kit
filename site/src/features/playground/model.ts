@@ -45,6 +45,7 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
     {path: 'shadow.card', label: 'Cards, light mode', min: 0, max: 2, step: 0.1},
     strength('shadow.hover', 'Hover', 2),
     strength('shadow.button', 'Primary buttons', 2),
+    strength('shadow.control', 'Fields and outlined buttons', 2),
   ]},
   {label: 'Lines', hint: '1 is the Revido look, 0.5 is half as strong', values: [
     strength('border.subtle', 'Quiet', 3),

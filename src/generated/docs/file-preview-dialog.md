@@ -100,8 +100,8 @@ Usage fragment · Supply the application values shown below.
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--radius-card` — Cards and panels. (0.5rem)
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-card` — Cards and panels. (0.75rem)
+- `--radius-dialog` — Dialogs and sheets. (1rem)
 
 ## Related
 

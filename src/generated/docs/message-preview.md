@@ -67,8 +67,8 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--success-subtle` — Soft success tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.15 150 / 10%) / dark oklch(0.65 0.15 150 / 18%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--success-subtle` — Soft success tint for badges, callouts and the soft-tint chip. (oklch(0.74 0.15 150 / 14%) / dark oklch(0.65 0.15 150 / 18%))
+- `--radius-dialog` — Dialogs and sheets. (1rem)
 
 ## Related
 

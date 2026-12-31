@@ -467,7 +467,7 @@ export interface TabPanelProps extends Omit<AriaTabPanelProps, "className"> {
   className?: string;
 }
 
-/** Content for the `Tab` with the same `id`. Only the selected panel renders. */
+/** Content for the `Tab` with the same `id`. Only the selected panel renders. Its blocks are spaced like those of a `Page` (16px); pass a `gap-*` class for another rhythm. */
 export function TabPanel({ className, children, ...props }: TabPanelProps) {
   const registerPanel = useContext(OverflowContext)?.registerPanel;
   const { id } = props;
@@ -475,7 +475,7 @@ export function TabPanel({ className, children, ...props }: TabPanelProps) {
   return (
     <AriaTabPanel
       data-slot="tab-panel"
-      className={cn("flex min-w-0 flex-col rounded-card outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+      className={cn("flex min-w-0 flex-col gap-4 rounded-card outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
       {...props}
     >
       {typeof children === "function"

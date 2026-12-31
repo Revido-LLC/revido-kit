@@ -12,8 +12,9 @@ Opens a selectable list, searchable past seven options. Use field layout in
 a property rail; use Select for a conventional labelled form field.
 Disabled chips remain focusable so their reason can be read.
 icon names the property; options[].leading names the selected value and wins
-in a chip. Plain selected values have no leading. Empty chips use icon;
-allowNone uses a neutral minus. Field labels always retain the property icon.
+in a chip. Plain selected values have no leading. Empty chips use icon, or a
+neutral minus when allowNone has no icon. Give a status, a person and a priority
+their own leading (statusOption, an avatar, priorityOptions), never bare text. Field labels always retain the property icon.
 Use selectionMode="multiple" for labels: value/onChange become string arrays,
 the first selected value keeps its leading, and +N counts the remaining values.
 Compact work rows use presentation="icon" size="xs": 14px glyphs or 20px
@@ -25,7 +26,7 @@ and tooltip; open options keep their usual labels and selection behavior.
 - Colour properties show swatches (`kind: "color"`), never a generic icon.
 - Status, priority, assignee, labels, clients and dates in record property bars or rails.
 - icon identifies the property: shown on empty chips and field labels. options[].leading identifies the value: shown in the selected chip and list, taking precedence over icon.
-- Plain selected options have no visual. allowNone uses a neutral minus in the chip and list; noneLabel customizes None or Unassigned.
+- Plain selected options have no visual. An empty chip shows the property icon, or a neutral minus when it has none and allowNone is on; the None choice in the list always uses the minus. noneLabel customizes None or Unassigned.
 - Use statusOption, priorityOptions and personOption presets, or provide leading directly. Color and status hues use CSS token variables; avatar src is optional with initials fallback and shape company for clients.
 - Use selectionMode multiple with string[] value/onChange for labels. The popover stays open; the chip shows the first value and +N while announcing every selected label.
 - Default value chips are 28px. Compact work rows use presentation icon and size xs for 24px controls with 14px glyphs or 20px avatars; values stay in the accessible name and tooltip. Empty icon controls use the property icon, while the None list choice stays neutral.

@@ -64,15 +64,16 @@ component follows, so nothing needs a class or a CSS override.
 
 | Value | Default | Changes |
 |---|---|---|
-| `radius.button` | `9999` (pill) | Buttons, icon buttons, segmented tabs, button toolbars |
+| `radius.button` | `8` | Buttons, icon buttons, segmented tabs, button toolbars (px); `9999` makes them pills |
 | `radius.badge` | `9999` (pill) | Badges, tags and chips |
-| `radius.control`, `.card`, `.dialog` | `6`, `8`, `10` | Fields and menu items, cards, dialogs (px) |
+| `radius.control`, `.card`, `.dialog` | `8`, `12`, `16` | Fields and menu items, cards, dialogs (px) |
 | `radius.composer` | `18` | Sheet of a raised composer (px) |
 | `shadow.card` | `1` | Card shadow: `0` is flat, `0.5` half as dark |
 | `shadow.hover` | `1` | Lift and halo of hovered fields, checkboxes, switches and clickable cards |
-| `shadow.button` | `0` | Depth of primary buttons: `1` is a light top edge and a small brand shadow |
+| `shadow.control` | `1` | Depth of outlined buttons, fields and icon tiles: a fine lower edge and a small shadow. `0` is flat |
+| `shadow.button` | `1` | Depth of primary buttons: a fine edge, a light top and a small brand shadow. `0` is flat |
 | `border.subtle`, `.default`, `.strong`, `.input` | `1` | Line strength: `0.5` is half as strong, `2` twice; `input` is the field border |
-| `surface.page` | `{ light: 25, dark: 950 }` | Page gray. Light, also for dialogs: `0` (white), `25` or `50`. Dark: `925` (lighter) or `950` |
+| `surface.page` | `{ light: 25, dark: 950 }` | Page gray. Light: `0` (white), `25` or `50`. Dialogs and drawers are white. Dark: `925` (lighter) or `950` |
 | `surface.canvas` | `{ light: 75, dark: 975 }` | Gray behind the app shell. Light: `0`, `25`, `50`, `75` or `100`. Dark: `925`, `950`, `975` or `1000` (darkest) |
 | `frame.inset` | `0` | Room (px) around the page in `AppFrame`: `0` is edge to edge, `8` makes the page a raised sheet. Drawers keep the same distance from the window |
 | `frame.radius` | `16` | Corners (px) of that sheet |
@@ -87,11 +88,11 @@ component follows, so nothing needs a class or a CSS override.
 | `font.labels` | `"uppercase"` | Small group labels in menus, lists and the sidebar: `"uppercase"` or `"sentence"` |
 
 ```ts
-// A softer look: rounded rectangles, flat cards, light lines, a white page.
+// A softer look: pill buttons, flat surfaces, light lines, a white page.
 createTheme({
   name: "acme",
-  radius: { button: 8, badge: 6 },
-  shadow: { card: 0, hover: 0 },
+  radius: { button: 9999 },
+  shadow: { card: 0, hover: 0, control: 0, button: 0 },
   border: { strong: 0.6 },
   surface: { page: 0 },
 });
@@ -116,7 +117,7 @@ Backgrounds of a part go by role, so they fit both modes and text on them stays
 readable: `"page"`, `"canvas"`, `"raised"` (like a card), `"sunken"` or `"brand"`
 (a light tint of the brand color). `chat.outgoing` also takes `"brand-solid"`.
 
-**Per mode.** `shadow.hover`, `shadow.button`, every `border` value, `chat.surface`,
+**Per mode.** `shadow.hover`, `shadow.control`, `shadow.button`, every `border` value, `chat.surface`,
 `.incoming`, `.outgoing`, `.border`, `sidebar.surface`, `sidebar.current` and
 `avatar.color` take one value for both modes, or one each. A mode you leave out keeps its default:
 

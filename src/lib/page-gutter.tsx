@@ -24,3 +24,8 @@ export function PageGutterBoundary({ children }: { children: ReactNode }) {
   const gutter = usePageGutter();
   return <PageGutterProvider available={false} inset={gutter?.inset ?? false}>{children}</PageGutterProvider>;
 }
+
+/** Internal: a panel over the page (dialog, sheet, drawer) and an app of its own have no page inset around them yet. */
+export function PageGutterRoot({ children }: { children: ReactNode }) {
+  return <PageGutterContext.Provider value={null}>{children}</PageGutterContext.Provider>;
+}

@@ -1,7 +1,7 @@
 import { ReviewRow, ReviewSummaryButton, ReviewValues } from "../components/review-row/review-row";
 import { ResponsivePanel } from "../components/responsive-panel/responsive-panel";
 import { Reveal } from "../components/reveal/reveal";
-import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from "../components/table/table";
+import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableTitle } from "../components/table/table";
 import { CommandTrigger } from "../components/command/command-trigger";
 import { MessagePreview } from "../components/message-preview/message-preview";
 import { ComposerSurface } from "../components/composer-surface/composer-surface";
@@ -9,7 +9,7 @@ import { ConversationRow } from "../components/conversation-row/conversation-row
 import { ThreadHeader } from "../components/thread-header/thread-header";
 import { EmailMessage } from "../components/email-message/email-message";
 import { EmailThread } from "../components/email-message/email-thread";
-import { ListRowButton } from "../components/list-view/list-row-button";
+import { ListRowButton, ListRows } from "../components/list-view/list-row-button";
 import { HoverCard } from "../components/hover-card/hover-card";
 import { CitationMarker } from "../components/citation-marker/citation-marker";
 import { TierStepper } from "../components/tier-stepper/tier-stepper";
@@ -210,11 +210,11 @@ export const componentMap: ComponentMap = Object.freeze({
   DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea, TierStepper, TimeField,
-  CommandTrigger, EmailMessage, EmailThread, MessagePreview, ComposerSurface, ConversationRow, ThreadHeader, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
+  CommandTrigger, EmailMessage, EmailThread, MessagePreview, ComposerSurface, ConversationRow, ThreadHeader, ListRowButton, ListRows, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
   HoverCard, RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
   Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RecipientField, RecipientFields, RadioCard, RadioCardGroup,
-  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, KitProvider, KitThemeScope, OverlayHost, Slot,
+  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableTitle, KitProvider, KitThemeScope, OverlayHost, Slot,
 });

@@ -62,7 +62,7 @@ export default function InvoiceReference() {
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
 - `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related

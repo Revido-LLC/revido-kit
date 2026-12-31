@@ -62,7 +62,7 @@ Usage fragment · Supply the application values shown below.
 
 - `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-card` — Cards and panels. (0.75rem)
 
 ## Related
 

@@ -183,7 +183,7 @@ Usage fragment · Supply the application values shown below.
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related

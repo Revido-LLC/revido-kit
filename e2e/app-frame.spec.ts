@@ -83,7 +83,7 @@ test("a peeking sidebar covers the sheet at full height", async ({ page }) => {
 for (const query of ["?sheet", "?sheet&dark"]) {
   test(`primary buttons keep their focus ring beside the depth of the theme (${query})`, async ({ page }) => {
     await page.goto(`/app-frame.html${query}`);
-    expect(await css(page, 'button:text-is("Save")', "box-shadow")).toMatch(/0px 1px 0px 0px inset/);
+    expect(await css(page, 'button:text-is("Save")', "box-shadow")).toMatch(/0px 2px 0px 0px inset/);
     await page.getByRole("button", { name: "Save" }).focus();
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");

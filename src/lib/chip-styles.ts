@@ -39,8 +39,8 @@ export const thingSize = { sm: "h-(--size-step-6)", md: "h-(--size-step-7)" } as
 /** Frame of a thing: a person or a tag. Its parts bring their own padding, so each can be pressed up to the edge. */
 export const thingFrame = `${chipFrame} min-w-0 rounded-badge text-xs`;
 
-/** Frame of a file: larger corners that follow `radius.card` (12px in the Revido theme), so the tile inside fits them. */
-export const fileFrame = "inline-flex min-w-0 max-w-full items-center rounded-[calc(var(--radius-card)*1.5)] border";
+/** Frame of a file: the corners of a card, so the tile inside fits them. */
+export const fileFrame = "inline-flex min-w-0 max-w-full items-center rounded-card border";
 
 /** The 36px tile at the start of a file, and the space around it. */
 export const filePadding = "gap-2.5 p-1.25 pe-3";
@@ -95,21 +95,21 @@ export type ChipStatusTone = "neutral" | "primary" | "success" | "warning" | "da
 export type ChipCategoryTone = `category-${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`;
 export type ChipTone = ChipStatusTone | ChipCategoryTone;
 
-/** Colors per tone: the opaque `tint` with its text, the `line` look, the `dot`, and an `icon` beside neutral text. */
+/** Colors per tone: the opaque `tint` with its text and a thin line in the same color, the `line` look, the `dot`, and an `icon` beside neutral text. */
 export const chipTone: Record<ChipTone, { tint: string; line: string; dot: string; icon: string }> = {
-  neutral: { tint: "bg-badge-neutral text-foreground-secondary", line: "border-border text-foreground-secondary", dot: "bg-foreground-quaternary", icon: "text-foreground-tertiary" },
-  primary: { tint: "bg-badge-primary text-primary-text", line: "border-primary/40 text-primary-text", dot: "bg-primary", icon: "text-primary-text" },
-  success: { tint: "bg-badge-success text-success", line: "border-success/40 text-success", dot: "bg-success", icon: "text-success" },
-  warning: { tint: "bg-badge-warning text-warning", line: "border-warning/40 text-warning", dot: "bg-warning", icon: "text-warning" },
-  danger: { tint: "bg-badge-danger text-destructive", line: "border-destructive/40 text-destructive", dot: "bg-destructive", icon: "text-destructive" },
-  info: { tint: "bg-badge-info text-info", line: "border-info/40 text-info", dot: "bg-info", icon: "text-info" },
-  "category-1": { tint: "bg-badge-category-1 text-category-1", line: "border-category-1/40 text-category-1", dot: "bg-category-1-dot", icon: "text-category-1" },
-  "category-2": { tint: "bg-badge-category-2 text-category-2", line: "border-category-2/40 text-category-2", dot: "bg-category-2-dot", icon: "text-category-2" },
-  "category-3": { tint: "bg-badge-category-3 text-category-3", line: "border-category-3/40 text-category-3", dot: "bg-category-3-dot", icon: "text-category-3" },
-  "category-4": { tint: "bg-badge-category-4 text-category-4", line: "border-category-4/40 text-category-4", dot: "bg-category-4-dot", icon: "text-category-4" },
-  "category-5": { tint: "bg-badge-category-5 text-category-5", line: "border-category-5/40 text-category-5", dot: "bg-category-5-dot", icon: "text-category-5" },
-  "category-6": { tint: "bg-badge-category-6 text-category-6", line: "border-category-6/40 text-category-6", dot: "bg-category-6-dot", icon: "text-category-6" },
-  "category-7": { tint: "bg-badge-category-7 text-category-7", line: "border-category-7/40 text-category-7", dot: "bg-category-7-dot", icon: "text-category-7" },
-  "category-8": { tint: "bg-badge-category-8 text-category-8", line: "border-category-8/40 text-category-8", dot: "bg-category-8-dot", icon: "text-category-8" },
+  neutral: { tint: "border-border bg-badge-neutral text-foreground-secondary", line: "border-border text-foreground-secondary", dot: "bg-foreground-quaternary", icon: "text-foreground-tertiary" },
+  primary: { tint: "border-primary/25 bg-badge-primary text-primary-text", line: "border-primary/40 text-primary-text", dot: "bg-primary", icon: "text-primary-text" },
+  success: { tint: "border-success/25 bg-badge-success text-success", line: "border-success/40 text-success", dot: "bg-success", icon: "text-success" },
+  warning: { tint: "border-warning/25 bg-badge-warning text-warning", line: "border-warning/40 text-warning", dot: "bg-warning", icon: "text-warning" },
+  danger: { tint: "border-destructive/25 bg-badge-danger text-destructive", line: "border-destructive/40 text-destructive", dot: "bg-destructive", icon: "text-destructive" },
+  info: { tint: "border-info/25 bg-badge-info text-info", line: "border-info/40 text-info", dot: "bg-info", icon: "text-info" },
+  "category-1": { tint: "border-category-1/25 bg-badge-category-1 text-category-1", line: "border-category-1/40 text-category-1", dot: "bg-category-1-dot", icon: "text-category-1" },
+  "category-2": { tint: "border-category-2/25 bg-badge-category-2 text-category-2", line: "border-category-2/40 text-category-2", dot: "bg-category-2-dot", icon: "text-category-2" },
+  "category-3": { tint: "border-category-3/25 bg-badge-category-3 text-category-3", line: "border-category-3/40 text-category-3", dot: "bg-category-3-dot", icon: "text-category-3" },
+  "category-4": { tint: "border-category-4/25 bg-badge-category-4 text-category-4", line: "border-category-4/40 text-category-4", dot: "bg-category-4-dot", icon: "text-category-4" },
+  "category-5": { tint: "border-category-5/25 bg-badge-category-5 text-category-5", line: "border-category-5/40 text-category-5", dot: "bg-category-5-dot", icon: "text-category-5" },
+  "category-6": { tint: "border-category-6/25 bg-badge-category-6 text-category-6", line: "border-category-6/40 text-category-6", dot: "bg-category-6-dot", icon: "text-category-6" },
+  "category-7": { tint: "border-category-7/25 bg-badge-category-7 text-category-7", line: "border-category-7/40 text-category-7", dot: "bg-category-7-dot", icon: "text-category-7" },
+  "category-8": { tint: "border-category-8/25 bg-badge-category-8 text-category-8", line: "border-category-8/40 text-category-8", dot: "bg-category-8-dot", icon: "text-category-8" },
 };
 

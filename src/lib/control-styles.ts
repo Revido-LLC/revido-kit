@@ -74,7 +74,7 @@ const common = [
 
 const surfaces = {
   default:
-    "border-input bg-background-control disabled:hover:border-input data-disabled:hover:border-input disabled:active:border-input data-disabled:active:border-input read-only:hover:border-input data-readonly:hover:border-input read-only:active:border-input data-readonly:active:border-input",
+    "border-input bg-background-control shadow-control disabled:hover:border-input data-disabled:hover:border-input disabled:active:border-input data-disabled:active:border-input read-only:hover:border-input data-readonly:hover:border-input read-only:active:border-input data-readonly:active:border-input",
   subtle:
     "border-border-subtle bg-background-input-subtle focus-visible:bg-background-control [&:has(:focus-visible)]:bg-background-control disabled:hover:border-border-subtle data-disabled:hover:border-border-subtle disabled:active:border-border-subtle data-disabled:active:border-border-subtle read-only:hover:border-border-subtle data-readonly:hover:border-border-subtle read-only:active:border-border-subtle data-readonly:active:border-border-subtle",
   ghost:

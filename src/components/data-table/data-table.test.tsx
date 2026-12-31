@@ -30,7 +30,7 @@ describe("DataTable", () => {
     expect(first.closest("tr")).toHaveClass("h-(--size-step-12)");
     expect(first.closest("tr")).not.toHaveAttribute("data-striped");
     expect(second.closest("tr")).toHaveAttribute("data-striped", "true");
-    expect(second).toHaveClass("sticky", "bg-background");
+    expect(second).toHaveClass("sticky", "bg-background-raised");
     expect(within(second.closest("tr")!).getByRole("checkbox")).toBeEnabled();
   });
   it("keeps row hover and pressed fills for interactive, enabled rows only", () => {
@@ -51,7 +51,9 @@ describe("DataTable", () => {
     render(<DataTable aria-label="People" data={DATA} columns={columns} />);
     const button = screen.getByRole("button", { name: "Name" });
     expect(button).toHaveClass("hover:text-foreground", "pressed:opacity-75", "transition-colors", "duration-(--duration-fast)");
-    expect(button.querySelector("svg")).toHaveClass("group-hover/sort:text-foreground");
+    // The arrow is always there, so a sortable column can be told from the others without a pointer.
+    expect(button.querySelector("svg")).toHaveClass("text-foreground-quaternary", "group-hover/sort:text-foreground-secondary");
+    expect(button.querySelector("svg")!.getAttribute("class")).not.toMatch(/opacity-0/);
   });
   it("forwards row press modifiers and the row element without changing row-only actions", () => {
     const onRowPress = vi.fn();
@@ -94,9 +96,9 @@ describe("DataTable", () => {
   it("pins a designated data row at the bottom and keeps its first cell aligned", () => {
     render(<DataTable aria-label="People" data={DATA} columns={columns} stickyHeader stickyFirstColumn stickyBottomRowId="3" />);
     const total = screen.getByRole("rowheader", { name: "Alan" });
-    expect(total).toHaveClass("sticky", "bottom-0", "z-sticky-corner", "bg-background");
+    expect(total).toHaveClass("sticky", "bottom-0", "z-sticky-corner", "bg-background-raised");
     expect(total).toHaveStyle({ insetInlineStart: "0px" });
-    expect(screen.getByRole("gridcell", { name: "Research" })).toHaveClass("sticky", "bottom-0", "z-sticky", "bg-background");
+    expect(screen.getByRole("gridcell", { name: "Research" })).toHaveClass("sticky", "bottom-0", "z-sticky", "bg-background-raised");
     expect(screen.getByRole("rowheader", { name: "Ada" })).not.toHaveClass("bottom-0");
   });
 
@@ -203,7 +205,7 @@ describe("DataTable", () => {
     expect(container.querySelector('[data-slot="data-table-scroll"]')).toHaveClass("max-h-(--size-step-80)", "overflow-auto");
     expect(screen.getAllByRole("columnheader")[0]).toHaveClass("sticky", "top-0", "z-sticky-corner");
     expect(screen.getByRole("columnheader", { name: "Name" })).toHaveClass("top-0", "z-sticky-corner");
-    expect(screen.getByRole("columnheader", { name: "Role" })).toHaveClass("top-0", "bg-background-sunken");
+    expect(screen.getByRole("columnheader", { name: "Role" })).toHaveClass("top-0", "bg-background-input-subtle");
   });
 
   it("activates a row with React Aria without turning independent cell buttons into row actions", () => {
@@ -328,13 +330,26 @@ describe("DataTable", () => {
     expect(screen.getAllByRole("checkbox", { name: /Select Ada|Select 1/ })[0]).toBeChecked();
   });
 
+  it("sorts text as people read it, dates by time and an empty value last", () => {
+    type Item = { id: string; name: string | null; due: Date | null };
+    const item = createDataTableColumnHelper<Item>();
+    const items: Item[] = ([["Zebra", 3], ["Task 10", 1], ["apple", 2], ["Task 2", 4], ["Éclair", null], [null, 5]] as const)
+      .map(([name, day], index) => ({ id: String(index), name, due: day && new Date(2026, 0, day) }));
+    const itemColumns = item.columns([item.accessor("name", { header: "Name" }), item.accessor("due", { header: "Due", cell: ({ getValue }) => getValue()?.getDate() ?? "none" })]);
+    const cells = (role: "rowheader" | "gridcell") => screen.getAllByRole(role).map((cell) => cell.textContent);
+    const { rerender } = render(<DataTable aria-label="Items" data={items} columns={itemColumns} sorting={[{ id: "name", desc: false }]} />);
+    expect(cells("rowheader")).toEqual(["apple", "Éclair", "Task 2", "Task 10", "Zebra", ""]);
+    rerender(<DataTable aria-label="Items" data={items} columns={itemColumns} sorting={[{ id: "due", desc: false }]} />);
+    expect(cells("gridcell")).toEqual(["1", "2", "3", "4", "5", "none"]);
+  });
+
   it("pins the first data header and cells only when requested and truncates full text", () => {
     const view = render(<DataTable aria-label="People" data={DATA} columns={columns} stickyFirstColumn firstColumnWidth="12rem" />);
     const header = screen.getByRole("columnheader", { name: /Name/ });
     const cell = screen.getByRole("rowheader", { name: "Ada" });
-    expect(header).toHaveClass("sticky", "bg-background-sunken");
+    expect(header).toHaveClass("sticky", "bg-background-input-subtle");
     expect(header).toHaveStyle({ insetInlineStart: "0px", width: "12rem", minWidth: "12rem" });
-    expect(cell).toHaveClass("sticky", "bg-background");
+    expect(cell).toHaveClass("sticky", "bg-background-raised");
     expect(cell).toHaveStyle({ insetInlineStart: "0px" });
     expect(screen.getByText("Ada")).toHaveClass("truncate");
     expect(screen.getByText("Ada")).toHaveAttribute("title", "Ada");
@@ -342,7 +357,7 @@ describe("DataTable", () => {
     expect(screen.getByRole("gridcell", { name: "Engineer" })).not.toHaveClass("sticky");
     expect(screen.getByRole("gridcell", { name: "Engineer" })).toHaveClass("whitespace-nowrap");
     expect(screen.getByRole("columnheader", { name: "Role" })).toHaveClass("whitespace-nowrap");
-    expect(screen.getByRole("grid", { name: "People" })).toHaveClass("bg-background");
+    expect(screen.getByRole("grid", { name: "People" })).toHaveClass("bg-background-raised");
     view.rerender(<DataTable aria-label="People" data={DATA} columns={columns} />);
     expect(screen.getByRole("columnheader", { name: /Name/ })).not.toHaveClass("sticky");
     expect(screen.getByRole("rowheader", { name: "Ada" })).not.toHaveClass("sticky");
@@ -521,20 +536,20 @@ describe("DataTable", () => {
 
     it("keeps the table surface contract with a footer", () => {
       const view = render(<DataTable aria-label="People" data={[{ id: "ada", name: "Ada" }]} columns={[{ accessorKey: "name", header: "Name" }]} footer={[{ content: "All" }]} />);
-      expect(view.container.querySelector("thead th")).toHaveClass("bg-background-sunken", "text-2xs", "font-medium", "text-foreground-secondary");
-      expect(view.container.querySelector("tbody tr")).toHaveClass("bg-background");
-      expect(view.container.querySelector("tfoot td")).toHaveClass("bg-background", "text-2xs");
+      expect(view.container.querySelector("thead th")).toHaveClass("bg-background-input-subtle", "text-xs", "font-medium", "text-foreground-tertiary");
+      expect(view.container.querySelector("tbody tr")).toHaveClass("bg-background-raised");
+      expect(view.container.querySelector("tfoot td")).toHaveClass("bg-background-raised", "text-xs");
     });
 
     it("preserves sticky and loading behavior with the new surfaces", () => {
       const people = [{ id: "ada", name: "Ada", role: "Engineer" }];
       const columns = [{ accessorKey: "name", header: "Name" }, { accessorKey: "role", header: "Role" }];
       const sticky = render(<DataTable aria-label="People" data={people} columns={columns} stickyHeader stickyFirstColumn selectable />);
-      expect(sticky.container.querySelector("thead th")).toHaveClass("sticky", "bg-background-sunken");
-      expect(sticky.container.querySelector("tbody tr")).toHaveClass("bg-background");
+      expect(sticky.container.querySelector("thead th")).toHaveClass("sticky", "bg-background-input-subtle");
+      expect(sticky.container.querySelector("tbody tr")).toHaveClass("bg-background-raised");
       sticky.rerender(<DataTable aria-label="People" data={people} columns={columns} stickyHeader stickyFirstColumn selectable loading loadingRows={2} />);
       expect(sticky.container.querySelectorAll('[data-slot="data-table-loading-row"]')).toHaveLength(2);
-      expect(sticky.container.querySelector("thead th")).toHaveClass("bg-background-sunken");
+      expect(sticky.container.querySelector("thead th")).toHaveClass("bg-background-input-subtle");
     });
 
     it("pins the footer cell under the first data column next to the selection cell", () => {
@@ -606,7 +621,7 @@ describe("DataTable", () => {
       const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} maxHeight="20rem" hidePagination footer={[{ content: "Total" }, { content: "5" }]} />);
       expect(screen.getByRole("columnheader", { name: "Name" })).toHaveClass("sticky", "top-0", "z-sticky");
       for (const cell of container.querySelectorAll('[data-slot="data-table-footer"] td')) {
-        expect(cell).toHaveClass("sticky", "bottom-0", "z-sticky", "bg-background");
+        expect(cell).toHaveClass("sticky", "bottom-0", "z-sticky", "bg-background-raised");
       }
     });
 
@@ -625,6 +640,58 @@ describe("DataTable", () => {
       const pagination = container.querySelector('[data-slot="pagination"]');
       expect(pagination).not.toBeNull();
       expect(scroll.contains(pagination)).toBe(false);
+    });
+  });
+
+  describe("narrower than 32rem", () => {
+    type Work = { id: string; title: string; kind: string; role: string; points: number };
+    const work = createDataTableColumnHelper<Work>();
+    const WORK: Work[] = [{ id: "a", title: "Audit", kind: "Feature", role: "QA", points: 5 }, { id: "b", title: "Docs", kind: "Task", role: "Owner", points: 2 }];
+    const all = work.columns([
+      work.accessor("title", { header: "Title" }), work.accessor("kind", { header: "Type" }), work.accessor("role", { header: "Role", enableSorting: false }),
+      work.accessor("points", { header: "Points" }), work.display({ id: "actions", cell: () => <Button aria-label="More">…</Button> }),
+    ]);
+    const root = () => document.querySelector('[data-slot="data-table"]')!;
+    const places = () => [...document.querySelectorAll('tbody tr:first-child [data-narrow]')].map((cell) => [cell.getAttribute("data-narrow"), cell.getAttribute("data-label")]);
+
+    it("stacks three or more columns, with the actions beside the title and a name before a number", () => {
+      render(<DataTable aria-label="Work" data={WORK} columns={all} columnAlign={{ points: "end" }} />);
+      expect(root()).toHaveAttribute("data-stacked");
+      expect(places()).toEqual([["title", null], ["meta", null], ["meta", null], ["meta", "Points"], ["end", null]]);
+    });
+
+    it("puts each value where narrowColumns says, and a second end value under the first", () => {
+      render(<DataTable aria-label="Work" data={WORK} columns={all.slice(0, 4)} narrowColumns={{ kind: "end", role: "end", points: "hidden" }} />);
+      expect(places().map(([place]) => place)).toEqual(["title", "end", "endBelow", "hidden"]);
+      cleanup();
+      render(<DataTable aria-label="Work" data={WORK} columns={all.slice(0, 4)} narrowColumns={{ kind: "labelled" }} />);
+      expect(places()[1]).toEqual(["meta", "Type"]);
+    });
+
+    it("keeps its columns with two of them, with narrowLayout scroll, and with a sticky first column", () => {
+      const { rerender } = render(<DataTable aria-label="Work" data={WORK} columns={all.slice(0, 2)} />);
+      expect(root()).not.toHaveAttribute("data-stacked");
+      rerender(<DataTable aria-label="Work" data={WORK} columns={all} narrowLayout="scroll" />);
+      expect(root()).not.toHaveAttribute("data-stacked");
+      rerender(<DataTable aria-label="Work" data={WORK} columns={all} stickyFirstColumn />);
+      expect(root()).not.toHaveAttribute("data-stacked");
+      rerender(<DataTable aria-label="Work" data={WORK} columns={all} stickyFirstColumn narrowLayout="stack" />);
+      expect(root()).toHaveAttribute("data-stacked");
+    });
+
+    it("sorts and selects from the bar above the rows", () => {
+      const onRowSelectionChange = vi.fn();
+      render(<DataTable aria-label="Work" data={WORK} columns={all} selectable onRowSelectionChange={onRowSelectionChange} />);
+      const bar = document.querySelector<HTMLElement>('[data-slot="data-table-narrow-bar"]')!;
+      const sort = within(bar).getByRole("button", { hidden: true });
+      fireEvent.click(sort);
+      // A column that cannot be sorted is not offered.
+      expect(screen.getAllByRole("menuitemradio").map((item) => item.textContent)).toEqual(expect.arrayContaining(["Title", "Type", "Points"]));
+      expect(screen.queryByRole("menuitemradio", { name: "Role" })).toBeNull();
+      fireEvent.click(screen.getByRole("menuitemradio", { name: "Points" }));
+      expect(screen.getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Docs", "Audit"]);
+      fireEvent.click(within(bar).getByRole("checkbox", { hidden: true }));
+      expect(onRowSelectionChange).toHaveBeenLastCalledWith({ a: true, b: true });
     });
   });
 });

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-rows",
+  "type": "registry:ui",
+  "title": "ListRows",
+  "description": "The column around `ListRowButton`s and `RecordRow`s in a `Card`, a pane or a drawer.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "message-preview"
+  ],
+  "files": [
+    {
+      "path": "components/list-rows.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/list-rows\n// Supply your own: excerpt, time\nimport { ListRows, Card, ListRowButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <ListRows role=\"group\" aria-label=\"Messages\">\n        <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} selected />\n        <ListRowButton title=\"Welcome reply\" description=\"A team template\" />\n      </ListRows>\n    </Card>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/list-rows",
+    "import": "import { ListRows } from \"@revido/kit\";"
+  }
+}

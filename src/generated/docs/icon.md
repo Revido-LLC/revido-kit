@@ -86,7 +86,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Ring
 
-Layered border and soft outer halo for hero headers and empty states.
+A soft halo and a thin line for hero headers and empty states. The halo stays inside the tile, so it lines up with other tiles.
 
 Usage fragment · Supply the application values shown below.
 
@@ -122,8 +122,8 @@ Usage fragment · Supply the application values shown below.
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
 - `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
+- `--radius-card` — Cards and panels. (0.75rem)
 - `--radius-pill` — Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars. (9999px)
 
 ## Related

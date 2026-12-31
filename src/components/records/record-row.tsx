@@ -55,8 +55,6 @@ export function RecordRow({ summary, density = "compact", onOpen, className, ref
   const classes = cn("@container flex w-full min-w-0 items-center gap-2 rounded-control text-start text-body text-foreground", interactiveRow, rowPadding[density], className);
   // A link only when it is safe; anything else behaves exactly like no link.
   const href = isSafeHref(summary.href) ? summary.href : undefined;
-  // Button's own control metrics yield to the row primitive: auto height, start alignment and wrapping text.
-  const buttonClasses = cn(classes, "h-auto justify-start whitespace-normal font-normal");
-  if (!href) return <Button ref={ref as Ref<HTMLButtonElement>} data-slot="record-row" data-density={density} variant="ghost" aria-label={name} aria-description={desc} aria-haspopup="dialog" onPress={open} className={buttonClasses}><RecordRowVisual summary={summary} /></Button>;
+  if (!href) return <Button ref={ref as Ref<HTMLButtonElement>} data-slot="record-row" data-density={density} variant="ghost" height="content" aria-label={name} aria-description={desc} aria-haspopup="dialog" onPress={open} className={classes}><RecordRowVisual summary={summary} /></Button>;
   return <a ref={ref as Ref<HTMLAnchorElement>} data-slot="record-row" data-density={density} href={href} aria-label={name} aria-description={desc} aria-haspopup="dialog" className={classes} onClick={handleClick} onKeyDown={handleKeyDown}><RecordRowVisual summary={summary} /></a>;
 }

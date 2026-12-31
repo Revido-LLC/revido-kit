@@ -6,6 +6,7 @@ import { runtimeManifest } from "../generated/manifest.runtime";
 import { blockedPropReason } from "../manifest/prop-policy";
 import type { RuntimeManifest } from "../manifest/types";
 import type { AgentCommand } from "../agent/types";
+import { Card } from "../components/card/card";
 import { componentMap, type ComponentMap } from "./component-map";
 import { resolveBindings } from "./bindings";
 import { validateSpec } from "./validate-spec";
@@ -54,10 +55,10 @@ function Placeholder({ type, messages }: { type: string; messages: string[] }) {
   const t = useKitMessages();
   const custom = useContext(PlaceholderContext);
   if (custom) return custom(type, messages);
-  return <div role="status" data-slot="kit-renderer-placeholder" className="flex flex-col gap-1 rounded-card border border-border bg-background-raised p-3 text-body text-foreground-secondary">
+  return <Card padding="sm" role="status" data-slot="kit-renderer-placeholder" className="gap-1 text-body text-foreground-secondary">
     <p className="m-0 font-medium">{t("Can't render {type}", { type })}</p>
     {messages.map((message, index) => <p key={index} className="m-0 text-xs">{message}</p>)}
-  </div>;
+  </Card>;
 }
 
 class RenderBoundary extends Component<{ type: string; resetKey: string; children: ReactNode }, { error?: string }> {

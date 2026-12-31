@@ -3455,7 +3455,7 @@
       "category": "actions",
       "status": "stable",
       "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Primary, quieter and soft-tint danger intents; corners follow the theme's radius.button, a pill in the Revido theme. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
-      "docs": "The action primitive: 32px by default, cobalt `primary`, soft-tint `danger`,\nwith corners from the theme's `radius.button` (a pill unless the theme changes it). A default-tone Icon follows the label color.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nTouch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an\ninvisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible\nsize and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas\n(the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a\ncaller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.\n\nNavigation: `href` goes through the Kit router (client-side in Next). Add `reloadDocument` when the target\nmust be a real page load, such as an API route that redirects to another site, a download or a sign-out.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
+      "docs": "The action primitive: 32px by default, cobalt `primary`, soft-tint `danger`,\nwith corners from the theme's `radius.button` (8px unless the theme changes it). A default-tone Icon follows the label color.\n\nOne line high by default. `height=\"content\"` is for a button that holds more: a title over a detail, or a name that\nwraps. For a row in a list use `ListRowButton`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nTouch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an\ninvisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible\nsize and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas\n(the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a\ncaller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.\n\nNavigation: `href` goes through the Kit router (client-side in Next). Add `reloadDocument` when the target\nmust be a real page load, such as an API route that redirects to another site, a download or a sign-out.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
       "whenToUse": [
         "The main action of a view or dialog (one primary per area).",
         "Secondary actions next to a primary one (secondary, outline or ghost).",
@@ -3565,6 +3565,11 @@
           "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"quiet\">Edit</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
         },
         {
+          "name": "Text over more lines",
+          "description": "`height=\"content\"` lets a button grow with its text, for a whole block that is one button. Without it a button is one line high, so a second line would be cut off.",
+          "code": "<Button variant=\"outline\" height=\"content\">\n  <span className=\"flex min-w-0 flex-col gap-0.5\">\n    <span className=\"font-medium\">Use this address</span>\n    <span className=\"text-xs text-foreground-secondary\">Keizersgracht 12, 1015 CN Amsterdam</span>\n  </span>\n</Button>"
+        },
+        {
           "name": "Sizes",
           "description": "Use MD by default and SM for toolbars and dense tables.",
           "code": "<Button size=\"sm\">Filter</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Create project</Button>"
@@ -3639,6 +3644,14 @@
           "type": "string",
           "required": false,
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
+          "source": "kit"
+        },
+        {
+          "name": "height",
+          "type": "\"fixed\" | \"content\"",
+          "required": false,
+          "default": "\"fixed\"",
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
           "source": "kit"
         },
         {
@@ -4131,7 +4144,9 @@
         "Enter / Space — toggle details, done groups and actions; Enter — follow links."
       ],
       "tokens": [
-        "background-canvas",
+        "background-raised",
+        "border",
+        "shadow-card",
         "info-subtle",
         "success-subtle",
         "warning-subtle",
@@ -4188,7 +4203,7 @@
       "examples": [
         {
           "name": "Tones",
-          "description": "Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.",
+          "description": "The tone colours the icon tile; the message itself is the same raised Card in every tone, so it reads like the rest of the page.",
           "code": "<Callout tone=\"warning\" title=\"Requirements missing\">Complete the handoff to continue.</Callout>"
         },
         {
@@ -4203,22 +4218,22 @@
         },
         {
           "name": "Title only · even padding",
-          "description": "A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.",
+          "description": "The same padding on all four sides. One line of text stands in the middle of the icon; a title with a description starts at its top.",
           "code": "<Callout tone=\"info\" title=\"We plan this shipment with the carrier.\" />"
         },
         {
           "name": "Long title in a narrow container",
-          "description": "Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.",
-          "code": "<Callout tone=\"warning\" density=\"compact\" title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"secondary\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>} />"
+          "description": "Titles wrap rather than truncate. Where the actions do not fit beside the message they take a line of their own, primary last.",
+          "code": "<Callout tone=\"warning\" density=\"compact\" title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"outline\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>} />"
         },
         {
           "name": "Narrow container with every control",
-          "description": "Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.",
-          "code": "<Callout tone=\"warning\" density=\"compact\" collapsible onDismiss={dismiss} title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"secondary\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>}>Bugs go to the repair queue.</Callout>"
+          "description": "The details toggle and the close button stay at the end of the title line; the actions get a full line below the message.",
+          "code": "<Callout tone=\"warning\" density=\"compact\" collapsible onDismiss={dismiss} title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"outline\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>}>Bugs go to the repair queue.</Callout>"
         },
         {
           "name": "Banner layout",
-          "description": "A one-line page notice: icon, title and summary badge together at the start, actions and the details toggle grouped at the end, all vertically centred. Expanded details align with the title. In a narrow container the controls wrap below.",
+          "description": "A one-line page notice: icon, title and summary badge together at the start, actions and the details toggle at the end of the same line. Expanded details align with the title. In a narrow container the actions wrap below.",
           "code": "<Callout layout=\"banner\" tone=\"warning\" density=\"compact\" collapsible title=\"You are viewing the portal as Petra de Vries\" summary={<Badge size=\"sm\">View only</Badge>} description=\"Changes are blocked until you allow them.\" actions={<><Button variant=\"outline\" size=\"sm\">Allow changes</Button><Button size=\"sm\">Back to customers</Button></>} />"
         },
         {
@@ -4247,7 +4262,7 @@
           "name": "actions",
           "type": "ReactNode",
           "required": false,
-          "description": "Kit Buttons, ordered secondary first and primary last.",
+          "description": "Kit Buttons, ordered secondary first and primary last. They sit at the end of the row, and below the text in a narrow callout.",
           "source": "kit"
         },
         {
@@ -4321,7 +4336,7 @@
           "type": "CalloutLayout",
           "required": false,
           "default": "\"stack\"",
-          "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
+          "description": "`stack` (default): a message within a region; the title takes the free width.\n`banner`: a page-level notice: title and summary together at the start and less room above and below.\nIn both, text and actions line up with the title and the details/dismiss buttons stay at the end of its line.",
           "source": "kit"
         },
         {
@@ -4387,7 +4402,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Surface that groups related content: 8px radius, border, soft shadow in light mode.",
-      "docs": "A surface that groups related content: 8px radius, card background, 1px\nborder, soft shadow in light mode. `variant=\"interactive\"` adds a hover\nborder for cards that open something (wrap or contain the link/button).\n\nCompose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/\nCardFooter. The Card itself has no padding, so raw children (tables, lists)\nsit flush; for a self-padded tile use `padding` (`sm` 12px, `md` 16px, `lg` 24px)\ninstead of a `p-*` class. The parts own the rhythm — 24px (`p-6`) outer edge,\n16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent\n`px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card\nwhen using the parts (it double-pads); a Card with no CardHeader should give\nits first CardContent `pt-6`.\nDon't nest cards, and don't use one just to add a border around a list\n(use a plain bordered container).",
+      "docs": "A surface that groups related content: 8px radius, card background, 1px\nborder, soft shadow in light mode. `variant=\"interactive\"` adds a hover\nborder for cards that open something (wrap or contain the link/button).\n\nCompose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/\nCardFooter. The Card itself has no padding, so raw children (tables, lists)\nsit flush; for a self-padded tile use `padding` (`sm` 12px, `md` 16px, `lg` 24px)\ninstead of a `p-*` class. The parts own the rhythm — a 24px outer edge (16px on a phone),\n16px between header and body: CardHeader, CardContent and CardFooter\nread that edge from `--card-inset`. Don't add `py-*`/`gap-*` on the Card\nwhen using the parts (it double-pads); a Card with no CardHeader should give\nits first CardContent `pt-(--card-inset)`.\nDon't nest cards, and don't use one just to add a border around a list\n(use a plain bordered container).",
       "whenToUse": [
         "Dashboard widgets, settings sections and summary panels.",
         "Kanban and grid items — `variant=\"interactive\"` when the card opens something."
@@ -4460,8 +4475,8 @@
         },
         {
           "name": "Content only",
-          "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
-          "code": "<Card>\n  <CardContent className=\"pt-6\">…</CardContent>\n</Card>"
+          "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-(--card-inset)` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
+          "code": "<Card>\n  <CardContent className=\"pt-(--card-inset)\">…</CardContent>\n</Card>"
         },
         {
           "name": "Project summary",
@@ -4494,7 +4509,7 @@
           "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
           "required": false,
           "default": "\"none\"",
-          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class.",
+          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class.",
           "source": "kit"
         },
         {
@@ -4526,7 +4541,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Top-right slot in a CardHeader for a button or menu.",
-      "docs": "Top-right slot in a CardHeader for a button or menu.",
+      "docs": "Top-right slot in a CardHeader for a button or menu. Two or more buttons move below the text in a narrow card and share its width.",
       "whenToUse": [
         "Use CardAction when composing Card.",
         "Dashboard widgets, settings sections and summary panels.",
@@ -4588,7 +4603,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Main body of a Card.",
-      "docs": "Main body of a Card. Owns horizontal + bottom padding only (`px-6 pb-6`) so\nit sits flush under CardHeader. Prefer CardHeader + CardTitle for titled\ncards; if this is the first child (no CardHeader), pass `className=\"pt-6\"`.",
+      "docs": "Main body of a Card. Owns horizontal + bottom padding only so\nit sits flush under CardHeader. Prefer CardHeader + CardTitle for titled\ncards; if this is the first child (no CardHeader), pass `className=\"pt-(--card-inset)\"`.",
       "whenToUse": [
         "Use CardContent when composing Card.",
         "Dashboard widgets, settings sections and summary panels.",
@@ -4712,7 +4727,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Bottom row of a Card: actions, right-aligned, primary action last (rightmost).",
-      "docs": "Bottom row of a Card: actions, right-aligned, primary action last (rightmost).\nOwns its bottom edge (`pb-6`); with a top border (`border-t`) it also gets\n`pt-6` so the actions are centred between the rule and the card edge.",
+      "docs": "Bottom row of a Card: actions, right-aligned, primary action last (rightmost).\nOwns its bottom edge; with a top border (`border-t`) it also gets\nthe same space above so the actions are centred between the rule and the card edge.",
       "whenToUse": [
         "Use CardFooter when composing Card.",
         "Dashboard widgets, settings sections and summary panels.",
@@ -4843,7 +4858,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Card heading text (semibold).",
-      "docs": "Card heading text (semibold). Pass an `<h2>`/`<h3>` via children when the page outline needs one.",
+      "docs": "Card heading text (semibold). A Badge beside the text, such as a count, stands next to it. Pass an `<h2>`/`<h3>` via children when the page outline needs one.",
       "whenToUse": [
         "Use CardTitle when composing Card.",
         "Dashboard widgets, settings sections and summary panels.",
@@ -6846,7 +6861,9 @@
         "Enter / Space — toggle details, done groups and actions; Enter — follow links."
       ],
       "tokens": [
-        "background-canvas",
+        "background-raised",
+        "border",
+        "shadow-card",
         "info-subtle",
         "success-subtle",
         "warning-subtle",
@@ -6958,7 +6975,9 @@
         "Enter / Space — toggle details, done groups and actions; Enter — follow links."
       ],
       "tokens": [
-        "background-canvas",
+        "background-raised",
+        "border",
+        "shadow-card",
         "info-subtle",
         "success-subtle",
         "warning-subtle",
@@ -8736,6 +8755,13 @@
           "type": "string",
           "required": false,
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
+          "source": "kit"
+        },
+        {
+          "name": "height",
+          "type": "\"fixed\" | \"content\"",
+          "required": false,
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
           "source": "kit"
         },
         {
@@ -11402,6 +11428,16 @@
           "code": "const helper = createDataTableColumnHelper<Person>();\nconst columns = helper.columns([\n  helper.accessor(\"name\", { header: \"Name\", enableSorting: true }),\n  helper.accessor(\"role\", { header: \"Role\" }),\n]);\n<DataTable aria-label=\"Team\" data={people} columns={columns} pageSize={20} />"
         },
         {
+          "name": "As a list on a phone",
+          "description": "Narrower than 32rem, a table of three or more columns becomes a list: the first column is the title and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
+          "code": "<DataTable aria-label=\"Invoices\" data={invoices} columns={columns} columnAlign={{ amount: \"end\" }}\n  narrowColumns={{ amount: \"end\", status: \"end\", due: \"labelled\" }} />"
+        },
+        {
+          "name": "In a card",
+          "description": "A Card gives the table its frame and its title. The header, the rows and the pages below reach the edges of the card, in line with the title. Rows are 48px high; `density=\"compact\"` makes them 36px for long reports.",
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle><h2>Invoices</h2></CardTitle>\n    <CardAction><Button size=\"sm\" variant=\"outline\">Export</Button></CardAction>\n  </CardHeader>\n  <DataTable aria-label=\"Invoices\" data={invoices} columns={columns} columnAlign={{ amount: \"end\" }} pageSize={25} density=\"compact\" />\n</Card>"
+        },
+        {
           "name": "Selectable",
           "description": "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data. Each row checkbox is named \"Select {row}\"; getRowLabel supplies a readable name (here the email) so a screen reader never announces a technical row id such as a UUID. Without it the row id is used.",
           "code": "<DataTable selectable getRowLabel={(person) => person.email} rowSelection={selection} onRowSelectionChange={setSelection} … />"
@@ -11475,8 +11511,8 @@
           "name": "density",
           "type": "\"compact\" | \"comfortable\"",
           "required": false,
-          "default": "\"compact\"",
-          "description": "Add room for multi-line data and embedded meters.",
+          "default": "\"comfortable\"",
+          "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
           "source": "kit"
         },
         {
@@ -11582,6 +11618,21 @@
           "type": "DataTableMaxHeight",
           "required": false,
           "description": "Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.\nTurns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.\nAccepts rem, vh, dvh, a CSS variable or calc(), for example \"32rem\" or \"calc(100dvh - 12rem)\".",
+          "source": "kit"
+        },
+        {
+          "name": "narrowColumns",
+          "type": "Readonly<Partial<Record<string, DataTableNarrowPlace>>>",
+          "required": false,
+          "description": "Where a value goes in a stacked row, per column id. By default text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column without a name (row actions) stands beside the title.\nUse `end` for the one value people look for, such as an amount.",
+          "source": "kit"
+        },
+        {
+          "name": "narrowLayout",
+          "type": "\"stack\" | \"scroll\"",
+          "required": false,
+          "default": "\"stack\", or \"scroll\" with `stickyFirstColumn`",
+          "description": "What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the\nrows into a list without a frame: the first column is the title, the other values follow in one line, and a menu\nabove sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for\ntables that are read across columns.",
           "source": "kit"
         },
         {
@@ -11725,7 +11776,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface.",
+          "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
           "source": "kit"
         },
         {
@@ -12618,8 +12669,8 @@
       "component": "DialogClose",
       "category": "overlays",
       "status": "stable",
-      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover.",
-      "docs": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover. Its `onPress` still runs first.",
+      "description": "A Kit `Button` (outline by default) that closes the surrounding Dialog,\nSheet or Popover.",
+      "docs": "A Kit `Button` (outline by default) that closes the surrounding Dialog,\nSheet or Popover. Its `onPress` still runs first.",
       "whenToUse": [
         "Use DialogClose when composing Dialog.",
         "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
@@ -12675,6 +12726,13 @@
           "type": "string",
           "required": false,
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
+          "source": "kit"
+        },
+        {
+          "name": "height",
+          "type": "\"fixed\" | \"content\"",
+          "required": false,
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
           "source": "kit"
         },
         {
@@ -12744,7 +12802,7 @@
           "name": "variant",
           "type": "\"primary\" | \"secondary\" | \"outline\" | \"primary-outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"link\"",
           "required": false,
-          "default": "\"secondary\"",
+          "default": "\"outline\"",
           "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
           "source": "kit"
         },
@@ -12835,8 +12893,8 @@
       "component": "DialogFooter",
       "category": "overlays",
       "status": "stable",
-      "description": "Actions right-aligned; primary action last (rightmost).",
-      "docs": "Actions right-aligned; primary action last (rightmost).",
+      "description": "Actions at the end, primary action last.",
+      "docs": "Actions at the end, primary action last. They take a second line only when they do not fit.",
       "whenToUse": [
         "Use DialogFooter when composing Dialog.",
         "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
@@ -12967,8 +13025,8 @@
       "component": "DialogTitle",
       "category": "overlays",
       "status": "stable",
-      "description": "The dialog's accessible name (16px semibold).",
-      "docs": "The dialog's accessible name (16px semibold). Required unless `aria-label` is set.",
+      "description": "The dialog's accessible name (16px semibold), at the start of the header.",
+      "docs": "The dialog's accessible name (16px semibold), at the start of the header. An Icon or IconTile before the text gets its own space. Required unless `aria-label` is set.",
       "whenToUse": [
         "Use DialogTitle when composing Dialog.",
         "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
@@ -16796,6 +16854,13 @@
           "source": "kit"
         },
         {
+          "name": "height",
+          "type": "\"fixed\" | \"content\"",
+          "required": false,
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
+          "source": "kit"
+        },
+        {
           "name": "holdDurationMs",
           "type": "number",
           "required": false,
@@ -17100,7 +17165,7 @@
         },
         {
           "name": "Ring",
-          "description": "Layered border and soft outer halo for hero headers and empty states.",
+          "description": "A soft halo and a thin line for hero headers and empty states. The halo stays inside the tile, so it lines up with other tiles.",
           "code": "<IconTile name=\"sparkles\" variant=\"ring\" tone=\"primary\" size=\"lg\" />"
         },
         {
@@ -17251,7 +17316,7 @@
           "type": "IconTileShape",
           "required": false,
           "default": "\"square\"",
-          "description": "square (control/card radius) or circle.",
+          "description": "square (control radius) or circle.",
           "source": "kit"
         },
         {
@@ -17275,7 +17340,7 @@
           "type": "IconTileVariant",
           "required": false,
           "default": "\"soft\"",
-          "description": "soft tint (default), outline, solid with on-colour glyph, ring with a layered semantic halo, or an 8px dot without a glyph.",
+          "description": "soft tint (default), outline (a raised tile with a line and a small shadow; the glyph carries the tone), solid with on-colour glyph, ring with a soft halo inside the tile's own size, or an 8px dot without a glyph.",
           "source": "kit"
         },
         {
@@ -18194,7 +18259,7 @@
           "name": "padding",
           "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
           "required": false,
-          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class.",
+          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class.",
           "source": "kit"
         },
         {
@@ -18433,6 +18498,13 @@
           "type": "string",
           "required": false,
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
+          "source": "kit"
+        },
+        {
+          "name": "height",
+          "type": "\"fixed\" | \"content\"",
+          "required": false,
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
           "source": "kit"
         },
         {
@@ -19942,7 +20014,9 @@
         "Button",
         "MessagePreview"
       ],
-      "subcomponents": [],
+      "subcomponents": [
+        "ListRows"
+      ],
       "controls": {},
       "hasPlayground": true,
       "hasPreview": true,
@@ -19952,6 +20026,11 @@
           "name": "Message and document",
           "description": "Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list.",
           "code": "<ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} onPress={open} />"
+        },
+        {
+          "name": "List in a card",
+          "description": "ListRows owns the space around and between the rows, so a selected row never touches the line of the card.",
+          "code": "<Card>\n  <ListRows role=\"group\" aria-label=\"Messages\">\n    <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} selected />\n    <ListRowButton title=\"Welcome reply\" description=\"A team template\" />\n  </ListRows>\n</Card>"
         }
       ],
       "props": [
@@ -20192,7 +20271,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
+          "description": "Set when the group's `ListView` is `divided`: the heading takes the same inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
           "source": "kit"
         },
         {
@@ -20210,6 +20289,71 @@
         }
       ],
       "composedWith": "ListView"
+    },
+    {
+      "slug": "list-rows",
+      "component": "ListRows",
+      "category": "navigation",
+      "status": "beta",
+      "description": "The column around `ListRowButton`s and `RecordRow`s in a `Card`, a pane or a drawer.",
+      "docs": "The column around `ListRowButton`s and `RecordRow`s in a `Card`, a pane or a drawer. It owns the space beside and between the\nrows, so the fill of a selected row never touches the line around the list, and the text starts on the edge of the\n`CardHeader`. Give it `role=\"group\"` and a label when no heading names the list. For `ListRow`s, use `ListView` with `inset`.",
+      "whenToUse": [
+        "Use ListRows when composing ListRowButton.",
+        "Open a message, document, template or setting from a list"
+      ],
+      "whenNotToUse": [
+        "Use ListRowButton for the complete pattern rather than ListRows alone.",
+        "Tabular editing: use DataTable"
+      ],
+      "keyboard": [
+        "Tab focuses the opener",
+        "Enter or Space opens the item"
+      ],
+      "tokens": [
+        "background-selected",
+        "foreground-secondary"
+      ],
+      "related": [
+        "Button",
+        "MessagePreview"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": false,
+      "source": "src/components/list-view/list-row-button.examples.tsx",
+      "examples": [
+        {
+          "name": "List in a card",
+          "description": "Shows ListRows in the ListRowButton pattern. Use it when composing that part of ListRowButton.",
+          "code": "<Card>\n  <ListRows role=\"group\" aria-label=\"Messages\">\n    <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} selected />\n    <ListRowButton title=\"Welcome reply\" description=\"A team template\" />\n  </ListRows>\n</Card>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The `ListRowButton`s or `RecordRow`s, in the order they are shown.",
+          "source": "kit"
+        },
+        {
+          "name": "inset",
+          "type": "ListInset",
+          "required": false,
+          "default": "\"inside\"",
+          "description": "Where the space around the rows goes. `inside` (default): for a `Card` without padding, a pane or a drawer. `outside`: in a\npadded `Card` or `CardContent`; the text of the rows stays on the edge of the title and the fill reaches 12px past it.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ],
+      "composedWith": "ListRowButton"
     },
     {
       "slug": "list-view",
@@ -20270,6 +20414,11 @@
           "code": "<Card>\n  <CardHeader><CardTitle size=\"large\"><h2>Shipments</h2></CardTitle></CardHeader>\n  <ListRowGroup divided label=\"Needs attention\" count={1} />\n  <ListView aria-label=\"Needs attention\" divided>…</ListView>\n</Card>"
         },
         {
+          "name": "Rounded rows in a card",
+          "description": "`inset=\"inside\"` keeps the fill of a selected row off the line around the card and lines its text up with the card header.",
+          "code": "<Card>\n  <CardHeader><CardTitle size=\"large\"><h2>Requests</h2></CardTitle></CardHeader>\n  <ListView aria-label=\"Requests\" inset=\"inside\">…</ListView>\n</Card>"
+        },
+        {
           "name": "Icon beside first line",
           "description": "A two-line row keeps its leading icon beside the title.",
           "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
@@ -20328,7 +20477,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+          "description": "Rows run edge to edge with a hairline between them (on the edge of the `CardHeader`, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+          "source": "kit"
+        },
+        {
+          "name": "inset",
+          "type": "ListInset",
+          "required": false,
+          "description": "Lines the text of the rows up with the title above the list, while the fill of a hovered or selected row is wider.\n`inside`: the list fills a `Card` without padding, a pane or a drawer, and its rows stay off the line around it.\n`outside`: the list stands in a padded `Card` or `CardContent`, and the fill reaches 12px past its edge.\nIgnored when `divided`.",
           "source": "kit"
         },
         {
@@ -23869,7 +24025,7 @@
           "type": "\"quiet\" | \"strong\"",
           "required": false,
           "default": "\"quiet\"",
-          "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says).",
+          "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a Card with the icon tile of the tone, like Callout, and a real action button (always separate, whatever `actionLayout` says).",
           "source": "kit"
         },
         {
@@ -25185,7 +25341,7 @@
       "category": "layout",
       "status": "stable",
       "description": "The scrolling, padded area under the `PageBar` that holds every route's\n`<Page>` — one inset (16px, 24px from md) for the whole app.",
-      "docs": "The scrolling, padded area under the `PageBar` that holds every route's\n`<Page>` — one inset (16px, 24px from md) for the whole app. Pages never add\ntheir own outer padding or scroll container.",
+      "docs": "The scrolling, padded area under the `PageBar` that holds every route's\n`<Page>` — one inset (16px, 24px from md) for the whole app. Pages never add\ntheir own outer padding or scroll container. Inside another PageContent it adds\nneither: a shared layout and a route may both have one.",
       "whenToUse": [
         "Use PageContent when composing Page.",
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
@@ -26288,6 +26444,13 @@
           "type": "string",
           "required": false,
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
+          "source": "kit"
+        },
+        {
+          "name": "height",
+          "type": "\"fixed\" | \"content\"",
+          "required": false,
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
           "source": "kit"
         },
         {
@@ -28360,12 +28523,12 @@
       "category": "forms",
       "status": "stable",
       "description": "Compact searchable record value picker. Field layout aligns wrapping rail labels and content-sized value chips; people use grouped options with role chips.",
-      "docs": "Bordered, optically centred 28px property chip for a record's status, priority or assignee.\nOpens a selectable list, searchable past seven options. Use field layout in\na property rail; use Select for a conventional labelled form field.\nDisabled chips remain focusable so their reason can be read.\nicon names the property; options[].leading names the selected value and wins\nin a chip. Plain selected values have no leading. Empty chips use icon;\nallowNone uses a neutral minus. Field labels always retain the property icon.\nUse selectionMode=\"multiple\" for labels: value/onChange become string arrays,\nthe first selected value keeps its leading, and +N counts the remaining values.\nCompact work rows use presentation=\"icon\" size=\"xs\": 14px glyphs or 20px\npeople avatars, with no text or chevron. The full value is named by aria-label\nand tooltip; open options keep their usual labels and selection behavior.",
+      "docs": "Bordered, optically centred 28px property chip for a record's status, priority or assignee.\nOpens a selectable list, searchable past seven options. Use field layout in\na property rail; use Select for a conventional labelled form field.\nDisabled chips remain focusable so their reason can be read.\nicon names the property; options[].leading names the selected value and wins\nin a chip. Plain selected values have no leading. Empty chips use icon, or a\nneutral minus when allowNone has no icon. Give a status, a person and a priority\ntheir own leading (statusOption, an avatar, priorityOptions), never bare text. Field labels always retain the property icon.\nUse selectionMode=\"multiple\" for labels: value/onChange become string arrays,\nthe first selected value keeps its leading, and +N counts the remaining values.\nCompact work rows use presentation=\"icon\" size=\"xs\": 14px glyphs or 20px\npeople avatars, with no text or chevron. The full value is named by aria-label\nand tooltip; open options keep their usual labels and selection behavior.",
       "whenToUse": [
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
         "Status, priority, assignee, labels, clients and dates in record property bars or rails.",
         "icon identifies the property: shown on empty chips and field labels. options[].leading identifies the value: shown in the selected chip and list, taking precedence over icon.",
-        "Plain selected options have no visual. allowNone uses a neutral minus in the chip and list; noneLabel customizes None or Unassigned.",
+        "Plain selected options have no visual. An empty chip shows the property icon, or a neutral minus when it has none and allowNone is on; the None choice in the list always uses the minus. noneLabel customizes None or Unassigned.",
         "Use statusOption, priorityOptions and personOption presets, or provide leading directly. Color and status hues use CSS token variables; avatar src is optional with initials fallback and shape company for clients.",
         "Use selectionMode multiple with string[] value/onChange for labels. The popover stays open; the chip shows the first value and +N while announcing every selected label.",
         "Default value chips are 28px. Compact work rows use presentation icon and size xs for 24px controls with 14px glyphs or 20px avatars; values stay in the accessible name and tooltip. Empty icon controls use the property icon, while the None list choice stays neutral.",
@@ -30720,7 +30883,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "The current viewer's decision: one primary, one secondary and a concise reason.",
-      "docs": "The current viewer's decision: one primary, one secondary and a concise reason.",
+      "docs": "The current viewer's decision: one primary, one secondary and a concise reason. In the banner of a narrow RecordDrawer its buttons stay in reach at the bottom, while the message scrolls with the record.",
       "whenToUse": [
         "Use RecordDecisionBar when composing RecordDrawer.",
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
@@ -31110,8 +31273,8 @@
       "component": "RecordFooter",
       "category": "overlays",
       "status": "stable",
-      "description": "Record create/edit footer: leading danger action, then cancel and primary.",
-      "docs": "Record create/edit footer: leading danger action, then cancel and primary. Stacks on phones.",
+      "description": "Record create/edit footer: leading danger action, then cancel and primary at the end, side by side as in a\nDialogFooter.",
+      "docs": "Record create/edit footer: leading danger action, then cancel and primary at the end, side by side as in a\nDialogFooter. The buttons take a second line only when they do not fit. In a narrow record the hint has its own line.",
       "whenToUse": [
         "Use RecordFooter when composing RecordDrawer.",
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
@@ -32514,6 +32677,13 @@
           "type": "string",
           "required": false,
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
+          "source": "kit"
+        },
+        {
+          "name": "height",
+          "type": "\"fixed\" | \"content\"",
+          "required": false,
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
           "source": "kit"
         },
         {
@@ -34288,6 +34458,13 @@
           "type": "string",
           "required": false,
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
+          "source": "kit"
+        },
+        {
+          "name": "height",
+          "type": "\"fixed\" | \"content\"",
+          "required": false,
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
           "source": "kit"
         },
         {
@@ -38020,8 +38197,8 @@
       "component": "Table",
       "category": "data-display",
       "status": "stable",
-      "description": "A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid.",
-      "docs": "Plain semantic table using the same header and row surfaces as DataTable.",
+      "description": "A plain semantic table with the same light header band and rows as DataTable and DataGrid.",
+      "docs": "Plain semantic table using the same header and row surfaces as DataTable. It fills its container; directly on an unpadded `Card` its outer columns line up with the `CardHeader`.",
       "whenToUse": [
         "Displaying a small static table without sorting or selection."
       ],
@@ -38032,8 +38209,9 @@
         "The table uses normal reading order; Tab reaches any links or controls inside its cells."
       ],
       "tokens": [
-        "background",
-        "background-sunken",
+        "background-raised",
+        "background-input-subtle",
+        "border-subtle",
         "background-hover",
         "background-selected"
       ],
@@ -38047,13 +38225,19 @@
         "TableFooter",
         "TableRow",
         "TableHead",
-        "TableCell"
+        "TableCell",
+        "TableTitle"
       ],
       "controls": {},
       "hasPlayground": false,
       "hasPreview": true,
       "source": "src/components/table/table.examples.tsx",
       "examples": [
+        {
+          "name": "In a card, with two lines per row",
+          "description": "Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar.",
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
+        },
         {
           "name": "Numeric columns",
           "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
@@ -38099,8 +38283,9 @@
         "The table uses normal reading order; Tab reaches any links or controls inside its cells."
       ],
       "tokens": [
-        "background",
-        "background-sunken",
+        "background-raised",
+        "background-input-subtle",
+        "border-subtle",
         "background-hover",
         "background-selected"
       ],
@@ -38115,9 +38300,9 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
-          "name": "Simple table",
+          "name": "In a card, with two lines per row",
           "description": "Shows TableBody in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -38155,8 +38340,9 @@
         "The table uses normal reading order; Tab reaches any links or controls inside its cells."
       ],
       "tokens": [
-        "background",
-        "background-sunken",
+        "background-raised",
+        "background-input-subtle",
+        "border-subtle",
         "background-hover",
         "background-selected"
       ],
@@ -38171,9 +38357,9 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
-          "name": "Numeric columns",
+          "name": "In a card, with two lines per row",
           "description": "Shows TableCell in the Table pattern. Use it when composing that part of Table.",
-          "code": "<TableHead align=\"end\">Total</TableHead>\n<TableCell align=\"end\">12,50</TableCell>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -38219,8 +38405,9 @@
         "The table uses normal reading order; Tab reaches any links or controls inside its cells."
       ],
       "tokens": [
-        "background",
-        "background-sunken",
+        "background-raised",
+        "background-input-subtle",
+        "border-subtle",
         "background-hover",
         "background-selected"
       ],
@@ -38275,8 +38462,9 @@
         "The table uses normal reading order; Tab reaches any links or controls inside its cells."
       ],
       "tokens": [
-        "background",
-        "background-sunken",
+        "background-raised",
+        "background-input-subtle",
+        "border-subtle",
         "background-hover",
         "background-selected"
       ],
@@ -38291,9 +38479,9 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
-          "name": "Numeric columns",
+          "name": "In a card, with two lines per row",
           "description": "Shows TableHead in the Table pattern. Use it when composing that part of Table.",
-          "code": "<TableHead align=\"end\">Total</TableHead>\n<TableCell align=\"end\">12,50</TableCell>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -38339,8 +38527,9 @@
         "The table uses normal reading order; Tab reaches any links or controls inside its cells."
       ],
       "tokens": [
-        "background",
-        "background-sunken",
+        "background-raised",
+        "background-input-subtle",
+        "border-subtle",
         "background-hover",
         "background-selected"
       ],
@@ -38355,9 +38544,9 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
-          "name": "Simple table",
+          "name": "In a card, with two lines per row",
           "description": "Shows TableHeader in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -38395,8 +38584,9 @@
         "The table uses normal reading order; Tab reaches any links or controls inside its cells."
       ],
       "tokens": [
-        "background",
-        "background-sunken",
+        "background-raised",
+        "background-input-subtle",
+        "border-subtle",
         "background-hover",
         "background-selected"
       ],
@@ -38411,12 +38601,84 @@
       "source": "src/components/table/table.examples.tsx",
       "examples": [
         {
-          "name": "Simple table",
+          "name": "In a card, with two lines per row",
           "description": "Shows TableRow in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ],
+      "composedWith": "Table"
+    },
+    {
+      "slug": "table-title",
+      "component": "TableTitle",
+      "category": "data-display",
+      "status": "stable",
+      "description": "First cell of a row that carries two lines: the title, a Link or text, over a quieter detail.",
+      "docs": "First cell of a row that carries two lines: the title, a Link or text, over a quieter detail. Works in Table and in a DataTable column.",
+      "whenToUse": [
+        "Use TableTitle when composing Table.",
+        "Displaying a small static table without sorting or selection."
+      ],
+      "whenNotToUse": [
+        "Use Table for the complete pattern rather than TableTitle alone.",
+        "Sorting, selection, pagination or editable cells: use DataTable or DataGrid."
+      ],
+      "keyboard": [
+        "The table uses normal reading order; Tab reaches any links or controls inside its cells."
+      ],
+      "tokens": [
+        "background-raised",
+        "background-input-subtle",
+        "border-subtle",
+        "background-hover",
+        "background-selected"
+      ],
+      "related": [
+        "DataTable",
+        "DataGrid"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": false,
+      "source": "src/components/table/table.examples.tsx",
+      "examples": [
+        {
+          "name": "In a card, with two lines per row",
+          "description": "Shows TableTitle in the Table pattern. Use it when composing that part of Table.",
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
+        }
+      ],
+      "props": [
+        {
+          "name": "detail",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Second line under the title: the kind, the client, an email address.",
+          "source": "kit"
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "An Avatar or IconTile before the two lines.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -38540,7 +38802,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "Content for the `Tab` with the same `id`.",
-      "docs": "Content for the `Tab` with the same `id`. Only the selected panel renders.",
+      "docs": "Content for the `Tab` with the same `id`. Only the selected panel renders. Its blocks are spaced like those of a `Page` (16px); pass a `gap-*` class for another rhythm.",
       "whenToUse": [
         "Use TabPanel when composing Tabs.",
         "Up to ~7 primary sections; the rest go in More.",
@@ -40976,7 +41238,7 @@
           "name": "padding",
           "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
           "required": false,
-          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class.",
+          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class.",
           "source": "kit"
         },
         {

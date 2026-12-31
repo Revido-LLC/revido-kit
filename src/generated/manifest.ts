@@ -3,7 +3,7 @@ import type { KitManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const manifest: KitManifest = {
-  "kitVersion": "0.38.0",
+  "kitVersion": "0.39.1",
   "schemaVersion": 1,
   "components": [
     {
@@ -2254,7 +2254,7 @@ export const manifest: KitManifest = {
               "type": "object",
               "properties": {
                 "id": {"type":"string","description":"Stable key; defaults to `href`, then the position."},
-                "label": {"x-kit":"node"},
+                "label": {"x-kit":"node","description":"Name of the level. Text that does not fit ends in an ellipsis; an element cuts its own text."},
                 "textValue": {"type":"string","description":"Plain-text label for the overflow menu and type-ahead when `label` isn't a string."},
                 "href": {"type":"string","description":"Omit on the current page (the last item)."}
               },
@@ -2486,6 +2486,11 @@ export const manifest: KitManifest = {
             "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round.",
             "default": "button"
           },
+          "height": {
+            "anyOf": [{"type":"string","enum":["fixed","content"]},{"type":"null"}],
+            "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
+            "default": "fixed"
+          },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.","default":false},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
           "reloadDocument": {
@@ -2631,6 +2636,7 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": [
+        "Element span is outside the Kit catalog.",
         "Element Plus is outside the Kit catalog.",
         "Element ListFilter is outside the Kit catalog.",
         "Element Trash2 is outside the Kit catalog.",
@@ -2870,7 +2876,10 @@ export const manifest: KitManifest = {
           },
           "title": {"x-kit":"node","description":"Heading of the callout."},
           "description": {"x-kit":"node","description":"Text below the title."},
-          "actions": {"x-kit":"node","description":"Kit Buttons, ordered secondary first and primary last."},
+          "actions": {
+            "x-kit": "node",
+            "description": "Kit Buttons, ordered secondary first and primary last. They sit at the end of the row, and below the text in a narrow callout."
+          },
           "dismissLabel": {"type":"string","description":"Accessible name of the dismiss button. Pass a translation for non-English UIs.","default":"Dismiss message"},
           "collapsible": {"type":"boolean","description":"Collapse long supporting content into a single header."},
           "expandLabel": {
@@ -2898,7 +2907,7 @@ export const manifest: KitManifest = {
           "layout": {
             "type": "string",
             "enum": ["stack","banner"],
-            "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
+            "description": "`stack` (default): a message within a region; the title takes the free width.\n`banner`: a page-level notice: title and summary together at the start and less room above and below.\nIn both, text and actions line up with the title and the details/dismiss buttons stay at the end of its line.",
             "default": "stack"
           },
           "children": {"x-kit":"node"},
@@ -2920,7 +2929,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "callout/tones",
-          "description": "Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.",
+          "description": "The tone colours the icon tile; the message itself is the same raised Card in every tone, so it reads like the rest of the page.",
           "element": {"type":"Callout","props":{"tone":"warning","title":"Requirements missing","children":"Complete the handoff to continue."}}
         },
         {
@@ -2930,7 +2939,7 @@ export const manifest: KitManifest = {
         },
         {
           "id": "callout/title-only-even-padding",
-          "description": "A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.",
+          "description": "The same padding on all four sides. One line of text stands in the middle of the icon; a title with a description starts at its top.",
           "element": {"type":"Callout","props":{"tone":"info","title":"We plan this shipment with the carrier."}}
         }
       ],
@@ -2973,7 +2982,7 @@ export const manifest: KitManifest = {
           },
           "padding": {
             "anyOf": [{"type":"string","enum":["none","sm","md","lg"]},{"type":"null"}],
-            "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class.",
+            "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class.",
             "default": "none"
           },
           "colors": {
@@ -3045,8 +3054,8 @@ export const manifest: KitManifest = {
         },
         {
           "id": "card/content-only",
-          "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
-          "element": {"type":"Card","props":{},"children":[{"type":"CardContent","props":{"className":"pt-6","children":"…"}}]}
+          "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-(--card-inset)` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
+          "element": {"type":"Card","props":{},"children":[{"type":"CardContent","props":{"className":"pt-(--card-inset)","children":"…"}}]}
         },
         {
           "id": "card/project-summary",
@@ -3211,8 +3220,8 @@ export const manifest: KitManifest = {
         },
         {
           "id": "card-content/content-only",
-          "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
-          "element": {"type":"Card","props":{},"children":[{"type":"CardContent","props":{"className":"pt-6","children":"…"}}]}
+          "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-(--card-inset)` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
+          "element": {"type":"Card","props":{},"children":[{"type":"CardContent","props":{"className":"pt-(--card-inset)","children":"…"}}]}
         },
         {
           "id": "card-content/project-summary",
@@ -6335,6 +6344,10 @@ export const manifest: KitManifest = {
             "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
             "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
+          "height": {
+            "anyOf": [{"type":"string","enum":["fixed","content"]},{"type":"null"}],
+            "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
+          },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
           "reloadDocument": {
@@ -7964,11 +7977,27 @@ export const manifest: KitManifest = {
           "pageSizeOptions": {"type":"array","items":{"type":"number"},"description":"Optional page-size picker in the shared Pagination footer."},
           "hidePagination": {"type":"boolean","description":"Omit the built-in footer when the application owns a separate Pagination.","default":false},
           "itemLabel": {"type":"string","description":"Plural noun in the range summary.","default":"rows"},
-          "density": {"type":"string","enum":["compact","comfortable"],"description":"Add room for multi-line data and embedded meters.","default":"compact"},
+          "density": {
+            "type": "string",
+            "enum": ["compact","comfortable"],
+            "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
+            "default": "comfortable"
+          },
           "striped": {
             "type": "boolean",
-            "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface.",
+            "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
             "default": false
+          },
+          "narrowLayout": {
+            "type": "string",
+            "enum": ["stack","scroll"],
+            "description": "What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the\nrows into a list without a frame: the first column is the title, the other values follow in one line, and a menu\nabove sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for\ntables that are read across columns."
+          },
+          "narrowColumns": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {"type":"string","enum":["meta","labelled","end","hidden"]},
+            "description": "Where a value goes in a stacked row, per column id. By default text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column without a name (row actions) stands beside the title.\nUse `end` for the one value people look for, such as an amount."
           },
           "stickyFirstColumn": {"type":"boolean","description":"Pin the first data column and any selection column during horizontal scroll.","default":false},
           "stickyHeader": {
@@ -8184,8 +8213,9 @@ export const manifest: KitManifest = {
       "readiness": "agent-actionable",
       "readinessReasons": [
         "Example requires local variables, functions or state.",
-        "Prop getRowLabel is not a literal or binding.",
         "Prop data is not a literal or binding.",
+        "Element h2 is outside the Kit catalog.",
+        "Prop getRowLabel is not a literal or binding.",
         "Prop count is not a literal or binding.",
         "Prop columns is not a literal or binding."
       ],
@@ -8735,7 +8765,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover.",
+      "description": "A Kit `Button` (outline by default) that closes the surrounding Dialog,\nSheet or Popover.",
       "whenToUse": ["Use DialogClose in Dialog."],
       "whenNotToUse": ["Use Dialog for the full pattern."],
       "props": {
@@ -8744,7 +8774,7 @@ export const manifest: KitManifest = {
           "variant": {
             "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
             "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
-            "default": "secondary"
+            "default": "outline"
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
@@ -8753,6 +8783,10 @@ export const manifest: KitManifest = {
           "shape": {
             "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
             "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+          },
+          "height": {
+            "anyOf": [{"type":"string","enum":["fixed","content"]},{"type":"null"}],
+            "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -8909,7 +8943,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "Actions right-aligned; primary action last (rightmost).",
+      "description": "Actions at the end, primary action last.",
       "whenToUse": ["Use DialogFooter in Dialog."],
       "whenNotToUse": ["Use Dialog for the full pattern."],
       "props": {
@@ -9029,7 +9063,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "The dialog's accessible name (16px semibold).",
+      "description": "The dialog's accessible name (16px semibold), at the start of the header.",
       "whenToUse": ["Use DialogTitle in Dialog."],
       "whenNotToUse": ["Use Dialog for the full pattern."],
       "props": {
@@ -13679,6 +13713,10 @@ export const manifest: KitManifest = {
             "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
             "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
+          "height": {
+            "anyOf": [{"type":"string","enum":["fixed","content"]},{"type":"null"}],
+            "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
+          },
           "reloadDocument": {
             "type": "boolean",
             "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
@@ -13737,6 +13775,7 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": [
         "Parent example does not contain HoldToConfirmButton.",
+        "Element span is outside the Kit catalog.",
         "Element Plus is outside the Kit catalog.",
         "Element ListFilter is outside the Kit catalog.",
         "Element Trash2 is outside the Kit catalog.",
@@ -13952,11 +13991,11 @@ export const manifest: KitManifest = {
           },
           "size": {"type":"string","enum":["sm","md","lg"],"description":"Container: sm 24px, md 32px (default), lg 40px.","default":"md"},
           "iconSize": {"type":"string","enum":["lg","md","sm","xl","xs"],"description":"Optional glyph size; otherwise sm/md/lg tiles use xs/md/lg icons."},
-          "shape": {"type":"string","enum":["square","circle"],"description":"square (control/card radius) or circle.","default":"square"},
+          "shape": {"type":"string","enum":["square","circle"],"description":"square (control radius) or circle.","default":"square"},
           "variant": {
             "type": "string",
             "enum": ["soft","outline","solid","ring","dot"],
-            "description": "soft tint (default), outline, solid with on-colour glyph, ring with a layered semantic halo, or an 8px dot without a glyph.",
+            "description": "soft tint (default), outline (a raised tile with a line and a small shadow; the glyph carries the tone), solid with on-colour glyph, ring with a soft halo inside the tile's own size, or an 8px dot without a glyph.",
             "default": "soft"
           },
           "tone": {
@@ -13996,7 +14035,7 @@ export const manifest: KitManifest = {
         },
         {
           "id": "icon-tile/ring",
-          "description": "Layered border and soft outer halo for hero headers and empty states.",
+          "description": "A soft halo and a thin line for hero headers and empty states. The halo stays inside the tile, so it lines up with other tiles.",
           "element": {"type":"IconTile","props":{"name":"sparkles","variant":"ring","tone":"primary","size":"lg"}}
         }
       ],
@@ -14473,7 +14512,7 @@ export const manifest: KitManifest = {
           },
           "padding": {
             "anyOf": [{"type":"string","enum":["none","sm","md","lg"]},{"type":"null"}],
-            "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class."
+            "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class."
           },
           "colors": {
             "type": "object",
@@ -14673,6 +14712,10 @@ export const manifest: KitManifest = {
           "shape": {
             "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
             "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+          },
+          "height": {
+            "anyOf": [{"type":"string","enum":["fixed","content"]},{"type":"null"}],
+            "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -15751,7 +15794,7 @@ export const manifest: KitManifest = {
           "count": {"anyOf":[{"type":"number"},{"type":"string"}],"description":"Optional count badge text."},
           "divided": {
             "type": "boolean",
-            "description": "Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
+            "description": "Set when the group's `ListView` is `divided`: the heading takes the same inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
             "default": false
           },
           "children": {"x-kit":"node"},
@@ -15785,6 +15828,56 @@ export const manifest: KitManifest = {
       ]
     },
     {
+      "name": "ListRows",
+      "slug": "list-rows",
+      "status": "beta",
+      "category": "navigation",
+      "import": "@revido/kit",
+      "description": "The column around `ListRowButton`s and `RecordRow`s in a `Card`, a pane or a drawer.",
+      "whenToUse": ["Use ListRows in ListRowButton."],
+      "whenNotToUse": ["Use ListRowButton for the full pattern."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {"x-kit":"node","description":"The `ListRowButton`s or `RecordRow`s, in the order they are shown."},
+          "inset": {
+            "type": "string",
+            "enum": ["inside","outside"],
+            "description": "Where the space around the rows goes. `inside` (default): for a `Card` without padding, a pane or a drawer. `outside`: in a\npadded `Card` or `CardContent`; the text of the rows stays on the edge of the title and the fill reaches 12px past it.",
+            "default": "inside"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["children"]
+      },
+      "aria": true,
+      "inherits": {
+        "from": "Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes",
+        "count": 277,
+        "note": "standard attributes are accepted but not listed"
+      },
+      "slots": ["children"],
+      "events": [],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "list-rows/message-and-document",
+          "description": "Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list.",
+          "element": {"type":"ListRows","props":{}},
+          "unsupported": "Prop description is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop description is not a literal or binding."],
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
+    },
+    {
       "name": "ListView",
       "slug": "list-view",
       "status": "stable",
@@ -15811,8 +15904,13 @@ export const manifest: KitManifest = {
           "density": {"type":"string","enum":["default","compact"],"description":"Dense 36px rows (default) matching DESIGN.md list density.","default":"default"},
           "divided": {
             "type": "boolean",
-            "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+            "description": "Rows run edge to edge with a hairline between them (on the edge of the `CardHeader`, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
             "default": false
+          },
+          "inset": {
+            "type": "string",
+            "enum": ["inside","outside"],
+            "description": "Lines the text of the rows up with the title above the list, while the fill of a hovered or selected row is wider.\n`inside`: the list fills a `Card` without padding, a pane or a drawer, and its rows stay off the line around it.\n`outside`: the list stands in a padded `Card` or `CardContent`, and the fill reaches 12px past its edge.\nIgnored when `divided`."
           },
           "isReorderDisabled": {
             "type": "boolean",
@@ -18029,7 +18127,7 @@ export const manifest: KitManifest = {
           "emphasis": {
             "type": "string",
             "enum": ["quiet","strong"],
-            "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says).",
+            "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a Card with the icon tile of the tone, like Callout, and a real action button (always separate, whatever `actionLayout` says).",
             "default": "quiet"
           },
           "children": {"x-kit":"node"},
@@ -18793,7 +18891,7 @@ export const manifest: KitManifest = {
               "type": "object",
               "properties": {
                 "id": {"type":"string","description":"Stable key; defaults to `href`, then the position."},
-                "label": {"x-kit":"node"},
+                "label": {"x-kit":"node","description":"Name of the level. Text that does not fit ends in an ellipsis; an element cuts its own text."},
                 "textValue": {"type":"string","description":"Plain-text label for the overflow menu and type-ahead when `label` isn't a string."},
                 "href": {"type":"string","description":"Omit on the current page (the last item)."}
               },
@@ -19605,7 +19703,7 @@ export const manifest: KitManifest = {
           "variant": {
             "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
             "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
-            "default": "secondary"
+            "default": "outline"
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
@@ -19614,6 +19712,10 @@ export const manifest: KitManifest = {
           "shape": {
             "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
             "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+          },
+          "height": {
+            "anyOf": [{"type":"string","enum":["fixed","content"]},{"type":"null"}],
+            "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -20721,7 +20823,7 @@ export const manifest: KitManifest = {
         "Colour properties show swatches (`kind: \"color\"`), never a generic icon.",
         "Status, priority, assignee, labels, clients and dates in record property bars or rails.",
         "icon identifies the property: shown on empty chips and field labels. options[].leading identifies the value: shown in the selected chip and list, taking precedence over icon.",
-        "Plain selected options have no visual. allowNone uses a neutral minus in the chip and list; noneLabel customizes None or Unassigned.",
+        "Plain selected options have no visual. An empty chip shows the property icon, or a neutral minus when it has none and allowNone is on; the None choice in the list always uses the minus. noneLabel customizes None or Unassigned.",
         "Use statusOption, priorityOptions and personOption presets, or provide leading directly. Color and status hues use CSS token variables; avatar src is optional with initials fallback and shape company for clients.",
         "Use selectionMode multiple with string[] value/onChange for labels. The popover stays open; the chip shows the first value and +N while announcing every selected label.",
         "Default value chips are 28px. Compact work rows use presentation icon and size xs for 24px controls with 14px glyphs or 20px avatars; values stay in the accessible name and tooltip. Empty icon controls use the property icon, while the None list choice stays neutral.",
@@ -22608,7 +22710,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "Record create/edit footer: leading danger action, then cancel and primary.",
+      "description": "Record create/edit footer: leading danger action, then cancel and primary at the end, side by side as in a\nDialogFooter.",
       "whenToUse": ["Use RecordFooter in RecordDrawer."],
       "whenNotToUse": ["Use RecordDrawer for the full pattern."],
       "props": {
@@ -24685,6 +24787,10 @@ export const manifest: KitManifest = {
             "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
             "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
           },
+          "height": {
+            "anyOf": [{"type":"string","enum":["fixed","content"]},{"type":"null"}],
+            "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
+          },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
           "reloadDocument": {
@@ -25969,7 +26075,7 @@ export const manifest: KitManifest = {
           "variant": {
             "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
             "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
-            "default": "secondary"
+            "default": "outline"
           },
           "size": {
             "anyOf": [{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}],
@@ -25978,6 +26084,10 @@ export const manifest: KitManifest = {
           "shape": {
             "anyOf": [{"type":"string","enum":["button","pill","control"]},{"type":"null"}],
             "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+          },
+          "height": {
+            "anyOf": [{"type":"string","enum":["fixed","content"]},{"type":"null"}],
+            "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
           },
           "asChild": {"type":"boolean","description":"Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."},
           "href": {"type":"string","description":"Navigate on press through the Kit router (client-side in Next via NextKitProvider)."},
@@ -28833,7 +28943,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid.",
+      "description": "A plain semantic table with the same light header band and rows as DataTable and DataGrid.",
       "whenToUse": ["Displaying a small static table without sorting or selection."],
       "whenNotToUse": ["Sorting, selection, pagination or editable cells: use DataTable or DataGrid."],
       "props": {
@@ -28909,7 +29019,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain Table."],
+      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain Table."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -28998,7 +29108,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain TableBody."],
+      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain TableBody."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -29094,7 +29204,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain TableCell."],
+      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain TableCell."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -29130,14 +29240,14 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "table-footer/numeric-columns#total",
-          "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
-          "element": {"type":"TableHead","props":{"align":"end","children":"Total"}},
-          "unsupported": "Parent example does not contain TableFooter."
+          "id": "table-footer/in-a-card-with-two-lines-per-row",
+          "description": "Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar.",
+          "element": {"type":"TableFooter","props":{}},
+          "unsupported": "Mixed text and element children need explicit slots."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain TableFooter."],
+      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain TableFooter."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -29233,7 +29343,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain TableHead."],
+      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain TableHead."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -29322,7 +29432,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain TableHeader."],
+      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain TableHeader."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -29411,7 +29521,52 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain TableRow."],
+      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain TableRow."],
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
+    },
+    {
+      "name": "TableTitle",
+      "slug": "table-title",
+      "status": "stable",
+      "category": "data-display",
+      "import": "@revido/kit",
+      "description": "First cell of a row that carries two lines: the title, a Link or text, over a quieter detail.",
+      "whenToUse": ["Use TableTitle in Table."],
+      "whenNotToUse": ["Use Table for the full pattern."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "detail": {"x-kit":"node","description":"Second line under the title: the kind, the client, an email address."},
+          "leading": {"x-kit":"node","description":"An Avatar or IconTile before the two lines."},
+          "children": {"x-kit":"node"},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "aria": true,
+      "inherits": {
+        "from": "Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes",
+        "count": 277,
+        "note": "standard attributes are accepted but not listed"
+      },
+      "slots": ["detail","leading","children"],
+      "events": [],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "table-title/in-a-card-with-two-lines-per-row",
+          "description": "Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar.",
+          "element": {"type":"TableTitle","props":{}},
+          "unsupported": "Mixed text and element children need explicit slots."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain TableTitle."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -31025,7 +31180,7 @@ export const manifest: KitManifest = {
           },
           "padding": {
             "anyOf": [{"type":"string","enum":["none","sm","md","lg"]},{"type":"null"}],
-            "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class."
+            "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class."
           },
           "colors": {
             "type": "object",

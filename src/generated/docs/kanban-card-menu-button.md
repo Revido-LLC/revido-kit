@@ -29,6 +29,7 @@ The "⋯" button (or another icon via `children`). Pass `onClick` (it never bubb
 |---|---|---|---|
 | `asChild` | `boolean` |  | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
+| `height` | `"fixed" \| "content"` |  | `content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at the start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
 | `label` | `string` |  | Accessible name of the menu button. |
 | `loading` | `boolean` |  | Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. |
@@ -61,7 +62,7 @@ Usage fragment · Supply the application values shown below.
 - `spacing`
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
 - `border-border-subtle`
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-card` — Cards and panels. (0.75rem)
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
@@ -100,6 +101,21 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+    },
+    "height": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "content"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
     },
     "asChild": {
       "type": "boolean",

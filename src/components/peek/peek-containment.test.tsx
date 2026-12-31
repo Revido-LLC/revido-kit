@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { inertCoveredControls, reachablePageControls, releaseInert } from "./peek-containment";
+import { inertCoveredControls, inertEverythingElse, reachablePageControls, releaseInert } from "./peek-containment";
 
 afterEach(() => {
   Reflect.deleteProperty(document, "elementFromPoint");
@@ -15,6 +15,39 @@ const panelGeometry = {
   offsetWidth: { value: 500 },
   offsetHeight: { value: 700 },
 };
+
+describe("full-width Peek containment", () => {
+  it.each(["beside the app", "inside the app"])("leaves a toast usable %s, and nothing else", (place) => {
+    const toast = <section data-react-aria-top-layer aria-label="Notifications"><button type="button">Undo</button></section>;
+    const app = render(<><header><button type="button">Menu</button></header><div><main><button type="button">Row</button></main>{place === "inside the app" ? toast : null}</div></>);
+    if (place === "beside the app") render(toast, { container: document.body.appendChild(document.createElement("div")) });
+    const panel = document.body.appendChild(document.createElement("aside"));
+    const pageRoots = new Set(Array.from(document.body.children).filter((child) => child !== panel));
+    const made = new Set<Element>();
+
+    inertEverythingElse(panel, made, pageRoots);
+
+    const isInert = (name: string) => screen.getByRole("button", { name, hidden: true }).closest("[inert]") !== null;
+    expect([isInert("Menu"), isInert("Row"), isInert("Undo")]).toEqual([true, true, false]);
+    releaseInert(made);
+    expect(document.querySelector("[inert]")).toBeNull();
+    app.unmount();
+    panel.remove();
+  });
+
+  it("frees a toast layer that arrives while the Peek is open, and covers what the page adds beside it", () => {
+    const { container, rerender } = render(<div><button type="button">Row</button></div>);
+    const panel = document.body.appendChild(document.createElement("aside"));
+    const pageRoots = new Set<Element>([container]);
+    const made = new Set<Element>();
+    inertEverythingElse(panel, made, pageRoots);
+    expect(container).toHaveAttribute("inert");
+    rerender(<div><button type="button">Row</button><button type="button">New row</button><section data-react-aria-top-layer><button type="button">Undo</button></section></div>);
+    inertEverythingElse(panel, made, pageRoots);
+    expect(["Row", "New row", "Undo"].map((name) => screen.getByRole("button", { name, hidden: true }).closest("[inert]") !== null)).toEqual([true, true, false]);
+    panel.remove();
+  });
+});
 
 describe("partial Peek containment", () => {
   it("keeps a vertically offscreen control out of the tab order if focusing it would scroll it beneath the Peek", () => {

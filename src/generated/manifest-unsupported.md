@@ -967,6 +967,10 @@ Runtime export gaps: none.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 - `ref` — DOM escape hatch or mounted reference; not settable.
 
+## ListRows
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+
 ## ListView
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
@@ -1671,6 +1675,10 @@ Runtime export gaps: none.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 
 ## TableRow
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+
+## TableTitle
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 

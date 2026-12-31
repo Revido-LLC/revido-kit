@@ -170,6 +170,24 @@ export const { meta, examples } = defineExamples(
 <Button variant="link">Learn more</Button>`,
     },
     {
+      name: "Text over more lines",
+      description: "`height=\"content\"` lets a button grow with its text, for a whole block that is one button. Without it a button is one line high, so a second line would be cut off.",
+      render: () => (
+        <Button variant="outline" height="content" className="w-full max-w-sm">
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="font-medium">Use this address</span>
+            <span className="text-xs text-foreground-secondary">Keizersgracht 12, 1015 CN Amsterdam</span>
+          </span>
+        </Button>
+      ),
+      code: `<Button variant="outline" height="content">
+  <span className="flex min-w-0 flex-col gap-0.5">
+    <span className="font-medium">Use this address</span>
+    <span className="text-xs text-foreground-secondary">Keizersgracht 12, 1015 CN Amsterdam</span>
+  </span>
+</Button>`,
+    },
+    {
       name: "Sizes",
       description: "Use MD by default and SM for toolbars and dense tables.",
       render: () => (

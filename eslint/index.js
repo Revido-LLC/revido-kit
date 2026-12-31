@@ -1,5 +1,6 @@
 import betterTailwind from "eslint-plugin-better-tailwindcss";
 import noKitRestyle from "./no-kit-restyle.js";
+import noCutOffButton from "./no-cut-off-button.js";
 import noMargin from "./no-margin.js";
 import { DEFAULT_DOCS, restrictions, withoutScales, SYNTAX_RULES } from "./restrictions.js";
 export { VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS, DEFAULT_DOCS, restrictions, withoutScales, designRestrictions, designRestrictionsWithoutScales, SYNTAX_RULES } from "./restrictions.js";
@@ -8,7 +9,7 @@ export { classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS, DEFAUL
 
 // One plugin object for every kitEslint() block: ESLint refuses two different
 // objects under the same plugin name when blocks overlap.
-const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-restyle-strict": noKitRestyle, "no-margin": noMargin } };
+const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-restyle-strict": noKitRestyle, "no-margin": noMargin, "no-cut-off-button": noCutOffButton } };
 
 /** @typedef {{ pattern: string, message: string, fix?: string }} DesignRestriction */
 /**
@@ -21,6 +22,7 @@ const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-resty
  * @property {string} [docsHint] Where fix instructions point for token docs.
  * @property {"warn" | "error" | "off"} [restyle] Severity of no-kit-restyle (default "warn"); "off" does not disable strictRestyle components.
  * @property {"warn" | "error" | "off"} [margins] Severity of no-margin (default "warn"): space comes from gaps and padding.
+ * @property {"warn" | "error" | "off"} [cutOffButtons] Severity of no-cut-off-button (default "warn"): a Button with several lines needs `height="content"`.
  * @property {string[]} [strictRestyle] Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
  * @property {string[]} [kitImportSources] Extra import sources whose components count as Kit components (for re-export shims). An entry ending in `*` is a prefix match, e.g. `"@/components/ui/*"`.
  */
@@ -42,6 +44,7 @@ export function kitEslint(options = {}) {
     docsHint = DEFAULT_DOCS,
     restyle = "warn",
     margins = "warn",
+    cutOffButtons = "warn",
     strictRestyle = [],
     kitImportSources = [],
   } = options;
@@ -59,6 +62,7 @@ export function kitEslint(options = {}) {
     rules: {
       "revido-kit/no-kit-restyle": restyle === "off" ? "off" : [restyle, { importSources, except: strictRestyle }],
       "revido-kit/no-margin": margins,
+      "revido-kit/no-cut-off-button": cutOffButtons === "off" ? "off" : [cutOffButtons, { importSources }],
       ...(strictRestyle.length
         ? { "revido-kit/no-kit-restyle-strict": ["error", { importSources, only: strictRestyle }] }
         : {}),

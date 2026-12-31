@@ -10,7 +10,8 @@
 
 The scrolling, padded area under the `PageBar` that holds every route's
 `<Page>` — one inset (16px, 24px from md) for the whole app. Pages never add
-their own outer padding or scroll container.
+their own outer padding or scroll container. Inside another PageContent it adds
+neither: a shared layout and a route may both have one.
 
 ## When to use
 

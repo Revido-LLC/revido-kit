@@ -469,7 +469,7 @@ const FOUNDATIONS = [
   ["Colors", "Semantic colour roles for surfaces, text, lines, accent, feedback and charts — light and dark."],
   ["Typography", "Inter type scale (11px floor, 13px body), weights and tabular numerals."],
   ["Spacing & sizes", "Control and row heights, layout sizes and the 4px spacing grid."],
-  ["Radius", "Pill buttons and badges, 6px controls, 8px cards, 10px dialogs; a theme can change each one."],
+  ["Radius", "8px buttons and controls, 12px cards, 16px dialogs, pill badges; a theme can change each one."],
   ["Elevation", "Card, popover and dialog shadows; dark mode separates by lightness + border."],
   ["Motion", "Durations, easings and spring presets; reduced motion respected."],
   ["Z-index", "Overlay tiers: drawer < dialog < lightbox < confirmation < popover < toast."],

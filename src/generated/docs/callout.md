@@ -32,7 +32,7 @@ when an explicit decision must interrupt the flow.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `actions` | `ReactNode` |  | Kit Buttons, ordered secondary first and primary last. |
+| `actions` | `ReactNode` |  | Kit Buttons, ordered secondary first and primary last. They sit at the end of the row, and below the text in a narrow callout. |
 | `collapseLabel` | `string` | `"Hide details"` | Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs. |
 | `collapsible` | `boolean` |  | Collapse long supporting content into a single header. |
 | `defaultExpanded` | `boolean` |  | Starts expanded, when uncontrolled. |
@@ -42,7 +42,7 @@ when an explicit decision must interrupt the flow.
 | `expandLabel` | `string` | `"Show details"` | Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs. |
 | `icon` | `LucideIcon` |  | Override the tone's glyph, or pass null for a quiet message. |
 | `isExpanded` | `boolean` |  | Expanded state, when the app controls it. |
-| `layout` | `CalloutLayout` | `"stack"` | `stack` (default): the title takes the free width and the details sit below the whole header. `banner`: one centred row for page-level notices: icon, title and summary together at the start, actions and the details/dismiss buttons grouped at the end, details aligned with the title. |
+| `layout` | `CalloutLayout` | `"stack"` | `stack` (default): a message within a region; the title takes the free width. `banner`: a page-level notice: title and summary together at the start and less room above and below. In both, text and actions line up with the title and the details/dismiss buttons stay at the end of its line. |
 | `onDismiss` | `(() => void)` |  | Shows a close button; called when it is pressed. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when it expands or collapses. |
 | `persistenceKey` | `string` |  | Viewer-scoped key supplied by the app; storage denial never blocks disclosure. |
@@ -56,7 +56,7 @@ when an explicit decision must interrupt the flow.
 
 ### Tones
 
-Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
+The tone colours the icon tile; the message itself is the same raised Card in every tone, so it reads like the rest of the page.
 
 Usage fragment · Supply the application values shown below.
 
@@ -86,7 +86,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Title only · even padding
 
-A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.
+The same padding on all four sides. One line of text stands in the middle of the icon; a title with a description starts at its top.
 
 Usage fragment · Supply the application values shown below.
 
@@ -96,27 +96,27 @@ Usage fragment · Supply the application values shown below.
 
 ### Long title in a narrow container
 
-Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.
+Titles wrap rather than truncate. Where the actions do not fit beside the message they take a line of their own, primary last.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Callout tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>} />
+<Callout tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="outline" size="sm">Not now</Button><Button size="sm">Review</Button></>} />
 ```
 
 ### Narrow container with every control
 
-Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.
+The details toggle and the close button stay at the end of the title line; the actions get a full line below the message.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Callout tone="warning" density="compact" collapsible onDismiss={dismiss} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue.</Callout>
+<Callout tone="warning" density="compact" collapsible onDismiss={dismiss} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="outline" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue.</Callout>
 ```
 
 ### Banner layout
 
-A one-line page notice: icon, title and summary badge together at the start, actions and the details toggle grouped at the end, all vertically centred. Expanded details align with the title. In a narrow container the controls wrap below.
+A one-line page notice: icon, title and summary badge together at the start, actions and the details toggle at the end of the same line. Expanded details align with the title. In a narrow container the actions wrap below.
 
 Usage fragment · Supply the application values shown below.
 
@@ -176,13 +176,15 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--info-subtle` — Soft info tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.15 245 / 10%) / dark oklch(0.65 0.15 245 / 18%))
-- `--success-subtle` — Soft success tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.15 150 / 10%) / dark oklch(0.65 0.15 150 / 18%))
-- `--warning-subtle` — Soft warning tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.13 70 / 10%) / dark oklch(0.65 0.1408 70 / 18%))
-- `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--shadow-card` — Card elevation, scaled by the theme's shadow.card. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark 0 0 #0000)
+- `--info-subtle` — Soft info tint for badges, callouts and the soft-tint chip. (oklch(0.7 0.15 245 / 12%) / dark oklch(0.65 0.15 245 / 18%))
+- `--success-subtle` — Soft success tint for badges, callouts and the soft-tint chip. (oklch(0.74 0.15 150 / 14%) / dark oklch(0.65 0.15 150 / 18%))
+- `--warning-subtle` — Soft warning tint for badges, callouts and the soft-tint chip. (oklch(0.82 0.15 80 / 16%) / dark oklch(0.65 0.1346 80 / 18%))
+- `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.68 0.15 27 / 12%) / dark oklch(0.65 0.15 27 / 18%))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-card` — Cards and panels. (0.75rem)
 
 ## Related
 
@@ -237,7 +239,7 @@ Usage fragment · Supply the application values shown below.
     },
     "actions": {
       "x-kit": "node",
-      "description": "Kit Buttons, ordered secondary first and primary last."
+      "description": "Kit Buttons, ordered secondary first and primary last. They sit at the end of the row, and below the text in a narrow callout."
     },
     "dismissLabel": {
       "type": "string",
@@ -295,7 +297,7 @@ Usage fragment · Supply the application values shown below.
         "stack",
         "banner"
       ],
-      "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
+      "description": "`stack` (default): a message within a region; the title takes the free width.\n`banner`: a page-level notice: title and summary together at the start and less room above and below.\nIn both, text and actions line up with the title and the details/dismiss buttons stay at the end of its line.",
       "default": "stack"
     },
     "children": {
@@ -337,9 +339,9 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `callout/tones` — Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
+- `callout/tones` — The tone colours the icon tile; the message itself is the same raised Card in every tone, so it reads like the rest of the page.
 - `callout/without-title-compact` — Shows without title · compact with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
-- `callout/title-only-even-padding` — A callout with no controls pads its text equally on all four sides; a description sits a small gap under the title. Controls (actions, toggle, dismiss, summary) bring back the control-height row so the text lines up with them.
+- `callout/title-only-even-padding` — The same padding on all four sides. One line of text stands in the middle of the icon; a title with a description starts at its top.
 
 ## Unsupported props
 

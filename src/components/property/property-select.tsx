@@ -32,7 +32,6 @@ interface PropertySelectBaseProps {
   options: Array<PropertyOption | OptionSection>;
   /** Offer a neutral None choice. Clearing returns null (single) or [] (multiple). @default false */
   allowNone?: boolean;
-  /** @default "None" */
   /** Text of the empty choice. @default "None" */
   noneLabel?: string;
   /** Empty text when allowNone is off. @default "Select…" */
@@ -80,8 +79,9 @@ export type PropertySelectProps = PropertySelectBaseProps & (
  * a property rail; use Select for a conventional labelled form field.
  * Disabled chips remain focusable so their reason can be read.
  * icon names the property; options[].leading names the selected value and wins
- * in a chip. Plain selected values have no leading. Empty chips use icon;
- * allowNone uses a neutral minus. Field labels always retain the property icon.
+ * in a chip. Plain selected values have no leading. Empty chips use icon, or a
+ * neutral minus when allowNone has no icon. Give a status, a person and a priority
+ * their own leading (statusOption, an avatar, priorityOptions), never bare text. Field labels always retain the property icon.
  * Use selectionMode="multiple" for labels: value/onChange become string arrays,
  * the first selected value keeps its leading, and +N counts the remaining values.
  * Compact work rows use presentation="icon" size="xs": 14px glyphs or 20px
@@ -114,6 +114,8 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
   const inRail = useContext(PropertyRailContext);
   const inGrid = useContext(PropertyGridContext);
   const layout = layoutProp ?? (inheritedControlId ? "field" : "chip");
+  /** A chip of the filter family: its corners follow the buttons, its text is the value in ink. */
+  const chip = layout === "chip" && presentation !== "icon";
   const controlSize = inRail && layout === "field" ? "sm" : size;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -133,7 +135,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
     ? `${accessibleName}${isDisabled && disabledReason ? ` — ${disabledReason}` : ""}`
     : isDisabled ? `${accessibleName} — ${disabledReason ?? label}` : accessibleName;
   const noneLeading: OptionLeading = { kind: "icon", icon: <Icon as={Minus} tone="tertiary" /> };
-  const leading = current ? current.leading : selectedIds.length === 0 && allowNone ? noneLeading : icon ? { kind: "icon" as const, icon } : undefined;
+  const leading = current ? current.leading : icon && (chip || !allowNone || selectedIds.length > 0) ? { kind: "icon" as const, icon } : selectedIds.length === 0 && allowNone ? noneLeading : undefined;
   const iconLeading = current?.leading ?? (icon ? { kind: "icon" as const, icon } : leading ?? noneLeading);
   // Namespace keys so a consumer's "none" id cannot collide with the null option.
   const toEntry = (option: PropertyOption) => ({ ...option, key: `option:${option.id}`, value: option.id as string | null });
@@ -190,7 +192,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
 
   return (
     <span data-slot="property-select" data-layout={layout} data-presentation={presentation} data-empty={selected.length === 0 || undefined} style={layout === "field" && inRail && !inheritedControlId && !inGrid ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={layout === "field" && presentation !== "icon" ? cn("min-w-0 items-center gap-2", inRail && !inheritedControlId ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "contents"}>
-      {layout === "field" && presentation !== "icon" && !inheritedControlId ? <label htmlFor={controlId} title={label} data-slot="property-label" className={cn("flex h-control-height-sm min-w-0 shrink-0 items-center gap-1.5 text-xs leading-4 text-foreground-tertiary", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)")}><OptionLeadingContent leading={icon ? { kind: "icon", icon } : undefined} /><span className="truncate">{label}</span></label> : null}
+      {layout === "field" && presentation !== "icon" && !inheritedControlId ? <label htmlFor={controlId} title={label} data-slot="property-label" className={cn("flex h-control-height-sm min-w-0 shrink-0 items-center gap-1.5 text-xs leading-4 text-foreground-tertiary record-phone:h-control-height-md record-phone:gap-2.5 record-phone:text-body", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)")}><OptionLeadingContent leading={icon ? { kind: "icon", icon } : undefined} /><span className="truncate">{label}</span></label> : null}
       <Tooltip content={tooltip}>
         <Button
           id={controlId}
@@ -207,13 +209,16 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
           aria-describedby={isDisabled && disabledReason ? reasonId : undefined}
           onPress={() => { if (!isDisabled) setOpen((open) => !open); }}
           className={cn(
-            controlVariants({ size: controlSize === "xs" ? "sm" : controlSize, variant: variant ?? (layout === "field" || presentation === "icon" ? "ghost" : "default") }),
+            controlVariants({ size: controlSize === "xs" ? "sm" : controlSize, variant: variant ?? (chip ? "default" : "ghost"), shape: chip ? "button" : "control" }),
             "max-w-full min-w-0 font-normal tabular-nums leading-4 hover:bg-background-hover pressed:bg-background-active",
             selected.length === 0 ? "text-foreground-tertiary" : "text-foreground-secondary",
             "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
             presentation === "icon" ? "shrink-0 justify-center gap-0 p-0" : "w-fit justify-start gap-1.5 px-2",
-            presentation !== "icon" && layout === "field" && "shrink",
+            presentation !== "icon" && layout === "field" && "shrink record-phone:h-control-height-md record-phone:text-body",
+            presentation !== "icon" && layout === "field" && selected.length > 0 && "record-phone:text-foreground",
             inRail && layout === "field" && presentation !== "icon" && (variant ?? "ghost") === "ghost" && railValueControl,
+            // In a narrow record the chips are higher, for the thumb, and leave out the arrow, so that three fit on a line.
+            chip && ["px-2.5 font-medium record-phone:h-control-height-md", selected.length > 0 && "text-foreground"],
             isOpen && "bg-background-active",
             isDisabled && "opacity-50",
             className,
@@ -222,7 +227,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
           {presentation === "icon" ? <PropertyIconValue leading={iconLeading} /> : <span className="flex min-w-0 items-center gap-1.5">
             <OptionItemContent presentation="value" label={display} leading={leading} labelClassName={cn("leading-4", !current && "text-foreground-tertiary")} />
             {selected.length > 1 ? <span aria-hidden data-slot="property-overflow" className="text-2xs text-foreground-tertiary">+{selected.length - 1}</span> : null}
-            <ChevronDown aria-hidden className={cn("shrink-0 text-foreground-quaternary", inRail && layout === "field" ? "size-(--size-step-3-5)" : controlSize === "lg" ? "size-(--size-step-5)" : controlSize === "md" ? "size-(--size-step-4)" : "size-(--size-step-3)")} />
+            <ChevronDown aria-hidden className={cn("shrink-0 text-foreground-quaternary", chip && "record-phone:hidden", inRail && layout === "field" ? "size-(--size-step-3-5)" : controlSize === "lg" ? "size-(--size-step-5)" : controlSize === "md" ? "size-(--size-step-4)" : "size-(--size-step-3)")} />
           </span>}
         </Button>
       </Tooltip>

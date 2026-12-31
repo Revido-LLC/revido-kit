@@ -82,21 +82,82 @@
 }
 
 @layer components {
+  /* Rows whose text stays on the edge of a padded container: their fill reaches out by the 12px of a row. */
+  :is([data-slot="list-rows"], [data-slot="list-view"])[data-inset="outside"] {
+    margin-inline: calc(var(--size-step-3) * -1); /* spacing-exception: breakout, padding cannot widen a child */
+  }
+
   /* The drawer column owns the inset. Rendered sections occupy its full width,
      including when a component or Fragment returned the section. */
-  [data-slot="record-main-content"] > :not([data-slot="record-section"]) {
-    padding-inline: var(--size-step-6);
+  [data-slot="record-drawer"] {
+    container: kit-record / inline-size;
   }
+  [data-slot="record-drawer"] > * {
+    --record-gutter: var(--size-step-6);
+  }
+  @container kit-record (inline-size < 30rem) {
+    [data-slot="record-drawer"] > * {
+      --record-gutter: var(--size-step-4);
+    }
+  }
+  /* The columns hold the gutter, not the content: a Card, a message or a table that an app puts here keeps its own
+     padding and still starts on the edge that the title and the section text start on. A section takes the full
+     width, so its line does, and insets its own text. */
+  [data-slot="record-main-content"],
+  [data-slot="record-rail"] {
+    display: grid;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--record-gutter);
+    --disclosure-inset: var(--record-gutter);
+  }
+  [data-slot="record-rail"] {
+    --record-gutter: var(--size-step-4);
+  }
+  [data-slot="record-main-content"] > *,
+  [data-slot="record-rail"] > * {
+    min-inline-size: 0;
+  }
+  [data-slot="record-main-content"] > [data-slot="record-section"],
+  [data-slot="record-rail"] > [data-slot="record-section"] {
+    margin-inline: calc(-1 * var(--record-gutter)); /* spacing-exception: breakout, so the line of a section reaches both edges */
+  }
+  /* Whatever wraps a section stands inside the gutter already. */
+  [data-slot="record-main-content"] > :not([data-slot="record-section"]),
   [data-slot="record-rail"] > :not([data-slot="record-section"]) {
-    padding-inline: var(--size-step-4);
+    --disclosure-inset: 0px;
   }
-  /* Written out in full: with `:is(…)` in front, Chrome styles everything after a Kit part again when
-     that part is added or removed (e2e/restyle.spec.ts measures it). */
-  [data-slot="record-main-content"] > [data-slot="record-section"] + *,
-  [data-slot="record-rail"] > [data-slot="record-section"] + *,
-  [data-slot="record-main-content"] > * + [data-slot="record-section"],
-  [data-slot="record-rail"] > * + [data-slot="record-section"] {
+  /* Loose content sits further from its neighbours than a section, which has room of its own.
+     spacing-exception: an app's own elements, which the drawer cannot wrap; padding would land inside a Card. */
+  [data-slot="record-main-content"] > :not([data-slot="record-section"]):first-child,
+  [data-slot="record-main-content"] > :not([data-slot="record-section"]) + :not([data-slot="record-section"]) {
+    margin-block-start: var(--size-step-2); /* spacing-exception: see above */
+  }
+  [data-slot="record-main-content"] > :not([data-slot="record-section"]) + [data-slot="record-section"] {
+    margin-block-start: var(--size-step-2); /* spacing-exception: see above */
+  }
+  [data-slot="record-main-content"] > :not([data-slot="record-section"]):last-child {
+    margin-block-end: var(--size-step-2); /* spacing-exception: see above */
+  }
+  /* The section draws the line on both of its sides, never the loose content: a Card has a border of its own. */
+  [data-slot="record-main-content"] > [data-slot="record-section"]:not(:last-child),
+  [data-slot="record-rail"] > [data-slot="record-section"]:not(:last-child) {
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+  [data-slot="record-main-content"] > :not([data-slot="record-section"]) + [data-slot="record-section"],
+  [data-slot="record-rail"] > :not([data-slot="record-section"]) + [data-slot="record-section"] {
     border-block-start: 1px solid var(--color-border-subtle);
+  }
+  /* Narrow, headings and space separate the sections. */
+  @container kit-record (inline-size < 30rem) {
+    [data-slot="record-main-content"] > [data-slot="record-section"],
+    [data-slot="record-rail"] > [data-slot="record-section"] {
+      border-block-width: 0 !important;
+    }
+    /* There is no gap between the rows here, so loose content brings all of its space. */
+    [data-slot="record-main-content"] > :not([data-slot="record-section"]) + :not([data-slot="record-section"]) {
+      margin-block-start: var(--size-step-4); /* spacing-exception: see above */
+    }
   }
 }
 

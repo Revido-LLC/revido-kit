@@ -19,6 +19,8 @@ describe("DataTable examples", () => {
     expect(examples.map(({ name }) => name)).toEqual([
       "Team members and roles",
       "Sortable + paginated",
+      "As a list on a phone",
+      "In a card",
       "Selectable",
       "Column widths and external selection count",
       "Sticky totals, row presses and loading",

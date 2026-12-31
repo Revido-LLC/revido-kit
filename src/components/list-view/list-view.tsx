@@ -15,7 +15,7 @@ import {
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { interactiveRow, rowPadding } from "../../lib/surface-styles";
+import { insetRows, interactiveRow, rowPadding, type ListInset } from "../../lib/surface-styles";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { toReorderArgs, type ListReorderPosition } from "./reorder";
@@ -33,11 +33,18 @@ export interface ListViewProps<T extends object>
   /** Dense 36px rows (default) matching DESIGN.md list density. */
   density?: "default" | "compact";
   /**
-   * Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a
+   * Rows run edge to edge with a hairline between them (on the edge of the `CardHeader`, 12px tall padding), for a
    * list that fills a `Card` under its `CardHeader`, such as "Recent shipments". The list has a
    * rule above its first row. Leave it off for a list that stands on the page.
    */
   divided?: boolean;
+  /**
+   * Lines the text of the rows up with the title above the list, while the fill of a hovered or selected row is wider.
+   * `inside`: the list fills a `Card` without padding, a pane or a drawer, and its rows stay off the line around it.
+   * `outside`: the list stands in a padded `Card` or `CardContent`, and the fill reaches 12px past its edge.
+   * Ignored when `divided`.
+   */
+  inset?: ListInset;
   /**
    * Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the
    * moved keys, the row they were dropped on, and which side. The app reorders its items (see
@@ -135,6 +142,7 @@ export function ListView<T extends object>({
   className,
   density = "default",
   divided = false,
+  inset,
   selectionMode = "single",
   onReorder,
   isReorderDisabled = false,
@@ -152,6 +160,7 @@ export function ListView<T extends object>({
       data-slot="list-view"
       data-density={density}
       data-divided={divided || undefined}
+      data-inset={divided ? undefined : inset}
       data-reorderable={onReorder ? "" : undefined}
       // Tab (not only the arrows) walks from a row to its drag handle and move buttons.
       keyboardNavigationBehavior={onReorder ? "tab" : undefined}
@@ -159,7 +168,7 @@ export function ListView<T extends object>({
       selectionMode={selectionMode}
       className={cn(
         "group/list-view flex flex-col outline-none",
-        divided ? "gap-0 divide-y divide-border-subtle border-t border-border-subtle" : density === "compact" ? "gap-0" : "gap-px has-[>[data-slot=conversation-row]]:gap-0.5",
+        divided ? "gap-0 divide-y divide-border-subtle border-t border-border-subtle" : inset ? insetRows[inset] : density === "compact" ? "gap-0" : "gap-px has-[>[data-slot=conversation-row]]:gap-0.5",
         className,
       )}
       {...props}
@@ -294,6 +303,7 @@ export function ListRow({
         // the hairlines through divide-y.
         "group-data-divided/list-view:rounded-none",
         "group-data-divided/list-view:focus-visible:ring-inset",
+        "group-data-divided/list-view:px-(--card-inset,var(--size-step-4)) group-data-inset/list-view:px-3",
         "selected:hover:bg-background-selected",
         // Grab cursor only while the row can really be dragged (`allows-dragging` is absent when locked).
         "allows-dragging:cursor-grab dragging:cursor-grabbing dragging:opacity-50 drop-target:bg-background-hover",
@@ -337,7 +347,7 @@ export interface ListRowGroupProps extends HTMLAttributes<HTMLDivElement> {
   /** Optional count badge text. */
   count?: number | string;
   /**
-   * Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows
+   * Set when the group's `ListView` is `divided`: the heading takes the same inset as the rows
    * (and the `CardHeader`) instead of the 8px of a free-standing list.
    * @default false
    */
@@ -357,7 +367,7 @@ export function ListRowGroup({ label, count, divided = false, className, ref, ..
       data-divided={divided || undefined}
       className={cn(
         "flex h-(--size-step-8) items-center gap-2 label-case text-2xs font-medium text-foreground-tertiary",
-        divided ? "px-4" : "px-2",
+        divided ? "px-(--card-inset,var(--size-step-4))" : "px-2",
         className,
       )}
       {...props}

@@ -6,7 +6,7 @@ export const valueByPath = (path: string): ThemeValue | undefined => VALUES.get(
 /** Names that make sense on their own, outside the group a value is listed in. */
 const FULL: Record<string, string> = {
   'radius.button': 'Button corners', 'radius.badge': 'Badge corners', 'radius.control': 'Field corners', 'radius.card': 'Card corners', 'radius.dialog': 'Dialog corners', 'radius.composer': 'Reply box corners',
-  'shadow.card': 'Card depth', 'shadow.hover': 'Hover depth', 'shadow.button': 'Button depth',
+  'shadow.card': 'Card depth', 'shadow.hover': 'Hover depth', 'shadow.button': 'Button depth', 'shadow.control': 'Field depth',
   'border.subtle': 'Quiet lines', 'border.default': 'Lines', 'border.strong': 'Strong lines', 'border.input': 'Field lines',
   'frame.radius': 'Page corners',
   'chat.surface': 'Messages background', 'chat.incoming': 'Received messages', 'chat.outgoing': 'Sent messages', 'chat.border': 'Message lines', 'chat.radius': 'Message corners',

@@ -18,11 +18,12 @@ import type { CurrentItemLook, Mode, PerMode, Strength, SurfaceName, ThemeInput,
  * page AND carry a visible border, or adjacent cards on a board merge.
  */
 
+/** `tint` is the light soft fill: each status at the lightness where its hue is clear. One shared dark one turns amber beige. */
 const FEEDBACK = {
-  destructive: { scale: "error", hue: 27, darkLightness: 0.76 },
-  success: { scale: "success", hue: 150, darkLightness: 0.76 },
-  warning: { scale: "warning", hue: 70, darkLightness: 0.82 },
-  info: { scale: "info", hue: 245, darkLightness: 0.76 },
+  destructive: { scale: "error", hue: 27, darkLightness: 0.76, tint: { lightness: 0.68, percent: 12 } },
+  success: { scale: "success", hue: 150, darkLightness: 0.76, tint: { lightness: 0.74, percent: 14 } },
+  warning: { scale: "warning", hue: 80, darkLightness: 0.82, tint: { lightness: 0.82, percent: 16 } },
+  info: { scale: "info", hue: 245, darkLightness: 0.76, tint: { lightness: 0.7, percent: 12 } },
 } as const;
 
 interface OklchChannels { l: number; c: number; h: number }
@@ -55,7 +56,9 @@ const DEPTH = {
   /** The ring takes over from the shadow in dark mode, so it is stronger there. */
   sheet: { ring: { light: 6, dark: 7 }, shadow: [[1, 2, 0, 0.25, 4], [12, 32, -12, 0.25, 12]] as ShadowLayer[] },
   current: { ring: { light: 6, dark: 7 }, shadow: [[1, 2, 0, 0.25, 6], [2, 6, -2, 0.25, 6]] as ShadowLayer[] },
-  button: { edge: { light: 20, dark: 18 }, tint: 35, darkShadow: 45 },
+  button: { edge: { light: 14, dark: 12 }, line: 10, tint: 35, darkShadow: 45 },
+  /** A resting outlined control: a firmer lower edge in light mode, a lit upper edge in dark mode. */
+  control: { edge: { light: 5, dark: 6 }, shadow: { light: 6, dark: 30 } },
 } as const;
 
 /** Legacy and shadcn-compatible names still spell out their semantic surface role. */
@@ -267,7 +270,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border."),
     color("background-control", "color.background.control", n(0), n(900),
       "Resting background of every input-like control"),
-    color("background-dialog", "color.background.dialog", page, n(850),
+    color("background-dialog", "color.background.dialog", n(0), n(850),
       "Dialog, Sheet, RecordDrawer and Peek surface."),
     color("background-sunken", "color.background.sunken", n(100), n(975),
       "Recessed areas inside a surface: table headers, wells, code blocks."),
@@ -337,11 +340,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     // Badges can overlap glyphs (notification counts). Keep the soft tint but
     // composite it over the page surface so the glyph cannot show through.
     color("badge-neutral", "color.badge.neutral",
-      `color-mix(in srgb, ${n(1000)} 11%, ${page})`,
-      `color-mix(in srgb, ${n(0)} 14%, ${darkPage})`,
+      `color-mix(in srgb, ${n(1000)} 3.5%, ${page})`,
+      `color-mix(in srgb, ${n(0)} 9%, ${darkPage})`,
       "Opaque neutral soft badge surface, including overlaid counts."),
     color("badge-primary", "color.badge.primary",
-      `color-mix(in srgb, ${a(500)} 10%, ${page})`,
+      `color-mix(in srgb, ${a(500)} 7%, ${page})`,
       `color-mix(in srgb, ${a(500)} 20%, ${darkPage})`,
       "Opaque primary soft badge surface, including notification counts."),
   ];
@@ -366,14 +369,14 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     tokens.push(
       color(role, `color.${role}.default`, scale(theme, scaleName, 500), scale(theme, scaleName, darkStep),
         `${role} text, icons and solid fills (AA on surfaces).`),
-      color(`${role}-subtle`, `color.${role}.subtle`, soft(0.6, 0.1), soft(0.65, 0.18),
+      color(`${role}-subtle`, `color.${role}.subtle`, soft(spec.tint.lightness, spec.tint.percent / 100), soft(0.65, 0.18),
         `Soft ${role} tint for badges, callouts and the soft-tint ${role === "destructive" ? "danger button" : "chip"}.`),
       // Dark-mode feedback colours are light enough to read as text on dark
       // surfaces, so text ON a solid fill flips to near-black there.
       color(`${role}-foreground`, `color.${role}.foreground`, n(0), n(1000),
         `Text on a solid ${role} fill.`),
       color(`badge-${role === "destructive" ? "danger" : role}`, `color.badge.${role === "destructive" ? "danger" : role}`,
-        `color-mix(in srgb, ${soft(0.6)} 10%, ${page})`,
+        `color-mix(in srgb, ${soft(spec.tint.lightness)} ${spec.tint.percent * 0.75}%, ${page})`,
         `color-mix(in srgb, ${soft(0.65)} 18%, ${darkPage})`,
         `Opaque ${role} soft badge surface, including overlaid counts.`),
     );
@@ -484,11 +487,20 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   };
   /** A lit top edge with a small shadow under it. In dark the shadow is black: a brand one would glow. */
   const buttonDepth = (mode: Mode) => {
-    const strength = inMode(elevation.button, mode, 0);
+    const strength = inMode(elevation.button, mode, 1);
     if (strength <= 0) return FLAT_SHADOW;
     const faded = (percent: number) => Math.min((percent * strength) / 100, 1);
     const under = mode === "light" ? brandAlpha(faded(DEPTH.button.tint)) : oklch(0, 0, 0, faded(DEPTH.button.darkShadow));
-    return `inset 0 1px 0 0 ${n(0, faded(DEPTH.button.edge[mode]))}, 0 1px 2px 0 ${under}`;
+    return `inset 0 0 0 1px ${n(1000, faded(DEPTH.button.line))}, inset 0 2px 0 0 ${n(0, faded(DEPTH.button.edge[mode]))}, 0 1px 2px 0 ${under}`;
+  };
+  const controlDepth = (mode: Mode) => {
+    const strength = inMode(elevation.control, mode, 1);
+    if (strength <= 0) return FLAT_SHADOW;
+    const { edge, shadow: under } = DEPTH.control;
+    const faded = (percent: number) => Math.min((percent * strength) / 100, 1);
+    return mode === "light"
+      ? `inset 0 -1px 0 0 ${n(1000, faded(edge.light))}, 0 1px 2px 0 ${n(1000, faded(under.light))}`
+      : `inset 0 1px 0 0 ${n(0, faded(edge.dark))}, 0 1px 2px 0 ${oklch(0, 0, 0, faded(under.dark))}`;
   };
   tokens.push(
     { name: "radius-control", path: "radius.control", type: "dimension", light: corner(radius.control),
@@ -500,7 +512,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "radius-pill", path: "radius.pill", type: "dimension", light: "9999px",
       description: "Parts that are round in every theme: avatars, counts, switches, sliders, calendar days and progress bars." },
     { name: "radius-button", path: "radius.button", type: "dimension", light: corner(radius.button),
-      description: "Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button." },
+      description: "Buttons, icon buttons, segmented tabs and button toolbars. As round as fields unless the theme sets radius.button; 9999 is a full pill." },
     { name: "radius-bubble", path: "radius.bubble", type: "dimension", light: corner(chat.radius),
       description: "Message bubbles and previews. Theme: chat.radius." },
     { name: "radius-composer", path: "radius.composer", type: "dimension", light: corner(radius.composer),
@@ -535,7 +547,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       description: "Wide, low shadow of a raised composer. Dark needs the depth, as a shadow barely shows there." },
     { name: "shadow-button", path: "shadow.button", type: "shadow",
       light: buttonDepth("light"), dark: buttonDepth("dark"),
-      description: "Light top edge and small shadow of a primary button. Flat unless the theme sets shadow.button." },
+      description: "Firm line, light top edge and small shadow of a primary button, scaled by the theme's shadow.button." },
+    { name: "shadow-control", path: "shadow.control.default", type: "shadow",
+      light: controlDepth("light"), dark: controlDepth("dark"),
+      description: "Edge and small shadow of a resting outlined button, field or icon tile, scaled by the theme's shadow.control." },
     { name: "shadow-frame", path: "shadow.frame", type: "shadow",
       light: hasInset ? raised(DEPTH.sheet).light : FLAT_SHADOW, dark: hasInset ? raised(DEPTH.sheet).dark : FLAT_SHADOW,
       description: "Ring and shadow of the content sheet of AppFrame; the ring alone in dark. Flat until the theme sets frame.inset." },

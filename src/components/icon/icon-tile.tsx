@@ -9,9 +9,9 @@ export type IconTileShape = "square" | "circle";
 export type IconTileVariant = "soft" | "outline" | "solid" | "ring" | "dot";
 
 const SIZES: Record<IconTileSize, { className: string; radius: string; iconSize: IconSize }> = {
-  sm: { className: "size-(--size-step-6)", radius: "rounded-control", iconSize: "xs" },
-  md: { className: "size-(--size-step-8)", radius: "rounded-card", iconSize: "md" },
-  lg: { className: "size-(--size-step-10)", radius: "rounded-card", iconSize: "lg" },
+  sm: { className: "size-(--size-step-6)", radius: "rounded-sm", iconSize: "xs" },
+  md: { className: "size-(--size-step-8)", radius: "rounded-control", iconSize: "md" },
+  lg: { className: "size-(--size-step-10)", radius: "rounded-control", iconSize: "lg" },
 };
 
 const SOFT: Record<IconTone, string> = {
@@ -25,26 +25,16 @@ const SOFT: Record<IconTone, string> = {
   info: "bg-info-subtle",
 };
 
-const OUTLINE: Record<IconTone, string> = {
-  default: "border-border-strong",
-  secondary: "border-border-strong",
-  tertiary: "border-border-strong",
-  primary: "border-primary/40",
-  success: "border-success/40",
-  warning: "border-warning/40",
-  danger: "border-destructive/40",
-  info: "border-info/40",
-};
-
+/** The halo (the border) and the thin line inside it. Both stay inside the tile, so a ringed tile is as large as its neighbours. */
 const RING: Record<IconTone, string> = {
-  default: "ring-border/50",
-  secondary: "ring-border/50",
-  tertiary: "ring-border/50",
-  primary: "ring-primary/15",
-  success: "ring-success/15",
-  warning: "ring-warning/15",
-  danger: "ring-destructive/15",
-  info: "ring-info/15",
+  default: "border-foreground/4 inset-ring-border",
+  secondary: "border-foreground/4 inset-ring-border",
+  tertiary: "border-foreground/4 inset-ring-border",
+  primary: "border-primary/8 inset-ring-primary/25",
+  success: "border-success/8 inset-ring-success/25",
+  warning: "border-warning/8 inset-ring-warning/25",
+  danger: "border-destructive/8 inset-ring-destructive/25",
+  info: "border-info/8 inset-ring-info/25",
 };
 
 const SOLID: Record<IconTone, { background: string; foreground: string }> = {
@@ -68,9 +58,9 @@ export interface IconTileProps extends Omit<HTMLAttributes<HTMLSpanElement>, "ch
   size?: IconTileSize;
   /** Optional glyph size; otherwise sm/md/lg tiles use xs/md/lg icons. */
   iconSize?: IconSize;
-  /** square (control/card radius) or circle. */
+  /** square (control radius) or circle. */
   shape?: IconTileShape;
-  /** soft tint (default), outline, solid with on-colour glyph, ring with a layered semantic halo, or an 8px dot without a glyph. */
+  /** soft tint (default), outline (a raised tile with a line and a small shadow; the glyph carries the tone), solid with on-colour glyph, ring with a soft halo inside the tile's own size, or an 8px dot without a glyph. */
   variant?: IconTileVariant;
   /** Semantic role; default/secondary/tertiary use neutral surfaces. */
   tone?: IconTone;
@@ -124,8 +114,8 @@ export function IconTile({
         variant === "dot" ? "size-(--size-step-2) rounded-pill" : [dimensions.className, shape === "circle" ? "rounded-pill" : dimensions.radius],
         colors && "bg-(--icon-tile-background)",
         !colors && (variant === "soft" || variant === "ring") && SOFT[tone],
-        variant === "outline" && ["border", !colors && "bg-transparent", OUTLINE[tone]],
-        variant === "ring" && ["border ring-4", OUTLINE[tone], !colors && RING[tone]],
+        variant === "outline" && ["border border-border shadow-control", !colors && "bg-background-control"],
+        variant === "ring" && ["bg-clip-padding inset-ring-1", size === "sm" ? "border-2" : "border-4", RING[tone]],
         !colors && (variant === "solid" || variant === "dot") && SOLID[tone].background,
         className,
       )}

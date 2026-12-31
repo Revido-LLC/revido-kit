@@ -19,23 +19,24 @@ const hasOrderClass = (className: string) => /(^|[\s:])order-/.test(className);
 describe("Callout", () => {
   it.each(["light", "dark"] as const)("keeps title, body and checklist descriptions at AA in %s mode", (mode) => {
     const { solid } = resolver(revidoTheme, mode);
-    for (const surface of ["background-canvas", "info-subtle", "success-subtle", "warning-subtle", "destructive-subtle"]) {
+    for (const surface of ["background-raised", "background-canvas", "info-subtle", "success-subtle", "warning-subtle", "destructive-subtle"]) {
       for (const text of ["foreground", "foreground-secondary", "foreground-tertiary"]) {
         expect(contrastRatio(solid(text, surface), solid(surface)), `${text} on ${surface}`).toBeGreaterThanOrEqual(4.5);
       }
     }
   });
   it.each([
-    ["neutral", "status", "info", "bg-background-canvas"],
+    ["neutral", "status", "info", "bg-background-sunken"],
     ["info", "status", "info", "bg-info-subtle"],
     ["success", "status", "circle-check", "bg-success-subtle"],
     ["warning", "status", "triangle-alert", "bg-warning-subtle"],
     ["danger", "alert", "octagon-alert", "bg-destructive-subtle"],
-  ] as const)("uses the %s role, icon and theme-aware surface", (tone, role, icon, surface) => {
+  ] as const)("is a Card with the %s role and the tone in its icon tile", (tone, role, icon, tint) => {
     render(<Callout tone={tone} title="Transition requirements">Review the missing fields.</Callout>);
     const message = screen.getByRole(role, { name: "Transition requirements" });
     expect(message).toHaveAttribute("data-tone", tone);
-    expect(message).toHaveClass(surface, "rounded-card", "border");
+    expect(message).toHaveClass("bg-background-raised", "rounded-card", "border", "shadow-card");
+    expect(message.querySelector('[data-slot="icon-tile"]')).toHaveClass(tint);
     expect(message.querySelector(`.lucide-${icon}`)).not.toBeNull();
     expect(message).toHaveTextContent("Review the missing fields.");
     expect(message.className).not.toMatch(/dark:|#[0-9a-f]|\[\d+px\]/);
@@ -65,43 +66,42 @@ describe("Callout", () => {
     const title = document.querySelector('[data-slot="callout-header"] [id]')!;
     expect(title.className).not.toMatch(/\btruncate\b/);
     expect(title.hasAttribute("title")).toBe(false);
-    expect(title).toHaveClass("min-w-0", "grow", "break-words");
+    expect(title).toHaveClass("min-w-0", "grow", "wrap-anywhere");
   });
-  it("keeps DOM order equal to visual order: title, actions, collapse, dismiss", () => {
-    render(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" actions={<><Button variant="secondary">Not now</Button><Button>Review</Button></>} />);
+  it("orders title, actions, collapse, dismiss, with the title first for everyone", () => {
+    render(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" actions={<><Button variant="outline">Not now</Button><Button>Review</Button></>} />);
     const header = document.querySelector('[data-slot="callout-header"]')!;
-    const title = header.querySelector("[id]")!;
-    const controls = header.querySelector('[data-slot="callout-controls"]')!;
-    expect(controls.parentElement).toBe(header);
-    expect(title.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(within(controls as HTMLElement).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Not now", "Review", "Show details", "Dismiss message"]);
-    expect(controls.firstElementChild).toHaveAttribute("data-slot", "callout-actions");
-    expect(hasOrderClass(`${header.className} ${controls.className}`)).toBe(false);
+    const slots = [...header.children].map((child) => child.getAttribute("data-slot"));
+    expect(slots.slice(1)).toEqual(["callout-message", "callout-actions", "callout-controls"]);
+    expect(within(header as HTMLElement).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Not now", "Review", "Show details", "Dismiss message"]);
+    // Only the actions move, and only where they have a line of their own.
+    expect([...header.children].filter((child) => hasOrderClass(child.className)).map((child) => child.getAttribute("data-slot"))).toEqual(["callout-actions"]);
+    expect(header.querySelector('[data-slot="callout-actions"]')).toHaveClass("@max-xl/callout:order-last");
   });
-  it("sends the whole controls wrapper to its own row only when actions exist", () => {
-    const { rerender } = render(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" actions={<Button>Act</Button>} />);
-    const controls = () => document.querySelector('[data-slot="callout-controls"]')!;
-    expect(document.querySelector('[data-slot="callout-header"]')!.className).toMatch(/flex-wrap/);
-    expect(controls()).toHaveClass("shrink-0", "@max-sm/callout:basis-full", "flex-wrap", "justify-end");
-    rerender(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" />);
-    expect(controls().className).not.toMatch(/basis-full/);
-    rerender(<Callout tone="info" onDismiss={() => {}} title="Bug or new scope?" />);
-    expect(controls().className).not.toMatch(/basis-full/);
-    rerender(<Callout tone="info" title="Bug or new scope?" />);
+  it("gives the actions a full line of their own beside a close or details button in a narrow callout", () => {
+    const { rerender } = render(<Callout tone="info" onDismiss={() => {}} title="Bug or new scope?" actions={<Button>Act</Button>} />);
+    const actions = () => document.querySelector('[data-slot="callout-actions"]');
+    expect(document.querySelector('[data-slot="callout-header"]')).toHaveClass("flex-wrap", "@xl/callout:flex-nowrap");
+    expect(actions()).toHaveClass("@max-xl/callout:basis-full", "@max-md/callout:[&>*]:grow", "justify-end");
+    // Without those buttons one short action may stay beside the message.
+    rerender(<Callout tone="info" title="Bug or new scope?" actions={<Button>Act</Button>} />);
+    expect(actions()).not.toHaveClass("@max-xl/callout:basis-full");
     expect(document.querySelector('[data-slot="callout-controls"]')).toBeNull();
+    rerender(<Callout tone="info" onDismiss={() => {}} title="Bug or new scope?" />);
+    expect(actions()).toBeNull();
   });
-  it("aligns the icon and controls to the first title line and keeps a token minimum title width", () => {
-    render(<Callout tone="info" onDismiss={() => {}} title="Bug or new scope?" />);
+  it.each([["default", "min-h-(--size-step-8)", "md"], ["compact", "min-h-(--size-step-7)", "sm"]] as const)("puts icon, actions and buttons on one centre line in %s density", (density, line, tile) => {
+    render(<Callout tone="info" density={density} onDismiss={() => {}} title="Bug or new scope?" actions={<Button size="sm">Act</Button>} />);
     const header = document.querySelector('[data-slot="callout-header"]')!;
     expect(header).toHaveClass("items-start");
-    expect(header.querySelector(".lucide-info")!.parentElement).toHaveClass("h-(--size-step-7)", "items-center");
-    expect(header.querySelector("[id]")).toHaveClass("py-1", "@sm/callout:min-w-(--size-step-40)");
-    expect(screen.getByRole("button", { name: "Dismiss message" }).parentElement).toHaveClass("h-(--size-step-7)", "items-center");
+    const icon = header.querySelector('[data-slot="icon-tile"]')!;
+    expect(icon).toHaveAttribute("data-size", tile);
+    for (const cell of [icon.parentElement, header.querySelector('[data-slot="callout-actions"]'), header.querySelector('[data-slot="callout-controls"]')]) expect(cell).toHaveClass("items-center", line);
     expect(header.className + header.innerHTML).not.toMatch(/\[\d+px\]/);
   });
   it("lets an unbroken inline description break instead of overflowing", () => {
     render(<Callout tone="info" density="compact" description={"x".repeat(80)} />);
-    expect(screen.getByText("x".repeat(80))).toHaveClass("min-w-0", "grow", "break-words");
+    expect(screen.getByText("x".repeat(80)).closest('[data-slot="callout-body"]')).toHaveClass("min-w-0", "break-words");
   });
 
   it("renders wrapping actions and an optional dismiss button with keyboard support", () => {
@@ -238,11 +238,9 @@ describe("Callout polish", () => {
     // basis-32 is the width the title claims before siblings wrap; min-w-0 still lets it shrink when alone.
     render(<Callout tone="warning" collapsible title="Ready for QA Review — 2 to go" summary={<span>2/4</span>} />);
     const title = document.querySelector('[data-slot="callout-header"] [id]')!;
-    expect(title).toHaveClass("grow", "basis-32", "min-w-0", "@sm/callout:min-w-(--size-step-40)");
+    expect(title).toHaveClass("grow", "basis-32", "min-w-0");
     expect(title).not.toHaveClass("flex-1");
-    cleanup();
-    render(<Callout tone="info" description="Saved a minute ago" />);
-    expect(screen.getByText("Saved a minute ago")).toHaveClass("grow", "basis-32", "min-w-0");
+    expect(document.querySelector('[data-slot="callout-summary"]')).toHaveClass("@max-md/callout:basis-full");
   });
   it("detects order utilities without matching border utilities", () => {
     expect(hasOrderClass("border-t border-border-subtle")).toBe(false);
@@ -294,133 +292,64 @@ describe("Callout layout=\"banner\"", () => {
     <Callout layout="banner" tone="warning" density="compact" collapsible title="Viewing as Petra" summary={<Badge size="sm">View only</Badge>} description="Changes are blocked." actions={<><Button variant="outline" size="sm">Allow changes</Button><Button size="sm">Back</Button></>} {...props} />,
   );
 
-  it("defaults to the stack layout so existing callouts keep their geometry", () => {
+  it("defaults to the stack layout, where the title takes the free width", () => {
     render(<Callout tone="info" title="Stack">Body</Callout>);
-    const message = screen.getByRole("status");
-    expect(message).toHaveAttribute("data-layout", "stack");
-    expect(message).toHaveClass("p-4");
-    expect(message.querySelector('[data-slot="callout-lead"]')).toBeNull();
+    expect(screen.getByRole("status")).toHaveAttribute("data-layout", "stack");
+    expect(screen.getByText("Stack")).toHaveClass("grow");
   });
 
-  it("keeps icon, title and summary together at the start and centres the row", () => {
+  it("keeps title and summary together at the start, in the same card as every callout", () => {
     banner();
     const message = screen.getByRole("status", { name: "Viewing as Petra" });
     expect(message).toHaveAttribute("data-layout", "banner");
-    const header = message.querySelector('[data-slot="callout-header"]')!;
-    expect(header).toHaveClass("items-center", "justify-between");
-    const lead = header.querySelector('[data-slot="callout-lead"]')!;
-    expect(lead).toHaveClass("items-center", "grow", "min-h-control-height-sm");
-    expect(lead.querySelector(".lucide-triangle-alert")).not.toBeNull();
-    expect(within(lead as HTMLElement).getByText("Viewing as Petra")).not.toHaveClass("grow");
-    expect(lead.querySelector('[data-slot="callout-summary"]')).toHaveTextContent("View only");
+    expect(message).toHaveClass("bg-background-raised", "p-3");
+    const title = screen.getByText("Viewing as Petra");
+    expect(title).not.toHaveClass("grow");
+    expect(title.nextElementSibling).toHaveAttribute("data-slot", "callout-summary");
+    expect(title.nextElementSibling).toHaveTextContent("View only");
   });
 
-  it("groups actions, then the details toggle, then dismiss at the end in DOM order", () => {
-    banner({ onDismiss: () => {} });
-    const controls = document.querySelector('[data-slot="callout-controls"]')!;
-    expect(controls.parentElement).toHaveAttribute("data-slot", "callout-header");
-    expect(controls).toHaveClass("items-center", "min-h-control-height-sm");
-    expect(within(controls as HTMLElement).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Allow changes", "Back", "Show details", "Dismiss message"]);
-    const lead = document.querySelector('[data-slot="callout-lead"]')!;
-    expect(lead.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it("uses balanced padding and hides the empty details panel while collapsed", () => {
+  it("hides the empty details panel while collapsed", () => {
     banner();
-    const message = screen.getByRole("status");
-    expect(message).toHaveClass("px-3", "py-2", "flex", "flex-col");
-    const panel = message.querySelector('[data-slot="callout-panel"]')!;
+    const panel = document.querySelector('[data-slot="callout-panel"]')!;
     expect(panel).toBeEmptyDOMElement();
     expect(panel).toHaveClass("empty:hidden");
     expect(screen.getByRole("button", { name: "Show details" })).toHaveAttribute("aria-controls", panel.id);
   });
 
-  it("aligns the expanded details with the title when there is an icon", () => {
-    banner({ defaultExpanded: true });
+  it.each([["compact", "@xl/callout:ps-(--size-step-8)"], ["default", "@xl/callout:ps-(--size-step-11)"]] as const)("lines the open details up with the title in %s density", (density, indent) => {
+    banner({ defaultExpanded: true, density });
     const panel = document.querySelector('[data-slot="callout-panel"]')!;
     expect(panel).toHaveTextContent("Changes are blocked.");
-    expect(panel).toHaveClass("ps-(--size-step-6)");
+    expect(panel).toHaveClass(indent);
   });
 
   it("does not indent the details without an icon", () => {
     banner({ defaultExpanded: true, icon: null });
-    expect(document.querySelector('[data-slot="callout-panel"]')).not.toHaveClass("ps-(--size-step-6)");
-  });
-
-  it("shows a title-free description inline in the lead", () => {
-    render(<Callout layout="banner" tone="info" description="Maintenance tonight at 22:00." actions={<Button size="sm">Details</Button>} />);
-    const lead = document.querySelector('[data-slot="callout-lead"]')!;
-    expect(lead).toHaveTextContent("Maintenance tonight at 22:00.");
-    expect(document.querySelector('[data-slot="callout-panel"]')).toBeNull();
-  });
-
-  it("uses the default density padding when not compact", () => {
-    banner({ density: "default" });
-    expect(screen.getByRole("status")).toHaveClass("px-4", "py-3");
+    expect(document.querySelector('[data-slot="callout-panel"]')!.className).not.toContain("ps-");
   });
 });
 
-describe("Callout badge contrast", () => {
-  it.each(["info", "success", "warning", "danger"] as const)("outlines neutral soft badges on the %s tint", (tone) => {
-    render(<Callout tone={tone} title="Tinted" summary={<Badge size="sm">View only</Badge>} />);
-    expect(document.querySelector('[data-slot="callout"]')!.className).toContain("[&_[data-slot=badge][data-tone=neutral][data-variant=soft]]:border-border");
-  });
-  it("leaves badges alone on the neutral surface", () => {
-    render(<Callout tone="neutral" title="Plain" summary={<Badge size="sm">View only</Badge>} />);
-    expect(document.querySelector('[data-slot="callout"]')!.className).not.toContain("data-slot=badge");
-  });
-});
-
-describe("Callout padding without controls", () => {
-  const header = () => document.querySelector('[data-slot="callout-header"]')!;
-  const icon = () => header().querySelector(".lucide-info")!.parentElement!;
-
-  it("gives a title-only callout the same space above and below the text as beside it", () => {
-    render(<Callout tone="info" title="We plan this shipment with the carrier." />);
-    const message = screen.getByRole("status");
-    // The same p-4 on all four sides, and no control-height rows adding extra space vertically.
-    expect(message).toHaveClass("p-4");
-    expect(message.className).not.toMatch(/\bp[xy]-/);
-    const title = screen.getByText("We plan this shipment with the carrier.");
-    expect(title).not.toHaveClass("py-1");
-    expect(icon()).toHaveClass("h-(--size-step-5)");
-    expect(icon()).not.toHaveClass("h-(--size-step-7)");
-    expect(document.querySelector('[data-slot="callout-panel"]')).toHaveClass("empty:hidden");
-  });
-
-  it("keeps the same padding with a description, and a small gap under the title", () => {
-    render(<Callout tone="warning" title="Requirements missing">Complete the handoff.</Callout>);
-    expect(screen.getByRole("status")).toHaveClass("p-4");
-    expect(screen.getByText("Requirements missing")).not.toHaveClass("py-1");
-    expect(document.querySelector('[data-slot="callout-panel"]')).toHaveClass("pt-1");
-  });
-
-  it("applies to a callout without a title too", () => {
-    render(<Callout tone="info" description="Preview link saved." />);
-    expect(screen.getByText("Preview link saved.")).not.toHaveClass("py-1");
-    expect(icon()).toHaveClass("h-(--size-step-5)");
-  });
-
+describe("Callout padding", () => {
   it.each([
-    ["actions", { actions: <Button size="sm">Open</Button> }],
-    ["a dismiss button", { onDismiss: () => {} }],
-    ["a details toggle", { collapsible: true, children: "Details" }],
-    ["a summary", { summary: <Badge size="sm">View only</Badge> }],
-  ] as const)("keeps the control-height rows when there is %s, so text lines up with the controls", (_name, props) => {
-    render(<Callout tone="info" title="Bug or new scope?" {...props} />);
-    expect(screen.getByText("Bug or new scope?")).toHaveClass("py-1");
-    expect(icon()).toHaveClass("h-(--size-step-7)");
+    ["default stack", {}, "p-4"],
+    ["compact stack", { density: "compact" }, "p-3"],
+    ["banner", { layout: "banner" }, "p-3"],
+  ] as const)("is the same on all four sides: %s", (_name, props, padding) => {
+    render(<Callout tone="info" title="We plan this shipment with the carrier." {...props} />);
+    const message = screen.getByRole("status");
+    expect(message).toHaveClass(padding);
+    expect(message.className).not.toMatch(/(^|\s)p[xytbse]-/);
   });
 
-  it("leaves compact density as it was", () => {
-    render(<Callout tone="info" density="compact" title="Saved." />);
-    expect(screen.getByRole("status")).toHaveClass("px-3", "py-1.5");
-    expect(screen.getByText("Saved.")).toHaveClass("py-1");
-    expect(icon()).toHaveClass("h-(--size-step-7)");
-  });
-
-  it("leaves the banner layout as it was", () => {
-    render(<Callout layout="banner" tone="info" title="Viewing as Petra" />);
-    expect(screen.getByRole("status")).toHaveClass("px-4", "py-3");
+  it("centres one line of text on the icon, and lets a title with text below it start at the top", () => {
+    const oneLine = "py-[calc((var(--size-step-8)-1lh)/2)]";
+    const { rerender } = render(<Callout tone="info" title="Preview link saved." />);
+    expect(screen.getByText("Preview link saved.")).toHaveClass(oneLine);
+    rerender(<Callout tone="info" description="Preview link saved." />);
+    expect(document.querySelector('[data-slot="callout-body"]')).toHaveClass(oneLine);
+    rerender(<Callout tone="info" title="Preview link saved.">Share it with the client.</Callout>);
+    expect(screen.getByText("Preview link saved.")).not.toHaveClass(oneLine);
+    expect(document.querySelector('[data-slot="callout-message"]')).toHaveClass("gap-0.5");
   });
 });

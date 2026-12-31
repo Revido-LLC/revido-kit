@@ -29,6 +29,7 @@ Closes the sheet. Same as `DialogClose`.
 |---|---|---|---|
 | `asChild` | `boolean` |  | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
+| `height` | `"fixed" \| "content"` |  | `content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at the start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
 | `loading` | `boolean` |  | Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. |
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
@@ -121,7 +122,7 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
-      "default": "secondary"
+      "default": "outline"
     },
     "size": {
       "anyOf": [
@@ -159,6 +160,21 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+    },
+    "height": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "content"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
     },
     "asChild": {
       "type": "boolean",

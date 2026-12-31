@@ -6,9 +6,9 @@ export interface Choice {id: string; label: string; look: Look}
 /** Places to start from. There is no soft or sharp kit behind them. */
 export const STARTING_POINTS = [
   {id: 'kit', label: 'Kit', look: {}},
-  {id: 'soft', label: 'Soft', look: {'radius.button': 8, 'radius.badge': 6, 'shadow.card': 0, 'shadow.hover': 0, 'border.strong': 0.6, 'surface.page.light': '0'}},
-  {id: 'sharp', label: 'Sharp', look: {'radius.button': 2, 'radius.badge': 2, 'radius.control': 2, 'radius.card': 2, 'radius.dialog': 4, 'radius.composer': 4, 'shadow.card': 0, 'border.default': 1.6, 'border.input': 1.8}},
-  {id: 'sheet', label: 'Sheet', look: {'radius.button': 11, 'shadow.button': 1, 'frame.inset': 8, 'sidebar.current': 'raised', 'surface.page.light': '0', 'surface.page.dark': '925', 'surface.canvas.light': '100', 'avatar.color': 'auto', 'colors.gray': '#7A818D'}},
+  {id: 'soft', label: 'Soft', look: {'radius.button': 12, 'radius.badge': 6, 'shadow.card': 0, 'shadow.hover': 0, 'shadow.button': 0, 'shadow.control': 0, 'border.strong': 0.6, 'surface.page.light': '0'}},
+  {id: 'sharp', label: 'Sharp', look: {'radius.button': 2, 'radius.badge': 2, 'radius.control': 2, 'radius.card': 2, 'radius.dialog': 4, 'radius.composer': 4, 'shadow.card': 0, 'shadow.button': 0, 'shadow.control': 0, 'border.default': 1.6, 'border.input': 1.8}},
+  {id: 'sheet', label: 'Sheet', look: {'radius.button': 11, 'frame.inset': 8, 'sidebar.current': 'raised', 'surface.page.light': '0', 'surface.page.dark': '925', 'surface.canvas.light': '100', 'avatar.color': 'auto', 'colors.gray': '#7A818D'}},
 ] as const satisfies readonly Choice[];
 
 /** Yours, not a style: a new starting point keeps these unless it brings its own. */
@@ -31,7 +31,7 @@ const corners = (button: number, badge: number, control: number, card: number, d
 export const CORNERS = [
   {id: 'square', label: 'Square', corner: 0, look: corners(0, 0, 0, 0, 0, 0, 0)},
   {id: 'small', label: 'Small', corner: 5, look: corners(5, 4, 4, 6, 8, 8, 10)},
-  {id: 'round', label: 'Round', corner: 9, look: corners(10, 7, 8, 12, 16, 18, 18)},
+  {id: 'round', label: 'Round', corner: 9, look: corners(8, PILL, 8, 12, 16, 18, 20)},
   {id: 'pill', label: 'Pill', corner: 18, look: corners(PILL, PILL, 6, 8, 10, 18, 20)},
 ] as const;
 
@@ -42,9 +42,9 @@ export function cornersOf(look: Look): string {
 }
 
 export const DEPTHS = [
-  {id: 'flat', label: 'Flat', look: {'shadow.card': 0, 'shadow.hover': 0, 'shadow.button': 0}},
-  {id: 'soft', label: 'Soft', look: {'shadow.card': 1, 'shadow.hover': 1, 'shadow.button': 0}},
-  {id: 'lifted', label: 'Lifted', look: {'shadow.card': 1.8, 'shadow.hover': 1.4, 'shadow.button': 1}},
+  {id: 'flat', label: 'Flat', look: {'shadow.card': 0, 'shadow.hover': 0, 'shadow.button': 0, 'shadow.control': 0}},
+  {id: 'soft', label: 'Soft', look: {'shadow.card': 1, 'shadow.hover': 1, 'shadow.button': 1, 'shadow.control': 1}},
+  {id: 'lifted', label: 'Lifted', look: {'shadow.card': 1.8, 'shadow.hover': 1.4, 'shadow.button': 1.5, 'shadow.control': 1.5}},
 ] as const satisfies readonly Choice[];
 
 export function depthOf(look: Look): string {

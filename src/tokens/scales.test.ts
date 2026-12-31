@@ -48,9 +48,11 @@ describe("frozen semantic baseline", () => {
   // Deliberate interactive-state token changes in both modes (Hendriks audit):
   // border-strong separated from input, and hover/active/selected steps widened.
   // primary-hover now moves away from its label colour, so the label keeps AA for any brand.
+  // Deliberate look of 0.39.0: larger corners of one family (8/12/16) and brighter soft fills behind icons in light mode.
+  const LOOK_CHANGES = /^(radius|radius-(control|card|dialog)|(destructive|success|warning|info)-subtle)$/;
   const INTERACTIVE_STATE_CHANGES = /^(primary-hover|background-hover|background-active|background-selected|accent|border-strong|sidebar-accent)$/;
 
-  it("preserves every resolved value except the deliberate dark-mode and interactive-state changes", () => {
+  it("preserves every resolved value except the deliberate dark-mode, interactive-state and look changes", () => {
     const before = semanticValues(baseline);
     const after = semanticValues(JSON.parse(renderTokensJson(revidoTheme, clampColors)));
     const changed: string[] = [];
@@ -58,7 +60,7 @@ describe("frozen semantic baseline", () => {
       const next = after.get(name);
       if (!next) { changed.push(`${name}: missing`); continue; }
       for (const mode of MODES) {
-        if (old[mode] !== next[mode] && !(mode === "dark" && DARK_CHANGES.test(name)) && !INTERACTIVE_STATE_CHANGES.test(name)) {
+        if (old[mode] !== next[mode] && !(mode === "dark" && DARK_CHANGES.test(name)) && !INTERACTIVE_STATE_CHANGES.test(name) && !LOOK_CHANGES.test(name)) {
           changed.push(`${name} ${mode}: ${old[mode]} → ${next[mode]}`);
         }
       }

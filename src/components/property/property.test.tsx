@@ -66,7 +66,7 @@ describe("PropertySelect", () => {
     const chip = screen.getByRole("button", { name: /Priority/ });
     expect(chip.closest('[data-slot="property-select"]')).toHaveAttribute("data-layout", "chip");
     expect(chip).toHaveTextContent("High");
-    expect(chip).toHaveClass("border", "border-input", "rounded-control", "h-control-height-sm", "items-center");
+    expect(chip).toHaveClass("border", "border-input", "rounded-button", "h-control-height-sm", "items-center");
     expect(chip.querySelector('[data-slot="option-label"]')).toHaveClass("leading-4");
     expect(chip.querySelector(".lucide-chevron-down")).toHaveClass("size-(--size-step-3)");
     press(chip);

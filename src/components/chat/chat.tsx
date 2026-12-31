@@ -1,12 +1,13 @@
 "use client";
 
-import { Ban, Check, CheckCheck, CircleAlert, Clock3, FileText, ImageOff } from "lucide-react";
+import { Ban, Check, CheckCheck, CircleAlert, Clock3, ImageOff } from "lucide-react";
 import { useContext, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { mergeProps, useHover, useObjectRef } from "react-aria";
 import { cn } from "../../lib/cn";
 import { linkedText } from "../link/linked-text";
 import { observeResize } from "../../lib/use-resize-observer";
 import { useKitMessages } from "../../providers/kit-messages";
+import { FileTile } from "../attachment/file-body";
 import { AudioPlayer, type AudioPlayerProps } from "../audio-player/audio-player";
 import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
@@ -161,7 +162,7 @@ function Attachments({ attachments, isFirst, isLast }: { attachments: readonly C
       if (a.kind === "unavailable" || ((a.kind === "audio" || a.kind === "video") && (a.unavailable || !a.children))) return <Unavailable key={a.id} label={a.label} className={insetClass(index)} />;
       if (a.kind === "document") {
         const type = /\.([a-z0-9]{2,4})$/i.exec(a.name)?.[1]?.toUpperCase();
-        const content = <><span className="flex size-(--size-step-9) shrink-0 items-center justify-center rounded-control bg-background-sunken"><Icon as={FileText} size="lg" tone="inherit" /></span><span className="min-w-0 text-start"><span className="block truncate font-medium">{a.name}</span>{a.size || type ? <span className="block text-2xs text-foreground-secondary">{type && a.size ? <span>{type} · </span> : type}{a.size ? <span>{a.size}</span> : null}</span> : null}</span></>;
+        const content = <><FileTile item={{ id: a.id, name: a.name, type: "", size: 0 }} /><span className="min-w-0 text-start"><span className="block truncate font-medium">{a.name}</span>{a.size || type ? <span className="block text-2xs text-foreground-secondary">{type && a.size ? <span>{type} · </span> : type}{a.size ? <span>{a.size}</span> : null}</span> : null}</span></>;
         return a.onOpen ? <Button key={a.id} variant="ghost" onPress={a.onOpen} aria-label={t("Open {name}", { name: a.name })} className={cn(documentClass, insetClass(index))}>{content}</Button> : <div key={a.id} className={cn(documentClass, insetClass(index))}>{content}</div>;
       }
       if (a.kind === "audio" || a.kind === "video") return <div key={a.id} data-slot={`chat-${a.kind}`} role="group" aria-label={a.label} className={cn("min-w-0 overflow-hidden", insetClass(index))}>{a.children}</div>;

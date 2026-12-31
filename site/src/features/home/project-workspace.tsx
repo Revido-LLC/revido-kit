@@ -64,7 +64,7 @@ export function ProjectWorkspace() {
   const blocked = tasks.filter(task => task.status === 'blocked').length;
   const query = search.trim().toLowerCase();
   const visibleTasks = view === 'tasks' && query
-    ? tasks.filter(task => `${task.name} ${task.owner} ${statuses[task.status].label}`.toLowerCase().includes(query))
+    ? tasks.filter(task => `${task.name} ${task.owner} ${statuses.label(task.status)}`.toLowerCase().includes(query))
     : tasks;
 
   return (

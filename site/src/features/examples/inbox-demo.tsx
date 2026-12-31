@@ -130,7 +130,7 @@ function ReplyArea({item, onSend}: {item: Item; onSend: (text: string) => void})
 
 function CustomerPanel({item}: {item: Item}) {
   return <aside aria-label="Customer" className="hidden w-(--size-step-72) shrink-0 flex-col gap-6 overflow-y-auto border-s border-border-subtle p-6 @min-[80rem]/inbox:flex">
-    <div className="flex flex-col items-center gap-1 text-center"><Person item={item} size="2xl" /><SectionHeading title={item.name} level={3} description="Customer since 2024" className="items-center pt-2" /></div>
+    <div className="flex flex-col items-center gap-3 text-center"><Person item={item} size="2xl" /><SectionHeading title={item.name} level={3} description="Customer since 2024" className="items-center" /></div>
     <DescriptionList items={[{term: channelName[item.channel], details: item.address}, {term: 'Last repair', details: '12 January'}, {term: 'Bikes', details: item.company ? '12' : '1'}]} />
   </aside>;
 }

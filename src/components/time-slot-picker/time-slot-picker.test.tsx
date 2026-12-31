@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { I18nProvider } from "react-aria-components";
+import { KitMessagesProvider } from "../../providers/kit-messages";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TimeSlotPicker, type TimeSlot, type TimeSlotPickerProps } from "./time-slot-picker";
 
@@ -81,5 +82,32 @@ describe("TimeSlotPicker", () => {
     render(picker({ slots: [{ start: "soon" }, ...slots("2026-01-12", 1)] }));
     expect(names()).toEqual(["09:00"]);
     expect(renderToString(picker({ slots: slots("2026-01-12", 1), timeZone: undefined }))).toContain("08:00");
+  });
+
+  it("knows a slot by its own text, and otherwise by its moment in UTC", () => {
+    const start = "2026-01-12T09:00:00+01:00";
+    const { rerender } = render(picker({ slots: [{ start }], value: start }));
+    expect(screen.getByRole("radio", { name: "09:00" })).toBeChecked();
+    rerender(picker({ slots: [{ start: new Date(start) }], value: "2026-01-12T08:00:00.000Z" }));
+    expect(screen.getByRole("radio", { name: "09:00" })).toBeChecked();
+  });
+
+  it("forgets its own choice when that time is gone", () => {
+    const { rerender } = render(picker({ slots: slots("2026-01-12", 2) }));
+    fireEvent.click(screen.getByRole("radio", { name: "09:30" }));
+    rerender(picker({ slots: slots("2026-01-13", 2) }));
+    rerender(picker({ slots: slots("2026-01-12", 2) }));
+    for (const radio of screen.getAllByRole("radio")) expect(radio).not.toBeChecked();
+  });
+
+  it("speaks the words of the app", () => {
+    const words = { Morning: "Ochtend", "Loading times…": "Tijden laden…", "No times available": "Geen tijden" };
+    const inDutch = (props: TimeSlotPickerProps) => <KitMessagesProvider messages={words}>{picker(props, "nl-NL")}</KitMessagesProvider>;
+    const { rerender } = render(inDutch({ slots: slots("2026-01-12", 2), isGrouped: true }));
+    expect(screen.getByRole("group", { name: "Ochtend" })).toBeInTheDocument();
+    rerender(inDutch({ slots: [], isLoading: true }));
+    expect(screen.getByRole("status")).toHaveTextContent("Tijden laden…");
+    rerender(inDutch({ slots: [] }));
+    expect(screen.getByText("Geen tijden")).toBeInTheDocument();
   });
 });

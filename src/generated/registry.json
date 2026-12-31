@@ -41112,7 +41112,7 @@
           "name": "value",
           "type": "string",
           "required": false,
-          "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` counts as none.",
+          "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes.",
           "source": "kit"
         }
       ]
@@ -41920,7 +41920,7 @@
         {
           "name": "Hours that cannot be right",
           "description": "The editor points out an end before its start and hours that overlap, once somebody is done with the day.",
-          "code": "<WeeklyHoursEditor label=\"Opening hours\" value={hours} onChange={setHours} firstWeekday={1} />"
+          "code": "<WeeklyHoursEditor label=\"Opening hours\" value={hours} onChange={setHours} firstDayOfWeek=\"mon\" />"
         }
       ],
       "props": [
@@ -41984,11 +41984,11 @@
           "source": "kit"
         },
         {
-          "name": "firstWeekday",
-          "type": "Weekday",
+          "name": "firstDayOfWeek",
+          "type": "\"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
           "required": false,
           "default": "what the locale uses",
-          "description": "The first day of the list, 1 for Monday to 7 for Sunday.",
+          "description": "The first day of the list, as in Calendar.",
           "source": "kit"
         },
         {

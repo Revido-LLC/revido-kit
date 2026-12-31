@@ -20,6 +20,13 @@ describe("weekly hours", () => {
     expect(weeklyHoursProblems([monday("09:00", "17:00"), { weekday: 2, start: "09:00", end: "17:00" }])).toEqual([]);
   });
 
+  it("does not let through what is no time or no weekday", () => {
+    for (const [start, end] of [["09:00", "25:00"], ["abc", "def"], ["", ""], ["-1:00", "09:00"], ["24:00", "24:00"], ["9:00", "10:00"], ["09:60", "10:00"]] as const)
+      expect(weeklyHoursProblems([monday(start, end)]).map(({ problem }) => problem)).toEqual(["format"]);
+    for (const weekday of [0, 8, 1.5]) expect(weeklyHoursProblems([{ ...monday("09:00", "17:00"), weekday: weekday as 1 }])).toHaveLength(1);
+    expect(weeklyHoursProblems([monday("09:00:00", "24:00:00")])).toEqual([]);
+  });
+
   it("adds hours after a break, else in the largest free part, and none to a full day", () => {
     expect(nextRange([monday("09:00", "12:00")])).toEqual({ start: "13:00", end: "17:00" });
     expect(nextRange([monday("09:00", "22:00")])).toEqual({ start: "23:00", end: "24:00" });

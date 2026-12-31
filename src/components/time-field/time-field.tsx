@@ -35,8 +35,11 @@ export interface TimeFieldProps<T extends TimeValue = TimeValue>
   shouldForceLeadingZeros?: boolean;
 }
 
-/** `lg` on touch: a 44px target per segment. It is taller than the frame, which keeps its own height; the focus fill stays inside it. */
-const touchSegment = "pointer-coarse:inline-flex pointer-coarse:h-(--size-step-11) pointer-coarse:min-w-(--size-step-11) pointer-coarse:items-center pointer-coarse:justify-center pointer-coarse:bg-clip-content pointer-coarse:py-1.5 type-literal:pointer-coarse:min-w-0";
+/**
+ * `lg` on touch: a 44px target per segment. It is taller than the frame, which keeps its own height; the focus fill
+ * stays inside it. The separators stay plain text: they carry the direction marks that keep the order from right to left.
+ */
+const touchSegment = "pointer-coarse:inline-flex pointer-coarse:h-(--size-step-11) pointer-coarse:min-w-(--size-step-11) pointer-coarse:items-center pointer-coarse:justify-center pointer-coarse:bg-clip-content pointer-coarse:py-1.5 type-literal:pointer-coarse:inline";
 
 /**
  * A time-of-day field with editable hour, minute and optional second segments,
@@ -65,7 +68,8 @@ export function TimeField<T extends TimeValue = TimeValue>({
     <AriaTimeField {...props} ref={ref} data-slot="time-field" className={cn(fieldStyles.root, className)}>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
       <Group data-slot="time-field-control" className={cn(fieldControlVariants({ size }), controlClassName)}>
-        <DateInput data-slot="time-field-input" className="flex min-w-0 flex-1 items-center">
+        {/* Not flex: the parts are one piece of text, so that right to left the hour still comes before the minutes. */}
+        <DateInput data-slot="time-field-input" className="min-w-0 flex-1 whitespace-nowrap">
           {(segment) => <KitDateSegment segment={segment} className={size === "lg" ? touchSegment : undefined} />}
         </DateInput>
       </Group>

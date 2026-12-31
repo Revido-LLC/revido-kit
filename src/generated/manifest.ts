@@ -31084,9 +31084,9 @@ export const manifest: KitManifest = {
               "properties": {
                 "start": {
                   "anyOf": [{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"string"},{"type":"number"}],
-                  "description": "The moment it starts: a `Date`, ISO text with a time, or milliseconds."
+                  "description": "The moment it starts: a `Date`, milliseconds, or ISO text that ends in `Z` or an offset (\"2026-01-12T09:00:00+01:00\")."
                 },
-                "id": {"type":"string","description":"What `value` and `onChange` use."},
+                "id": {"type":"string","description":"What `value` and `onChange` use. Needed when two slots start at the same moment."},
                 "description": {"x-kit":"node","description":"One short line under the time: \"2 places left\"."},
                 "isDisabled": {"type":"boolean","description":"Shows the time but nobody can choose it."}
               },
@@ -31097,7 +31097,7 @@ export const manifest: KitManifest = {
           },
           "value": {
             "anyOf": [{"type":"string"},{"type":"null"}],
-            "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` counts as none."
+            "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes."
           },
           "defaultValue": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"The slot chosen at the start (uncontrolled).","default":null},
           "timeZone": {"type":"string","description":"IANA zone the times are written in. Say in `description` which one it is when it can differ from the reader's."},
@@ -31138,9 +31138,9 @@ export const manifest: KitManifest = {
                 "properties": {
                   "start": {
                     "anyOf": [{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"string"},{"type":"number"}],
-                    "description": "The moment it starts: a `Date`, ISO text with a time, or milliseconds."
+                    "description": "The moment it starts: a `Date`, milliseconds, or ISO text that ends in `Z` or an offset (\"2026-01-12T09:00:00+01:00\")."
                   },
-                  "id": {"type":"string","description":"What `value` and `onChange` use."},
+                  "id": {"type":"string","description":"What `value` and `onChange` use. Needed when two slots start at the same moment."},
                   "description": {"x-kit":"node","description":"One short line under the time: \"2 places left\"."},
                   "isDisabled": {"type":"boolean","description":"Shows the time but nobody can choose it."}
                 },
@@ -31159,7 +31159,7 @@ export const manifest: KitManifest = {
         "properties": {
           "value": {
             "anyOf": [{"type":"string"},{"type":"null"}],
-            "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` counts as none."
+            "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes."
           }
         },
         "additionalProperties": false
@@ -31594,7 +31594,7 @@ export const manifest: KitManifest = {
           },
           "closedLabel": {"type":"string","description":"Shown beside a day without hours.","default":"Closed"},
           "hourCycle": {"type":"number","enum":[12,24],"description":"12 or 24 hours."},
-          "firstWeekday": {"type":"number","enum":[1,2,3,4,5,6,7],"description":"The first day of the list, 1 for Monday to 7 for Sunday."},
+          "firstDayOfWeek": {"type":"string","enum":["sun","mon","tue","wed","thu","fri","sat"],"description":"The first day of the list, as in Calendar."},
           "isReadOnly": {"type":"boolean","description":"Shows the hours as text."},
           "isDisabled": {"type":"boolean","description":"Nothing can be changed, while saving for example.","default":false},
           "className": {

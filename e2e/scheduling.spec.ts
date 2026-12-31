@@ -67,3 +67,63 @@ test("times and buttons are easy to press on a touch screen", async ({ browser, 
   await expect(page.getByTestId("slot")).toHaveText("2026-01-12T09:00:00.000Z");
   await context.close();
 });
+
+for (const query of ["", "?rtl&locale=he"]) {
+  test(`the parts of a large time are easy to press, stay in the middle and in order on touch ${query}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, baseURL });
+    const page = await context.newPage();
+    await page.goto(`/scheduling.html${query}`);
+    const field = page.locator('[data-slot="time-field"]', { hasText: "Touch" }).locator('[data-slot="time-field-control"]');
+    const box = (await field.boundingBox())!;
+    const [hour, minute] = await Promise.all(["hour", "minute"].map((type) => field.locator(`[data-type="${type}"]`).boundingBox()));
+    for (const part of [hour!, minute!]) {
+      expect(part.width).toBeGreaterThanOrEqual(44);
+      expect(part.height).toBeGreaterThanOrEqual(44);
+      expect(Math.abs(part.y + part.height / 2 - box.y - box.height / 2)).toBeLessThanOrEqual(1.5);
+    }
+    expect(hour!.x + hour!.width).toBeLessThanOrEqual(minute!.x);
+    // Each part takes the taps on its whole area, also beside and below the digits.
+    for (const type of ["hour", "minute"]) for (const [x, y] of [[0.5, 0.5], [0.06, 0.5], [0.94, 0.5], [0.5, 0.08], [0.5, 0.92]] as const) {
+      await page.locator("body").evaluate(() => (document.activeElement as HTMLElement).blur());
+      const part = field.locator(`[data-type="${type}"]`);
+      await part.scrollIntoViewIfNeeded();
+      const at = (await part.boundingBox())!;
+      await page.touchscreen.tap(at.x + at.width * x, at.y + at.height * y);
+      await expect(part).toBeFocused();
+    }
+    await context.close();
+  });
+}
+
+for (const locale of ["he", "ar-EG", "fa-IR"]) {
+  test(`times and dates read in the right order from right to left, ${locale}`, async ({ page }) => {
+    await page.goto(`/scheduling.html?rtl&locale=${locale}`);
+    for (const name of ["Alarm", "Day"]) {
+      await expect(page.locator('[data-type="year"]').first()).toBeVisible();
+      // The field places its parts where the browser puts them in the same text.
+      const [parts, text] = await page.evaluate((label) => {
+        const root = [...document.querySelectorAll("*")].filter((el) => el.textContent?.startsWith(label) && el.querySelector("[data-type]")).at(-1)!;
+        const segments = [...root.querySelectorAll<HTMLElement>("[data-type]")].filter((el) => el.offsetParent && el.dataset.type !== "literal");
+        const line = document.createElement("div");
+        line.append(root.querySelector("[data-type]")!.parentElement!.textContent!);
+        document.querySelector("main")!.append(line);
+        const node = line.firstChild as Text;
+        let from = 0;
+        const plain = segments.map((el) => {
+          const start = node.data.indexOf(el.textContent!, from);
+          from = start + el.textContent!.length;
+          const range = document.createRange();
+          range.setStart(node, start);
+          range.setEnd(node, from);
+          return range.getBoundingClientRect().left;
+        });
+        const order = (lefts: number[]) => lefts.map((left, index) => ({ left, index })).sort((a, b) => a.left - b.left).map(({ index }) => index);
+        return [order(segments.map((el) => el.getBoundingClientRect().left)), order(plain)];
+      }, name);
+      expect(parts.length).toBeGreaterThan(1);
+      expect(parts).toEqual(text);
+    }
+    const [hour, minute] = await Promise.all(["hour", "minute"].map((type) => page.locator(`[data-slot="time-field-input"] [data-type="${type}"]`).first().boundingBox()));
+    expect(hour!.x).toBeLessThan(minute!.x);
+  });
+}

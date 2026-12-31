@@ -13772,7 +13772,7 @@ export const runtimeManifest: RuntimeManifest = {
           },
           "closedLabel": {"type":"string"},
           "hourCycle": {"type":"number","enum":[12,24]},
-          "firstWeekday": {"type":"number","enum":[1,2,3,4,5,6,7]},
+          "firstDayOfWeek": {"type":"string","enum":["sun","mon","tue","wed","thu","fri","sat"]},
           "isReadOnly": {"type":"boolean"},
           "isDisabled": {"type":"boolean"},
           "className": {"type":"string"}

@@ -14,16 +14,20 @@ export interface WeeklyHoursProblem {
   weekday: Weekday;
   /** Which hours of that day, counted from 0. */
   index: number;
-  /** `order`: the end is not after the start. `overlap`: they share time with earlier hours in the list. */
-  problem: "order" | "overlap";
+  /**
+   * `format`: a time is not written as "09:00", or the weekday is not 1 to 7. `order`: the end is not after the start.
+   * `overlap`: they share time with earlier hours in the list.
+   */
+  problem: "format" | "order" | "overlap";
 }
 
 /** @internal */
 export const DAY_END = 1440;
 export type Range = Pick<WeeklyHours, "start" | "end">;
 
-/** Minutes since midnight. An end of "00:00" is the end of the day. @internal */
+/** Minutes since midnight, NaN for what is no time. An end of "00:00" is the end of the day. Databases add seconds. @internal */
 export function minutesOf(time: string, isEnd = false): number {
+  if (!/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?$/.test(time) && !(isEnd && /^24:00(?::00)?$/.test(time))) return NaN;
   const [hour = 0, minute = 0] = time.split(":").map(Number);
   const minutes = hour * 60 + minute;
   return isEnd && minutes === 0 ? DAY_END : minutes;
@@ -43,8 +47,8 @@ export function withHours(hours: readonly WeeklyHours[], weekdays: readonly Week
 }
 
 /**
- * What cannot be saved: an end that is not after its start, and hours of the same day that overlap. Empty when all is
- * well, so `weeklyHoursProblems(hours).length > 0` decides whether to save. The editor shows the same problems.
+ * What cannot be saved: something that is no time, an end that is not after its start, and hours of the same day that
+ * overlap. Empty when all is well, also on the server, so `weeklyHoursProblems(hours).length > 0` decides whether to save. The editor shows the same problems.
  */
 export function weeklyHoursProblems(hours: readonly WeeklyHours[]): WeeklyHoursProblem[] {
   const seen = new Map<Weekday, { start: number; end: number }[]>();
@@ -52,7 +56,8 @@ export function weeklyHoursProblems(hours: readonly WeeklyHours[]): WeeklyHoursP
     const day = seen.get(weekday) ?? [];
     seen.set(weekday, day);
     const start = minutesOf(from), end = minutesOf(to, true), index = day.length;
-    const problem = end <= start ? "order" : day.some((other) => other.end > other.start && start < other.end && end > other.start) ? "overlap" : undefined;
+    const isWritten = !Number.isNaN(start + end) && Number.isInteger(weekday) && weekday >= 1 && weekday <= 7;
+    const problem = !isWritten ? "format" : end <= start ? "order" : day.some((other) => other.end > other.start && start < other.end && end > other.start) ? "overlap" : undefined;
     day.push({ start, end });
     return problem ? [{ weekday, index, problem }] : [];
   });

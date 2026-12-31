@@ -8,13 +8,13 @@ import { clock, toDate } from "../../lib/format-date";
 import type { KitMessageKey } from "../../lib/messages";
 import { useReaderZone } from "../../lib/use-reader-zone";
 import { useKitMessages } from "../../providers/kit-messages";
-import { FieldHelp, FieldLabel, fieldStyles, type FieldChromeProps } from "../field/field";
+import { FieldDescription, FieldError, FieldLabel, fieldStyles, type FieldChromeProps } from "../field/field";
 import { Skeleton } from "../skeleton/skeleton";
 
 export interface TimeSlot {
-  /** The moment it starts: a `Date`, ISO text with a time, or milliseconds. */
+  /** The moment it starts: a `Date`, milliseconds, or ISO text that ends in `Z` or an offset ("2026-01-12T09:00:00+01:00"). */
   start: Date | string | number;
-  /** What `value` and `onChange` use. @default the start as ISO text */
+  /** What `value` and `onChange` use. Needed when two slots start at the same moment. @default `start` when it is text, else its ISO text in UTC */
   id?: string;
   /** One short line under the time: "2 places left". */
   description?: ReactNode;
@@ -26,7 +26,7 @@ export interface TimeSlotPickerProps extends Omit<FieldChromeProps, "errorMessag
   ref?: Ref<HTMLDivElement>;
   /** The free times of one day, in order. Leave out the ones that are taken, or set `isDisabled` to keep them in sight. */
   slots: readonly TimeSlot[];
-  /** The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` counts as none. */
+  /** The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes. */
   value?: string | null;
   /** The slot chosen at the start (uncontrolled). */
   defaultValue?: string | null;
@@ -91,7 +91,7 @@ function showSlots(slots: readonly TimeSlot[], locale: string, timeZone: string 
     if (!date) return [];
     const hour = Number(hourOf.format(date));
     const part: Part = hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening";
-    return [{ id: slot.id ?? date.toISOString(), time: words.format(date), part, slot, date }];
+    return [{ id: slot.id ?? (typeof slot.start === "string" ? slot.start : date.toISOString()), time: words.format(date), part, slot, date }];
   });
   const times = shown.map(({ time }) => time);
   return shown.map(({ date, ...entry }) => (times.indexOf(entry.time) === times.lastIndexOf(entry.time) ? entry : { ...entry, time: `${entry.time} ${zoneOf(date)}` }));
@@ -149,6 +149,8 @@ export function TimeSlotPicker({
   // no slot would be reachable, so the group starts again.
   const [tabStop, setTabStop] = useState<{ id: string | null; round: number }>({ id: null, round: 0 });
   if (tabStop.id !== null && shown.length > 0 && !has(tabStop.id)) setTabStop({ id: null, round: tabStop.round + 1 });
+  // Coming back to a day does not bring back a choice nobody sees any more.
+  if (own !== null && shown.length > 0 && !has(own)) setOwn(null);
 
   const groups = byPart(shown);
   const isSplit = (isGrouped ?? shown.length >= GROUP_FROM) && groups.length > 0;
@@ -173,6 +175,7 @@ export function TimeSlotPicker({
       {...labels}
       ref={ref}
       data-slot="time-slot-picker"
+      orientation="horizontal"
       aria-busy={isLoading || undefined}
       value={has(chosen) ? chosen : null}
       onChange={(id) => {
@@ -190,11 +193,10 @@ export function TimeSlotPicker({
       <div className="flex flex-col gap-4" onFocus={(event) => { if (event.target instanceof HTMLInputElement) setTabStop({ id: event.target.value, round: tabStop.round }); }}>
         {isLoading ? (
           <div className={grid}>
-            <span role="status" className="sr-only">{t("Loading times…")}</span>
             {Array.from({ length: 8 }, (_, index) => <Skeleton key={index} className="h-control-height-md w-full pointer-coarse:h-(--size-step-11)" />)}
           </div>
         ) : shown.length === 0 ? (
-          emptyState ?? <p className="text-body text-foreground-tertiary">{t("No times available")}</p>
+          emptyState ?? <span className="text-body text-foreground-tertiary">{t("No times available")}</span>
         ) : isSplit ? (
           groups.map(({ part, slots: entries }, index) => (
             <div key={entries[0]!.id} role="group" aria-labelledby={`${groupId}-${index}`} className="flex flex-col gap-2">
@@ -206,7 +208,10 @@ export function TimeSlotPicker({
           <div className={grid}>{times(shown)}</div>
         )}
       </div>
-      <FieldHelp description={description} errorMessage={errorMessage} />
+      {/* Always there, or a screen reader does not notice the words in it. */}
+      <span role="status" className="sr-only">{isLoading ? t("Loading times…") : ""}</span>
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      <FieldError>{errorMessage}</FieldError>
     </AriaRadioGroup>
   );
 }

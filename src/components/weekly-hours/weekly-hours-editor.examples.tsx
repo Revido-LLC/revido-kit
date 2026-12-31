@@ -62,8 +62,8 @@ export const { meta, examples } = defineExamples(
     {
       name: "Hours that cannot be right",
       description: "The editor points out an end before its start and hours that overlap, once somebody is done with the day.",
-      render: () => <I18nProvider locale="en-US"><WeeklyHoursEditor className="w-full max-w-(--size-step-130)" label="Opening hours" defaultValue={WRONG} firstWeekday={1} /></I18nProvider>,
-      code: `<WeeklyHoursEditor label="Opening hours" value={hours} onChange={setHours} firstWeekday={1} />`,
+      render: () => <I18nProvider locale="en-US"><WeeklyHoursEditor className="w-full max-w-(--size-step-130)" label="Opening hours" defaultValue={WRONG} firstDayOfWeek="mon" /></I18nProvider>,
+      code: `<WeeklyHoursEditor label="Opening hours" value={hours} onChange={setHours} firstDayOfWeek="mon" />`,
     },
   ],
 );

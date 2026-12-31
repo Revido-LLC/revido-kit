@@ -35,7 +35,7 @@ describe("WeeklyHoursEditor", () => {
     setup([MONDAY], { locale: "en-US" });
     expect(names()[0]).toBe("Sunday");
     cleanup();
-    setup([MONDAY], { firstWeekday: 6 });
+    setup([MONDAY], { firstDayOfWeek: "sat" });
     expect(names().slice(0, 3)).toEqual(["Saturday", "Sunday", "Monday"]);
   });
 
@@ -118,5 +118,20 @@ describe("WeeklyHoursEditor", () => {
     expect(screen.getByText("maandag")).toBeInTheDocument();
     expect(screen.getAllByText("Gesloten")).toHaveLength(6);
     expect(screen.queryByRole("switch")).toBeNull();
+  });
+
+  it("shows hours it cannot read as empty fields that say what to do", () => {
+    const { day } = setup([{ weekday: 1, start: "nine", end: "17:00" }]);
+    expect(day("Monday").getByRole("alert")).toHaveTextContent("Enter a start and an end.");
+  });
+
+  it("leaves the focus alone when the app does not take the change", () => {
+    const value = [{ ...MONDAY, end: "12:00" }];
+    const { rerender } = render(<I18nProvider locale="en-GB"><WeeklyHoursEditor label="Opening hours" value={value} /></I18nProvider>);
+    const add = screen.getByRole("button", { name: "Add hours on Monday" });
+    press(add);
+    act(() => add.blur());
+    rerender(<I18nProvider locale="en-GB"><WeeklyHoursEditor label="Opening hours" value={[...value, { ...MONDAY, start: "13:00" }, { ...MONDAY, start: "18:00", end: "19:00" }]} /></I18nProvider>);
+    expect(document.body).toHaveFocus();
   });
 });

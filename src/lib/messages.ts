@@ -751,6 +751,7 @@ export const kitMessageKeys = [
   "{day}, start {number}",
   "{day}, end",
   "{day}, end {number}",
+  "Enter a start and an end.",
   "The end must be after the start.",
   "These hours overlap.",
   "Add hours on {day}",

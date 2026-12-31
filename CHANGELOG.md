@@ -11,6 +11,10 @@
 
 - `Calendar` and `RangeCalendar` take a `timeZone`: which day is "today" then follows the place that is booked, not the browser. Without it nothing changes.
 
+### Patch Changes
+
+- In languages written from right to left, `TimeField` and `DatePicker` show their parts in the right order: a time read "30:09" in Hebrew and Arabic instead of "09:30". In all languages there is now a space before AM and PM.
+
 ## 0.41.0
 
 ### Minor Changes

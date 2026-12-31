@@ -43,7 +43,7 @@ With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`, as with
 | `defaultValue` | `readonly WeeklyHours[]` | `[]` | The hours at the start (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help, for example the time zone the hours are in. |
 | `errorMessage` | `ReactNode` |  | What is wrong, for example when saving failed. |
-| `firstWeekday` | `Weekday` | `what the locale uses` | The first day of the list, 1 for Monday to 7 for Sunday. |
+| `firstDayOfWeek` | `"sun" \| "mon" \| "tue" \| "wed" \| "thu" \| "fri" \| "sat"` | `what the locale uses` | The first day of the list, as in Calendar. |
 | `hourCycle` | `12 \| 24` | `what the locale uses` | 12 or 24 hours. |
 | `isDisabled` | `boolean` | `false` | Nothing can be changed, while saving for example. |
 | `isReadOnly` | `boolean` |  | Shows the hours as text. |
@@ -83,7 +83,7 @@ The editor points out an end before its start and hours that overlap, once someb
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<WeeklyHoursEditor label="Opening hours" value={hours} onChange={setHours} firstWeekday={1} />
+<WeeklyHoursEditor label="Opening hours" value={hours} onChange={setHours} firstDayOfWeek="mon" />
 ```
 
 ## Tokens
@@ -175,18 +175,18 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "12 or 24 hours."
     },
-    "firstWeekday": {
-      "type": "number",
+    "firstDayOfWeek": {
+      "type": "string",
       "enum": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
       ],
-      "description": "The first day of the list, 1 for Monday to 7 for Sunday."
+      "description": "The first day of the list, as in Calendar."
     },
     "isReadOnly": {
       "type": "boolean",

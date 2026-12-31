@@ -52,7 +52,7 @@ use TimeField; for a date with a time in a form use DatePicker.
 | `name` | `string` |  | Name of the field in a form. |
 | `onChange` | `((value: string, slot: TimeSlot) => void)` |  | Called with the `id` of the chosen slot, and the slot itself. |
 | `timeZone` | `string` | `the zone of the browser` | IANA zone the times are written in. Say in `description` which one it is when it can differ from the reader's. |
-| `value` | `string` |  | The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` counts as none. |
+| `value` | `string` |  | The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes. |
 
 ## Examples
 
@@ -155,11 +155,11 @@ Usage fragment · Supply the application values shown below.
                 "type": "number"
               }
             ],
-            "description": "The moment it starts: a `Date`, ISO text with a time, or milliseconds."
+            "description": "The moment it starts: a `Date`, milliseconds, or ISO text that ends in `Z` or an offset (\"2026-01-12T09:00:00+01:00\")."
           },
           "id": {
             "type": "string",
-            "description": "What `value` and `onChange` use."
+            "description": "What `value` and `onChange` use. Needed when two slots start at the same moment."
           },
           "description": {
             "x-kit": "node",
@@ -186,7 +186,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` counts as none."
+      "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes."
     },
     "defaultValue": {
       "anyOf": [
@@ -291,11 +291,11 @@ Usage fragment · Supply the application values shown below.
                   "type": "number"
                 }
               ],
-              "description": "The moment it starts: a `Date`, ISO text with a time, or milliseconds."
+              "description": "The moment it starts: a `Date`, milliseconds, or ISO text that ends in `Z` or an offset (\"2026-01-12T09:00:00+01:00\")."
             },
             "id": {
               "type": "string",
-              "description": "What `value` and `onChange` use."
+              "description": "What `value` and `onChange` use. Needed when two slots start at the same moment."
             },
             "description": {
               "x-kit": "node",

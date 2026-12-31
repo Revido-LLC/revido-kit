@@ -3,7 +3,7 @@
 import { startOfWeek, isWeekend, CalendarDate, Time } from "@internationalized/date";
 import { Copy, Minus, Plus } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
-import { useLocale } from "react-aria-components";
+import { useLocale, type CalendarProps, type DateValue } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { useDateText } from "../../lib/date-names";
 import { clock } from "../../lib/format-date";
@@ -36,8 +36,8 @@ export interface WeeklyHoursEditorProps {
   closedLabel?: string;
   /** 12 or 24 hours. @default what the locale uses */
   hourCycle?: 12 | 24;
-  /** The first day of the list, 1 for Monday to 7 for Sunday. @default what the locale uses */
-  firstWeekday?: Weekday;
+  /** The first day of the list, as in Calendar. @default what the locale uses */
+  firstDayOfWeek?: CalendarProps<DateValue>["firstDayOfWeek"];
   /** Shows the hours as text. */
   isReadOnly?: boolean;
   /** Nothing can be changed, while saving for example. */
@@ -52,19 +52,20 @@ export interface WeeklyHoursEditorProps {
 /** 1 January 2024 was a Monday. */
 const dateOf = (weekday: Weekday) => new CalendarDate(2024, 1, weekday);
 const weekdayOf = (date: CalendarDate) => (((date.toDate("UTC").getUTCDay() + 6) % 7) + 1) as Weekday;
-const timeOf = (text: string) => { const minutes = minutesOf(text) % DAY_END; return new Time(Math.floor(minutes / 60), minutes % 60); };
+/** Null, an empty field, for what is no time. */
+const timeOf = (text: string, isEnd = false) => { const minutes = minutesOf(text, isEnd) % DAY_END; return Number.isNaN(minutes) ? null : new Time(Math.floor(minutes / 60), minutes % 60); };
 
 /** The days in the order of the reader's calendar, with their names. */
-function useWeek(firstWeekday: Weekday | undefined) {
+function useWeek(firstDayOfWeek: WeeklyHoursEditorProps["firstDayOfWeek"]) {
   const { locale } = useLocale();
   const names = useDateText();
   return useMemo(() => {
-    const first = firstWeekday ?? weekdayOf(startOfWeek(dateOf(1), locale));
+    const first = weekdayOf(startOfWeek(dateOf(7), locale, firstDayOfWeek));
     return Array.from({ length: 7 }, (_, index) => {
       const weekday = (((first - 1 + index) % 7) + 1) as Weekday;
       return { weekday, name: names.weekday(dateOf(weekday), "long"), isWorkday: !isWeekend(dateOf(weekday), locale) };
     });
-  }, [firstWeekday, locale, names]);
+  }, [firstDayOfWeek, locale, names]);
 }
 
 /** The reader's clock: hours as text, and whether an hour has two digits, so the fields read like the text. */
@@ -72,8 +73,9 @@ function useClock(hourCycle: 12 | 24 | undefined) {
   const { locale } = useLocale();
   const words = clock(locale, { timeZone: "UTC", hourCycle });
   const at = (minutes: number) => new Date(Date.UTC(2024, 0, 1, 0, minutes % DAY_END));
+  const write = (minutes: number) => (Number.isNaN(minutes) ? "—" : words.format(at(minutes)));
   return {
-    rangeText: ({ start, end }: Range) => `${words.format(at(minutesOf(start)))} – ${words.format(at(minutesOf(end)))}`,
+    rangeText: ({ start, end }: Range) => `${write(minutesOf(start))} – ${write(minutesOf(end, true))}`,
     hasTwoDigits: words.formatToParts(at(540)).some(({ type, value }) => type === "hour" && value.length === 2),
   };
 }
@@ -94,7 +96,7 @@ function DayRow({ day, week, hours, editor, isDisabled, onRanges, onCopy }: {
   const t = useKitMessages();
   const { rangeText, hasTwoDigits } = useClock(editor.hourCycle);
   const rowRef = useRef<HTMLDivElement>(null);
-  const focusNext = useRef<FocusTarget | undefined>(undefined);
+  const focusNext = useRef<{ target: FocusTarget; count: number } | undefined>(undefined);
   /** What a day had before it was switched off, so switching it on again brings it back. */
   const before = useRef<Range[] | undefined>(undefined);
   const { weekday, name } = day;
@@ -107,16 +109,18 @@ function DayRow({ day, week, hours, editor, isDisabled, onRanges, onCopy }: {
   const problemOf = (index: number) => {
     const problem = problems.find((entry) => entry.index === index)?.problem;
     if (!problem || (knownWhileEditing && !knownWhileEditing.includes(`${index}`))) return undefined;
+    if (problem === "format") return t("Enter a start and an end.");
     return problem === "order" ? t("The end must be after the start.") : t("These hours overlap.");
   };
 
   useEffect(() => {
-    const target = focusNext.current;
-    if (!target) return;
+    const asked = focusNext.current;
     focusNext.current = undefined;
+    // The app may have said no to that change; then this is another one.
+    if (asked?.count !== ranges.length) return;
     const row = rowRef.current;
     const starts = row?.querySelectorAll('[data-part="start"]');
-    const next = target === "add" ? row?.querySelector<HTMLElement>('[data-part="add"]') : starts?.[starts.length - 1]?.querySelector<HTMLElement>('[data-type="hour"]');
+    const next = asked.target === "add" ? row?.querySelector<HTMLElement>('[data-part="add"]') : starts?.[starts.length - 1]?.querySelector<HTMLElement>('[data-type="hour"]');
     next?.focus();
   }, [ranges.length]);
 
@@ -178,7 +182,7 @@ function DayRow({ day, week, hours, editor, isDisabled, onRanges, onCopy }: {
                   {...field}
                   data-part="end"
                   aria-label={isOnly ? t("{day}, end", { day: name }) : t("{day}, end {number}", { day: name, number })}
-                  value={timeOf(range.end)}
+                  value={timeOf(range.end, true)}
                   // Midnight at the end is the end of this day, never the start of it.
                   onChange={(time) => { if (time) change(index, { end: timeText(time.hour * 60 + time.minute || DAY_END) }); }}
                 />
@@ -188,7 +192,7 @@ function DayRow({ day, week, hours, editor, isDisabled, onRanges, onCopy }: {
                     size="icon-sm"
                     disabled={isDisabled}
                     aria-label={t("Remove {hours} on {day}", { hours: rangeText(range), day: name })}
-                    onPress={() => { focusNext.current = "add"; onRanges(ranges.filter((_, each) => each !== index)); }}
+                    onPress={() => { focusNext.current = { target: "add", count: ranges.length - 1 }; onRanges(ranges.filter((_, each) => each !== index)); }}
                   >
                     <Icon as={Minus} size="sm" />
                   </Button>
@@ -208,7 +212,7 @@ function DayRow({ day, week, hours, editor, isDisabled, onRanges, onCopy }: {
             aria-label={t("Add hours on {day}", { day: name })}
             disabled={isDisabled || !added}
             disabledReason={!isDisabled && !added ? t("This day is full") : undefined}
-            onPress={() => { if (added) { focusNext.current = "last-start"; onRanges([...ranges, added]); } }}
+            onPress={() => { if (added) { focusNext.current = { target: "last-start", count: ranges.length + 1 }; onRanges([...ranges, added]); } }}
           >
             <Icon as={Plus} size="sm" />
           </Button>
@@ -251,7 +255,7 @@ export function WeeklyHoursEditor({
   defaultHours = { start: "09:00", end: "17:00" },
   closedLabel,
   hourCycle,
-  firstWeekday,
+  firstDayOfWeek,
   isReadOnly,
   isDisabled = false,
   className,
@@ -260,7 +264,7 @@ export function WeeklyHoursEditor({
 }: WeeklyHoursEditorProps) {
   const t = useKitMessages();
   const id = useId();
-  const week = useWeek(firstWeekday);
+  const week = useWeek(firstDayOfWeek);
   const [own, setOwn] = useState(defaultValue);
   const [copied, setCopied] = useState("");
   const hours = value ?? own;

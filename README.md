@@ -49,6 +49,10 @@ uses `/examples/record-drawer`. Server tools use
 
 ## Setup
 
+`npx @revido/kit init` does the steps below in one go: the stylesheet, the [lint rules](#lint), the provider
+and a script for [`revido check`](#check). It shows every change before it writes, leaves what is there alone,
+and tells you what to do by hand when a file is too unusual to change. Run it again after an update.
+
 **1. CSS** — once, in your global stylesheet:
 
 ```css
@@ -217,9 +221,44 @@ Build every screen from the `Page` family so titles, actions, toolbars and spaci
 The bar's title is the page's only `h1`; record pages pass the record name as `title` (and `ancestors`
 with real names when the route has ids). Without a `PageProvider`, `PageHeader` renders a classic header.
 
+## Check
+
+`npx @revido/kit check` shows how far an app uses the Kit, and where it does not:
+
+```text
+Revido Kit 0.40.0 check
+
+Score 96 of 100: 412 elements in 58 files, 19 findings.
+
+                     Found  Baseline    New
+Kit components           4         4      0
+Restyled components     12        11      1
+Spacing                  3         3      0
+
+Restyled components. Use the prop the message names; className is for placement only.
+  src/billing/plan.tsx:31:15  restyle  …
+```
+
+The score is the share of elements without a finding. The check runs the Kit's [lint rules](#lint) through the
+app's own ESLint (9 or 10), so your ignores, options and `eslint-disable` comments count. Tests and stories are left out.
+
+An app that already has findings starts with a baseline, and gets better from there:
+
+1. `npx @revido/kit check --save` writes today's findings to `kit-baseline.json`. Commit it.
+2. From then on only findings above the baseline fail the check, per file and per rule.
+3. After fixing or deleting some, run `--save` again. The baseline can only get smaller, except for a rule that came with a newer Kit.
+
+Run it in CI next to your tests; it exits with 1 when something new came in:
+
+```yaml
+- run: npx @revido/kit check
+```
+
+`npx @revido/kit check src/billing` checks one folder or file, `--all` lists every finding and `--json` prints the result as data.
+
 ## Lint
 
-Install the optional ESLint peers in your app. The preset works on ESLint 9 and 10:
+`npx @revido/kit init` sets this up. By hand: install the optional ESLint peers in your app. The preset works on ESLint 9 and 10:
 
 ```bash
 pnpm add -D eslint eslint-plugin-better-tailwindcss
@@ -230,6 +269,10 @@ pnpm add -D eslint eslint-plugin-better-tailwindcss
 import { kitEslint } from "@revido/kit/eslint";
 export default [...kitEslint({ tailwindEntry: "src/app/globals.css", allowRawScales: ["src/charts/**"] })];
 ```
+
+The preset also sets two rules of ESLint itself, `no-restricted-imports` and `no-restricted-syntax`. ESLint keeps
+only the last list of a rule, so if your config has its own, put the Kit's preset above it to keep yours, or add
+yours to a list that has both.
 
 The rules are the same ones the Revido ERP runs. Messages are written as fix
 instructions for people and coding agents; `eslint --fix` applies the safe
@@ -269,7 +312,8 @@ line above:
 Start with `@revido/kit/llms.txt` and `@revido/kit/docs/<component>.md`
 (resolved through the installed package), or the same pages at [kit.revido.co](https://kit.revido.co/llms.txt).
 `npx @revido/kit find <words>` searches the installed version and `npx @revido/kit docs <Component>`
-prints one page, so an agent never has to guess an API.
+prints one page, so an agent never has to guess an API. Before finishing, `npx @revido/kit check <files>` shows
+what does not follow the Kit, with the fix.
 When the Revido MCP gateway is connected, use `search_kit`,
 `get_kit_component`, `get_kit_tokens`, and `validate_kit_snippet` to look up
 components and tokens and check UI snippets. Run `validate_kit_snippet` (or the

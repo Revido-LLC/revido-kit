@@ -2,6 +2,7 @@ import {existsSync} from 'node:fs';
 import {expect,test,type Locator,type Page} from '@playwright/test';
 import registry from '@revido/kit/registry.json' with {type:'json'};
 import {jobNeighbors,railOrder,toIndexComponents} from '../src/features/catalog/index-model';
+import { expectCopied } from './clipboard';
 
 const all=toIndexComponents(registry.components);
 const header=(page:Page)=>page.locator('[data-component-header]');
@@ -52,9 +53,10 @@ test.describe('component examples',()=>{
   const first=block(page,0);
   await selectTab(first.getByRole('tab',{name:'Code'}));
   const snippet=(await first.locator('pre').innerText()).trim();
-  await first.getByRole('button',{name:'Copy fragment'}).click();
-  await expect(first.getByRole('button',{name:'Copied'})).toBeVisible();
-  expect((await page.evaluate(()=>navigator.clipboard.readText())).trim()).toBe(snippet);
+  await expectCopied(page,async()=>{
+   await first.getByRole('button',{name:'Copy fragment'}).click();
+   await expect(first.getByRole('button',{name:'Copied'})).toBeVisible();
+  },text=>expect(text.trim()).toBe(snippet));
  });
  test('every registry example gets its own block',async({page})=>{
   const button=registry.components.find(item=>item.slug==='button')!;

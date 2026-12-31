@@ -13,6 +13,14 @@ on:
         description: Publish the validated artifact publicly to npm
         type: boolean
         default: false
+      staged:
+        description: Only stage it on npm (tag next); a maintainer then approves it by hand
+        type: boolean
+        default: false
+      check_access:
+        description: Release nothing; prove that npm lets this workflow publish and move tags
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -20,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   validate:
-    if: github.ref == 'refs/heads/staging'
+    if: github.ref == 'refs/heads/staging' && inputs.check_access != true
     runs-on: [self-hosted, celesto-large]
     timeout-minutes: 25
     steps:
@@ -55,7 +63,7 @@ jobs:
           pnpm pack --pack-destination "$RUNNER_TEMP/kit-artifact"
           cd "$RUNNER_TEMP/kit-artifact"
           set -- ./*.tgz
-          [ "$#" -eq 1 ] && [ -f "$1" ]
+          if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then echo 'Expected exactly one package' >&2; exit 1; fi
           ARTIFACT_PATH="$PWD/$1"
           sha256sum "$1" > SHA256SUMS
           # The same verifier the publish job runs, so a dry run catches a package file the allow-list doesn't know.
@@ -71,7 +79,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   publish:
-    if: inputs.publish == true && github.ref == 'refs/heads/staging'
+    if: inputs.publish == true && inputs.check_access != true && github.ref == 'refs/heads/staging'
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -99,19 +107,21 @@ jobs:
             const ok = (major === 22 && (minor > 22 || (minor === 22 && patch >= 2))) || (major === 24 && minor >= 15) || major >= 26;
             if (!ok) { console.error(`Node ${process.version} is outside npm 12.2.2 engines (^22.22.2 || ^24.15.0 || >=26)`); process.exit(1); }
             console.log(`Node ${process.version} satisfies npm 12.2.2`);'
-      - name: Install npm 12 for staged publishing
+      - name: Install npm 12 for trusted and staged publishing
         run: |
           npm install --global npm@12.2.2
           test "$(npm --version)" = 12.2.2
-      - name: Verify artifact and stage immutable version
+      - name: Verify artifact and publish immutable version
         env:
           EXPECTED_VERSION: ${{ inputs.version }}
+          # A run that a workflow started by itself never publishes without an approval.
+          STAGED: ${{ inputs.staged || github.actor == 'github-actions[bot]' }}
         run: |
           set -eu
           cd "$RUNNER_TEMP/kit-artifact"
           sha256sum --check SHA256SUMS
           set -- ./*.tgz
-          [ "$#" -eq 1 ] && [ -f "$1" ]
+          if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then echo 'Expected exactly one package' >&2; exit 1; fi
           ARTIFACT_PATH="$PWD/$1"
           ARTIFACT_SHA=$(sha256sum "$ARTIFACT_PATH" | cut -d ' ' -f 1)
           node "$GITHUB_WORKSPACE/scripts/release-artifact.ts" "$ARTIFACT_PATH" "$ARTIFACT_SHA" "$EXPECTED_VERSION"
@@ -122,7 +132,62 @@ jobs:
             cat "$RUNNER_TEMP/npm-view-error" >&2
             exit 1
           fi
-          # Trusted publishing (OIDC, id-token: write) authenticates this step with stage-publish-only permission; no npm token is stored.
+          # Trusted publishing (OIDC, id-token: write) authenticates this step; no npm token is stored.
           # npm adds a provenance attestation by itself when the source repository is public;
           # an explicit --provenance fails with E422 while revido-kit is private.
-          npm stage publish "$ARTIFACT_PATH" --ignore-scripts --access public --tag next
+          if [ "$STAGED" = true ]; then
+            npm stage publish "$ARTIFACT_PATH" --ignore-scripts --access public --tag next
+            exit 0
+          fi
+          # `latest` may only move forward, whatever version this run was started with.
+          LATEST=$(npm view @revido/kit dist-tags.latest)
+          node -e '
+            const [next, latest] = process.argv.slice(1).map((v) => v.split(".").map(Number));
+            const step = next.map((n, i) => n - latest[i]).find((n) => n !== 0) ?? 0;
+            if (!(step > 0)) { console.error(`${process.argv[1]} is not newer than latest ${process.argv[2]}`); process.exit(1); }' "$EXPECTED_VERSION" "$LATEST"
+          if ! npm publish "$ARTIFACT_PATH" --ignore-scripts --access public --tag latest; then
+            echo '::error::npm did not publish; its reason is above. If it is a permission: the trusted publisher needs "Allow npm publish" in the package settings on npmjs.com (docs/releases.md). Or run this workflow again with staged on.'
+            exit 1
+          fi
+          # `next` follows, when the publisher may also move tags.
+          npm dist-tag add "@revido/kit@$EXPECTED_VERSION" next || { sleep 20; npm dist-tag add "@revido/kit@$EXPECTED_VERSION" next; } || echo '::warning::latest is published, but next was not moved; npm gives the reason above.'
+  # Uses the real permissions without a new version. A tag of its own always sends a real change to npm.
+  # Versions cannot be overwritten, so publishing `latest` again always fails; --force lets npm's registry
+  # answer instead of the command line. That answer is a strong hint; only a release is full proof.
+  access:
+    if: inputs.check_access == true && github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: npm-public-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: |
+          npm install --global npm@12.2.2
+          test "$(npm --version)" = 12.2.2
+      - name: Add and remove a tag
+        run: |
+          # A run that stopped halfway can have left the tag behind; adding it again would then prove nothing.
+          npm dist-tag rm @revido/kit access-check 2>/dev/null || true
+          LATEST=$(npm view @revido/kit dist-tags.latest)
+          npm dist-tag add "@revido/kit@$LATEST" access-check | tee added
+          grep -qF '+access-check' added
+          npm dist-tag rm @revido/kit access-check || { sleep 5; npm dist-tag rm @revido/kit access-check; }
+      - name: Try to publish latest again
+        if: success() || failure()
+        run: |
+          test "$(npm --version)" = 12.2.2
+          cd "$RUNNER_TEMP"
+          npm pack @revido/kit@latest > /dev/null
+          if npm publish ./revido-kit-*.tgz --force --ignore-scripts --access public --tag access-check --loglevel verbose > answer 2>&1; then
+            echo '::error::npm accepted a version that already exists'; exit 1
+          fi
+          grep -iE 'oidc|npm error' answer | tail -20
+          grep -qi 'oidc.*success' answer
+          grep -qiE 'previously published|cannot publish over' answer

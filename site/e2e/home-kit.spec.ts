@@ -1,4 +1,5 @@
 import {test, expect, type Page} from '@playwright/test';
+import { expectCopied } from './clipboard';
 
 /** Hold the builder in its connecting state: without a builder at all, the page switches to its "unavailable" content. */
 async function keepBuilderConnecting(page: Page) {
@@ -211,9 +212,10 @@ test('RevOS leads the homepage with the starter and a copyable agent prompt', as
   await expect(hero.getByRole('link',{name:'Read the quickstart'})).toHaveAttribute('href','/docs');
   const copy=hero.getByRole('button',{name:'Copy RevOS agent prompt'});
   await expect(copy).toBeInViewport();
-  await copy.click();
-  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('Run pnpm check');
-  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('DataTable and Sheet');
+  await expectCopied(page,()=>copy.click(),text=>{
+    expect(text).toContain('Run pnpm check');
+    expect(text).toContain('DataTable and Sheet');
+  });
 });
 
 test('a RevOS project opens on a phone and saves back to the live table', async ({page})=>{

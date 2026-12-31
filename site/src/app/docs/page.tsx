@@ -42,6 +42,9 @@ export default function Docs() {
       <h2>Before you start</h2>
       <p>Revido Kit is available on the <Link href={`https://www.npmjs.com/package/${installPackage}`}>public npm registry</Link> without registry credentials. {verifiedVersion ? 'This guide installs the version used by the component demos.' : 'This guide installs the public release. The local catalog may show upcoming APIs.'}</p>
       <p>The Kit uses React 19, Tailwind CSS v4, <code>lucide-react</code> and <code>motion</code>. Next.js is optional and is needed for the Next.js adapter. The editor is a separate optional entry point.</p>
+      <h2>Set up in one step</h2>
+      <p>After installing, run this in your app. It adds the styles, the Kit&apos;s lint rules, the provider and a check script, and shows every change before it writes. The steps below explain each part, for when you prefer to do it by hand.</p>
+      <CodeBlock label="Setup command code">{'npx @revido/kit init'}</CodeBlock>
       <h2>1. Add styles</h2>
       <p>Import Tailwind and the Kit styles once in your global stylesheet:</p>
       <CodeBlock label="Global stylesheet code">{`@import "tailwindcss";\n@import "${installPackage}/css";`}</CodeBlock>
@@ -66,12 +69,17 @@ export default function Docs() {
       <CodeBlock label="Button example code">{`import { Button } from "${installPackage}";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</CodeBlock>
       <p>Use labels for form fields and accessible names for icon-only controls. Each component reference includes its documented keyboard behavior and usage guidance where available.</p>
       <Link href="/components">Browse components <Icon as={ArrowUpRight} size="sm" /></Link>
+      <h2 id="check">Check your app</h2>
+      <p>See how far your app uses the Kit, from 0 to 100, and each place that does not, with its file, line and fix:</p>
+      <CodeBlock label="Check command code">{'npx @revido/kit check'}</CodeBlock>
+      <p>For an app that already exists, <code>npx @revido/kit check --save</code> accepts what is there today in <code>kit-baseline.json</code>. From then on only new findings fail, so you can run the check on every pull request. The baseline can only get smaller.</p>
       <h2 id="coding-agents">Use the Kit with AI agents</h2>
       <p>Every component page has a <strong>Use with AI</strong> menu: copy a ready-made prompt for Claude Code, Cursor, Codex or Lovable, copy the page as Markdown, or open it in Claude, ChatGPT or Cursor. Agents can also read the Kit directly:</p>
       <ul>
         <li><Link href="/llms.txt">llms.txt</Link>: the Kit-wide styling rules and an index of every component.</li>
         <li>Read each component as Markdown at <code>/components/&lt;name&gt;.md</code>, with props, keyboard behaviour and examples.</li>
         <li>In an existing project, open <code>dist/generated/llms.txt</code> and <code>dist/generated/docs/</code> inside the installed Kit package to find guidance for its exact version.</li>
+        <li>Let your agent run <code>npx @revido/kit check</code> before it finishes: each finding names the fix.</li>
       </ul>
       <h2>Compose a page</h2>
       <p>Start a chat, edit the preview, and select Download React project to keep a runnable Vite project. The preview and download use Kit components and synthetic sample data. Run these commands in the downloaded project.</p>

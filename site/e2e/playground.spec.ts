@@ -1,4 +1,5 @@
 import {expect,test,type Locator,type Page} from '@playwright/test';
+import { expectCopied } from './clipboard';
 
 const ready = (page: Page) => expect(page.locator('[data-playground][data-ready=true]')).toBeVisible({timeout:60_000});
 const open = async (page: Page, search = '', size = {width:1440,height:900}) => {
@@ -273,19 +274,16 @@ test.describe('the editor', () => {
   test('the theme leaves as text for an agent, code, CSS, JSON or a link', async ({page,context}) => {
     await context.grantPermissions(['clipboard-read','clipboard-write']);
     await open(page,'?radius.button=9&name=Spoke%20Workshop');
-    const copied = () => page.evaluate(() => navigator.clipboard.readText());
     await page.getByRole('button',{name:'Use theme'}).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toContainText('name: "spoke-workshop"');
-    await dialog.getByRole('button',{name:'Copy',exact:true}).click();
-    await expect.poll(copied).toContain('/playground?radius.button=9&name=Spoke%20Workshop');
+    await expectCopied(page, () => dialog.getByRole('button',{name:/^(Copy|Copied)$/}).click(), text => expect(text).toContain('/playground?radius.button=9&name=Spoke%20Workshop'));
     for (const [form, text] of [['Code','radius: { button: 9 }'],['CSS','--radius-button: 0.5625rem'],['JSON','"button": 9']] as const) {
       await dialog.getByRole('radio',{name:form}).click();
       await expect(dialog).toContainText(text);
     }
     await dialog.getByRole('button',{name:'Close'}).click();
-    await page.getByRole('button',{name:'Share'}).click();
-    await expect.poll(copied).toMatch(/^http.*\/playground\?radius\.button=9&name=Spoke%20Workshop$/);
+    await expectCopied(page, () => page.getByRole('button',{name:/^(Share|Link copied)$/}).click(), text => expect(text).toMatch(/^http.*\/playground\?radius\.button=9&name=Spoke%20Workshop$/));
   });
 
   test('a pasted color only changes the brand color', async ({page}) => {

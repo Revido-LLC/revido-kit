@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { createDataTableColumnHelper, DataTable } from "./data-table";
@@ -666,6 +667,41 @@ describe("DataTable", () => {
       cleanup();
       render(<DataTable aria-label="Work" data={WORK} columns={all.slice(0, 4)} narrowColumns={{ kind: "labelled" }} />);
       expect(places()[1]).toEqual(["meta", "Type"]);
+    });
+
+    it("reads the name of a column from a header that is a component, also for the sort menu", () => {
+      const columns = work.columns([
+        work.accessor("title", { header: "Title" }), work.accessor("kind", { header: "Type" }),
+        work.accessor("points", { header: () => <span>Story points</span> }),
+        work.display({ id: "actions", header: "Actions", cell: () => <Button aria-label="More">…</Button> }),
+      ]);
+      render(<DataTable aria-label="Work" data={WORK} columns={columns} columnAlign={{ points: "end", actions: "end" }} />);
+      expect(places()).toEqual([["title", null], ["meta", null], ["meta", "Story points"], ["end", null]]);
+      fireEvent.click(within(document.querySelector<HTMLElement>('[data-slot="data-table-narrow-bar"]')!).getByRole("button", { hidden: true }));
+      expect(screen.getByRole("menuitemradio", { name: "Story points" })).toBeInTheDocument();
+    });
+
+    it("puts values where they belong in the page the server sends", () => {
+      const columns = work.columns([
+        work.display({ id: "expand", cell: () => <Button aria-label="Open">›</Button> }), work.display({ id: "name", header: () => <span>Name</span>, cell: ({ row }) => row.original.title }),
+        work.accessor("kind", { header: "Type" }), work.accessor("points", { header: () => <span>Points</span> }),
+      ]);
+      const html = renderToString(<DataTable aria-label="Work" data={WORK.slice(0, 1)} columns={columns} />);
+      expect([...html.matchAll(/data-narrow="(\w+)"/g)].map((match) => match[1])).toEqual(["lead", "title", "meta", "meta"]);
+    });
+
+    it("keeps an icon and an expand button before the title, which also names the row", () => {
+      const columns = work.columns([
+        work.display({ id: "expand", header: () => <span className="sr-only" />, cell: () => <Button aria-label="Open">›</Button> }),
+        work.display({ id: "icon", cell: () => <svg /> }),
+        work.accessor("title", { header: () => <b>Title</b> }), work.accessor("kind", { header: "Type" }),
+        work.display({ id: "parts", header: "Parts", cell: () => <div>3 parts</div> }),
+      ]);
+      const { rerender } = render(<DataTable aria-label="Work" data={WORK} columns={columns} />);
+      expect(places().map(([place]) => place)).toEqual(["lead", "lead", "title", "meta", "meta"]);
+      expect(screen.getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Audit", "Docs"]);
+      rerender(<DataTable aria-label="Work" data={WORK} columns={columns} narrowColumns={{ kind: "title", icon: "hidden", title: "labelled" }} />);
+      expect(places()).toEqual([["lead", null], ["hidden", null], ["meta", "Title"], ["title", null], ["meta", null]]);
     });
 
     it("keeps its columns with two of them, with narrowLayout scroll, and with a sticky first column", () => {

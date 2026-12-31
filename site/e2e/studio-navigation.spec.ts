@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import { expectCopied } from './clipboard';
 const kitPackage = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {version:string};
 test('keeps one studio and its draft across workspace navigation without inference',async({page})=>{
  page.on('console',message=>console.log('browser:',message.type(),message.text()));
@@ -36,6 +37,5 @@ test('says plainly that generation is off and still offers starters, examples an
  await expect(page.locator('#main-content').getByRole('link',{name:'Run a working example'})).toHaveAttribute('href','/examples');
  await page.getByRole('textbox',{name:'What page do you want to build?'}).fill('A client directory');
  await expect(page.getByRole('button',{name:'Send'})).toBeDisabled();
- await page.getByRole('button',{name:'Copy prompt for a coding agent'}).click();
- await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('A client directory');
+ await expectCopied(page,()=>page.getByRole('button',{name:'Copy prompt for a coding agent'}).click(),text=>expect(text).toContain('A client directory'));
 });

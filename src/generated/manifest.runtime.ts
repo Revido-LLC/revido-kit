@@ -3,7 +3,7 @@ import type { RuntimeManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const runtimeManifest: RuntimeManifest = {
-  "kitVersion": "0.39.1",
+  "kitVersion": "0.40.0",
   "schemaVersion": 1,
   "components": [
     {
@@ -3062,7 +3062,7 @@ export const runtimeManifest: RuntimeManifest = {
           "density": {"type":"string","enum":["compact","comfortable"]},
           "striped": {"type":"boolean"},
           "narrowLayout": {"type":"string","enum":["stack","scroll"]},
-          "narrowColumns": {"type":"object","properties":{},"additionalProperties":{"type":"string","enum":["meta","labelled","end","hidden"]}},
+          "narrowColumns": {"type":"object","properties":{},"additionalProperties":{"type":"string","enum":["title","meta","labelled","end","hidden"]}},
           "stickyFirstColumn": {"type":"boolean"},
           "stickyHeader": {"type":"boolean"},
           "stickyBottomRowId": {"type":"string"},

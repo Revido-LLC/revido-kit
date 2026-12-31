@@ -45,18 +45,21 @@ test("suggestions from a search", async ({ page }) => {
 
 test("paste reads names and lists, and leaves plain words alone", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/recipients.html");
   const paste = async (text: string) => {
     await page.evaluate((copied) => navigator.clipboard.writeText(copied), text);
     await field(page).press("ControlOrMeta+v");
   };
-  await paste('Mark Visser <mark@example.com>, "Bos, Lisa" <lisa@example.com>;amir@example.org\nnot an address');
-  expect(await emails(page)).toEqual(["mark@example.com", "lisa@example.com", "amir@example.org", "not an address"]);
-  await expect(chip(page, "not an address, Not a valid address")).toBeVisible();
-  await paste("sofia");
-  await expect(field(page)).toHaveValue("sofia");
-  await paste("@example.net");
-  expect(await emails(page)).toHaveLength(5);
+  // A test that runs next to this one can use the clipboard in between: start again.
+  await expect(async () => {
+    await page.goto("/recipients.html");
+    await paste('Mark Visser <mark@example.com>, "Bos, Lisa" <lisa@example.com>;amir@example.org\nnot an address');
+    expect(await emails(page)).toEqual(["mark@example.com", "lisa@example.com", "amir@example.org", "not an address"]);
+    await expect(chip(page, "not an address, Not a valid address")).toBeVisible({ timeout: 1000 });
+    await paste("sofia");
+    await expect(field(page)).toHaveValue("sofia", { timeout: 1000 });
+    await paste("@example.net");
+    expect(await emails(page)).toHaveLength(5);
+  }).toPass({ timeout: 20_000 });
 });
 
 test("the keyboard walks, edits, moves and removes chips", async ({ page }) => {

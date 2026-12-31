@@ -616,6 +616,7 @@ function renderLlms(components: RegistryComponent[]): string {
     "## Find a component",
     "",
     "- `npx @revido/kit find <words>` searches the installed Kit; `npx @revido/kit docs <Component>` prints its page. Both read the version in node_modules.",
+    "- `npx @revido/kit init` sets up an app: stylesheet, lint rules, provider and check script. `npx @revido/kit check` scores how far the app uses the Kit, lists each place that does not with its fix, and fails on new ones.",
     "- `@revido/kit/skill/references/components.md` lists when to use, and when not to use, every component.",
     "",
     "## Tokens",

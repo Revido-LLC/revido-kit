@@ -9,7 +9,7 @@
  *    manifest is publishable (publint) and its types resolve (attw).
  * 3. Install it into two fresh apps — Next.js 16 with pnpm (strict layout,
  *    no transpilePackages) and Vite with npm (hoisted layout) — and build them.
- * 4. Lint a deliberately bad Next.js fixture and assert the Kit instructions.
+ * 4. Lint a deliberately bad Next.js fixture and assert the Kit instructions; run the installed `revido check` on it.
  * 5. Node checks: one React Aria copy, plain Node can import the ESM entries,
  *    Vite emitted the font files, only the app that imports /map ships its loader.
  *    The Next.js app installs pdf.js and sets the loader; the Vite app has no pdf.js at all.
@@ -87,6 +87,33 @@ function checkLint(nextDir: string) {
   }
   if (problems.length) fail([...problems, `lint output:\n${result}`]);
   console.log("[kit smoke] ✓ lint fixture fails with all four Kit instructions and the restyle report");
+}
+
+/** The installed command finds the same faults, accepts them once in a baseline, and then fails only on new ones. */
+function checkCommand(nextDir: string) {
+  const revido = (...args: string[]) => {
+    try {
+      return { status: 0, text: output("pnpm", ["exec", "revido", "check", ...args], { cwd: nextDir, stdio: ["ignore", "pipe", "pipe"] }) };
+    } catch (error) {
+      const failed = error as { status?: number; stdout?: string; stderr?: string };
+      return { status: failed.status, text: `${failed.stdout ?? ""}${failed.stderr ?? ""}` };
+    }
+  };
+  const bad = join(nextDir, "lint-fixture/bad.tsx");
+  const source = readFileSync(bad, "utf8");
+  const problems: string[] = [];
+  const expectRun = (name: string, run: { status?: number; text: string }, status: number, words: string[]) => {
+    if (run.status !== status) problems.push(`revido check, ${name}: exit ${run.status}, expected ${status}\n${run.text}`);
+    for (const word of words) if (!run.text.includes(word)) problems.push(`revido check, ${name}: missing ${JSON.stringify(word)}\n${run.text}`);
+  };
+  expectRun("no baseline", revido(), 1, ["lint-fixture/bad.tsx:", "palette-color", "arbitrary-color", "native-element", "restyle", "Failed."]);
+  expectRun("save", revido("--save"), 0, ["Saved kit-baseline.json"]);
+  expectRun("baseline", revido(), 0, ["Passed."]);
+  writeFileSync(bad, source.replace("<button>x</button>", "<button>x</button><button>y</button>"));
+  expectRun("new finding", revido(), 1, ["native-element", "2 found, 1 allowed"]);
+  writeFileSync(bad, source);
+  if (problems.length) fail(problems);
+  console.log("[kit smoke] ✓ the installed revido check fails on new findings only");
 }
 
 function stageFixture(name: "next" | "vite", tgz: string) {
@@ -272,6 +299,7 @@ function main() {
   stageRecipes(nextDir, "app");
   run("pnpm", ["build"], { cwd: nextDir, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" } });
   checkLint(nextDir);
+  checkCommand(nextDir);
   run("npm", ["install", "--no-audit", "--no-fund"], { cwd: viteDir });
   stageRecipes(viteDir, "src");
   run("npm", ["run", "build"], { cwd: viteDir });

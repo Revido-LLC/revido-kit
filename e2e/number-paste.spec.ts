@@ -13,11 +13,14 @@ for (const { before, text } of replacements) {
     await page.goto("/field-format.html");
     const field = page.getByRole("textbox", { name: "Amount" });
 
-    await field.fill(before);
-    await page.evaluate((value) => navigator.clipboard.writeText(value), text);
-    await field.press("ControlOrMeta+a");
-    await field.press("ControlOrMeta+v");
-    await expect(field).toHaveValue(text);
+    // A test that runs next to this one can use the clipboard in between: paste again.
+    await expect(async () => {
+      await field.fill(before);
+      await page.evaluate((value) => navigator.clipboard.writeText(value), text);
+      await field.press("ControlOrMeta+a");
+      await field.press("ControlOrMeta+v");
+      await expect(field).toHaveValue(text, { timeout: 1000 });
+    }).toPass({ timeout: 10_000 });
 
     // Some on-screen keyboards and tools replace the selection without a paste event.
     await field.fill(before);
@@ -194,11 +197,13 @@ test("other whole digits can be pasted over the old ones", async ({ page, contex
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/field-format.html");
   const field = page.getByRole("textbox", { name: "Amount" });
-  await field.fill("250.5");
-  await page.evaluate(() => navigator.clipboard.writeText("1,250"));
-  await select(field, 0, 3);
-  await field.press("ControlOrMeta+v");
-  await expect(field).toHaveValue("1,250.5");
+  await expect(async () => {
+    await field.fill("250.5");
+    await page.evaluate(() => navigator.clipboard.writeText("1,250"));
+    await select(field, 0, 3);
+    await field.press("ControlOrMeta+v");
+    await expect(field).toHaveValue("1,250.5", { timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
 });
 
 test("a word can be deleted and brought back", { tag: "@webkit" }, async ({ page }) => {

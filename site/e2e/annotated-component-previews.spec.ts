@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import { expectCopied } from './clipboard';
 
 test('the address preview uses the edge country and opens flagged choices on focus', async ({page}) => {
   await page.route('**/api/country', route => route.fulfill({json:{country:'NL'}}));
@@ -124,13 +125,14 @@ test('AI prompt and code tab copy the same complete range example', async ({page
   await page.getByRole('tab', {name:'Code'}).click();
   const source = (await page.locator('[data-example-block] pre').innerText()).trim();
   expect(source).toContain('export default function RangeFormats');
-  await page.getByRole('button', {name:'Copy runnable example'}).click();
-  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(source);
-  await page.getByRole('button', {name:'Use with AI'}).click();
-  await page.getByRole('menuitem',{name:/Copy prompt for your AI agent/}).click();
-  await expect(page.getByText('Prompt copied. Paste it into your AI agent.')).toBeVisible();
-  const prompt = await page.evaluate(()=>navigator.clipboard.readText());
-  expect(prompt).toContain(source);
-  expect(prompt).toContain('development preview');
-  expect(prompt).not.toMatch(/npm install --save-exact @revido(?:-llc)?\/kit@/);
+  await expectCopied(page, () => page.getByRole('button', {name:'Copy runnable example'}).click(), text => expect(text).toBe(source));
+  await expectCopied(page, async () => {
+    await page.getByRole('button', {name:'Use with AI'}).click();
+    await page.getByRole('menuitem',{name:/Copy prompt for your AI agent/}).click();
+    await expect(page.getByText('Prompt copied. Paste it into your AI agent.').first()).toBeVisible();
+  }, prompt => {
+    expect(prompt).toContain(source);
+    expect(prompt).toContain('development preview');
+    expect(prompt).not.toMatch(/npm install --save-exact @revido(?:-llc)?\/kit@/);
+  });
 });

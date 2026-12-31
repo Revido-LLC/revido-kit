@@ -1,5 +1,13 @@
 # @revido/kit
 
+## 0.40.0
+
+### Minor Changes
+
+- `revido check` shows how far an app uses the Kit: a score from 0 to 100, the findings per kind (plain elements, restyled components, colors, spacing, sizes, conflicts) and each place with its file, line and fix. It runs the Kit's lint rules through the app's own ESLint. `revido check --save` accepts what is there today in `kit-baseline.json`; from then on only new findings fail, and the baseline can only get smaller. Run it in CI, and let coding agents run it before they finish.
+
+  `revido init` now sets up a whole app: besides the stylesheet it adds the lint rules to your ESLint config, the provider around your app and a `kit:check` script. It shows every change first, leaves what is there alone, and says what to do by hand when a file is too unusual to change. Run it again in an app that already uses the Kit to add what is missing.
+
 ## 0.39.1
 
 ### Patch Changes

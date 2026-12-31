@@ -137,8 +137,11 @@ test.describe("CurrencyField", () => {
       await page.keyboard.press("ControlOrMeta+v");
     };
     for (const [text, value] of [["12 500", "12500"], ["12,500", "12500"], ["12.500,00", "12500"], ["12.500", "12.5"], ["3,80", "3.8"], ["-4", "null"]] as const) {
-      await paste(text);
-      await expect(page.getByTestId("price")).toHaveText(value);
+      // A test that runs next to this one can use the clipboard in between: paste again.
+      await expect(async () => {
+        await paste(text);
+        await expect(page.getByTestId("price")).toHaveText(value, { timeout: 1000 });
+      }).toPass({ timeout: 10_000 });
     }
     await expect(price(page)).toHaveValue("-4");
   });

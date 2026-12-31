@@ -1,6 +1,6 @@
 ---
 name: revido-kit
-description: Use when building, editing, or composing React UI screens, forms, dashboards, or JSON specs with @revido/kit, or when fixing revido-kit/no-kit-restyle or revido-kit/no-margin lint errors.
+description: Use when building, editing, or composing React UI screens, forms, dashboards, or JSON specs with @revido/kit, or when fixing findings of `revido check`, revido-kit/no-kit-restyle or revido-kit/no-margin.
 ---
 
 # Revido Kit
@@ -20,6 +20,8 @@ The installed package documents itself, for its exact version. Never guess a com
 1. `npx @revido/kit find date range` searches components by need. The full list, with when to use and when not to use each, is [references/components.md](references/components.md).
 2. `npx @revido/kit docs DateRangePicker` prints props, keyboard behaviour and working examples. The same text is in `node_modules/@revido/kit/dist/generated/docs/<slug>.md`.
 3. Copy the closest example, then change it. `npx @revido/kit add-recipe <slug>` writes it into the project.
+
+A project without the Kit's styles, lint rules or provider: run `npx @revido/kit init` first.
 
 ## Resolution Hierarchy
 
@@ -74,7 +76,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.39.1",
+  "kitVersion": "0.40.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {
@@ -110,7 +112,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ## Verification Gate
 
-1. Run `kitEslint` with `--max-warnings 0` (treats `revido-kit/no-kit-restyle` and `revido-kit/no-margin` warnings as errors).
+1. Run `npx @revido/kit check`. It lists what does not follow the Kit, with file, line and fix, and fails on anything new. Fix every new finding; also run it on the files you changed with `--all`. Never raise `kit-baseline.json` by hand, and never add an `eslint-disable` comment to get past it: only when no prop or part of the Kit fits, with the reason in the comment. After fixing old findings, run it with `--save`.
 2. Run TypeScript check (`tsc --noEmit`).
 3. Run the project's tests, then complete the main interaction in a browser at desktop and phone widths.
 4. Verify light and dark themes render with no console errors.

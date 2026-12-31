@@ -8,6 +8,7 @@ import { Avatar } from "../avatar/avatar";
 import { Badge, BADGE_CATEGORY_TONES, BADGE_STATUS_TONES, type BadgeStatusTone } from "../badge/badge";
 import { CountChip } from "../count-chip/count-chip";
 import { FilterChips, type FilterField, type FilterValue } from "../filter-bar/filter-bar";
+import { SectionHeading } from "../section-heading/section-heading";
 import { TagField } from "../tag-field/tag-field";
 import { Chip } from "./chip";
 
@@ -37,7 +38,7 @@ const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 );
 const Family = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section aria-label={title} className="flex min-w-0 flex-col gap-3"><h3 className="text-sm font-semibold text-foreground">{title}</h3>{children}</section>
+  <section aria-label={title} className="flex min-w-0 flex-col gap-3"><SectionHeading title={title} level={3} />{children}</section>
 );
 
 function Filters({ isDisabled }: { isDisabled?: boolean }) {

@@ -266,9 +266,15 @@ describe("kitEslint", () => {
       expect(kitEslint({ margins: "error" })[0]!.rules["revido-kit/no-margin"]).toBe("error");
     });
 
+    it("asks for the Kit's own parts, except the ones the app keeps", () => {
+      expect(kitEslint()[0]!.rules["revido-kit/no-own-part"]).toEqual(["warn", { importSources: DEFAULT_SOURCES, except: [] }]);
+      expect(kitEslint({ ownParts: "error", allowOwnParts: ["heading"] })[0]!.rules["revido-kit/no-own-part"]).toEqual(["error", { importSources: DEFAULT_SOURCES, except: ["heading"] }]);
+      expect(kitEslint({ ownParts: "off" })[0]!.rules["revido-kit/no-own-part"]).toBe("off");
+    });
+
     it("registers both rule names and re-exports the classifier", () => {
       const plugin = kitEslint()[0]!.plugins["revido-kit"] as { rules: Record<string, unknown> };
-      expect(Object.keys(plugin.rules).sort()).toEqual(["no-cut-off-button", "no-kit-restyle", "no-kit-restyle-strict", "no-margin"]);
+      expect(Object.keys(plugin.rules).sort()).toEqual(["no-cut-off-button", "no-kit-restyle", "no-kit-restyle-strict", "no-margin", "no-own-part"]);
       expect(plugin.rules["no-kit-restyle"]).toBe(plugin.rules["no-kit-restyle-strict"]);
       expect([classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS].every(Boolean)).toBe(true);
       expect(DEFAULT_KIT_SOURCES).toEqual(DEFAULT_SOURCES);

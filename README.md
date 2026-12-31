@@ -289,6 +289,8 @@ Options:
 - `margins`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-margin`, below.
 - `cutOffButtons`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-cut-off-button`: a `Button` is one
   line high, so one that holds a column, a line break or blocks under each other needs `height="content"`.
+- `ownParts`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-own-part`, below.
+- `allowOwnParts`: parts this app may write itself: `"heading"`, `"date"`, `"status"`, `"confirm"`, `"person"`, `"icon-size"`.
 - `kitImportSources`: extra import paths (re-export shims) whose components count as
   Kit components; an entry ending in `*` is a prefix match.
 
@@ -306,6 +308,18 @@ line above:
 {/* spacing-exception: the table runs to the edge of its padded page */}
 <div className="-mx-4">
 ```
+
+`revido-kit/no-own-part` reports the small things every app writes again, each a little different on every screen,
+and names the part of the Kit for it:
+
+| Written by hand | Use |
+| --- | --- |
+| A heading with its own size: `<h2 className="text-lg font-semibold">` | `SectionHeading`, with a count, a line of text and actions |
+| `toLocaleDateString()`, `Intl.DateTimeFormat`, `format()` of date-fns in a screen | `<DateText value={…} />`, or `formatDate()` for a string: "30 Dec 2026", and "2 hours ago" within the last week |
+| A tone picked from a status: `<Badge tone={status === "paid" ? "success" : "neutral"}>` | One `defineStatuses({ … })` with the words and colors, shown with `<Status of={…} value={…} />` |
+| `window.confirm()`, `alert()`, `prompt()` | `const confirm = useConfirm()`, then `if (await confirm({ title: "Delete the task?", danger: true }))`; `toast` to tell something |
+| An `Avatar` with the same name beside it | `<PersonName name={…} src={…} />` |
+| A size on a Lucide icon: `<Check className="size-4" />` | `<Icon as={Check} size="md" />`: xs 12, sm 14, md 16, lg 20, xl 24px |
 
 ## For coding agents
 

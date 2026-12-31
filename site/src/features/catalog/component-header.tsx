@@ -1,10 +1,11 @@
 import type {ReactNode} from 'react';
-import {Badge, Breadcrumbs, Icon, Link, PageHeader} from '@revido/kit';
+import {Breadcrumbs, Icon, Link, PageHeader, Status, defineStatuses} from '@revido/kit';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {JOBS} from './component-jobs';
 import {RegistryText} from './registry-text';
 import type {IndexComponent} from './index-model';
 
+const componentStatuses = defineStatuses({stable: {label: 'Stable', tone: 'success'}, beta: {label: 'Beta', tone: 'warning'}});
 const navLink = 'group inline-flex items-center gap-1.5 rounded-control border border-border bg-background-raised px-3 py-1.5 text-xs font-medium text-foreground-secondary transition-[color,border-color,box-shadow] duration-(--duration-fast) ease-standard hover:border-primary hover:text-foreground hover:shadow-control-hover focus-visible:ring-3 focus-visible:ring-primary/30 active:shadow-control-active motion-reduce:transition-none';
 const navIcon = 'transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none';
 
@@ -23,7 +24,7 @@ export function ComponentHeader({component, prev, next, actions}: {component: In
         className="component-header-title"
         title={component.component}
         description={<RegistryText>{component.description}</RegistryText>}
-        accessory={<Badge tone={component.status === 'stable' ? 'success' : 'warning'}>{component.status}</Badge>}
+        accessory={<Status of={componentStatuses} value={component.status} />}
       >
         {actions}
       </PageHeader>

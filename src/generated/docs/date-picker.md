@@ -8,7 +8,7 @@
 - Live docs: https://kit.revido.co/components/date-picker
 
 A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),
-optionally shown as "Sep 26th, 2026" or "26 Sep, 2026" when not editing
+optionally shown as "Sep 26th, 2026" or "26 Sep 2026" when not editing
 (`displayFormat`), and a calendar popover. 32px, 6px radius. Values are
 `@internationalized/date` objects; `minValue`, `maxValue` and
 `isDateUnavailable` constrain both typing and the calendar.
@@ -52,7 +52,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `className` | `string` |  | Classes for the root (label + field + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered field. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
-| `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
+| `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
 | `emptyLabel` | `string` |  | Empty ghost trigger text; typing is available inside the popover. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
@@ -260,7 +260,7 @@ Usage fragment · Supply the application values shown below.
         "month-day",
         "day-month"
       ],
-      "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+      "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
       "default": "numeric"
     },
     "label": {

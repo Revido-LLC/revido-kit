@@ -918,6 +918,11 @@
       "source": "src/components/alert-dialog/alert-dialog.examples.tsx",
       "examples": [
         {
+          "name": "Asking from code",
+          "description": "`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done.",
+          "code": "const confirm = useConfirm();\n\nasync function removeComment() {\n  const isDeleted = await confirm({\n    danger: true,\n    title: \"Delete this comment?\",\n    description: \"It is removed for everyone. This can't be undone.\",\n    onConfirm: () => api.deleteComment(comment.id),\n  });\n  if (isDeleted) toast.success(\"Comment deleted\");\n}"
+        },
+        {
           "name": "Destructive",
           "description": "Danger confirm, Cancel focused, never closes on backdrop click.",
           "code": "<DialogTrigger>\n  <Button variant=\"danger\">Delete project</Button>\n  <AlertDialog\n    danger\n    title=\"Delete Website redesign?\"\n    description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n    confirmLabel=\"Delete project\"\n    onConfirm={deleteProject}\n  />\n</DialogTrigger>"
@@ -11794,7 +11799,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
-      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nFor a language the browser has no data for, translate the month and weekday lists,\nthe pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the\nKit's messages.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
+      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nFor a language the browser has no data for, translate the month and weekday lists,\nthe pattern `{month}/{day}/{year}`, `dd`, `mm`, `yyyy`, `Previous` and `Next` in the\nKit's messages.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the\ncurrent date while rendering, which stops `next build`. See \"Next.js Cache Components\" in the README.",
       "whenToUse": [
         "Dates in forms and filters (due date, invoice date).",
         "Periods — DateRangePicker."
@@ -11928,7 +11933,7 @@
           "type": "DisplayFormat",
           "required": false,
           "default": "\"numeric\"",
-          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
           "source": "kit"
         },
         {
@@ -12170,7 +12175,7 @@
           "type": "DisplayFormat",
           "required": false,
           "default": "\"numeric\"",
-          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
           "source": "kit"
         },
         {
@@ -12302,6 +12307,114 @@
           "required": false,
           "description": "The current value (controlled).",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "date-text",
+      "component": "DateText",
+      "category": "data-display",
+      "status": "stable",
+      "description": "A date or time as text: \"3 hours ago\" within the last week, then \"30 Dec 2026\". formatDate gives the same words outside a component.",
+      "docs": "A date or time as text, the same in every table, list and record. The full date is in its tooltip and a \"3 minutes\nago\" keeps counting. To choose a date use DatePicker; for text outside a component use `formatDate`.",
+      "whenToUse": [
+        "Every date in a table, list, card or record: created, updated, due, paid.",
+        "\"2026-12-30\" without a time, such as a due date: it stays the same day in every time zone."
+      ],
+      "whenNotToUse": [
+        "Choosing a date — use DatePicker.",
+        "A history of events — use Timeline, which groups them by day."
+      ],
+      "keyboard": [
+        "Adds no focus stop. The full date is in the title and in the time element's dateTime."
+      ],
+      "tokens": [
+        "foreground-tertiary"
+      ],
+      "related": [
+        "DatePicker",
+        "Timeline",
+        "Amount"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "value": {
+          "type": "text",
+          "default": "2026-12-30T11:00:00Z",
+          "description": "ISO text, or a day such as 2026-12-30"
+        },
+        "format": {
+          "type": "select",
+          "options": [
+            "auto",
+            "relative",
+            "date",
+            "dateTime",
+            "time"
+          ],
+          "default": "auto"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/date-text/date-text.examples.tsx",
+      "examples": [
+        {
+          "name": "Formats",
+          "description": "`auto` counts within the last week and then writes the date. The other formats never switch.",
+          "code": "<DateText value={task.updatedAt} />\n<DateText value={invoice.sentAt} format=\"dateTime\" timeZone={project.timeZone} />"
+        },
+        {
+          "name": "No date",
+          "description": "A missing date is a dash that a screen reader hears as \"No date\". Say more with `fallback`.",
+          "code": "<DateText value={invoice.paidAt} />\n<DateText value={task.dueDate} fallback=\"Not planned yet\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "DateValueInput | null | undefined",
+          "required": true,
+          "description": "A `Date`, ISO text or milliseconds; \"2026-12-30\" is a day without a time and is the same day everywhere.",
+          "source": "kit"
+        },
+        {
+          "name": "fallback",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"—\"",
+          "description": "Shown when there is no date.",
+          "source": "kit"
+        },
+        {
+          "name": "format",
+          "type": "DateFormat",
+          "required": false,
+          "default": "\"auto\"",
+          "description": "`auto`: \"3 hours ago\" within the last week, then \"30 Dec 2026\". `relative`: always counted from now. `date`,\n`dateTime` (\"30 Dec 2026, 14:05\") and `time` never change.",
+          "source": "kit"
+        },
+        {
+          "name": "now",
+          "type": "Date | number",
+          "required": false,
+          "description": "The moment \"ago\" counts from, for tests and pictures. Without it the text follows the clock.",
+          "source": "kit"
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "required": false,
+          "default": "the zone of the browser",
+          "description": "IANA zone, for example the one of the project.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
         }
       ]
     },
@@ -19164,7 +19277,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Root context for Kit messages, locale, navigation, icons and motion.",
-      "docs": "Root provider for Revido Kit. Wrap the app once.\nLucide defaults to 16px with a non-scaling 1.5px stroke; explicit icon\nprops and CSS size classes still win. Theming is pure CSS (tokens + `.dark`).\nAlso provides motion for the Kit's animated components (see `motion`).",
+      "docs": "Root provider for Revido Kit. Wrap the app once.\nLucide defaults to 16px with a non-scaling 1.5px stroke; explicit icon\nprops and CSS size classes still win. Theming is pure CSS (tokens + `.dark`).\nAlso provides motion for the Kit's animated components (see `motion`) and the place `useConfirm` opens its dialog.",
       "whenToUse": [
         "Wrap the application once before rendering Kit controls.",
         "Nest a provider to override locale or messages for a subtree."
@@ -26812,6 +26925,140 @@
       "composedWith": "Peek"
     },
     {
+      "slug": "person-name",
+      "component": "PersonName",
+      "category": "data-display",
+      "status": "stable",
+      "description": "A person or company with their picture and name, and a second line for a role or email.",
+      "docs": "A person with their picture and name, for an assignee, an author or a client in a table, list or record. A long name\nends in \"…\". To choose a person use PropertySelect with `personOption`; for several people use AvatarGroup.",
+      "whenToUse": [
+        "An assignee, author, owner or client in a table, list, card or record.",
+        "Nobody yet: without a name it says \"Unassigned\"."
+      ],
+      "whenNotToUse": [
+        "Choosing a person — use PropertySelect with personOption.",
+        "Several people in one place — use AvatarGroup.",
+        "Only the picture — use Avatar."
+      ],
+      "keyboard": [
+        "Adds no focus stop. Put it in a Link or ListRowButton when it opens something."
+      ],
+      "tokens": [
+        "foreground",
+        "foreground-tertiary"
+      ],
+      "related": [
+        "Avatar",
+        "AvatarGroup",
+        "PropertySelect"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "name": {
+          "type": "text",
+          "default": "Ada Lovelace"
+        },
+        "description": {
+          "type": "text",
+          "default": ""
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "shape": {
+          "type": "select",
+          "options": [
+            "person",
+            "company"
+          ],
+          "default": "person"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/person-name/person-name.examples.tsx",
+      "examples": [
+        {
+          "name": "Sizes",
+          "description": "The picture follows the text: one line, or two with a description.",
+          "code": "<PersonName name={task.assignee?.name} src={task.assignee?.avatarUrl} />\n<PersonName name={user.name} src={user.avatarUrl} description={user.email} size=\"lg\" />\n<PersonName name={client.name} src={client.logoUrl} shape=\"company\" />"
+        },
+        {
+          "name": "Nobody and long names",
+          "description": "No name reads \"Unassigned\", or your own words. A long name ends in \"…\" and shows whole in its title.",
+          "code": "<PersonName name={task.assignee?.name} />\n<PersonName name={project.owner?.name} fallback=\"No owner yet\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "name",
+          "type": "string | null | undefined",
+          "required": true,
+          "description": "The person's or company's name. Without one, `fallback` shows.",
+          "source": "kit"
+        },
+        {
+          "name": "color",
+          "type": "AvatarColor",
+          "required": false,
+          "default": "the theme's `avatar.color`",
+          "description": "Color of the initials.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Role, email or company, on a second line.",
+          "source": "kit"
+        },
+        {
+          "name": "fallback",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"Unassigned\"",
+          "description": "Shown when there is nobody.",
+          "source": "kit"
+        },
+        {
+          "name": "shape",
+          "type": "AvatarShape",
+          "required": false,
+          "default": "\"person\"",
+          "description": "`person` (round) or `company` (rounded square).",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Size of the text and the picture: `sm` in a dense list, `lg` at the top of a record.",
+          "source": "kit"
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "Picture; the initials show without it.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "phone-field",
       "component": "PhoneField",
       "category": "forms",
@@ -33139,6 +33386,148 @@
       ]
     },
     {
+      "slug": "section-heading",
+      "component": "SectionHeading",
+      "category": "layout",
+      "status": "stable",
+      "description": "The heading above a part of a page, with its count, one line of explanation and actions in one row.",
+      "docs": "The heading above a part of a page, with its count, one line of explanation and actions. The space below it comes from\nthe parent's gap. For the page's own title use PageHeader, inside a Card use CardHeader, and for a part that folds\nuse Disclosure.",
+      "whenToUse": [
+        "A part of a page or panel: Team, Open invoices, Danger zone.",
+        "A group inside a list or panel, with size=\"sm\"."
+      ],
+      "whenNotToUse": [
+        "The page's own title — use PageHeader.",
+        "Inside a Card — use CardHeader with CardTitle.",
+        "A part that folds — use Disclosure."
+      ],
+      "keyboard": [
+        "The heading adds no focus stop; its actions come after it in the tab order."
+      ],
+      "tokens": [
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary"
+      ],
+      "related": [
+        "PageHeader",
+        "CardHeader",
+        "Disclosure"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "title": {
+          "type": "text",
+          "default": "Team"
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "count": {
+          "type": "number",
+          "default": 4,
+          "min": 0,
+          "max": 200,
+          "step": 1
+        },
+        "description": {
+          "type": "text",
+          "default": "People who can open this project."
+        },
+        "hasActions": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/section-heading/section-heading.examples.tsx",
+      "examples": [
+        {
+          "name": "Above a list",
+          "description": "The parent's gap makes the space below the heading. A long title wraps, and the actions move under it when there is no room.",
+          "code": "<section aria-labelledby=\"team-heading\" className=\"flex flex-col gap-3\">\n  <SectionHeading headingId=\"team-heading\" title=\"Team\" count={people.length} description=\"People who can open this project.\"\n    actions={<Button size=\"sm\" variant=\"outline\"><Plus aria-hidden />Invite</Button>} />\n  <Card padding=\"md\">{people.map((person) => <PersonName key={person.id} name={person.name} description={person.role} />)}</Card>\n</section>"
+        },
+        {
+          "name": "Sizes",
+          "description": "`lg` for the main parts of a page, `md` for a section and `sm` for a group inside a panel. `level` sets the outline and does not change the look.",
+          "code": "<SectionHeading size=\"lg\" title=\"Delivery\" count={3} />\n<SectionHeading title=\"Open invoices\" count={3} level={3} />\n<SectionHeading size=\"sm\" title=\"Assigned to you\" count={3} level={4} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "What the section holds: \"Team\", \"Open invoices\".",
+          "source": "kit"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Buttons or a menu at the end of the title's row.",
+          "source": "kit"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "description": "Number of items, after the title.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One line about the section, under the title.",
+          "source": "kit"
+        },
+        {
+          "name": "headingId",
+          "type": "string",
+          "required": false,
+          "description": "`id` of the heading itself, for `aria-labelledby` on the section.",
+          "source": "kit"
+        },
+        {
+          "name": "level",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "2",
+          "description": "Outline level of the heading; it does not change the look.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "`sm` for a group inside a panel or list, `md` for a section, `lg` for the main parts of a page.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "segmented-control",
       "component": "SegmentedControl",
       "category": "navigation",
@@ -37221,6 +37610,125 @@
           "type": "ReactNode",
           "required": false,
           "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "status",
+      "component": "Status",
+      "category": "data-display",
+      "status": "stable",
+      "description": "Shows a status from one defineStatuses, so its words and color are the same on every screen.",
+      "docs": "The status of something, looking the same wherever it shows. The words and colors live in one `defineStatuses`, so a\nscreen never picks a color by itself. For a kind instead of a state (a tag, a type) use Badge with a category tone.",
+      "whenToUse": [
+        "The state of anything: an invoice, a task, a deployment, a member.",
+        "Choices for a status: options() gives Select, PropertySelect and filters the same words and glyphs."
+      ],
+      "whenNotToUse": [
+        "A kind instead of a state (a tag, a type) — use Badge with a category tone.",
+        "A message about a problem — use Notice."
+      ],
+      "keyboard": [
+        "Adds no focus stop; the status is read as its words."
+      ],
+      "tokens": [
+        "badge-success",
+        "badge-warning",
+        "badge-danger",
+        "badge-info",
+        "badge-neutral"
+      ],
+      "related": [
+        "Badge",
+        "StatusIcon",
+        "PropertySelect"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "value": {
+          "type": "select",
+          "options": [
+            "draft",
+            "sent",
+            "paid",
+            "overdue"
+          ],
+          "default": "paid"
+        },
+        "variant": {
+          "type": "select",
+          "options": [
+            "badge",
+            "label"
+          ],
+          "default": "badge"
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md"
+          ],
+          "default": "md"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/status/status.examples.tsx",
+      "examples": [
+        {
+          "name": "One definition",
+          "description": "Define the statuses next to their type. A value the definition does not have, such as one a newer server sends, reads as its own words in gray.",
+          "code": "// invoice-status.ts, next to the type\nexport const invoiceStatuses = defineStatuses({\n  draft: { label: \"Draft\" },\n  sent: { label: \"Sent\", tone: \"info\" },\n  paid: { label: \"Paid\", tone: \"success\" },\n  overdue: { label: \"Overdue\", tone: \"danger\" },\n});\n\n// any screen\n<Status of={invoiceStatuses} value={invoice.status} />"
+        },
+        {
+          "name": "Workflow",
+          "description": "With a `category` the status gets the glyph of a work item. `variant=\"badge\"` puts it in a chip.",
+          "code": "export const taskStatuses = defineStatuses({\n  todo: { label: \"To do\", category: \"todo\" },\n  doing: { label: \"In progress\", category: \"in-progress\" },\n  review: { label: \"In review\", category: \"in-review\" },\n  done: { label: \"Done\", category: \"done\" },\n});\n\n<Status of={taskStatuses} value={task.status} />\n<Status of={taskStatuses} value={task.status} variant=\"badge\" />"
+        },
+        {
+          "name": "Choosing one",
+          "description": "The same definition fills a picker.",
+          "code": "<PropertySelect label=\"Status\" value={task.status} onChange={setStatus} options={taskStatuses.options()} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "of",
+          "type": "StatusSet<string>",
+          "required": true,
+          "description": "The statuses, from `defineStatuses`.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "The value to show. One the definition does not have reads as its own words, in gray.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Height of the badge.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "\"badge\" | \"label\"",
+          "required": false,
+          "default": "\"label\" for a workflow (a status with a `category`), otherwise \"badge\"",
+          "description": "`badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists.",
+          "source": "kit"
         },
         {
           "name": "className",

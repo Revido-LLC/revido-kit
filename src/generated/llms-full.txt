@@ -2,7 +2,7 @@
 
 > Themable React Aria component system for application interfaces. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.
 
-Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens. The same pages ship in the package as `@revido/kit/docs/<slug>.md` for the exact version you installed; live demos are at https://kit.revido.co/components.
+Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Never write these by hand, `revido-kit/no-own-part` reports them: a heading of a section is `SectionHeading`, a date is `DateText` or `formatDate()`, a status is one `defineStatuses()` shown with `Status`, a question before deleting is `useConfirm()`, a person is `PersonName`, and an icon with a size is `<Icon as={…} size="sm" />`. Every component page below is Markdown with props, examples and tokens. The same pages ship in the package as `@revido/kit/docs/<slug>.md` for the exact version you installed; live demos are at https://kit.revido.co/components.
 
 Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: https://kit.revido.co/docs.
 
@@ -146,6 +146,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [CountryFlag](https://kit.revido.co/components/country-flag.md) [beta]: A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.
 - [DataGrid](https://kit.revido.co/components/data-grid.md) [beta]: Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.
 - [DataTable](https://kit.revido.co/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
+- [DateText](https://kit.revido.co/components/date-text.md): A date or time as text: "3 hours ago" within the last week, then "30 Dec 2026". formatDate gives the same words outside a component.
 - [DescriptionList](https://kit.revido.co/components/description-list.md) [beta]: Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.
 - [EmailMessage](https://kit.revido.co/components/email-message.md) [beta]: An email someone received or sent, in the reading layout of an inbox, alone or in an EmailThread.
 - [EmailThread](https://kit.revido.co/components/email-thread.md) [beta]: An email conversation: the subject as a heading, its emails with a hairline between them, and a long run of older
@@ -177,6 +178,7 @@ property slots.
 - [Option](https://kit.revido.co/components/option.md): One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.
 - [OptionItemContent](https://kit.revido.co/components/option-item-content.md): Shared option row anatomy.
 - [OptionLeadingContent](https://kit.revido.co/components/option-leading-content.md): The same decorative 16px leading box in lists, selected values and chips.
+- [PersonName](https://kit.revido.co/components/person-name.md): A person or company with their picture and name, and a second line for a role or email.
 - [PriorityIcon](https://kit.revido.co/components/priority-icon.md): The Kit priority glyph family: increasing bars, an urgent alert, and no priority.
 - [ProjectCard](https://kit.revido.co/components/project-card.md) [beta]: A project summary with optional status, context and metric.
 - [PropertyValue](https://kit.revido.co/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
@@ -195,6 +197,7 @@ property slots.
 - [StatCard](https://kit.revido.co/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 - [StatCardAction](https://kit.revido.co/components/stat-card-action.md): Compact ghost button for a StatCard footer.
 - [StatGroup](https://kit.revido.co/components/stat-group.md): Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows.
+- [Status](https://kit.revido.co/components/status.md): Shows a status from one defineStatuses, so its words and color are the same on every screen.
 - [StatusIcon](https://kit.revido.co/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.
 - [StatusLabel](https://kit.revido.co/components/status-label.md): Status icon + status name — the standard way to show a work item's status.
 - [Table](https://kit.revido.co/components/table.md): A plain semantic table with the same light header band and rows as DataTable and DataGrid.
@@ -394,6 +397,7 @@ a resize cursor; hover → stronger, dragging → primary, keyboard focus → so
 halo.
 - [ResizablePanel](https://kit.revido.co/components/resizable-panel.md) [beta]: One pane of a `ResizableGroup`.
 - [ResponsivePanel](https://kit.revido.co/components/responsive-panel.md) [beta]: An inline detail or composer panel that becomes a focus-contained phone dialog.
+- [SectionHeading](https://kit.revido.co/components/section-heading.md): The heading above a part of a page, with its count, one line of explanation and actions in one row.
 - [Separator](https://kit.revido.co/components/separator.md) [beta]: A 1px legible rule between groups of content, horizontal or vertical.
 - [Slot](https://kit.revido.co/components/slot.md): Merges props into its single child for Kit asChild compositions.
 - [ThreadHeader](https://kit.revido.co/components/thread-header.md) [beta]: The top of a conversation or record pane: who it is, one quiet line, and its actions.
@@ -2080,6 +2084,26 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 
 ## Examples
+
+### Asking from code
+
+`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const confirm = useConfirm();
+
+async function removeComment() {
+  const isDeleted = await confirm({
+    danger: true,
+    title: "Delete this comment?",
+    description: "It is removed for everyone. This can't be undone.",
+    onConfirm: () => api.deleteComment(comment.id),
+  });
+  if (isDeleted) toast.success("Comment deleted");
+}
+```
 
 ### Destructive
 
@@ -20481,7 +20505,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - Live docs: https://kit.revido.co/components/date-picker
 
 A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),
-optionally shown as "Sep 26th, 2026" or "26 Sep, 2026" when not editing
+optionally shown as "Sep 26th, 2026" or "26 Sep 2026" when not editing
 (`displayFormat`), and a calendar popover. 32px, 6px radius. Values are
 `@internationalized/date` objects; `minValue`, `maxValue` and
 `isDateUnavailable` constrain both typing and the calendar.
@@ -20525,7 +20549,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `className` | `string` |  | Classes for the root (label + field + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered field. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
-| `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
+| `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
 | `emptyLabel` | `string` |  | Empty ghost trigger text; typing is available inside the popover. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
@@ -20733,7 +20757,7 @@ Usage fragment · Supply the application values shown below.
         "month-day",
         "day-month"
       ],
-      "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+      "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
       "default": "numeric"
     },
     "label": {
@@ -20895,7 +20919,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Placement classes for the control, such as a width. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
-| `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
+| `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
 | `emptyLabel` | `string` |  | Empty ghost trigger text; typing is available inside the popover. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
@@ -21029,7 +21053,7 @@ export default function RangeFormats() {
         "month-day",
         "day-month"
       ],
-      "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+      "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
       "default": "numeric"
     },
     "label": {
@@ -21148,6 +21172,168 @@ export default function RangeFormats() {
 - `defaultValue.start` — Unresolved generic T requires an app binding.
 - `defaultValue.end` — Unresolved generic T requires an app binding.
 - `onOpenChange` — Event handler; use component events/actions with an app binding.
+
+---
+
+# DateText
+
+> A date or time as text: "3 hours ago" within the last week, then "30 Dec 2026". formatDate gives the same words outside a component.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { DateText } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/date-text
+
+A date or time as text, the same in every table, list and record. The full date is in its tooltip and a "3 minutes
+ago" keeps counting. To choose a date use DatePicker; for text outside a component use `formatDate`.
+
+## When to use
+
+- Every date in a table, list, card or record: created, updated, due, paid.
+- "2026-12-30" without a time, such as a due date: it stays the same day in every time zone.
+
+## When not to use
+
+- Choosing a date — use DatePicker.
+- A history of events — use Timeline, which groups them by day.
+
+## Keyboard
+
+- Adds no focus stop. The full date is in the title and in the time element's dateTime.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` (required) | `DateValueInput \| null \| undefined` |  | A `Date`, ISO text or milliseconds; "2026-12-30" is a day without a time and is the same day everywhere. |
+| `fallback` | `ReactNode` | `"—"` | Shown when there is no date. |
+| `format` | `DateFormat` | `"auto"` | `auto`: "3 hours ago" within the last week, then "30 Dec 2026". `relative`: always counted from now. `date`, `dateTime` ("30 Dec 2026, 14:05") and `time` never change. |
+| `now` | `Date \| number` |  | The moment "ago" counts from, for tests and pictures. Without it the text follows the clock. |
+| `timeZone` | `string` | `the zone of the browser` | IANA zone, for example the one of the project. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Formats
+
+`auto` counts within the last week and then writes the date. The other formats never switch.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DateText value={task.updatedAt} />
+<DateText value={invoice.sentAt} format="dateTime" timeZone={project.timeZone} />
+```
+
+### No date
+
+A missing date is a dash that a screen reader hears as "No date". Say more with `fallback`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DateText value={invoice.paidAt} />
+<DateText value={task.dueDate} fallback="Not planned yet" />
+```
+
+## Tokens
+
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
+
+## Related
+
+- [DatePicker](https://kit.revido.co/components/date-picker.md)
+- [Timeline](https://kit.revido.co/components/timeline.md)
+- [Amount](https://kit.revido.co/components/amount.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `fallback`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "value": {
+      "anyOf": [
+        {
+          "x-kit-unsupported": "Date is a runtime object, not a JSON object."
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A `Date`, ISO text or milliseconds; \"2026-12-30\" is a day without a time and is the same day everywhere."
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "relative",
+        "date",
+        "dateTime",
+        "time"
+      ],
+      "description": "`auto`: \"3 hours ago\" within the last week, then \"30 Dec 2026\". `relative`: always counted from now. `date`,\n`dateTime` (\"30 Dec 2026, 14:05\") and `time` never change.",
+      "default": "auto"
+    },
+    "timeZone": {
+      "type": "string",
+      "description": "IANA zone, for example the one of the project."
+    },
+    "now": {
+      "anyOf": [
+        {
+          "x-kit-unsupported": "Date is a runtime object, not a JSON object."
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "The moment \"ago\" counts from, for tests and pictures. Without it the text follows the clock."
+    },
+    "fallback": {
+      "x-kit": "node",
+      "description": "Shown when there is no date.",
+      "default": "—"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "value"
+  ]
+}
+```
+
+## Candidates
+
+- `date-text/formats#date-text` — `auto` counts within the last week and then writes the date. The other formats never switch. (documented: Prop value is not a literal or binding.)
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `value` — Date is a runtime object, not a JSON object.
+- `now` — Date is a runtime object, not a JSON object.
 
 ---
 
@@ -38949,7 +39135,7 @@ Usage fragment · Supply the application values shown below.
 Root provider for Revido Kit. Wrap the app once.
 Lucide defaults to 16px with a non-scaling 1.5px stroke; explicit icon
 props and CSS size classes still win. Theming is pure CSS (tokens + `.dark`).
-Also provides motion for the Kit's animated components (see `motion`).
+Also provides motion for the Kit's animated components (see `motion`) and the place `useConfirm` opens its dialog.
 
 ## When to use
 
@@ -51125,6 +51311,188 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `peek-title/client-summary` — Open a short summary while the page behind it stays in place.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+
+---
+
+# PersonName
+
+> A person or company with their picture and name, and a second line for a role or email.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { PersonName } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/person-name
+
+A person with their picture and name, for an assignee, an author or a client in a table, list or record. A long name
+ends in "…". To choose a person use PropertySelect with `personOption`; for several people use AvatarGroup.
+
+## When to use
+
+- An assignee, author, owner or client in a table, list, card or record.
+- Nobody yet: without a name it says "Unassigned".
+
+## When not to use
+
+- Choosing a person — use PropertySelect with personOption.
+- Several people in one place — use AvatarGroup.
+- Only the picture — use Avatar.
+
+## Keyboard
+
+- Adds no focus stop. Put it in a Link or ListRowButton when it opens something.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `name` (required) | `string \| null \| undefined` |  | The person's or company's name. Without one, `fallback` shows. |
+| `color` | `AvatarColor` | `` the theme's `avatar.color` `` | Color of the initials. |
+| `description` | `ReactNode` |  | Role, email or company, on a second line. |
+| `fallback` | `ReactNode` | `"Unassigned"` | Shown when there is nobody. |
+| `shape` | `AvatarShape` | `"person"` | `person` (round) or `company` (rounded square). |
+| `size` | `"lg" \| "md" \| "sm"` | `"md"` | Size of the text and the picture: `sm` in a dense list, `lg` at the top of a record. |
+| `src` | `string` |  | Picture; the initials show without it. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Sizes
+
+The picture follows the text: one line, or two with a description.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<PersonName name={task.assignee?.name} src={task.assignee?.avatarUrl} />
+<PersonName name={user.name} src={user.avatarUrl} description={user.email} size="lg" />
+<PersonName name={client.name} src={client.logoUrl} shape="company" />
+```
+
+### Nobody and long names
+
+No name reads "Unassigned", or your own words. A long name ends in "…" and shows whole in its title.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<PersonName name={task.assignee?.name} />
+<PersonName name={project.owner?.name} fallback="No owner yet" />
+```
+
+## Tokens
+
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
+
+## Related
+
+- [Avatar](https://kit.revido.co/components/avatar.md)
+- [AvatarGroup](https://kit.revido.co/components/avatar-group.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `description`, `fallback`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The person's or company's name. Without one, `fallback` shows."
+    },
+    "src": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Picture; the initials show without it."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "lg",
+        "md",
+        "sm"
+      ],
+      "description": "Size of the text and the picture: `sm` in a dense list, `lg` at the top of a record.",
+      "default": "md"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "person",
+        "company"
+      ],
+      "description": "`person` (round) or `company` (rounded square).",
+      "default": "person"
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "auto",
+        "amber",
+        "blue",
+        "cyan",
+        "green",
+        "lime",
+        "pink",
+        "red",
+        "violet"
+      ],
+      "description": "Color of the initials."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "Role, email or company, on a second line."
+    },
+    "fallback": {
+      "x-kit": "node",
+      "description": "Shown when there is nobody.",
+      "default": "Unassigned"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "name"
+  ]
+}
+```
+
+## Candidates
+
+- `person-name/sizes#person-name` — The picture follows the text: one line, or two with a description. (documented: Prop name is not a literal or binding.)
 
 ## Unsupported props
 
@@ -64753,6 +65121,176 @@ Usage fragment · Supply the application values shown below.
 
 ---
 
+# SectionHeading
+
+> The heading above a part of a page, with its count, one line of explanation and actions in one row.
+
+- Status: **stable**
+- Category: Layout
+- Import: `import { SectionHeading } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/section-heading
+
+The heading above a part of a page, with its count, one line of explanation and actions. The space below it comes from
+the parent's gap. For the page's own title use PageHeader, inside a Card use CardHeader, and for a part that folds
+use Disclosure.
+
+## When to use
+
+- A part of a page or panel: Team, Open invoices, Danger zone.
+- A group inside a list or panel, with size="sm".
+
+## When not to use
+
+- The page's own title — use PageHeader.
+- Inside a Card — use CardHeader with CardTitle.
+- A part that folds — use Disclosure.
+
+## Keyboard
+
+- The heading adds no focus stop; its actions come after it in the tab order.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` (required) | `ReactNode` |  | What the section holds: "Team", "Open invoices". |
+| `actions` | `ReactNode` |  | Buttons or a menu at the end of the title's row. |
+| `count` | `number` |  | Number of items, after the title. |
+| `description` | `ReactNode` |  | One line about the section, under the title. |
+| `headingId` | `string` |  | `id` of the heading itself, for `aria-labelledby` on the section. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Outline level of the heading; it does not change the look. |
+| `size` | `"lg" \| "md" \| "sm"` | `"md"` | `sm` for a group inside a panel or list, `md` for a section, `lg` for the main parts of a page. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Above a list
+
+The parent's gap makes the space below the heading. A long title wraps, and the actions move under it when there is no room.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<section aria-labelledby="team-heading" className="flex flex-col gap-3">
+  <SectionHeading headingId="team-heading" title="Team" count={people.length} description="People who can open this project."
+    actions={<Button size="sm" variant="outline"><Plus aria-hidden />Invite</Button>} />
+  <Card padding="md">{people.map((person) => <PersonName key={person.id} name={person.name} description={person.role} />)}</Card>
+</section>
+```
+
+### Sizes
+
+`lg` for the main parts of a page, `md` for a section and `sm` for a group inside a panel. `level` sets the outline and does not change the look.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<SectionHeading size="lg" title="Delivery" count={3} />
+<SectionHeading title="Open invoices" count={3} level={3} />
+<SectionHeading size="sm" title="Assigned to you" count={3} level={4} />
+```
+
+## Tokens
+
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
+
+## Related
+
+- [PageHeader](https://kit.revido.co/components/page-header.md)
+- [CardHeader](https://kit.revido.co/components/card-header.md)
+- [Disclosure](https://kit.revido.co/components/disclosure.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `title`, `description`, `actions`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "x-kit": "node",
+      "description": "What the section holds: \"Team\", \"Open invoices\"."
+    },
+    "level": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Outline level of the heading; it does not change the look.",
+      "default": 2
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "lg",
+        "md",
+        "sm"
+      ],
+      "description": "`sm` for a group inside a panel or list, `md` for a section, `lg` for the main parts of a page.",
+      "default": "md"
+    },
+    "headingId": {
+      "type": "string",
+      "description": "`id` of the heading itself, for `aria-labelledby` on the section."
+    },
+    "count": {
+      "type": "number",
+      "description": "Number of items, after the title."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One line about the section, under the title."
+    },
+    "actions": {
+      "x-kit": "node",
+      "description": "Buttons or a menu at the end of the title's row."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "title"
+  ]
+}
+```
+
+## Candidates
+
+- `section-heading/sizes#lg` — `lg` for the main parts of a page, `md` for a section and `sm` for a group inside a panel. `level` sets the outline and does not change the look.
+- `section-heading/sizes#open-invoices` — `lg` for the main parts of a page, `md` for a section and `sm` for a group inside a panel. `level` sets the outline and does not change the look.
+- `section-heading/sizes#sm` — `lg` for the main parts of a page, `md` for a section and `sm` for a group inside a panel. `level` sets the outline and does not change the look.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+
+---
+
 # SegmentedControl
 
 > An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.
@@ -71977,6 +72515,207 @@ Usage fragment · Supply the application values shown below.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 - `ref` — DOM escape hatch or mounted reference; not settable.
+
+---
+
+# Status
+
+> Shows a status from one defineStatuses, so its words and color are the same on every screen.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { Status } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/status
+
+The status of something, looking the same wherever it shows. The words and colors live in one `defineStatuses`, so a
+screen never picks a color by itself. For a kind instead of a state (a tag, a type) use Badge with a category tone.
+
+## When to use
+
+- The state of anything: an invoice, a task, a deployment, a member.
+- Choices for a status: options() gives Select, PropertySelect and filters the same words and glyphs.
+
+## When not to use
+
+- A kind instead of a state (a tag, a type) — use Badge with a category tone.
+- A message about a problem — use Notice.
+
+## Keyboard
+
+- Adds no focus stop; the status is read as its words.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `of` (required) | `StatusSet<string>` |  | The statuses, from `defineStatuses`. |
+| `value` (required) | `string` |  | The value to show. One the definition does not have reads as its own words, in gray. |
+| `size` | `"md" \| "sm"` | `"md"` | Height of the badge. |
+| `variant` | `"badge" \| "label"` | `` "label" for a workflow (a status with a `category`), otherwise "badge" `` | `badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### One definition
+
+Define the statuses next to their type. A value the definition does not have, such as one a newer server sends, reads as its own words in gray.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+// invoice-status.ts, next to the type
+export const invoiceStatuses = defineStatuses({
+  draft: { label: "Draft" },
+  sent: { label: "Sent", tone: "info" },
+  paid: { label: "Paid", tone: "success" },
+  overdue: { label: "Overdue", tone: "danger" },
+});
+
+// any screen
+<Status of={invoiceStatuses} value={invoice.status} />
+```
+
+### Workflow
+
+With a `category` the status gets the glyph of a work item. `variant="badge"` puts it in a chip.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+export const taskStatuses = defineStatuses({
+  todo: { label: "To do", category: "todo" },
+  doing: { label: "In progress", category: "in-progress" },
+  review: { label: "In review", category: "in-review" },
+  done: { label: "Done", category: "done" },
+});
+
+<Status of={taskStatuses} value={task.status} />
+<Status of={taskStatuses} value={task.status} variant="badge" />
+```
+
+### Choosing one
+
+The same definition fills a picker.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<PropertySelect label="Status" value={task.status} onChange={setStatus} options={taskStatuses.options()} />
+```
+
+## Tokens
+
+- `--badge-success` — Opaque success soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.74 0.15 150) 10.5%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 150) 18%, oklch(0.165 0.005 75)))
+- `--badge-warning` — Opaque warning soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.82 0.15 80) 12%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 80) 18%, oklch(0.165 0.005 75)))
+- `--badge-danger` — Opaque destructive soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.68 0.15 27) 9%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 27) 18%, oklch(0.165 0.005 75)))
+- `--badge-info` — Opaque info soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.7 0.15 245) 9%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 245) 18%, oklch(0.165 0.005 75)))
+- `--badge-neutral` — Opaque neutral soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.13 0.0044 75) 3.5%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(1 0 75) 9%, oklch(0.165 0.005 75)))
+
+## Related
+
+- [Badge](https://kit.revido.co/components/badge.md)
+- [StatusIcon](https://kit.revido.co/components/status-icon.md)
+- [PropertySelect](https://kit.revido.co/components/property-select.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "of": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Every value, in the order of the definition."
+        },
+        "get": {
+          "x-kit-unsupported": "Function or render prop; needs app code.",
+          "description": "Label, tone and category of a value. An unknown one is neutral and reads as its own words."
+        },
+        "label": {
+          "x-kit-unsupported": "Function or render prop; needs app code."
+        },
+        "has": {
+          "x-kit-unsupported": "Function or render prop; needs app code.",
+          "description": "For values from a server or an address."
+        },
+        "options": {
+          "x-kit-unsupported": "Function or render prop; needs app code.",
+          "description": "Choices for Select, PropertySelect and filters, with the same glyph or color."
+        }
+      },
+      "required": [
+        "values",
+        "get",
+        "label",
+        "has",
+        "options"
+      ],
+      "additionalProperties": false,
+      "description": "The statuses, from `defineStatuses`."
+    },
+    "value": {
+      "type": "string",
+      "description": "The value to show. One the definition does not have reads as its own words, in gray."
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "badge",
+        "label"
+      ],
+      "description": "`badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists.",
+      "default": "label"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "sm"
+      ],
+      "description": "Height of the badge.",
+      "default": "md"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "of",
+    "value"
+  ]
+}
+```
+
+## Candidates
+
+- `status/one-definition` — Define the statuses next to their type. A value the definition does not have, such as one a newer server sends, reads as its own words in gray. (documented: Example requires local variables, functions or state.)
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `of.get` — Function or render prop; needs app code.
+- `of.label` — Function or render prop; needs app code.
+- `of.has` — Function or render prop; needs app code.
+- `of.options` — Function or render prop; needs app code.
 
 ---
 

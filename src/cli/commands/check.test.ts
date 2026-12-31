@@ -132,6 +132,17 @@ export default [
     expect(result.setup.join("\n")).toContain("native-element, own-spinner, inline-color, margin");
   });
 
+  it("finds parts written again, and leaves out the ones the app keeps", async () => {
+    const own = 'import { Check } from "lucide-react";\nexport const Own = () => <div><h2 className="text-lg">Team</h2><Check className="size-4" /></div>;\n';
+    const config = (options: string) => `import parser from "@typescript-eslint/parser";\nimport { kitEslint } from "@revido/kit/eslint";\nexport default [{ files: ["**/*.tsx"], languageOptions: { parser } }, ...kitEslint({ tailwindEntry: "src/index.css"${options} })];\n`;
+    const all = await data(app({ "eslint.config.mjs": config(""), "src/main.tsx": MAIN, "src/own.tsx": own }));
+    expect(all.findings.map(({ rule }) => rule).sort()).toEqual(["own-heading", "own-icon-size"]);
+    expect(all.setup).toEqual([]);
+    const some = await data(app({ "eslint.config.mjs": config(', allowOwnParts: ["icon-size"]'), "src/main.tsx": MAIN, "src/own.tsx": own }));
+    expect(some.findings.map(({ rule }) => rule)).toEqual(["own-heading"]);
+    expect(some.setup.join("\n")).toMatch(/: own-icon-size\.$/);
+  });
+
   it("counts findings that a comment allows, and fails on a file it cannot read", async () => {
     const dir = app({ "src/main.tsx": MAIN, "src/a.tsx": '// eslint-disable-next-line no-restricted-syntax -- the bare element is the point here\nexport const A = () => <button />;\n' });
     expect((await data(dir)).excused).toBe(1);

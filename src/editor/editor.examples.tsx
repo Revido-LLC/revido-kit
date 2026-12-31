@@ -5,6 +5,8 @@ import { Lock, Users, FileText, CircleDot, FolderKanban } from "lucide-react";
 import { Avatar } from "../components/avatar/avatar";
 import { Badge } from "../components/badge/badge";
 import { Button } from "../components/button/button";
+import { Icon } from "../components/icon/icon";
+import { PersonName } from "../components/person-name/person-name";
 import { Switch } from "../components/switch/switch";
 import { ModelPicker } from "../components/model-picker/model-picker";
 import { ContextMeter } from "../components/context-meter/context-meter";
@@ -69,12 +71,7 @@ const usersSource: ReferenceSource = {
       </span>
     </span>
   ),
-  renderChip: (item) => (
-    <span className="inline-flex items-center gap-1">
-      <Avatar size="xs" name={item.label} />
-      {item.label}
-    </span>
-  ),
+  renderChip: (item) => <PersonName name={item.label} size="sm" />,
   href: (item) => `/people/${item.id}`,
 };
 const docsSource: ReferenceSource = {
@@ -82,7 +79,7 @@ const docsSource: ReferenceSource = {
   label: "Docs",
   icon: <FileText aria-hidden />,
   search: searchFixture(docs),
-  renderChip: (item) => <><FileText aria-hidden className="size-(--size-step-3)" />{item.label}</>,
+  renderChip: (item) => <><Icon as={FileText} size="xs" tone="inherit" />{item.label}</>,
   href: (item) => `/docs/${item.id}`,
 };
 const issuesSource: ReferenceSource = {
@@ -92,7 +89,7 @@ const issuesSource: ReferenceSource = {
   search: searchFixture(issues),
   renderItem: (item) => (
     <span className="flex min-w-0 flex-col">
-      <span className="flex items-center gap-2"><CircleDot aria-hidden className="size-(--size-step-4)" />{item.label}</span>
+      <span className="flex items-center gap-2"><Icon as={CircleDot} tone="inherit" />{item.label}</span>
       <span className="text-xs text-foreground-tertiary">{item.description}</span>
     </span>
   ),
@@ -104,7 +101,7 @@ const projectsSource: ReferenceSource = {
   label: "Projects",
   icon: <FolderKanban aria-hidden />,
   search: searchFixture(projects),
-  renderChip: (item) => <><FolderKanban aria-hidden className="size-(--size-step-3)" />{item.label}</>,
+  renderChip: (item) => <><Icon as={FolderKanban} size="xs" tone="inherit" />{item.label}</>,
   href: (item) => `/projects/${item.id}`,
 };
 const allSources = [usersSource, docsSource, issuesSource, projectsSource];
@@ -218,7 +215,7 @@ function CommentExample({ compact = false, label = "Comment", initialDraft = "",
         footer={{
           left: (
             <span className="flex items-center gap-1 text-xs text-foreground-tertiary">
-              <Lock aria-hidden className="size-(--size-step-3)" />
+              <Icon as={Lock} size="xs" tone="inherit" />
               Internal only
             </span>
           ),

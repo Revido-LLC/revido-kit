@@ -3,7 +3,7 @@ import type { KitManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const manifest: KitManifest = {
-  "kitVersion": "0.40.0",
+  "kitVersion": "0.41.0",
   "schemaVersion": 1,
   "components": [
     {
@@ -932,7 +932,11 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop onConfirm is not settable; use component events/actions.","Prop isOpen is not a literal or binding."],
+      "readinessReasons": [
+        "Example requires local variables, functions or state.",
+        "Prop onConfirm is not settable; use component events/actions.",
+        "Prop isOpen is not a literal or binding."
+      ],
       "unsupported": [
         {"prop":"onConfirm","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onCancel","reason":"Event handler; use component events/actions with an app binding."},
@@ -8294,7 +8298,7 @@ export const manifest: KitManifest = {
           "displayFormat": {
             "type": "string",
             "enum": ["numeric","month-day","day-month"],
-            "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+            "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
             "default": "numeric"
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
@@ -8413,7 +8417,7 @@ export const manifest: KitManifest = {
           "displayFormat": {
             "type": "string",
             "enum": ["numeric","month-day","day-month"],
-            "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+            "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
             "default": "numeric"
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
@@ -8506,6 +8510,82 @@ export const manifest: KitManifest = {
         {"prop":"defaultValue.start","reason":"Unresolved generic T requires an app binding."},
         {"prop":"defaultValue.end","reason":"Unresolved generic T requires an app binding."},
         {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
+      ]
+    },
+    {
+      "name": "DateText",
+      "slug": "date-text",
+      "status": "stable",
+      "category": "data-display",
+      "import": "@revido/kit",
+      "description": "A date or time as text: \"3 hours ago\" within the last week, then \"30 Dec 2026\". formatDate gives the same words outside a component.",
+      "whenToUse": [
+        "Every date in a table, list, card or record: created, updated, due, paid.",
+        "\"2026-12-30\" without a time, such as a due date: it stays the same day in every time zone."
+      ],
+      "whenNotToUse": ["Choosing a date — use DatePicker.","A history of events — use Timeline, which groups them by day."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"string"},{"type":"number"},{"type":"null"}],
+            "description": "A `Date`, ISO text or milliseconds; \"2026-12-30\" is a day without a time and is the same day everywhere."
+          },
+          "format": {
+            "type": "string",
+            "enum": ["auto","relative","date","dateTime","time"],
+            "description": "`auto`: \"3 hours ago\" within the last week, then \"30 Dec 2026\". `relative`: always counted from now. `date`,\n`dateTime` (\"30 Dec 2026, 14:05\") and `time` never change.",
+            "default": "auto"
+          },
+          "timeZone": {"type":"string","description":"IANA zone, for example the one of the project."},
+          "now": {
+            "anyOf": [{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"number"}],
+            "description": "The moment \"ago\" counts from, for tests and pictures. Without it the text follows the clock."
+          },
+          "fallback": {"x-kit":"node","description":"Shown when there is no date.","default":"—"},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["value"]
+      },
+      "aria": true,
+      "inherits": {
+        "from": "Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes",
+        "count": 277,
+        "note": "standard attributes are accepted but not listed"
+      },
+      "slots": ["fallback"],
+      "events": [],
+      "actions": [],
+      "state": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"string"},{"type":"number"},{"type":"null"}],
+            "description": "A `Date`, ISO text or milliseconds; \"2026-12-30\" is a day without a time and is the same day everywhere."
+          }
+        },
+        "additionalProperties": false
+      },
+      "candidates": [
+        {
+          "id": "date-text/formats#date-text",
+          "description": "`auto` counts within the last week and then writes the date. The other formats never switch.",
+          "element": {"type":"DateText","props":{"value":"2026-12-30T11:00:00Z","format":"auto"}},
+          "unsupported": "Prop value is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop value is not a literal or binding."],
+      "unsupported": [
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"value","reason":"Date is a runtime object, not a JSON object."},
+        {"prop":"now","reason":"Date is a runtime object, not a JSON object."}
       ]
     },
     {
@@ -20033,6 +20113,61 @@ export const manifest: KitManifest = {
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
+      "name": "PersonName",
+      "slug": "person-name",
+      "status": "stable",
+      "category": "data-display",
+      "import": "@revido/kit",
+      "description": "A person or company with their picture and name, and a second line for a role or email.",
+      "whenToUse": ["An assignee, author, owner or client in a table, list, card or record.","Nobody yet: without a name it says \"Unassigned\"."],
+      "whenNotToUse": ["Choosing a person — use PropertySelect with personOption.","Several people in one place — use AvatarGroup.","Only the picture — use Avatar."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "name": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"The person's or company's name. Without one, `fallback` shows."},
+          "src": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"Picture; the initials show without it."},
+          "size": {
+            "type": "string",
+            "enum": ["lg","md","sm"],
+            "description": "Size of the text and the picture: `sm` in a dense list, `lg` at the top of a record.",
+            "default": "md"
+          },
+          "shape": {"type":"string","enum":["person","company"],"description":"`person` (round) or `company` (rounded square).","default":"person"},
+          "color": {"type":"string","enum":["neutral","auto","amber","blue","cyan","green","lime","pink","red","violet"],"description":"Color of the initials."},
+          "description": {"x-kit":"node","description":"Role, email or company, on a second line."},
+          "fallback": {"x-kit":"node","description":"Shown when there is nobody.","default":"Unassigned"},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["name"]
+      },
+      "aria": true,
+      "inherits": {
+        "from": "Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes",
+        "count": 276,
+        "note": "standard attributes are accepted but not listed"
+      },
+      "slots": ["description","fallback"],
+      "events": [],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "person-name/sizes#person-name",
+          "description": "The picture follows the text: one line, or two with a description.",
+          "element": {"type":"PersonName","props":{"name":"Ada Lovelace","description":"","size":"md","shape":"person"}},
+          "unsupported": "Prop name is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop name is not a literal or binding."],
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
+    },
+    {
       "name": "PhoneField",
       "slug": "phone-field",
       "status": "beta",
@@ -25004,6 +25139,71 @@ export const manifest: KitManifest = {
       ]
     },
     {
+      "name": "SectionHeading",
+      "slug": "section-heading",
+      "status": "stable",
+      "category": "layout",
+      "import": "@revido/kit",
+      "description": "The heading above a part of a page, with its count, one line of explanation and actions in one row.",
+      "whenToUse": ["A part of a page or panel: Team, Open invoices, Danger zone.","A group inside a list or panel, with size=\"sm\"."],
+      "whenNotToUse": ["The page's own title — use PageHeader.","Inside a Card — use CardHeader with CardTitle.","A part that folds — use Disclosure."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {"x-kit":"node","description":"What the section holds: \"Team\", \"Open invoices\"."},
+          "level": {"type":"number","enum":[1,2,3,4,5,6],"description":"Outline level of the heading; it does not change the look.","default":2},
+          "size": {
+            "type": "string",
+            "enum": ["lg","md","sm"],
+            "description": "`sm` for a group inside a panel or list, `md` for a section, `lg` for the main parts of a page.",
+            "default": "md"
+          },
+          "headingId": {"type":"string","description":"`id` of the heading itself, for `aria-labelledby` on the section."},
+          "count": {"type":"number","description":"Number of items, after the title."},
+          "description": {"x-kit":"node","description":"One line about the section, under the title."},
+          "actions": {"x-kit":"node","description":"Buttons or a menu at the end of the title's row."},
+          "children": {"x-kit":"node"},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["title"]
+      },
+      "aria": true,
+      "inherits": {
+        "from": "Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes",
+        "count": 276,
+        "note": "standard attributes are accepted but not listed"
+      },
+      "slots": ["title","description","actions","children"],
+      "events": [],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "section-heading/sizes#lg",
+          "description": "`lg` for the main parts of a page, `md` for a section and `sm` for a group inside a panel. `level` sets the outline and does not change the look.",
+          "element": {"type":"SectionHeading","props":{"size":"lg","title":"Delivery","count":3}}
+        },
+        {
+          "id": "section-heading/sizes#open-invoices",
+          "description": "`lg` for the main parts of a page, `md` for a section and `sm` for a group inside a panel. `level` sets the outline and does not change the look.",
+          "element": {"type":"SectionHeading","props":{"title":"Open invoices","count":3,"level":3}}
+        },
+        {
+          "id": "section-heading/sizes#sm",
+          "description": "`lg` for the main parts of a page, `md` for a section and `sm` for a group inside a panel. `level` sets the outline and does not change the look.",
+          "element": {"type":"SectionHeading","props":{"size":"sm","title":"Assigned to you","count":3,"level":4}}
+        }
+      ],
+      "readiness": "composable",
+      "readinessReasons": ["Element section is outside the Kit catalog."],
+      "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
+    },
+    {
       "name": "SegmentedControl",
       "slug": "segmented-control",
       "status": "stable",
@@ -28328,6 +28528,87 @@ export const manifest: KitManifest = {
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
+      ]
+    },
+    {
+      "name": "Status",
+      "slug": "status",
+      "status": "stable",
+      "category": "data-display",
+      "import": "@revido/kit",
+      "description": "Shows a status from one defineStatuses, so its words and color are the same on every screen.",
+      "whenToUse": [
+        "The state of anything: an invoice, a task, a deployment, a member.",
+        "Choices for a status: options() gives Select, PropertySelect and filters the same words and glyphs."
+      ],
+      "whenNotToUse": ["A kind instead of a state (a tag, a type) — use Badge with a category tone.","A message about a problem — use Notice."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "object",
+            "properties": {
+              "values": {"type":"array","items":{"type":"string"},"description":"Every value, in the order of the definition."},
+              "get": {
+                "x-kit-unsupported": "Function or render prop; needs app code.",
+                "description": "Label, tone and category of a value. An unknown one is neutral and reads as its own words."
+              },
+              "label": {"x-kit-unsupported":"Function or render prop; needs app code."},
+              "has": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"For values from a server or an address."},
+              "options": {
+                "x-kit-unsupported": "Function or render prop; needs app code.",
+                "description": "Choices for Select, PropertySelect and filters, with the same glyph or color."
+              }
+            },
+            "required": ["values","get","label","has","options"],
+            "additionalProperties": false,
+            "description": "The statuses, from `defineStatuses`."
+          },
+          "value": {"type":"string","description":"The value to show. One the definition does not have reads as its own words, in gray."},
+          "variant": {
+            "type": "string",
+            "enum": ["badge","label"],
+            "description": "`badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists.",
+            "default": "label"
+          },
+          "size": {"type":"string","enum":["md","sm"],"description":"Height of the badge.","default":"md"},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["of","value"]
+      },
+      "aria": true,
+      "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":275,"note":"standard attributes are accepted but not listed"},
+      "slots": [],
+      "events": [],
+      "actions": [],
+      "state": {
+        "type": "object",
+        "properties": {"value":{"type":"string","description":"The value to show. One the definition does not have reads as its own words, in gray."}},
+        "additionalProperties": false
+      },
+      "candidates": [
+        {
+          "id": "status/one-definition",
+          "description": "Define the statuses next to their type. A value the definition does not have, such as one a newer server sends, reads as its own words in gray.",
+          "element": {"type":"Status","props":{"value":"paid","variant":"badge","size":"md"}},
+          "unsupported": "Example requires local variables, functions or state."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop value is not a literal or binding."],
+      "unsupported": [
+        {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"of.get","reason":"Function or render prop; needs app code."},
+        {"prop":"of.label","reason":"Function or render prop; needs app code."},
+        {"prop":"of.has","reason":"Function or render prop; needs app code."},
+        {"prop":"of.options","reason":"Function or render prop; needs app code."}
       ]
     },
     {

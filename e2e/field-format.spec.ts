@@ -14,12 +14,12 @@ for (const theme of ["light", "dark"]) {
     test("focusing a formatted date does not change its text or move its segments", async ({ page }) => {
       const group = page.getByRole("group", { name: "Invoice date" });
       const segments = group.locator('[data-slot="date-segments"]');
-      await expect(segments).toHaveText("4 Jan, 2027");
+      await expect(segments).toHaveText("4 Jan 2027");
       const before = await segments.boundingBox();
       const dayBefore = await group.getByRole("spinbutton").first().boundingBox();
       await group.getByRole("spinbutton").first().focus();
       await group.getByRole("spinbutton").first().press("ArrowUp");
-      await expect(segments).toHaveText("5 Jan, 2027");
+      await expect(segments).toHaveText("5 Jan 2027");
       const after = await segments.boundingBox();
       const dayAfter = await group.getByRole("spinbutton").first().boundingBox();
       expect(after!.x).toBeCloseTo(before!.x, 0);

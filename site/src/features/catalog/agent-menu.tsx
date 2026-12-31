@@ -78,7 +78,7 @@ export function AgentMenu({slug, name, description, importLine, example}: AgentM
         </Menu>
       </MenuTrigger>
       <div role="status" aria-live="polite" className="agent-menu-status">
-        {status ? <InlineStatus tone={status.tone === 'success' ? 'success' : 'danger'}>{status.text}</InlineStatus> : null}
+        {status ? <InlineStatus tone={status.tone}>{status.text}</InlineStatus> : null}
       </div>
       {manual ? <Textarea aria-label="Text to copy" readOnly value={manual} rows={8} className="agent-menu-manual" onFocus={event => event.currentTarget.select()} /> : null}
     </div>

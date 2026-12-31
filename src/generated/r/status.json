@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status",
+  "type": "registry:ui",
+  "title": "Status",
+  "description": "Shows a status from one defineStatuses, so its words and color are the same on every screen.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "badge",
+    "status-icon",
+    "property-select"
+  ],
+  "files": [
+    {
+      "path": "components/status.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/status\n// Supply your own: invoice\nimport { Status, defineStatuses } from \"@revido/kit\";\n\n// invoice-status.ts, next to the type\nexport const invoiceStatuses = defineStatuses({\n  draft: { label: \"Draft\" },\n  sent: { label: \"Sent\", tone: \"info\" },\n  paid: { label: \"Paid\", tone: \"success\" },\n  overdue: { label: \"Overdue\", tone: \"danger\" },\n});\n\n// any screen\n<Status of={invoiceStatuses} value={invoice.status} />\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "https://kit.revido.co/components/status",
+    "import": "import { Status } from \"@revido/kit\";"
+  }
+}

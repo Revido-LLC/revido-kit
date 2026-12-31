@@ -264,10 +264,10 @@ describe("RecordCommentStream activity presentation", () => {
     const { container, rerender } = render(<KitProvider locale="en-US"><RecordCommentStream items={[item]} composer={null} timeZone="Europe/Amsterdam" timeFormat="time" /></KitProvider>);
     const time = () => container.querySelector("time")!;
     expect(time()).toHaveTextContent(/^12:30\sAM$/);
-    expect(time().getAttribute("title")).toMatch(/^Oct 25, 2026, 12:30\sAM$/);
+    expect(time().getAttribute("title")).toMatch(/^25 Oct 2026, 12:30\sAM$/);
     rerender(<KitProvider locale="en-US"><RecordCommentStream items={[item]} composer={null} timeZone="UTC" timeFormat="time" /></KitProvider>);
     expect(time()).toHaveTextContent(/^10:30\sPM$/);
-    expect(time().getAttribute("title")).toMatch(/^Oct 24, 2026, 10:30\sPM$/);
+    expect(time().getAttribute("title")).toMatch(/^24 Oct 2026, 10:30\sPM$/);
   });
 
   it("shows the date and time of day on event lines with timeFormat=\"dateTime\", like Timeline, without repeating it in a title", () => {

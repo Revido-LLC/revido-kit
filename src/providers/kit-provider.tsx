@@ -6,6 +6,7 @@ import { LucideProvider } from "lucide-react";
 import { LazyMotion, MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
 import { I18nProvider, RouterProvider } from "react-aria-components";
+import { OverlayOutletProvider } from "./overlay-outlet";
 
 const loadMotionFeatures = () => import("./motion-features").then((mod) => mod.default);
 
@@ -37,10 +38,10 @@ export interface KitProviderProps {
  * Root provider for Revido Kit. Wrap the app once.
  * Lucide defaults to 16px with a non-scaling 1.5px stroke; explicit icon
  * props and CSS size classes still win. Theming is pure CSS (tokens + `.dark`).
- * Also provides motion for the Kit's animated components (see `motion`).
+ * Also provides motion for the Kit's animated components (see `motion`) and the place `useConfirm` opens its dialog.
  */
 export function KitProvider({ children, navigate, useHref, locale, messages, motion = true }: KitProviderProps) {
-  let tree = <KitMessagesProvider messages={messages}>{children}</KitMessagesProvider>;
+  let tree = <KitMessagesProvider messages={messages}><OverlayOutletProvider>{children}</OverlayOutletProvider></KitMessagesProvider>;
   if (motion) {
     tree = (
       <LazyMotion features={loadMotionFeatures}>

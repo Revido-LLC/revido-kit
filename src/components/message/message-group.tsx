@@ -2,7 +2,8 @@
 
 import { Children, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
-import { cachedDateTimeFormat } from "../../lib/intl-formatters";
+import { useDateText } from "../../lib/date-names";
+import { sentTime } from "../../lib/format-date";
 import { useLocale } from "react-aria";
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChatSystemNotice } from "../chat/chat";
@@ -72,6 +73,7 @@ export interface MessageGroupProps extends HTMLAttributes<HTMLDivElement> {
 export function MessageGroup({ children, copyText, copyTexts, copyLabel, model, modelNotice, sentAt, now = new Date(), timeZone, identity = "shown", className, ref, ...props }: MessageGroupProps) {
   const t = useKitMessages();
   const { locale } = useLocale();
+  const names = useDateText();
   const groupRef = useRef<HTMLDivElement>(null);
   const [touchOpen, setTouchOpen] = useState(false);
   const touchStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
@@ -83,9 +85,7 @@ export function MessageGroup({ children, copyText, copyTexts, copyLabel, model, 
   }, [touchOpen]);
   const date = sentAt ? new Date(sentAt) : null;
   const validDate = date !== null && Number.isFinite(date.getTime());
-  const day = cachedDateTimeFormat("en-US", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
-  const sameDay = validDate && day.format(date) === day.format(now);
-  const shownTime = validDate ? cachedDateTimeFormat(locale, sameDay ? { timeZone, timeStyle: "short" } : { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date) : null;
+  const shownTime = validDate ? sentTime(date, now, { locale, timeZone, names }) : null;
   const groupCopy = copyText ?? (copyTexts ? () => copyTexts.map((part) => typeof part === "function" ? part() : part).filter(Boolean).join("\n\n") : undefined);
   const streaming = Children.toArray(children).some((child) => isValidElement<MessageProps>(child) && child.type === Message && child.props.status === "streaming");
   const setRef = (node: HTMLDivElement | null) => {

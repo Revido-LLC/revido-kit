@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.40.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.41.0:manifest:1",
   "components": {
     "Accordion": {
       "type": "object",
@@ -7748,7 +7748,7 @@
             "month-day",
             "day-month"
           ],
-          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
           "default": "numeric"
         },
         "label": {
@@ -7871,7 +7871,7 @@
             "month-day",
             "day-month"
           ],
-          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
           "default": "numeric"
         },
         "label": {
@@ -7960,6 +7960,73 @@
         }
       },
       "description": "Start and end date segments in one field with a range-calendar popover."
+    },
+    "DateText": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "x-kit-unsupported": "Date is a runtime object, not a JSON object."
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A `Date`, ISO text or milliseconds; \"2026-12-30\" is a day without a time and is the same day everywhere."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "relative",
+            "date",
+            "dateTime",
+            "time"
+          ],
+          "description": "`auto`: \"3 hours ago\" within the last week, then \"30 Dec 2026\". `relative`: always counted from now. `date`,\n`dateTime` (\"30 Dec 2026, 14:05\") and `time` never change.",
+          "default": "auto"
+        },
+        "timeZone": {
+          "type": "string",
+          "description": "IANA zone, for example the one of the project."
+        },
+        "now": {
+          "anyOf": [
+            {
+              "x-kit-unsupported": "Date is a runtime object, not a JSON object."
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "description": "The moment \"ago\" counts from, for tests and pictures. Without it the text follows the clock."
+        },
+        "fallback": {
+          "x-kit": "node",
+          "description": "Shown when there is no date.",
+          "default": "—"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "value"
+      ],
+      "description": "A date or time as text: \"3 hours ago\" within the last week, then \"30 Dec 2026\". formatDate gives the same words outside a component."
     },
     "DescriptionList": {
       "type": "object",
@@ -20446,6 +20513,90 @@
       "x-kit-aria": true,
       "description": "PeekTitle is a part of Peek."
     },
+    "PersonName": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The person's or company's name. Without one, `fallback` shows."
+        },
+        "src": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Picture; the initials show without it."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "description": "Size of the text and the picture: `sm` in a dense list, `lg` at the top of a record.",
+          "default": "md"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "person",
+            "company"
+          ],
+          "description": "`person` (round) or `company` (rounded square).",
+          "default": "person"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "auto",
+            "amber",
+            "blue",
+            "cyan",
+            "green",
+            "lime",
+            "pink",
+            "red",
+            "violet"
+          ],
+          "description": "Color of the initials."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "Role, email or company, on a second line."
+        },
+        "fallback": {
+          "x-kit": "node",
+          "description": "Shown when there is nobody.",
+          "default": "Unassigned"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "name"
+      ],
+      "description": "A person or company with their picture and name, and a second line for a role or email."
+    },
     "PhoneField": {
       "type": "object",
       "properties": {
@@ -25389,6 +25540,70 @@
       "x-kit-aria": true,
       "description": "Search input with a leading magnifier and a clear button; Escape clears, Enter submits."
     },
+    "SectionHeading": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "x-kit": "node",
+          "description": "What the section holds: \"Team\", \"Open invoices\"."
+        },
+        "level": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "description": "Outline level of the heading; it does not change the look.",
+          "default": 2
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "description": "`sm` for a group inside a panel or list, `md` for a section, `lg` for the main parts of a page.",
+          "default": "md"
+        },
+        "headingId": {
+          "type": "string",
+          "description": "`id` of the heading itself, for `aria-labelledby` on the section."
+        },
+        "count": {
+          "type": "number",
+          "description": "Number of items, after the title."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One line about the section, under the title."
+        },
+        "actions": {
+          "x-kit": "node",
+          "description": "Buttons or a menu at the end of the title's row."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "title"
+      ],
+      "description": "The heading above a part of a page, with its count, one line of explanation and actions in one row."
+    },
     "SegmentedControl": {
       "type": "object",
       "properties": {
@@ -28215,6 +28430,83 @@
         "items"
       ],
       "description": "Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows."
+    },
+    "Status": {
+      "type": "object",
+      "properties": {
+        "of": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Every value, in the order of the definition."
+            },
+            "get": {
+              "x-kit-unsupported": "Function or render prop; needs app code.",
+              "description": "Label, tone and category of a value. An unknown one is neutral and reads as its own words."
+            },
+            "label": {
+              "x-kit-unsupported": "Function or render prop; needs app code."
+            },
+            "has": {
+              "x-kit-unsupported": "Function or render prop; needs app code.",
+              "description": "For values from a server or an address."
+            },
+            "options": {
+              "x-kit-unsupported": "Function or render prop; needs app code.",
+              "description": "Choices for Select, PropertySelect and filters, with the same glyph or color."
+            }
+          },
+          "required": [
+            "values",
+            "get",
+            "label",
+            "has",
+            "options"
+          ],
+          "additionalProperties": false,
+          "description": "The statuses, from `defineStatuses`."
+        },
+        "value": {
+          "type": "string",
+          "description": "The value to show. One the definition does not have reads as its own words, in gray."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "badge",
+            "label"
+          ],
+          "description": "`badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists.",
+          "default": "label"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "md",
+            "sm"
+          ],
+          "description": "Height of the badge.",
+          "default": "md"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "of",
+        "value"
+      ],
+      "description": "Shows a status from one defineStatuses, so its words and color are the same on every screen."
     },
     "StatusIcon": {
       "type": "object",

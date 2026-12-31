@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "person-name",
+  "type": "registry:ui",
+  "title": "PersonName",
+  "description": "A person or company with their picture and name, and a second line for a role or email.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "avatar-group",
+    "property-select"
+  ],
+  "files": [
+    {
+      "path": "components/person-name.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/person-name\n// Supply your own: task, user, client\nimport { PersonName } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <PersonName name={task.assignee?.name} src={task.assignee?.avatarUrl} />\n      <PersonName name={user.name} src={user.avatarUrl} description={user.email} size=\"lg\" />\n      <PersonName name={client.name} src={client.logoUrl} shape=\"company\" />\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "https://kit.revido.co/components/person-name",
+    "import": "import { PersonName } from \"@revido/kit\";"
+  }
+}

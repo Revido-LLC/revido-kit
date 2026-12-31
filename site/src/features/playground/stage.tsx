@@ -2,7 +2,7 @@
 
 import './font-files';
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {KitProvider, KitThemeScope} from '@revido/kit';
+import {KitProvider, KitThemeScope, SectionHeading} from '@revido/kit';
 import {createKitThemeSnapshot} from '@revido/kit/tokens';
 import {PreviewBoundary} from '../catalog/preview-boundary';
 import {PreviewStage} from '../catalog/preview-stage';
@@ -106,10 +106,10 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
         : <div className="flex flex-col gap-10 p-6 sm:p-10">
           {content.loaded.length === 0 && <p className="text-body text-foreground-tertiary">Choose something to see it in this theme.</p>}
           {content.loaded.map(({slug, name, loaded}) => <section key={slug} data-specimen={slug} aria-label={name} className="flex min-w-0 flex-col gap-4">
-            {content.loaded.length > 1 && <h2 className="text-xs font-medium text-foreground-tertiary">{name}</h2>}
+            {content.loaded.length > 1 && <SectionHeading title={name} size="sm" />}
             {'problem' in loaded ? <p data-problem className="text-body text-foreground-tertiary">{loaded.problem}</p>
               : loaded.pieces.map(piece => <div key={piece.name} className="grid min-w-0 grid-cols-1 gap-2">
-                {loaded.pieces.length > 1 && <h3 className="text-xs text-foreground-tertiary">{piece.name}</h3>}
+                {loaded.pieces.length > 1 && <SectionHeading title={piece.name} level={3} size="sm" />}
                 <PreviewStage><PreviewBoundary fallback={<span data-problem>This preview could not be drawn.</span>}>{piece.render()}</PreviewBoundary></PreviewStage>
               </div>)}
           </section>)}

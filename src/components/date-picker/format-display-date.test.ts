@@ -27,7 +27,7 @@ describe("formatDisplayDate", () => {
   });
 
   it("formats a day-first date without an ordinal", () => {
-    expect(formatDisplayDate({ year: 2026, month: 9, day: 26 }, "day-month", "en-US")).toBe("26 Sep, 2026");
+    expect(formatDisplayDate({ year: 2026, month: 9, day: 26 }, "day-month", "en-US")).toBe("26 Sep 2026");
   });
 
   it("keeps the English ordinal in en-GB", () => {

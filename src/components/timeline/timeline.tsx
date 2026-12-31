@@ -6,10 +6,13 @@ import { Bot, Circle, type LucideIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
-import { cachedDateTimeFormat, cachedRelativeTimeFormat } from "../../lib/intl-formatters";
+import { useDateText } from "../../lib/date-names";
+import { dayKey, relativeTime, shortDate, shortDateTime, timeOfDay } from "../../lib/format-date";
+import { cachedRelativeTimeFormat } from "../../lib/intl-formatters";
 import { Avatar } from "../avatar/avatar";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
+import { SectionHeading } from "../section-heading/section-heading";
 import { StatusIcon, type StatusCategory } from "../status-icon/status-icon";
 import { Tooltip } from "../tooltip/tooltip";
 
@@ -43,25 +46,6 @@ function relativeDayTitle(locale: string, days: 0 | -1) {
   return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
 }
 
-function relativeTime(date: Date, now: Date, locale: string) {
-  const seconds = (date.getTime() - now.getTime()) / 1000;
-  const magnitude = Math.abs(seconds);
-  const unit = magnitude < 60 ? "second" : magnitude < 3600 ? "minute" : magnitude < 86400 ? "hour" : magnitude < 604800 ? "day" : magnitude < 2592000 ? "week" : magnitude < 31536000 ? "month" : "year";
-  const divisor = { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 }[unit];
-  return cachedRelativeTimeFormat(locale).format(Math.round(seconds / divisor), unit);
-}
-
-// Day keys only need to be stable and comparable; they are never shown, so they use a fixed
-// locale (Gregorian calendar, Latin digits) regardless of the Kit locale.
-const KEY_LOCALE = "en-US";
-
-/** Calendar day of `date` in `timeZone` as `YYYY-MM-DD`. */
-function dayKey(date: Date, timeZone: string | undefined) {
-  const parts = cachedDateTimeFormat(KEY_LOCALE, { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
-  const part = (type: string) => parts.find((entry) => entry.type === type)?.value ?? "";
-  return `${part("year")}-${part("month")}-${part("day")}`;
-}
-
 /** The calendar day before `key`. Pure date arithmetic, so DST days of 23 or 25 hours cannot skew it. */
 function previousDayKey(key: string) {
   const [year = 0, month = 1, day = 1] = key.split("-").map(Number);
@@ -88,12 +72,13 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   const t = useKitMessages();
   const timeUnavailableLabel = timeUnavailableLabelMessageOverride === undefined ? t("Time unavailable") : timeUnavailableLabelMessageOverride;
   const { locale } = useLocale();
+  const names = useDateText();
   const tone = event.tone ?? "default";
   const leading = event.leading;
   const date = new Date(event.createdAt);
   const validDate = !Number.isNaN(date.getTime());
-  const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : timeUnavailableLabel;
-  const shownTime = validDate ? (timeFormat === "dateTime" ? absolute : timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date) : relativeTime(date, now, locale)) : absolute;
+  const absolute = validDate ? shortDateTime(date, { locale, timeZone, names }) : timeUnavailableLabel;
+  const shownTime = validDate ? (timeFormat === "dateTime" ? absolute : timeFormat === "time" ? timeOfDay(date, locale, timeZone) : relativeTime(date, now, locale)) : absolute;
   return <Element data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-s ps-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
     <span data-slot="timeline-marker" className={cn("inline-flex h-[1lh] w-(--size-step-4) shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
       {leading?.kind === "avatar" ? <Avatar name={leading.name} src={leading.src} size="xs" className="size-(--size-step-4)" /> : leading?.kind === "status" ? <StatusIcon category={leading.category} className="size-(--size-step-4) text-current" /> : <Icon as={leading?.kind === "bot" ? Bot : leading?.kind === "icon" ? leading.icon : Circle} className="text-current" />}
@@ -142,24 +127,24 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   const earlierLabel = earlierLabelMessageOverride === undefined ? t("Earlier") : earlierLabelMessageOverride;
   const showLessLabel = showLessLabelMessageOverride === undefined ? t("Show less") : showLessLabelMessageOverride;
   const { locale } = useLocale();
+  const names = useDateText();
   const [expanded, setExpanded] = useState(false);
   const shown = expanded ? items : items.slice(0, limit);
   const hidden = Math.max(0, items.length - limit);
   const groups: { key: string; title: string; events: TimelineEvent[] }[] = [];
-  const titles = { sameYear: cachedDateTimeFormat(locale, { timeZone, month: "short", day: "numeric" }), otherYear: cachedDateTimeFormat(locale, { timeZone, month: "short", day: "numeric", year: "numeric" }) };
   const today = dayKey(now, timeZone);
   const yesterday = previousDayKey(today);
   // Keep the caller's order: the recorded sequence is more authoritative than a timestamp.
   for (const event of shown) {
     const date = new Date(event.createdAt);
     const key = Number.isNaN(date.getTime()) ? "unknown" : dayKey(date, timeZone);
-    const title = key === today ? relativeDayTitle(locale, 0) : key === yesterday ? relativeDayTitle(locale, -1) : key === "unknown" ? earlierLabel : (key.slice(0, 4) === today.slice(0, 4) ? titles.sameYear : titles.otherYear).format(date);
+    const title = key === today ? relativeDayTitle(locale, 0) : key === yesterday ? relativeDayTitle(locale, -1) : key === "unknown" ? earlierLabel : shortDate(date, { locale, timeZone, names, withYear: key.slice(0, 4) !== today.slice(0, 4) });
     const last = groups.at(-1);
     if (last?.key === key) last.events.push(event); else groups.push({ key, title, events: [event] });
   }
   return <div role="group" data-slot="timeline" aria-label={label} className={cn("min-w-0 flex flex-col gap-3", className)}>
     {groups.map((group, index) => <div role="group" key={`${group.key}:${index}`} aria-label={group.title}>
-      <h4 className="m-0 text-xs font-medium text-foreground-tertiary">{group.title}</h4>
+      <SectionHeading title={group.title} level={4} size="sm" />
       <ol className="m-0" role="list">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
     </div>)}
     {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? showLessLabel : showMoreLabel(hidden)}</Button> : null}

@@ -5,8 +5,19 @@ import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { DialogTrigger } from "../dialog/dialog";
 import { AlertDialog } from "./alert-dialog";
+import { useConfirm } from "./use-confirm";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function AskFirst() {
+  const confirm = useConfirm();
+  const [answer, setAnswer] = useState("");
+  const remove = async () => {
+    const isConfirmed = await confirm({ danger: true, title: "Delete this comment?", description: "It is removed for everyone. This can't be undone.", onConfirm: () => wait(600) });
+    setAnswer(isConfirmed ? "Deleted" : "Kept");
+  };
+  return <div className="flex items-center gap-3"><Button variant="outline" onPress={() => void remove()}>Delete comment</Button><span role="status" className="text-body text-foreground-secondary">{answer}</span></div>;
+}
 
 export const { meta, examples } = defineExamples(
   {
@@ -78,6 +89,22 @@ ${attrs.map((a) => `    ${a}`).join("\n")}
     },
   },
   [
+    {
+      name: "Asking from code",
+      description: "`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done.",
+      render: () => <AskFirst />,
+      code: `const confirm = useConfirm();
+
+async function removeComment() {
+  const isDeleted = await confirm({
+    danger: true,
+    title: "Delete this comment?",
+    description: "It is removed for everyone. This can't be undone.",
+    onConfirm: () => api.deleteComment(comment.id),
+  });
+  if (isDeleted) toast.success("Comment deleted");
+}`,
+    },
     {
       name: "Destructive",
       description: "Danger confirm, Cancel focused, never closes on backdrop click.",

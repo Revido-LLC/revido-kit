@@ -87,6 +87,7 @@
 - **DataTable — agent-actionable:** dataTable.filter, dataTable.sort, dataTable.select.
 - **DatePicker — composable:** No declared agent action or target adapter.
 - **DateRangePicker — composable:** No declared agent action or target adapter.
+- **DateText — documented:** No valid candidate tree: Prop value is not a literal or binding.
 - **DescriptionList — documented:** No valid candidate tree: Prop items is not a literal or binding.
 - **Dialog — composable:** No declared agent action or target adapter.
 - **DialogBody — composable:** No declared agent action or target adapter.
@@ -197,6 +198,7 @@
 - **PeekFooter — composable:** No declared agent action or target adapter.
 - **PeekHeader — composable:** No declared agent action or target adapter.
 - **PeekTitle — composable:** No declared agent action or target adapter.
+- **PersonName — documented:** No valid candidate tree: Prop name is not a literal or binding.
 - **PhoneField — composable:** No declared agent action or target adapter.
 - **Popover — composable:** No declared agent action or target adapter.
 - **PopoverTrigger — composable:** No declared agent action or target adapter.
@@ -243,6 +245,7 @@
 - **ReviewSummaryButton — documented:** No valid candidate tree: Prop context is not a literal or binding.
 - **ReviewValues — documented:** No valid candidate tree: Prop context is not a literal or binding.
 - **SearchField — composable:** No declared agent action or target adapter.
+- **SectionHeading — composable:** No declared agent action or target adapter.
 - **SegmentedControl — composable:** No declared agent action or target adapter.
 - **Select — composable:** No declared agent action or target adapter.
 - **SelectItem — composable:** No declared agent action or target adapter.
@@ -278,6 +281,7 @@
 - **StatCard — composable:** No declared agent action or target adapter.
 - **StatCardAction — documented:** No valid candidate tree: Prop action is not a literal or binding.; Parent example does not contain StatCardAction.
 - **StatGroup — composable:** No declared agent action or target adapter.
+- **Status — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop value is not a literal or binding.
 - **StatusIcon — composable:** No declared agent action or target adapter.
 - **StatusLabel — composable:** No declared agent action or target adapter.
 - **StepDots — agent-actionable:** stepDots.goTo.

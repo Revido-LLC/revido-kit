@@ -127,9 +127,12 @@ const severityOf = (entry: unknown): number => {
   return level === "error" || level === 2 ? 2 : level === "warn" || level === 1 ? 1 : 0;
 };
 
-/** The rule is on in this config, with the Kit's own message when ESLint shares it with the app. */
+const hasMessage = (entry: unknown, message: string) => JSON.stringify(entry).includes(JSON.stringify(message).slice(1, -1));
+const leavesOut = (entry: unknown, part: string) => Array.isArray(entry) && Boolean((entry[1] as { except?: string[] } | undefined)?.except?.includes(part));
+
+/** The rule is on in this config: with the Kit's own message when ESLint shares it with the app, and not left out by `allowOwnParts`. */
 const isActive = (rule: CheckRule, rules: Partial<Linter.RulesRecord>): boolean =>
-  rule.eslint.some((name) => severityOf(rules[name]) > 0 && (rule.message === undefined || JSON.stringify(rules[name]).includes(JSON.stringify(rule.message).slice(1, -1))));
+  rule.eslint.some((name) => severityOf(rules[name]) > 0 && (rule.part ? !leavesOut(rules[name], rule.part) : rule.message === undefined || hasMessage(rules[name], rule.message)));
 
 export async function lintApp(cwd: string, paths: string[]): Promise<LintReport> {
   try {

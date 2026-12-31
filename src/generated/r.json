@@ -516,6 +516,12 @@
         "description": "Start and end date segments in one field with a range-calendar popover."
       },
       {
+        "name": "date-text",
+        "type": "registry:ui",
+        "title": "DateText",
+        "description": "A date or time as text: \"3 hours ago\" within the last week, then \"30 Dec 2026\". formatDate gives the same words outside a component."
+      },
+      {
         "name": "description-list",
         "type": "registry:ui",
         "title": "DescriptionList",
@@ -1176,6 +1182,12 @@
         "description": "PeekTitle is a part of Peek."
       },
       {
+        "name": "person-name",
+        "type": "registry:ui",
+        "title": "PersonName",
+        "description": "A person or company with their picture and name, and a second line for a role or email."
+      },
+      {
         "name": "phone-field",
         "type": "registry:ui",
         "title": "PhoneField",
@@ -1452,6 +1464,12 @@
         "description": "Search input with a leading magnifier and a clear button; Escape clears, Enter submits."
       },
       {
+        "name": "section-heading",
+        "type": "registry:ui",
+        "title": "SectionHeading",
+        "description": "The heading above a part of a page, with its count, one line of explanation and actions in one row."
+      },
+      {
         "name": "segmented-control",
         "type": "registry:ui",
         "title": "SegmentedControl",
@@ -1660,6 +1678,12 @@
         "type": "registry:ui",
         "title": "StatGroup",
         "description": "Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows."
+      },
+      {
+        "name": "status",
+        "type": "registry:ui",
+        "title": "Status",
+        "description": "Shows a status from one defineStatuses, so its words and color are the same on every screen."
       },
       {
         "name": "status-icon",
@@ -2046,7 +2070,7 @@
         {
           "path": "components/alert-dialog.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: deleteProject\nimport { AlertDialog, DialogTrigger, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        danger\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: api, comment\nimport { AlertDialog, useConfirm, toast } from \"@revido/kit\";\n\nexport function example() {\n  const confirm = useConfirm();\n\n  async function removeComment() {\n    const isDeleted = await confirm({\n      danger: true,\n      title: \"Delete this comment?\",\n      description: \"It is removed for everyone. This can't be undone.\",\n      onConfirm: () => api.deleteComment(comment.id),\n    });\n    if (isDeleted) toast.success(\"Comment deleted\");\n  }\n}\n"
         }
       ],
       "meta": {
@@ -4297,6 +4321,34 @@
         "status": "stable",
         "docs": "https://kit.revido.co/components/date-range-picker",
         "import": "import { DateRangePicker } from \"@revido/kit\";"
+      }
+    },
+    "date-text": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-text",
+      "type": "registry:ui",
+      "title": "DateText",
+      "description": "A date or time as text: \"3 hours ago\" within the last week, then \"30 Dec 2026\". formatDate gives the same words outside a component.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "date-picker",
+        "timeline",
+        "amount"
+      ],
+      "files": [
+        {
+          "path": "components/date-text.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/date-text\n// Supply your own: task, invoice, project\nimport { DateText } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <DateText value={task.updatedAt} />\n      <DateText value={invoice.sentAt} format=\"dateTime\" timeZone={project.timeZone} />\n    </>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "stable",
+        "docs": "https://kit.revido.co/components/date-text",
+        "import": "import { DateText } from \"@revido/kit\";"
       }
     },
     "description-list": {
@@ -7470,6 +7522,34 @@
         "import": "import { PeekTitle } from \"@revido/kit\";"
       }
     },
+    "person-name": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "person-name",
+      "type": "registry:ui",
+      "title": "PersonName",
+      "description": "A person or company with their picture and name, and a second line for a role or email.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "avatar-group",
+        "property-select"
+      ],
+      "files": [
+        {
+          "path": "components/person-name.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/person-name\n// Supply your own: task, user, client\nimport { PersonName } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <PersonName name={task.assignee?.name} src={task.assignee?.avatarUrl} />\n      <PersonName name={user.name} src={user.avatarUrl} description={user.email} size=\"lg\" />\n      <PersonName name={client.name} src={client.logoUrl} shape=\"company\" />\n    </>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "stable",
+        "docs": "https://kit.revido.co/components/person-name",
+        "import": "import { PersonName } from \"@revido/kit\";"
+      }
+    },
     "phone-field": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "phone-field",
@@ -8761,6 +8841,34 @@
         "import": "import { SearchField } from \"@revido/kit\";"
       }
     },
+    "section-heading": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "section-heading",
+      "type": "registry:ui",
+      "title": "SectionHeading",
+      "description": "The heading above a part of a page, with its count, one line of explanation and actions in one row.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "page-header",
+        "card-header",
+        "disclosure"
+      ],
+      "files": [
+        {
+          "path": "components/section-heading.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/section-heading\n// Supply your own: people\nimport { SectionHeading, Button, Card, PersonName } from \"@revido/kit\";\nimport { Plus } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <section aria-labelledby=\"team-heading\" className=\"flex flex-col gap-3\">\n      <SectionHeading headingId=\"team-heading\" title=\"Team\" count={people.length} description=\"People who can open this project.\"\n        actions={<Button size=\"sm\" variant=\"outline\"><Plus aria-hidden />Invite</Button>} />\n      <Card padding=\"md\">{people.map((person) => <PersonName key={person.id} name={person.name} description={person.role} />)}</Card>\n    </section>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "stable",
+        "docs": "https://kit.revido.co/components/section-heading",
+        "import": "import { SectionHeading } from \"@revido/kit\";"
+      }
+    },
     "segmented-control": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "segmented-control",
@@ -9741,6 +9849,34 @@
         "status": "stable",
         "docs": "https://kit.revido.co/components/stat-group",
         "import": "import { StatGroup } from \"@revido/kit\";"
+      }
+    },
+    "status": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "status",
+      "type": "registry:ui",
+      "title": "Status",
+      "description": "Shows a status from one defineStatuses, so its words and color are the same on every screen.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "badge",
+        "status-icon",
+        "property-select"
+      ],
+      "files": [
+        {
+          "path": "components/status.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/status\n// Supply your own: invoice\nimport { Status, defineStatuses } from \"@revido/kit\";\n\n// invoice-status.ts, next to the type\nexport const invoiceStatuses = defineStatuses({\n  draft: { label: \"Draft\" },\n  sent: { label: \"Sent\", tone: \"info\" },\n  paid: { label: \"Paid\", tone: \"success\" },\n  overdue: { label: \"Overdue\", tone: \"danger\" },\n});\n\n// any screen\n<Status of={invoiceStatuses} value={invoice.status} />\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "stable",
+        "docs": "https://kit.revido.co/components/status",
+        "import": "import { Status } from \"@revido/kit\";"
       }
     },
     "status-icon": {

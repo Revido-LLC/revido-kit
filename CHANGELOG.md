@@ -1,5 +1,23 @@
 # @revido/kit
 
+## 0.41.0
+
+### Minor Changes
+
+- The small parts every app wrote again are now in the Kit:
+
+  - `SectionHeading`: the heading above a part of a page, in three sizes, with a count, a line of text and actions.
+  - `DateText`, and `formatDate()` for text outside a component: "30 Dec 2026", and "2 hours ago" within the last week, in the language of the app.
+  - `defineStatuses()` and `Status`: the words and colors of a status in one place, shown the same everywhere, with ready choices for a `Select` or filter.
+  - `useConfirm()`: `if (await confirm({ title: "Delete the task?", danger: true })) …`, instead of `window.confirm` or a dialog with its own open state.
+  - `PersonName`: a picture and a name, "Unassigned" when there is nobody.
+
+  A new lint rule, `revido-kit/no-own-part`, finds the places that still write these by hand, and icons from Lucide with their own size, and says what to use. It is a warning. `ownParts` in `kitEslint()` sets it to `"error"` or `"off"`, and `allowOwnParts` lets an app keep some of them. `revido check` shows them as "Parts written again"; a saved baseline takes them in with the next `--save`.
+
+### Patch Changes
+
+- Dates read the same everywhere, as "30 Dec 2026": in `Timeline`, messages, the activity of a record, the date column of `DataGrid`, and a `DatePicker` with `variant="ghost"`. Some wrote "Dec 30" or "30 Dec, 2026" before. If a test of your app expects the old text, change it there.
+
 ## 0.40.0
 
 ### Minor Changes

@@ -159,12 +159,14 @@ import * as threadHeaderExamples from "../components/thread-header/thread-header
 import * as tierStepperExamples from "../components/tier-stepper/tier-stepper.examples";
 import * as timeFieldExamples from "../components/time-field/time-field.examples";
 import * as timelineExamples from "../components/timeline/timeline.examples";
+import * as timeSlotPickerExamples from "../components/time-slot-picker/time-slot-picker.examples";
 import * as toasterExamples from "../components/toast/toast.examples";
 import * as toolbarExamples from "../components/toolbar/toolbar.examples";
 import * as tooltipExamples from "../components/tooltip/tooltip.examples";
 import * as topProgressBarExamples from "../components/top-progress-bar/top-progress-bar.examples";
 import * as typingIndicatorExamples from "../components/typing-indicator/typing-indicator.examples";
 import * as viewToolbarExamples from "../components/view-toolbar/view-toolbar.examples";
+import * as weeklyHoursEditorExamples from "../components/weekly-hours/weekly-hours-editor.examples";
 import * as workItemRowExamples from "../components/work-item/work-item.examples";
 import * as workStepsExamples from "../components/work-steps/work-steps.examples";
 
@@ -488,6 +490,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "time-field": timeFieldExamples,
   "timeline": timelineExamples,
   "timeline-item": subcomponentExamples(timelineExamples.meta, timelineExamples.examples, "TimelineItem"),
+  "time-slot-picker": timeSlotPickerExamples,
   "toaster": toasterExamples,
   "toolbar": toolbarExamples,
   "toolbar-separator": subcomponentExamples(toolbarExamples.meta, toolbarExamples.examples, "ToolbarSeparator"),
@@ -495,6 +498,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "top-progress-bar": topProgressBarExamples,
   "typing-indicator": typingIndicatorExamples,
   "view-toolbar": viewToolbarExamples,
+  "weekly-hours-editor": weeklyHoursEditorExamples,
   "work-item-row": workItemRowExamples,
   "work-item-list": subcomponentExamples(workItemRowExamples.meta, workItemRowExamples.examples, "WorkItemList"),
   "work-steps": workStepsExamples,

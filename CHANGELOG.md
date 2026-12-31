@@ -1,5 +1,16 @@
 # @revido/kit
 
+## 0.42.0
+
+### Minor Changes
+
+- Two parts for apps with bookings, appointments or opening hours:
+
+  - `TimeSlotPicker`: choose one free time of a day. It writes the times in the zone you give, splits a long day in morning, afternoon and evening, can show a line under a time ("2 places left"), and has its own loading and empty state. Put it beside a `Calendar`.
+  - `WeeklyHoursEditor`: the hours of a normal week. Switch days on or off, add hours for a day with a break, and copy a day to others. It points out hours that overlap or end before they start; `weeklyHoursProblems(hours)` tells you the same before you save. `isReadOnly` shows the hours as text.
+
+- `Calendar` and `RangeCalendar` take a `timeZone`: which day is "today" then follows the place that is booked, not the browser. Without it nothing changes.
+
 ## 0.41.0
 
 ### Minor Changes

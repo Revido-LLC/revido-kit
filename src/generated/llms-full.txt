@@ -109,6 +109,8 @@ by a soft cobalt band (previewed while you hover after the first click).
 FieldError, wired for accessibility and validation by React Aria.
 - [TierStepper](https://kit.revido.co/components/tier-stepper.md) [beta]: A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits.
 - [TimeField](https://kit.revido.co/components/time-field.md) [beta]: A labelled time-of-day field with editable hour, minute and second segments.
+- [TimeSlotPicker](https://kit.revido.co/components/time-slot-picker.md) [beta]: Choose one free time of a day from a grid of times.
+- [WeeklyHoursEditor](https://kit.revido.co/components/weekly-hours-editor.md) [beta]: Set the hours of a normal week: days on or off, breaks, and one day copied to others.
 
 ### Data display
 
@@ -7282,6 +7284,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `errorMessage` | `string` |  | Shown under the grid while the value is invalid. |
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
 | `size` | `CalendarSize` | `"md"` | `md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens. |
+| `timeZone` | `string` | `the zone of the value, else of the browser` | IANA zone that decides which day is today, for example the one of the shop being booked. |
 | `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
@@ -7384,6 +7387,10 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "timeZone": {
+      "type": "string",
+      "description": "IANA zone that decides which day is today, for example the one of the shop being booked."
+    },
     "size": {
       "type": "string",
       "enum": [
@@ -56969,6 +56976,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `presets` | `boolean \| RangePreset[]` |  | Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets` (Today, Last 7/30 days, This/Last month, This quarter, Year to date); built-in labels use the Kit message catalog; custom list labels remain app owned. |
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
 | `size` | `CalendarSize` | `"md"` | `md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens. |
+| `timeZone` | `string` | `the zone of the value, else of the browser` | IANA zone that decides which day is today, for example the one of the shop being booked. |
 | `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
 | `commitBehavior` | `"clear" \| "reset" \| "select"` | `'select'` | Controls the behavior when a pointer is released outside the calendar or a blur occurs mid selection: - `clear`: clear the currently selected range of dates. - `reset`: reset the selection to the previously selected range of dates. - `select`: select the currently hovered range of dates. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
@@ -57024,6 +57032,10 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "timeZone": {
+      "type": "string",
+      "description": "IANA zone that decides which day is today, for example the one of the shop being booked."
+    },
     "size": {
       "type": "string",
       "enum": [
@@ -77881,6 +77893,343 @@ Usage fragment · Supply the application values shown below.
 
 ---
 
+# TimeSlotPicker
+
+> Choose one free time of a day from a grid of times.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { TimeSlotPicker } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/time-slot-picker
+
+Choose one free time of a day: a grid of times that fills the width it gets, for bookings and appointments. Put it
+beside or under a Calendar and give it the free times of the chosen day. Arrow keys move and choose, like any radio
+group.
+
+The app decides which times are free and how long they last; the picker writes them in `timeZone`. For any time of day
+use TimeField; for a date with a time in a form use DatePicker.
+
+## When to use
+
+- Booking an appointment, a call or a delivery at one of the free times.
+- Beside or under a Calendar, for the chosen day.
+
+## When not to use
+
+- Any time of day — use TimeField.
+- A date with a time in a form — use DatePicker with `granularity`.
+- Setting when somebody can be booked — use WeeklyHoursEditor.
+
+## Keyboard
+
+- Tab — go to the chosen time, or the first one
+- Arrow keys — move and choose
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `slots` (required) | `readonly TimeSlot[]` |  | The free times of one day, in order. Leave out the ones that are taken, or set `isDisabled` to keep them in sight. |
+| `aria-label` | `string` |  | Accessible name when there is no `label`. |
+| `aria-labelledby` | `string` |  | Id of the element that names the picker, for example the heading with the day. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `defaultValue` | `string` | `null` | The slot chosen at the start (uncontrolled). |
+| `description` | `ReactNode` |  | One short sentence of help under the control. |
+| `emptyState` | `ReactNode` | `"No times available"` | Shown when there are no times, for example an EmptyState with a button to the next free day. |
+| `errorMessage` | `string` |  | What is wrong, while `isInvalid`. |
+| `hourCycle` | `12 \| 24` | `what the locale uses` | 12 or 24 hours. |
+| `isDisabled` | `boolean` |  | Makes every slot unavailable, while saving for example. |
+| `isGrouped` | `boolean` | `from 9 times on` | Puts Morning, Afternoon and Evening above the times. |
+| `isInvalid` | `boolean` |  | Shows `errorMessage`. |
+| `isLoading` | `boolean` | `false` | Shows gray boxes while the times are on their way. |
+| `isRequired` | `boolean` |  | Marks the field as required. |
+| `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
+| `name` | `string` |  | Name of the field in a form. |
+| `onChange` | `((value: string, slot: TimeSlot) => void)` |  | Called with the `id` of the chosen slot, and the slot itself. |
+| `timeZone` | `string` | `the zone of the browser` | IANA zone the times are written in. Say in `description` which one it is when it can differ from the reader's. |
+| `value` | `string` |  | The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` counts as none. |
+
+## Examples
+
+### Beside a calendar
+
+The app gives the free times of the chosen day. From nine times on they are split in morning, afternoon and evening. A day without times says so and leads to the next one.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Calendar aria-label="Day" timeZone="Europe/Amsterdam" value={day} onChange={setDay} showFooter={false} />
+<TimeSlotPicker
+  label="Time"
+  description="Times are in Amsterdam time."
+  timeZone="Europe/Amsterdam"
+  slots={freeTimes.map((start) => ({ start }))}
+  value={slot}
+  onChange={setSlot}
+  emptyState={<EmptyState density="compact" icon={CalendarX} title="No times this day" actionLabel="Next free day" onAction={goToNextFreeDay} />}
+/>
+```
+
+### A line under the time
+
+`description` says what is different about a time. `isDisabled` keeps a full one in sight.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TimeSlotPicker
+  label="Workshop"
+  slots={sessions.map(({ id, start, places }) => ({ id, start, description: places ? `${places} places left` : "Full", isDisabled: places === 0 }))}
+  value={sessionId}
+  onChange={setSessionId}
+/>
+```
+
+### Loading, none and an error
+
+While the times load it keeps their place. Without `emptyState` one line says there are none.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<TimeSlotPicker label="Time" slots={data ?? []} isLoading={isLoading} />
+<TimeSlotPicker label="Time" slots={slots} isRequired isInvalid={showErrors && !slot} errorMessage="Choose a time." value={slot} onChange={setSlot} />
+```
+
+## Tokens
+
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
+- `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
+- `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
+- `--control-height-md` — Shared medium control height. (var(--size-control))
+
+## Related
+
+- [Calendar](https://kit.revido.co/components/calendar.md)
+- [TimeField](https://kit.revido.co/components/time-field.md)
+- [WeeklyHoursEditor](https://kit.revido.co/components/weekly-hours-editor.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `label`, `description`, `emptyState`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "anyOf": [
+              {
+                "x-kit-unsupported": "Date is a runtime object, not a JSON object."
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "description": "The moment it starts: a `Date`, ISO text with a time, or milliseconds."
+          },
+          "id": {
+            "type": "string",
+            "description": "What `value` and `onChange` use."
+          },
+          "description": {
+            "x-kit": "node",
+            "description": "One short line under the time: \"2 places left\"."
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "Shows the time but nobody can choose it."
+          }
+        },
+        "required": [
+          "start"
+        ],
+        "additionalProperties": false
+      },
+      "description": "The free times of one day, in order. Leave out the ones that are taken, or set `isDisabled` to keep them in sight."
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` counts as none."
+    },
+    "defaultValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The slot chosen at the start (uncontrolled).",
+      "default": null
+    },
+    "timeZone": {
+      "type": "string",
+      "description": "IANA zone the times are written in. Say in `description` which one it is when it can differ from the reader's."
+    },
+    "hourCycle": {
+      "type": "number",
+      "enum": [
+        12,
+        24
+      ],
+      "description": "12 or 24 hours."
+    },
+    "isGrouped": {
+      "type": "boolean",
+      "description": "Puts Morning, Afternoon and Evening above the times."
+    },
+    "isLoading": {
+      "type": "boolean",
+      "description": "Shows gray boxes while the times are on their way.",
+      "default": false
+    },
+    "emptyState": {
+      "x-kit": "node",
+      "description": "Shown when there are no times, for example an EmptyState with a button to the next free day.",
+      "default": "No times available"
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Makes every slot unavailable, while saving for example."
+    },
+    "isRequired": {
+      "type": "boolean",
+      "description": "Marks the field as required."
+    },
+    "isInvalid": {
+      "type": "boolean",
+      "description": "Shows `errorMessage`."
+    },
+    "errorMessage": {
+      "type": "string",
+      "description": "What is wrong, while `isInvalid`."
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the field in a form."
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label|labelledby)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "slots"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "slot": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "anyOf": [
+                {
+                  "x-kit-unsupported": "Date is a runtime object, not a JSON object."
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "description": "The moment it starts: a `Date`, ISO text with a time, or milliseconds."
+            },
+            "id": {
+              "type": "string",
+              "description": "What `value` and `onChange` use."
+            },
+            "description": {
+              "x-kit": "node",
+              "description": "One short line under the time: \"2 places left\"."
+            },
+            "isDisabled": {
+              "type": "boolean",
+              "description": "Shows the time but nobody can choose it."
+            }
+          },
+          "required": [
+            "start"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "value",
+        "slot"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `time-slot-picker/beside-a-calendar#day` — The app gives the free times of the chosen day. From nine times on they are split in morning, afternoon and evening. A day without times says so and leads to the next one. (documented: Prop value is not a literal or binding.)
+
+## Unsupported props
+
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `slots[].start` — Date is a runtime object, not a JSON object.
+- `onChange.slot.start` — Date is a runtime object, not a JSON object.
+- `onChange` — Event handler; use component events/actions with an app binding.
+
+---
+
 # Toaster
 
 > Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.
@@ -78999,6 +79348,314 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `view-toolbar/search-only` — Start with a search field and add filters or display options once the list needs them.
+
+---
+
+# WeeklyHoursEditor
+
+> Set the hours of a normal week: days on or off, breaks, and one day copied to others.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { WeeklyHoursEditor } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/weekly-hours-editor
+
+The hours of a normal week, for opening hours or when somebody can be booked: switch a day on or off, add hours for a
+day with a break, and copy a day to others. It fills the width of its parent and stacks on a phone.
+
+It only knows a normal week. Holidays and single days belong in a list of their own. For one time use TimeField.
+
+With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`, as with TimeField.
+
+## When to use
+
+- Opening hours of a shop or office.
+- When a person, room or vehicle can be booked.
+
+## When not to use
+
+- One time — use TimeField.
+- Holidays and other single days — keep those in a list of their own.
+- Choosing a free time — use TimeSlotPicker.
+
+## Keyboard
+
+- Tab — through the switch, times and buttons of each day
+- Space — switch a day on or off
+- ↑ / ↓ or digits — change an hour or minute
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `aria-label` | `string` |  | Accessible name when there is no `label`. |
+| `aria-labelledby` | `string` |  | Id of the element that names the editor. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `closedLabel` | `string` | `"Closed"` | Shown beside a day without hours. |
+| `defaultHours` | `Pick<WeeklyHours, "start" \| "end">` | `{ start: "09:00", end: "17:00" }` | Hours for a day that is switched on for the first time. |
+| `defaultValue` | `readonly WeeklyHours[]` | `[]` | The hours at the start (uncontrolled). |
+| `description` | `ReactNode` |  | One short sentence of help, for example the time zone the hours are in. |
+| `errorMessage` | `ReactNode` |  | What is wrong, for example when saving failed. |
+| `firstWeekday` | `Weekday` | `what the locale uses` | The first day of the list, 1 for Monday to 7 for Sunday. |
+| `hourCycle` | `12 \| 24` | `what the locale uses` | 12 or 24 hours. |
+| `isDisabled` | `boolean` | `false` | Nothing can be changed, while saving for example. |
+| `isReadOnly` | `boolean` |  | Shows the hours as text. |
+| `label` | `ReactNode` |  | Visible name of the editor. |
+| `onChange` | `((value: WeeklyHours[]) => void)` |  | Called with all hours of the week after every change. They can overlap while somebody is typing: ask `weeklyHoursProblems` before saving. |
+| `value` | `readonly WeeklyHours[]` |  | The open hours of a week (controlled). A day without hours is closed. |
+
+## Examples
+
+### In a settings card
+
+Plus adds hours after a break; the copy button puts a day's hours on others. `weeklyHoursProblems` tells whether the hours can be saved.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const [hours, setHours] = useState<WeeklyHours[]>([{ weekday: 1, start: "09:00", end: "17:00" }]);
+
+<WeeklyHoursEditor label="When can people book you?" value={hours} onChange={setHours} />
+<Button disabled={weeklyHoursProblems(hours).length > 0}>Save hours</Button>
+```
+
+### Until midnight, as text
+
+`isReadOnly` shows the hours without controls. Hours until the end of the day end at `24:00`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<WeeklyHoursEditor label="Opening hours" value={[{ weekday: 5, start: "16:00", end: "24:00" }]} isReadOnly />
+```
+
+### Hours that cannot be right
+
+The editor points out an end before its start and hours that overlap, once somebody is done with the day.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<WeeklyHoursEditor label="Opening hours" value={hours} onChange={setHours} firstWeekday={1} />
+```
+
+## Tokens
+
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.79 0.1214 27))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.72 0.0066 75))
+- `--control-height-md` — Shared medium control height. (var(--size-control))
+
+## Related
+
+- [TimeField](https://kit.revido.co/components/time-field.md)
+- [TimeSlotPicker](https://kit.revido.co/components/time-slot-picker.md)
+- [Switch](https://kit.revido.co/components/switch.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `label`, `description`, `errorMessage`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/shared1"
+      },
+      "description": "The open hours of a week (controlled). A day without hours is closed."
+    },
+    "defaultValue": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/shared1"
+      },
+      "description": "The hours at the start (uncontrolled).",
+      "default": []
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible name of the editor."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help, for example the time zone the hours are in."
+    },
+    "errorMessage": {
+      "x-kit": "node",
+      "description": "What is wrong, for example when saving failed."
+    },
+    "defaultHours": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "$ref": "#/definitions/shared2"
+        },
+        "end": {
+          "$ref": "#/definitions/shared3"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "description": "Hours for a day that is switched on for the first time.",
+      "default": {
+        "start": "09:00",
+        "end": "17:00"
+      }
+    },
+    "closedLabel": {
+      "type": "string",
+      "description": "Shown beside a day without hours.",
+      "default": "Closed"
+    },
+    "hourCycle": {
+      "type": "number",
+      "enum": [
+        12,
+        24
+      ],
+      "description": "12 or 24 hours."
+    },
+    "firstWeekday": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "description": "The first day of the list, 1 for Monday to 7 for Sunday."
+    },
+    "isReadOnly": {
+      "type": "boolean",
+      "description": "Shows the hours as text."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Nothing can be changed, while saving for example.",
+      "default": false
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label|labelledby)$": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "shared2": {
+      "type": "string",
+      "description": "\"09:00\", from \"00:00\" to \"23:59\"."
+    },
+    "shared3": {
+      "type": "string",
+      "description": "\"17:00\". The end of the day is \"24:00\"; hours never run into the next day."
+    },
+    "shared1": {
+      "type": "object",
+      "properties": {
+        "weekday": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "start": {
+          "$ref": "#/definitions/shared2"
+        },
+        "end": {
+          "$ref": "#/definitions/shared3"
+        }
+      },
+      "required": [
+        "weekday",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "weekday": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "\"09:00\", from \"00:00\" to \"23:59\"."
+          },
+          "end": {
+            "type": "string",
+            "description": "\"17:00\". The end of the day is \"24:00\"; hours never run into the next day."
+          }
+        },
+        "required": [
+          "weekday",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]
+```
+
+## Candidates
+
+- `weekly-hours-editor/until-midnight-as-text` — `isReadOnly` shows the hours without controls. Hours until the end of the day end at `24:00`.
+
+## Unsupported props
+
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onChange` — Event handler; use component events/actions with an app binding.
 
 ---
 

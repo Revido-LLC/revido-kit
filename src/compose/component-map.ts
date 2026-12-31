@@ -46,6 +46,8 @@ import { Button } from "../components/button/button";
 import { ButtonGroup } from "../components/button-group/button-group";
 import { ImageViewer, ImageViewerCounter, ImageViewerTrigger } from "../components/image-viewer/image-viewer";
 import { TimeField } from "../components/time-field/time-field";
+import { TimeSlotPicker } from "../components/time-slot-picker/time-slot-picker";
+import { WeeklyHoursEditor } from "../components/weekly-hours/weekly-hours-editor";
 import { HoldToConfirmButton } from "../components/button/hold-to-confirm-button";
 import { Calendar, RangeCalendar } from "../components/calendar/calendar";
 import { Callout } from "../components/callout/callout";
@@ -212,7 +214,7 @@ export const componentMap: ComponentMap = Object.freeze({
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
   DescriptionList, Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
-  TabList, TabPanel, Tabs, TextField, Textarea, TierStepper, TimeField,
+  TabList, TabPanel, Tabs, TextField, Textarea, TierStepper, TimeField, TimeSlotPicker, WeeklyHoursEditor,
   CommandTrigger, EmailMessage, EmailThread, MessagePreview, ComposerSurface, ConversationRow, ThreadHeader, ListRowButton, ListRows, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
   HoverCard, RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,

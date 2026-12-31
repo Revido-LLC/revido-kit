@@ -117,7 +117,7 @@ Card, `cn`…) from the root; interactive ones are client components already.
 
 New Next.js apps have `cacheComponents: true`. `next build` then stops with "unstable value
 `Date.now()`" or "`new Date()`" on a page that shows a Calendar, RangeCalendar, DatePicker,
-DateRangePicker or TimeField: React Aria reads the current date while it renders, also when
+DateRangePicker, TimeField or WeeklyHoursEditor: React Aria reads the current date while it renders, also when
 you pass a value. Wrap the component in `<Suspense>`, with a fallback of the same size so
 nothing moves when it appears:
 

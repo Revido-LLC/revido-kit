@@ -1840,6 +1840,12 @@
       "description": "Shared activity row for Timeline and interleaved RecordCommentStream events; use as=\"div\" outside a list."
     },
     {
+      "name": "time-slot-picker",
+      "type": "registry:ui",
+      "title": "TimeSlotPicker",
+      "description": "Choose one free time of a day from a grid of times."
+    },
+    {
       "name": "toaster",
       "type": "registry:ui",
       "title": "Toaster",
@@ -1880,6 +1886,12 @@
       "type": "registry:ui",
       "title": "ViewToolbar",
       "description": "The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right."
+    },
+    {
+      "name": "weekly-hours-editor",
+      "type": "registry:ui",
+      "title": "WeeklyHoursEditor",
+      "description": "Set the hours of a normal week: days on or off, breaks, and one day copied to others."
     },
     {
       "name": "work-item-kanban-card",

@@ -42,6 +42,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `presets` | `boolean \| RangePreset[]` |  | Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets` (Today, Last 7/30 days, This/Last month, This quarter, Year to date); built-in labels use the Kit message catalog; custom list labels remain app owned. |
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
 | `size` | `CalendarSize` | `"md"` | `md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens. |
+| `timeZone` | `string` | `the zone of the value, else of the browser` | IANA zone that decides which day is today, for example the one of the shop being booked. |
 | `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
 | `commitBehavior` | `"clear" \| "reset" \| "select"` | `'select'` | Controls the behavior when a pointer is released outside the calendar or a blur occurs mid selection: - `clear`: clear the currently selected range of dates. - `reset`: reset the selection to the previously selected range of dates. - `select`: select the currently hovered range of dates. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
@@ -97,6 +98,10 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "timeZone": {
+      "type": "string",
+      "description": "IANA zone that decides which day is today, for example the one of the shop being booked."
+    },
     "size": {
       "type": "string",
       "enum": [

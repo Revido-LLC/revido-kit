@@ -55,6 +55,8 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **Textarea**: Notes, descriptions and comments — free text longer than one line. Not for: Rich text (mentions, formatting) — use the document editor.
 - **TierStepper**: Size and complexity tiers in a decision estimate. Not for: Numeric quantities or currency — use NumberField.
 - **TimeField**: A clock time in a form: opening hours, an appointment, a reminder. Not for: A date with a time — use DatePicker with `granularity`.
+- **TimeSlotPicker**: Booking an appointment, a call or a delivery at one of the free times. Not for: Any time of day — use TimeField.
+- **WeeklyHoursEditor**: Opening hours of a shop or office. Not for: One time — use TimeField.
 
 ## Data display
 

@@ -1,14 +1,13 @@
 "use client";
 
-import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { useLocale } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { useDateText } from "../../lib/date-names";
 import { dateWords, isDayOnly, toDate, type DateFormat, type DateValueInput } from "../../lib/format-date";
 import { useNow } from "../../lib/use-now";
+import { useReaderZone } from "../../lib/use-reader-zone";
 import { useKitMessages } from "../../providers/kit-messages";
-
-const never = () => () => undefined;
 
 export interface DateTextProps extends Omit<ComponentProps<"time">, "children" | "dateTime"> {
   /** A `Date`, ISO text or milliseconds; "2026-12-30" is a day without a time and is the same day everywhere. */
@@ -39,9 +38,7 @@ export function DateText({ value, format = "auto", timeZone: zone, now, fallback
   const counts = format === "auto" || format === "relative";
   const clock = useNow(counts && date !== undefined && now === undefined);
   const current = now ?? clock;
-  // The server may live in another zone, so both write UTC first and the reader's own zone comes right after.
-  const isHydrated = useSyncExternalStore(never, () => true, () => false);
-  const timeZone = zone || (isHydrated ? undefined : "UTC");
+  const timeZone = useReaderZone(zone);
   if (value == null || value === "" || !date) {
     const isMissing = value == null || value === "";
     return (

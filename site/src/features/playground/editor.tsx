@@ -148,6 +148,8 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
     }
   };
   const link = useCallback(() => `${window.location.origin}/playground${serializePlayground(state)}`, [state]);
+  // eslint-disable-next-line revido-kit/no-own-part -- the last resort without a clipboard: the browser's own box holds the link ready to copy
+  const copyLink = () => navigator.clipboard.writeText(link()).catch(() => window.prompt('Copy this link', link()));
   const panelProps = {look, scope, onScope, onChange, problems: problems ?? []};
   const app = show.length === 1 ? entries.find(entry => entry.slug === show[0])?.name ?? 'App' : 'Parts';
   const step = history.now.label;
@@ -176,7 +178,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
         <CopyButton text={link} label="Share" done="Link copied" className={styles.wideOnly} />
         <MenuTrigger>
           <Button variant="ghost" size="icon" className={styles.slimOnly} aria-label="More"><Icon as={Ellipsis} /></Button>
-          <Menu onAction={action => { if (action === 'light' || action === 'dark' || action === 'both') setMode(action); else if (action === 'compare') toggleCompare(); else if (action === 'use') toggleTrying(); else void navigator.clipboard.writeText(link()).catch(() => window.prompt('Copy this link', link())); }}>
+          <Menu onAction={action => { if (action === 'light' || action === 'dark' || action === 'both') setMode(action); else if (action === 'compare') toggleCompare(); else if (action === 'use') toggleTrying(); else void copyLink(); }}>
             {small && <MenuSection title="Mode">
               {MODES.map(({id, label, icon: Glyph}) => <MenuItem key={id} id={id} leading={{kind: 'icon', icon: mode === id ? <Check /> : <Glyph />}}>{label}</MenuItem>)}
             </MenuSection>}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { MultiComboBox, type MultiComboBoxOption } from "./multi-combobox";
 
@@ -8,7 +9,14 @@ const OPTIONS: MultiComboBoxOption[] = [
   { id: "engineering", label: "Engineering", tone: "success" },
   { id: "review", label: "Review", tone: "warning" },
 ];
-const search = async (query: string) => OPTIONS.filter((item) => item.label.toLowerCase().includes(query.toLowerCase()));
+
+function LinkedTeams() {
+  const [teams, setTeams] = useState(OPTIONS);
+  const [selected, setSelected] = useState(["design"]);
+  return <MultiComboBox label="Project teams" items={teams} selectedKeys={selected} onSelectionChange={setSelected}
+    loadOptions={async (query) => teams.filter((item) => item.label.toLowerCase().includes(query.toLowerCase()))}
+    onCreate={(name) => { setTeams((current) => [...current, { id: name, label: name }]); setSelected((current) => [...current, name]); }} className="w-(--size-step-80)" />;
+}
 
 export const { meta, examples } = defineExamples({
   component: "MultiComboBox", category: "forms", status: "beta",
@@ -28,6 +36,6 @@ export const { meta, examples } = defineExamples({
   description: "Shows loading and retry with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.", render: () => <div className="flex flex-col gap-4"><MultiComboBox label="Loading people" isLoading /><MultiComboBox label="People" loadError="People are temporarily unavailable" onRetry={() => {}} /></div>,
     code: `<MultiComboBox label="People" items={people} isLoading={pending} loadError={error} onRetry={reload} />` },
   { name: "Linked records",
-  description: "Shows linked records with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.", render: () => <MultiComboBox label="Project teams" items={OPTIONS} loadOptions={search} defaultSelectedKeys={["design"]} onCreate={(query) => { if (typeof window !== "undefined") window.alert(`Create team: ${query}`); }} className="w-(--size-step-80)" />,
+  description: "Shows linked records with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.", render: () => <LinkedTeams />,
     code: `<MultiComboBox label="Project teams" items={selectedTeams} selectedKeys={teamIds} onSelectionChange={setTeamIds} loadOptions={searchTeams} onCreate={openTeamDrawer} />` },
 ]);

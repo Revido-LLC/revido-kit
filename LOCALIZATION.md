@@ -121,6 +121,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | data-table/data-table | `Loading`; `Loading {label}`; `No rows`; `Select all rows`; `Select {row}`; `{count} items` |
 | date-picker/date-picker | `Add date`; `Add dates`; `Calendar`; `Clear`; `Done`; `End`; `End date`; `Enter`; `Start`; `Start date` |
 | date-picker/date-segment | `AM/PM`; `Day`; `Empty`; `Hour`; `Minute`; `Month`; `Second`; `Year`; `dd`; `mm`; `yyyy` |
+| date-text/date-text | `No date`; `Time unavailable` |
 | description-list/description-list | `None` |
 | dialog/dialog | `Cancel` |
 | disclosure/disclosure | `No {label} yet`; `items`; `{count} items` |
@@ -158,6 +159,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | pagination/cursor-pagination | `Next results`; `Pagination`; `Previous results` |
 | pagination/pagination | `Clear`; `Clear selection`; `Next page`; `Page {page}`; `Page {page} of {count}`; `Pagination`; `Previous page`; `Rows per page`; `Rows {count}`; `rows`; `{count} selected`; `{start}–{end} of {total} {itemLabel}` |
 | peek/peek | `Enter`; `Resize peek`; `Tab` |
+| person-name/person-name | `Unassigned` |
 | phone-field/phone-field | `Country code: {country} (+{code})`; `Enter a phone number.`; `Enter a valid phone number.` |
 | progress-pill/progress-pill | `Progress` |
 | progress-ring/progress-ring | `Progress` |

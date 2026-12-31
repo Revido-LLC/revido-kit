@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-heading",
+  "type": "registry:ui",
+  "title": "SectionHeading",
+  "description": "The heading above a part of a page, with its count, one line of explanation and actions in one row.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "page-header",
+    "card-header",
+    "disclosure"
+  ],
+  "files": [
+    {
+      "path": "components/section-heading.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/section-heading\n// Supply your own: people\nimport { SectionHeading, Button, Card, PersonName } from \"@revido/kit\";\nimport { Plus } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <section aria-labelledby=\"team-heading\" className=\"flex flex-col gap-3\">\n      <SectionHeading headingId=\"team-heading\" title=\"Team\" count={people.length} description=\"People who can open this project.\"\n        actions={<Button size=\"sm\" variant=\"outline\"><Plus aria-hidden />Invite</Button>} />\n      <Card padding=\"md\">{people.map((person) => <PersonName key={person.id} name={person.name} description={person.role} />)}</Card>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "stable",
+    "docs": "https://kit.revido.co/components/section-heading",
+    "import": "import { SectionHeading } from \"@revido/kit\";"
+  }
+}

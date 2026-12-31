@@ -2,7 +2,7 @@
 
 > Themable React Aria component system for application interfaces. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.
 
-Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens. The same pages ship in the package as `@revido/kit/docs/<slug>.md` for the exact version you installed; live demos are at https://kit.revido.co/components.
+Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Never write these by hand, `revido-kit/no-own-part` reports them: a heading of a section is `SectionHeading`, a date is `DateText` or `formatDate()`, a status is one `defineStatuses()` shown with `Status`, a question before deleting is `useConfirm()`, a person is `PersonName`, and an icon with a size is `<Icon as={…} size="sm" />`. Every component page below is Markdown with props, examples and tokens. The same pages ship in the package as `@revido/kit/docs/<slug>.md` for the exact version you installed; live demos are at https://kit.revido.co/components.
 
 Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: https://kit.revido.co/docs.
 
@@ -146,6 +146,7 @@ FieldError, wired for accessibility and validation by React Aria.
 - [CountryFlag](https://kit.revido.co/components/country-flag.md) [beta]: A small SVG flag for an ISO 3166-1 alpha-2 country code. Decorative: the country name beside it is the label.
 - [DataGrid](https://kit.revido.co/components/data-grid.md) [beta]: Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.
 - [DataTable](https://kit.revido.co/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
+- [DateText](https://kit.revido.co/components/date-text.md): A date or time as text: "3 hours ago" within the last week, then "30 Dec 2026". formatDate gives the same words outside a component.
 - [DescriptionList](https://kit.revido.co/components/description-list.md) [beta]: Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.
 - [EmailMessage](https://kit.revido.co/components/email-message.md) [beta]: An email someone received or sent, in the reading layout of an inbox, alone or in an EmailThread.
 - [EmailThread](https://kit.revido.co/components/email-thread.md) [beta]: An email conversation: the subject as a heading, its emails with a hairline between them, and a long run of older
@@ -177,6 +178,7 @@ property slots.
 - [Option](https://kit.revido.co/components/option.md): One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.
 - [OptionItemContent](https://kit.revido.co/components/option-item-content.md): Shared option row anatomy.
 - [OptionLeadingContent](https://kit.revido.co/components/option-leading-content.md): The same decorative 16px leading box in lists, selected values and chips.
+- [PersonName](https://kit.revido.co/components/person-name.md): A person or company with their picture and name, and a second line for a role or email.
 - [PriorityIcon](https://kit.revido.co/components/priority-icon.md): The Kit priority glyph family: increasing bars, an urgent alert, and no priority.
 - [ProjectCard](https://kit.revido.co/components/project-card.md) [beta]: A project summary with optional status, context and metric.
 - [PropertyValue](https://kit.revido.co/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
@@ -195,6 +197,7 @@ property slots.
 - [StatCard](https://kit.revido.co/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 - [StatCardAction](https://kit.revido.co/components/stat-card-action.md): Compact ghost button for a StatCard footer.
 - [StatGroup](https://kit.revido.co/components/stat-group.md): Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows.
+- [Status](https://kit.revido.co/components/status.md): Shows a status from one defineStatuses, so its words and color are the same on every screen.
 - [StatusIcon](https://kit.revido.co/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.
 - [StatusLabel](https://kit.revido.co/components/status-label.md): Status icon + status name — the standard way to show a work item's status.
 - [Table](https://kit.revido.co/components/table.md): A plain semantic table with the same light header band and rows as DataTable and DataGrid.
@@ -394,6 +397,7 @@ a resize cursor; hover → stronger, dragging → primary, keyboard focus → so
 halo.
 - [ResizablePanel](https://kit.revido.co/components/resizable-panel.md) [beta]: One pane of a `ResizableGroup`.
 - [ResponsivePanel](https://kit.revido.co/components/responsive-panel.md) [beta]: An inline detail or composer panel that becomes a focus-contained phone dialog.
+- [SectionHeading](https://kit.revido.co/components/section-heading.md): The heading above a part of a page, with its count, one line of explanation and actions in one row.
 - [Separator](https://kit.revido.co/components/separator.md) [beta]: A 1px legible rule between groups of content, horizontal or vertical.
 - [Slot](https://kit.revido.co/components/slot.md): Merges props into its single child for Kit asChild compositions.
 - [ThreadHeader](https://kit.revido.co/components/thread-header.md) [beta]: The top of a conversation or record pane: who it is, one quiet line, and its actions.

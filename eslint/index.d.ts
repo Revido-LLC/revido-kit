@@ -21,6 +21,13 @@ export interface KitEslintOptions {
   /** Severity of `revido-kit/no-cut-off-button` (default "warn"): a Button is one line high, so several lines need `height="content"`. */
   cutOffButtons?: "warn" | "error" | "off";
   /**
+   * Severity of `revido-kit/no-own-part` (default "warn"): headings, dates, status colors, confirms, people and icon
+   * sizes come from their Kit part (SectionHeading, DateText, defineStatuses, useConfirm, PersonName, Icon).
+   */
+  ownParts?: "warn" | "error" | "off";
+  /** Parts this app may write itself, for example `["date"]` with a calendar of its own. */
+  allowOwnParts?: ("heading" | "date" | "status" | "confirm" | "person" | "icon-size")[];
+  /**
    * Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when
    * restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to
    * `revido-kit/no-kit-restyle-strict`.

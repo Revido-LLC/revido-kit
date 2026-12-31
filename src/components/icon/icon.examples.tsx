@@ -113,7 +113,7 @@ export const { meta, examples } = defineExamples(
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col items-center gap-3 rounded-card border border-border p-6 text-center">
             <IconTile as={Inbox} size="lg" tone="secondary" shape="circle" />
-            <h3 className="text-sm font-medium text-foreground">Your inbox is clear</h3>
+            <h3 className="text-foreground">Your inbox is clear</h3>
             <p className="text-body text-foreground-tertiary">New updates will appear here.</p>
             <Button variant="outline" size="sm"><Icon as={Settings} /> Notification settings</Button>
           </div>
@@ -125,11 +125,11 @@ export const { meta, examples } = defineExamples(
             </div>
             <div className="flex items-center gap-3">
               <IconTile as={Settings} tone="primary" />
-              <div><h3 className="text-body font-medium text-foreground">Workspace settings</h3><p className="text-xs text-foreground-tertiary">Manage members and preferences</p></div>
+              <div><h3 className="text-foreground">Workspace settings</h3><p className="text-xs text-foreground-tertiary">Manage members and preferences</p></div>
             </div>
             <div className="flex items-center gap-3">
               <IconTile as={Bell} tone="success" variant="solid" shape="circle" />
-              <div><h3 className="text-body font-medium text-foreground">Proposal approved</h3><p className="text-xs text-foreground-tertiary">Acme · Just now</p></div>
+              <div><h3 className="text-foreground">Proposal approved</h3><p className="text-xs text-foreground-tertiary">Acme · Just now</p></div>
             </div>
           </div>
         </div>

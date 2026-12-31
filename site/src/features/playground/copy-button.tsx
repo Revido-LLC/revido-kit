@@ -12,6 +12,7 @@ export function CopyButton({text, label, done, variant = 'outline', className}: 
       await navigator.clipboard.writeText(now);
       setCopied(now);
     } catch {
+      // eslint-disable-next-line revido-kit/no-own-part -- the last resort without a clipboard: the browser's own box holds the text ready to copy
       window.prompt(label, now);
     }
   };

@@ -556,6 +556,12 @@ Runtime export gaps: none.
 - `defaultValue.end` — Unresolved generic T requires an app binding.
 - `onOpenChange` — Event handler; use component events/actions with an app binding.
 
+## DateText
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `value` — Date is a runtime object, not a JSON object.
+- `now` — Date is a runtime object, not a JSON object.
+
 ## DescriptionList
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
@@ -1186,6 +1192,10 @@ Runtime export gaps: none.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 
+## PersonName
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+
 ## PhoneField
 
 - `ref` — DOM escape hatch or mounted reference; not settable.
@@ -1446,6 +1456,10 @@ Runtime export gaps: none.
 - `errorMessage` — Function or render prop; needs app code.
 - `ref` — DOM escape hatch or mounted reference; not settable.
 
+## SectionHeading
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+
 ## SegmentedControl
 
 - `onChange` — Event handler; use component events/actions with an app binding.
@@ -1610,6 +1624,15 @@ Runtime export gaps: none.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 - `ref` — DOM escape hatch or mounted reference; not settable.
+
+## Status
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `of.get` — Function or render prop; needs app code.
+- `of.label` — Function or render prop; needs app code.
+- `of.has` — Function or render prop; needs app code.
+- `of.options` — Function or render prop; needs app code.
 
 ## StatusIcon
 

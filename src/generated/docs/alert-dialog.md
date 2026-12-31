@@ -54,6 +54,26 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 
 ## Examples
 
+### Asking from code
+
+`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const confirm = useConfirm();
+
+async function removeComment() {
+  const isDeleted = await confirm({
+    danger: true,
+    title: "Delete this comment?",
+    description: "It is removed for everyone. This can't be undone.",
+    onConfirm: () => api.deleteComment(comment.id),
+  });
+  if (isDeleted) toast.success("Comment deleted");
+}
+```
+
 ### Destructive
 
 Danger confirm, Cancel focused, never closes on backdrop click.

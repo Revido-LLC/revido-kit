@@ -15,6 +15,8 @@ export const kitMessageKeys = [
   "Unsent email from {sender}",
   "Unread",
   "Not sent",
+  "Unassigned",
+  "No date",
   "Sending…",
   "Sent",
   "Couldn't send",

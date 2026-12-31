@@ -10,7 +10,7 @@
 Root provider for Revido Kit. Wrap the app once.
 Lucide defaults to 16px with a non-scaling 1.5px stroke; explicit icon
 props and CSS size classes still win. Theming is pure CSS (tokens + `.dark`).
-Also provides motion for the Kit's animated components (see `motion`).
+Also provides motion for the Kit's animated components (see `motion`) and the place `useConfirm` opens its dialog.
 
 ## When to use
 

@@ -50,6 +50,7 @@ import * as currencyFieldExamples from "../components/currency-field/currency-fi
 import * as dataGridExamples from "../components/data-grid/data-grid.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
+import * as dateTextExamples from "../components/date-text/date-text.examples";
 import * as descriptionListExamples from "../components/description-list/description-list.examples";
 import * as dialogExamples from "../components/dialog/dialog.examples";
 import * as disclosureExamples from "../components/disclosure/disclosure.examples";
@@ -101,6 +102,7 @@ import * as pageExamples from "../components/page/page.examples";
 import * as pageHeaderExamples from "../components/page/page-header.examples";
 import * as paginationExamples from "../components/pagination/pagination.examples";
 import * as peekExamples from "../components/peek/peek.examples";
+import * as personNameExamples from "../components/person-name/person-name.examples";
 import * as phoneFieldExamples from "../components/phone-field/phone-field.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
 import * as progressPillExamples from "../components/progress-pill/progress-pill.examples";
@@ -128,6 +130,7 @@ import * as responsivePanelExamples from "../components/responsive-panel/respons
 import * as revealExamples from "../components/reveal/reveal.examples";
 import * as reviewRowExamples from "../components/review-row/review-row.examples";
 import * as searchFieldExamples from "../components/search-field/search-field.examples";
+import * as sectionHeadingExamples from "../components/section-heading/section-heading.examples";
 import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
 import * as selectExamples from "../components/select/select.examples";
 import * as separatorExamples from "../components/separator/separator.examples";
@@ -143,6 +146,7 @@ import * as splitButtonExamples from "../components/split-button/split-button.ex
 import * as stackedBarChartExamples from "../components/stacked-bar-chart/stacked-bar-chart.examples";
 import * as statCardExamples from "../components/stat-card/stat-card.examples";
 import * as statGroupExamples from "../components/stat-group/stat-group.examples";
+import * as statusExamples from "../components/status/status.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
 import * as stepDotsExamples from "../components/step-dots/step-dots.examples";
 import * as stepsExamples from "../components/steps/steps.examples";
@@ -261,6 +265,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
   "date-range-picker": subcomponentExamples(datePickerExamples.meta, datePickerExamples.examples, "DateRangePicker"),
+  "date-text": dateTextExamples,
   "description-list": descriptionListExamples,
   "dialog": dialogExamples,
   "dialog-trigger": subcomponentExamples(dialogExamples.meta, dialogExamples.examples, "DialogTrigger"),
@@ -376,6 +381,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "peek-body": subcomponentExamples(peekExamples.meta, peekExamples.examples, "PeekBody"),
   "peek-footer": subcomponentExamples(peekExamples.meta, peekExamples.examples, "PeekFooter"),
   "peek-close": subcomponentExamples(peekExamples.meta, peekExamples.examples, "PeekClose"),
+  "person-name": personNameExamples,
   "phone-field": phoneFieldExamples,
   "popover": popoverExamples,
   "popover-trigger": subcomponentExamples(popoverExamples.meta, popoverExamples.examples, "PopoverTrigger"),
@@ -421,6 +427,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "review-values": subcomponentExamples(reviewRowExamples.meta, reviewRowExamples.examples, "ReviewValues"),
   "review-summary-button": subcomponentExamples(reviewRowExamples.meta, reviewRowExamples.examples, "ReviewSummaryButton"),
   "search-field": searchFieldExamples,
+  "section-heading": sectionHeadingExamples,
   "segmented-control": segmentedControlExamples,
   "select": selectExamples,
   "select-item": subcomponentExamples(selectExamples.meta, selectExamples.examples, "SelectItem"),
@@ -456,6 +463,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "stat-card": statCardExamples,
   "stat-card-action": subcomponentExamples(statCardExamples.meta, statCardExamples.examples, "StatCardAction"),
   "stat-group": statGroupExamples,
+  "status": statusExamples,
   "status-icon": statusIconExamples,
   "status-label": subcomponentExamples(statusIconExamples.meta, statusIconExamples.examples, "StatusLabel"),
   "step-dots": stepDotsExamples,

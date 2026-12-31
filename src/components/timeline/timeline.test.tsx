@@ -12,9 +12,9 @@ describe("Timeline", () => {
     render(<Timeline now={now} items={[make("1"), make("2", "2026-10-11T11:00:00"), make("3", "2026-10-02T11:00:00")]} />);
     expect(screen.getByRole("heading", { name: "Today" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Yesterday" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Oct 2" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "2 Oct" })).toBeVisible();
     expect(screen.getByText("1 hour ago").closest("time")).toHaveAttribute("dateTime", "2026-10-12T11:00:00");
-    expect(screen.getByText("1 hour ago").closest("time")).toHaveAttribute("title", expect.stringContaining("Oct 12, 2026"));
+    expect(screen.getByText("1 hour ago").closest("time")).toHaveAttribute("title", expect.stringContaining("12 Oct 2026"));
   });
   it("reveals remaining events with a keyboard action", () => {
     render(<Timeline now={now} items={Array.from({ length: 8 }, (_, i) => make(String(i)))} />);
@@ -27,12 +27,12 @@ describe("Timeline", () => {
   });
   it("groups across the DST change in the given zone", () => {
     render(<Timeline items={[{ id: "a", createdAt: "2026-10-24T22:30:00Z", action: "x" }]} now={new Date("2026-10-30T12:00:00Z")} timeZone="Europe/Amsterdam" />);
-    expect(screen.getByRole("heading", { name: "Oct 25" })).toBeVisible();
-    expect(screen.queryByRole("heading", { name: "Oct 24" })).toBeNull();
+    expect(screen.getByRole("heading", { name: "25 Oct" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "24 Oct" })).toBeNull();
   });
   it("groups the same instant under Oct 24 in UTC (control for the DST case)", () => {
     render(<Timeline items={[{ id: "a", createdAt: "2026-10-24T22:30:00Z", action: "x" }]} now={new Date("2026-10-30T12:00:00Z")} timeZone="UTC" />);
-    expect(screen.getByRole("heading", { name: "Oct 24" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "24 Oct" })).toBeVisible();
   });
   it("computes Yesterday across a month boundary in the given zone", () => {
     render(<Timeline items={[{ id: "a", createdAt: "2026-10-31T12:00:00Z", action: "x" }]} now={new Date("2026-11-01T09:00:00Z")} timeZone="Europe/Amsterdam" />);
@@ -47,10 +47,10 @@ describe("Timeline", () => {
     const items = [{ id: "a", createdAt: "2026-10-31T23:30:00Z", action: "x" }];
     const clock = new Date("2026-11-20T12:00:00Z");
     const { unmount } = render(<Timeline items={items} now={clock} timeZone="Europe/Amsterdam" />);
-    expect(screen.getByRole("heading", { name: "Nov 1" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "1 Nov" })).toBeVisible();
     unmount();
     render(<Timeline items={items} now={clock} timeZone="UTC" />);
-    expect(screen.getByRole("heading", { name: "Oct 31" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "31 Oct" })).toBeVisible();
   });
   it("computes Today and Yesterday in the given zone", () => {
     const items = [{ id: "a", createdAt: "2026-10-12T21:30:00Z", action: "x" }];
@@ -65,10 +65,10 @@ describe("Timeline", () => {
     const items = [{ id: "a", createdAt: "2025-12-31T23:30:00Z", action: "x" }];
     const clock = new Date("2026-06-01T12:00:00Z");
     const { unmount } = render(<Timeline items={items} now={clock} timeZone="UTC" />);
-    expect(screen.getByRole("heading", { name: "Dec 31, 2025" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "31 Dec 2025" })).toBeVisible();
     unmount();
     render(<Timeline items={items} now={clock} timeZone="Europe/Amsterdam" />);
-    expect(screen.getByRole("heading", { name: "Jan 1" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "1 Jan" })).toBeVisible();
   });
   it("renders trailing right after the sentence and before details, on one line", () => {
     const { container } = render(<Timeline items={[{ id: "a", createdAt: "2026-10-12T09:00:00Z", actor: "Ada", action: "earned", trailing: "+6", details: "Reason" }]} now={now} />);
@@ -97,7 +97,7 @@ describe("Timeline", () => {
     const time = document.querySelector("time")!;
     expect(time).toHaveTextContent("11:00 AM");
     expect(time).toHaveAttribute("datetime", "2026-10-12T09:00:00.000Z");
-    expect(time.title).toContain("Oct 12, 2026");
+    expect(time.title).toContain("12 Oct 2026");
     expect(time.title).toContain("11:00 AM");
   });
   it("timeFormat dateTime shows the date and time of day on the item", () => {

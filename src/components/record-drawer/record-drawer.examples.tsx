@@ -19,6 +19,7 @@ import { PropertyField, PropertyGrid } from "../property/property-field";
 import { PropertySelect, type PropertyOption } from "../property/property-select";
 import { PropertyValue } from "../property/property-value";
 import { PropertyLink } from "../property/property-link";
+import { SectionHeading } from "../section-heading/section-heading";
 import { StatGroup } from "../stat-group/stat-group";
 import { Switch } from "../switch/switch";
 import { EditorComposer } from "../../editor/composer";
@@ -120,10 +121,7 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
   const comments: StreamItem[] = [...contextComments, ...(posted[recordKey] ?? []).filter((comment) => !readOnly || !comment.internal).map((comment, i) => ({ id: `posted-${i}`, kind: "comment" as const, createdAt: "2026-10-12", render: () => <FixtureComment name="You" date="Just now" internal={comment.internal}>{comment.body}</FixtureComment> }))];
 
   return <div className="w-full flex flex-col gap-4">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex flex-col gap-1"><h3 className="text-sm font-medium text-foreground">Onboarding · Client portal</h3><p className="text-body text-foreground-tertiary">Three features for a calmer first visit.</p></div>
-      <Button size="sm" onPress={() => setOpen(true)}>{openerLabel}</Button>
-    </div>
+    <SectionHeading title="Onboarding · Client portal" level={3} description="Three features for a calmer first visit." actions={<Button size="sm" onPress={() => setOpen(true)}>{openerLabel}</Button>} />
     <div className="divide-y divide-border-subtle overflow-hidden rounded-card border border-border-subtle bg-background-raised">
       {RECORDS.map((item, i) => <ListRowButton key={item.id} onPress={() => selectRecord(i)}
         leading={<span className="text-foreground-tertiary">{item.status === "done" ? <Check /> : <CircleDot />}</span>}
@@ -177,7 +175,7 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
       </> : undefined}
       footer={create ? <RecordFooter primary={{ label: "Create feature", isDisabled: !newTitle.trim(), disabledReason: !newTitle.trim() ? "Give your feature a title to continue." : undefined, onPress: () => { setFeedback(`Created ${newTitle.trim()}`); setOpen(false); setNewTitle(""); } }} cancel={{ onPress: () => setOpen(false) }} /> : undefined}
     >
-      <section className="flex flex-col gap-2"><h3 className="text-sm font-medium text-foreground">Description</h3><p className="text-body leading-relaxed text-foreground-secondary">{create ? "Describe the outcome and what a successful first visit should feel like." : record.description}</p>{!create ? <p className="text-body leading-relaxed text-foreground-secondary">Keep permissions clear, make invitations easy to recover, and check every step on a narrow screen.</p> : null}</section>
+      <section className="flex flex-col gap-2"><SectionHeading title="Description" level={3} /><p className="text-body leading-relaxed text-foreground-secondary">{create ? "Describe the outcome and what a successful first visit should feel like." : record.description}</p>{!create ? <p className="text-body leading-relaxed text-foreground-secondary">Keep permissions clear, make invitations easy to recover, and check every step on a narrow screen.</p> : null}</section>
       <RecordSection title="Tasks" count={tasks.length} actions={!readOnly ? <Button variant="ghost" size="sm" aria-label="Add task" onPress={addTask}><Plus /><span className="hidden @md:inline">Add task</span></Button> : undefined}>
         {tasks.length ? <ListView aria-label="Feature tasks" selectionMode="none" items={tasks.map((task, i) => ({ id: `task-${i}`, title: task, done: !create && i < 2 }))}>
           {(task) => <ListRow id={task.id} title={task.title} leading={statusOption(task.id, task.done ? "Done" : "Not started", task.done ? "done" : "todo").leading} trailing={<Avatar name={task.done ? "Ada Lovelace" : "Grace Hopper"} size="xs" />} />}

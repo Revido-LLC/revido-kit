@@ -3,7 +3,7 @@
 import {useState, type ReactNode} from 'react';
 import {
   AppFrame, Avatar, Badge, Button, ChatBubble, ChatDaySeparator, ChatMessageGroup, ComposerSurface, Conversation, ConversationRow,
-  DescriptionList, DraftStatus, EmailMessage, EmailThread, Icon, ListView, Menu, MenuItem, MenuTrigger, RecipientFields, SearchField,
+  DescriptionList, DraftStatus, EmailMessage, EmailThread, Icon, ListView, Menu, MenuItem, MenuTrigger, RecipientFields, SearchField, SectionHeading,
   Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarToggle, SidebarTrigger, ThreadHeader,
   useSidebar, type RecipientFieldsValue,
 } from '@revido/kit';
@@ -63,7 +63,7 @@ function InboxList({selected, onSelect}: {selected: string; onSelect: (id: strin
   const [query, setQuery] = useState('');
   const shown = items.filter(item => `${item.name} ${item.preview}`.toLowerCase().includes(query.trim().toLowerCase()));
   return <>
-    <div className="flex h-(--size-step-16) shrink-0 items-center gap-2 px-4"><SidebarTrigger /><h2 className="shrink-0 text-base font-semibold">Inbox</h2><div className="flex min-w-0 flex-1 justify-end"><SearchField aria-label="Search the inbox" placeholder="Search" value={query} onChange={setQuery} className="w-full max-w-(--size-step-48)" /></div></div>
+    <div className="flex h-(--size-step-16) shrink-0 items-center gap-2 px-4"><SidebarTrigger /><SectionHeading title="Inbox" className="shrink-0" /><div className="flex min-w-0 flex-1 justify-end"><SearchField aria-label="Search the inbox" placeholder="Search" value={query} onChange={setQuery} className="w-full max-w-(--size-step-48)" /></div></div>
     <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
       {/* Pressing the open row clears the selection. On a phone that row must open again, so an empty selection keeps the current one. */}
       <ListView aria-label="Conversations" selectionMode="single" selectedKeys={[selected]} onSelectionChange={keys => onSelect(String([...keys][0] ?? selected))} renderEmptyState={() => <p className="p-4 text-body text-foreground-tertiary">Nothing found.</p>}>
@@ -130,7 +130,7 @@ function ReplyArea({item, onSend}: {item: Item; onSend: (text: string) => void})
 
 function CustomerPanel({item}: {item: Item}) {
   return <aside aria-label="Customer" className="hidden w-(--size-step-72) shrink-0 flex-col gap-6 overflow-y-auto border-s border-border-subtle p-6 @min-[80rem]/inbox:flex">
-    <div className="flex flex-col items-center gap-1 text-center"><Person item={item} size="2xl" /><h3 className="pt-2 text-base font-semibold">{item.name}</h3><p className="text-body text-foreground-tertiary">Customer since 2024</p></div>
+    <div className="flex flex-col items-center gap-3 text-center"><Person item={item} size="2xl" /><SectionHeading title={item.name} level={3} description="Customer since 2024" className="items-center" /></div>
     <DescriptionList items={[{term: channelName[item.channel], details: item.address}, {term: 'Last repair', details: '12 January'}, {term: 'Bikes', details: item.company ? '12' : '1'}]} />
   </aside>;
 }

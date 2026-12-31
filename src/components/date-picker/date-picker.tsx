@@ -44,7 +44,7 @@ import { KitDateSegment } from "./date-segment";
  * The editable segments of a formatted field, laid out like the display text.
  *
  * React Aria orders segments by the locale's numeric pattern ("1 / 4 / 2027" in en-US), which made a field reflow
- * from "4 Jan, 2027" to that the moment it took focus. Here the segments keep the display's order (in the DOM, so
+ * from "4 Jan 2027" to that the moment it took focus. Here the segments keep the display's order (in the DOM, so
  * tab and arrow order match what is on screen), name the month and carry the ordinal day, while typing, stepping
  * and the screen-reader names stay React Aria's. The locale's own literals are dropped; the format's separators
  * sit between the segments. DateInput calls this once per segment, so only the first renders all of them.
@@ -91,7 +91,7 @@ function Segments({ slot, className, format }: { slot?: "start" | "end"; classNa
   return (
     <DateInput slot={slot} className={cn("flex min-w-0 items-center", className)}>
       {(segment) => formatted
-        // px-0: the separators carry the spacing, so the text reads as one date ("4 Jan, 2027") not as spaced chips.
+        // px-0: the separators carry the spacing, so the text reads as one date ("4 Jan 2027") not as spaced chips.
         ? <FormattedSegments segment={segment} layout={displayLayout(formatted)} text={(field, value) => displayField(field, value, formatted, locale, dateText)} className="px-0" />
         : dateText.numericPattern ? <FormattedSegments segment={segment} layout={dateText.numericPattern} />
         : <KitDateSegment segment={segment} />}
@@ -205,7 +205,7 @@ export interface DatePickerProps<T extends DateValue>
    * How the chosen date reads when the field isn't being edited.
    * `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).
    * `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only).
-   * `day-month`: "26 Sep, 2026".
+   * `day-month`: "26 Sep 2026".
    * Outline fields expose segments on focus; ghost controls open a popover
    * containing the typeable segments.
    */
@@ -214,7 +214,7 @@ export interface DatePickerProps<T extends DateValue>
 
 /**
  * A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),
- * optionally shown as "Sep 26th, 2026" or "26 Sep, 2026" when not editing
+ * optionally shown as "Sep 26th, 2026" or "26 Sep 2026" when not editing
  * (`displayFormat`), and a calendar popover. 32px, 6px radius. Values are
  * `@internationalized/date` objects; `minValue`, `maxValue` and
  * `isDateUnavailable` constrain both typing and the calendar.
@@ -306,7 +306,7 @@ export interface DateRangePickerProps<T extends DateValue>
    * How the chosen date reads when the field isn't being edited.
    * `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).
    * `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only).
-   * `day-month`: "26 Sep, 2026".
+   * `day-month`: "26 Sep 2026".
    * Outline fields expose segments on focus; ghost controls open a popover
    * containing the typeable segments.
    */

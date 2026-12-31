@@ -5,14 +5,16 @@ import { tableFeatures, useTable, type ColumnDef } from "@tanstack/react-table";
 import { parseDate } from "@internationalized/date";
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { mergeProps, useFocusRing, useObjectRef, usePress } from "react-aria";
-import { Button as AriaButton, useLocale } from "react-aria-components";
+import { Button as AriaButton } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { isDayOnly, toDate } from "../../lib/format-date";
 import { tableFrame, rowState, tableStyle, surfaceTier } from "../../lib/surface-styles";
 import { Amount } from "../amount/amount";
 import { Badge } from "../badge/badge";
 import { Checkbox } from "../checkbox/checkbox";
 import { ComboBox } from "../combobox/combobox";
 import { DatePicker } from "../date-picker/date-picker";
+import { DateText } from "../date-text/date-text";
 import { TextField } from "../input/text-field";
 import { MultiComboBox, type MultiComboBoxOption } from "../multi-combobox/multi-combobox";
 import { NumberField } from "../number-field/number-field";
@@ -131,14 +133,12 @@ function formatFor<T>(column: DataGridColumn<T>) {
 
 function CellValue<T>({ column, row, value }: { column: DataGridColumn<T>; row: T; value: DataGridValue }) {
   const t = useKitMessages();
-  const { locale } = useLocale();
   if (column.render) return column.render(value, row);
   if (value === null || value === "") return <span className="text-foreground-tertiary">—</span>;
   if (typeof value === "number") return Number.isFinite(value) ? <Amount value={value} format={formatFor(column)} /> : <span>—</span>;
   if (column.kind === "checkbox") return <span aria-label={value ? t("Checked") : t("Unchecked")}>{value ? "✓" : "—"}</span>;
   if (column.kind === "date" && typeof value === "string") {
-    try { return <>{parseDate(value).toDate("UTC").toLocaleDateString(locale, { timeZone: "UTC" })}</>; }
-    catch { return <>{value}</>; }
+    return isDayOnly(value) && toDate(value) ? <DateText value={value} format="date" /> : <>{value}</>;
   }
   if (column.kind === "singleSelect" || column.kind === "multiSelect") {
     const values = Array.isArray(value) ? value : [String(value)];

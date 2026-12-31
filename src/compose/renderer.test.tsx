@@ -48,7 +48,8 @@ describe("KitRenderer", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Offline · retrying");
   });
   it("registers every published runtime component, with explicit model/editor exclusions", () => {
-    const expectedCore = new Set(publishedManifest.components.filter((entry) => entry.import === "@revido/kit" && entry.name !== "Option").map((entry) => entry.name));
+    // Option is a type, and Status needs the set of an app's own `defineStatuses`, which a JSON page cannot carry.
+    const expectedCore = new Set(publishedManifest.components.filter((entry) => entry.import === "@revido/kit" && !["Option", "Status"].includes(entry.name)).map((entry) => entry.name));
     const expectedEditors = new Set(publishedManifest.components.filter((entry) => entry.import === "@revido/kit/editor").map((entry) => entry.name));
     expect(Object.keys(componentMap).sort()).toEqual([...expectedCore].sort());
     expect(Object.keys(editorComponentMap).sort()).toEqual([...expectedEditors].sort());

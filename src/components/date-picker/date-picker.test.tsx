@@ -95,7 +95,7 @@ describe("DatePicker", () => {
       </I18nProvider>,
     );
     const before = fieldText();
-    expect(before).toBe("4 Jan, 2027");
+    expect(before).toBe("4 Jan 2027");
     // Document order is the visual order, so Tab and arrow keys walk day → month → year as the eye does.
     const spinbuttons = screen.getAllByRole("spinbutton");
     expect(spinbuttons.map((segment) => segment.textContent)).toEqual(["4", "Jan", "2027"]);
@@ -113,10 +113,10 @@ describe("DatePicker", () => {
     const [day, month] = screen.getAllByRole("spinbutton");
     act(() => day!.focus());
     fireEvent.keyDown(day!, { key: "ArrowUp" });
-    expect(fieldText()).toBe("5 Jan, 2027");
+    expect(fieldText()).toBe("5 Jan 2027");
     act(() => month!.focus());
     fireEvent.keyDown(month!, { key: "ArrowUp" });
-    expect(fieldText()).toBe("5 Feb, 2027");
+    expect(fieldText()).toBe("5 Feb 2027");
     expect(onChange).toHaveBeenLastCalledWith(parseDate("2027-02-05"));
   });
 
@@ -329,7 +329,7 @@ describe("DateRangePicker", () => {
     const trigger = screen.getByRole("button", { name: "Dates" });
     fireEvent.keyDown(document.body, { key: "Tab" });
     act(() => trigger.focus());
-    expect(await screen.findByRole("tooltip")).toHaveTextContent("1 Oct, 2026 – 3 Oct, 2026");
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("1 Oct 2026 – 3 Oct 2026");
     expect(screen.queryByRole("spinbutton")).toBeNull();
   });
   it("shows the day-first display text for both dates", () => {
@@ -342,11 +342,11 @@ describe("DateRangePicker", () => {
         />
       </I18nProvider>,
     );
-    expect(document.querySelector('[data-slot="date-segments"]')!.textContent).toBe("26 Sep, 2026–3 Oct, 2026");
+    expect(document.querySelector('[data-slot="date-segments"]')!.textContent).toBe("26 Sep 2026–3 Oct 2026");
     expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
     // Same text once the field is being edited: no reflow on focus.
     act(() => screen.getAllByRole("spinbutton")[0]!.focus());
-    expect(document.querySelector('[data-slot="date-segments"]')!.textContent).toBe("26 Sep, 2026–3 Oct, 2026");
+    expect(document.querySelector('[data-slot="date-segments"]')!.textContent).toBe("26 Sep 2026–3 Oct 2026");
   });
 
   it("shows start and end segments and picks a range", () => {
@@ -465,7 +465,7 @@ describe("DatePicker in a language the browser does not know", () => {
 
   it("writes the month of a formatted date with the app's name", () => {
     show(<DatePicker aria-label="Data" variant="ghost" defaultValue={parseDate("2026-10-04")} />);
-    expect(document.querySelector("[data-slot=date-display]")).toHaveTextContent("4 tet, 2026");
+    expect(document.querySelector("[data-slot=date-display]")).toHaveTextContent("4 tet 2026");
   });
 
   it("passes size lg to the calendar button", () => {

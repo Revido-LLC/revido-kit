@@ -9,6 +9,7 @@ export interface CheckFamily {
 
 export const CHECK_FAMILIES = [
   { id: "components", label: "Kit components", advice: "Use the Kit component instead of a plain element, another library or your own spinner." },
+  { id: "parts", label: "Parts written again", advice: "Use the Kit part: SectionHeading, DateText, defineStatuses, useConfirm, PersonName or Icon." },
   { id: "restyling", label: "Restyled components", advice: "Use the prop the message names; className is for placement only." },
   { id: "colors", label: "Colors", advice: "Use token classes, so the theme and dark mode apply." },
   { id: "spacing", label: "Spacing", advice: "Use the parent's gap, then padding. No margins." },
@@ -25,16 +26,25 @@ export interface CheckRule {
   eslint: readonly string[];
   /** How the message starts, for ESLint rules that an app can also use for itself. */
   message?: string;
+  /** Its name in the `except` option of `no-own-part`. */
+  part?: string;
 }
 
 const CLASSES = ["better-tailwindcss/no-restricted-classes"];
 const SYNTAX = ["no-restricted-syntax"];
+const PARTS = ["revido-kit/no-own-part"];
 
 export const CHECK_RULES = [
   { id: "native-element", family: "components", eslint: SYNTAX, message: "Native form/table element." },
   { id: "other-library", family: "components", eslint: ["no-restricted-imports"], message: "Import the Kit wrapped primitive" },
   { id: "own-spinner", family: "components", eslint: SYNTAX, message: "Ad-hoc spinner." },
   { id: "cut-off-button", family: "components", eslint: ["revido-kit/no-cut-off-button"] },
+  { id: "own-heading", family: "parts", eslint: PARTS, part: "heading", message: "Own heading:" },
+  { id: "own-date", family: "parts", eslint: PARTS, part: "date", message: "Own date:" },
+  { id: "own-status", family: "parts", eslint: PARTS, part: "status", message: "Own status color:" },
+  { id: "browser-dialog", family: "parts", eslint: PARTS, part: "confirm", message: "Browser dialog:" },
+  { id: "own-person", family: "parts", eslint: PARTS, part: "person", message: "Own person:" },
+  { id: "own-icon-size", family: "parts", eslint: PARTS, part: "icon-size", message: "Own icon size:" },
   { id: "restyle", family: "restyling", eslint: ["revido-kit/no-kit-restyle", "revido-kit/no-kit-restyle-strict"] },
   { id: "palette-color", family: "colors", eslint: CLASSES, message: "Raw Tailwind palette color" },
   { id: "raw-scale", family: "colors", eslint: CLASSES, message: "Raw scale step" },

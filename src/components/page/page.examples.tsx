@@ -8,6 +8,8 @@ import { useScrollStop } from "../../lib/use-scroll-stop";
 import { Badge } from "../badge/badge";
 import { FilterButton, FilterChips, type FilterValue } from "../filter-bar/filter-bar";
 import { DEMO_FIELDS } from "../filter-bar/view-controls.demo";
+import { Icon } from "../icon/icon";
+import { SectionHeading } from "../section-heading/section-heading";
 import { SearchField } from "../search-field/search-field";
 import { DisplayOptions, type DisplayChoice, type DisplayValue } from "../display-options/display-options";
 import { StatusIcon } from "../status-icon/status-icon";
@@ -70,7 +72,7 @@ function ListPageExample() {
               items={[
                 { value: "€48,000", label: "pipeline" },
                 { value: "€21,300", label: "forecast", tone: "primary" },
-                { value: "1", label: "overdue", tone: "danger", icon: <Clock className="size-(--size-step-3)" /> },
+                { value: "1", label: "overdue", tone: "danger", icon: <Icon as={Clock} size="xs" tone="inherit" /> },
               ]}
             />
             <ul className="overflow-hidden rounded-card border border-border-subtle">
@@ -120,7 +122,7 @@ function BleedPageExample() {
             <PageEdge><div {...board} className="scrollbar-subtle flex min-h-0 flex-1 gap-4 overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
               {["Planned", "In progress", "Done"].map((status) => (
                 <section key={status} className="w-(--size-step-64) shrink-0 rounded-card border border-border-subtle bg-background-raised p-4">
-                  <h5 className="text-body font-medium">{status}</h5>
+                  <SectionHeading title={status} level={5} size="sm" />
                 </section>
               ))}
             </div></PageEdge>

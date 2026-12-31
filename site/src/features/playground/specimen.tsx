@@ -1,7 +1,7 @@
 'use client';
 
 import {memo, useEffect, useState, type ReactNode} from 'react';
-import {KitProvider, KitThemeScope, Link} from '@revido/kit';
+import {KitProvider, KitThemeScope, Link, SectionHeading} from '@revido/kit';
 import type {KitThemeSnapshot} from '@revido/kit/tokens';
 import {PreviewBoundary} from '../catalog/preview-boundary';
 import {actsOnMountPreview} from '../catalog/preview-policy';
@@ -67,11 +67,11 @@ export const Specimen = memo(function Specimen({slug, name, parent, variants, ex
   </section>;
 
   return <section data-specimen={slug} data-loading={loaded ? undefined : ''} aria-label={name} className="flex min-w-0 flex-col gap-3">
-    <h2 className="text-sm font-semibold"><Link variant="subtle" href={screenOf(slug) ? `/examples/${slug}` : `/components/${slug}`}>{name}</Link></h2>
+    <SectionHeading title={<Link variant="subtle" href={screenOf(slug) ? `/examples/${slug}` : `/components/${slug}`}>{name}</Link>} />
     {!loaded ? <p className="text-body text-foreground-tertiary">Loading…</p>
       : 'problem' in loaded ? <p data-problem className="text-body text-foreground-tertiary">{loaded.problem}</p>
         : loaded.pieces.map(piece => <div key={piece.name} data-example={piece.name} className="flex min-w-0 flex-col gap-2">
-          {loaded.pieces.length > 1 && <h3 className="text-xs font-medium text-foreground-secondary">{piece.name}</h3>}
+          {loaded.pieces.length > 1 && <SectionHeading title={piece.name} level={3} size="sm" />}
           <div className={variants.length > 1 ? 'grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2' : 'grid min-w-0 grid-cols-1'}>
             {variants.map(variant => <figure key={variant.id} data-look={variant.id} className="flex min-w-0 flex-col gap-1.5">
               {variants.length > 1 && <figcaption className="text-2xs text-foreground-tertiary">{variant.label}</figcaption>}

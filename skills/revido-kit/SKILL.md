@@ -74,7 +74,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.38.0",
+  "kitVersion": "0.39.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {
@@ -93,6 +93,9 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 | "`mt-4` is placement, so outer margins on a Kit component are fine." | Parent layouts own spacing; `revido-kit/no-margin` reports margins and `space-x/y-*` on every element. | Move spacing to parent `flex`/`grid` `gap-*`, then padding. Only when neither can do it: a `spacing-exception: <reason>` comment. |
 | "Add `p-0` to `CardHeader` / `CardContent` inside `<Card padding=\"md\">`." | Mixing `Card` padding props with `p-0` resets conflicts with owned slot spacing. | Omit `p-0` and omit extra padding overrides on `CardHeader` / `CardContent`. |
 | "Keep `variant=\"destructive\"` or `text-blue-600` to ship fast." | Kit never uses `"destructive"` or Tailwind palette colors; both fail lint and contrast tokens. | Use `variant="danger"` or semantic props (`tone`, `variant`). |
+| "This dialog is short, so I centre its title." | Titles of dialogs, sheets and alert dialogs start at the same edge everywhere; `revido-kit/no-kit-restyle` reports alignment classes on them. | Remove `text-center` / `justify-center`. An icon before the text in `DialogTitle` gets its own gap. |
+| "I draw a tinted box for this message." | A message is a `Callout` (in a region) or a `Notice` (one line). Both are Cards with the tone in an `IconTile`. | Use `<Callout tone="warning" title="…">`; never a hand-made coloured box. |
+| "I hide table columns on a phone, or let the table scroll." | `DataTable` turns its rows into a readable list on a phone by itself. | Say where a value goes with `narrowColumns={{ status: "end", points: "hidden" }}`. |
 | "Compose isn't flexible enough without a `valueFormatter` callback." | Functions cannot serialize in `PageSpec` JSON and are stripped as unsupported. | Pass formatted string props (`valueText`, `caption`) and kebab `IconName` strings. |
 
 ## This is NOT shadcn/Radix

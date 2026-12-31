@@ -3,6 +3,7 @@ export {
   DataTable,
   type ColumnDef,
   type DataTableFeatures,
+  type DataTableNarrowPlace,
   type DataTableProps,
   type DataTableDataAttributes,
   type DataTableRowPressEvent,

@@ -81,7 +81,7 @@ export function PageEdge({ children, className }: {
   const breakout = usePageGutter()?.edge ?? false;
   return (
     // spacing-exception: breakout — padding cannot widen a child
-    <div data-slot="page-edge" data-page-edge={breakout ? "" : undefined} className={cn("min-w-0", breakout && "-mx-4 md:-mx-6", className)}>
+    <div data-slot="page-edge" data-page-edge={breakout ? "" : undefined} className={cn("min-w-0", breakout && "-mx-4 [--disclosure-inset:initial] md:-mx-6", className)}>
       <PageGutterProvider available={false} inset={false}>{children}</PageGutterProvider>
     </div>
   );
@@ -95,24 +95,26 @@ export function PageEdge({ children, className }: {
 export function PageInset({ children, className }: {
   /** Content inside the page's side padding. */
   children: ReactNode; className?: string }) {
-  return <div data-slot="page-inset" className={cn("min-w-0 px-4 md:px-6", className)}><PageGutterProvider available inset>{children}</PageGutterProvider></div>;
+  return <div data-slot="page-inset" className={cn("min-w-0 px-4 [--disclosure-inset:0px] md:px-6", className)}><PageGutterProvider available inset>{children}</PageGutterProvider></div>;
 }
 
 /**
  * The scrolling, padded area under the `PageBar` that holds every route's
  * `<Page>` — one inset (16px, 24px from md) for the whole app. Pages never add
- * their own outer padding or scroll container.
+ * their own outer padding or scroll container. Inside another PageContent it adds
+ * neither: a shared layout and a route may both have one.
  */
 export function PageContent({ children, className }: {
   /** The route's `Page`. */
   children: ReactNode; className?: string }) {
+  const nested = usePageGutter()?.inset ?? false;
   return (
     <div
       data-slot="page-content"
       // relative: absolutely positioned descendants (visually hidden inputs) scroll with the content.
-      className={cn("relative flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:p-6", className)}
+      className={cn("relative flex min-h-0 flex-1 flex-col [--disclosure-inset:0px]", !nested && "overflow-y-auto p-4 md:p-6", className)}
     >
-      <PageGutterProvider available inset>{children}</PageGutterProvider>
+      {nested ? children : <PageGutterProvider available inset>{children}</PageGutterProvider>}
     </div>
   );
 }

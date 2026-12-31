@@ -16,6 +16,7 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { cardSurface } from "../../lib/surface-styles";
 import { collapsiblePanel } from "../../lib/collapsible-panel";
 import { createStyleContext } from "../../lib/create-style-context";
 
@@ -122,7 +123,7 @@ export function Accordion({
         onExpandedChange={changeKeys}
         className={cn(
           "flex min-w-0 flex-col",
-          variant === "bordered" && "rounded-card border border-border-subtle bg-background-raised",
+          variant === "bordered" && cardSurface,
           className,
         )}
       >

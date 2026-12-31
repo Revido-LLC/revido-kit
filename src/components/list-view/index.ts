@@ -8,6 +8,6 @@ export {
   type Selection,
 } from "./list-view";
 
-export { ListRowButton, type ListRowButtonProps } from "./list-row-button";
+export { ListRowButton, ListRows, type ListRowButtonProps, type ListRowsProps } from "./list-row-button";
 
 export { reorderListItems, type ListReorderPosition } from "./reorder";

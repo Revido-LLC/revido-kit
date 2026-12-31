@@ -119,7 +119,8 @@ Usage fragment · Supply the application values shown below.
             "description": "Stable key; defaults to `href`, then the position."
           },
           "label": {
-            "x-kit": "node"
+            "x-kit": "node",
+            "description": "Name of the level. Text that does not fit ends in an ellipsis; an element cuts its own text."
           },
           "textValue": {
             "type": "string",

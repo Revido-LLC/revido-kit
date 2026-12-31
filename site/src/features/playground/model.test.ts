@@ -21,7 +21,7 @@ const LOOKS: readonly Look[] = [
   {'radius.control': 0, 'colors.brand': '#136F53', 'colors.gray': '#EEE4D7', 'colors.error': '#AA0000', 'surface.canvas.light': '100', 'surface.page.dark': '925', density: 'compact'},
   {'colors.categories': '#7C3AED,#0D9488,#DB2777'},
   {'border.strong.light': 0.6},
-  {'border.strong.light': 0.6, 'border.strong.dark': 1.5, 'shadow.hover.dark': 0, 'shadow.button': 1},
+  {'border.strong.light': 0.6, 'border.strong.dark': 1.5, 'shadow.hover.dark': 0, 'shadow.button': 0, 'shadow.control.light': 0.5},
   {'chat.surface': 'canvas'},
   {'chat.surface.light': 'canvas', 'chat.incoming.light': 'sunken'},
   {'chat.incoming': 'sunken', 'chat.outgoing.light': 'raised', 'chat.outgoing.dark': 'brand', 'chat.border': 1, 'chat.radius': 6},
@@ -38,10 +38,10 @@ describe('playground address', () => {
   });
 
   it('takes theme values by their createTheme path', () => {
-    const {state, ignored} = read('?show=button,badge&radius.button=8&radius.badge=pill&shadow.card=0&surface.page.light=0&density=compact&colors.brand=16a34a&mode=both&compare=0&examples=1&bare=1&screen=1');
+    const {state, ignored} = read('?show=button,badge&radius.button=10&radius.badge=pill&shadow.card=0&surface.page.light=0&density=compact&colors.brand=16a34a&mode=both&compare=0&examples=1&bare=1&screen=1');
     expect(ignored).toEqual([]);
     expect(state).toEqual({
-      look: {'radius.button': 8, 'shadow.card': 0, 'surface.page.light': '0', density: 'compact', 'colors.brand': '#16A34A'},
+      look: {'radius.button': 10, 'shadow.card': 0, 'surface.page.light': '0', density: 'compact', 'colors.brand': '#16A34A'},
       name: '', show: ['button', 'badge'], mode: 'both', compare: false, phone: false, examples: true, bare: true, screen: true,
     });
   });
@@ -148,7 +148,7 @@ describe('playground theme', () => {
       if (!perMode) { expect(withValue({[path]: other}, path, valueOf({}, path)), path).toEqual({}); continue; }
       for (const mode of ['light', 'dark'] as const) expect(withValue({[`${path}.${mode}`]: other}, path, valueOf({}, path, mode), mode), path).toEqual({});
     }
-    expect(lookOf('border.strong=1&border.strong.dark=1&chat.surface.light=page&chat.incoming.dark=raised&font.labels=uppercase&radius.button=pill')).toEqual({});
+    expect(lookOf('border.strong=1&border.strong.dark=1&chat.surface.light=page&chat.incoming.dark=raised&font.labels=uppercase&radius.button=8')).toEqual({});
   });
 
   it('starts received bubbles from the surface behind them', () => {
@@ -193,8 +193,8 @@ describe('playground theme', () => {
     }
     expect(themeCode(STARTING_POINTS[1].look)).toBe(`createTheme({
   name: "my-theme",
-  radius: { button: 8, badge: 6 },
-  shadow: { card: 0, hover: 0 },
+  radius: { button: 12, badge: 6 },
+  shadow: { card: 0, hover: 0, button: 0, control: 0 },
   border: { strong: 0.6 },
   surface: { page: { light: 0 } },
 });`);

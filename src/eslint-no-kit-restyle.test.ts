@@ -40,8 +40,15 @@ tester.run("no-kit-restyle", noKitRestyle as never, {
     { code: `import * as K from "@revido/kit";\n<K.Card className="p-4" />` },
     { code: `import { Card } from "@revido/kit";\n<div className="p-4" />` },
     { code: `import { Card } from "../card/card";\n<Card className="p-4" />` },
+    { code: `import { DialogTitle, Card } from "@revido/kit";\n<DialogTitle className="items-center" />;<Card className="items-center" />` },
+    { code: `import { DialogHeader } from "@revido/kit";\n<DialogHeader className="flex-row items-center justify-between" />` },
   ],
   invalid: [
+    {
+      // The heading of every dialog and sheet starts at the same edge.
+      code: `import { DialogTitle, SheetHeader } from "@revido/kit";\n<DialogTitle className="text-center" />;<SheetHeader className="items-center" />`,
+      errors: [{ messageId: "restyle" }, { messageId: "restyle" }],
+    },
     {
       code: `${KIT}<Label className="text-muted-foreground text-body" />`,
       errors: [{ messageId: "restyle" }],
@@ -146,7 +153,7 @@ describe("no-kit-restyle messages", () => {
     expect(h9).toContain("`Input` owns size: h-9. Input has no 36px size; remove h-9 for the default 32px. Placement classes");
     const [button] = messages(`${KIT}<Button className="rounded-full h-7" />`);
     expect(button).toContain(
-      '`Button` owns shape, size: rounded-full, h-7. Use size="sm" (or "icon-sm"). rounded-full is already the default shape; remove it. Placement classes',
+      '`Button` owns shape, size: rounded-full, h-7. Use shape="pill"; size="sm" (or "icon-sm"). Placement classes',
     );
     const [label] = messages(`${KIT}<Label className="text-muted-foreground text-body" />`);
     expect(label).toContain('`Label` owns color, type: text-muted-foreground, text-body. Use tone="muted"; size="md". Placement classes');

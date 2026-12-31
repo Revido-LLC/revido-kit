@@ -114,7 +114,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--badge-neutral` — Opaque neutral soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.13 0.0044 75) 11%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(1 0 75) 14%, oklch(0.165 0.005 75)))
+- `--badge-neutral` — Opaque neutral soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.13 0.0044 75) 3.5%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(1 0 75) 9%, oklch(0.165 0.005 75)))
 - `--category-1` — Category 1 text and icons on its badge, a card or the page (AA). Says what KIND a chip is, never a status. (oklch(0.5 0.15 300) / dark oklch(0.78 0.13 300))
 - `--category-1-dot` — Category 1 dot, 3:1 or better on a card, the page and a selected row. (oklch(0.45 0.15 300) / dark oklch(0.62 0.185 300))
 - `--badge-category-1` — Opaque category 1 soft badge surface. (color-mix(in srgb, oklch(0.6 0.15 300) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 300) 18%, oklch(0.165 0.005 75)))

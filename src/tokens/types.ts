@@ -94,25 +94,27 @@ export interface ThemeInput {
   };
   /**
    * Corner radii in px. `button` also rounds segmented tabs, toolbars and icon
-   * buttons; `badge` also rounds chips. Both default to 9999, a full pill.
+   * buttons and defaults to 8, like the fields beside it; `badge` also rounds
+   * chips and defaults to 9999, a full pill. Use 9999 for pill buttons.
    * `composer` is the sheet of a raised composer.
    */
   radius: { control: number; card: number; dialog: number; button?: number; badge?: number; composer?: number };
   /**
    * Shadow strength. `card` lifts cards in light mode; dark cards have no
    * shadow. `hover` lifts a hovered field, checkbox, switch or clickable card.
-   * `button` gives primary buttons depth, a light top edge and a small brand
-   * shadow: 0 is flat (the Revido look), 1 is full depth.
+   * `control` gives a resting outlined button, field and icon tile a firmer lower
+   * edge and a small shadow. `button` gives primary buttons a light top edge and a
+   * small brand shadow. For both, 0 is flat and 1 (the Revido look) is full depth.
    * Menus and dialogs keep their shadow, because they float over other content.
    */
-  shadow?: { card?: number; hover?: Strength; button?: Strength };
+  shadow?: { card?: number; hover?: Strength; control?: Strength; button?: Strength };
   /**
    * Line strength. `input` is the border of form fields; in dark mode it never
    * drops below 1, where it carries the 3:1 contrast.
    */
   border?: { subtle?: Strength; default?: Strength; strong?: Strength; input?: Strength };
   /**
-   * Gray step behind the content (`page`, in light mode also dialogs) and behind
+   * Gray step behind the content (`page`) and behind
    * the app shell (`canvas`, also the sidebar). Each mode has its own steps: one
    * number is the light one, where 0 is white; `{ light, dark }` sets both.
    */

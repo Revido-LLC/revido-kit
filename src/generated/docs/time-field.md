@@ -111,7 +111,7 @@ Usage fragment · Supply the application values shown below.
 - `--background-control` — Resting background of every input-like control (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--input` — Role: control border tier. Form control border. Dark: 3:1 or better on every surface (WCAG 1.4.11). (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 42%))
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 - `--control-height-md` — Shared medium control height. (var(--size-control))
 
 ## Related

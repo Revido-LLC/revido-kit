@@ -102,7 +102,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Ring",
-      description: "Layered border and soft outer halo for hero headers and empty states.",
+      description: "A soft halo and a thin line for hero headers and empty states. The halo stays inside the tile, so it lines up with other tiles.",
       render: () => <IconTile name="sparkles" variant="ring" tone="primary" size="lg" shape="circle" label="AI ready" />,
       code: `<IconTile name="sparkles" variant="ring" tone="primary" size="lg" />`,
     },

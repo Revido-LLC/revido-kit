@@ -44,16 +44,16 @@ test("narrow: the button moves below the sentence, still at the inline end", asy
   expect(m.clipped).toBe(false);
 });
 
-test("every tone renders a strong treatment with an accent and a filled icon circle", async ({ page }) => {
+test("every tone renders as a card with a filled icon tile", async ({ page }) => {
   await page.goto("/?notice-strong");
   const tones = await page.locator('[data-slot="notice"][data-emphasis="strong"]').evaluateAll((els) => els.map((el) => {
     const s = getComputedStyle(el); const circle = el.querySelector('[data-part="notice-icon"]');
     const c = circle ? getComputedStyle(circle) : null; const r = circle?.getBoundingClientRect();
-    return { tone: el.getAttribute("data-tone"), accent: parseFloat(s.borderInlineStartWidth), bg: s.backgroundColor, circleBg: c?.backgroundColor, w: r?.width, h: r?.height };
+    return { tone: el.getAttribute("data-tone"), border: s.borderInlineStartWidth, bg: s.backgroundColor, circleBg: c?.backgroundColor, w: r?.width, h: r?.height };
   }));
   expect(tones.length).toBeGreaterThanOrEqual(8);
   for (const t of tones) {
-    expect(t.accent, `${t.tone} accent`).toBeGreaterThanOrEqual(3);
+    expect([t.border, t.bg], `${t.tone} card`).toEqual(["1px", tones[0]!.bg]);
     expect(t.circleBg, `${t.tone} circle filled`).not.toBe("rgba(0, 0, 0, 0)");
     expect(Math.round(t.w!), `${t.tone} circle size`).toBe(32);
     expect(Math.round(t.h!)).toBe(32);

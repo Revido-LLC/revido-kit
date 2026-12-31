@@ -10,6 +10,7 @@ const dateTimeFormats = createBoundedCache<Intl.DateTimeFormat>(INTL_FORMATTER_C
 const relativeTimeFormats = createBoundedCache<Intl.RelativeTimeFormat>(INTL_FORMATTER_CACHE_SIZE);
 const numberFormats = createBoundedCache<Intl.NumberFormat>(INTL_FORMATTER_CACHE_SIZE);
 const listFormats = createBoundedCache<Intl.ListFormat>(INTL_FORMATTER_CACHE_SIZE);
+const collators = createBoundedCache<Intl.Collator>(INTL_FORMATTER_CACHE_SIZE);
 
 /**
  * Cached `Intl.DateTimeFormat`: building one per row is slow on long histories.
@@ -35,6 +36,11 @@ export function cachedNumberFormat(locale: string | undefined, options: Intl.Num
 /** Cached `Intl.ListFormat`, for names or figures in one line. */
 export function cachedListFormat(locale: string, options: Intl.ListFormatOptions): Intl.ListFormat {
   return listFormats.get(`${locale}|${JSON.stringify(options)}`, () => new Intl.ListFormat(locale, options));
+}
+
+/** Cached `Intl.Collator` that reads like a person: capitals and accents do not count, and numbers in a text sort by their value. */
+export function cachedCollator(locale: string): Intl.Collator {
+  return collators.get(locale, () => new Intl.Collator(locale, { numeric: true, sensitivity: "base" }));
 }
 
 /** Current entry counts, for tests. */

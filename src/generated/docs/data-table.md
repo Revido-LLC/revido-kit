@@ -34,7 +34,7 @@
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
 | `columnWidths` | `Readonly<Partial<Record<string, DataTableColumnWidth>>>` |  | Fixed or bounded width per column id, so columns do not jump between pages or loads. A bare length ("10rem") fixes the column; `{ minWidth, maxWidth, width }` bounds it. Wider text is truncated with the full value in a tooltip title. Wins over `firstColumnWidth` for the first column. Columns not listed keep sizing to their content. |
-| `density` | `"compact" \| "comfortable"` | `"compact"` | Add room for multi-line data and embedded meters. |
+| `density` | `"compact" \| "comfortable"` | `"comfortable"` | Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
 | `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
@@ -49,6 +49,8 @@
 | `manualPagination` | `boolean` | `false` | Data already contains the current page; do not slice it again. |
 | `manualSorting` | `boolean` | `false` | Preserve application/server row order while reporting header sort changes. |
 | `maxHeight` | `DataTableMaxHeight` |  | Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside. Turns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly. Accepts rem, vh, dvh, a CSS variable or calc(), for example "32rem" or "calc(100dvh - 12rem)". |
+| `narrowColumns` | `Readonly<Partial<Record<string, DataTableNarrowPlace>>>` |  | Where a value goes in a stacked row, per column id. By default text follows the title on its own, an "end" aligned number has the name of its column before it, and a last column without a name (row actions) stands beside the title. Use `end` for the one value people look for, such as an amount. |
+| `narrowLayout` | `"stack" \| "scroll"` | `` "stack", or "scroll" with `stickyFirstColumn` `` | What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the rows into a list without a frame: the first column is the title, the other values follow in one line, and a menu above sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for tables that are read across columns. |
 | `onPaginationChange` | `((pagination: PaginationState) => void)` |  | Atomic page/size change; adapt pageIndex + 1 to a one-based URL page. |
 | `onRowAction` | `((row: TData) => void)` |  | Activate a record through React Aria pointer/keyboard row actions. |
 | `onRowPress` | `((row: TData, event: DataTableRowPressEvent) => void)` |  | Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. |
@@ -68,7 +70,7 @@
 | `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
 | `stickyFooter` | `boolean` | `` true when `maxHeight` is set, else false `` | Pin the footer (totals) row at the bottom of the scroll area. Needs a bounded scroll area. |
 | `stickyHeader` | `boolean` |  | Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName. |
-| `striped` | `boolean` | `false` | Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface. |
+| `striped` | `boolean` | `false` | Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
 
 ## Examples
@@ -107,6 +109,33 @@ const columns = helper.columns([
   helper.accessor("role", { header: "Role" }),
 ]);
 <DataTable aria-label="Team" data={people} columns={columns} pageSize={20} />
+```
+
+### As a list on a phone
+
+Narrower than 32rem, a table of three or more columns becomes a list: the first column is the title and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout="scroll"`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Invoices" data={invoices} columns={columns} columnAlign={{ amount: "end" }}
+  narrowColumns={{ amount: "end", status: "end", due: "labelled" }} />
+```
+
+### In a card
+
+A Card gives the table its frame and its title. The header, the rows and the pages below reach the edges of the card, in line with the title. Rows are 48px high; `density="compact"` makes them 36px for long reports.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle><h2>Invoices</h2></CardTitle>
+    <CardAction><Button size="sm" variant="outline">Export</Button></CardAction>
+  </CardHeader>
+  <DataTable aria-label="Invoices" data={invoices} columns={columns} columnAlign={{ amount: "end" }} pageSize={25} density="compact" />
+</Card>
 ```
 
 ### Selectable
@@ -202,7 +231,7 @@ const columns = helper.columns([
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
 - `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 12%) / dark oklch(0.548 0.205 269.41 / 22%))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-card` — Cards and panels. (0.75rem)
 - `h-row`
 
 ## Related
@@ -378,13 +407,35 @@ const columns = helper.columns([
         "compact",
         "comfortable"
       ],
-      "description": "Add room for multi-line data and embedded meters.",
-      "default": "compact"
+      "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
+      "default": "comfortable"
     },
     "striped": {
       "type": "boolean",
-      "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface.",
+      "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
       "default": false
+    },
+    "narrowLayout": {
+      "type": "string",
+      "enum": [
+        "stack",
+        "scroll"
+      ],
+      "description": "What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the\nrows into a list without a frame: the first column is the title, the other values follow in one line, and a menu\nabove sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for\ntables that are read across columns."
+    },
+    "narrowColumns": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "meta",
+          "labelled",
+          "end",
+          "hidden"
+        ]
+      },
+      "description": "Where a value goes in a stacked row, per column id. By default text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column without a name (row actions) stands beside the title.\nUse `end` for the one value people look for, such as an amount."
     },
     "stickyFirstColumn": {
       "type": "boolean",

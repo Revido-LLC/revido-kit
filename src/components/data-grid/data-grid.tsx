@@ -7,7 +7,7 @@ import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
 import { mergeProps, useFocusRing, useObjectRef, usePress } from "react-aria";
 import { Button as AriaButton, useLocale } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { rowState, tableStyle, surfaceTier } from "../../lib/surface-styles";
+import { tableFrame, rowState, tableStyle, surfaceTier } from "../../lib/surface-styles";
 import { Amount } from "../amount/amount";
 import { Badge } from "../badge/badge";
 import { Checkbox } from "../checkbox/checkbox";
@@ -398,7 +398,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
     {showColumnControls ? <div role="group" aria-label={t("{label} columns", { label })} className="flex flex-wrap gap-3">{columns.map((column) =>
       <Checkbox key={column.id} isDisabled={!!editing || isDisabled || (visible.length === 1 && currentVisibility[column.id] !== false)} isSelected={currentVisibility[column.id] !== false}
         onChange={(checked) => { const next = { ...currentVisibility, [column.id]: checked }; if (columnVisibility === undefined) setVisibility(next); onColumnVisibilityChange?.(next); }}>{column.header}</Checkbox>)}</div> : null}
-    <div ref={scrollRef} data-slot="data-grid-scroll" style={{ height: safeHeight }} onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)} className="relative isolate overflow-auto rounded-card border border-border scrollbar-subtle">
+    <div ref={scrollRef} data-slot="data-grid-scroll" style={{ height: safeHeight }} onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)} className={cn(tableFrame, "relative isolate overflow-auto scrollbar-subtle")}>
       <div role="grid" aria-label={label} aria-describedby={`${id}-instructions`} aria-rowcount={loading ? 6 : Math.max(2, rows.length + 1)} aria-colcount={Math.max(1, visible.length + (selectable ? 1 : 0) + (onRowOpen ? 1 : 0))}
         aria-readonly={isReadOnly || undefined} aria-disabled={isDisabled || undefined} aria-busy={loading || undefined} aria-multiselectable={selectable || undefined} style={{ minWidth: totalWidth }}>
         <div role="row" aria-rowindex={1} className={cn("sticky top-0 z-sticky-header grid", tableStyle.header)} style={{ ...layout, height: safeRowHeight }}>
@@ -420,7 +420,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
             {windowRows.map((row, offset) => <Fragment key={row.id}>
               {row.index > (offset ? windowRows[offset - 1]!.index + 1 : 0) ? <div aria-hidden style={{ height: (row.index - (offset ? windowRows[offset - 1]!.index + 1 : 0)) * safeRowHeight }} /> : null}
               <div role="row" aria-rowindex={row.index + 2} aria-selected={selectable ? selected.includes(row.id) : undefined} className={cn("grid", tableStyle.row)} style={{ ...layout, ...(virtualize ? { height: safeRowHeight } : { minHeight: safeRowHeight }) }}>
-              {selectable ? <div role="gridcell" aria-colindex={1} className="sticky start-0 z-sticky flex items-center justify-center border-b border-border-subtle bg-background">
+              {selectable ? <div role="gridcell" aria-colindex={1} className="sticky start-0 z-sticky flex items-center justify-center border-b border-border-subtle bg-background-raised">
                 <Checkbox aria-label={t("Select row {row}", { row: row.id })} isDisabled={isDisabled} isSelected={selected.includes(row.id)} onChange={(checked) => changeSelection(checked ? [...selected, row.id] : selected.filter((id) => id !== row.id))} />
               </div> : null}
               {visible.map((column, index) => {
@@ -466,7 +466,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
                   </span> : null}
                 </GridCell>;
               })}
-              {onRowOpen ? <div role="gridcell" aria-colindex={visible.length + 1 + (selectable ? 1 : 0)} className="flex items-center border-b border-border-subtle bg-background"><AriaButton aria-label={t("Open row {row}", { row: row.id })} isDisabled={isDisabled} onPress={() => onRowOpen(row.original)} className={actionClass}>{t("Open")}</AriaButton></div> : null}
+              {onRowOpen ? <div role="gridcell" aria-colindex={visible.length + 1 + (selectable ? 1 : 0)} className="flex items-center border-b border-border-subtle bg-background-raised"><AriaButton aria-label={t("Open row {row}", { row: row.id })} isDisabled={isDisabled} onPress={() => onRowOpen(row.original)} className={actionClass}>{t("Open")}</AriaButton></div> : null}
             </div></Fragment>)}
             {(windowRows.at(-1)?.index ?? -1) < rows.length - 1 ? <div aria-hidden style={{ height: (rows.length - (windowRows.at(-1)?.index ?? -1) - 1) * safeRowHeight }} /> : null}
           </>}

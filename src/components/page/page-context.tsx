@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { PageGutterRoot } from "../../lib/page-gutter";
 import { useMediaQuery } from "../../lib/use-media-query";
 
 /** What a page tells the bar: its title, item count and an optional accessory. */
@@ -101,7 +102,7 @@ export function PageProvider({ children }: {
     () => ({ registrations, actionsSlot, setActionsSlot, titleActionsSlot, setTitleActionsSlot, register, update, unregister }),
     [registrations, actionsSlot, titleActionsSlot, register, update, unregister],
   );
-  return <PageContext.Provider value={value}>{children}</PageContext.Provider>;
+  return <PageContext.Provider value={value}><PageGutterRoot>{children}</PageGutterRoot></PageContext.Provider>;
 }
 
 export function usePageContext() {

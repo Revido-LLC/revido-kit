@@ -17,7 +17,7 @@ describe("RecordFooter", () => {
     const hint = screen.getByText("No changes to save.");
     const cancel = screen.getByRole("button", { name: "Cancel" });
     const primary = screen.getByRole("button", { name: "Save" });
-    expect(row).toHaveClass("flex", "flex-col", "@sm:flex-row", "@sm:items-center");
+    expect(row).toHaveClass("flex", "flex-wrap", "items-start", "justify-end");
     expect(row.children).toHaveLength(3);
     expect(row.children[0]).toContainElement(screen.getByRole("button", { name: "Delete" }));
     expect(row.children[1]).toBe(hint);
@@ -25,7 +25,10 @@ describe("RecordFooter", () => {
     expect(row.children[2]).toContainElement(primary);
     expect(row.children[0]).toHaveClass("order-2", "@sm:order-1");
     expect(hint).toHaveClass("order-1", "@sm:order-2");
-    expect(row.children[2]).toHaveClass("order-3", "flex-col", "@sm:flex-row");
+    expect(hint).toHaveClass("basis-full");
+    // Two short buttons stay side by side on a phone, as in a DialogFooter.
+    expect(row.children[2]).toHaveClass("order-3", "flex-wrap", "justify-end");
+    expect(row.children[2]).not.toHaveClass("flex-col");
     expect(hint).toHaveClass("min-w-0", "@sm:flex-1", "@sm:truncate");
     expect(hint).toHaveAttribute("title", "No changes to save.");
     expect(primary).toHaveAttribute("aria-describedby", hint.id);
@@ -77,7 +80,8 @@ describe("RecordDecisionBar", () => {
     ]} />);
     const message = screen.getByRole("status");
     expect(message).toHaveAttribute("data-slot", "record-decision-bar");
-    expect(message).toHaveClass("bg-warning-subtle", "rounded-card");
+    expect(message).toHaveClass("bg-background-raised", "rounded-card");
+    expect(message.querySelector('[data-slot="icon-tile"]')).toHaveClass("bg-warning-subtle");
     expect(message.querySelector(".lucide-triangle-alert")).not.toBeNull();
     expect(message).toHaveTextContent("1/2");
     press(screen.getByRole("button", { name: "Add Preview link" }));

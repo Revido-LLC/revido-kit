@@ -3,7 +3,7 @@
   "name": "dialog-title",
   "type": "registry:ui",
   "title": "DialogTitle",
-  "description": "The dialog's accessible name (16px semibold).",
+  "description": "The dialog's accessible name (16px semibold), at the start of the header.",
   "dependencies": [
     "@revido/kit"
   ],

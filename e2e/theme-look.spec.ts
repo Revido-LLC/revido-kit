@@ -7,11 +7,12 @@ const style = (page: Page, selector: string, property: string) =>
 const TRACK = '[role="radiogroup"]';
 const isPill = (radius: string) => parseFloat(radius) > 100;
 
-test("the default theme keeps pill buttons and badges and a lifted card", async ({ page }) => {
+test("the default theme has 8px buttons and tabs, pill badges and a lifted card", async ({ page }) => {
   await page.goto("/theme-look.html");
-  for (const selector of ['button:text-is("Save")', '[aria-label="Add"]', TRACK, '[data-slot="badge"]']) {
-    expect(isPill(await style(page, selector, "border-top-left-radius")), selector).toBe(true);
+  for (const selector of ['button:text-is("Save")', '[aria-label="Add"]', TRACK]) {
+    expect(await style(page, selector, "border-top-left-radius"), selector).toBe("8px");
   }
+  expect(isPill(await style(page, '[data-slot="badge"]', "border-top-left-radius"))).toBe(true);
   expect(await style(page, '[data-testid="card"]', "box-shadow")).toMatch(/1px 2px/);
 });
 

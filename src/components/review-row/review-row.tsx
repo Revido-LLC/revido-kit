@@ -40,5 +40,5 @@ export function ReviewValues({ items, className, ...props }: ReviewValuesProps) 
 
 /** Multiline prepared content opener. A control-shaped focus/hover surface, separate from the commit action. */
 export function ReviewSummaryButton({className,...props}:ButtonProps){
- return <Button {...props} variant="ghost" data-slot="review-summary-button" className={cn("h-auto w-full min-w-0 flex-col items-start gap-3 rounded-control whitespace-normal px-0 py-0 text-start font-normal",className)}/>;
+ return <Button {...props} variant="ghost" height="content" data-slot="review-summary-button" className={cn("w-full flex-col items-start gap-3 px-0 py-0",className)}/>;
 }

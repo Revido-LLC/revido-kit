@@ -1,4 +1,4 @@
-export type RestyleGroup = "color" | "type" | "spacing" | "size" | "shape";
+export type RestyleGroup = "color" | "type" | "spacing" | "size" | "shape" | "alignment";
 
 export interface ComponentAllowance {
   groups?: RestyleGroup[];
@@ -22,6 +22,8 @@ export declare const DEFAULT_KIT_SOURCES: string[];
 
 export declare function baseUtility(token: string): string;
 export declare function classifyClass(token: string): RestyleGroup | "placement" | null;
+/** The group of a class on one component: an alignment class is owned by the headings of dialogs and sheets, and placement elsewhere. */
+export declare function restyleGroup(component: string, token: string, classes?: readonly string[]): RestyleGroup | "placement" | null;
 export declare const COMPONENT_ALLOWANCES: Record<string, ComponentAllowance>;
 export declare const RESTYLE_HINTS: RestyleHint[];
 export declare function findRestyle(

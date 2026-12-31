@@ -119,4 +119,12 @@ describe("Dialog", () => {
     expect(dialog.parentElement?.className).toContain("max-w-none");
     expect(dialog.parentElement?.className).toContain("h-full");
   });
+
+  it("gives an icon before the title its own space and center line, and wraps a footer only when it must", () => {
+    render(<Dialog isOpen onOpenChange={vi.fn()}><DialogHeader><DialogTitle><svg data-testid="icon" />Sign in needed</DialogTitle></DialogHeader><DialogFooter data-testid="footer"><DialogClose>Later</DialogClose></DialogFooter></Dialog>);
+    const title = screen.getByRole("heading", { name: "Sign in needed" });
+    expect(title.className).toMatch(/has-\[>:is\(svg,\[data-slot=icon-tile\]\)\]:gap-2/);
+    expect(title.className).toMatch(/has-\[>:is\(svg,\[data-slot=icon-tile\]\)\]:items-center/);
+    expect(screen.getByTestId("footer")).toHaveClass("flex-wrap", "justify-end");
+  });
 });

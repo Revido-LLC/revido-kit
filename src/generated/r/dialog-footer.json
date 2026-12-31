@@ -3,7 +3,7 @@
   "name": "dialog-footer",
   "type": "registry:ui",
   "title": "DialogFooter",
-  "description": "Actions right-aligned; primary action last (rightmost).",
+  "description": "Actions at the end, primary action last.",
   "dependencies": [
     "@revido/kit"
   ],

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-title",
+  "type": "registry:ui",
+  "title": "TableTitle",
+  "description": "First cell of a row that carries two lines: the title, a Link or text, over a quieter detail.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "data-table",
+    "data-grid"
+  ],
+  "files": [
+    {
+      "path": "components/table-title.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-title\nimport { TableTitle, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "https://kit.revido.co/components/table-title",
+    "import": "import { TableTitle } from \"@revido/kit\";"
+  }
+}

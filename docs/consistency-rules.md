@@ -8,10 +8,10 @@
 
 | Tier | Token | Components |
 |---|---|---|
-| Page/content | `background` | Page, table body |
+| Page/content | `background` | Page |
 | App canvas/sidebar | `background-canvas` | App shell, sidebar |
-| Raised | `background-raised` | Card and panels |
-| Inset | `background-sunken` | Wells, code and table headers |
+| Raised | `background-raised` | Card, panels, notices and framed tables |
+| Inset | `background-sunken` | Wells and code |
 | Control | `background-control` | Inputs, select and picker triggers, number and date fields |
 | Quiet control | `background-input-subtle` | `variant="subtle"` inside raised panels |
 | Popover | `popover` | Popover, Menu, Command, Tooltip and option lists |
@@ -27,7 +27,7 @@ Server-rendered content must be visible without JavaScript. For an entrance, use
 
 ## Tables and compact labels
 
-DataTable, DataGrid and plain Table share `tableStyle`: 11px medium header and footer labels; only header bands use `background-sunken`, while body and footer rows use `background`; hover, press and selection use the shared row state tokens. `striped` still marks alternating rows for compatibility but no longer tints them. Every chip takes its look from `src/lib/chip-styles.ts`: labels (Badge, CountChip) share `labelSize` (`sm` 20px, `md` 24px, 12px text), things (Chip, TagField, MultiComboBox, files) share one ring, and controls (FilterBar, choices) share one selected fill. Avatar has a separate 16–40px identity scale because it represents an image, not a text label.
+DataTable, DataGrid and plain Table share `tableStyle`: 12px medium header and footer labels. The table stands in the frame of a Card (`tableFrame`); inside a Card it has no frame of its own. The header band uses `background-input-subtle`, group headings `background-sunken`, and body and footer rows `background-raised`; hover, press and selection use the shared row state tokens. `striped` still marks alternating rows for compatibility but no longer tints them. Every chip takes its look from `src/lib/chip-styles.ts`: labels (Badge, CountChip) share `labelSize` (`sm` 20px, `md` 24px, 12px text), things (Chip, TagField, MultiComboBox, files) share one ring, and controls (FilterBar, choices) share one selected fill. Avatar has a separate 16–40px identity scale because it represents an image, not a text label.
 
 The source and slot guards live in `src/consistency-guard.test.ts`.
 

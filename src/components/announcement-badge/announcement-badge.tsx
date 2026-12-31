@@ -63,7 +63,7 @@ export function AnnouncementBadge({
     safeHref && [focusRing, disabledState],
     variant === "surface"
       ? [chipSurface.ring, safeHref && "hover:bg-secondary"]
-      : ["border-transparent", chipTone[tone].tint, safeHref && SOFT_LINK_HOVER[tone]],
+      : [chipTone[tone].tint, safeHref && SOFT_LINK_HOVER[tone]],
     className,
   );
 

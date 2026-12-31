@@ -60,7 +60,7 @@ describe("findRestyle", () => {
   });
   it("names existing options for restated classes as notes", () => {
     expect(findRestyle("Input", ["h-8"])).toEqual({ classes: ["h-8"], hints: [], notes: ["h-8 is already the default height; remove it."] });
-    expect(findRestyle("Button", ["rounded-full"])?.notes).toEqual(["rounded-full is already the default shape; remove it."]);
+    expect(findRestyle("Button", ["rounded-full"])?.hints).toEqual(['shape="pill"']);
     expect(findRestyle("Button", ["h-8"])?.notes).toEqual(["h-8 is already the default height; remove it."]);
   });
   it("names Button sizes for heights and icon squares", () => {

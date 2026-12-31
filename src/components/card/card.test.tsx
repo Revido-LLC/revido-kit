@@ -6,7 +6,7 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 afterEach(cleanup);
 
 describe("Card", () => {
-  it.each([["sm", "p-3"], ["md", "p-4"], ["lg", "p-6"]] as const)("padding=%s applies %s", (padding, cls) => {
+  it.each([["sm", "p-3"], ["md", "p-4"], ["lg", "p-(--card-inset)"]] as const)("padding=%s applies %s", (padding, cls) => {
     render(<Card padding={padding}>x</Card>);
     const card = screen.getByText("x");
     expect(card).toHaveClass(cls);
@@ -50,18 +50,20 @@ describe("Card", () => {
     );
     const cls = (slot: string) => container.querySelector(`[data-slot="${slot}"]`)?.className ?? "";
     expect(cls("card")).not.toMatch(/\bp[yt]?-\d/);
-    expect(cls("card-header")).toMatch(/\bpt-6\b/);
+    // One edge for the three parts: 24px, and 16px on a phone.
+    expect(cls("card")).toContain("[--card-inset:var(--size-step-4)] md:[--card-inset:var(--size-step-6)]");
+    expect(cls("card-header")).toContain("pt-(--card-inset,");
     expect(cls("card-header")).toMatch(/\bpb-4\b/);
-    expect(cls("card-content")).toMatch(/\bpb-6\b/);
-    expect(cls("card-footer")).toMatch(/\bpb-6\b/);
-    for (const slot of ["card-header", "card-content", "card-footer"]) expect(cls(slot)).toMatch(/\bpx-6\b/);
+    expect(cls("card-content")).toContain("pb-(--card-inset,");
+    expect(cls("card-footer")).toContain("pb-(--card-inset,");
+    for (const slot of ["card-header", "card-content", "card-footer"]) expect(cls(slot)).toContain("px-(--card-inset,");
   });
 
   it("lets a consumer override part padding without leftovers", () => {
     const { container } = render(<CardContent className="p-4">B</CardContent>);
     const cls = container.querySelector('[data-slot="card-content"]')?.className ?? "";
     expect(cls).toContain("p-4");
-    expect(cls).not.toMatch(/\bpx-6\b|\bpb-6\b/);
+    expect(cls).not.toContain("--card-inset");
   });
 
   it("keeps the shadcn data-slot anatomy", () => {
@@ -116,5 +118,20 @@ describe("Card", () => {
     expect(card.id).toBe("c");
     expect(card.className).toContain("rounded-none");
     expect(card.className).not.toContain("rounded-card");
+  });
+
+  it("puts a line under the header only when the table lies on the card itself", () => {
+    render(<CardHeader data-testid="header"><CardTitle>Work</CardTitle></CardHeader>);
+    const classes = screen.getByTestId("header").className.split(" ").filter((name) => name.includes("data-table"));
+    expect(classes.length).toBeGreaterThan(0);
+    for (const name of classes.filter((entry) => entry.includes(">[data-slot=data-table]"))) expect(name).toMatch(/^card-flush:.*:not\(\[data-slot=card-content\]\)>/);
+  });
+
+  it("moves two or more header actions below the text in a narrow card, and leaves one beside it", () => {
+    const below = "@max-md/card-header:row-start-3";
+    const { rerender } = render(<CardAction data-testid="action"><button>Add</button></CardAction>);
+    expect(screen.getByTestId("action")).not.toHaveClass(below);
+    rerender(<CardAction data-testid="action"><><button>Filter</button>{null}<button>Add</button></></CardAction>);
+    expect(screen.getByTestId("action")).toHaveClass(below);
   });
 });

@@ -10,16 +10,15 @@ const FLAT = "0 0 #0000";
 const alpha = (theme: ThemeInput, token: string, mode: Mode = "light") => parseOklch(resolver(theme, mode).raw(token)).alpha;
 
 describe("theme look values", () => {
-  it("rounds buttons and badges fully by default and gives each its own radius", () => {
+  it("rounds buttons like fields and badges fully by default, and gives each its own radius", () => {
     const base = themeVariables(revidoTheme, "light");
-    expect(base["--radius-button"]).toBe("9999px");
+    expect(base["--radius-button"]).toBe("0.5rem");
     expect(base["--radius-badge"]).toBe("9999px");
 
-    const square = themeVariables(createTheme({ name: "acme", radius: { button: 8 } }), "light");
-    expect(square["--radius-button"]).toBe("0.5rem");
-    expect(square["--radius-badge"]).toBe("9999px");
-    expect(square["--radius-pill"]).toBe("9999px");
-    expect(square["--radius-control"]).toBe(base["--radius-control"]);
+    const pill = themeVariables(createTheme({ name: "acme", radius: { button: 9999 } }), "light");
+    expect(pill["--radius-button"]).toBe("9999px");
+    expect(pill["--radius-badge"]).toBe("9999px");
+    expect(pill["--radius-control"]).toBe(base["--radius-control"]);
 
     const css = renderThemeCss();
     expect(css).toContain("--radius-button: var(--radius-button);");
@@ -207,7 +206,7 @@ describe("theme look values", () => {
   it("sets each part of a conversation on its own", () => {
     const chat = createTheme({ name: "acme", chat: { radius: 8, surface: "canvas", outgoing: { light: "brand" }, border: { light: 1 } } });
     const [light, dark] = [themeVariables(chat, "light"), themeVariables(chat, "dark")];
-    expect([light["--radius-bubble"], light["--radius-dialog"]]).toEqual(["0.5rem", "0.625rem"]);
+    expect([light["--radius-bubble"], light["--radius-dialog"]]).toEqual(["0.5rem", "1rem"]);
     expect(light["--chat"]).toBe("var(--background-canvas)");
     // The tint takes normal text and brand links; dark mode keeps the full brand colour.
     expect([light["--chat-outgoing-foreground"], light["--chat-outgoing-accent"]]).toEqual([light["--foreground"], light["--primary-text"]]);
@@ -296,14 +295,23 @@ describe("theme look values", () => {
     expect(renderTokensCss([light]).split(".dark {")[1]).toContain("--avatar-tint: 0%;");
   });
 
-  it("gives primary buttons depth in the brand color, flat by default", () => {
-    for (const mode of ["light", "dark"] as const) expect(themeVariables(revidoTheme, mode)["--shadow-button"]).toBe(FLAT);
-    const theme = createTheme({ name: "acme", colors: { brand: "#16A34A" }, shadow: { button: 1 } });
+  it("gives primary buttons a fine edge and depth in the brand color", () => {
+    const theme = createTheme({ name: "acme", colors: { brand: "#16A34A" } });
     const [light, dark] = [themeVariables(theme, "light")["--shadow-button"]!, themeVariables(theme, "dark")["--shadow-button"]!];
-    expect(light).toMatch(/^inset 0 1px 0 0 oklch\(1 0 \d+ \/ 20%\), 0 1px 2px 0 oklch\(.* \/ 35%\)$/);
-    expect(light.split(", ")[1]).toContain(String(Math.round(parseOklch(resolver(theme, "light").raw("primary")).h)));
+    expect(light).toMatch(/^inset 0 0 0 1px oklch\(.*\), inset 0 2px 0 0 oklch\(1 0 \d+ \/ \d+%\), 0 1px 2px 0 oklch\(.* \/ \d+%\)$/);
+    expect(light.split(", ")[2]).toContain(String(Math.round(parseOklch(resolver(theme, "light").raw("primary")).h)));
     expect(dark).toMatch(/oklch\(0 0 0 \/ 45%\)$/);
-    expect(themeVariables(createTheme({ name: "acme", shadow: { button: { light: 1 } } }), "dark")["--shadow-button"]).toBe(FLAT);
+  });
+
+  it.each([["button", "--shadow-button"], ["control", "--shadow-control"]] as const)("scales the depth of shadow.%s, down to flat, per mode", (name, variable) => {
+    const flat = createTheme({ name: "acme", shadow: { [name]: 0 } });
+    for (const mode of ["light", "dark"] as const) expect(themeVariables(flat, mode)[variable]).toBe(FLAT);
+    // A mode that is left out keeps its default.
+    const lightOnly = createTheme({ name: "acme", shadow: { [name]: { light: 0 } } });
+    expect(themeVariables(lightOnly, "light")[variable]).toBe(FLAT);
+    expect(themeVariables(lightOnly, "dark")[variable]).toBe(themeVariables(revidoTheme, "dark")[variable]);
+    expect(themeVariables(createTheme({ name: "acme", shadow: { [name]: 0.5 } }), "light")[variable]).not.toBe(themeVariables(revidoTheme, "light")[variable]);
+    expect(() => createTheme({ name: "acme", shadow: { [name]: -1 } })).toThrow();
   });
 
   it("reaches a cool gray frame around a white sheet with colors.gray and surface", () => {

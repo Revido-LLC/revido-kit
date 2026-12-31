@@ -1,23 +1,23 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { ChevronRight, Ellipsis } from "lucide-react";
-import { createContext, useContext, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
+import { useContext, useRef, type ReactNode } from "react";
 import {
   Breadcrumb as AriaBreadcrumb,
   Breadcrumbs as AriaBreadcrumbs,
   Button as AriaButton,
   Link as AriaLink,
 } from "react-aria-components";
+import { BreadcrumbCurrentActionContext, BreadcrumbParentContext } from "../../lib/breadcrumb-context";
 import { cn } from "../../lib/cn";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
-
-/** Internal current-crumb affordance supplied by record headers without repeating identity. */
-export const BreadcrumbCurrentActionContext = createContext<ReactNode>(null);
+import { useFittedTail } from "./use-fitted-tail";
 
 export interface BreadcrumbItem {
   /** Stable key; defaults to `href`, then the position. */
   id?: string;
+  /** Name of the level. Text that does not fit ends in an ellipsis; an element cuts its own text. */
   label: ReactNode;
   /** Plain-text label for the overflow menu and type-ahead when `label` isn't a string. */
   textValue?: string;
@@ -113,8 +113,10 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
   const sizes = SIZES[size];
   const ariaLabel = ariaLabelMessageOverride === undefined ? t("Breadcrumbs") : ariaLabelMessageOverride;
   const currentAction = useContext(BreadcrumbCurrentActionContext);
+  const parentOnly = useContext(BreadcrumbParentContext);
   const keyed = items.map((item, index) => ({ ...item, id: keyOf(item, index) }));
-  const entries: Entry[] =
+  const navRef = useRef<HTMLElement>(null);
+  const counted: Entry[] =
     keyed.length > maxItems && keyed.length > 3
       ? [
           { kind: "item", id: keyed[0]!.id, item: keyed[0]! },
@@ -122,6 +124,15 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
           ...keyed.slice(-2).map((item): Entry => ({ kind: "item", id: item.id, item })),
         ]
       : keyed.map((item): Entry => ({ kind: "item", id: item.id, item }));
+
+  // Where the trail has to fit a box, ancestors that do not fit go into the menu too, so what stays is readable.
+  const tail = useFittedTail(navRef, counted.map((entry) => entry.kind === "item" ? `${entry.id}:${textOf(entry.item)}` : entry.id), counted.length - 1 - counted.findIndex((entry) => entry.kind === "overflow"), size);
+  const entries: Entry[] = tail === null
+    ? counted
+    : [
+        { kind: "overflow", id: "__overflow", items: keyed.slice(0, -tail) },
+        ...keyed.slice(-tail).map((item): Entry => ({ kind: "item", id: item.id, item })),
+      ];
 
   const renderEntry = (entry: Entry) =>
     entry.kind === "overflow" ? (
@@ -146,12 +157,30 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
         render={!entry.item.href && entry.item.onAction ? (domProps) => <span {...domProps} role="button" /> : undefined}
         className={cn(CRUMB, sizes.crumb)}
       >
-        {entry.item.label}
+        {/* The link is a flex box, where text of its own is cut without an ellipsis. */}
+        {typeof entry.item.label === "string" ? <span className="min-w-0 truncate">{entry.item.label}</span> : entry.item.label}
       </AriaLink>
     );
 
+  if (parentOnly) {
+    const parent = keyed.slice(0, endsAtCurrent ? -1 : undefined).filter((item) => item.href || item.onAction).at(-1);
+    return parent ? (
+      <nav aria-label={ariaLabel} data-slot="breadcrumbs" data-size={size} className={cn("flex min-w-0 text-body", className)}>
+        <AriaLink
+          href={parent.href}
+          onPress={parent.href ? undefined : parent.onAction}
+          render={!parent.href ? (domProps) => <span {...domProps} role="button" /> : undefined}
+          className={cn(CRUMB, "h-(--size-step-8) gap-0.5 font-medium text-foreground-secondary", parentOnly === "back" ? "ps-0 pe-1.5" : "px-1.5")}
+        >
+          {parentOnly === "back" ? <ChevronLeft aria-hidden className="size-(--size-step-4-5) shrink-0 rtl:rotate-180" /> : null}
+          <span data-slot="breadcrumb-parent" title={textOf(parent) || undefined} className="min-w-0 truncate">{parent.label}</span>
+        </AriaLink>
+      </nav>
+    ) : null;
+  }
+
   return (
-    <nav aria-label={ariaLabel} data-slot="breadcrumbs" data-size={size} className={cn("min-w-0", className)}>
+    <nav ref={navRef} aria-label={ariaLabel} data-slot="breadcrumbs" data-size={size} className={cn("min-w-0", className)}>
       {endsAtCurrent ? (
         <AriaBreadcrumbs items={entries} className={cn("flex min-w-0 items-center gap-0.5", sizes.list)}>
           {(entry) => (

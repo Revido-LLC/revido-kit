@@ -129,8 +129,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Tokens
 
-- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button. (9999px)
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. As round as fields unless the theme sets radius.button; 9999 is a full pill. (0.5rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 
 ## Related
 

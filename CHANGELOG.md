@@ -1,5 +1,50 @@
 # @revido/kit
 
+## 0.39.0
+
+### Minor Changes
+
+- A new default look: one family of corners, lines and shadows for everything, so cards, messages, tables, menus and dialogs read as one kit.
+
+  What you will see without changing anything: buttons have 8px corners instead of a full pill, fields 8px, cards 12px and dialogs 16px. Badges stay round and are lighter, with a fine ring. Status tints are softer. Outlined buttons and fields have a fine lower edge, and a primary button a lit top edge. Dialogs are white like cards; they followed `surface.page` before. `DialogClose` is an outlined button, file tiles have the corners of a card, and `IconTile variant="outline"` has no colored border.
+
+  Corners and depth are theme values. The new `shadow.control` sets the depth of fields and outlined buttons, per mode if you like. For the corners and depth of 0.38: `createTheme({ name: "acme", radius: { button: 9999, control: 6, card: 8, dialog: 10 }, shadow: { button: 0, control: 0 } })`. The other changes above are part of the components. An app that keeps theme snapshots keeps the corners, colors and depth of the old ones.
+
+- One set of insets and gaps, so check places where you added your own:
+
+  - The content of a `TabPanel` has 16px between its blocks.
+  - `CardHeader`, `CardContent`, `CardFooter` and `Card padding="lg"` have 16px at the sides on a phone, and 24px from `md` up.
+  - A `Disclosure` or `RecordSection` inside a padded `Card`, `CardContent`, `DialogBody`, `PageContent` or `PageInset` adds no side padding of its own.
+  - A `PageContent` inside another one adds no padding and does not scroll.
+  - Rows of a plain `Table` are 48px high.
+  - The action of a `Notice` and the second button of `RecordDecisionBar` and `RecordFooter` are outlined by default.
+
+- Two new checks in `kitEslint()`. `revido-kit/no-kit-restyle` also reports centering the header, title or description of a dialog or sheet, so all of them start at the same edge. `revido-kit/no-cut-off-button` reports a `Button` with several lines, which would be cut off: use the new `height="content"`, which lets a button grow with what it holds. It is a warning; set `cutOffButtons` to `"error"` or `"off"` to change that.
+
+- `Callout`, strong `Notice` and `Checklist` are cards with an icon tile in their tone, no longer a filled box. In a narrow place a callout reads title, text, then its buttons.
+
+  `CardHeader` puts two or more actions below the text in a narrow card. `CardTitle` and `DialogTitle` give a badge or an icon beside the text its own space, so a `mr-*` or `gap-*` class is no longer needed. New `ListRows` holds `ListRowButton`s with even space around and between them. The `ring` look of `IconTile` stays inside the size of the tile.
+
+  An empty `PropertySelect` with `allowNone` shows the icon of its property.
+
+- `RecordDrawer` has a layout for phones, also in a narrow column: the way up instead of a cut trail, the whole name with its ID and tags, properties as chips with their own icon, and the buttons of a `RecordDecisionBar` at the bottom under the thumb. The title moves into the toolbar when it scrolls away, and the next record starts at its top.
+
+  `RecordFooter` keeps its buttons side by side on a phone and wraps only when they do not fit, as `DialogFooter` does. It owns its padding: remove padding you added around it. A `footer` of your own in `RecordDrawer` now gets the side padding of the record, so remove yours.
+
+  Everything in a record starts at one edge, however your app wraps its sections. In a header with room for a few names only, `Breadcrumbs` moves the rest into its menu; long names end in an ellipsis.
+
+- `DataTable` works on a phone. Narrower than 32rem, a table of three or more columns becomes a list: the first column is the title, the other values follow under it, and one bar above sorts and selects. A tap anywhere on a row opens the link in its title. `narrowColumns` says where a value goes: `end` beside the title, `labelled` with the name of its column, or `hidden`. `narrowLayout="scroll"` keeps the columns; that is the default with `stickyFirstColumn`.
+
+  Tables have a new look: a header band, pages inside the frame, and rows of 48px with room for two lines. `density="compact"` gives 36px rows. A table directly in a `Card` takes the frame and the edges of that card, so leave out your own border and padding. New `TableTitle` puts a detail under the title of a row.
+
+  `Table` fills the width of its parent, so `className="w-full"` is no longer needed.
+
+### Patch Changes
+
+- `DataTable` sorts text as people read it, in the language of the app. It sorted by letter code, so `Zebra` came before `apple` and `Task 10` before `Task 2`. Ascending, empty values come last, `null` as well as `undefined`. A `sortFn` of your own on a column still wins.
+
+- An opened `Sidebar` rail stays open after Escape closes the menu of a row, also on a busy page. It could fold away before the focus was back on the row.
+
 ## 0.38.0
 
 ### Minor Changes

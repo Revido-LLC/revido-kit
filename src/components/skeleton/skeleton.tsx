@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
+import { cardSurface, tableFrame, tableStyle } from "../../lib/surface-styles";
 import { conversationRowStyle } from "../../lib/thread-styles";
 
 export interface SkeletonProps extends ComponentProps<"div"> {
@@ -29,8 +30,8 @@ export function Skeleton({ className, variant = "block", rows = 3, columns = 4, 
       "min-w-0",
       variant === "list" && "flex flex-col",
       variant === "conversations" && conversationRowStyle.list,
-      variant === "table" && "overflow-hidden rounded-card border border-border",
-      (variant === "card" || variant === "stat") && "flex flex-col gap-3 rounded-card border border-border bg-background-raised p-4",
+      variant === "table" && [tableFrame, "overflow-hidden"],
+      (variant === "card" || variant === "stat") && [cardSurface, "flex flex-col gap-3 p-4"],
       className,
     )}>
       {variant === "conversations" ? Array.from({ length: rowCount }, (_, index) => <div key={index} data-slot="skeleton-row" className={conversationRowStyle.row}>
@@ -39,11 +40,11 @@ export function Skeleton({ className, variant = "block", rows = 3, columns = 4, 
           <div className={cn("flex items-center justify-between gap-3", conversationRowStyle.line)}><Skeleton className="h-(--size-step-3) w-2/5" /><Skeleton className="h-(--size-step-2-5) w-(--size-step-8)" /></div>
           <div className={cn("flex items-center", conversationRowStyle.line)}><Skeleton className="h-(--size-step-3) w-4/5" /></div>
         </div>
-      </div>) : variant === "list" ? Array.from({ length: rowCount }, (_, index) => <div key={index} data-slot="skeleton-row" className="flex h-row items-center gap-3">
+      </div>) : variant === "list" ? Array.from({ length: rowCount }, (_, index) => <div key={index} data-slot="skeleton-row" className="flex h-row items-center gap-3 px-4 card-flush:px-(--card-inset)">
         <Skeleton className="size-(--size-step-5) shrink-0 rounded-pill" />
         <Skeleton className="h-(--size-step-3-5) flex-1" />
         <Skeleton className="h-(--size-step-3-5) w-(--size-step-16)" />
-      </div>) : variant === "table" ? Array.from({ length: rowCount + 1 }, (_, index) => <div key={index} data-slot={index === 0 ? "skeleton-header" : "skeleton-row"} className={cn("grid h-row items-center gap-6 px-3", index === 0 ? "border-b border-border bg-muted" : "border-b border-border-subtle last:border-0")} style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>
+      </div>) : variant === "table" ? Array.from({ length: rowCount + 1 }, (_, index) => <div key={index} data-slot={index === 0 ? "skeleton-header" : "skeleton-row"} className={cn("grid items-center gap-6 px-4 card-flush:px-(--card-inset)", index === 0 ? ["h-(--size-step-10) border-b border-border", tableStyle.header] : "h-(--size-step-12) border-b border-border-subtle last:border-0")} style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>
         {Array.from({ length: columnCount }, (_, cell) => <Skeleton key={cell} className="h-(--size-step-3-5)" />)}
       </div>) : <>
         <Skeleton className="h-(--size-step-3-5) w-1/2" />

@@ -132,6 +132,7 @@ export const RESTYLE_HINTS = [
   { component: "Label", match: /^text-body$/, hint: 'size="md"' },
   { component: "PageBar", match: /^text-(?:lg|xl|2xl)$/, hint: 'titleSize="large"' },
   { component: "Button", match: /^text-muted-foreground$/, hint: 'variant="quiet"' },
+  { component: "Button", match: /^(?:h-auto|whitespace-normal)$/, hint: 'height="content"' },
   { component: "Button", match: /^h-6$/, hint: 'size="xs" (or "icon-xs")' },
   { component: "Button", match: /^h-7$/, hint: 'size="sm" (or "icon-sm")' },
   { component: "Button", match: /^h-8$/, ...note("h-8 is already the default height; remove it.") },
@@ -140,7 +141,7 @@ export const RESTYLE_HINTS = [
   { component: "Button", match: /^size-7$/, hint: 'size="icon-sm"' },
   { component: "Button", match: /^size-8$/, hint: 'size="icon"' },
   { component: "Button", match: /^size-9$/, hint: 'size="icon-lg"' },
-  { component: "Button", match: /^rounded-full$/, ...note("rounded-full is already the default shape; remove it.") },
+  { component: "Button", match: /^rounded-full$/, hint: 'shape="pill"' },
   { component: "Input", match: /^h-7$/, hint: 'size="compact"' },
   { component: "Input", match: /^h-8$/, ...note("h-8 is already the default height; remove it.") },
   { component: "Input", match: /^h-9$/, ...note("Input has no 36px size; remove h-9 for the default 32px.") },
@@ -149,10 +150,24 @@ export const RESTYLE_HINTS = [
   { component: "IconTile", match: /^ring(?:-|$)/, hint: 'variant="ring"' },
   { component: "ProgressRing", match: /^size-/, hint: "the size prop" },
   { component: "ProgressRing", group: "color", match: /^(?:text|stroke)-/, hint: "the tone prop" },
+  ...["DialogTitle", "SheetTitle", "DialogHeader", "SheetHeader", "DialogDescription", "SheetDescription"].map((component) => ({ component, match: /-center$/, ...note("The heading of every dialog and sheet starts at the start edge; remove it.") })),
   // StatusIcon takes a CSS colour and a pixel size, not tone or named sizes.
   { component: "StatusIcon", match: /^size-/, hint: "size={px}" },
   { component: "StatusIcon", group: "color", match: /^text-/, hint: "the color prop" },
 ];
+
+/** Headings of overlays start at the start, everywhere: a centered one beside the others looks like a mistake. */
+const START_ALIGNED = /^(?:Dialog|Sheet|AlertDialog)(?:Header|Title|Description)$/;
+/** `items-*` moves the text sideways only in a column: DialogTitle and the descriptions are rows, and a header can be made one. */
+const movesSideways = (component, classes) => component.endsWith("Header") && !classes.some((token) => /^(?:flex-row|(?:inline-)?grid)(?:-|$)/.test(baseUtility(token)));
+const ALIGNMENT = /^(?:text-(?:center|right|end)|justify-(?:center|end)|items-(?:center|end)|(?:place|justify)-items-(?:center|end))$/;
+
+/** The group of a class on this component, among its other `classes`. The same alignment class is placement on most of them. */
+export function restyleGroup(component, token, classes = []) {
+  const base = baseUtility(token);
+  if (START_ALIGNED.test(component) && ALIGNMENT.test(base) && (!base.startsWith("items-") || movesSideways(component, classes))) return "alignment";
+  return classifyClass(token);
+}
 
 function isAllowed(component, token, group) {
   const allowance = COMPONENT_ALLOWANCES[component];
@@ -171,7 +186,7 @@ export function findRestyle(component, classes) {
   const reported = [];
   for (const token of classes) {
     if (reported.includes(token)) continue;
-    const group = classifyClass(token);
+    const group = restyleGroup(component, token, classes);
     if (group === null || group === "placement") continue;
     if (isAllowed(component, token, group)) continue;
     reported.push(token);

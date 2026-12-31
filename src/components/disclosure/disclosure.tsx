@@ -150,11 +150,11 @@ export function Disclosure({
       onExpandedChange={changeExpanded}
       data-slot="disclosure"
       data-density={density}
-      className={cn("group/disclosure min-w-0", compact ? "[--disclosure-title-start:calc(var(--size-step-3-5)+var(--size-step-2))]" : "[--disclosure-title-start:calc(var(--size-step-4)+var(--size-step-2))]", className)}
+      className={cn("group/disclosure min-w-0", "record-phone:[--disclosure-title-start:0px]", compact ? "[--disclosure-title-start:calc(var(--size-step-3-5)+var(--size-step-2))]" : "[--disclosure-title-start:calc(var(--size-step-4)+var(--size-step-2))]", className)}
     >
       {({ isExpanded: expanded }) => (
         <>
-          <div className={cn("grid min-w-0 items-start", hasHeaderActions ? "grid-cols-[minmax(0,1fr)_auto] gap-x-2" : "grid-cols-[minmax(0,1fr)]", compact ? "py-2" : "py-3", sectionInset && (compact ? "px-4" : "px-6"))}>
+          <div className={cn("grid min-w-0 items-start", hasHeaderActions ? "grid-cols-[minmax(0,1fr)_auto] gap-x-2" : "grid-cols-[minmax(0,1fr)]", compact ? "py-2" : "py-3", "record-phone:py-0", sectionInset && (compact ? "px-(--disclosure-inset,var(--size-step-4))" : "px-(--disclosure-inset,var(--size-step-6))"))}>
             <Heading level={3} className="m-0 col-start-1 row-start-1 min-w-0">
               <AriaButton
                 slot="trigger"
@@ -163,16 +163,18 @@ export function Disclosure({
                   // The chevron and count sit on the title's first line; padding centres that line in the control height.
                   "flex max-w-full cursor-pointer items-start gap-(--size-step-2) rounded-control py-[calc((var(--size-control-compact)-1lh)/2)] font-medium text-foreground-secondary outline-none",
                   compact ? "text-xs" : "text-body",
+                  // In a narrow record headings start on the one text edge, and the whole line opens and closes the section.
+                  "record-phone:w-full record-phone:py-3 record-phone:text-body record-phone:font-semibold record-phone:text-foreground",
                   "transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
                 )}
               >
-                <span className="flex h-lh shrink-0 items-center"><ChevronDown aria-hidden data-slot="disclosure-chevron" className={cn("transition-transform duration-(--duration-base) ease-standard motion-reduce:transition-none", expanded ? "rotate-0" : "-rotate-90", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} /></span>
+                <span className="flex h-lh shrink-0 items-center record-phone:order-last record-phone:grow record-phone:justify-end"><ChevronDown aria-hidden data-slot="disclosure-chevron" className={cn("record-phone:text-foreground-quaternary transition-transform duration-(--duration-base) ease-standard motion-reduce:transition-none", expanded ? "rotate-0" : "-rotate-90", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} /></span>
                 <span data-slot="disclosure-title" className="text-start whitespace-normal">{title}</span>
-                {count !== undefined ? <span className="flex h-lh shrink-0 items-center"><Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge></span> : null}
+                {count !== undefined ? <span className="flex h-lh shrink-0 items-center"><Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums record-phone:border-transparent record-phone:bg-transparent record-phone:px-0 record-phone:text-body record-phone:text-foreground-tertiary">{count}</Badge></span> : null}
               </AriaButton>
             </Heading>
             {description ? <p id={descriptionId} data-slot="disclosure-description" className={cn("m-0 col-start-1 row-start-2 line-clamp-2 ps-(--disclosure-title-start) font-normal text-foreground-tertiary", compact ? "text-xs" : "text-body")}>{description}</p> : null}
-            {hasHeaderActions ? <div data-slot="disclosure-actions" className="col-start-2 row-start-1 flex min-h-control-compact items-center gap-1">
+            {hasHeaderActions ? <div data-slot="disclosure-actions" className="col-start-2 row-start-1 flex min-h-control-compact record-phone:min-h-(--size-step-11) items-center gap-1">
               {actions}{headerActions}
               {addAction ? <span data-slot="disclosure-add" className="inline-flex">{renderAdd()}</span> : null}
             </div> : null}
@@ -180,7 +182,8 @@ export function Disclosure({
           <DisclosurePanel data-slot="disclosure-panel" className={collapsiblePanel}>
             {/* Flush (inset none): the content starts where the title text starts, one chevron
                 column in, so a nested log reads as an outline and details sit under their heading. */}
-            <div className={cn(compact ? "pb-3" : "pb-4", sectionInset ? (compact ? "px-4" : "px-6") : "ps-(--disclosure-title-start)")}>
+            <div className={cn(compact ? "pb-3" : "pb-4 record-phone:pb-3", // What stands in this padding needs no second one.
+              sectionInset ? cn("*:[--disclosure-inset:0px]", compact ? "px-(--disclosure-inset,var(--size-step-4))" : "px-(--disclosure-inset,var(--size-step-6))") : "ps-(--disclosure-title-start)")}>
               {empty && emptyMessage != null ? <div data-slot="disclosure-empty"><EmptyState icon={emptyIcon} title={emptyMessage} density={compact ? "inline" : "compact"} actionLabel={compact ? undefined : addAction?.label} onAction={compact ? undefined : addAction?.onPress} actionVariant="secondary" isActionDisabled={addAction?.isDisabled} actionDisabledReason={addAction?.disabledReason} /></div> : null}
               {children}
             </div>

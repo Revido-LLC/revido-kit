@@ -17,11 +17,11 @@ describe('big choices', () => {
   });
 
   it('are nothing at all when they equal the Kit', () => {
-    expect(applyChoice({}, CORNERS[3])).toEqual({});
+    expect(applyChoice({}, CORNERS[2])).toEqual({});
     expect(applyChoice({}, DEPTHS[1])).toEqual({});
-    expect([cornersOf({}), depthOf({}), startingPointOf({})]).toEqual(['pill', 'soft', 'kit']);
+    expect([cornersOf({}), depthOf({}), startingPointOf({})]).toEqual(['round', 'soft', 'kit']);
     expect(depthOf(STARTING_POINTS.find(point => point.id === 'sheet')!.look)).toBe('soft');
-    expect(themeFromLook(applyChoice({}, CORNERS[3]))).toEqual(createTheme({name: 'playground'}));
+    expect(themeFromLook(applyChoice({}, CORNERS[2]))).toEqual(createTheme({name: 'playground'}));
   });
 
   it('start again without losing the brand, the other colors or the font', () => {

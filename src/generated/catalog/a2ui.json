@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.38.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.39.0:manifest:1",
   "components": {
     "Accordion": {
       "type": "object",
@@ -1958,7 +1958,8 @@
                 "description": "Stable key; defaults to `href`, then the position."
               },
               "label": {
-                "x-kit": "node"
+                "x-kit": "node",
+                "description": "Name of the level. Text that does not fit ends in an ellipsis; an element cuts its own text."
               },
               "textValue": {
                 "type": "string",
@@ -2271,6 +2272,22 @@
           "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round.",
           "default": "button"
         },
+        "height": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "content"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
+          "default": "fixed"
+        },
         "asChild": {
           "type": "boolean",
           "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
@@ -2532,7 +2549,7 @@
         },
         "actions": {
           "x-kit": "node",
-          "description": "Kit Buttons, ordered secondary first and primary last."
+          "description": "Kit Buttons, ordered secondary first and primary last. They sit at the end of the row, and below the text in a narrow callout."
         },
         "dismissLabel": {
           "type": "string",
@@ -2590,7 +2607,7 @@
             "stack",
             "banner"
           ],
-          "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
+          "description": "`stack` (default): a message within a region; the title takes the free width.\n`banner`: a page-level notice: title and summary together at the start and less room above and below.\nIn both, text and actions line up with the title and the details/dismiss buttons stay at the end of its line.",
           "default": "stack"
         },
         "children": {
@@ -2642,7 +2659,7 @@
               "type": "null"
             }
           ],
-          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class.",
+          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class.",
           "default": "none"
         },
         "colors": {
@@ -5442,6 +5459,21 @@
           ],
           "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
+        "height": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "content"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
+        },
         "asChild": {
           "type": "boolean",
           "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
@@ -7422,13 +7454,35 @@
             "compact",
             "comfortable"
           ],
-          "description": "Add room for multi-line data and embedded meters.",
-          "default": "compact"
+          "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
+          "default": "comfortable"
         },
         "striped": {
           "type": "boolean",
-          "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface.",
+          "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
           "default": false
+        },
+        "narrowLayout": {
+          "type": "string",
+          "enum": [
+            "stack",
+            "scroll"
+          ],
+          "description": "What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the\nrows into a list without a frame: the first column is the title, the other values follow in one line, and a menu\nabove sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for\ntables that are read across columns."
+        },
+        "narrowColumns": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "meta",
+              "labelled",
+              "end",
+              "hidden"
+            ]
+          },
+          "description": "Where a value goes in a stacked row, per column id. By default text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column without a name (row actions) stands beside the title.\nUse `end` for the one value people look for, such as an amount."
         },
         "stickyFirstColumn": {
           "type": "boolean",
@@ -8104,7 +8158,7 @@
             }
           ],
           "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
-          "default": "secondary"
+          "default": "outline"
         },
         "size": {
           "anyOf": [
@@ -8142,6 +8196,21 @@
             }
           ],
           "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "content"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
         },
         "asChild": {
           "type": "boolean",
@@ -8216,7 +8285,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover."
+      "description": "A Kit `Button` (outline by default) that closes the surrounding Dialog,\nSheet or Popover."
     },
     "DialogDescription": {
       "type": "object",
@@ -8252,7 +8321,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Actions right-aligned; primary action last (rightmost)."
+      "description": "Actions at the end, primary action last."
     },
     "DialogHeader": {
       "type": "object",
@@ -8289,7 +8358,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "The dialog's accessible name (16px semibold)."
+      "description": "The dialog's accessible name (16px semibold), at the start of the header."
     },
     "DialogTrigger": {
       "type": "object",
@@ -14405,6 +14474,21 @@
           ],
           "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
         },
+        "height": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "content"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
+        },
         "reloadDocument": {
           "type": "boolean",
           "description": "With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the\npage unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download\nor a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating,\nunfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a\nbutton.\n\nIt brings `target`, `rel` and `download`, which apply only here: `target=\"_blank\"` also adds\n`rel=\"noopener noreferrer\"` (merged with your `rel`) and a screen-reader note that it opens in a new tab;\n`download` (true, or a file name) downloads the target."
@@ -14681,7 +14765,7 @@
             "square",
             "circle"
           ],
-          "description": "square (control/card radius) or circle.",
+          "description": "square (control radius) or circle.",
           "default": "square"
         },
         "variant": {
@@ -14693,7 +14777,7 @@
             "ring",
             "dot"
           ],
-          "description": "soft tint (default), outline, solid with on-colour glyph, ring with a layered semantic halo, or an 8px dot without a glyph.",
+          "description": "soft tint (default), outline (a raised tile with a line and a small shadow; the glyph carries the tone), solid with on-colour glyph, ring with a soft halo inside the tile's own size, or an 8px dot without a glyph.",
           "default": "soft"
         },
         "tone": {
@@ -15148,7 +15232,7 @@
               "type": "null"
             }
           ],
-          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class."
+          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class."
         },
         "colors": {
           "type": "object",
@@ -15278,6 +15362,21 @@
             }
           ],
           "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "content"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
         },
         "asChild": {
           "type": "boolean",
@@ -16307,7 +16406,7 @@
         },
         "divided": {
           "type": "boolean",
-          "description": "Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
+          "description": "Set when the group's `ListView` is `divided`: the heading takes the same inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
           "default": false
         },
         "children": {
@@ -16327,6 +16426,37 @@
         "label"
       ],
       "description": "Visual group heading above a block of `ListRow`s."
+    },
+    "ListRows": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node",
+          "description": "The `ListRowButton`s or `RecordRow`s, in the order they are shown."
+        },
+        "inset": {
+          "type": "string",
+          "enum": [
+            "inside",
+            "outside"
+          ],
+          "description": "Where the space around the rows goes. `inside` (default): for a `Card` without padding, a pane or a drawer. `outside`: in a\npadded `Card` or `CardContent`; the text of the rows stays on the edge of the title and the fill reaches 12px past it.",
+          "default": "inside"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "children"
+      ],
+      "description": "The column around `ListRowButton`s and `RecordRow`s in a `Card`, a pane or a drawer."
     },
     "ListView": {
       "type": "object",
@@ -16357,8 +16487,16 @@
         },
         "divided": {
           "type": "boolean",
-          "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+          "description": "Rows run edge to edge with a hairline between them (on the edge of the `CardHeader`, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
           "default": false
+        },
+        "inset": {
+          "type": "string",
+          "enum": [
+            "inside",
+            "outside"
+          ],
+          "description": "Lines the text of the rows up with the title above the list, while the fill of a hovered or selected row is wider.\n`inside`: the list fills a `Card` without padding, a pane or a drawer, and its rows stay off the line around it.\n`outside`: the list stands in a padded `Card` or `CardContent`, and the fill reaches 12px past its edge.\nIgnored when `divided`."
         },
         "isReorderDisabled": {
           "type": "boolean",
@@ -18524,7 +18662,7 @@
             "quiet",
             "strong"
           ],
-          "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a bordered card with a tone accent, a filled icon circle and a real action button (always separate, whatever `actionLayout` says).",
+          "description": "`quiet` (default) is the small inline strip for record rails; `strong` is one page-level notice that asks for an action: a Card with the icon tile of the tone, like Callout, and a real action button (always separate, whatever `actionLayout` says).",
           "default": "quiet"
         },
         "children": {
@@ -19549,7 +19687,8 @@
                 "description": "Stable key; defaults to `href`, then the position."
               },
               "label": {
-                "x-kit": "node"
+                "x-kit": "node",
+                "description": "Name of the level. Text that does not fit ends in an ellipsis; an element cuts its own text."
               },
               "textValue": {
                 "type": "string",
@@ -20104,7 +20243,7 @@
             }
           ],
           "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
-          "default": "secondary"
+          "default": "outline"
         },
         "size": {
           "anyOf": [
@@ -20142,6 +20281,21 @@
             }
           ],
           "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "content"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
         },
         "asChild": {
           "type": "boolean",
@@ -23384,7 +23538,7 @@
           "additionalProperties": false
         }
       },
-      "description": "Record create/edit footer: leading danger action, then cancel and primary."
+      "description": "Record create/edit footer: leading danger action, then cancel and primary at the end, side by side as in a\nDialogFooter."
     },
     "RecordList": {
       "type": "object",
@@ -24989,6 +25143,21 @@
             }
           ],
           "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "content"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
         },
         "asChild": {
           "type": "boolean",
@@ -26609,7 +26778,7 @@
             }
           ],
           "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
-          "default": "secondary"
+          "default": "outline"
         },
         "size": {
           "anyOf": [
@@ -26647,6 +26816,21 @@
             }
           ],
           "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "content"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
         },
         "asChild": {
           "type": "boolean",
@@ -28589,7 +28773,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid."
+      "description": "A plain semantic table with the same light header band and rows as DataTable and DataGrid."
     },
     "TableBody": {
       "type": "object",
@@ -28718,6 +28902,32 @@
       "additionalProperties": false,
       "x-kit-aria": true,
       "description": "TableRow is a part of Table."
+    },
+    "TableTitle": {
+      "type": "object",
+      "properties": {
+        "detail": {
+          "x-kit": "node",
+          "description": "Second line under the title: the kind, the client, an email address."
+        },
+        "leading": {
+          "x-kit": "node",
+          "description": "An Avatar or IconTile before the two lines."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "First cell of a row that carries two lines: the title, a Link or text, over a quieter detail."
     },
     "TabList": {
       "type": "object",
@@ -30374,7 +30584,7 @@
               "type": "null"
             }
           ],
-          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class."
+          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class."
         },
         "colors": {
           "type": "object",

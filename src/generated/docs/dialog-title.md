@@ -1,13 +1,13 @@
 # DialogTitle
 
-> The dialog's accessible name (16px semibold).
+> The dialog's accessible name (16px semibold), at the start of the header.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { DialogTitle } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/dialog-title
 
-The dialog's accessible name (16px semibold). Required unless `aria-label` is set.
+The dialog's accessible name (16px semibold), at the start of the header. An Icon or IconTile before the text gets its own space. Required unless `aria-label` is set.
 
 ## When to use
 
@@ -63,7 +63,7 @@ Usage fragment · Supply the application values shown below.
 - `--overlay` — Role: modal backdrop tier below dialog panels. Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-dialog` — Dialogs and sheets. (1rem)
 - `z-modal`
 
 ## Related

@@ -38,7 +38,7 @@ The standard work-item card: id + menu, title, priority + tags, client, SP, avat
 | `isOverlay` | `boolean` |  | Card is the floating drag preview. |
 | `isSelected` | `boolean` |  | The current selection in the consuming board. |
 | `menu` | `ReactNode` |  | Right side of the header row (usually a `KanbanCardMenuButton`). |
-| `padding` | `"none" \| "sm" \| "md" \| "lg"` |  | Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class. |
+| `padding` | `"none" \| "sm" \| "md" \| "lg"` |  | Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class. |
 | `points` | `ReactNode` |  | Footer right, before the avatar: story points. |
 | `priority` | `ReactNode` |  | Priority badge — capitalised via `formatPriorityLabel` by the caller's badge. |
 | `setNodeRef` | `((node: HTMLDivElement) => void)` |  | Optional app drag ref; standard React ref is also supported. |
@@ -72,7 +72,7 @@ Usage fragment · Supply the application values shown below.
 - `spacing`
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
 - `border-border-subtle`
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-card` — Cards and panels. (0.75rem)
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
@@ -126,7 +126,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class."
+      "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class."
     },
     "colors": {
       "type": "object",

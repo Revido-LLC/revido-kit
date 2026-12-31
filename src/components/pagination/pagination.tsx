@@ -144,7 +144,7 @@ export function Pagination({
                   size="sm"
                   aria-label={t("Page {page}", { page: entry })}
                   aria-current={entry === current ? "page" : undefined}
-                  className={cn("min-w-control-compact px-2", interactiveMotion, entry === current && "bg-background-active text-foreground shadow-card aria-[current=page]:hover:bg-background-active aria-[current=page]:pressed:bg-background-active")}
+                  className={cn("min-w-control-compact px-2", interactiveMotion, entry === current && "bg-secondary text-foreground aria-[current=page]:hover:bg-secondary aria-[current=page]:pressed:bg-background-active")}
                   onPress={() => changePage(entry)}
                 >{entry}</Button>
               ))}

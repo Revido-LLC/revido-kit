@@ -29,7 +29,7 @@ describe("Skeleton", () => {
     expect(container.firstChild).toHaveAttribute("aria-hidden", "true");
     const rows = container.querySelectorAll('[data-slot="skeleton-row"]');
     expect(rows).toHaveLength(2);
-    expect(rows[0]).toHaveClass("h-row");
+    expect(rows[0]).toHaveClass("h-row", "px-4");
     expect(container.querySelectorAll('[data-variant="block"]')).toHaveLength(6);
   });
 

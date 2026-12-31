@@ -6,8 +6,8 @@ const SANS_FALLBACK = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans
 const MONO = 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace';
 
 /**
- * The Revido theme — brand cobalt #4460E6 on warm grays, Inter, pill buttons
- * and badges, 6px controls / 8px cards / 10px dialogs, balanced density.
+ * The Revido theme — brand cobalt #4460E6 on warm grays, Inter, pill badges,
+ * 8px buttons and fields / 12px cards / 16px dialogs, balanced density.
  * Inter comes from the Kit itself: `revidoFont` (@revido/kit/next/font) sets
  * `--font-inter` in Next apps; other apps import `@revido/kit/css/fonts.css`,
  * which registers "Inter Variable". The `var()` fallback keeps the stack
@@ -23,8 +23,8 @@ export const revidoTheme: Theme = {
     warning: { l: 0.5, c: 0.12, h: 70 },
     info: { l: 0.52, c: 0.14, h: 245 },
   },
-  radius: { control: 6, card: 8, dialog: 10, button: 9999, badge: 9999, composer: 18 },
-  shadow: { card: 1, hover: 1, button: 0 },
+  radius: { control: 8, card: 12, dialog: 16, button: 8, badge: 9999, composer: 18 },
+  shadow: { card: 1, hover: 1, control: 1, button: 1 },
   border: { subtle: 1, default: 1, strong: 1, input: 1 },
   surface: { page: { light: 25, dark: 950 }, canvas: { light: 75, dark: 975 } },
   frame: { inset: 0, radius: 16 },
@@ -57,7 +57,7 @@ type ThemeOverrides = Omit<Partial<ThemeInput>, "colors" | "radius" | "font" | "
  *
  * @example createTheme({ name: "acme", colors: { brand: "#16A34A" } })
  * @example createTheme({ name: "acme", font: { sans: '"Geist", system-ui, sans-serif', features: "normal" } })
- * @example createTheme({ name: "acme", radius: { button: 8, badge: 6 }, shadow: { card: 0, hover: 0 }, border: { strong: 0.6 }, surface: { page: 0 } })
+ * @example createTheme({ name: "acme", radius: { button: 9999, badge: 6 }, shadow: { card: 0, hover: 0, control: 0, button: 0 }, border: { strong: 0.6 }, surface: { page: 0 } })
  * @example createTheme({ name: "acme", border: { strong: { light: 0.6 } }, chat: { outgoing: "brand", radius: 12 }, sidebar: { surface: "brand" } })
  * @example createTheme({ name: "acme", colors: { categories: ["#7C3AED", "#0D9488", "#DB2777"] } })
  * @example createTheme({ name: "acme", surface: { page: { light: 0, dark: 925 } }, frame: { inset: 8 }, sidebar: { current: "raised" }, avatar: { color: "auto" } })
@@ -177,6 +177,7 @@ function checkLook({ name, colors, radius, shadow, border, surface, frame, chat,
   for (const [key, value] of Object.entries(radius)) amount(`radius.${key}`, value);
   amount("shadow.card", shadow.card);
   perMode(amount)("shadow.hover", shadow.hover);
+  perMode(amount)("shadow.control", shadow.control);
   perMode(amount)("shadow.button", shadow.button);
   for (const [key, value] of Object.entries(border)) perMode(amount)(`border.${key}`, value);
   const perModeSteps = (light: readonly number[], dark: readonly number[]): Check => (path, value) => {

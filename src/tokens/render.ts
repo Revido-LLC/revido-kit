@@ -104,6 +104,7 @@ ${colors.join("\n")}
   --shadow-bubble: var(--shadow-bubble);
   --shadow-track: var(--shadow-track);
   --shadow-composer: var(--shadow-composer);
+  --shadow-control: var(--shadow-control);
   --shadow-control-hover: var(--shadow-control-hover);
   --shadow-control-active: var(--shadow-control-active);
   --shadow-control-focus: var(--shadow-control-focus);

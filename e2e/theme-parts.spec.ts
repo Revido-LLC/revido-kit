@@ -71,8 +71,8 @@ test("a theme sets conversations and labels on their own", async ({ page }) => {
   expect(await styles(page.getByTestId("label"), "text-transform", "letter-spacing")).toEqual(["none", await variable(page, "0em", "letter-spacing")]);
 
   // The snapshot in the scope was saved without these values: it keeps its own look inside this page.
-  expect(await look(bubble(page, "older", "in"))).toEqual([await variable(page, "var(--background-raised)"), await lined(page, "var(--border-subtle)"), "10px"]);
-  expect(await styles(bubble(page, "older", "out"), "background-color", "border-top-left-radius")).toEqual([await variable(page, "var(--primary-subtle)"), "10px"]);
+  expect(await look(bubble(page, "older", "in"))).toEqual([await variable(page, "var(--background-raised)"), await lined(page, "var(--border-subtle)"), "16px"]);
+  expect(await styles(bubble(page, "older", "out"), "background-color", "border-top-left-radius")).toEqual([await variable(page, "var(--primary-subtle)"), "16px"]);
   expect(await styles(page.getByTestId("older").getByRole("log"), "background-color")).toEqual([await variable(page, "var(--background-canvas)")]);
 });
 

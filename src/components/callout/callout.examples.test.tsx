@@ -34,12 +34,11 @@ describe("Callout examples", () => {
     expect(screen.getAllByRole("status")).toHaveLength(2);
     expect(screen.getAllByRole("button", { name: "Review" })).toHaveLength(2);
   });
-  it("shows dismiss, collapse and actions as one control group in a narrow container", () => {
+  it("gives the actions a line of their own below a message with a toggle and a close button", () => {
     const { container } = render(<>{examples.find(({ name }) => name === "Narrow container with every control")!.render()}</>);
     const callout = within(container).getByRole("status");
-    const controls = callout.querySelector('[data-slot="callout-controls"]')!;
-    expect(controls).toHaveClass("@max-sm/callout:basis-full");
-    expect(within(controls as HTMLElement).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Not now", "Review", "Show details", "Dismiss message"]);
+    expect(callout.querySelector('[data-slot="callout-actions"]')).toHaveClass("@max-xl/callout:basis-full");
+    expect(within(callout).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Not now", "Review", "Show details", "Dismiss message"]);
   });
   it("reveals the real checklist states from the collapsed transition summary", () => {
     render(<>{examples.find(({ name }) => name === "Transition requirements · collapsed")!.render()}</>);
@@ -85,7 +84,7 @@ describe("Callout tone matrix", () => {
     expect(within(matrix).getAllByRole("rowheader").map((row) => row.textContent)).toEqual(["neutral", "info", "success", "warning", "danger"]);
     expect(within(matrix).getAllByRole("cell")).toHaveLength(5);
     expect(within(matrix).getByRole("alert")).toHaveAttribute("data-tone", "danger");
-    expect(container.querySelector(".flex-wrap:not([data-slot=callout-header])")).toBeNull();
+    expect(container.querySelectorAll('[data-slot="icon-tile"]')).toHaveLength(5);
   });
   it("shows the banner layout collapsed at full width and expanded in a narrow container", () => {
     const { container } = render(<>{examples.find(({ name }) => name === "Banner layout")!.render()}</>);
@@ -93,7 +92,7 @@ describe("Callout tone matrix", () => {
     expect(banners).toHaveLength(2);
     for (const banner of banners) {
       expect(banner).toHaveAttribute("data-layout", "banner");
-      expect(banner.querySelector('[data-slot="callout-lead"] [data-slot="badge"]')).toHaveTextContent("View only");
+      expect(banner.querySelector('[data-slot="callout-summary"] [data-slot="badge"]')).toHaveTextContent("View only");
     }
     expect(within(banners[0]!).getByRole("button", { name: "Show details" })).toHaveAttribute("aria-expanded", "false");
     expect(within(banners[1]!).getByRole("button", { name: "Hide details" })).toHaveAttribute("aria-expanded", "true");

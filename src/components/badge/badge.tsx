@@ -24,7 +24,7 @@ const SVG = "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='si
 
 const LOOK: Record<BadgeVariant, (tone: BadgeTone) => string> = {
   // `border` is always present (transparent when it is not drawn), so every look has the same size.
-  soft: (tone) => `border-transparent ${chipTone[tone].tint}`,
+  soft: (tone) => chipTone[tone].tint,
   outline: (tone) => chipTone[tone].line,
   dot: () => chipSurface.ring,
   plain: () => "border-transparent px-0 text-foreground",

@@ -214,6 +214,7 @@ export function Sidebar({ itemSize = "md", className, children, ...props }: Side
     if (panelRef.current) menus.observe(panelRef.current, { subtree: true, attributeFilter: ["aria-expanded"] });
     return () => {
       menus.disconnect();
+      cancelClose();
       document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("pointerdown", onPointerDown);
     };

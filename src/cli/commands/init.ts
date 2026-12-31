@@ -287,6 +287,12 @@ export function hasKitStyles(cwd: string): boolean {
   });
 }
 
+/** The ESLint config, as it is or as it will be, reads TypeScript with this package. */
+function needsParser(cwd: string, edits: { file: string; content: string }[]): boolean {
+  const config = edits.find(({ file }) => file.startsWith("eslint.config"))?.content ?? readStylesheet(join(cwd, "eslint.config.mjs"));
+  return /from\s+["']typescript-eslint["']/.test(config);
+}
+
 /** A plain box for the change summary, wide enough for every line. */
 export function renderBox(title: string, lines: string[]): string {
   const inner = Math.max(...lines.map((line) => line.length), title.length + 2);
@@ -351,7 +357,7 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   }
 
   for (const { manual } of steps) if (manual) io.out(manual);
-  const missing = ["eslint", "eslint-plugin-better-tailwindcss", ...(edits.some(({ file, isNew }) => isNew && file.startsWith("eslint.config")) ? ["typescript-eslint"] : [])].filter((name) => !isInstalled(options.cwd, name));
+  const missing = ["eslint", "eslint-plugin-better-tailwindcss", ...(needsParser(options.cwd, edits) ? ["typescript-eslint"] : [])].filter((name) => !isInstalled(options.cwd, name));
   if (missing.length) io.out(`The lint rules and "revido check" need: ${installCommand(options.cwd, missing)}`);
 
   const result: InitResult = {

@@ -251,10 +251,10 @@ An app that already has findings starts with a baseline, and gets better from th
 Run it in CI next to your tests; it exits with 1 when something new came in:
 
 ```yaml
-- run: npx revido check
+- run: npx @revido/kit check
 ```
 
-`revido check src/billing` checks one folder or file, `--all` lists every finding and `--json` prints the result as data.
+`npx @revido/kit check src/billing` checks one folder or file, `--all` lists every finding and `--json` prints the result as data.
 
 ## Lint
 

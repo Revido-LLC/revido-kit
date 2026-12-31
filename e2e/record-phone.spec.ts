@@ -50,6 +50,25 @@ test.describe("a record on a phone", () => {
 });
 
 test.describe("a table on a phone", () => {
+  test("keeps blocks, labels and dots on one line, with controls beside the title", async ({ page }) => {
+    await open(page, "part=real");
+    const row = page.getByRole("row", { name: /Move to the new build/ });
+    const box = async (place: string) => Promise.all((await row.locator(`[data-narrow=${place}]:visible`).all()).map(async (cell) => (await cell.boundingBox())!));
+    const [[lead], [title], [end], meta] = [await box("lead"), await box("title"), await box("end"), await box("meta")];
+    expect(lead!.x + lead!.width).toBeLessThanOrEqual(title!.x);
+    expect(title!.x + title!.width).toBeLessThanOrEqual(end!.x);
+    expect(end!.y).toBeLessThan(title!.y + title!.height);
+    // The empty role takes no place. Status, type and points stand beside each other, each one line high.
+    expect(meta).toHaveLength(3);
+    for (const cell of meta) {
+      expect(cell.height).toBeLessThanOrEqual(26);
+      expect(cell.y).toBeGreaterThanOrEqual(title!.y + title!.height);
+    }
+    expect(Math.max(...meta.map(({ y }) => y)) - Math.min(...meta.map(({ y }) => y))).toBeLessThan(4);
+    const marks = await row.locator("[data-narrow=meta]:visible").evaluateAll((cells) => cells.map((cell) => [getComputedStyle(cell, "::before").content, getComputedStyle(cell, "::after").content].map((text) => text.split(" /")[0])));
+    expect(marks).toEqual([["none", '"·"'], ["none", '"·"'], ['"Points"', "none"]]);
+  });
+
   test("is a list: no sideways scrolling, one tap area per row, and sorting above it", async ({ page }) => {
     await open(page, "part=table");
     expect(await sideways(page)).toBe(0);

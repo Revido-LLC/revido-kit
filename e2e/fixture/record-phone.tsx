@@ -87,6 +87,20 @@ function Tables() {
   </div>;
 }
 
+/** Cells as apps write them: blocks, rows of badges, headers that are components, columns without a value. */
+const REAL = column.columns([
+  column.display({ id: "expand", header: () => null, cell: () => <Button variant="ghost" size="icon-sm" aria-label="Show parts"><ListChecks aria-hidden /></Button> }),
+  column.accessor("title", { header: () => <span>Title</span>, cell: ({ row }) => <div className="flex flex-col"><Link href="#record">{row.original.title}</Link></div> }),
+  column.accessor("status", { header: () => <span>Status</span>, cell: ({ getValue }) => <div className="flex items-center gap-1"><StatusText status={getValue()} /><Badge size="sm">New</Badge></div> }),
+  column.accessor("kind", { header: "Type", cell: ({ getValue }) => <div>{getValue()}</div> }),
+  column.accessor("role", { header: "Role", cell: () => null }),
+  column.accessor("points", { header: () => <span>Points</span>, cell: ({ getValue }) => <div className="tabular-nums">{getValue()}</div> }),
+  column.display({ id: "actions", header: "Actions", cell: () => <Button variant="ghost" size="icon-sm" aria-label="More"><Ellipsis aria-hidden /></Button> }),
+]);
+function Real() {
+  return <div className="p-4"><DataTable aria-label="Real cells" data={WORK} columns={REAL} columnAlign={{ points: "end", actions: "end" }} getRowLabel={(row) => row.title} footer={[{ content: "Total", colSpan: 5 }, { content: <div>28</div> }, { content: null }]} /></div>;
+}
+
 /** Messages and tables beside other parts of the Kit, to see that they belong together. */
 function Together() {
   return <div className="flex flex-col gap-4 p-4 sm:p-6">
@@ -221,6 +235,6 @@ function Footers() {
   </div>;
 }
 
-const parts = { footers: Footers, block: Block, bits: Bits, fits: Fits, flush: Flush, gutters: Gutters, more: More, together: Together, drawer: Drawer, callouts: Callouts, table: Tables };
+const parts = { real: Real, footers: Footers, block: Block, bits: Bits, fits: Fits, flush: Flush, gutters: Gutters, more: More, together: Together, drawer: Drawer, callouts: Callouts, table: Tables };
 const Part = parts[(params.get("part") ?? "drawer") as keyof typeof parts];
 createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}><main style={{ width }} className="min-h-dvh bg-background text-foreground"><Part /></main></KitProvider>);

@@ -148,6 +148,11 @@ export default [
     expect((await check(withoutParser)).err).toContain("npm install -D typescript-eslint");
   });
 
+  it("says which package the app's ESLint config misses", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "eslint.config.mjs": 'import tseslint from "typescript-eslint";\nexport default [{ languageOptions: { parser: tseslint.parser } }];\n' });
+    expect((await check(dir)).err).toContain("Your ESLint config needs typescript-eslint. Install it: npm install -D typescript-eslint");
+  });
+
   it("refuses a damaged baseline instead of starting over", async () => {
     const dir = app({ "src/main.tsx": MAIN, [BASELINE_FILE]: "{" });
     expect((await check(dir, "--save")).err).toContain("Restore it from git");

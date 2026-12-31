@@ -129,6 +129,17 @@ const isActive = (rule: CheckRule, rules: Partial<Linter.RulesRecord>): boolean 
   rule.eslint.some((name) => severityOf(rules[name]) > 0 && (rule.message === undefined || JSON.stringify(rules[name]).includes(JSON.stringify(rule.message).slice(1, -1))));
 
 export async function lintApp(cwd: string, paths: string[]): Promise<LintReport> {
+  try {
+    return await lint(cwd, paths);
+  } catch (error) {
+    // The app's ESLint config loads a package that is not there, as right after `revido init`.
+    const missing = (error as NodeJS.ErrnoException).code === "ERR_MODULE_NOT_FOUND" ? /^Cannot find package '([^']+)'/.exec((error as Error).message)?.[1] : undefined;
+    if (!missing) throw error;
+    throw new Error(`Your ESLint config needs ${missing}. Install it: ${installCommand(cwd, [missing])}`);
+  }
+}
+
+async function lint(cwd: string, paths: string[]): Promise<LintReport> {
   const Eslint = (await fromApp(cwd, "eslint"))?.ESLint as (typeof ESLint) | undefined;
   if (!Eslint) throw new Error(`The check uses ESLint. Install it: ${installCommand(cwd, ["eslint", "eslint-plugin-better-tailwindcss", "typescript-eslint"])}`);
   const hasConfig = Boolean(await new Eslint({ cwd }).findConfigFile());

@@ -222,7 +222,7 @@ const columns = helper.columns([
     },
     {
       name: "As a list on a phone",
-      description: "Narrower than 32rem, a table of three or more columns becomes a list: the first column is the title and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
+      description: "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
       render: () => (
         <div className="w-full max-w-sm">
           <DataTable aria-label="Invoices on a phone" data={INVOICES} columns={invoiceColumns} columnAlign={{ amount: "end" }} hidePagination

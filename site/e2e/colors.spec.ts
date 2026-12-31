@@ -35,7 +35,11 @@ test.describe('the colors page', () => {
     const details = page.getByRole('dialog',{name:'brand-500'});
     await expect(details.getByText('Your color, exactly as you chose it')).toBeVisible();
     await expect(details.getByText('Primary buttons, switches and selection')).toBeVisible();
-    await expectCopied(page, () => details.getByRole('button',{name:'Copy bg-brand-500'}).click(), text => expect(text).toBe('bg-brand-500'));
+    await expectCopied(page, async () => {
+      // The page can still be scrolling to the shade, and scrolling closes its details.
+      if (!await details.isVisible()) await brand.locator('[data-shade=brand-500]').click();
+      await details.getByRole('button',{name:'Copy bg-brand-500'}).click({timeout:3000});
+    }, text => expect(text).toBe('bg-brand-500'));
     // Another shade takes over in one press.
     await brand.locator('[data-shade=brand-600]').click();
     await expect(page.getByRole('dialog',{name:'brand-600'})).toBeVisible();

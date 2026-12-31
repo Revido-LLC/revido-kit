@@ -1,0 +1,156 @@
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { BASELINE_FILE } from "../check/baseline";
+import { runCli } from "../index";
+import type { CheckResult } from "./check";
+
+const KIT = resolve(import.meta.dirname, "../../..");
+const temps: string[] = [];
+
+afterEach(() => {
+  for (const dir of temps.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
+/** An app with the Kit, ESLint and a TypeScript parser installed. */
+function app(files: Record<string, string>, packages = ["eslint", "@typescript-eslint/parser", "tailwindcss"]): string {
+  const dir = mkdtempSync(join(tmpdir(), "revido-check-"));
+  temps.push(dir);
+  const link = (name: string, target: string) => {
+    mkdirSync(dirname(join(dir, "node_modules", name)), { recursive: true });
+    symlinkSync(target, join(dir, "node_modules", name));
+  };
+  link("@revido/kit", KIT);
+  for (const name of packages) link(name, join(KIT, "node_modules", name));
+  const all = { "package.json": '{ "name": "app", "dependencies": { "vite": "6.0.0" } }\n', "src/index.css": '@import "tailwindcss";\n@import "@revido/kit/css";\n', ...files };
+  for (const [file, content] of Object.entries(all)) {
+    mkdirSync(dirname(join(dir, file)), { recursive: true });
+    writeFileSync(join(dir, file), content);
+  }
+  return dir;
+}
+
+async function check(dir: string, ...args: string[]): Promise<{ code: number; out: string; err: string }> {
+  const out: string[] = [];
+  const err: string[] = [];
+  const code = await runCli(["check", "--cwd", dir, ...args], { out: (text) => out.push(text), err: (text) => err.push(text) });
+  return { code, out: out.join("\n"), err: err.join("\n") };
+}
+
+const data = async (dir: string, ...args: string[]): Promise<CheckResult> => JSON.parse((await check(dir, "--json", ...args)).out) as CheckResult;
+
+const MAIN = 'import { KitProvider } from "@revido/kit";\nexport const Main = () => <KitProvider><div /></KitProvider>;\n';
+const GOOD = 'import { Button } from "@revido/kit";\nexport const Good = () => <div className="flex gap-2"><Button>Save</Button></div>;\n';
+const BAD = 'export const Bad = () => (\n  <div className="mt-4 bg-red-500">\n    <button className="w-[13px]">Save</button>\n  </div>\n);\n';
+
+describe("check", { timeout: 60_000 }, () => {
+  it("passes an app that uses the Kit, and says what is missing in the setup", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "src/good.tsx": GOOD });
+    const { code, out } = await check(dir);
+    expect(out).toContain("Score 100 of 100");
+    expect(out).toContain("Your ESLint config does not load the Kit's rules");
+    expect(out).not.toContain("No KitProvider");
+    expect(code).toBe(0);
+  });
+
+  it("lists each finding with its place and what to do", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "src/bad.tsx": BAD });
+    const { code, out } = await check(dir);
+    expect(code).toBe(1);
+    expect(out).toContain("src/bad.tsx:3:5  native-element");
+    expect(out).toMatch(/src\/bad\.tsx:2:\d+ {2}margin/);
+    expect(out).toMatch(/src\/bad\.tsx:2:\d+ {2}palette-color/);
+    expect(out).toMatch(/src\/bad\.tsx:3:\d+ {2}arbitrary-size/);
+    // Two of the four elements in the app have a finding.
+    expect(out).toContain("Score 50 of 100: 4 elements in 2 files, 4 findings.");
+  });
+
+  it("lets the baseline only get smaller", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "src/bad.tsx": BAD });
+    expect((await check(dir, "--save")).code).toBe(0);
+    const saved = readFileSync(join(dir, BASELINE_FILE), "utf8");
+    expect((await check(dir)).code).toBe(0);
+
+    writeFileSync(join(dir, "src/bad.tsx"), BAD.replace("</button>", '</button><b className="mb-2" />'));
+    const worse = await check(dir);
+    expect(worse.code).toBe(1);
+    expect(worse.out).toContain("src/bad.tsx  margin  2 found, 1 allowed");
+    const refused = await check(dir, "--save");
+    expect(refused.code).toBe(1);
+    expect(refused.err).toContain("can only get smaller");
+    expect(readFileSync(join(dir, BASELINE_FILE), "utf8")).toBe(saved);
+
+    writeFileSync(join(dir, "src/bad.tsx"), BAD.replace("mt-4 ", ""));
+    expect((await check(dir)).out).toContain("1 fewer than the baseline");
+    expect((await check(dir, "--save")).code).toBe(0);
+    writeFileSync(join(dir, "src/bad.tsx"), BAD);
+    expect((await check(dir)).code).toBe(1);
+  });
+
+  it("does not mind a moved file", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "src/bad.tsx": BAD });
+    await check(dir, "--save");
+    renameSync(join(dir, "src/bad.tsx"), join(dir, "src/moved.tsx"));
+    expect((await check(dir)).code).toBe(0);
+  });
+
+  it("starts a rule that is new in this Kit with what is there today", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "src/bad.tsx": BAD });
+    await check(dir, "--save");
+    const path = join(dir, BASELINE_FILE);
+    const saved = JSON.parse(readFileSync(path, "utf8"));
+    delete saved.files["src/bad.tsx"].margin;
+    writeFileSync(path, JSON.stringify({ ...saved, rules: saved.rules.filter((rule: string) => rule !== "margin") }));
+    expect((await check(dir)).code).toBe(1);
+    expect((await check(dir, "--save")).code).toBe(0);
+    expect(JSON.parse(readFileSync(path, "utf8")).files["src/bad.tsx"].margin).toBe(1);
+  });
+
+  it("checks only the files it is given, and refuses to save those", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "src/good.tsx": GOOD, "src/bad.tsx": BAD });
+    expect((await check(dir, "src/good.tsx")).code).toBe(0);
+    expect((await data(dir, "src/bad.tsx")).files).toBe(1);
+    expect((await check(dir, "src/bad.tsx", "--save")).err).toContain("needs the whole app");
+    expect((await check(dir, "src/none.tsx")).err).toContain("does not exist");
+    expect(existsSync(join(dir, BASELINE_FILE))).toBe(false);
+  });
+
+  it("follows the app's own config: its files, and the rules it turned off", async () => {
+    const config = `import parser from "@typescript-eslint/parser";
+import { kitEslint } from "@revido/kit/eslint";
+export default [
+  { files: ["**/*.tsx"], languageOptions: { parser } },
+  ...kitEslint({ files: ["src/**/*.tsx"], ignores: ["src/old/**"], tailwindEntry: "src/index.css", margins: "off" }),
+  { rules: { "no-console": "error", "no-restricted-syntax": ["error", { selector: "DebuggerStatement", message: "No debugger." }] } },
+];
+`;
+    const dir = app({ "eslint.config.mjs": config, "src/main.tsx": MAIN, "src/bad.tsx": `${BAD}console.log(1);\n`, "src/old/bad.tsx": BAD });
+    const result = await data(dir);
+    expect(new Set(result.findings.map(({ file }) => file))).toEqual(new Set(["src/bad.tsx"]));
+    expect(result.findings.map(({ rule }) => rule).sort()).toEqual(["arbitrary-size", "palette-color"]);
+    expect(result.setup.join("\n")).toContain("native-element, own-spinner, inline-color, margin");
+  });
+
+  it("counts findings that a comment allows, and fails on a file it cannot read", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "src/a.tsx": '// eslint-disable-next-line no-restricted-syntax -- the bare element is the point here\nexport const A = () => <button />;\n' });
+    expect((await data(dir)).excused).toBe(1);
+    writeFileSync(join(dir, "src/broken.tsx"), "export const = <;\n");
+    const broken = await check(dir);
+    expect(broken.code).toBe(1);
+    expect(broken.err).toContain("src/broken.tsx:1");
+  });
+
+  it("says what to install", async () => {
+    const withoutEslint = app({ "src/main.tsx": MAIN, "pnpm-lock.yaml": "" }, []);
+    expect((await check(withoutEslint)).err).toContain("pnpm add -D eslint eslint-plugin-better-tailwindcss typescript-eslint");
+    const withoutParser = app({ "src/main.tsx": MAIN }, ["eslint", "tailwindcss"]);
+    expect((await check(withoutParser)).err).toContain("npm install -D typescript-eslint");
+  });
+
+  it("refuses a damaged baseline instead of starting over", async () => {
+    const dir = app({ "src/main.tsx": MAIN, [BASELINE_FILE]: "{" });
+    expect((await check(dir, "--save")).err).toContain("Restore it from git");
+    expect(readFileSync(join(dir, BASELINE_FILE), "utf8")).toBe("{");
+  });
+});

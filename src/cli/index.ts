@@ -4,6 +4,7 @@
  * Zero-dependency Kit CLI.
  *
  *   revido init [--yes] [--dry-run] [--cwd <dir>]
+ *   revido check [files] [--save] [--all] [--json] [--cwd <dir>]
  *   revido upgrade [--force] [--dry-run]
  *   revido add-recipe <slug> [--force] [--registry <r.json>]
  *   revido find <words>
@@ -18,6 +19,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { addRecipe } from "./commands/add-recipe";
+import { checkProject } from "./commands/check";
 import { printDocs, printMatches } from "./commands/docs";
 import { initProject } from "./commands/init";
 import { upgradeProject } from "./commands/upgrade";
@@ -25,7 +27,7 @@ import { createIO, type CliIO } from "./io";
 
 export type { CliIO } from "./io";
 
-export const CLI_COMMANDS = ["init", "upgrade", "add-recipe", "find", "docs", "help"] as const;
+export const CLI_COMMANDS = ["init", "check", "upgrade", "add-recipe", "find", "docs", "help"] as const;
 export type CliCommand = (typeof CLI_COMMANDS)[number];
 
 export interface CliOptions {
@@ -34,6 +36,12 @@ export interface CliOptions {
   force: boolean;
   cwd: string;
   registry?: string;
+  /** `check`: write the baseline. */
+  save: boolean;
+  /** `check`: list every finding. */
+  all: boolean;
+  /** `check`: print the result as data. */
+  json: boolean;
   help: boolean;
 }
 
@@ -41,6 +49,8 @@ export interface ParsedCli {
   command: CliCommand;
   /** The command's positional argument (recipe slug, component name or search words). */
   argument?: string;
+  /** Everything after the command, one by one (the files of `check`). */
+  arguments: string[];
   options: CliOptions;
 }
 
@@ -54,6 +64,9 @@ export function parseCliArgs(argv: string[], cwd = process.cwd()): ParsedCli {
       force: { type: "boolean", default: false },
       cwd: { type: "string" },
       registry: { type: "string" },
+      save: { type: "boolean", default: false },
+      all: { type: "boolean", default: false },
+      json: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
     },
   });
@@ -67,12 +80,16 @@ export function parseCliArgs(argv: string[], cwd = process.cwd()): ParsedCli {
   return {
     command: command as CliCommand,
     argument: rest.length ? rest.join(" ") : undefined,
+    arguments: rest,
     options: {
       yes: values.yes ?? false,
       dryRun: values["dry-run"] ?? false,
       force: values.force ?? false,
       cwd: resolve(values.cwd ?? cwd),
       registry: values.registry,
+      save: values.save ?? false,
+      all: values.all ?? false,
+      json: values.json ?? false,
       help: values.help ?? false,
     },
   };
@@ -84,7 +101,8 @@ export function helpText(): string {
 Usage: revido <command> [options]
 
 Commands:
-  init                  Add the Tailwind and Kit stylesheet imports to an app
+  init                  Set up an app: stylesheet, lint rules, provider and check script
+  check [files]         Score how far the app uses the Kit and list where it does not
   upgrade               Rewrite legacy Kit import paths
   add-recipe <slug>     Copy a registry recipe into the project
   find <words>          Search the installed components
@@ -96,6 +114,9 @@ Options:
       --dry-run         Print changes without writing
       --force           Overwrite files / ignore a dirty git tree
       --cwd <dir>       Project directory (default: current)
+      --save            check: accept today's findings in kit-baseline.json, or lower them
+      --all             check: list every finding, also accepted ones
+      --json            check: print the result as JSON
       --registry <path> r.json to resolve add-recipe slugs from
   -h, --help            Show this message`;
 }
@@ -128,6 +149,11 @@ export async function runCli(argv: string[], overrides: Partial<CliIO> = {}): Pr
           io,
         );
         return 0;
+      case "check": {
+        const { cwd, save, all, json } = parsed.options;
+        const result = await checkProject({ cwd, paths: parsed.arguments, save, all, json }, io);
+        return result.passed ? 0 : 1;
+      }
       case "upgrade":
         upgradeProject(
           { cwd: parsed.options.cwd, force: parsed.options.force, dryRun: parsed.options.dryRun },

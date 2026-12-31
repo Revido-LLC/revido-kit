@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.39.1:manifest:1",
+  "catalogId": "urn:revido-kit:0.40.0:manifest:1",
   "components": {
     "Accordion": {
       "type": "object",
@@ -7476,13 +7476,14 @@
           "additionalProperties": {
             "type": "string",
             "enum": [
+              "title",
               "meta",
               "labelled",
               "end",
               "hidden"
             ]
           },
-          "description": "Where a value goes in a stacked row, per column id. By default text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column without a name (row actions) stands beside the title.\nUse `end` for the one value people look for, such as an amount."
+          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount."
         },
         "stickyFirstColumn": {
           "type": "boolean",

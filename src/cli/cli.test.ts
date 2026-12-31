@@ -104,6 +104,40 @@ describe("init", () => {
     expect(countKitCssImports(readFileSync(cssPath, "utf8"))).toBe(1);
   });
 
+  it("adds the lint rules, the provider and the check script, and keeps what is there", async () => {
+    const dir = nextProject();
+    writeFileSync(join(dir, "eslint.config.mjs"), 'import next from "eslint-config-next";\n\nexport default [\n  ...next,\n];\n');
+    writeFileSync(
+      join(dir, "app", "layout.tsx"),
+      'import "./globals.css";\n\nexport default function Layout({ children }: { children: React.ReactNode }) {\n  return <html lang="en"><body>{children}</body></html>;\n}\n',
+    );
+    const first = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], first.overrides)).toBe(0);
+    expect(readFileSync(join(dir, "eslint.config.mjs"), "utf8")).toBe(
+      'import next from "eslint-config-next";\nimport { kitEslint } from "@revido/kit/eslint";\n\nexport default [\n  ...next,\n  ...kitEslint({ tailwindEntry: "app/globals.css" }),\n];\n',
+    );
+    const layout = readFileSync(join(dir, "app", "layout.tsx"), "utf8");
+    expect(layout).toContain('import "./globals.css";\nimport { NextKitProvider } from "@revido/kit/next";\n');
+    expect(layout).toContain("<body><NextKitProvider>{children}</NextKitProvider></body>");
+    expect(JSON.parse(readFileSync(join(dir, "package.json"), "utf8"))).toMatchObject({ name: "fixture", scripts: { "kit:check": "revido check" } });
+    expect(first.out.join("\n")).toContain("pnpm add -D eslint eslint-plugin-better-tailwindcss");
+
+    const second = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], second.overrides)).toBe(0);
+    expect(second.out.join("\n")).toContain("Nothing to do.");
+  });
+
+  it("says what to do by hand when a file is too unusual to change", async () => {
+    const dir = nextProject();
+    const config = "module.exports = [];\n";
+    writeFileSync(join(dir, "eslint.config.cjs"), config);
+    const captured = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
+    expect(readFileSync(join(dir, "eslint.config.cjs"), "utf8")).toBe(config);
+    expect(captured.out.join("\n")).toContain("Add the Kit's rules to eslint.config.cjs:");
+    expect(captured.out.join("\n")).toContain("Put <NextKitProvider> around everything in the app");
+  });
+
   it("collapses pre-existing duplicate imports", () => {
     const css = '@import "@revido/kit/css";\n@import "tailwindcss";\n@import "@revido/kit/css";\n';
     const result = ensureKitCssImport(css);
@@ -231,7 +265,8 @@ describe("init", () => {
 
     it("does not add a second Kit import next to one that builds with it", async () => {
       const { dir, read } = setUp({ "app/main.css": `${both}@import "./globals.css";\n` });
-      expect((await init(dir)).out.join("\n")).toContain("Nothing to do.");
+      expect((await init(dir)).out.join("\n")).toContain("= @revido/kit/css already imported");
+      expect(read("app/main.css")).toBe(`${both}@import "./globals.css";\n`);
       expect(read("app/globals.css")).not.toContain("@revido/kit");
     });
 
@@ -526,6 +561,8 @@ describe("in an app that has only the Kit", () => {
       if (seen.has(file)) continue;
       seen.add(file);
       for (const specifier of loads(file)) {
+        // `check` loads the lint preset late, and says what to install when its plugin is missing.
+        if (specifier === "../../../eslint/index.js") continue;
         if (specifier.startsWith(".")) pending.push(`${join(file, "..", specifier)}.ts`);
         else if (!specifier.startsWith("node:")) packages.push(`${relative(import.meta.dirname, file)} loads ${specifier}`);
       }

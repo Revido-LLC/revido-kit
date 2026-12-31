@@ -1,5 +1,6 @@
 /**
- * `revido init`: points an app's global stylesheet at the Kit.
+ * `revido init`: points an app's global stylesheet at the Kit, and adds the
+ * Kit's lint rules, its provider and a script for `revido check` (./setup).
  *
  * Detects Next.js vs Vite and the package manager from lockfiles, prints the
  * file changes, then idempotently adds `@import "@revido/kit/css";` (never a
@@ -11,6 +12,7 @@
 import { type Dirent, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import type { CliIO } from "../io";
+import { lintStep, providerStep, scriptStep } from "./setup";
 
 export const KIT_CSS_IMPORT = '@import "@revido/kit/css";';
 
@@ -37,7 +39,7 @@ export interface InitResult {
   framework: Framework;
   packageManager: PackageManager;
   cssFile: string;
-  /** The stylesheet needed (or would need) an edit. */
+  /** At least one file needed (or would need) an edit. */
   changed: boolean;
   /** The user declined the prompt. */
   skipped: boolean;
@@ -198,10 +200,10 @@ function hasDependency(pkg: PackageJson | null, name: string): boolean {
   return Boolean(pkg?.dependencies?.[name] ?? pkg?.devDependencies?.[name]);
 }
 
-/** Tailwind is listed by the app, or by a package.json above it (a workspace root). */
-function hasTailwindInstalled(cwd: string): boolean {
+/** A package is listed by the app, or by a package.json above it (a workspace root). */
+function isInstalled(cwd: string, name: string): boolean {
   for (let dir = resolve(cwd); ; dir = dirname(dir)) {
-    if (hasDependency(readPackageJson(dir), "tailwindcss")) return true;
+    if (hasDependency(readPackageJson(dir), name)) return true;
     if (dir === dirname(dir)) return false;
   }
 }
@@ -231,8 +233,17 @@ const LOCKFILES: ReadonlyArray<readonly [string, PackageManager]> = [
 ];
 
 export function detectPackageManager(cwd: string): PackageManager {
-  return LOCKFILES.find(([file]) => existsSync(join(cwd, file)))?.[1] ?? "npm";
+  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
+    const found = LOCKFILES.find(([file]) => existsSync(join(dir, file)));
+    if (found) return found[1];
+    // The lockfile of a workspace sits at the repository's root.
+    if (existsSync(join(dir, ".git")) || dir === dirname(dir)) return "npm";
+  }
 }
+
+const INSTALL: Record<PackageManager, string> = { pnpm: "pnpm add -D", npm: "npm install -D", yarn: "yarn add -D", bun: "bun add -d" };
+
+export const installCommand = (cwd: string, packages: string[]): string => `${INSTALL[detectPackageManager(cwd)]} ${packages.join(" ")}`;
 
 const NEXT_CSS = [
   "app/globals.css",
@@ -260,6 +271,26 @@ export function findGlobalCssFile(cwd: string, framework: Framework): string {
   if (framework === "next") return existsSync(join(cwd, "src/app")) ? "src/app/globals.css" : "app/globals.css";
   if (framework === "vite") return "src/index.css";
   return existsSync(join(cwd, "src")) ? "src/index.css" : "globals.css";
+}
+
+/** The stylesheet that builds Tailwind for this app: the entry the class rules need. */
+export function findKitStylesheet(cwd: string): string | undefined {
+  const sheets = findTailwindStylesheets(cwd);
+  return sheets.find((file) => kitCssImports(readStylesheet(join(cwd, file))).length > 0) ?? sheets[0];
+}
+
+/** The Kit's styles are imported by a stylesheet that builds Tailwind, or by one it imports. */
+export function hasKitStyles(cwd: string): boolean {
+  return findTailwindStylesheets(cwd).some((file) => {
+    const path = join(cwd, file);
+    return [...importedStylesheets(readStylesheet(path), path).values()].some((css) => kitCssImports(css).length > 0);
+  });
+}
+
+/** The ESLint config, as it is or as it will be, reads TypeScript with this package. */
+function needsParser(cwd: string, edits: { file: string; content: string }[]): boolean {
+  const config = edits.find(({ file }) => file.startsWith("eslint.config"))?.content ?? readStylesheet(join(cwd, "eslint.config.mjs"));
+  return /from\s+["']typescript-eslint["']/.test(config);
 }
 
 /** A plain box for the change summary, wide enough for every line. */
@@ -299,7 +330,10 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   const hasKitNearby = elsewhere?.hasKit && kitCssImports(css).length === 0;
   const ensured = hasKitNearby ? { content: css, changed: false, removedDuplicates: 0 } : ensureKitCssImport(css);
   const tailwind = isLoaded || elsewhere ? { content: ensured.content, changed: false } : ensureTailwindImport(ensured.content);
-  const changed = ensured.changed || tailwind.changed;
+  const isCssChanged = ensured.changed || tailwind.changed;
+  const steps = [lintStep(options.cwd, cssFile), providerStep(options.cwd, framework), scriptStep(options.cwd)].filter((step) => step !== undefined);
+  const edits = steps.flatMap(({ edit }) => (edit ? [edit] : []));
+  const changed = isCssChanged || edits.length > 0;
 
   const summary = [
     `Framework       ${FRAMEWORK_LABEL[framework]}`,
@@ -310,6 +344,7 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   if (ensured.changed) summary.push(`+ ${KIT_CSS_IMPORT}`);
   if (ensured.removedDuplicates) summary.push(`- ${ensured.removedDuplicates} duplicate import(s)`);
   if (!ensured.changed) summary.push("= @revido/kit/css already imported");
+  summary.push(...steps.map((step) => step.summary));
   io.out(renderBox("Revido Kit init", summary));
   if (oldDirectives) {
     io.err(`${cssFile} uses @tailwind directives from Tailwind 3. Replace them with ${TAILWIND_CSS_IMPORT} above the Kit import; until then the app is nearly unstyled.`);
@@ -317,9 +352,13 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   if (cssFile !== globalFile && kitCssImports(globalCss).length) {
     io.err(`Remove ${KIT_CSS_IMPORT} from ${globalFile}. Tailwind is loaded by ${cssFile}, and only there does it build the Kit's styles.`);
   }
-  if (!hasTailwindInstalled(options.cwd)) {
+  if (!isInstalled(options.cwd, "tailwindcss")) {
     io.err(`Tailwind CSS is not in package.json. The Kit is nearly unstyled without it: install ${TAILWIND_PACKAGES[framework]} (version 4) and add the plugin to your build. See https://tailwindcss.com/docs/installation`);
   }
+
+  for (const { manual } of steps) if (manual) io.out(manual);
+  const missing = ["eslint", "eslint-plugin-better-tailwindcss", ...(needsParser(options.cwd, edits) ? ["typescript-eslint"] : [])].filter((name) => !isInstalled(options.cwd, name));
+  if (missing.length) io.out(`The lint rules and "revido check" need: ${installCommand(options.cwd, missing)}`);
 
   const result: InitResult = {
     framework,
@@ -343,9 +382,15 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
     return { ...result, skipped: true };
   }
 
-  mkdirSync(dirname(cssPath), { recursive: true });
-  writeFileSync(cssPath, tailwind.content);
-  io.out(`Updated ${cssFile}.`);
+  if (isCssChanged) {
+    mkdirSync(dirname(cssPath), { recursive: true });
+    writeFileSync(cssPath, tailwind.content);
+    io.out(`Updated ${cssFile}.`);
+  }
+  for (const { file, content, isNew } of edits) {
+    writeFileSync(join(options.cwd, file), content);
+    io.out(`${isNew ? "Created" : "Updated"} ${file}.`);
+  }
   if (framework === "unknown") {
     io.out("Could not detect Next.js or Vite; wrote a generic global stylesheet.");
   }

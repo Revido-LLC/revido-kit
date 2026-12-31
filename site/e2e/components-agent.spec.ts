@@ -1,4 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
+import { expectCopied } from './clipboard';
 
 const open=async(page:Page,slug='button')=>{
  await page.goto(`/components/${slug}`);
@@ -10,7 +11,6 @@ const open=async(page:Page,slug='button')=>{
   await expect(menu).toBeVisible({timeout:1500});
  }).toPass({timeout:20000});
 };
-const clipboard=(page:Page)=>page.evaluate(()=>navigator.clipboard.readText());
 
 test.describe('use a component with your AI agent',()=>{
  test.use({permissions:['clipboard-read','clipboard-write']});
@@ -22,25 +22,29 @@ test.describe('use a component with your AI agent',()=>{
  });
 
  test('copy prompt puts a self-contained prompt on the clipboard',async({page})=>{
-  await open(page,'field-description');
-  await page.getByRole('menuitem',{name:/Copy prompt for your AI agent/}).click();
-  await expect(page.getByText('Prompt copied')).toBeVisible();
-  const text=await clipboard(page);
-  expect(text).toContain('This catalog is a development preview. Use your installed Kit version');
-  expect(text).toContain('import { FieldDescription');
-  expect(text).toContain('```tsx');
-  expect(text).toContain('https://kit.revido.co/components/field-description.md');
-  expect(text).toContain('https://kit.revido.co/llms.txt');
+  await expectCopied(page,async()=>{
+   await open(page,'field-description');
+   await page.getByRole('menuitem',{name:/Copy prompt for your AI agent/}).click();
+   await expect(page.getByText('Prompt copied')).toBeVisible();
+  },text=>{
+   expect(text).toContain('This catalog is a development preview. Use your installed Kit version');
+   expect(text).toContain('import { FieldDescription');
+   expect(text).toContain('```tsx');
+   expect(text).toContain('https://kit.revido.co/components/field-description.md');
+   expect(text).toContain('https://kit.revido.co/llms.txt');
+  });
  });
 
  test('copy page as Markdown copies the component page',async({page})=>{
-  await open(page);
-  await page.getByRole('menuitem',{name:/Copy page as Markdown/}).click();
-  await expect(page.getByText('Markdown copied')).toBeVisible();
-  const text=await clipboard(page);
-  expect(text.startsWith('# Button')).toBe(true);
-  expect(text).toContain('## Props');
-  expect(text).not.toContain('/design/');
+  await expectCopied(page,async()=>{
+   await open(page);
+   await page.getByRole('menuitem',{name:/Copy page as Markdown/}).click();
+   await expect(page.getByText('Markdown copied')).toBeVisible();
+  },text=>{
+   expect(text.startsWith('# Button')).toBe(true);
+   expect(text).toContain('## Props');
+   expect(text).not.toContain('/design/');
+  });
  });
 
  test('copying the Markdown starts the clipboard write before the download finishes',async({page})=>{
@@ -58,13 +62,14 @@ test.describe('use a component with your AI agent',()=>{
    clip.write=(data:ClipboardItems)=>{log.push('write');return write(data)};
    clip.writeText=(text:string)=>{log.push('writeText');return writeText(text)};
   });
-  await open(page);
-  await page.getByRole('menuitem',{name:/Copy page as Markdown/}).click();
-  await expect(page.getByText('Markdown copied')).toBeVisible();
-  const log=await page.evaluate(()=>(window as unknown as {__clip:string[]}).__clip);
-  expect(log).toContain('write');
-  expect(log.indexOf('write')).toBeLessThan(log.indexOf('fetch-done'));
-  expect((await clipboard(page)).startsWith('# Button')).toBe(true);
+  await expectCopied(page,async()=>{
+   await open(page);
+   await page.getByRole('menuitem',{name:/Copy page as Markdown/}).click();
+   await expect(page.getByText('Markdown copied')).toBeVisible();
+   const log=await page.evaluate(()=>(window as unknown as {__clip:string[]}).__clip);
+   expect(log).toContain('write');
+   expect(log.indexOf('write')).toBeLessThan(log.indexOf('fetch-done'));
+  },text=>expect(text.startsWith('# Button')).toBe(true));
  });
 
  test('open-in links carry a short prompt that cites the Markdown page',async({page})=>{

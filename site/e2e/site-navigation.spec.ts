@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import { expectCopied } from './clipboard';
 
 test('navigation and theme persist across the public site',async({page})=>{
   await page.goto('/');
@@ -79,8 +80,7 @@ test('quickstart shows and copies npm and pnpm commands for the same release',as
   const pnpmCommand=npmCommand.replace('npm install','pnpm add');
   await expect(commands.getByText(pnpmCommand,{exact:true})).toBeVisible();
   for (const [manager,command] of [['npm',npmCommand],['pnpm',pnpmCommand]]) {
-    await commands.getByRole('button',{name:`Copy ${manager} install command`}).click();
-    await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe(command);
+    await expectCopied(page,()=>commands.getByRole('button',{name:`Copy ${manager} install command`}).click(),text=>expect(text).toBe(command));
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

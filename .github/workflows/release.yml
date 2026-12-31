@@ -173,10 +173,12 @@ jobs:
           test "$(npm --version)" = 12.2.2
       - name: Add and remove a tag
         run: |
+          # A run that stopped halfway can have left the tag behind; adding it again would then prove nothing.
+          npm dist-tag rm @revido/kit access-check 2>/dev/null || true
           LATEST=$(npm view @revido/kit dist-tags.latest)
           npm dist-tag add "@revido/kit@$LATEST" access-check | tee added
           grep -qF '+access-check' added
-          npm dist-tag rm @revido/kit access-check
+          npm dist-tag rm @revido/kit access-check || { sleep 5; npm dist-tag rm @revido/kit access-check; }
       - name: Try to publish latest again
         if: success() || failure()
         run: |

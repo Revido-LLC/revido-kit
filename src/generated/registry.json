@@ -11429,7 +11429,7 @@
         },
         {
           "name": "As a list on a phone",
-          "description": "Narrower than 32rem, a table of three or more columns becomes a list: the first column is the title and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
+          "description": "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
           "code": "<DataTable aria-label=\"Invoices\" data={invoices} columns={columns} columnAlign={{ amount: \"end\" }}\n  narrowColumns={{ amount: \"end\", status: \"end\", due: \"labelled\" }} />"
         },
         {
@@ -11624,7 +11624,7 @@
           "name": "narrowColumns",
           "type": "Readonly<Partial<Record<string, DataTableNarrowPlace>>>",
           "required": false,
-          "description": "Where a value goes in a stacked row, per column id. By default text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column without a name (row actions) stands beside the title.\nUse `end` for the one value people look for, such as an amount.",
+          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount.",
           "source": "kit"
         },
         {

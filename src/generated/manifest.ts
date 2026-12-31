@@ -7996,8 +7996,8 @@ export const manifest: KitManifest = {
           "narrowColumns": {
             "type": "object",
             "properties": {},
-            "additionalProperties": {"type":"string","enum":["meta","labelled","end","hidden"]},
-            "description": "Where a value goes in a stacked row, per column id. By default text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column without a name (row actions) stands beside the title.\nUse `end` for the one value people look for, such as an amount."
+            "additionalProperties": {"type":"string","enum":["title","meta","labelled","end","hidden"]},
+            "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount."
           },
           "stickyFirstColumn": {"type":"boolean","description":"Pin the first data column and any selection column during horizontal scroll.","default":false},
           "stickyHeader": {

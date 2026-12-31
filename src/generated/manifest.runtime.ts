@@ -3062,7 +3062,7 @@ export const runtimeManifest: RuntimeManifest = {
           "density": {"type":"string","enum":["compact","comfortable"]},
           "striped": {"type":"boolean"},
           "narrowLayout": {"type":"string","enum":["stack","scroll"]},
-          "narrowColumns": {"type":"object","properties":{},"additionalProperties":{"type":"string","enum":["meta","labelled","end","hidden"]}},
+          "narrowColumns": {"type":"object","properties":{},"additionalProperties":{"type":"string","enum":["title","meta","labelled","end","hidden"]}},
           "stickyFirstColumn": {"type":"boolean"},
           "stickyHeader": {"type":"boolean"},
           "stickyBottomRowId": {"type":"string"},

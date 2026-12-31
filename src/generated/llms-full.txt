@@ -19597,7 +19597,7 @@ Usage fragment · Supply the application values shown below.
 | `manualPagination` | `boolean` | `false` | Data already contains the current page; do not slice it again. |
 | `manualSorting` | `boolean` | `false` | Preserve application/server row order while reporting header sort changes. |
 | `maxHeight` | `DataTableMaxHeight` |  | Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside. Turns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly. Accepts rem, vh, dvh, a CSS variable or calc(), for example "32rem" or "calc(100dvh - 12rem)". |
-| `narrowColumns` | `Readonly<Partial<Record<string, DataTableNarrowPlace>>>` |  | Where a value goes in a stacked row, per column id. By default text follows the title on its own, an "end" aligned number has the name of its column before it, and a last column without a name (row actions) stands beside the title. Use `end` for the one value people look for, such as an amount. |
+| `narrowColumns` | `Readonly<Partial<Record<string, DataTableNarrowPlace>>>` |  | Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned number has the name of its column before it, and a last column with row actions stands beside the title. Use `end` for the one value people look for, such as an amount. |
 | `narrowLayout` | `"stack" \| "scroll"` | `` "stack", or "scroll" with `stickyFirstColumn` `` | What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the rows into a list without a frame: the first column is the title, the other values follow in one line, and a menu above sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for tables that are read across columns. |
 | `onPaginationChange` | `((pagination: PaginationState) => void)` |  | Atomic page/size change; adapt pageIndex + 1 to a one-based URL page. |
 | `onRowAction` | `((row: TData) => void)` |  | Activate a record through React Aria pointer/keyboard row actions. |
@@ -19661,7 +19661,7 @@ const columns = helper.columns([
 
 ### As a list on a phone
 
-Narrower than 32rem, a table of three or more columns becomes a list: the first column is the title and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout="scroll"`.
+Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout="scroll"`.
 
 Usage fragment · Supply the application values shown below.
 
@@ -19977,13 +19977,14 @@ const columns = helper.columns([
       "additionalProperties": {
         "type": "string",
         "enum": [
+          "title",
           "meta",
           "labelled",
           "end",
           "hidden"
         ]
       },
-      "description": "Where a value goes in a stacked row, per column id. By default text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column without a name (row actions) stands beside the title.\nUse `end` for the one value people look for, such as an amount."
+      "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount."
     },
     "stickyFirstColumn": {
       "type": "boolean",

@@ -8,6 +8,10 @@
 
   `revido init` now sets up a whole app: besides the stylesheet it adds the lint rules to your ESLint config, the provider around your app and a `kit:check` script. It shows every change first, leaves what is there alone, and says what to do by hand when a file is too unusual to change. Run it again in an app that already uses the Kit to add what is missing.
 
+### Patch Changes
+
+- A `DataTable` as a list on a phone works with the cells apps really have. A block in a cell, such as a row of badges, stays on one line with its label and the dot after it. The name of a column also shows when its `header` is a component, as it does in the sort menu. Row actions stand beside the title when their column has a name, and an icon or expand button in a display column before the title stays before it instead of becoming the title; the row is then named after the title for screen readers too. `narrowColumns` takes `"title"` to choose another title. If you set `narrowLayout="scroll"` because of this, you can remove it.
+
 ## 0.39.1
 
 ### Patch Changes

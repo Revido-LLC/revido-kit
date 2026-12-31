@@ -14,21 +14,21 @@ export interface FormatDateOptions {
   format?: DateFormat;
   /** BCP 47 locale. @default "en" */
   locale?: string;
-  /** IANA zone. @default the zone of the browser or server. A day without a time never moves to another day. */
+  /** IANA zone. @default the zone of the browser or server. A day without a time never moves to another day. @throws RangeError for an unknown zone */
   timeZone?: string;
   /** The moment "ago" counts from. @default now */
   now?: Date | number;
 }
 
 const DAY = 86_400_000;
-const WEEK = 7 * DAY;
 const DAY_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 
 /** A day without a time: it is the same day in every time zone. @internal */
 export const isDayOnly = (value: DateValueInput): boolean => typeof value === "string" && DAY_ONLY.test(value);
 
 /** The moment, or undefined when it is not a date. @internal */
-export function toDate(value: DateValueInput): Date | undefined {
+export function toDate(value: DateValueInput | null | undefined): Date | undefined {
+  if (value == null) return undefined;
   const date = value instanceof Date ? value : new Date(value);
   // JavaScript turns "2026-02-31" into 3 March; that is no date here.
   if (Number.isNaN(date.getTime()) || (isDayOnly(value) && date.toISOString().slice(0, 10) !== value)) return undefined;
@@ -48,18 +48,29 @@ export function dayKey(date: Date, timeZone: string | undefined): string {
 /** Whole calendar days from one day key to another. Pure date arithmetic, so days of 23 or 25 hours do not skew it. @internal */
 export const daysBetween = (from: string, to: string): number => Math.round((Date.parse(to) - Date.parse(from)) / DAY);
 
-const UNITS = [["second", 1, 60], ["minute", 60, 3600], ["hour", 3600, 86_400], ["day", 86_400, 604_800], ["week", 604_800, 2_592_000], ["month", 2_592_000, 31_536_000], ["year", 31_536_000, Infinity]] as const;
+/**
+ * "3 hours ago", "in 2 days". From a day on it counts calendar days, so Monday evening is not "yesterday" on Wednesday.
+ * @internal
+ */
+export function relativeTime(date: Date, now: Date, locale: string, timeZone?: string): string {
+  return relativeWords((date.getTime() - now.getTime()) / 1000, daysBetween(dayKey(now, timeZone), dayKey(date, timeZone)), locale);
+}
 
-/** "3 hours ago", "in 2 days". @internal */
-export function relativeTime(date: Date, now: Date, locale: string): string {
-  const seconds = (date.getTime() - now.getTime()) / 1000;
-  const [unit, size] = UNITS.find(([, , end]) => Math.abs(seconds) < end)!;
-  return cachedRelativeTimeFormat(locale).format(Math.round(seconds / size), unit);
+/** Each unit ends where the next one starts, so nothing is "60 minutes ago" or "7 days ago". */
+function relativeWords(seconds: number, days: number, locale: string): string {
+  const write = (count: number, unit: Intl.RelativeTimeFormatUnit) => cachedRelativeTimeFormat(locale).format(Math.sign(seconds) * Math.round(count), unit);
+  const size = Math.abs(seconds), away = Math.abs(days);
+  if (Math.round(size) < 60) return write(size, "second");
+  if (Math.round(size / 60) < 60) return write(size / 60, "minute");
+  // The day the clocks go back has 25 hours.
+  if (size < 86_400 || away === 0) return write(Math.min(size / 3600, 23), "hour");
+  if (away < 7) return write(away, "day");
+  if (away < 30) return write(away / 7, "week");
+  const months = Math.max(1, Math.round(away / 30.44));
+  return months < 12 ? write(months, "month") : write(Math.max(1, away / 365.25), "year");
 }
 
 const isEnglish = (locale: string) => new Intl.Locale(locale).language === "en";
-const joinWithTime = (date: string, time: string) => `${date}, ${time}`;
-
 /** The short name of a month: the app's own, or the browser's without its dot. */
 function shortMonth(month: number, locale: string, names: Pick<DateText, "customMonth"> | undefined): string {
   // Every kind of English writes "Sep"; British data says "Sept".
@@ -80,8 +91,12 @@ export function shortDate(date: Date, { locale, timeZone, names, withYear = true
 /** @internal */
 export const timeOfDay = (date: Date, locale: string, timeZone?: string): string => cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date);
 
-/** @internal */
-export const shortDateTime = (date: Date, options: Parameters<typeof shortDate>[1]): string => joinWithTime(shortDate(date, options), timeOfDay(date, options.locale, options.timeZone));
+/** "30 Dec 2026, 14:05"; another language joins the two its own way. @internal */
+export function shortDateTime(date: Date, options: Parameters<typeof shortDate>[1]): string {
+  const { locale, timeZone, names, withYear = true } = options;
+  if (isEnglish(locale) || names?.customMonth(1, "short")) return `${shortDate(date, options)}, ${timeOfDay(date, locale, timeZone)}`;
+  return cachedDateTimeFormat(locale, { timeZone, day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}), hour: "numeric", minute: "2-digit" }).format(date);
+}
 
 /** When a message was sent: the time today, otherwise "2 Oct, 14:05", with the year when it is another one. @internal */
 export function sentTime(date: Date, now: Date, words: Parameters<typeof shortDate>[1]): string {
@@ -98,23 +113,23 @@ export function formatDate(value: DateValueInput, options: FormatDateOptions = {
 }
 
 /** `formatDate` with the app's own month names. @internal */
-export function dateWords(value: DateValueInput, { format = "auto", locale = "en", timeZone, now = Date.now() }: FormatDateOptions, names?: Pick<DateText, "customMonth">): string {
+export function dateWords(value: DateValueInput, { format = "auto", locale = "en", timeZone: zone, now = Date.now() }: FormatDateOptions, names?: Pick<DateText, "customMonth">): string {
   const date = toDate(value);
   if (!date) return "";
-  const current = new Date(now);
+  // An empty zone, as from a field nobody filled in, is no zone. An unknown one throws: a wrong time would go unseen.
+  const reader = zone || undefined;
   const isDay = isDayOnly(value);
-  const zone = isDay ? "UTC" : timeZone;
-  const words = { locale, timeZone: zone, names };
+  const timeZone = isDay ? "UTC" : reader;
+  const words = { locale, timeZone, names };
   if (format === "date" || (isDay && (format === "dateTime" || format === "time"))) return shortDate(date, words);
   if (format === "dateTime") return shortDateTime(date, words);
-  if (format === "time") return timeOfDay(date, locale, zone);
-  if (isDay) {
-    // A day has no hour: it is "today" until midnight, and "yesterday" the whole next day.
-    const days = daysBetween(dayKey(current, timeZone), value as string);
-    if (format === "auto" && (days > 1 || days <= -7)) return shortDate(date, words);
-    return Math.abs(days) < 7 ? cachedRelativeTimeFormat(locale).format(days, "day") : relativeTime(date, new Date(date.getTime() - days * DAY), locale);
-  }
-  const age = current.getTime() - date.getTime();
-  // A clock that runs a little ahead still says "now".
-  return format === "relative" || (age > -60_000 && age < WEEK) ? relativeTime(date, current, locale) : shortDate(date, words);
+  if (format === "time") return timeOfDay(date, locale, timeZone);
+  let current = new Date(now);
+  // The clock of a page ticks twice a minute and a server's may run ahead: what just happened is "now", not "in 20 seconds".
+  if (date > current && date.getTime() - current.getTime() < 60_000) current = date;
+  const days = daysBetween(dayKey(current, reader), isDay ? (value as string) : dayKey(date, reader));
+  if (format === "auto" && (isDay ? days > 1 || days <= -7 : date > current || days <= -7)) return shortDate(date, words);
+  // A day has no hour: it is "today" until midnight, and "yesterday" the whole next day.
+  if (isDay) return Math.abs(days) < 7 ? cachedRelativeTimeFormat(locale).format(days, "day") : relativeWords(days * 86_400, days, locale);
+  return relativeTime(date, current, locale, reader);
 }

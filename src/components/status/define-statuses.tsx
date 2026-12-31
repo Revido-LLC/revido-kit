@@ -68,7 +68,7 @@ export function defineStatuses<const Definitions extends Record<string, StatusDe
   const values = Object.keys(definitions) as Value[];
   const has = (value: unknown): value is Value => typeof value === "string" && Object.hasOwn(definitions, value);
   const get = (value: string): ResolvedStatus => {
-    if (!has(value)) return { value, label: readable(value), tone: "neutral", isKnown: false };
+    if (!has(value)) return { value, label: readable(String(value ?? "")) || "—", tone: "neutral", isKnown: false };
     const { label, tone, category, color, progress }: StatusDefinition = definitions[value]!;
     return { value, label: typeof label === "function" ? label() : label, tone: tone ?? (category ? CATEGORY_TONE[category] : "neutral"), category, color, progress, isKnown: true };
   };

@@ -8537,7 +8537,7 @@ export const manifest: KitManifest = {
             "description": "`auto`: \"3 hours ago\" within the last week, then \"30 Dec 2026\". `relative`: always counted from now. `date`,\n`dateTime` (\"30 Dec 2026, 14:05\") and `time` never change.",
             "default": "auto"
           },
-          "timeZone": {"type":"string","description":"IANA zone, for example the one of the project."},
+          "timeZone": {"type":"string","description":"IANA zone, for example the one of the project. Throws: RangeError for an unknown zone: a wrong time would go unseen."},
           "now": {
             "anyOf": [{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"number"}],
             "description": "The moment \"ago\" counts from, for tests and pictures. Without it the text follows the clock."

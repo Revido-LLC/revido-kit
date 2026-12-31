@@ -7995,7 +7995,7 @@
         },
         "timeZone": {
           "type": "string",
-          "description": "IANA zone, for example the one of the project."
+          "description": "IANA zone, for example the one of the project. Throws: RangeError for an unknown zone: a wrong time would go unseen."
         },
         "now": {
           "anyOf": [

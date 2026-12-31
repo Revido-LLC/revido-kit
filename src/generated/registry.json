@@ -12407,6 +12407,7 @@
           "required": false,
           "default": "the zone of the browser",
           "description": "IANA zone, for example the one of the project.",
+          "throws": "RangeError for an unknown zone: a wrong time would go unseen.",
           "source": "kit"
         },
         {

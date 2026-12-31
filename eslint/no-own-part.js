@@ -16,10 +16,18 @@ const ICON_SIZE = /^(?:size|w|h)-/;
 const DATE_METHODS = new Set(["toLocaleDateString", "toLocaleTimeString"]);
 const DATE_FORMATTERS = new Set(["DateTimeFormat", "RelativeTimeFormat"]);
 /** What the date libraries call writing a date; parsing and arithmetic are fine. */
-const DATE_FUNCTIONS = /^(?:format|lightFormat|formatDistance\w*|formatRelative|formatDate|intlFormat\w*)$/;
+const DATE_FUNCTIONS = /^(?:format|lightFormat|formatDistance\w*|formatRelative|formatDate|formatInTimeZone|intlFormat\w*)$/;
 const DATE_LIBRARIES = /^date-fns(?:-tz)?(?:\/|$)/;
+/** The libraries with a date object of their own, and how it writes itself. */
+const DATE_OBJECTS = /^(?:dayjs|moment|moment-timezone|luxon)$/;
+const DATE_OBJECT_METHODS = new Set(["format", "fromNow", "toFormat", "toRelative"]);
 const DIALOGS = new Set(["confirm", "alert", "prompt"]);
 const WINDOW = new Set(["window", "globalThis", "self"]);
+/** The sizes of Icon, in pixels. */
+const ICON_SIZES = [["xs", 12], ["sm", 14], ["md", 16], ["lg", 20], ["xl", 24]];
+/** What something is, not how far it is: Badge with a category tone is right there. */
+const KIND = /(?:kind|type|category|tag|label|group|index|role)s?$/i;
+const STATE = /(?:status|state|stage|phase|priority)$/i;
 const TONED = new Set(["Badge", "InlineStatus"]);
 
 const attribute = (opening, name) => opening.attributes.find((attr) => attr.type === "JSXAttribute" && attr.name.name === name);
@@ -42,15 +50,61 @@ function importSource(sourceCode, node, name) {
   return def?.type === "ImportBinding" ? { source: def.parent.source.value, imported: def.node.imported?.name ?? def.node.imported?.value ?? "default" } : undefined;
 }
 
-/** A tone looked up or chosen by the words of a status: `TONES[status]`, `status === "paid" ? … : …`. */
+/** The last name of `task.status`, `status` or `row.original.status!`. */
+function lastName(node) {
+  if (node?.type === "TSAsExpression" || node?.type === "TSNonNullExpression") return lastName(node.expression);
+  if (node?.type === "ChainExpression") return lastName(node.expression);
+  if (node?.type === "MemberExpression") return node.computed ? "" : node.property.name;
+  return node?.type === "Identifier" ? node.name : "";
+}
+
+/** A tone looked up or chosen by the words of a status: `TONES[status]`, `status === "paid" ? … : …`, `toneOf(status)`. */
 function choosesTone(node) {
   if (!node) return false;
   if (node.type === "TSAsExpression" || node.type === "TSNonNullExpression") return choosesTone(node.expression);
   if (node.type === "LogicalExpression") return choosesTone(node.left);
-  if (node.type === "MemberExpression") return node.computed && node.property.type !== "Literal";
+  if (node.type === "CallExpression") return node.arguments.some((argument) => STATE.test(lastName(argument)));
+  // A tone per place in a list, `TONES[i % 5]`, is no status.
+  if (node.type === "MemberExpression") return node.computed && node.property.type !== "Literal" && node.property.type !== "BinaryExpression" && !KIND.test(lastName(node.property));
   if (node.type !== "ConditionalExpression") return false;
   const { test } = node;
-  return test.type === "BinaryExpression" && /^[!=]==?$/.test(test.operator) && [test.left, test.right].some((side) => side.type === "Literal" && typeof side.value === "string");
+  if (test.type !== "BinaryExpression" || !/^[!=]==?$/.test(test.operator)) return false;
+  const isWord = (side) => side.type === "Literal" && typeof side.value === "string";
+  return (isWord(test.left) && !KIND.test(lastName(test.right))) || (isWord(test.right) && !KIND.test(lastName(test.left)));
+}
+
+/** "yyyy-MM-dd" is for a field, a key or an address, not for people. */
+const isMachinePattern = (node) => node?.type === "Literal" && typeof node.value === "string" && /^y/i.test(node.value) && !/MMM|E|do|a/.test(node.value.replaceAll(/'[^']*'|\[[^\]]*\]/g, ""));
+
+/** The names in `{ month: "long", year: "numeric" }`, or undefined when they are not all there to read. */
+function optionNames(node) {
+  if (node?.type !== "ObjectExpression" || !node.properties.every((property) => property.type === "Property" && !property.computed)) return undefined;
+  return node.properties.map(({ key }) => key.name ?? key.value);
+}
+
+/** A part of a date, as over a calendar ("December 2026", "Mon"), and the locales whose date is an ISO date: no `DateText`. */
+function isNoDateText([locale, options]) {
+  const names = optionNames(options);
+  const isIso = locale?.type === "Literal" && (locale.value === "en-CA" || locale.value === "sv-SE");
+  if (isIso && (!options || names?.every((name) => name === "timeZone"))) return true;
+  return Boolean(names?.some((name) => /^(?:month|weekday|year|era|timeZoneName)$/.test(name)) && !names.some((name) => /^(?:day|hour|minute|dateStyle|timeStyle)$/.test(name)));
+}
+
+/** The import a chain such as `dayjs(date).tz(zone).add(1, "day")` starts with. */
+function chainSource(sourceCode, node) {
+  let start = node;
+  while (start.type === "CallExpression" || start.type === "NewExpression" || start.type === "MemberExpression") start = start.type === "MemberExpression" ? start.object : start.callee;
+  return start.type === "Identifier" ? importSource(sourceCode, start, start.name) : undefined;
+}
+
+/** `size-4` and `size={16}` as the size of Icon that comes closest. */
+function iconSize(opening) {
+  const value = attribute(opening, "size")?.value;
+  const literal = value?.type === "JSXExpressionContainer" ? value.expression : value;
+  const step = classes(opening).map((each) => /^(?:size|w|h)-(\d+(?:\.\d+)?)$/.exec(bare(each))?.[1]).find(Boolean);
+  const pixels = literal?.type === "Literal" ? Number(literal.value) : Number(step) * 4;
+  if (!pixels) return "md";
+  return ICON_SIZES.reduce((best, size) => (Math.abs(size[1] - pixels) < Math.abs(best[1] - pixels) ? size : best))[0];
 }
 
 /** The expression of `{…}`, without spaces between elements. */
@@ -84,11 +138,11 @@ const noOwnPart = {
     }],
     messages: {
       heading: "Own heading: '{{name}}' sets the size of a heading. Use `SectionHeading` for a part of a page, `PageHeader` for its title, or `CardTitle` in a Card.",
-      date: "Own date: '{{name}}' writes a date in its own format. Use `<DateText value={…} />`, or `formatDate(…)` outside a component.",
-      status: "Own status color: `{{name}}` picks its tone from a status here. Put the words and colors in one `defineStatuses({ … })` and show `<Status of={…} value={…} />`.",
-      confirm: "Browser dialog: '{{name}}()' stops the page and follows no theme. Use `useConfirm()` to ask, and `toast` to tell.",
+      date: "Own date: '{{name}}' writes a date in its own format. Use `<DateText value={…} />`, or `formatDate(…)` for a string. For something they do not write, such as a file name or a value for another program, disable the rule there with the reason.",
+      status: "Own status color: `{{name}}` picks its tone from a status here. Put the words and colors in one `defineStatuses({ … })` and show `<Status of={…} value={…} />`. For a kind or a tag a tone of its own is fine: disable the rule there with the reason.",
+      confirm: "Browser dialog: '{{name}}()' stops the page and follows no theme. Use `useConfirm()` to ask, `toast` to tell, and a `Dialog` with a `TextField` for an answer in words.",
       person: "Own person: an `Avatar` with the same name beside it. Use `<PersonName name={…} src={…} />`.",
-      iconSize: "Own icon size: '{{name}}' gives a Lucide icon a size. Use `<Icon as={{{icon}}} size=\"sm\" />` (xs 12, sm 14, md 16, lg 20, xl 24px); in a Kit component leave the size out.",
+      iconSize: "Own icon size: '{{name}}' gives a Lucide icon a size. Use `<Icon as={{{icon}}} size=\"{{size}}\" />` (xs 12, sm 14, md 16, lg 20, xl 24px); in a Kit component leave the size out.",
     },
   },
   create(context) {
@@ -99,6 +153,13 @@ const noOwnPart = {
     /** Dates are reported at the end: only a file with a screen in it has to use the Kit for them. */
     const dates = [];
     const date = (node, name) => dates.push({ node, name });
+    /** `Intl.DateTimeFormat(…)`, with or without `new`; not the reader's zone, `Intl.DateTimeFormat().resolvedOptions()`. */
+    const intl = (node) => {
+      const { callee, parent } = node;
+      if (callee.type !== "MemberExpression" || callee.object.type !== "Identifier" || callee.object.name !== "Intl" || !DATE_FORMATTERS.has(callee.property.name)) return;
+      if (parent.type === "MemberExpression" && parent.property.name === "resolvedOptions") return;
+      if (!isNoDateText(node.arguments)) date(node, `Intl.${callee.property.name}`);
+    };
 
     return {
       JSXOpeningElement(node) {
@@ -114,7 +175,7 @@ const noOwnPart = {
         }
         if (isOn("icon-size") && name && importSource(sourceCode, node, name)?.source === "lucide-react") {
           const size = attribute(node, "size") ? "size" : classes(node).find((each) => ICON_SIZE.test(bare(each)));
-          if (size) context.report({ node, messageId: "iconSize", data: { name: size, icon: name } });
+          if (size) context.report({ node, messageId: "iconSize", data: { name: size, icon: name, size: iconSize(node) } });
         }
       },
       JSXElement(node) {
@@ -135,16 +196,22 @@ const noOwnPart = {
           if (isBrowser) context.report({ node, messageId: "confirm", data: { name } });
         }
         const isDate = isMember && callee.object.type === "NewExpression" && callee.object.callee.name === "Date";
-        if (isMember && (DATE_METHODS.has(name) || (isDate && name === "toLocaleString"))) date(node, name);
-        if (!isMember && name) {
-          const from = importSource(sourceCode, node, name);
-          if (from && DATE_LIBRARIES.test(String(from.source)) && DATE_FUNCTIONS.test(from.imported)) date(node, name);
+        if (isMember && (DATE_METHODS.has(name) || (isDate && name === "toLocaleString")) && !isNoDateText(node.arguments)) date(node, name);
+        if (isMember && DATE_OBJECT_METHODS.has(name) && DATE_OBJECTS.test(chainSource(sourceCode, callee.object)?.source ?? "")) {
+          // Without a pattern dayjs and moment write an ISO date.
+          const isIso = (name === "format" && !node.arguments.length) || isMachinePattern(node.arguments[0]);
+          if (!isIso) date(node, name);
         }
+        const isNamespace = isMember && callee.object.type === "Identifier";
+        const from = isNamespace ? importSource(sourceCode, node, callee.object.name) : !isMember && name ? importSource(sourceCode, node, name) : undefined;
+        if (from && DATE_LIBRARIES.test(String(from.source)) && !node.arguments.some(isMachinePattern)) {
+          // `import format from "date-fns/format"` and `import * as dates from "date-fns"`.
+          const written = isNamespace ? name : from.imported === "default" ? String(from.source).split("/").at(-1) : from.imported;
+          if (DATE_FUNCTIONS.test(written)) date(node, name);
+        }
+        intl(node);
       },
-      NewExpression(node) {
-        const { callee } = node;
-        if (callee.type === "MemberExpression" && callee.object.type === "Identifier" && callee.object.name === "Intl" && DATE_FORMATTERS.has(callee.property.name)) date(node, `Intl.${callee.property.name}`);
-      },
+      NewExpression: intl,
       "Program:exit"() {
         if (!hasScreen || !isOn("date")) return;
         for (const { node, name } of dates) context.report({ node, messageId: "date", data: { name } });

@@ -27,7 +27,7 @@ export function EventLine({ item, children, time = {} }: { item: StreamItem; chi
   const date = new Date(item.createdAt);
   const valid = !Number.isNaN(date.getTime());
   const absolute = valid ? shortDateTime(date, { locale, timeZone, names }) : timeUnavailableLabel;
-  const relative = !valid || timeFormat === "dateTime" ? absolute : timeFormat === "time" ? timeOfDay(date, locale, timeZone) : relativeTime(date, new Date(), locale);
+  const relative = !valid || timeFormat === "dateTime" ? absolute : timeFormat === "time" ? timeOfDay(date, locale, timeZone) : relativeTime(date, new Date(), locale, timeZone);
   return <div data-slot="timeline-item" data-tone={event?.tone ?? "default"} className="flex min-w-0 items-start gap-2 py-1 text-xs text-foreground-secondary">
     <span data-slot="timeline-marker" className="inline-flex size-(--size-step-5) shrink-0 items-center justify-center text-foreground-tertiary">
       {event?.leading?.kind === "avatar" ? <Avatar name={event.leading.name} src={event.leading.src} size="xs" className="size-(--size-step-5)" /> : <Icon as={event?.leading?.kind === "bot" ? Bot : event?.leading?.kind === "icon" ? event.leading.icon : Circle} size="sm" />}

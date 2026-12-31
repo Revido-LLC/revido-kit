@@ -102,9 +102,14 @@ describe("check", { timeout: 60_000 }, () => {
     const saved = JSON.parse(readFileSync(path, "utf8"));
     delete saved.files["src/bad.tsx"].margin;
     writeFileSync(path, JSON.stringify({ ...saved, rules: saved.rules.filter((rule: string) => rule !== "margin") }));
-    expect((await check(dir)).code).toBe(1);
+    // An update of the Kit does not turn an app's check red.
+    const updated = await check(dir);
+    expect(updated.code).toBe(0);
+    expect(updated.out).toContain("New rules since the baseline was saved: margin, with 1 finding.");
     expect((await check(dir, "--save")).code).toBe(0);
     expect(JSON.parse(readFileSync(path, "utf8")).files["src/bad.tsx"].margin).toBe(1);
+    writeFileSync(join(dir, "src/worse.tsx"), BAD);
+    expect((await check(dir)).code).toBe(1);
   });
 
   it("checks only the files it is given, and refuses to save those", async () => {

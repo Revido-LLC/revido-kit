@@ -246,7 +246,8 @@ An app that already has findings starts with a baseline, and gets better from th
 
 1. `npx @revido/kit check --save` writes today's findings to `kit-baseline.json`. Commit it.
 2. From then on only findings above the baseline fail the check, per file and per rule.
-3. After fixing or deleting some, run `--save` again. The baseline can only get smaller, except for a rule that came with a newer Kit.
+3. After fixing or deleting some, run `--save` again. The baseline can only get smaller, except for a rule that came with a newer Kit:
+   its findings are listed but do not fail the check until the next `--save` takes them in.
 
 Run it in CI next to your tests; it exits with 1 when something new came in:
 

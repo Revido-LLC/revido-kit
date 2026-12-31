@@ -1,12 +1,14 @@
 "use client";
 
-import type { ComponentProps, ReactNode } from "react";
+import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { useLocale } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { useDateText } from "../../lib/date-names";
 import { dateWords, isDayOnly, toDate, type DateFormat, type DateValueInput } from "../../lib/format-date";
 import { useNow } from "../../lib/use-now";
 import { useKitMessages } from "../../providers/kit-messages";
+
+const never = () => () => undefined;
 
 export interface DateTextProps extends Omit<ComponentProps<"time">, "children" | "dateTime"> {
   /** A `Date`, ISO text or milliseconds; "2026-12-30" is a day without a time and is the same day everywhere. */
@@ -17,7 +19,7 @@ export interface DateTextProps extends Omit<ComponentProps<"time">, "children" |
    * @default "auto"
    */
   format?: DateFormat;
-  /** IANA zone, for example the one of the project. @default the zone of the browser */
+  /** IANA zone, for example the one of the project. @default the zone of the browser @throws RangeError for an unknown zone: a wrong time would go unseen. */
   timeZone?: string;
   /** The moment "ago" counts from, for tests and pictures. Without it the text follows the clock. */
   now?: Date | number;
@@ -29,7 +31,7 @@ export interface DateTextProps extends Omit<ComponentProps<"time">, "children" |
  * A date or time as text, the same in every table, list and record. The full date is in its tooltip and a "3 minutes
  * ago" keeps counting. To choose a date use DatePicker; for text outside a component use `formatDate`.
  */
-export function DateText({ value, format = "auto", timeZone, now, fallback = "â€”", className, ...props }: DateTextProps) {
+export function DateText({ value, format = "auto", timeZone: zone, now, fallback = "â€”", className, ...props }: DateTextProps) {
   const t = useKitMessages();
   const { locale } = useLocale();
   const names = useDateText();
@@ -37,6 +39,9 @@ export function DateText({ value, format = "auto", timeZone, now, fallback = "â€
   const counts = format === "auto" || format === "relative";
   const clock = useNow(counts && date !== undefined && now === undefined);
   const current = now ?? clock;
+  // The server may live in another zone, so both write UTC first and the reader's own zone comes right after.
+  const isHydrated = useSyncExternalStore(never, () => true, () => false);
+  const timeZone = zone || (isHydrated ? undefined : "UTC");
   if (value == null || value === "" || !date) {
     const isMissing = value == null || value === "";
     return (
@@ -57,7 +62,7 @@ export function DateText({ value, format = "auto", timeZone, now, fallback = "â€
       data-slot="date-text"
       dateTime={isDayOnly(value) ? (value as string) : date.toISOString()}
       className={cn("whitespace-nowrap tabular-nums", className)}
-      // The server may live in another time zone; the browser's own text wins.
+      // Node and the browser may know a language a little differently: another space, another dot.
       suppressHydrationWarning
     >
       {text}

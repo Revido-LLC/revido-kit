@@ -23,6 +23,7 @@ describe("defineStatuses", () => {
 
   it("reads an unknown value as its own words", () => {
     expect(["partly_refunded", "inReview", "ON-HOLD", "constructor"].map((value) => invoice.label(value))).toEqual(["Partly refunded", "In review", "On hold", "Constructor"]);
+    expect([null, undefined, 3].map((value) => invoice.label(value as never))).toEqual(["—", "—", "3"]);
     expect(invoice.get("partly_refunded")).toMatchObject({ tone: "neutral", isKnown: false });
   });
 

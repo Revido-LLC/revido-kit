@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { StrictMode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
+import { KitThemeScope } from "../../providers/kit-theme-scope";
+import { createKitThemeSnapshot } from "../../tokens";
 import { Button } from "../button/button";
 import { useConfirm, type Confirm, type ConfirmOptions } from "./use-confirm";
 
@@ -64,6 +67,23 @@ describe("useConfirm", () => {
     await waitFor(() => expect(screen.queryByText("Second?")).toBeNull());
     press("Cancel");
     await expect(first).resolves.toBe(false);
+  });
+
+  it("opens in the theme of the place that asks", async () => {
+    render(<KitProvider motion={false}><KitThemeScope theme={createKitThemeSnapshot(undefined, "dark")}><App /></KitThemeScope></KitProvider>);
+    void ask();
+    expect((await screen.findByRole("alertdialog")).closest("[data-slot=kit-theme-portals]")).not.toBeNull();
+  });
+
+  it("answers false when the app goes away, also in StrictMode", async () => {
+    const { unmount } = render(<StrictMode><KitProvider motion={false}><App /></KitProvider></StrictMode>);
+    const answered = vi.fn();
+    const answer = ask().then(answered);
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(answered).not.toHaveBeenCalled();
+    unmount();
+    await answer;
+    expect(answered).toHaveBeenCalledWith(false);
   });
 
   it("says that it needs KitProvider", () => {

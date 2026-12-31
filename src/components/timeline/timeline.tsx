@@ -78,7 +78,7 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   const date = new Date(event.createdAt);
   const validDate = !Number.isNaN(date.getTime());
   const absolute = validDate ? shortDateTime(date, { locale, timeZone, names }) : timeUnavailableLabel;
-  const shownTime = validDate ? (timeFormat === "dateTime" ? absolute : timeFormat === "time" ? timeOfDay(date, locale, timeZone) : relativeTime(date, now, locale)) : absolute;
+  const shownTime = validDate ? (timeFormat === "dateTime" ? absolute : timeFormat === "time" ? timeOfDay(date, locale, timeZone) : relativeTime(date, now, locale, timeZone)) : absolute;
   return <Element data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-s ps-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
     <span data-slot="timeline-marker" className={cn("inline-flex h-[1lh] w-(--size-step-4) shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
       {leading?.kind === "avatar" ? <Avatar name={leading.name} src={leading.src} size="xs" className="size-(--size-step-4)" /> : leading?.kind === "status" ? <StatusIcon category={leading.category} className="size-(--size-step-4) text-current" /> : <Icon as={leading?.kind === "bot" ? Bot : leading?.kind === "icon" ? leading.icon : Circle} className="text-current" />}

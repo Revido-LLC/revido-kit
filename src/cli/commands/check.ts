@@ -37,6 +37,8 @@ export interface CheckResult {
   families: { id: CheckFamilyId; label: string; found: number; baseline: number; new: number }[];
   /** What the baseline does not allow. */
   over: Excess[];
+  /** Findings of rules that came with a newer Kit than the baseline. They do not fail until the baseline is saved again. */
+  later: Excess[];
   findings: Finding[];
   unreadable: LintReport["unreadable"];
   /** Setup steps that are missing. They do not fail the check. */
@@ -64,8 +66,7 @@ function saveBaseline(options: CheckOptions, report: LintReport, baseline: Basel
   if (report.unreadable.length) return false;
   const known = new Set(baseline?.rules ?? []);
   // A rule that came with a newer Kit starts with what is there today. Every other count may only go down.
-  const refused = baseline ? over.filter(({ rule }) => known.has(rule)) : [];
-  if (refused.length) {
+  if (baseline && over.length) {
     io.err(`${BASELINE_FILE} was not saved: it can only get smaller. Fix the new findings first.`);
     return false;
   }
@@ -106,6 +107,7 @@ function printReport(result: CheckResult, options: CheckOptions, baseline: Basel
     io.out("\nMore than the baseline allows:");
     for (const { file, rule, found: now, allowed } of result.over.slice(0, LISTED)) io.out(`  ${file}  ${rule}  ${now} found, ${allowed} allowed`);
   }
+  if (result.later.length) io.out(`\nNew rules since the baseline was saved: ${[...new Set(result.later.map(({ rule }) => rule))].join(", ")}, with ${count(result.later.reduce((sum, { found: now, allowed }) => sum + now - allowed, 0), "finding")}. They do not fail the check yet. Fix them, or run "revido check --save" to accept them and stop new ones. Add --all to see them.`);
   if (result.setup.length) io.out(`\nSetup:\n${result.setup.map((hint) => `  ${hint}`).join("\n")}`);
 }
 
@@ -117,7 +119,10 @@ export async function checkProject(options: CheckOptions, io: CliIO): Promise<Ch
   if (!report.files && !report.unreadable.length && !options.paths.length) throw new Error("No files with components found. Check the folder, and the files your ESLint config covers.");
 
   const isGone = (file: string) => !existsSync(join(options.cwd, file));
-  const over = overBaseline(report.counts, baseline, isGone);
+  const excess = overBaseline(report.counts, baseline, isGone);
+  const known = new Set(baseline?.rules ?? CHECK_RULES.map(({ id }) => id));
+  const over = excess.filter(({ rule }) => known.has(rule));
+  const later = excess.filter(({ rule }) => !known.has(rule));
   const perRule = (entries: Excess[], id: CheckFamilyId) => entries.filter(({ rule }) => familyOf(rule) === id).reduce((sum, { found, allowed }) => sum + found - allowed, 0);
   const sumOf = (counts: Parameters<typeof total>[0], id: CheckFamilyId) => CHECK_RULES.filter(({ family }) => family === id).reduce((sum, rule) => sum + total(counts, rule.id), 0);
   const inScope = !baseline ? {} : options.paths.length ? Object.fromEntries(Object.entries(baseline.files).filter(([file]) => report.counts[file])) : baseline.files;
@@ -132,6 +137,7 @@ export async function checkProject(options: CheckOptions, io: CliIO): Promise<Ch
     excused: report.excused,
     families: CHECK_FAMILIES.map(({ id, label }) => ({ id, label, found: sumOf(report.counts, id), baseline: sumOf(inScope, id), new: perRule(over, id) })),
     over,
+    later,
     findings: report.findings,
     unreadable: report.unreadable,
     setup: setupHints(options.cwd, report, options.paths.length === 0),

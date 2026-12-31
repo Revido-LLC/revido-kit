@@ -32,7 +32,7 @@ ago" keeps counting. To choose a date use DatePicker; for text outside a compone
 | `fallback` | `ReactNode` | `"—"` | Shown when there is no date. |
 | `format` | `DateFormat` | `"auto"` | `auto`: "3 hours ago" within the last week, then "30 Dec 2026". `relative`: always counted from now. `date`, `dateTime` ("30 Dec 2026, 14:05") and `time` never change. |
 | `now` | `Date \| number` |  | The moment "ago" counts from, for tests and pictures. Without it the text follows the clock. |
-| `timeZone` | `string` | `the zone of the browser` | IANA zone, for example the one of the project. |
+| `timeZone` | `string` | `the zone of the browser` | IANA zone, for example the one of the project. **Throws:** RangeError for an unknown zone: a wrong time would go unseen. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
@@ -114,7 +114,7 @@ Usage fragment · Supply the application values shown below.
     },
     "timeZone": {
       "type": "string",
-      "description": "IANA zone, for example the one of the project."
+      "description": "IANA zone, for example the one of the project. Throws: RangeError for an unknown zone: a wrong time would go unseen."
     },
     "now": {
       "anyOf": [

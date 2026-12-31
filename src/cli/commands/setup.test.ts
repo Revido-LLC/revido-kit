@@ -40,6 +40,13 @@ describe("addKitLint", () => {
   });
 });
 
+describe("addKitLint in long files", () => {
+  it.each([["comment", "/*", "*/"], ["template", "const old = `", "`;"]])("skips a long %s", (_name, open, end) => {
+    const long = `${open}\n${"old rules\n".repeat(5000)}export default [old];\n${end}\n`;
+    expect(addKitLint(`${long}export default [a];\n`, ENTRY)).toContain(`export default [a,\n  ${ENTRY},\n];`);
+  });
+});
+
 describe("addImport", () => {
   it("goes below the last import, also one over several lines", () => {
     expect(addImport('import {\n  a,\n} from "a";\nimport "./x.css";\n\nrun();\n', 'import b from "b";')).toBe('import {\n  a,\n} from "a";\nimport "./x.css";\nimport b from "b";\n\nrun();\n');
@@ -93,6 +100,23 @@ describe("providerStep", () => {
     expect(main("\n  <StrictMode>\n    <App />\n  </StrictMode>,\n")).toContain("    <KitProvider><App /></KitProvider>\n  </StrictMode>");
     expect(main("<><App /><Toaster /></>")).toBeUndefined();
     expect(main("<><Top></Top><App /></>")).toBeUndefined();
+    expect(main('<StrictMode><Query client={client} label="a > b"><App /></Query></StrictMode>')).toContain("<KitProvider><App /></KitProvider></Query></StrictMode>");
+    expect(main("<StrictMode><Query><App /></Query><Toaster /></StrictMode>")).toBeUndefined();
+    expect(main("<StrictMode><Toaster /><Query><App /></Query></StrictMode>")).toBeUndefined();
+    expect(main("isLoading ? <Loading /> : <App />")).toBeUndefined();
+    expect(main('<RouterProvider router={createBrowserRouter([{ path: "/", element: <App />, errorElement: <ErrorPage /> }])} />')).toBeUndefined();
+  });
+
+  it("does not edit a string that looks like the page", () => {
+    const code = 'const text = "<body>{children}</body>";\nexport default ({ children }) => <html><body><Shell>{children}</Shell></body></html>;\n';
+    expect(providerStep(folder({ "app/layout.tsx": code }), "next").edit).toBeUndefined();
+  });
+
+  it("reads a long file without tags in a moment", () => {
+    const start = performance.now();
+    providerStep(folder({ "src/main.tsx": `${"x".repeat(60_000)}> <App />)` }), "vite");
+    providerStep(folder({ "src/main.tsx": `${"x ".repeat(30_000)}> <App />)` }), "vite");
+    expect(performance.now() - start).toBeLessThan(2000);
   });
 });
 

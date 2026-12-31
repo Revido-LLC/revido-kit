@@ -1,6 +1,6 @@
-import { renderToString } from "react-dom/server";
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { createDataTableColumnHelper, DataTable } from "./data-table";

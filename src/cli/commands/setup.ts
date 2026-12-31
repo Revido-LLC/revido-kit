@@ -17,9 +17,9 @@ const LINT_CONFIGS = ["js", "mjs", "cjs", "ts", "mts", "cts"].map((extension) =>
 const LINT_IMPORT = 'import { kitEslint } from "@revido/kit/eslint";';
 const PARSER_IMPORT = 'import tseslint from "typescript-eslint";';
 
-/** A comment, a string or a template at the start of a text. */
-const TEXT = /^(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\[\s\S])*`)/;
-const REGEX = /^\/(?:[^\\/[\n]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\/[a-z]*/;
+/** A comment, a string or a template at the place the search starts. */
+const TEXT = /(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\[\s\S])*`)/y;
+const REGEX = /\/(?:[^\\/[\n]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\/[a-z]*/y;
 
 /**
  * The code with its comments as spaces, and with `strings` also what is in strings, templates and regular expressions,
@@ -29,9 +29,10 @@ export function onlyCode(code: string, strings = false): string {
   let result = "";
   let previous = "";
   for (let at = 0; at < code.length; ) {
-    const rest = code.slice(at, at + 20_000);
+    TEXT.lastIndex = at;
+    REGEX.lastIndex = at;
     // A slash after an operator or an opening bracket starts a regular expression; elsewhere it divides or closes a tag.
-    const text = (TEXT.exec(rest) ?? (previous === "" || "(,=:[!&|?;{".includes(previous) ? REGEX.exec(rest) : null))?.[0];
+    const text = (TEXT.exec(code) ?? (previous === "" || "(,=:[!&|?;{".includes(previous) ? REGEX.exec(code) : null))?.[0];
     if (!text) {
       const char = code[at]!;
       result += char;
@@ -171,10 +172,13 @@ function hasProvider(folder: string): boolean {
 /** The attributes of an element, up to its closing bracket. */
 const ATTRIBUTES = /(?:[^<>"'{}]|"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\})*/.source;
 
-/** Where the provider goes around the whole app: only where nothing stands beside it, or that would be left outside. */
+/** The opening tag of an element with children. Its attributes start with a space, so a long text without one is read once. */
+const OPENING = `<[\\w.]*(?:\\s${ATTRIBUTES})?(?<!/)>`;
+
+/** Where the provider goes around the whole app: only where nothing stands beside it, at any level, or that would be left outside. */
 const PROVIDERS = {
   next: { files: ["app/layout.tsx", "src/app/layout.tsx", "app/layout.jsx", "src/app/layout.jsx"], inside: new RegExp(`(?<=<body\\b${ATTRIBUTES}>\\s*)\\{\\s*children\\s*\\}(?=\\s*</body>)`, "g"), name: "NextKitProvider", from: "@revido/kit/next" },
-  vite: { files: ["src/main.tsx", "src/main.jsx", "src/index.tsx", "src/index.jsx"], inside: new RegExp(`(?<=(?:[(,?:]|<(?!/)[\\w.]*${ATTRIBUTES}(?<!/)>)\\s*)<App\\s*/>(?=\\s*(?:</|[),]))`, "g"), name: "KitProvider", from: "@revido/kit" },
+  vite: { files: ["src/main.tsx", "src/main.jsx", "src/index.tsx", "src/index.jsx"], inside: new RegExp(`(?<=[(,]\\s*(?:${OPENING}\\s*)*)<App\\s*/>(?=\\s*(?:</[\\w.]*>\\s*)*[),])`, "g"), name: "KitProvider", from: "@revido/kit" },
 } as const;
 
 export function providerStep(cwd: string, framework: Framework): SetupStep {
@@ -183,11 +187,12 @@ export function providerStep(cwd: string, framework: Framework): SetupStep {
   const statement = `import { ${name} } from "${from}";`;
   const file = files.find((candidate) => existsSync(join(cwd, candidate)));
   const code = file ? readFileSync(join(cwd, file), "utf8") : "";
-  const places = [...onlyCode(code).matchAll(inside)];
+  const places = [...onlyCode(code, true).matchAll(inside)];
   if (!file || places.length !== 1) {
     return { summary: "! KitProvider: by hand", manual: `Put <${name}> around everything in the app, also what stands beside the page, such as a header or a Toaster (${statement}).` };
   }
-  const { index, 0: text } = places[0]!;
+  const { index, 0: found } = places[0]!;
+  const text = code.slice(index, index + found.length);
   const content = addImport(`${code.slice(0, index)}<${name}>${text}</${name}>${code.slice(index + text.length)}`, statement);
   return {
     edit: { file, content, isNew: false },

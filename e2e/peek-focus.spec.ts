@@ -200,6 +200,19 @@ for (const viewport of VIEWPORTS) {
       await expect(page.getByTestId("status")).toHaveText("Layer used");
     });
 
+    for (const place of ["app", "body", "late"]) {
+      test(`the action of a toast works over the Peek, with the Toaster in place "${place}"`, async ({ page }) => {
+        await openPeek(page, viewport, `?toaster=${place}`);
+        await page.getByRole("button", { name: "Change status" }).click();
+        await page.getByRole("button", { name: "Undo" }).click();
+        await expect(page.getByTestId("status")).toHaveText("Undone");
+        await expect(page.locator('[data-slot="peek"]')).toBeVisible();
+        // The page itself stays out of reach where the Peek covers all of it.
+        if (viewport.width < 768 && place === "late") expect(await page.getByTestId("added").evaluate((node) => node.closest("[inert]") !== null)).toBe(true);
+        if (viewport.width < 768) expect(await page.getByTestId("opener").evaluate((node) => node.closest("[inert]") !== null)).toBe(true);
+      });
+    }
+
     test("a Menu opened from inside the Peek can pick an item", async ({ page }) => {
       await openPeek(page, viewport);
       await page.getByRole("button", { name: "Actions" }).click();

@@ -208,7 +208,7 @@ export function Peek({
     };
   }, [state.isOpen, portalHost]);
 
-  // Keep focus off controls the peek covers. Full width: the whole app is inert.
+  // Keep focus off controls the peek covers. Full width: the whole app is inert, except its toasts.
   useEffect(() => {
     const panel = portalHost as HTMLElement | null;
     if (!state.isOpen || !panel) return;
@@ -226,9 +226,12 @@ export function Peek({
     };
     apply();
     const observer = new MutationObserver(schedule);
-    if (!fullWidth) observer.observe(document.body, { childList: true, subtree: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("scroll", schedule, true);
+    observer.observe(document.body, { childList: true, subtree: true });
+    // What is covered depends on positions only beside a partial-width Peek.
+    if (!fullWidth) {
+      window.addEventListener("resize", schedule);
+      window.addEventListener("scroll", schedule, true);
+    }
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();

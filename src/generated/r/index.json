@@ -535,7 +535,7 @@
       "name": "dialog-close",
       "type": "registry:ui",
       "title": "DialogClose",
-      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover."
+      "description": "A Kit `Button` (outline by default) that closes the surrounding Dialog,\nSheet or Popover."
     },
     {
       "name": "dialog-description",
@@ -547,7 +547,7 @@
       "name": "dialog-footer",
       "type": "registry:ui",
       "title": "DialogFooter",
-      "description": "Actions right-aligned; primary action last (rightmost)."
+      "description": "Actions at the end, primary action last."
     },
     {
       "name": "dialog-header",
@@ -559,7 +559,7 @@
       "name": "dialog-title",
       "type": "registry:ui",
       "title": "DialogTitle",
-      "description": "The dialog's accessible name (16px semibold)."
+      "description": "The dialog's accessible name (16px semibold), at the start of the header."
     },
     {
       "name": "dialog-trigger",
@@ -878,6 +878,12 @@
       "type": "registry:ui",
       "title": "ListRowGroup",
       "description": "Visual group heading above a block of `ListRow`s."
+    },
+    {
+      "name": "list-rows",
+      "type": "registry:ui",
+      "title": "ListRows",
+      "description": "The column around `ListRowButton`s and `RecordRow`s in a `Card`, a pane or a drawer."
     },
     {
       "name": "list-view",
@@ -1345,7 +1351,7 @@
       "name": "record-footer",
       "type": "registry:ui",
       "title": "RecordFooter",
-      "description": "Record create/edit footer: leading danger action, then cancel and primary."
+      "description": "Record create/edit footer: leading danger action, then cancel and primary at the end, side by side as in a\nDialogFooter."
     },
     {
       "name": "record-list",
@@ -1699,7 +1705,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid."
+      "description": "A plain semantic table with the same light header band and rows as DataTable and DataGrid."
     },
     {
       "name": "table-body",
@@ -1736,6 +1742,12 @@
       "type": "registry:ui",
       "title": "TableRow",
       "description": "TableRow is a part of Table."
+    },
+    {
+      "name": "table-title",
+      "type": "registry:ui",
+      "title": "TableTitle",
+      "description": "First cell of a row that carries two lines: the title, a Link or text, over a quieter detail."
     },
     {
       "name": "tab-list",

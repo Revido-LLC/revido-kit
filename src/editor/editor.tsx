@@ -29,6 +29,7 @@ import Typography from "@tiptap/extension-typography";
 import CharacterCount from "@tiptap/extension-character-count";
 import { useContextMenu } from "../components/menu/menu";
 import { cn } from "../lib/cn";
+import { cardSurface } from "../lib/surface-styles";
 import { fromMarkdown } from "./codec/from-markdown";
 import { toMarkdown } from "./codec/to-markdown";
 import { isSafeRichUrl, validateRichDoc, type RichDoc } from "./codec/schema";
@@ -467,8 +468,7 @@ export function Editor(props: EditorProps) {
       className={cn(
         "relative min-w-0",
         variant === "document" && "w-full max-w-3xl self-center",
-        variant === "composer" &&
-          "rounded-card border border-border bg-background-raised p-3",
+        variant === "composer" && [cardSurface, "p-3"],
         props.className
       )}
       {...(!disabled ? context.triggerProps : {})}

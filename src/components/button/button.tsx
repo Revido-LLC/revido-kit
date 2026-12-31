@@ -33,9 +33,9 @@ export const buttonVariants = cvaMerged(
       variant: {
         primary: `bg-primary text-primary-foreground shadow-button hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${pressShadow}`,
         secondary: `bg-secondary text-secondary-foreground hover:bg-secondary-hover pressed:bg-background-active ${pressShadow}`,
-        outline: `border border-input bg-background-control text-foreground hover:bg-background-hover pressed:bg-background-active ${pressShadow}`,
+        outline: `border border-input bg-background-control text-foreground shadow-control hover:bg-background-hover pressed:bg-background-active ${pressShadow}`,
         /** Outlined with brand-coloured text: a repeated action (one per row or card) beside a single filled primary. */
-        "primary-outline": `border border-input bg-background-control text-primary-text hover:bg-primary-subtle hover:text-primary-text-hover pressed:bg-primary/20 ${pressShadow}`,
+        "primary-outline": `border border-input bg-background-control text-primary-text shadow-control hover:bg-primary-subtle hover:text-primary-text-hover pressed:bg-primary/20 ${pressShadow}`,
         ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
         quiet: "text-foreground-tertiary hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
         danger: `bg-destructive-subtle text-destructive hover:bg-destructive-subtle-hover pressed:bg-destructive/25 ${pressShadow}`,
@@ -54,15 +54,25 @@ export const buttonVariants = cvaMerged(
       },
       /** `button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round. */
       shape: { button: "rounded-button", pill: "rounded-pill", control: "rounded-control" },
+      /**
+       * `content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at
+       * the start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.
+       */
+      height: { fixed: "", content: "h-auto min-w-0 shrink justify-start text-start font-normal whitespace-normal" },
     },
     compoundVariants: [
       { variant: "link", className: "h-auto px-0 rounded-none" },
+      { height: "content", size: "xs", className: "min-h-(--size-step-6) py-0.75" },
+      { height: "content", size: "sm", className: "min-h-control-height-sm py-1.25" },
+      { height: "content", size: "md", className: "min-h-control-height-md py-1.25" },
+      { height: "content", size: "lg", className: "min-h-control-height-lg py-2.25" },
+      { height: "content", variant: "link", className: "min-h-0 py-0" },
       // Toggle state: `aria-pressed="true"` holds the hover tint (and primary its hover fill).
       { variant: "primary", className: "aria-pressed:bg-primary-hover" },
       { variant: ["secondary", "outline", "ghost", "quiet"], className: "aria-pressed:bg-background-active aria-pressed:text-foreground" },
       { variant: "primary-outline", className: "aria-pressed:bg-primary/20" },
     ],
-    defaultVariants: { variant: "primary", size: "md", shape: "button" },
+    defaultVariants: { variant: "primary", size: "md", shape: "button", height: "fixed" },
   },
 );
 
@@ -144,7 +154,10 @@ export interface ButtonProps extends NativeButtonProps, DocumentLinkAttributes, 
 
 /**
  * The action primitive: 32px by default, cobalt `primary`, soft-tint `danger`,
- * with corners from the theme's `radius.button` (a pill unless the theme changes it). A default-tone Icon follows the label color.
+ * with corners from the theme's `radius.button` (8px unless the theme changes it). A default-tone Icon follows the label color.
+ *
+ * One line high by default. `height="content"` is for a button that holds more: a title over a detail, or a name that
+ * wraps. For a row in a list use `ListRowButton`.
  *
  * Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
  * toggle; the pressed state is styled and announced. Don't pair it with
@@ -173,6 +186,7 @@ export function Button({
   className,
   variant,
   size,
+  height,
   shape,
   asChild = false,
   href,
@@ -205,7 +219,8 @@ export function Button({
   const overlaySpinner = loading || (isPending && isIconButton);
   const isPressedToggle = props["aria-pressed"] === true || props["aria-pressed"] === "true";
   const classes = cn(
-    buttonVariants({ variant, size, shape }),
+    // A pill around several lines cuts into them.
+    buttonVariants({ variant, size, height, shape: shape ?? (height === "content" ? "control" : undefined) }),
     // Hover must reach the tooltip, so the reasoned button re-enables pointer events, but keeps its resting look.
     explainsDisabled && "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
     // A pending button keeps its resting hover look and reads as working (progress cursor); it shares the one disabled opacity.

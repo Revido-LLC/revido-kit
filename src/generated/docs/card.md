@@ -14,11 +14,11 @@ border for cards that open something (wrap or contain the link/button).
 Compose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/
 CardFooter. The Card itself has no padding, so raw children (tables, lists)
 sit flush; for a self-padded tile use `padding` (`sm` 12px, `md` 16px, `lg` 24px)
-instead of a `p-*` class. The parts own the rhythm — 24px (`p-6`) outer edge,
-16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent
-`px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card
+instead of a `p-*` class. The parts own the rhythm — a 24px outer edge (16px on a phone),
+16px between header and body: CardHeader, CardContent and CardFooter
+read that edge from `--card-inset`. Don't add `py-*`/`gap-*` on the Card
 when using the parts (it double-pads); a Card with no CardHeader should give
-its first CardContent `pt-6`.
+its first CardContent `pt-(--card-inset)`.
 Don't nest cards, and don't use one just to add a border around a list
 (use a plain bordered container).
 
@@ -43,7 +43,7 @@ Don't nest cards, and don't use one just to add a border around a list
 |---|---|---|---|
 | `accent` | `{ color: string; width?: 2 \| 3; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
 | `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
-| `padding` | `"none" \| "sm" \| "md" \| "lg"` | `"none"` | Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class. |
+| `padding` | `"none" \| "sm" \| "md" \| "lg"` | `"none"` | Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class. |
 | `variant` | `"default" \| "interactive"` | `"default"` | Surface interaction treatment; use interactive when the card contains or opens a link or button. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
@@ -146,13 +146,13 @@ Usage fragment · Supply the application values shown below.
 
 ### Content only
 
-CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
+CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-(--card-inset)` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Card>
-  <CardContent className="pt-6">…</CardContent>
+  <CardContent className="pt-(--card-inset)">…</CardContent>
 </Card>
 ```
 
@@ -196,7 +196,7 @@ Usage fragment · Supply the application values shown below.
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--border-strong` — Emphasised separators: hovered cards, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
 - `--shadow-card` — Card elevation, scaled by the theme's shadow.card. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark 0 0 #0000)
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-card` — Cards and panels. (0.75rem)
 
 ## Related
 
@@ -248,7 +248,7 @@ Usage fragment · Supply the application values shown below.
           "type": "null"
         }
       ],
-      "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class.",
+      "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px (16px on a phone). Use instead of a `p-*` class.",
       "default": "none"
     },
     "colors": {
@@ -308,7 +308,7 @@ Usage fragment · Supply the application values shown below.
 
 - `card/interactive` — Hover strengthens the border; put the link or button inside.
 - `card/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
-- `card/content-only` — CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
+- `card/content-only` — CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-(--card-inset)` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
 - `card/project-summary` — Put one action in the header when the whole card stands for a single record.
 - `card/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 

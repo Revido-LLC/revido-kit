@@ -1,6 +1,6 @@
 # DialogClose
 
-> A Kit `Button` (secondary by default) that closes the surrounding Dialog,
+> A Kit `Button` (outline by default) that closes the surrounding Dialog,
 Sheet or Popover.
 
 - Status: **stable**
@@ -8,7 +8,7 @@ Sheet or Popover.
 - Import: `import { DialogClose } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/dialog-close
 
-A Kit `Button` (secondary by default) that closes the surrounding Dialog,
+A Kit `Button` (outline by default) that closes the surrounding Dialog,
 Sheet or Popover. Its `onPress` still runs first.
 
 ## When to use
@@ -30,6 +30,7 @@ Sheet or Popover. Its `onPress` still runs first.
 |---|---|---|---|
 | `asChild` | `boolean` |  | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
+| `height` | `"fixed" \| "content"` |  | `content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at the start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
 | `loading` | `boolean` |  | Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. |
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
@@ -39,7 +40,7 @@ Sheet or Popover. Its `onPress` still runs first.
 | `reloadDocument` | `boolean` |  | With `href`, a real browser navigation: renders a plain `<a href>` that the Kit router never intercepts, so the page unloads and the request is made. Use it for an API route that sets a cookie and redirects, a file download or a sign-out. It keeps every variant and size, and `loading` or `disabled` still make it a non-navigating, unfocusable link. No effect without `href`, with `asChild`, or while `pending` or `disabledReason` turn it into a button. It brings `target`, `rel` and `download`, which apply only here: `target="_blank"` also adds `rel="noopener noreferrer"` (merged with your `rel`) and a screen-reader note that it opens in a new tab; `download` (true, or a file name) downloads the target. |
 | `shape` | `"button" \| "pill" \| "control"` |  | `button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height: a compact size in dense toolbars, an icon size for icon-only buttons. |
-| `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"secondary"` | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"outline"` | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -75,7 +76,7 @@ Usage fragment · Supply the application values shown below.
 - `--overlay` — Role: modal backdrop tier below dialog panels. Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-dialog` — Dialogs and sheets. (1rem)
 - `z-modal`
 
 ## Related
@@ -119,7 +120,7 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones.",
-      "default": "secondary"
+      "default": "outline"
     },
     "size": {
       "anyOf": [
@@ -157,6 +158,21 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round."
+    },
+    "height": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "content"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest."
     },
     "asChild": {
       "type": "boolean",

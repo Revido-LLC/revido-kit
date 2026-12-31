@@ -22,7 +22,7 @@ export interface BrandGuide {
 export const BRAND_STORAGE_KEY = 'revido-kit-brand';
 export const DEFAULT_GUIDE: BrandGuide = {
   name: '', brand: '', gray: '', error: '', warning: '', success: '', info: '',
-  radiusControl: 6, radiusCard: 8, radiusDialog: 10,
+  radiusControl: 8, radiusCard: 12, radiusDialog: 16,
   density: 'balanced', fontSans: '', fontHeading: '', fontFeatures: true, notes: '',
 };
 
@@ -56,9 +56,9 @@ export function sanitizeBrandGuide(input: unknown): BrandGuide | null {
     warning: pickHex(v.warning),
     success: pickHex(v.success),
     info: pickHex(v.info),
-    radiusControl: clampNum(v.radiusControl, 0, 16, 6),
-    radiusCard: clampNum(v.radiusCard, 0, 24, 8),
-    radiusDialog: clampNum(v.radiusDialog, 0, 28, 10),
+    radiusControl: clampNum(v.radiusControl, 0, 16, DEFAULT_GUIDE.radiusControl),
+    radiusCard: clampNum(v.radiusCard, 0, 24, DEFAULT_GUIDE.radiusCard),
+    radiusDialog: clampNum(v.radiusDialog, 0, 28, DEFAULT_GUIDE.radiusDialog),
     density,
     fontSans: typeof v.fontSans === 'string' ? v.fontSans.trim().slice(0, 140) : '',
     fontHeading: typeof v.fontHeading === 'string' ? findTypeface(v.fontHeading)?.id ?? '' : '',
@@ -68,7 +68,7 @@ export function sanitizeBrandGuide(input: unknown): BrandGuide | null {
   if (v.previewMode === 'light' || v.previewMode === 'dark') guide.previewMode = v.previewMode;
   const untouched =
     !guide.name && !guide.brand && !guide.gray && !guide.error && !guide.warning && !guide.success && !guide.info &&
-    guide.radiusControl === 6 && guide.radiusCard === 8 && guide.radiusDialog === 10 &&
+    guide.radiusControl === DEFAULT_GUIDE.radiusControl && guide.radiusCard === DEFAULT_GUIDE.radiusCard && guide.radiusDialog === DEFAULT_GUIDE.radiusDialog &&
     guide.density === 'balanced' && !guide.fontSans && !guide.fontHeading && guide.fontFeatures && !guide.notes && !guide.previewMode;
   return untouched ? null : guide;
 }

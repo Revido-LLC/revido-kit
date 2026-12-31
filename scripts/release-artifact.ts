@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 
 /** Every file the package may contain. `smoke.ts` checks it on pull requests, so a new file is caught before a release. */
-export const allowedArtifactPath = /^package\/(?:package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|skills\/revido-kit\/references\/(?:agent-actions|components|compose|email|pdf|theming)\.md|dist\/.+\.(?:js|d\.ts|css|json|md|txt)|eslint\/(?:index|restrictions|restyle|class-strings|no-kit-restyle|no-margin)\.(?:js|d\.ts)|fonts\/(?:InterVariable(?:-Italic)?\.woff2|LICENSE\.txt))$/;
+export const allowedArtifactPath = /^package\/(?:package\.json|README\.md|CHANGELOG\.md|CHAT\.md|LOCALIZATION\.md|LICENSE|THIRD_PARTY_NOTICES\.md|skills\/revido-kit\/SKILL\.md|skills\/revido-kit\/references\/(?:agent-actions|components|compose|email|pdf|theming)\.md|dist\/.+\.(?:js|d\.ts|css|json|md|txt)|eslint\/(?:index|restrictions|restyle|class-strings|no-kit-restyle|no-margin|no-cut-off-button|kit-import)\.(?:js|d\.ts)|fonts\/(?:InterVariable(?:-Italic)?\.woff2|LICENSE\.txt))$/;
 const text = (b: Buffer) => b.toString('utf8').replace(/\0.*$/s, '');
 
 /** Verify an immutable tarball without extracting archive-controlled paths. */

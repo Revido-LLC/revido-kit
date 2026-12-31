@@ -6,13 +6,14 @@ import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { Badge } from "../badge/badge";
 import { Page, PageContent } from "../page/page";
+import { PageProvider } from "../page/page-context";
 import { KanbanBoard, KanbanColumn, KanbanEmptyState } from "./kanban";
 import { KanbanCard, KanbanCardTitle, WorkItemKanbanCard } from "./kanban-card";
 
 function BoardExample() {
   const [selected, setSelected] = useState(false);
   return <div className="flex h-(--size-step-80) w-full flex-col rounded-card border border-border bg-background">
-    <PageContent><Page bleed fill>
+    <PageProvider><PageContent><Page bleed fill>
       <div className="text-body font-medium">Project delivery</div>
       <KanbanBoard aria-label="Project delivery">
         <KanbanColumn name="Todo" count={1} secondaryCount={{ value: 3, label: "3 features in Todo modules" }} addAction={{ label: "Add to Todo" }}>
@@ -22,7 +23,7 @@ function BoardExample() {
         <KanbanColumn name="Doing" count={0} statusIcon="in-progress"><KanbanEmptyState message="No items" /></KanbanColumn>
         <KanbanColumn name="Done" count={0} statusIcon="done"><KanbanEmptyState message="No items" /></KanbanColumn>
       </KanbanBoard>
-    </Page></PageContent>
+    </Page></PageContent></PageProvider>
   </div>;
 }
 

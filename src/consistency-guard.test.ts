@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { controlHeight, controlInputVariants, controlMultilineVariants, controlVariants } from "./lib/control-styles";
-import { surfaceTier, tableStyle } from "./lib/surface-styles";
+import { cardSurface, surfaceTier, tableStyle } from "./lib/surface-styles";
 import { labelSize } from "./lib/chip-styles";
 import { defineTokens } from "./tokens/definitions";
 import { revidoTheme } from "./tokens/theme";
@@ -71,7 +71,8 @@ describe("input family contract", () => {
       expect(get("control-height-md")).toBe("var(--size-control)");
       expect(get("control-height-lg")).toBe("var(--size-control-lg)");
       expect(get("background-control")).toBe(get("background-raised"));
-      expect(get("background-dialog")).toBe(get("background"));
+      // A dialog is white, like a card, so its fields and tables look the same as on one.
+      expect(get("background-dialog")).toBe(get("background-raised"));
     }
   });
   it("shares compact label sizes between Badge and CountChip", () => {
@@ -84,7 +85,6 @@ describe("input family contract", () => {
 
 describe("surface tier contract", () => {
   const slots = {
-    "card/card": ["raised"],
     "dialog/dialog": ["overlay"],
     "sheet/sheet": ["overlay"],
     "record-drawer/record-drawer": ["overlay"],
@@ -107,14 +107,46 @@ describe("surface tier contract", () => {
     for (const path of ["select/select", "combobox/combobox", "multi-combobox/multi-combobox", "recipient-field/recipient-line"]) expect(source(`components/${path}.tsx`), path).toContain("className={listBoxPopoverClassName}");
     expect(surfaceTier.control).toBe("bg-background-control");
     expect(surfaceTier.overlay).toBe("bg-background-dialog");
-    expect(tableStyle.header).toContain("text-2xs font-medium text-foreground-secondary");
-    expect(tableStyle.row).toBe("bg-background");
-    expect(tableStyle.footer).toContain("bg-background ");
+    expect(tableStyle.header).toBe("bg-background-input-subtle text-xs font-medium text-foreground-tertiary");
+    expect(tableStyle.row).toBe("bg-background-raised");
+    expect(tableStyle.footer).toContain("bg-background-raised ");
     for (const path of ["data-table/data-table", "data-grid/data-grid"]) {
       expect(source(`components/${path}.tsx`)).not.toMatch(/bg-muted|bg-background-canvas/);
     }
     for (const path of ["dialog/dialog", "sheet/sheet", "peek/peek", "record-drawer/record-drawer"]) {
       expect(source(`components/${path}.tsx`), path).not.toContain("bg-popover");
+    }
+  });
+});
+
+describe("the Kit is built from the Kit", () => {
+  const files = [...componentFiles("components"), ...componentFiles("editor"), ...componentFiles("compose")].filter((path) => !path.includes(".demo."));
+  const strings = (path: string) => source(path).match(/"[^"\n]*"|`[^`]*`/g) ?? [];
+
+  it("draws the surface of a Card in one place", () => {
+    expect(cardSurface).toBe("rounded-card border border-border bg-background-raised shadow-card");
+    expect(source("components/card/card.tsx")).toContain("${cardSurface}");
+    for (const path of files) {
+      for (const classes of strings(path)) {
+        // A floating bar has the shadow of a popover, so it is not a Card.
+        const card = /\brounded-card\b/.test(classes) && /\bborder-border(?![-/\w])/.test(classes) && /\bbg-background-raised\b/.test(classes) && !classes.includes("shadow-popover");
+        expect(card, `${path} draws a Card by hand; use Card or cardSurface: ${classes}`).toBe(false);
+      }
+    }
+  });
+
+  it("puts a glyph in a tile only with IconTile", () => {
+    const tile = /<(?:span|div)\b[^>]*size-\(--size-step-(?:6|7|8|9|10)\)[^>]*justify-center[^>]*\brounded-[^>]*>\s*<(?:Icon|[A-Z]\w+)\b[^>]*(?:as=|size-\(--size-step|strokeWidth)/;
+    for (const path of files) {
+      if (path === "components/icon/icon-tile.tsx") continue;
+      expect(source(path).match(tile)?.[0], `${path} draws an icon tile by hand; use IconTile`).toBeUndefined();
+    }
+  });
+
+  it("takes the glyph of a tone from one map", () => {
+    for (const path of ["callout/callout", "notice/notice", "inline-status/inline-status"]) {
+      expect(source(`components/${path}.tsx`), path).toContain("toneIcon[tone]");
+      expect(source(`components/${path}.tsx`), path).not.toMatch(/TriangleAlert|OctagonAlert/);
     }
   });
 });
@@ -145,7 +177,7 @@ describe("motion contract", () => {
       const text = source(path);
       for (const line of text.split("\n")) {
         if (line.includes("opacity-0") && /(?:group-hover|hover:opacity-100)/.test(line)) {
-          expect(line, path).toMatch(/focus-visible:opacity-100|focus-within.*:opacity-100/);
+          expect(line, path).toMatch(/focus-visible(?:\/\w+)?:opacity-100|focus-within.*:opacity-100/);
         }
       }
       expect(text, path).not.toMatch(/focus-visible:ring-(?:1|3|4)\b/);

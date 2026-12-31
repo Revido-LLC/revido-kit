@@ -51,7 +51,7 @@ describe("Button examples", () => {
   });
 
   it("retains every icon variant and size in the accessible matrix", () => {
-    render(<>{examples[4]!.render()}</>);
+    render(<>{examples.find((example) => example.name === "Icon only")!.render()}</>);
     const matrix = screen.getByRole("table", { name: "Icon button variants and sizes" });
     expect(within(matrix).getAllByRole("cell")).toHaveLength(16);
     expect(within(matrix).getAllByRole("button")).toHaveLength(16);

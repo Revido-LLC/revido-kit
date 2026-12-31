@@ -26,13 +26,8 @@ describe("theme radius scale", () => {
     expect(radius(css, "4xl")).toBe("1.5rem");
   });
 
-  it("computes the same default values as the old fixed scale", () => {
-    // control 6px → sm 4px / md 6px; card 8px → lg 8px. Same pixels as before the calc().
-    const rem = (px: number) => px / 16;
-    expect(rem(revidoTheme.radius.control) - 0.125).toBe(0.25);
-    expect(rem(revidoTheme.radius.control)).toBe(0.375);
-    expect(rem(revidoTheme.radius.card)).toBe(0.5);
-    expect(revidoTheme.radius).toEqual({ control: 6, card: 8, dialog: 10, button: 9999, badge: 9999, composer: 18 });
+  it("gives fields, cards and dialogs growing corners, and buttons those of a field", () => {
+    expect(revidoTheme.radius).toEqual({ control: 8, card: 12, dialog: 16, button: 8, badge: 9999, composer: 18 });
   });
 
   it("follows a client theme's custom radius instead of a frozen rem value", () => {

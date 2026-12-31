@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { BreadcrumbParentContext } from "../../lib/breadcrumb-context";
 import { Breadcrumbs } from "./breadcrumbs";
 
 afterEach(cleanup);
@@ -138,5 +139,20 @@ describe("Breadcrumbs size", () => {
   it("large sizes the overflow button too", () => {
     render(<Breadcrumbs size="large" items={LONG} />);
     expect(screen.getByRole("button", { name: "Show hidden breadcrumbs" })).toHaveClass("size-(--size-step-8)");
+  });
+
+  it("cuts a long name with an ellipsis and keeps an element as it is", () => {
+    render(<Breadcrumbs items={[{ label: "A very long client name", href: "/a" }, { label: <b>Now</b> }]} />);
+    expect(screen.getByText("A very long client name")).toHaveClass("min-w-0", "truncate");
+    expect(screen.getByText("Now").tagName).toBe("B");
+  });
+
+  it.each(["back", "name"] as const)("shows only the way up as %s where the record names itself", (as) => {
+    const items = [{ label: "Triage", href: "/triage" }, { label: "Acme", href: "/acme" }, { label: "REQ-1" }];
+    const { container, rerender } = render(<BreadcrumbParentContext.Provider value={as}><Breadcrumbs items={items} /></BreadcrumbParentContext.Provider>);
+    expect(screen.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([["Acme", "/acme"]]);
+    expect(container.querySelectorAll("svg")).toHaveLength(as === "back" ? 1 : 0);
+    rerender(<BreadcrumbParentContext.Provider value={as}><Breadcrumbs items={[{ label: "REQ-1" }]} /></BreadcrumbParentContext.Provider>);
+    expect(screen.queryByRole("navigation")).toBeNull();
   });
 });

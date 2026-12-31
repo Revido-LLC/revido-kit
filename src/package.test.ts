@@ -268,7 +268,7 @@ describe("kitEslint", () => {
 
     it("registers both rule names and re-exports the classifier", () => {
       const plugin = kitEslint()[0]!.plugins["revido-kit"] as { rules: Record<string, unknown> };
-      expect(Object.keys(plugin.rules).sort()).toEqual(["no-kit-restyle", "no-kit-restyle-strict", "no-margin"]);
+      expect(Object.keys(plugin.rules).sort()).toEqual(["no-cut-off-button", "no-kit-restyle", "no-kit-restyle-strict", "no-margin"]);
       expect(plugin.rules["no-kit-restyle"]).toBe(plugin.rules["no-kit-restyle-strict"]);
       expect([classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS].every(Boolean)).toBe(true);
       expect(DEFAULT_KIT_SOURCES).toEqual(DEFAULT_SOURCES);

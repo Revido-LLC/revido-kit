@@ -10,6 +10,23 @@ export const surfaceTier = {
   overlay: "bg-background-dialog",
 } as const;
 
+/** The surface of a Card: radius, line, fill and shadow. `Card` itself, and a frame that cannot be a Card (a scroll area, an editor), take it from here; never write it by hand. */
+export const cardSurface = `rounded-card border border-border ${surfaceTier.raised} shadow-card`;
+
+/** The frame of a table. Directly on an unpadded Card it draws nothing: that Card is the frame already, and under a CardHeader the top corners are square. */
+export const tableFrame = `${cardSurface} card-flush:border-0 card-flush:shadow-none [[data-slot=card]:has(>[data-slot=card-header])_&]:card-flush:rounded-t-none`;
+
+/**
+ * The space around a column of rounded rows, so the fill of a selected row never touches the line around the list. With
+ * the 12px side padding of a row the text starts on the edge of a CardHeader: 16px on a phone, 24px from md.
+ */
+export type ListInset = "inside" | "outside";
+export const insetRows: Record<ListInset, string> = {
+  inside: "gap-1 p-1 md:p-3",
+  /** In a padded container: base.css pulls the rows out by their own 12px, so their text stays on the edge of that container. */
+  outside: "gap-1",
+};
+
 /** Swift shared motion for interactive surfaces, rows, chips, and cards. */
 export const interactiveMotion =
   "transition-[background-color,border-color,color,box-shadow,opacity] duration-(--duration-fast) ease-standard motion-reduce:transition-none";
@@ -64,7 +81,7 @@ export const interactiveChip = [
 
 /** Crisp interactive card surface with primary-tinted hover/press elevation. */
 export const interactiveCard = [
-  "rounded-card border border-border bg-background-raised shadow-card",
+  cardSurface,
   interactiveMotion,
   "hover:border-primary/40 hover:shadow-control-hover",
   "[@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled])]:border-primary/40 [@media(hover:hover)]:[&:hover:not(:focus):not(:disabled):not([data-disabled])]:shadow-control-hover",
@@ -92,10 +109,11 @@ export const chipRemoveButton = [
   "disabled:cursor-not-allowed data-disabled:cursor-not-allowed",
 ].join(" ");
 
-/** Table headers are the only tinted band; detail and data rows sit on the page. */
+/** A table is one Card surface: a quiet header line over its rows. Only group headers are tinted. */
 export const tableStyle = {
-  header: `${surfaceTier.inset} text-2xs font-medium text-foreground-secondary`,
-  row: surfaceTier.page,
+  /** A light band, so the names of the columns read as a part of the frame and not as the first row. */
+  header: `${surfaceTier.quietControl} text-xs font-medium text-foreground-tertiary`,
+  row: surfaceTier.raised,
   groupHeader: `${surfaceTier.inset} text-2xs font-medium text-foreground-secondary`,
-  footer: `${surfaceTier.page} text-2xs font-medium text-foreground-secondary`,
+  footer: `${surfaceTier.raised} text-xs font-medium text-foreground-secondary`,
 } as const;

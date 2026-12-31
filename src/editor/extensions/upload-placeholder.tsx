@@ -8,6 +8,8 @@ import {
   type NodeViewProps,
 } from "@tiptap/react";
 import { Button } from "../../components/button/button";
+import { cn } from "../../lib/cn";
+import { cardSurface } from "../../lib/surface-styles";
 import { removeUpload, retryUpload } from "./upload-image";
 
 function UploadPlaceholder({ node, editor }: NodeViewProps) {
@@ -18,7 +20,7 @@ function UploadPlaceholder({ node, editor }: NodeViewProps) {
     <NodeViewWrapper
       as={video ? "div" : "span"}
       contentEditable={false}
-      className="inline-flex max-w-full flex-col gap-2 rounded-card border border-border bg-background-raised p-2 align-middle"
+      className={cn(cardSurface, "inline-flex max-w-full flex-col gap-2 p-2 align-middle")}
     >
       {attrs.src && !video ? (
         <img

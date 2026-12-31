@@ -2,13 +2,17 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { surfaceTier } from "../../lib/surface-styles";
-import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Children, Fragment, isValidElement, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AlertDialog } from "../alert-dialog/alert-dialog";
+import { Badge } from "../badge/badge";
 import { useShortcut } from "../kbd/use-shortcut";
 import { Peek } from "../peek/peek";
 import { RecordHeader } from "./record-header";
 import { RecordSectionPlacementContext } from "./record-section";
 import { PropertyRailContext } from "../../lib/property-context";
+import { rootRem } from "../../lib/root-rem";
+import { useResizeObserver } from "../../lib/use-resize-observer";
+import { RecordDockContext } from "./record-dock";
 import { RecordEditsContext, usePendingEdits } from "./use-pending-edits";
 
 export interface RecordNavigation {
@@ -83,8 +87,25 @@ const INTERACTIVE_TARGETS = 'a,button,input,textarea,select,[contenteditable="tr
 // Composer Enter shortcuts send a draft; they must reach the editor before drawer expansion.
 const ownsEnter = (target: HTMLElement, modified: boolean) => !target.closest('[data-slot="editor-composer"][data-size="compact"]') && (modified || !target.closest(INTERACTIVE_TARGETS));
 
-function RecordContent({ mode, embedded, children }: { mode: "view" | "create"; embedded: boolean; children: ReactNode }) {
+/**
+ * Rem. Narrower than this a record uses its phone layout. Below the default drawer's smallest width (560px minus its
+ * 2px border), so that one always shows its actions; at the sm drawer's max (480px), so sm never does. Matches the
+ * `record-phone:` variant.
+ */
+const NARROW_RECORD_WIDTH = 30;
+
+/** The property bar as single items, so that a narrow record can show its tags beside the name of the record. */
+function propertyItems(propertyBar: ReactNode): ReactNode[] {
+  return Children.toArray(isValidElement<{ children?: ReactNode }>(propertyBar) && propertyBar.type === Fragment ? propertyBar.props.children : propertyBar);
+}
+const isTag = (item: ReactNode) => isValidElement(item) && item.type === Badge;
+
+function RecordContent({ mode, embedded, onNarrowChange, children }: { mode: "view" | "create"; embedded: boolean; onNarrowChange: (narrow: boolean) => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  useResizeObserver(ref, (element, [entry]) => {
+    const width = entry ? entry.contentRect.width : element.clientWidth;
+    if (width > 0) onNarrowChange(width < NARROW_RECORD_WIDTH * rootRem());
+  }, [], { measuresFirst: true });
   useLayoutEffect(() => {
     if (embedded) return;
     const dialog = ref.current?.closest<HTMLElement>('[role="dialog"]');
@@ -121,11 +142,22 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
     if (!await flush()) { setLeavePrompt({ action, submitting: false }); return; }
     try { action(); } finally { leaving.current = false; }
   }, [flush]);
+  const [narrow, setNarrow] = useState(false);
+  const [dock, setDock] = useState<HTMLDivElement | null>(null);
   const [localExpanded, setLocalExpanded] = useState(false);
   if (!isOpen && localExpanded) setLocalExpanded(false);
   const expanded = expandedProp ?? localExpanded;
   const opener = useRef<HTMLElement | null>(typeof document !== "undefined" && document.activeElement instanceof HTMLElement ? document.activeElement : null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const items = propertyItems(propertyBar);
+  // With a name above the title, tags stand beside it instead of taking a line of their own.
+  const tags = narrow && recordId ? items.filter(isTag) : [];
+  const properties = tags.length ? items.filter((item) => !isTag(item)) : items;
+  const record = recordId?.copyValue;
+  useLayoutEffect(() => {
+    // The next record starts at its top, not where the last one was left.
+    contentRef.current?.querySelectorAll('[data-slot="record-scroll"], [data-slot="record-body"], [data-slot="record-main"], [data-slot="record-rail"]').forEach((element) => { element.scrollTop = 0; });
+  }, [record]);
   const setExpanded = (next: boolean) => {
     if (expandedProp === undefined) setLocalExpanded(next);
     onExpandedChange?.(next);
@@ -186,20 +218,25 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
         event.preventDefault(); event.stopPropagation(); setExpanded(true);
       }
     }}>
-      <RecordContent mode={mode} embedded={embedded}>
-        <RecordHeader hasRail={Boolean(rail)} breadcrumb={breadcrumb} recordId={recordId} title={title} actions={actions} navigation={navigation ? { ...navigation, onPrevious: () => { void requestLeave(navigation.onPrevious); }, onNext: () => { void requestLeave(navigation.onNext); } } : undefined} onBack={onBack ? () => { void requestLeave(onBack); } : undefined} expanded={expanded} onExpandedChange={setExpanded} onClose={close} />
-        {banner ? <div data-slot="record-banner" className="shrink-0 flex flex-col gap-2 px-6 pt-3 empty:hidden">{banner}</div> : null}
-        <div data-slot="record-body" className="@container min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-subtle">
+      <RecordContent mode={mode} embedded={embedded} onNarrowChange={setNarrow}>
+        {/* Wide, the header stays and the columns scroll. Narrow, everything between toolbar and dock scrolls, title included. */}
+        <div data-slot="record-scroll" className="flex min-h-0 flex-1 flex-col record-phone:block record-phone:overflow-y-auto record-phone:overscroll-contain record-phone:scrollbar-subtle">
+        <RecordHeader tags={tags.length ? tags : undefined} narrow={narrow} hasRail={Boolean(rail)} breadcrumb={breadcrumb} recordId={recordId} title={title} actions={actions} navigation={navigation ? { ...navigation, onPrevious: () => { void requestLeave(navigation.onPrevious); }, onNext: () => { void requestLeave(navigation.onNext); } } : undefined} onBack={onBack ? () => { void requestLeave(onBack); } : undefined} expanded={expanded} onExpandedChange={setExpanded} onClose={close} />
+        {banner ? <div data-slot="record-banner" className="shrink-0 flex flex-col gap-2 px-(--record-gutter) py-3 empty:hidden record-phone:pt-0"><RecordDockContext.Provider value={dock}>{banner}</RecordDockContext.Provider></div> : null}
+        <div data-slot="record-body" className="@container min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-subtle record-phone:overflow-visible">
           <div className={rail ? "grid min-h-full @[44rem]:h-full @[44rem]:min-h-0 @[44rem]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] @[66rem]:grid-cols-[minmax(0,1fr)_22rem]" : "min-h-full"}>
             <div data-slot="record-main" className="min-w-0 @[44rem]:overflow-y-auto scrollbar-subtle">
-              {propertyBar ? <div data-slot="record-property-bar" className="flex flex-wrap items-center gap-1.5 border-b border-border-subtle px-6 py-2">{propertyBar}</div> : null}
-              <RecordSectionPlacementContext.Provider value="main"><div data-slot="record-main-content" className="flex flex-col gap-4 py-4">{children}</div></RecordSectionPlacementContext.Provider>
-              {comments ? <div data-slot="record-comments" className="border-t border-border-subtle px-6 py-4">{comments}</div> : null}
+              {properties.length ? <div data-slot="record-property-bar" className="flex flex-wrap items-center gap-1.5 border-b border-border-subtle px-(--record-gutter) py-3 record-phone:border-b-0 record-phone:pt-0 record-phone:pb-2">{properties}</div> : null}
+              <RecordSectionPlacementContext.Provider value="main"><div data-slot="record-main-content" className="gap-y-2 py-2 record-phone:gap-y-0">{children}</div></RecordSectionPlacementContext.Provider>
+              {comments ? <div data-slot="record-comments" className="border-t border-border-subtle px-(--record-gutter) py-4">{comments}</div> : null}
             </div>
-            {rail ? <RecordSectionPlacementContext.Provider value="rail"><PropertyRailContext.Provider value><aside aria-label={t("Record properties")} data-slot="record-rail" className={`min-w-0 border-t border-border-subtle ${surfaceTier.inset} py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-s scrollbar-subtle`} style={{ "--record-label-width": "var(--size-step-28)" } as React.CSSProperties}>{rail}</aside></PropertyRailContext.Provider></RecordSectionPlacementContext.Provider> : null}
+            {rail ? <RecordSectionPlacementContext.Provider value="rail"><PropertyRailContext.Provider value><aside aria-label={t("Record properties")} data-slot="record-rail" className={`min-w-0 border-t border-border-subtle ${surfaceTier.quietControl} py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-s scrollbar-subtle`} style={{ "--record-label-width": "var(--size-step-28)" } as React.CSSProperties}>{rail}</aside></PropertyRailContext.Provider></RecordSectionPlacementContext.Provider> : null}
           </div>
         </div>
-        {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle">{footer}</div> : null}
+        </div>
+        {/* A decision waits under the thumb in a narrow record; a footer has that place already. */}
+        {narrow && banner && !footer ? <div ref={setDock} data-slot="record-dock" className="max-h-1/2 shrink-0 overflow-y-auto border-t border-border-subtle px-(--record-gutter) py-3 empty:hidden" /> : null}
+        {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle px-(--record-gutter) py-4 has-data-[slot=record-footer]:p-0">{footer}</div> : null}
       </RecordContent>
     </div>
   );

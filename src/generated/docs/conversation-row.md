@@ -100,7 +100,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 12%) / dark oklch(0.548 0.205 269.41 / 22%))
-- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-card` — Cards and panels. (0.75rem)
 
 ## Related
 

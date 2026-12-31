@@ -104,6 +104,39 @@
  * The selectors end in the class itself, never in `:has(…) *`: with that, a browser styles the whole page again
  * for every small change anywhere on it.
  */
+/* A table that lies directly on an unpadded Card, however it is wrapped: the Card is its frame already. Inside a padded
+   part of that Card (its content, a padded Card, an open section) the table stands on its own again. The second pair is
+   a Card inside another one, where only the inner Card counts. Defined before `stacked`, so a stacked row keeps its own
+   padding. */
+@custom-variant card-flush {
+  &:where(
+    [data-slot="card"][data-padding="none"] *:not([data-slot="card"][data-padding="none"] :is([data-slot="card-content"], [data-slot="card"]:not([data-padding="none"]), [data-slot="disclosure-panel"]) *),
+    [data-slot="card"][data-padding="none"] [data-slot="card"][data-padding="none"] *:not([data-slot="card"][data-padding="none"] [data-slot="card"][data-padding="none"] :is([data-slot="card-content"], [data-slot="card"]:not([data-padding="none"]), [data-slot="disclosure-panel"]) *)
+  ) {
+    @slot;
+  }
+}
+
+/* Rows of a DataTable in a place too narrow for its columns. Until the table has measured itself (a page sent by the
+   server) the width of the screen decides, so rows do not change shape after the first paint. A table inside a row, in its details, decides for itself. */
+@custom-variant stacked {
+  &:where([data-stacked="true"] *:not([data-stacked="true"] [data-slot="data-table"]:not([data-stacked="true"]) *)) {
+    @slot;
+  }
+  @media (width < 32rem) {
+    &:where([data-stacked="auto"] *:not([data-stacked="auto"] [data-slot="data-table"]:not([data-stacked="auto"]) *)) {
+      @slot;
+    }
+  }
+}
+
+/* A record drawer as narrow as a phone, whatever the width of the screen. */
+@custom-variant record-phone {
+  @container kit-record (inline-size < 30rem) {
+    @slot;
+  }
+}
+
 @custom-variant row-actions-idle {
   @media (hover: hover) and (pointer: fine) {
     [data-slot="conversation-row"]:not(:hover, [data-focus-visible], [data-focus-visible-within]):not(:has([aria-expanded="true"])) & {

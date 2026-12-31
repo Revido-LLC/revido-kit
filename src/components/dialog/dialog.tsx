@@ -186,13 +186,13 @@ export function DialogHeader({ className, ...props }: HTMLAttributes<HTMLDivElem
   return <div data-slot="dialog-header" className={cn("flex flex-col gap-1 px-5 pt-5 pb-3", className)} {...props} />;
 }
 
-/** The dialog's accessible name (16px semibold). Required unless `aria-label` is set. */
+/** The dialog's accessible name (16px semibold), at the start of the header. An Icon or IconTile before the text gets its own space. Required unless `aria-label` is set. */
 export function DialogTitle({ className, ...props }: HeadingProps) {
   return (
     <Heading
       slot="title"
       data-slot="dialog-title"
-      className={cn("m-0 text-base font-semibold text-foreground", className)}
+      className={cn("m-0 text-base font-semibold text-foreground has-[>:is(svg,[data-slot=icon-tile])]:flex has-[>:is(svg,[data-slot=icon-tile])]:items-center has-[>:is(svg,[data-slot=icon-tile])]:gap-2 [&>svg]:shrink-0", className)}
       {...props}
     />
   );
@@ -222,28 +222,28 @@ export function DialogBody({ className, ...props }: HTMLAttributes<HTMLDivElemen
   return (
     <div
       data-slot="dialog-body"
-      className={cn("flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 pb-3", className)}
+      className={cn("flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 pb-3 [--disclosure-inset:0px]", className)}
       {...props}
     />
   );
 }
 
-/** Actions right-aligned; primary action last (rightmost). */
+/** Actions at the end, primary action last. They take a second line only when they do not fit. */
 export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       data-slot="dialog-footer"
-      className={cn("flex items-center justify-end gap-2 px-5 pt-2 pb-5", className)}
+      className={cn("flex flex-wrap items-center justify-end gap-2 px-5 pt-2 pb-5", className)}
       {...props}
     />
   );
 }
 
 /**
- * A Kit `Button` (secondary by default) that closes the surrounding Dialog,
+ * A Kit `Button` (outline by default) that closes the surrounding Dialog,
  * Sheet or Popover. Its `onPress` still runs first.
  */
-export function DialogClose({ variant = "secondary", onPress, children: childrenMessageOverride, ...props }: ButtonProps) {
+export function DialogClose({ variant = "outline", onPress, children: childrenMessageOverride, ...props }: ButtonProps) {
   const t = useKitMessages();
   const children = childrenMessageOverride === undefined ? t("Cancel") : childrenMessageOverride;
   const state = useContext(OverlayTriggerStateContext);

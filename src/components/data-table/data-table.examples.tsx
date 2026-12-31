@@ -5,6 +5,7 @@ import { Users } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
+import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
 import { EmptyState } from "../empty-state/empty-state";
 import { InlineRichText } from "../inline-rich-text/inline-rich-text";
 import { createDataTableColumnHelper, DataTable } from "./data-table";
@@ -47,6 +48,21 @@ const previewColumns = previewHelper.columns([
   previewHelper.accessor("name", { header: "Name" }),
   previewHelper.accessor("role", { header: "Role" }),
   previewHelper.accessor("status", { header: "Status", cell: ({ getValue }) => <Badge size="sm" tone={getValue() === "active" ? "success" : "neutral"}>{getValue() === "active" ? "Active" : "Invited"}</Badge> }),
+]);
+
+type Invoice = { id: string; number: string; client: string; due: string; status: "paid" | "open"; amount: string };
+const INVOICES: Invoice[] = [
+  { id: "1", number: "2026-041", client: "Van Dijk Bikes", due: "12 Jan 2027", status: "open", amount: "€ 1.240,00" },
+  { id: "2", number: "2026-040", client: "Noor Interiors", due: "4 Jan 2027", status: "open", amount: "€ 860,50" },
+  { id: "3", number: "2026-039", client: "Atelier Claes", due: "28 Dec 2026", status: "paid", amount: "€ 2.115,00" },
+];
+const invoiceHelper = createDataTableColumnHelper<Invoice>();
+const invoiceColumns = invoiceHelper.columns([
+  invoiceHelper.accessor("client", { header: "Client", enableSorting: true }),
+  invoiceHelper.accessor("number", { header: "Number" }),
+  invoiceHelper.accessor("due", { header: "Due", enableSorting: true }),
+  invoiceHelper.accessor("status", { header: "Status", cell: ({ getValue }) => <Badge size="sm" tone={getValue() === "paid" ? "success" : "warning"}>{getValue() === "paid" ? "Paid" : "Open"}</Badge> }),
+  invoiceHelper.accessor("amount", { header: "Amount" }),
 ]);
 
 function SelectableDemo() {
@@ -203,6 +219,38 @@ const columns = helper.columns([
   helper.accessor("role", { header: "Role" }),
 ]);
 <DataTable aria-label="Team" data={people} columns={columns} pageSize={20} />`,
+    },
+    {
+      name: "As a list on a phone",
+      description: "Narrower than 32rem, a table of three or more columns becomes a list: the first column is the title and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
+      render: () => (
+        <div className="w-full max-w-sm">
+          <DataTable aria-label="Invoices on a phone" data={INVOICES} columns={invoiceColumns} columnAlign={{ amount: "end" }} hidePagination
+            narrowColumns={{ amount: "end", status: "end", due: "labelled" }} />
+        </div>
+      ),
+      code: `<DataTable aria-label="Invoices" data={invoices} columns={columns} columnAlign={{ amount: "end" }}
+  narrowColumns={{ amount: "end", status: "end", due: "labelled" }} />`,
+    },
+    {
+      name: "In a card",
+      description: "A Card gives the table its frame and its title. The header, the rows and the pages below reach the edges of the card, in line with the title. Rows are 48px high; `density=\"compact\"` makes them 36px for long reports.",
+      render: () => (
+        <Card className="w-full max-w-2xl">
+          <CardHeader>
+            <CardTitle><h2>Invoices</h2></CardTitle>
+            <CardAction><Button size="sm" variant="outline">Export</Button></CardAction>
+          </CardHeader>
+          <DataTable aria-label="Invoices" data={INVOICES} columns={invoiceColumns} columnAlign={{ amount: "end" }} pageSize={2} itemLabel="invoices" density="compact" />
+        </Card>
+      ),
+      code: `<Card>
+  <CardHeader>
+    <CardTitle><h2>Invoices</h2></CardTitle>
+    <CardAction><Button size="sm" variant="outline">Export</Button></CardAction>
+  </CardHeader>
+  <DataTable aria-label="Invoices" data={invoices} columns={columns} columnAlign={{ amount: "end" }} pageSize={25} density="compact" />
+</Card>`,
     },
     {
       name: "Selectable",

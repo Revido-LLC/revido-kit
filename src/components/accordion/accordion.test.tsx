@@ -185,7 +185,7 @@ describe("Accordion", () => {
     const root = document.querySelector('[data-slot="accordion"]')!;
     expect(root).toHaveAttribute("data-variant", "bordered");
     expect(root).toHaveAttribute("data-density", "compact");
-    expect(root).toHaveClass("rounded-card", "border", "border-border-subtle");
+    expect(root).toHaveClass("rounded-card", "border", "border-border");
     const trigger = screen.getByRole("button", { name: "General" });
     expect(trigger).toHaveClass("px-3", "py-2", "text-xs");
     const content = document.querySelector('[data-slot="accordion-content"]')!;

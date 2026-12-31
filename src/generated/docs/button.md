@@ -8,7 +8,10 @@
 - Live docs: https://kit.revido.co/components/button
 
 The action primitive: 32px by default, cobalt `primary`, soft-tint `danger`,
-with corners from the theme's `radius.button` (a pill unless the theme changes it). A default-tone Icon follows the label color.
+with corners from the theme's `radius.button` (8px unless the theme changes it). A default-tone Icon follows the label color.
+
+One line high by default. `height="content"` is for a button that holds more: a title over a detail, or a name that
+wraps. For a row in a list use `ListRowButton`.
 
 Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
 toggle; the pressed state is styled and announced. Don't pair it with
@@ -58,6 +61,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 |---|---|---|---|
 | `asChild` | `boolean` | `false` | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
+| `height` | `"fixed" \| "content"` | `"fixed"` | `content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at the start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
 | `loading` | `boolean` | `false` | Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard. |
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
@@ -90,6 +94,21 @@ Usage fragment · Supply the application values shown below.
 <Button variant="quiet">Edit</Button>
 <Button variant="danger">Delete</Button>
 <Button variant="link">Learn more</Button>
+```
+
+### Text over more lines
+
+`height="content"` lets a button grow with its text, for a whole block that is one button. Without it a button is one line high, so a second line would be cut off.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Button variant="outline" height="content">
+  <span className="flex min-w-0 flex-col gap-0.5">
+    <span className="font-medium">Use this address</span>
+    <span className="text-xs text-foreground-secondary">Keizersgracht 12, 1015 CN Amsterdam</span>
+  </span>
+</Button>
 ```
 
 ### Sizes
@@ -242,10 +261,10 @@ Usage fragment · Supply the application values shown below.
 - `--primary-hover` — Hovered primary fill. Derived from the brand so the label keeps AA contrast. (oklch(0.488 0.205 269.41))
 - `--secondary` — Role: neutral control fill tier, visible on popovers and dialogs. Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
-- `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
+- `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.68 0.15 27 / 12%) / dark oklch(0.65 0.15 27 / 18%))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. A full pill unless the theme sets radius.button. (9999px)
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-button` — Buttons, icon buttons, segmented tabs and button toolbars. As round as fields unless the theme sets radius.button; 9999 is a full pill. (0.5rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
@@ -329,6 +348,22 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "`button` (default) follows the theme's `radius.button`, `control` matches form fields, `pill` is always round.",
       "default": "button"
+    },
+    "height": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "content"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "`content` lets the button grow with what it holds: a title over a detail, or a name that wraps. The text starts at\nthe start, in normal weight, and one line is as high as the size. `fixed` (default) is one line and cuts off the rest.",
+      "default": "fixed"
     },
     "asChild": {
       "type": "boolean",

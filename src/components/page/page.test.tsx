@@ -4,6 +4,7 @@ import { createRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
+import { Dialog } from "../dialog/dialog";
 import { ConversationOutlineMenu } from "../conversation";
 import { Page, PageBar, PageContent, PageEdge, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
 import { KanbanBoard } from "../kanban/kanban";
@@ -472,6 +473,23 @@ describe("Page", () => {
 });
 
 describe("PageContent", () => {
+  it("adds its inset and scrolling once, however many layouts bring one", () => {
+    render(<PageContent><Page><PageContent className="inner"><Page>Content</Page></PageContent></Page></PageContent>);
+    const inner = document.querySelector(".inner")!;
+    expect(inner).not.toHaveClass("p-4");
+    expect(inner).not.toHaveClass("md:p-6");
+    expect(inner).not.toHaveClass("overflow-y-auto");
+  });
+
+  it("starts again in a dialog and in an app of its own", () => {
+    render(<PageContent><Page>
+      <PageProvider><PageContent className="app">App</PageContent></PageProvider>
+      <Dialog isOpen onOpenChange={() => {}} aria-label="Panel"><PageContent className="panel">Panel</PageContent></Dialog>
+    </Page></PageContent>);
+    expect(document.querySelector(".app")).toHaveClass("p-4", "overflow-y-auto");
+    expect(document.querySelector(".panel")).toHaveClass("p-4", "overflow-y-auto");
+  });
+
   it("owns the only scrolling inset without adding a second Page", () => {
     const { container } = render(<PageContent><Page>Content</Page></PageContent>);
     const content = container.querySelector('[data-slot="page-content"]')!;

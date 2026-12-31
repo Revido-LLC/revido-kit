@@ -3,7 +3,7 @@
   "name": "record-footer",
   "type": "registry:ui",
   "title": "RecordFooter",
-  "description": "Record create/edit footer: leading danger action, then cancel and primary.",
+  "description": "Record create/edit footer: leading danger action, then cancel and primary at the end, side by side as in a\nDialogFooter.",
   "dependencies": [
     "@revido/kit"
   ],

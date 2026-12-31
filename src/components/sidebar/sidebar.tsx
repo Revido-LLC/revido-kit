@@ -202,9 +202,14 @@ export function Sidebar({ itemSize = "md", className, children, ...props }: Side
     const menus = new MutationObserver((changes) => {
       if (!changes.some(({ target }) => target instanceof Element && target.matches('[aria-haspopup]:not([aria-expanded="true"])'))) return;
       cancelClose();
-      closeTimer.current = setTimeout(() => {
-        if (!panelRef.current?.querySelector(":focus-visible") && !panelRef.current?.matches(":hover")) endPeek();
-      }, 200);
+      let waits = 5;
+      const closeUnlessInside = () => {
+        // Focus returns to the row only after the menu has faded out, which takes longer on a busy page: wait for it.
+        const focused = document.activeElement;
+        if ((!focused || focused === document.body || focused.closest("[data-exiting]")) && waits-- > 0) closeTimer.current = setTimeout(closeUnlessInside, 50);
+        else if (!panelRef.current?.querySelector(":focus-visible") && !panelRef.current?.matches(":hover")) endPeek();
+      };
+      closeTimer.current = setTimeout(closeUnlessInside, 200);
     });
     if (panelRef.current) menus.observe(panelRef.current, { subtree: true, attributeFilter: ["aria-expanded"] });
     return () => {

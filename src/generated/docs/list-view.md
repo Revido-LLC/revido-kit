@@ -43,7 +43,8 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  | The `ListRow`s, or a function that renders one per item. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
-| `divided` | `boolean` | `false` | Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a list that fills a `Card` under its `CardHeader`, such as "Recent shipments". The list has a rule above its first row. Leave it off for a list that stands on the page. |
+| `divided` | `boolean` | `false` | Rows run edge to edge with a hairline between them (on the edge of the `CardHeader`, 12px tall padding), for a list that fills a `Card` under its `CardHeader`, such as "Recent shipments". The list has a rule above its first row. Leave it off for a list that stands on the page. |
+| `inset` | `ListInset` |  | Lines the text of the rows up with the title above the list, while the fill of a hovered or selected row is wider. `inside`: the list fills a `Card` without padding, a pane or a drawer, and its rows stay off the line around it. `outside`: the list stands in a padded `Card` or `CardContent`, and the fill reaches 12px past its edge. Ignored when `divided`. |
 | `isReorderDisabled` | `boolean` | `false` | Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users. |
 | `onReorder` | `((keys: Key[], target: Key, position: ListReorderPosition) => void)` |  | Turns on reordering: every row drags from anywhere on it (long press on touch) and shows a drag handle and move up / move down buttons. Called with the moved keys, the row they were dropped on, and which side. The app reorders its items (see `reorderListItems`). A passed `dragAndDropHooks` is ignored when this is set. Give every row an `id`; a grouped list is one `ListView` per `ListRowGroup`, each reordering on its own. |
 | `reorderDisabledReason` | `string` |  | Why reordering is locked; shown on the disabled move buttons (tooltip + screen-reader text). |
@@ -99,6 +100,19 @@ Usage fragment · Supply the application values shown below.
   <CardHeader><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
   <ListRowGroup divided label="Needs attention" count={1} />
   <ListView aria-label="Needs attention" divided>…</ListView>
+</Card>
+```
+
+### Rounded rows in a card
+
+`inset="inside"` keeps the fill of a selected row off the line around the card and lines its text up with the card header.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Card>
+  <CardHeader><CardTitle size="large"><h2>Requests</h2></CardTitle></CardHeader>
+  <ListView aria-label="Requests" inset="inside">…</ListView>
 </Card>
 ```
 
@@ -194,7 +208,7 @@ Usage fragment · Supply the application values shown below.
 - `h-row`
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
 - `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 12%) / dark oklch(0.548 0.205 269.41 / 22%))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--size-step-1` — Kit inner-part size scale step 1 (4px). Parent layouts own component dimensions. (0.25rem)
 
@@ -246,8 +260,16 @@ Usage fragment · Supply the application values shown below.
     },
     "divided": {
       "type": "boolean",
-      "description": "Rows run edge to edge with a hairline between them (24px inset, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
+      "description": "Rows run edge to edge with a hairline between them (on the edge of the `CardHeader`, 12px tall padding), for a\nlist that fills a `Card` under its `CardHeader`, such as \"Recent shipments\". The list has a\nrule above its first row. Leave it off for a list that stands on the page.",
       "default": false
+    },
+    "inset": {
+      "type": "string",
+      "enum": [
+        "inside",
+        "outside"
+      ],
+      "description": "Lines the text of the rows up with the title above the list, while the fill of a hovered or selected row is wider.\n`inside`: the list fills a `Card` without padding, a pane or a drawer, and its rows stay off the line around it.\n`outside`: the list stands in a padded `Card` or `CardContent`, and the fill reaches 12px past its edge.\nIgnored when `divided`."
     },
     "isReorderDisabled": {
       "type": "boolean",

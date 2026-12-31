@@ -13,11 +13,7 @@ describe("Pagination", () => {
     expect(screen.getByText("11–20 of 34 tasks")).toBeInTheDocument();
     const currentPage = screen.getByRole("button", { name: "Page 2" });
     expect(currentPage).toHaveAttribute("aria-current", "page");
-    expect(currentPage).toHaveClass(
-      "aria-[current=page]:hover:bg-background-active",
-      "aria-[current=page]:hover:bg-background-active",
-      "aria-[current=page]:pressed:bg-background-active",
-    );
+    expect(currentPage).toHaveClass("bg-secondary");
     expect(screen.getByRole("button", { name: "Page 1" })).not.toHaveAttribute("aria-current");
     expect(screen.queryByText(/selected/)).not.toBeInTheDocument();
   });

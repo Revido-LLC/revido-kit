@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cn } from "../../lib/cn";
+import { PageGutterRoot } from "../../lib/page-gutter";
 
 export interface AppFrameProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
@@ -50,7 +51,7 @@ export function AppFrame({ sidebar, children, contentAs: Content = "main", conte
             "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
           )}
         >
-          {children}
+          <PageGutterRoot>{children}</PageGutterRoot>
         </Content>
       </div>
     </div>

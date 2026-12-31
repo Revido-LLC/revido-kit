@@ -7,7 +7,7 @@
 - Import: `import { RecordDecisionBar } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/record-decision-bar
 
-The current viewer's decision: one primary, one secondary and a concise reason.
+The current viewer's decision: one primary, one secondary and a concise reason. In the banner of a narrow RecordDrawer its buttons stay in reach at the bottom, while the message scrolls with the record.
 
 ## When to use
 

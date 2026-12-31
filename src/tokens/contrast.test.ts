@@ -39,7 +39,7 @@ describe("clampToSrgb", () => {
 });
 
 describe("contrastReport", () => {
-  it("resolves opaque badge fills like the former tint on the page, for every theme and mode", () => {
+  it("keeps badge fills opaque and no heavier than the tint of their tone, for every theme and mode", () => {
     const pairs = [["neutral", "background-active"], ["primary", "primary-subtle"], ["success", "success-subtle"], ["warning", "warning-subtle"], ["danger", "destructive-subtle"], ["info", "info-subtle"]] as const;
     for (const theme of themes) for (const mode of ["light", "dark"] as const) {
       const { solid } = resolver(theme, mode);
@@ -47,7 +47,12 @@ describe("contrastReport", () => {
         const actual = solid(`badge-${tone}`);
         const expected = solid(tint);
         expect(actual.alpha).toBe(1);
-        for (const channel of ["r", "g", "b"] as const) expect(actual[channel]).toBeCloseTo(expected[channel], 3);
+        // A chip has a line of its own, so its fill can be light: between the page and the tint.
+        const page = solid("background");
+        for (const channel of ["r", "g", "b"] as const) {
+          expect(actual[channel], `${tone} ${mode}`).toBeGreaterThanOrEqual(Math.min(page[channel], expected[channel]) - 0.001);
+          expect(actual[channel], `${tone} ${mode}`).toBeLessThanOrEqual(Math.max(page[channel], expected[channel]) + 0.001);
+        }
       }
     }
   });

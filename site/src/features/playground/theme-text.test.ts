@@ -42,13 +42,13 @@ describe('pasting a theme', () => {
   it('says when it is only a color, and names what a link holds that is no use', () => {
     expect(importTheme('#0f766e')).toMatchObject({colorOnly: true});
     expect(importTheme(':root { --primary: #0f766e }')).not.toHaveProperty('colorOnly');
-    expect(importTheme('https://kit.revido.co/playground?show=inbox&radius.button=8&radius.card=soft')).toEqual({look: {'radius.button': 8}, skipped: ['radius.card=soft']});
+    expect(importTheme('https://kit.revido.co/playground?show=inbox&radius.button=10&radius.card=soft')).toEqual({look: {'radius.button': 10}, skipped: ['radius.card=soft']});
   });
 
   it('reads a change someone made to the code beside a link, and says when only the link counts', () => {
-    const look = {'radius.button': 8};
-    const link = 'https://kit.revido.co/playground?radius.button=8&name=Spoke+Workshop';
-    expect(importTheme(agentText(look, 'Spoke Workshop', link).replace('button: 8', 'button: 4'))).toEqual({look: {'radius.button': 4}, name: 'Spoke Workshop', skipped: []});
+    const look = {'radius.button': 10};
+    const link = 'https://kit.revido.co/playground?radius.button=10&name=Spoke+Workshop';
+    expect(importTheme(agentText(look, 'Spoke Workshop', link).replace('button: 10', 'button: 4'))).toEqual({look: {'radius.button': 4}, name: 'Spoke Workshop', skipped: []});
     // A theme without a name does not rename the one it is pasted into.
     expect(importTheme(themeCode(look))).toEqual({look, skipped: []});
     expect(importTheme(agentText(look, 'My theme', link.replace('Spoke+Workshop', 'My+theme')))).toMatchObject({name: 'My theme'});
@@ -70,8 +70,8 @@ describe('pasting a theme', () => {
     expect(lookOf(`export const theme = createTheme({
       name: 'acme', // ours
       colors: {brand: '#16a34a', 'gray': "#7A818D",},
-      /* softer */ radius: { button: 8 }, border: { strong: { light: .6 } }, surface: { page: 0 },
-    });`)).toEqual({'colors.brand': '#16A34A', 'colors.gray': '#7A818D', 'radius.button': 8, 'border.strong.light': 0.6, 'surface.page.light': '0'});
+      /* softer */ radius: { button: 10 }, border: { strong: { light: .6 } }, surface: { page: 0 },
+    });`)).toEqual({'colors.brand': '#16A34A', 'colors.gray': '#7A818D', 'radius.button': 10, 'border.strong.light': 0.6, 'surface.page.light': '0'});
     expect(readObject('{a: alert(1)}')).toBeUndefined();
     expect(readObject('{a: {b: 1}')).toBeUndefined();
     expect(readObject('{"__proto__": {"x": 1}}')).toBeDefined();
@@ -79,12 +79,12 @@ describe('pasting a theme', () => {
   });
 
   it('says what it left out', () => {
-    expect(importTheme('createTheme({ name: "acme", radius: { button: 8, tab: 3 }, font: { sans: "Comic Sans MS", mono: "x" } })')).toEqual({name: 'acme', look: {'radius.button': 8}, skipped: ['radius.tab', 'font.sans']});
+    expect(importTheme('createTheme({ name: "acme", radius: { button: 10, tab: 3 }, font: { sans: "Comic Sans MS", mono: "x" } })')).toEqual({name: 'acme', look: {'radius.button': 10}, skipped: ['radius.tab', 'font.sans']});
   });
 
   it('takes the light colors, corners and font of a shadcn/ui theme', () => {
-    const css = `:root { --radius: 0.625rem; --primary: oklch(0.548 0.205 269.41); --destructive: 0 84% 40%; --font-sans: Geist, sans-serif; } .dark { --primary: #ffffff; }`;
-    expect(lookOf(css)).toMatchObject({'colors.brand': '#4460E6', 'colors.error': '#BC1010', 'radius.button': 8, 'radius.card': 10, 'font.sans': 'geist'});
+    const css = `:root { --radius: 0.875rem; --primary: oklch(0.548 0.205 269.41); --destructive: 0 84% 40%; --font-sans: Geist, sans-serif; } .dark { --primary: #ffffff; }`;
+    expect(lookOf(css)).toMatchObject({'colors.brand': '#4460E6', 'colors.error': '#BC1010', 'radius.button': 12, 'radius.card': 14, 'font.sans': 'geist'});
   });
 
   it('explains itself when there is nothing to use', () => {

@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
-import { cn } from "../../lib/cn";
-import { interactiveCard } from "../../lib/surface-styles";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
@@ -104,8 +102,8 @@ export const { meta, examples } = defineExamples(
       name: "Divided in a card",
       description: "`divided` rows span the card under its header, with a hairline between them: a dashboard card of recent items.",
       render: () => (
-        <Card className={cn(interactiveCard, "w-full max-w-xl")}>
-          <CardHeader className="flex flex-row items-center justify-between gap-3 border-b px-4 py-3">
+        <Card className="w-full max-w-xl">
+          <CardHeader>
             <CardTitle size="large"><h2>Recent shipments</h2></CardTitle>
             <CardAction className="self-center"><Button variant="outline" size="sm">All shipments</Button></CardAction>
           </CardHeader>
@@ -130,8 +128,8 @@ export const { meta, examples } = defineExamples(
       name: "Divided groups in a card",
       description: "`ListRowGroup divided` insets the heading like the divided rows and the card header.",
       render: () => (
-        <Card className={cn(interactiveCard, "w-full max-w-xl")}>
-          <CardHeader className="flex flex-row items-center justify-between gap-3 border-b px-4 py-3"><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
+        <Card className="w-full max-w-xl">
+          <CardHeader><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
           <ListRowGroup divided label="Needs attention" count={1} />
           <ListView aria-label="Needs attention" divided>
             <ListRow id="1" title="Sem van Dijk" subtitle="Eindhoven · PostNL" trailing={<Badge tone="warning">Needs attention</Badge>} />
@@ -146,6 +144,23 @@ export const { meta, examples } = defineExamples(
   <CardHeader><CardTitle size="large"><h2>Shipments</h2></CardTitle></CardHeader>
   <ListRowGroup divided label="Needs attention" count={1} />
   <ListView aria-label="Needs attention" divided>…</ListView>
+</Card>`,
+    },
+    {
+      name: "Rounded rows in a card",
+      description: "`inset=\"inside\"` keeps the fill of a selected row off the line around the card and lines its text up with the card header.",
+      render: () => (
+        <Card className="w-full max-w-xl">
+          <CardHeader><CardTitle size="large"><h2>Requests</h2></CardTitle></CardHeader>
+          <ListView aria-label="Requests" inset="inside" defaultSelectedKeys={["1"]}>
+            <ListRow id="1" title="Login page shows an error" subtitle="Acme · 14:11" trailing={<Badge tone="info">New</Badge>} />
+            <ListRow id="2" title="Add an export to the report" subtitle="Harbor Studio · 09:20" />
+          </ListView>
+        </Card>
+      ),
+      code: `<Card>
+  <CardHeader><CardTitle size="large"><h2>Requests</h2></CardTitle></CardHeader>
+  <ListView aria-label="Requests" inset="inside">…</ListView>
 </Card>`,
     },
     { name: "Icon beside first line", description: "A two-line row keeps its leading icon beside the title.", render: () => <ListView aria-label="Projects" className="max-w-sm"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>, code: '<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>' },

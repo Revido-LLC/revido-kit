@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { ListRowButton } from "@revido/kit";`
+- Import: `import { ListRowButton, ListRows } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/list-row-button
 
 An accessible list row opener with consistent wrapping and optional metadata. Separate actions belong beside it.
@@ -60,6 +60,21 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListRowButton title="Customer enquiry" description={excerpt} meta={time} onPress={open} />
+```
+
+### List in a card
+
+ListRows owns the space around and between the rows, so a selected row never touches the line of the card.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Card>
+  <ListRows role="group" aria-label="Messages">
+    <ListRowButton title="Customer enquiry" description={excerpt} meta={time} selected />
+    <ListRowButton title="Welcome reply" description="A team template" />
+  </ListRows>
+</Card>
 ```
 
 ## Tokens

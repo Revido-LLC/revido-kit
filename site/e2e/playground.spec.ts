@@ -33,11 +33,11 @@ test.describe('the editor', () => {
     await choose(page,send(page),'Primary button');
     // Its own values, not the ones of the card or the page around it.
     await expect(panel(page).getByRole('slider')).toHaveCount(2);
-    await panel(page).getByRole('button',{name:'8',exact:true}).click();
-    await expect.poll(() => css(send(page),'border-top-left-radius')).toBe('8px');
+    await panel(page).getByRole('button',{name:'12',exact:true}).click();
+    await expect.poll(() => css(send(page),'border-top-left-radius')).toBe('12px');
     await panel(page).getByRole('slider',{name:/Corners/}).press('ArrowRight');
-    await expect.poll(() => css(send(page),'border-top-left-radius')).toBe('9px');
-    await expect(page).toHaveURL(/\?radius\.button=9$/);
+    await expect.poll(() => css(send(page),'border-top-left-radius')).toBe('13px');
+    await expect(page).toHaveURL(/\?radius\.button=13$/);
     // The other buttons are marked, because the same value changes them.
     await expect.poll(() => stage(page).locator('[data-mark=shared]').count(),{timeout:20_000}).toBeGreaterThan(2);
     await expect(panel(page).getByText(/^Also changes ghost button/)).toBeVisible({timeout:20_000});
@@ -78,7 +78,7 @@ test.describe('the editor', () => {
   });
 
   test('looking for values leaves the app exactly as it was', async ({page}) => {
-    await open(page,'?shadow.button=1&frame.inset=8');
+    await open(page,'?shadow.button=1.5&frame.inset=8');
     const scope = stage(page).locator('[data-slot=kit-theme-scope]').first();
     const before = await scope.getAttribute('style');
     await scope.evaluate(element => {
@@ -176,9 +176,9 @@ test.describe('the editor', () => {
   });
 
   test('split shows dark and light at once, with a divider that moves', async ({page}) => {
-    await open(page,'?mode=both&radius.button=8');
+    await open(page,'?mode=both&radius.button=12');
     expect(await css(stage(page,'dark').locator('[data-slot=stage-page]'),'background-color')).not.toBe(await css(stage(page).locator('[data-slot=stage-page]'),'background-color'));
-    expect(await css(send(page,'dark'),'border-top-left-radius')).toBe('8px');
+    expect(await css(send(page,'dark'),'border-top-left-radius')).toBe('12px');
     const divider = page.getByRole('slider',{name:'Dark and light'});
     await divider.press('End');
     await expect(divider).toHaveAttribute('aria-valuenow','98');
@@ -224,11 +224,11 @@ test.describe('the editor', () => {
   });
 
   test('before and after puts the Kit next to the theme', async ({page}) => {
-    await open(page,'?radius.button=8');
+    await open(page,'?radius.button=12');
     await page.getByRole('button',{name:'Before and after'}).click();
     await expect(page).toHaveURL(/compare=1/);
-    await expect.poll(() => css(send(page,'kit'),'border-top-left-radius'),{timeout:30_000}).toBe('9999px');
-    expect(await css(send(page),'border-top-left-radius')).toBe('8px');
+    await expect.poll(() => css(send(page,'kit'),'border-top-left-radius'),{timeout:30_000}).toBe('8px');
+    expect(await css(send(page),'border-top-left-radius')).toBe('12px');
     await page.getByRole('button',{name:'Before and after'}).click();
     await expect(page.locator('iframe')).toHaveCount(1);
   });
@@ -289,11 +289,11 @@ test.describe('the editor', () => {
   });
 
   test('a pasted color only changes the brand color', async ({page}) => {
-    await open(page,'?radius.button=8');
+    await open(page,'?radius.button=12');
     await panel(page).getByRole('button',{name:'Paste a theme'}).click();
     await page.getByRole('dialog').getByRole('textbox').fill('#be2363');
     await page.getByRole('dialog').getByRole('button',{name:'Use this'}).click();
-    await expect(page).toHaveURL(/\?radius\.button=8&colors\.brand=BE2363$/);
+    await expect(page).toHaveURL(/\?radius\.button=12&colors\.brand=BE2363$/);
   });
 
   test('a theme of another kit can be pasted, and undone', async ({page}) => {
@@ -357,12 +357,12 @@ test.describe('the editor', () => {
     await open(page,'?radius.button=soft&radius.badge=4');
     await expect(page.locator('[data-ignored]')).toHaveText('radius.button=soft');
     await choose(page,send(page),'Primary button');
-    await panel(page).getByRole('button',{name:'8',exact:true}).click();
+    await panel(page).getByRole('button',{name:'12',exact:true}).click();
     await expect(page.locator('[data-ignored]')).toHaveCount(0);
-    await expect(page).toHaveURL(/radius\.button=8&radius\.badge=4$/);
+    await expect(page).toHaveURL(/radius\.button=12&radius\.badge=4$/);
     await page.reload();
     await ready(page);
-    expect(await css(send(page),'border-top-left-radius')).toBe('8px');
+    expect(await css(send(page),'border-top-left-radius')).toBe('12px');
   });
 });
 
@@ -396,11 +396,11 @@ test.describe('the plain views for scripts', () => {
   const corner = (page: Page, variant: string) => page.locator(`[data-look=${variant}]`).getByRole('button',{name:'Save'}).evaluate(button => getComputedStyle(button).borderRadius);
 
   test('a bare link shows components in their theme beside the unchanged Kit', async ({page}) => {
-    await open(page,'?show=button&radius.button=8&mode=both&bare=1');
+    await open(page,'?show=button&radius.button=12&mode=both&bare=1');
     await expect(page.locator('[data-specimen=button] [data-look]')).toHaveCount(4);
     for (const mode of ['light','dark']) {
-      expect(await corner(page,`theme-${mode}`)).toBe('8px');
-      expect(await corner(page,`kit-${mode}`)).toBe('9999px');
+      expect(await corner(page,`theme-${mode}`)).toBe('12px');
+      expect(await corner(page,`kit-${mode}`)).toBe('8px');
     }
     await expect(page.locator('[data-ignored]')).toHaveCount(0);
   });

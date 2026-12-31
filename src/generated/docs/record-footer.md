@@ -1,13 +1,15 @@
 # RecordFooter
 
-> Record create/edit footer: leading danger action, then cancel and primary.
+> Record create/edit footer: leading danger action, then cancel and primary at the end, side by side as in a
+DialogFooter.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { RecordFooter } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/record-footer
 
-Record create/edit footer: leading danger action, then cancel and primary. Stacks on phones.
+Record create/edit footer: leading danger action, then cancel and primary at the end, side by side as in a
+DialogFooter. The buttons take a second line only when they do not fit. In a narrow record the hint has its own line.
 
 ## When to use
 

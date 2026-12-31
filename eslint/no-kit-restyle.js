@@ -4,13 +4,8 @@
 // their own rule, `revido-kit/no-margin`. Only static strings are checked.
 
 import { classStrings, classTokens } from "./class-strings.js";
-import { classifyClass, DEFAULT_KIT_SOURCES, findRestyle } from "./restyle.js";
-
-function matchesSource(source, sources) {
-  return sources.some((entry) =>
-    entry.endsWith("*") ? source.startsWith(entry.slice(0, -1)) : source === entry,
-  );
-}
+import { kitComponent } from "./kit-import.js";
+import { DEFAULT_KIT_SOURCES, findRestyle, restyleGroup } from "./restyle.js";
 
 /** Prop suggestions as one "Use …." sentence, then each note as written. */
 function hintText({ hints, notes }) {
@@ -46,36 +41,20 @@ const noKitRestyle = {
     const rule = context.id || "revido-kit/no-kit-restyle";
     const sourceCode = context.sourceCode ?? context.getSourceCode();
 
-    /** Resolve a JSX tag name to its imported Kit name, or null. */
-    function resolveImported(node, name) {
-      let scope = sourceCode.getScope(node);
-      let variable = null;
-      for (; scope; scope = scope.upper) {
-        variable = scope.set.get(name);
-        if (variable) break;
-      }
-      const def = variable?.defs[0];
-      if (!def || def.type !== "ImportBinding" || def.node.type !== "ImportSpecifier") return null;
-      const decl = def.parent;
-      if (decl.importKind === "type" || def.node.importKind === "type") return null;
-      if (typeof decl.source.value !== "string" || !matchesSource(decl.source.value, sources)) return null;
-      return def.node.imported.name ?? def.node.imported.value;
-    }
-
     return {
       JSXOpeningElement(node) {
-        if (node.name.type !== "JSXIdentifier") return;
-        const component = resolveImported(node, node.name.name);
+        const component = kitComponent(sourceCode, node, sources);
         if (!component) return;
         if (only && !only.includes(component)) return;
         if (except.includes(component)) return;
         for (const attr of node.attributes) {
           if (attr.type !== "JSXAttribute" || attr.name.name !== "className" || !attr.value) continue;
-          const found = findRestyle(component, classStrings(attr.value).flatMap(classTokens));
+          const all = classStrings(attr.value).flatMap(classTokens);
+          const found = findRestyle(component, all);
           if (!found) continue;
           const groups = [];
           for (const cls of found.classes) {
-            const group = classifyClass(cls);
+            const group = restyleGroup(component, cls, all);
             if (group && group !== "placement" && !groups.includes(group)) groups.push(group);
           }
           context.report({

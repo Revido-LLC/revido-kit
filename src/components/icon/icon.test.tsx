@@ -121,16 +121,16 @@ describe("IconTile", () => {
   it("defaults to a decorative neutral soft square", () => {
     const { container } = render(<IconTile as={Inbox} />);
     const tile = container.querySelector('[data-slot="icon-tile"]')!;
-    expect(tile).toHaveClass("size-(--size-step-8)", "rounded-card", "bg-background-sunken");
+    expect(tile).toHaveClass("size-(--size-step-8)", "rounded-control", "bg-background-sunken");
     expect(tile).toHaveAttribute("aria-hidden", "true");
     expect(tile.querySelector("svg")).toHaveClass("size-(--size-step-4)", "text-foreground");
     expect(screen.queryByRole("img")).toBeNull();
   });
 
   it.each([
-    ["sm", "size-(--size-step-6)", "rounded-control", "12"],
-    ["md", "size-(--size-step-8)", "rounded-card", "16"],
-    ["lg", "size-(--size-step-10)", "rounded-card", "20"],
+    ["sm", "size-(--size-step-6)", "rounded-sm", "12"],
+    ["md", "size-(--size-step-8)", "rounded-control", "16"],
+    ["lg", "size-(--size-step-10)", "rounded-control", "20"],
   ] as const)("maps %s container and icon sizes", (size, sizeClass, radius, iconPixels) => {
     render(<IconTile as={Inbox} size={size} label="Inbox" />);
     const tile = screen.getByRole("img", { name: "Inbox" });
@@ -155,10 +155,9 @@ describe("IconTile", () => {
     expect(tile.querySelector("svg")).toHaveClass(`text-${text}`);
     rerender(<IconTile as={Inbox} tone={tone} variant="outline" label="Inbox" />);
     tile = screen.getByRole("img");
-    expect(tile).toHaveClass("bg-transparent", "border");
+    // A raised tile, the same in every tone: only the glyph carries the tone.
+    expect(tile).toHaveClass("bg-background-control", "border", "border-border", "shadow-control");
     expect(tile).not.toHaveClass(`bg-${soft}`);
-    const border = tone === "default" || tone === "secondary" || tone === "tertiary" ? "border-border-strong" : `border-${solid}/40`;
-    expect(tile).toHaveClass(border);
     expect(tile.querySelector("svg")).toHaveClass(`text-${text}`);
     rerender(<IconTile as={Inbox} tone={tone} variant="solid" label="Inbox" />);
     tile = screen.getByRole("img");
@@ -175,16 +174,16 @@ describe("IconTile", () => {
     }
   });
 
-  it("renders the layered ring variant with semantic border, soft fill, halo ring, and JSON icon name", () => {
+  it("renders the layered ring variant with soft fill, a halo inside its own size, and JSON icon name", () => {
     render(<IconTile name="sparkles" variant="ring" tone="primary" size="lg" label="AI ready" />);
     const tile = screen.getByRole("img", { name: "AI ready" });
     expect(tile).toHaveAttribute("data-slot", "icon-tile");
     expect(tile).toHaveAttribute("data-variant", "ring");
     expect(tile).toHaveAttribute("data-tone", "primary");
     expect(tile.className).toContain("bg-primary-subtle");
-    expect(tile.className).toContain("border-primary/40");
-    expect(tile.className).toContain("ring-4");
-    expect(tile.className).toContain("ring-primary/15");
+    expect(tile).toHaveClass("size-(--size-step-10)", "border-4", "border-primary/8", "bg-clip-padding", "inset-ring-1", "inset-ring-primary/25");
+    // An outer ring would reach past the tile and touch the marker beside it.
+    expect(tile.className).not.toMatch(/(^|\s)ring-/);
   });
 
   it("forwards the container ref and DOM props", () => {

@@ -3,7 +3,7 @@ import type { RuntimeManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const runtimeManifest: RuntimeManifest = {
-  "kitVersion": "0.38.0",
+  "kitVersion": "0.39.0",
   "schemaVersion": 1,
   "components": [
     {
@@ -937,6 +937,7 @@ export const runtimeManifest: RuntimeManifest = {
           "variant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}]},
           "size": {"anyOf":[{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}]},
           "shape": {"anyOf":[{"type":"string","enum":["button","pill","control"]},{"type":"null"}]},
+          "height": {"anyOf":[{"type":"string","enum":["fixed","content"]},{"type":"null"}]},
           "asChild": {"type":"boolean"},
           "href": {"type":"string"},
           "reloadDocument": {"type":"boolean"},
@@ -2321,6 +2322,7 @@ export const runtimeManifest: RuntimeManifest = {
           "variant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}]},
           "size": {"anyOf":[{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}]},
           "shape": {"anyOf":[{"type":"string","enum":["button","pill","control"]},{"type":"null"}]},
+          "height": {"anyOf":[{"type":"string","enum":["fixed","content"]},{"type":"null"}]},
           "asChild": {"type":"boolean"},
           "href": {"type":"string"},
           "reloadDocument": {"type":"boolean"},
@@ -3059,6 +3061,8 @@ export const runtimeManifest: RuntimeManifest = {
           "itemLabel": {"type":"string"},
           "density": {"type":"string","enum":["compact","comfortable"]},
           "striped": {"type":"boolean"},
+          "narrowLayout": {"type":"string","enum":["stack","scroll"]},
+          "narrowColumns": {"type":"object","properties":{},"additionalProperties":{"type":"string","enum":["meta","labelled","end","hidden"]}},
           "stickyFirstColumn": {"type":"boolean"},
           "stickyHeader": {"type":"boolean"},
           "stickyBottomRowId": {"type":"string"},
@@ -3318,6 +3322,7 @@ export const runtimeManifest: RuntimeManifest = {
           "variant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}]},
           "size": {"anyOf":[{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}]},
           "shape": {"anyOf":[{"type":"string","enum":["button","pill","control"]},{"type":"null"}]},
+          "height": {"anyOf":[{"type":"string","enum":["fixed","content"]},{"type":"null"}]},
           "asChild": {"type":"boolean"},
           "href": {"type":"string"},
           "reloadDocument": {"type":"boolean"},
@@ -6407,6 +6412,7 @@ export const runtimeManifest: RuntimeManifest = {
           "variant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}]},
           "size": {"anyOf":[{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}]},
           "shape": {"anyOf":[{"type":"string","enum":["button","pill","control"]},{"type":"null"}]},
+          "height": {"anyOf":[{"type":"string","enum":["fixed","content"]},{"type":"null"}]},
           "reloadDocument": {"type":"boolean"},
           "loading": {"type":"boolean"},
           "pending": {"type":"boolean"},
@@ -6815,6 +6821,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "shape": {"anyOf":[{"type":"string","enum":["button","pill","control"]},{"type":"null"}]},
+          "height": {"anyOf":[{"type":"string","enum":["fixed","content"]},{"type":"null"}]},
           "asChild": {"type":"boolean"},
           "href": {"type":"string"},
           "reloadDocument": {"type":"boolean"},
@@ -7303,6 +7310,22 @@ export const runtimeManifest: RuntimeManifest = {
       "actions": []
     },
     {
+      "name": "ListRows",
+      "import": "@revido/kit",
+      "props": {
+        "type": "object",
+        "properties": {"children":{"x-kit":"node"},"inset":{"type":"string","enum":["inside","outside"]},"className":{"type":"string"},"id":{"type":"string"}},
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["children"]
+      },
+      "aria": true,
+      "inherits": {"from":"Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes"},
+      "slots": ["children"],
+      "events": [],
+      "actions": []
+    },
+    {
       "name": "ListView",
       "import": "@revido/kit",
       "props": {
@@ -7312,6 +7335,7 @@ export const runtimeManifest: RuntimeManifest = {
           "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "density": {"type":"string","enum":["default","compact"]},
           "divided": {"type":"boolean"},
+          "inset": {"type":"string","enum":["inside","outside"]},
           "isReorderDisabled": {"type":"boolean"},
           "reorderDisabledReason": {"type":"string"},
           "id": {"type":"string"},
@@ -8884,6 +8908,7 @@ export const runtimeManifest: RuntimeManifest = {
           "variant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}]},
           "size": {"anyOf":[{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}]},
           "shape": {"anyOf":[{"type":"string","enum":["button","pill","control"]},{"type":"null"}]},
+          "height": {"anyOf":[{"type":"string","enum":["fixed","content"]},{"type":"null"}]},
           "asChild": {"type":"boolean"},
           "href": {"type":"string"},
           "reloadDocument": {"type":"boolean"},
@@ -11130,6 +11155,7 @@ export const runtimeManifest: RuntimeManifest = {
           "variant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}]},
           "size": {"anyOf":[{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}]},
           "shape": {"anyOf":[{"type":"string","enum":["button","pill","control"]},{"type":"null"}]},
+          "height": {"anyOf":[{"type":"string","enum":["fixed","content"]},{"type":"null"}]},
           "asChild": {"type":"boolean"},
           "href": {"type":"string"},
           "reloadDocument": {"type":"boolean"},
@@ -11792,6 +11818,7 @@ export const runtimeManifest: RuntimeManifest = {
           "variant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}]},
           "size": {"anyOf":[{"type":"string","enum":["xs","sm","md","lg","icon-xs","icon-sm","icon","icon-lg"]},{"type":"null"}]},
           "shape": {"anyOf":[{"type":"string","enum":["button","pill","control"]},{"type":"null"}]},
+          "height": {"anyOf":[{"type":"string","enum":["fixed","content"]},{"type":"null"}]},
           "asChild": {"type":"boolean"},
           "href": {"type":"string"},
           "reloadDocument": {"type":"boolean"},
@@ -12824,6 +12851,21 @@ export const runtimeManifest: RuntimeManifest = {
       "aria": true,
       "inherits": {"from":"Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes"},
       "slots": ["children"],
+      "events": [],
+      "actions": []
+    },
+    {
+      "name": "TableTitle",
+      "import": "@revido/kit",
+      "props": {
+        "type": "object",
+        "properties": {"detail":{"x-kit":"node"},"leading":{"x-kit":"node"},"children":{"x-kit":"node"},"className":{"type":"string"},"id":{"type":"string"}},
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "aria": true,
+      "inherits": {"from":"Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes"},
+      "slots": ["detail","leading","children"],
       "events": [],
       "actions": []
     },

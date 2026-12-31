@@ -18,6 +18,8 @@ export interface KitEslintOptions {
    * needs a `spacing-exception: <reason>` comment on its line or the line above.
    */
   margins?: "warn" | "error" | "off";
+  /** Severity of `revido-kit/no-cut-off-button` (default "warn"): a Button is one line high, so several lines need `height="content"`. */
+  cutOffButtons?: "warn" | "error" | "off";
   /**
    * Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when
    * restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to

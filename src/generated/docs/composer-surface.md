@@ -57,7 +57,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-dialog` — Dialogs and sheets. (1rem)
 
 ## Related
 

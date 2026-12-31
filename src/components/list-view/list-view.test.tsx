@@ -60,13 +60,24 @@ describe("ListView", () => {
     expect(screen.getByText("4")).toBeTruthy();
   });
 
-  it("insets a divided group heading like the divided rows (16px, not 8px)", () => {
+  it("keeps inset rows off the edge of the list, and lets divided win", () => {
+    const view = (props: object) => render(<ListView aria-label="Tasks" {...props}><ListRow id="1" title="One" /></ListView>);
+    const { unmount } = view({ inset: "inside" });
+    expect(screen.getByRole("grid")).toHaveClass("gap-1", "p-1", "md:p-3");
+    expect(screen.getByRole("grid")).toHaveAttribute("data-inset", "inside");
+    unmount();
+    view({ inset: "inside", divided: true });
+    expect(screen.getByRole("grid")).not.toHaveClass("p-1");
+    expect(screen.getByRole("grid")).not.toHaveAttribute("data-inset");
+  });
+
+  it("insets a divided group heading like the divided rows and the card header", () => {
     const { rerender, container } = render(<ListRowGroup label="Done" />);
     const heading = () => container.querySelector('[data-slot="list-row-group"]')!;
     expect(heading()).toHaveClass("px-2");
     expect(heading()).not.toHaveClass("px-4");
     rerender(<ListRowGroup label="Done" divided />);
-    expect(heading()).toHaveClass("px-4");
+    expect(heading()).toHaveClass("px-(--card-inset,var(--size-step-4))");
     expect(heading()).not.toHaveClass("px-2");
   });
 

@@ -57,9 +57,9 @@ const items = [
 ## Tokens
 
 - `--overlay` — Role: modal backdrop tier below dialog panels. Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
-- `--background-dialog` — Dialog, Sheet, RecordDrawer and Peek surface. (oklch(0.99 0.0022 75) / dark oklch(0.27 0.0065 75))
+- `--background-dialog` — Dialog, Sheet, RecordDrawer and Peek surface. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
-- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+- `--radius-dialog` — Dialogs and sheets. (1rem)
 
 ## Related
 

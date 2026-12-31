@@ -34,7 +34,7 @@ place it above a `ListView`, one `ListView` per group (each group reorders on it
 |---|---|---|---|
 | `label` (required) | `ReactNode` |  | Group heading (e.g. status name). |
 | `count` | `number \| string` |  | Optional count badge text. |
-| `divided` | `boolean` | `false` | Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows (and the `CardHeader`) instead of the 8px of a free-standing list. |
+| `divided` | `boolean` | `false` | Set when the group's `ListView` is `divided`: the heading takes the same inset as the rows (and the `CardHeader`) instead of the 8px of a free-standing list. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -61,7 +61,7 @@ Usage fragment · Supply the application values shown below.
 - `h-row`
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 8%))
 - `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 12%) / dark oklch(0.548 0.205 269.41 / 22%))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--size-step-1` — Kit inner-part size scale step 1 (4px). Parent layouts own component dimensions. (0.25rem)
 
@@ -104,7 +104,7 @@ Usage fragment · Supply the application values shown below.
     },
     "divided": {
       "type": "boolean",
-      "description": "Set when the group's `ListView` is `divided`: the heading takes the same 24px inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
+      "description": "Set when the group's `ListView` is `divided`: the heading takes the same inset as the rows\n(and the `CardHeader`) instead of the 8px of a free-standing list.",
       "default": false
     },
     "children": {

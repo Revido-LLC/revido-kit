@@ -3,6 +3,7 @@
 import { ArrowUp, Copy, Globe, MoreHorizontal, Paperclip, Play, Reply, Smartphone, Smile } from "lucide-react";
 import { useRef, useState } from "react";
 import { defineExamples } from "../../lib/examples";
+import { formatDate } from "../../lib/format-date";
 import type { KitMessages } from "../../lib/messages";
 import { KitProvider } from "../../providers/kit-provider";
 import { EditorReadOnly } from "../../editor/read-only";
@@ -80,7 +81,7 @@ export function ChatThreadExample({ nl = false }: { nl?: boolean }) {
           {section.groups.map((group) => group.direction === "system" ? <ChatSystemNotice key={group.key}>{group.items[0]!.body}</ChatSystemNotice> : <div key={group.key}>
             {group.key === "quote" ? <div className="pb-3"><ChatUnreadDivider count={3} /></div> : null}
             <ChatMessageGroup direction={group.direction} sender={group.direction === "in" ? "Sarah de Vries" : pick("You", "Jij")} originLabel={group.key === "yes" ? pick("You · via phone", "Jij · via telefoon") : undefined}>
-              {group.items.map((item, index) => <ChatBubble key={item.id} messageId={item.id} sender={item.direction === "in" ? "Sarah" : pick("You", "Jij")} time={new Intl.DateTimeFormat(nl ? "nl-NL" : "en-GB", { timeZone: "Europe/Amsterdam", timeStyle: "short" }).format(new Date(item.timestamp))} dateTime={item.timestamp} direction={item.direction === "out" ? "out" : "in"} position={group.items.length === 1 ? "single" : index === 0 ? "first" : index === group.items.length - 1 ? "last" : "middle"}
+              {group.items.map((item, index) => <ChatBubble key={item.id} messageId={item.id} sender={item.direction === "in" ? "Sarah" : pick("You", "Jij")} time={formatDate(item.timestamp, { format: "time", locale: nl ? "nl-NL" : "en-GB", timeZone: "Europe/Amsterdam" })} dateTime={item.timestamp} direction={item.direction === "out" ? "out" : "in"} position={group.items.length === 1 ? "single" : index === 0 ? "first" : index === group.items.length - 1 ? "last" : "middle"}
                 text={item.body.replaceAll("*", "")} status={item.direction === "out" ? item.id === "failed" && !retried ? "failed" : "read" : undefined} onRetry={() => setRetried(true)} deleted={item.id === "deleted"} edited={item.id === "reply"}
                 quote={item.id === "quote" ? { messageId: "yes", sender: pick("You", "Jij"), text: pick("Thursday between 14:00 and 16:00.", "Donderdag tussen 14:00 en 16:00.") } : undefined} onQuoteClick={quoteClick}
                 reactions={item.id === "reply" ? [{ emoji: "🙌", count: reacted ? 2 : 1, selected: reacted, onPress: () => setReacted(!reacted) }] : []}

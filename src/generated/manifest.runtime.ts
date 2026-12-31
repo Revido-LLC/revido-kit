@@ -3,7 +3,7 @@ import type { RuntimeManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const runtimeManifest: RuntimeManifest = {
-  "kitVersion": "0.40.0",
+  "kitVersion": "0.41.0",
   "schemaVersion": 1,
   "components": [
     {
@@ -3243,6 +3243,30 @@ export const runtimeManifest: RuntimeManifest = {
       },
       "slots": ["label","description"],
       "events": [{"name":"onOpenChange"}],
+      "actions": []
+    },
+    {
+      "name": "DateText",
+      "import": "@revido/kit",
+      "props": {
+        "type": "object",
+        "properties": {
+          "value": {"anyOf":[{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"string"},{"type":"number"},{"type":"null"}]},
+          "format": {"type":"string","enum":["auto","relative","date","dateTime","time"]},
+          "timeZone": {"type":"string"},
+          "now": {"anyOf":[{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"number"}]},
+          "fallback": {"x-kit":"node"},
+          "className": {"type":"string"},
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["value"]
+      },
+      "aria": true,
+      "inherits": {"from":"Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes"},
+      "slots": ["fallback"],
+      "events": [],
       "actions": []
     },
     {
@@ -8995,6 +9019,32 @@ export const runtimeManifest: RuntimeManifest = {
       "actions": []
     },
     {
+      "name": "PersonName",
+      "import": "@revido/kit",
+      "props": {
+        "type": "object",
+        "properties": {
+          "name": {"anyOf":[{"type":"string"},{"type":"null"}]},
+          "src": {"anyOf":[{"type":"string"},{"type":"null"}]},
+          "size": {"type":"string","enum":["lg","md","sm"]},
+          "shape": {"type":"string","enum":["person","company"]},
+          "color": {"type":"string","enum":["neutral","auto","amber","blue","cyan","green","lime","pink","red","violet"]},
+          "description": {"x-kit":"node"},
+          "fallback": {"x-kit":"node"},
+          "className": {"type":"string"},
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["name"]
+      },
+      "aria": true,
+      "inherits": {"from":"Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes"},
+      "slots": ["description","fallback"],
+      "events": [],
+      "actions": []
+    },
+    {
       "name": "PhoneField",
       "import": "@revido/kit",
       "props": {
@@ -11248,6 +11298,33 @@ export const runtimeManifest: RuntimeManifest = {
       "actions": []
     },
     {
+      "name": "SectionHeading",
+      "import": "@revido/kit",
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {"x-kit":"node"},
+          "level": {"type":"number","enum":[1,2,3,4,5,6]},
+          "size": {"type":"string","enum":["lg","md","sm"]},
+          "headingId": {"type":"string"},
+          "count": {"type":"number"},
+          "description": {"x-kit":"node"},
+          "actions": {"x-kit":"node"},
+          "children": {"x-kit":"node"},
+          "className": {"type":"string"},
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["title"]
+      },
+      "aria": true,
+      "inherits": {"from":"Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes"},
+      "slots": ["title","description","actions","children"],
+      "events": [],
+      "actions": []
+    },
+    {
       "name": "SegmentedControl",
       "import": "@revido/kit",
       "props": {
@@ -12483,6 +12560,40 @@ export const runtimeManifest: RuntimeManifest = {
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes"},
       "slots": ["children"],
+      "events": [],
+      "actions": []
+    },
+    {
+      "name": "Status",
+      "import": "@revido/kit",
+      "props": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "object",
+            "properties": {
+              "values": {"type":"array","items":{"type":"string"}},
+              "get": {"x-kit-unsupported":"Function or render prop; needs app code."},
+              "label": {"x-kit-unsupported":"Function or render prop; needs app code."},
+              "has": {"x-kit-unsupported":"Function or render prop; needs app code."},
+              "options": {"x-kit-unsupported":"Function or render prop; needs app code."}
+            },
+            "required": ["values","get","label","has","options"],
+            "additionalProperties": false
+          },
+          "value": {"type":"string"},
+          "variant": {"type":"string","enum":["badge","label"]},
+          "size": {"type":"string","enum":["md","sm"]},
+          "className": {"type":"string"},
+          "id": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": ["of","value"]
+      },
+      "aria": true,
+      "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes"},
+      "slots": [],
       "events": [],
       "actions": []
     },

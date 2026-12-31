@@ -5,6 +5,7 @@ import { useRef, type ReactNode } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
+import { Icon } from "../icon/icon";
 import { Conversation, ConversationOutlineMenu } from "../conversation";
 import { Message } from "../message";
 import { PageBar } from "./page-bar";
@@ -28,10 +29,10 @@ function SidebarColumn({ children }: { children: ReactNode }) {
 }
 
 function Bar({ save, audience, title = "Portal access overview", headingLevel = 4 }: { save: SaveState; audience: Audience; title?: string; headingLevel?: 2 | 4 }) {
-  const saveControl = save === "failed" ? <span className="inline-flex items-center gap-1 text-xs text-warning"><TriangleAlert aria-hidden className="size-(--size-step-3)" /><span className="hidden md:inline">Save failed</span><Button size="xs" variant="ghost" aria-label="Retry saving">Retry</Button></span>
-    : save === "saving" ? <span className="inline-flex items-center gap-1 text-xs text-foreground-tertiary"><LoaderCircle aria-hidden className="size-(--size-step-3) animate-spin motion-reduce:animate-none" /><span className="hidden md:inline">Saving…</span><span className="sr-only md:hidden">Saving</span></span>
-    : save === "not-saved" ? <span className="inline-flex items-center gap-1 text-xs text-foreground-tertiary"><CircleDot aria-hidden className="size-(--size-step-3)" /><span className="hidden md:inline">Not saved yet</span><span className="sr-only md:hidden">Not saved yet</span></span>
-    : <span className="inline-flex items-center text-xs text-foreground-tertiary"><Check aria-hidden className="size-(--size-step-3)" /><span className="sr-only">Saved</span></span>;
+  const saveControl = save === "failed" ? <span className="inline-flex items-center gap-1 text-xs text-warning"><Icon as={TriangleAlert} size="xs" tone="inherit" /><span className="hidden md:inline">Save failed</span><Button size="xs" variant="ghost" aria-label="Retry saving">Retry</Button></span>
+    : save === "saving" ? <span className="inline-flex items-center gap-1 text-xs text-foreground-tertiary"><Icon as={LoaderCircle} size="xs" tone="inherit" className="animate-spin motion-reduce:animate-none" /><span className="hidden md:inline">Saving…</span><span className="sr-only md:hidden">Saving</span></span>
+    : save === "not-saved" ? <span className="inline-flex items-center gap-1 text-xs text-foreground-tertiary"><Icon as={CircleDot} size="xs" tone="inherit" /><span className="hidden md:inline">Not saved yet</span><span className="sr-only md:hidden">Not saved yet</span></span>
+    : <span className="inline-flex items-center text-xs text-foreground-tertiary"><Icon as={Check} size="xs" tone="inherit" /><span className="sr-only">Saved</span></span>;
   const context = audience === "Shared project" ? "Acme Mobile App" : audience === "Slack transcript" ? "Imported from #projects" : "Private conversation";
   return <div className="w-full rounded-card border border-border-subtle bg-background text-foreground"><PageProvider>
     <PageBar headingLevel={headingLevel} crumbs={title === "Portal access overview" ? [{ label: title }] : [{ label: "Projects", href: "#" }, { label: title }]} leading={<Button variant="ghost" size="icon-sm" aria-label="Open sidebar">☰</Button>} trailing={<Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell aria-hidden /></Button>} />

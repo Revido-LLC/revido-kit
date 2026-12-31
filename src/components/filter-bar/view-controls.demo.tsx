@@ -8,13 +8,13 @@
  */
 import { RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
-import { formatPriorityLabel } from "../../lib/format-priority-label";
 import { sameView } from "../../lib/view-control";
 import { Avatar } from "../avatar/avatar";
-import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { DisplayOptions, type DisplayValue } from "../display-options/display-options";
+import { SectionHeading } from "../section-heading/section-heading";
 import { SortMenu, type SortValue } from "../sort-menu/sort-menu";
+import { defineStatuses, Status } from "../status";
 import { StatusIcon, type StatusCategory } from "../status-icon/status-icon";
 import { Toolbar, ToolbarSeparator } from "../toolbar/toolbar";
 import { FilterButton, FilterChips, isFilterActive, type FilterField, type FilterValue } from "./filter-bar";
@@ -51,7 +51,7 @@ const STATUS_LABEL: Record<StatusCategory, string> = {
 };
 const STATUSES: StatusCategory[] = ["backlog", "todo", "in-progress", "in-review", "done"];
 const PRIORITY_RANK: Record<Priority, number> = { urgent: 0, high: 1, medium: 2, low: 3 };
-const PRIORITY_TONE: Record<Priority, "danger" | "warning" | "neutral"> = { urgent: "danger", high: "warning", medium: "neutral", low: "neutral" };
+const PRIORITIES = defineStatuses({ urgent: { label: "Urgent", tone: "danger" }, high: { label: "High", tone: "warning" }, medium: { label: "Medium" }, low: { label: "Low" } });
 
 const count = (pick: (t: Task) => string, value: string) => TASKS.filter((t) => pick(t) === value).length;
 
@@ -164,18 +164,23 @@ export function ViewControlsDemo({ initialFilters = {}, initialSort = DEFAULT_SO
         groups.map((group) => (
           <section key={group.id} aria-label={display.groupBy ? (STATUS_LABEL[group.id as StatusCategory] ?? group.id) : "Tasks"}>
             {display.groupBy ? (
-              <h3 className="flex h-(--size-step-8) items-center gap-2 bg-background-sunken px-3 text-xs font-medium text-foreground-secondary">
-                {display.groupBy === "status" ? <StatusIcon category={group.id as StatusCategory} /> : <Avatar name={group.id} size="xs" />}
-                {STATUS_LABEL[group.id as StatusCategory] ?? group.id}
-                <span className="text-foreground-tertiary tabular-nums">{group.rows.length}</span>
-              </h3>
+              <SectionHeading
+                level={3}
+                size="sm"
+                count={group.rows.length}
+                className="h-(--size-step-8) justify-center bg-background-sunken px-3"
+                title={<span className="flex items-center gap-2">
+                  {display.groupBy === "status" ? <StatusIcon category={group.id as StatusCategory} /> : <Avatar name={group.id} size="xs" />}
+                  {STATUS_LABEL[group.id as StatusCategory] ?? group.id}
+                </span>}
+              />
             ) : null}
             {group.rows.map((t) => (
               <div key={t.id} className="flex h-row items-center gap-3 border-b border-border-subtle px-3 text-body last:border-b-0">
                 <span className="w-(--size-step-16) shrink-0 text-xs text-foreground-tertiary tabular-nums">{t.id}</span>
                 {display.groupBy !== "status" ? <StatusIcon category={t.status} /> : null}
                 <span className="min-w-0 flex-1 truncate text-foreground">{t.title}</span>
-                {show("priority") ? <Badge tone={PRIORITY_TONE[t.priority]}>{formatPriorityLabel(t.priority)}</Badge> : null}
+                {show("priority") ? <Status of={PRIORITIES} value={t.priority} /> : null}
                 {show("points") ? <span className="w-(--size-step-10) shrink-0 text-end text-xs text-foreground-tertiary tabular-nums">{t.points} SP</span> : null}
                 {show("assignee") && display.groupBy !== "assignee" ? <Avatar name={t.assignee} size="sm" /> : null}
               </div>

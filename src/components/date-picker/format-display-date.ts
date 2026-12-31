@@ -5,9 +5,9 @@ export type DisplayFormat = "numeric" | "month-day" | "day-month";
 type DateFields = { year: number; month: number; day: number };
 type Field = keyof DateFields;
 
-/** The one description of a formatted date: field order and separators, "26 Sep, 2026" or "Sep 26th, 2026". */
+/** The one description of a formatted date: field order and separators, "26 Sep 2026" or "Sep 26th, 2026". */
 const LAYOUTS = {
-  "day-month": dateTemplateParts("{day} {month}, {year}"),
+  "day-month": dateTemplateParts("{day} {month} {year}"),
   "month-day": dateTemplateParts("{month} {day}, {year}"),
 };
 

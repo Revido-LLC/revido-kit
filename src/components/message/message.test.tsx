@@ -216,16 +216,16 @@ describe("Message", () => {
     let time = container.querySelector("time");
     expect(time).toHaveAttribute("dateTime", "2026-11-11T09:53:00Z");
     expect(time?.textContent).toMatch(/9:53/);
-    expect(time).toHaveAttribute("title", expect.stringMatching(/Nov 11/));
+    expect(time).toHaveAttribute("title", expect.stringMatching(/11 Nov/));
     rerender(<Message from="assistant" sentAt="2026-11-09T09:53:00Z" now={now} timeZone="UTC"><p>Earlier.</p></Message>);
     time = container.querySelector("time");
-    expect(time?.textContent).toMatch(/Nov 9/);
+    expect(time?.textContent).toMatch(/9 Nov/);
     expect(time?.textContent).toMatch(/9:53/);
   });
 
   it("uses the requested zone when comparing calendar days", () => {
     const { container } = render(<Message from="assistant" sentAt="2026-11-11T01:00:00Z" now={new Date("2026-11-11T23:00:00Z")} timeZone="Pacific/Honolulu"><p>Earlier.</p></Message>);
-    expect(container.querySelector("time")?.textContent).toMatch(/Nov 10/);
+    expect(container.querySelector("time")?.textContent).toMatch(/10 Nov/);
   });
 
   it("omits missing or invalid times", () => {

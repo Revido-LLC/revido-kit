@@ -5,7 +5,8 @@ import { AlertTriangle, Ban, Check, Copy, Pencil, Sparkles, type LucideIcon } fr
 import { Fragment, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { useLocale, useObjectRef } from "react-aria";
 import { cn } from "../../lib/cn";
-import { cachedDateTimeFormat } from "../../lib/intl-formatters";
+import { useDateText } from "../../lib/date-names";
+import { sentTime, shortDateTime } from "../../lib/format-date";
 import { Button } from "../button/button";
 import { AttachmentList } from "../attachment/attachment-list";
 import type { AttachmentItem } from "../attachment/attachment-chip";
@@ -104,16 +105,6 @@ export interface MessageMarkProps extends HTMLAttributes<HTMLSpanElement> {
   busy?: boolean;
   /** Compact mark for an inline author line. @default false */
   inline?: boolean;
-}
-
-// Day keys only need to be stable and comparable, so use fixed Gregorian dates and Latin digits.
-const KEY_LOCALE = "en-US";
-
-/** Calendar day of `date` in `timeZone` as `YYYY-MM-DD`. */
-function dayKey(date: Date, timeZone: string | undefined) {
-  const parts = cachedDateTimeFormat(KEY_LOCALE, { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
-  const part = (type: string) => parts.find((entry) => entry.type === type)?.value ?? "";
-  return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
 function hasBody(node: ReactNode): boolean {
@@ -259,6 +250,7 @@ export function Message({
   const attachmentsLabel = attachmentsLabelOverride ?? t("Attachments");
   const moreAttachmentsLabel = moreAttachmentsLabelOverride ?? ((count: number) => t("+{count} more", { count }));
   const { locale } = useLocale();
+  const names = useDateText();
   const articleRef = useObjectRef(ref);
   const copyAction = useMessageCopy(copyText ?? "");
   const [touchOpen, setTouchOpen] = useState(false);
@@ -290,10 +282,9 @@ export function Message({
     touchStart.current = null;
     if (start && event.pointerId === start.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) <= 10) setTouchOpen((open) => !open);
   };
-  const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : null;
-  const shownTime = validDate ? cachedDateTimeFormat(locale, dayKey(date, timeZone) === dayKey(now, timeZone)
-    ? { timeZone, timeStyle: "short" }
-    : { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date) : null;
+  const words = { locale, timeZone, names };
+  const absolute = validDate ? shortDateTime(date, words) : null;
+  const shownTime = validDate ? sentTime(date, now, words) : null;
   const time = validDate && !hideTimeRow ? <time dateTime={sentAt} title={absolute ?? undefined}>{shownTime}</time> : null;
   const files = attachments?.length ? <AttachmentList items={attachments} variant="card" maxVisible={4} onOpen={onOpenAttachment} aria-label={attachmentsLabel} moreLabel={moreAttachmentsLabel} typeLabel={attachmentTypeLabel}  /> : null;
   const namedTime = shownTime ? `${author}, ${shownTime}` : author;

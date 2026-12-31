@@ -52,6 +52,6 @@ describe('ComponentHeader',()=>{
  it('shows the status badge and the title',()=>{
   draw('conversation');
   expect(screen.getByRole('heading',{level:1,name:'Conversation'})).toBeTruthy();
-  expect(screen.getByText(find('conversation').status)).toBeTruthy();
+  expect(screen.getByText(find('conversation').status, {exact: false})).toBeTruthy();
  });
 });

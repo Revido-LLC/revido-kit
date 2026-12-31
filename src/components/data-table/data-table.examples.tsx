@@ -3,14 +3,17 @@
 import { useState } from "react";
 import { Users } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
-import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
 import { EmptyState } from "../empty-state/empty-state";
 import { InlineRichText } from "../inline-rich-text/inline-rich-text";
+import { defineStatuses, Status } from "../status";
 import { createDataTableColumnHelper, DataTable } from "./data-table";
 
 type Person = { id: string; name: string; role: string; status: "active" | "invited"; email: string; project: string; location: string };
+
+const PERSON_STATUSES = defineStatuses({ active: { label: "Active", tone: "success" }, invited: { label: "Invited" } });
+const INVOICE_STATUSES = defineStatuses({ paid: { label: "Paid", tone: "success" }, open: { label: "Open", tone: "warning" } });
 
 const PEOPLE: Person[] = [
   { id: "1", name: "Ada Lovelace — client portal engineering", role: "Engineer", status: "active", email: "ada@example.com", project: "Client portal", location: "London" },
@@ -26,11 +29,7 @@ const columns = helper.columns([
   helper.accessor("role", { header: "Role", enableSorting: true }),
   helper.accessor("status", {
     header: "Status",
-    cell: ({ getValue }) => (
-      <Badge tone={getValue() === "active" ? "success" : "neutral"} size="sm">
-        {getValue() === "active" ? "Active" : "Invited"}
-      </Badge>
-    ),
+    cell: ({ getValue }) => <Status of={PERSON_STATUSES} value={getValue()} size="sm" />,
   }),
   helper.accessor("email", { header: "Email" }),
   helper.accessor("project", { header: "Project" }),
@@ -47,7 +46,7 @@ const previewHelper = createDataTableColumnHelper<PreviewPerson>();
 const previewColumns = previewHelper.columns([
   previewHelper.accessor("name", { header: "Name" }),
   previewHelper.accessor("role", { header: "Role" }),
-  previewHelper.accessor("status", { header: "Status", cell: ({ getValue }) => <Badge size="sm" tone={getValue() === "active" ? "success" : "neutral"}>{getValue() === "active" ? "Active" : "Invited"}</Badge> }),
+  previewHelper.accessor("status", { header: "Status", cell: ({ getValue }) => <Status of={PERSON_STATUSES} value={getValue()} size="sm" /> }),
 ]);
 
 type Invoice = { id: string; number: string; client: string; due: string; status: "paid" | "open"; amount: string };
@@ -61,7 +60,7 @@ const invoiceColumns = invoiceHelper.columns([
   invoiceHelper.accessor("client", { header: "Client", enableSorting: true }),
   invoiceHelper.accessor("number", { header: "Number" }),
   invoiceHelper.accessor("due", { header: "Due", enableSorting: true }),
-  invoiceHelper.accessor("status", { header: "Status", cell: ({ getValue }) => <Badge size="sm" tone={getValue() === "paid" ? "success" : "warning"}>{getValue() === "paid" ? "Paid" : "Open"}</Badge> }),
+  invoiceHelper.accessor("status", { header: "Status", cell: ({ getValue }) => <Status of={INVOICE_STATUSES} value={getValue()} size="sm" /> }),
   invoiceHelper.accessor("amount", { header: "Amount" }),
 ]);
 

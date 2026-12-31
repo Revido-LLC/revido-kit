@@ -79,6 +79,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **CountryFlag**: Next to a country name in a table, a card or a summary line. Not for: Picking a country: use CountrySelect, which shows the flag on every option and on the selected value.
 - **DataGrid**: Spreadsheet-style bulk editing of records with application-owned persistence. Not for: Read-only reports or sortable lists — use DataTable.
 - **DataTable**: Admin lists, reports and dense tabular data. Not for: Work-item lists with inline property pickers — use ListView.
+- **DateText**: Every date in a table, list, card or record: created, updated, due, paid. Not for: Choosing a date — use DatePicker.
 - **DescriptionList**: Facts on a settings or summary card: connection status, account details, billing contacts. Not for: Editable properties of a record — use PropertyGrid with PropertyField in a RecordDrawer.
 - **EmailMessage**: Show received, sent or prepared email in a record, an inbox or a customer timeline. Not for: Chat, WhatsApp and SMS: use ChatBubble in a ChatThread.
 - **FilePreview**: Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app. Not for: Attachment lists and thumbnails — use an attachment chip that opens this previewer.
@@ -94,6 +95,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **MessagePreview**: Review a prepared reply before an explicit action. Not for: Sent chat messages: use ChatBubble.
 - **Meter**: Known progress against a positive maximum. Not for: Unknown scope — show No scope yet.
 - **Option**: Colour properties show swatches (`kind: "color"`), never a generic icon. Not for: Standalone actions — use Button.
+- **PersonName**: An assignee, author, owner or client in a table, list, card or record. Not for: Choosing a person — use PropertySelect with personOption.
 - **ProjectCard**: Show project summaries or metrics in a grid. Not for: For a generic metric, use StatCard; for unrelated content use Card.
 - **PropertyValue**: Computed values and facts in a record rail. Not for: Editable numbers — use PropertyNumber.
 - **Prose**: An assistant answer, document body or release note has headings, lists and other HTML elements. Not for: Editable text uses the Kit editor (`@revido/kit/editor`).
@@ -104,6 +106,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **StackedBarChart**: Show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining. Not for: Compare two measures that are not parts of one whole — use GroupedBarChart.
 - **StatCard**: PageSummary metrics, dashboard KPI strips, report headlines. Not for: Interactive cards that open a record — use Card variant="interactive". A metric that opens its list is a StatCard with `pressable`.
 - **StatGroup**: Use layout=rows inside a RecordDrawer rail so stats share the property label track and no card surface. Not for: Dashboard headlines — use StatCard.
+- **Status**: The state of anything: an invoice, a task, a deployment, a member. Not for: A kind instead of a state (a tag, a type) — use Badge with a category tone.
 - **StatusIcon**: Work-item status in rows, kanban cards, pickers and peek headers. Not for: Non-status labels (tags, counts, Draft/Beta) — use Badge.
 - **Table**: Displaying a small static table without sorting or selection. Not for: Sorting, selection, pagination or editable cells: use DataTable or DataGrid.
 - **Timeline**: Status changes, audit logs and activity dialogs. Not for: Editable conversations: use RecordCommentStream.
@@ -180,6 +183,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **RecordSection**: Record child lists: always pass count, including zero, and use addAction for creation. Not for: Switching views — use Tabs.
 - **ResizableGroup**: List + peek, sidebar + content, editor + preview. Not for: Fixed layouts — use CSS grid.
 - **ResponsivePanel**: Keep the same editor or detail content on desktop and phone. Not for: Always-modal forms: use Sheet or Dialog.
+- **SectionHeading**: A part of a page or panel: Team, Open invoices, Danger zone. Not for: The page's own title — use PageHeader.
 - **Separator**: Between sections inside a card, panel or menu. Not for: Page-level structure — use spacing and surfaces.
 - **Slot**: Use when a Kit wrapper must pass its props to one existing child without adding another element. Not for: Multiple siblings or ordinary layout containers need a real parent element.
 - **ThreadHeader**: Above a thread, email or record beside a list. Not for: The page itself: use PageHeader.

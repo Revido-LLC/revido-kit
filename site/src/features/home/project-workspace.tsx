@@ -2,32 +2,32 @@
 
 import {useState, useSyncExternalStore} from 'react';
 import {
-  Avatar, Badge, Button, DataTable, Icon, Page, PageBar, PageContent, PageHeader, PageProvider, PageSummary,
-  SearchField, Select, Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader,
+  Avatar, Button, DataTable, Icon, Page, PageBar, PageContent, PageHeader, PageProvider, PageSummary, PersonName,
+  SearchField, SectionHeading, Select, Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader,
   SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider,
-  SidebarToggle, SidebarTrigger, StatCard, TextField, createDataTableColumnHelper,
+  SidebarToggle, SidebarTrigger, StatCard, Status, TextField, createDataTableColumnHelper, defineStatuses,
 } from '@revido/kit';
 import {LayoutDashboard, ListTodo} from 'lucide-react';
 import {RevidoMark} from '../brand/revido-mark';
 
-const statuses = {
+const statuses = defineStatuses({
   'todo': {label: 'To do', tone: 'neutral'},
   'in-progress': {label: 'In progress', tone: 'info'},
   'blocked': {label: 'Blocked', tone: 'warning'},
   'done': {label: 'Done', tone: 'success'},
-} as const;
+});
 
-type Status = keyof typeof statuses;
-type Task = {id: string; name: string; status: Status; due: string; owner: string; note: string};
+type TaskStatus = (typeof statuses.values)[number];
+type Task = {id: string; name: string; status: TaskStatus; due: string; owner: string; note: string};
 type View = 'overview' | 'tasks';
 
 const initialTasks: Task[] = [
-  {id: 'web-21', name: 'Approve navigation and page structure', status: 'done', due: 'Nov 18', owner: 'Alex Lee', note: 'Use the approved sitemap for the new homepage and service pages.'},
-  {id: 'web-22', name: 'Build the homepage sections', status: 'in-progress', due: 'Nov 23', owner: 'Morgan Kim', note: 'Assemble the hero, selected work, and contact sections with the approved copy.'},
-  {id: 'web-23', name: 'Send photography selects to the client', status: 'blocked', due: 'Nov 24', owner: 'Sam Reed', note: 'Waiting on the usage rights confirmation before sharing the shortlist.'},
-  {id: 'web-24', name: 'Review keyboard and screen reader flows', status: 'in-progress', due: 'Nov 25', owner: 'Avery Chen', note: 'Run through the main navigation, contact form, and project pages.'},
-  {id: 'web-25', name: 'Map redirects from the old site', status: 'todo', due: 'Nov 26', owner: 'Alex Lee', note: 'Prioritize landing pages with existing inbound links.'},
-  {id: 'web-26', name: 'Confirm the launch checklist', status: 'todo', due: 'Nov 27', owner: 'Morgan Kim', note: 'Review the publishing window and assign owners for launch-day checks.'},
+  {id: 'web-21', name: 'Approve navigation and page structure', status: 'done', due: '18 Nov', owner: 'Alex Lee', note: 'Use the approved sitemap for the new homepage and service pages.'},
+  {id: 'web-22', name: 'Build the homepage sections', status: 'in-progress', due: '23 Nov', owner: 'Morgan Kim', note: 'Assemble the hero, selected work, and contact sections with the approved copy.'},
+  {id: 'web-23', name: 'Send photography selects to the client', status: 'blocked', due: '24 Nov', owner: 'Sam Reed', note: 'Waiting on the usage rights confirmation before sharing the shortlist.'},
+  {id: 'web-24', name: 'Review keyboard and screen reader flows', status: 'in-progress', due: '25 Nov', owner: 'Avery Chen', note: 'Run through the main navigation, contact form, and project pages.'},
+  {id: 'web-25', name: 'Map redirects from the old site', status: 'todo', due: '26 Nov', owner: 'Alex Lee', note: 'Prioritize landing pages with existing inbound links.'},
+  {id: 'web-26', name: 'Confirm the launch checklist', status: 'todo', due: '27 Nov', owner: 'Morgan Kim', note: 'Review the publishing window and assign owners for launch-day checks.'},
 ];
 
 const helper = createDataTableColumnHelper<Task>();
@@ -35,17 +35,17 @@ const columns = helper.columns([
   helper.accessor('name', {header: 'Task', enableSorting: true}),
   helper.accessor('status', {
     header: 'Status',
-    cell: ({getValue}) => <Badge tone={statuses[getValue()].tone}>{statuses[getValue()].label}</Badge>,
+    cell: ({getValue}) => <Status of={statuses} value={getValue()} />,
   }),
   helper.accessor('due', {header: 'Due', cell: ({getValue}) => <span className="whitespace-nowrap">{getValue()}</span>}),
   helper.accessor('owner', {
     header: 'Owner',
-    cell: ({getValue}) => <span className="flex items-center gap-2"><Avatar name={getValue()} size="sm" /><span>{getValue()}</span></span>,
+    cell: ({getValue}) => <PersonName name={getValue()} />,
   }),
 ]);
 
 const compactColumns = columns.slice(0, 2);
-const statusOptions = Object.entries(statuses).map(([id, {label}]) => ({id, label}));
+const statusOptions = statuses.options();
 const compactQuery = '(width < 64rem)';
 
 function subscribeToCompactTable(onChange: () => void) {
@@ -64,7 +64,7 @@ export function ProjectWorkspace() {
   const blocked = tasks.filter(task => task.status === 'blocked').length;
   const query = search.trim().toLowerCase();
   const visibleTasks = view === 'tasks' && query
-    ? tasks.filter(task => `${task.name} ${task.owner} ${statuses[task.status].label}`.toLowerCase().includes(query))
+    ? tasks.filter(task => `${task.name} ${task.owner} ${statuses.label(task.status)}`.toLowerCase().includes(query))
     : tasks;
 
   return (
@@ -101,20 +101,17 @@ export function ProjectWorkspace() {
                       <PageSummary className="sm:hidden" items={[
                         {value: `${done}/${tasks.length}`, label: 'complete'},
                         {value: blocked, label: 'blocked'},
-                        {value: 'Nov 27', label: 'launch'},
+                        {value: '27 Nov', label: 'launch'},
                       ]} />
                       <div className="hidden grid-cols-3 gap-3 sm:grid">
                         <StatCard label="Tasks completed" value={`${done} / ${tasks.length}`} />
                         <StatCard label="Blocked tasks" value={blocked} />
-                        <StatCard label="Launch date" value="Nov 27" />
+                        <StatCard label="Launch date" value="27 Nov" />
                       </div>
                     </>
                   )}
                   <div className="flex min-w-0 flex-col gap-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-semibold">Project tasks</h4>
-                      {view === 'tasks' && <SearchField aria-label="Search project tasks" placeholder="Search tasks or owners" value={search} onChange={setSearch} />}
-                    </div>
+                    <SectionHeading title="Project tasks" level={4} actions={view === 'tasks' && <SearchField aria-label="Search project tasks" placeholder="Search tasks or owners" value={search} onChange={setSearch} />} />
                     <DataTable
                       aria-label="Project tasks"
                       data={visibleTasks}
@@ -139,7 +136,7 @@ export function ProjectWorkspace() {
                 event.preventDefault();
                 const form = new FormData(event.currentTarget);
                 setTasks(current => current.map(task => task.id === editing.id
-                  ? {...task, name: String(form.get('name')), status: form.get('status') as Status}
+                  ? {...task, name: String(form.get('name')), status: form.get('status') as TaskStatus}
                   : task));
                 close();
               }}

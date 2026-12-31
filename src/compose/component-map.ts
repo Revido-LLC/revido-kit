@@ -125,6 +125,9 @@ import { RecordFooter } from "../components/record-drawer/record-footer";
 import { RecordSection } from "../components/record-drawer/record-section";
 import { ResizableGroup, ResizableHandle, ResizablePanel } from "../components/resizable/resizable";
 import { SearchField } from "../components/search-field/search-field";
+import { SectionHeading } from "../components/section-heading/section-heading";
+import { DateText } from "../components/date-text/date-text";
+import { PersonName } from "../components/person-name/person-name";
 import { SegmentedControl } from "../components/segmented-control/segmented-control";
 import { Select, SelectItem, SelectSection } from "../components/select/select";
 import { Separator } from "../components/separator/separator";
@@ -183,7 +186,7 @@ export const componentMap: ComponentMap = Object.freeze({
   CheckboxIndicator, Checklist, ChecklistProgress, Chip, CollapsibleCard, ColorPicker, ComboBox,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput,
   CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
-  DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,
+  DataTable, DatePicker, DateRangePicker, DateText, Dialog, DialogBody,
   DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
   DialogTrigger, Disclosure, DisplayOptions, CountChip, DraftStatus, EditableTitle, FilePreview, FilePreviewDialog,
   EmptyState, FieldDescription,
@@ -193,7 +196,7 @@ export const componentMap: ComponentMap = Object.freeze({
   KanbanCardTags, KanbanCardTitle, KanbanColumn, KanbanEmptyState, Kbd,
   KbdGroup, Label, Link, ListRow, ListRowGroup,
   ListView, Menu, MenuItem, MenuSection, MenuSeparator,
-  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, CurrencyField, OneTimeCodeField, PhoneField, CountryFlag, CountrySelect, AddressFields, OptionItemContent, OptionLeadingContent, Page,
+  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, CurrencyField, OneTimeCodeField, PersonName, PhoneField, CountryFlag, CountrySelect, AddressFields, OptionItemContent, OptionLeadingContent, Page,
   PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
@@ -202,7 +205,7 @@ export const componentMap: ComponentMap = Object.freeze({
   PropertySelect, PropertyToggle, PropertyValue, Radio, RadioGroup,
   RadioGroupItem, RangeCalendar, RecordCommentStream, RecordDecisionBar, RecordDrawer,
   RecordFooter, RecordPropertyBarEnd, RecordSection, ResizableGroup, ResizableHandle,
-  ResizablePanel, SearchField, SegmentedControl, Select, SelectItem,
+  ResizablePanel, SearchField, SectionHeading, SegmentedControl, Select, SelectItem,
   SelectSection, Separator, SetupChecklist, Sheet, SheetBody, SheetClose,
   SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarAccount, SidebarAction,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,

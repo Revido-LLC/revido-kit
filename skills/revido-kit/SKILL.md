@@ -1,6 +1,6 @@
 ---
 name: revido-kit
-description: Use when building, editing, or composing React UI screens, forms, dashboards, or JSON specs with @revido/kit, or when fixing findings of `revido check`, revido-kit/no-kit-restyle or revido-kit/no-margin.
+description: Use when building, editing, or composing React UI screens, forms, dashboards, or JSON specs with @revido/kit, or when fixing findings of `revido check`, revido-kit/no-kit-restyle, revido-kit/no-margin or revido-kit/no-own-part.
 ---
 
 # Revido Kit
@@ -47,6 +47,12 @@ Use the Kit primitive and semantic props directly instead of custom wrappers, SV
 | Onboarding / carousel dot or line indicator | `<StepDots count={4} variant="dots" \| "lines" framed />` (`<AgentStepDots>` for `stepDots.goTo`) | Custom button dot rows |
 | Layered halo icon marker | `<IconTile name="sparkles" variant="ring" tone="primary" size="lg" />` | `className="ring-4"` on `IconTile` |
 | Destructive button | `<Button variant="danger">` | `variant="destructive"` or palette text colors |
+| Heading above a part of a page | `<SectionHeading title="Team" count={4} description="…" actions={…} />`; the page's own title: `PageHeader`; in a card: `CardTitle` | `<h2 className="text-lg font-semibold">` |
+| A date or time | `<DateText value={task.dueAt} />`, with `format="date" \| "dateTime" \| "time" \| "relative"`; as a string: `formatDate()` | `toLocaleDateString()`, `Intl.DateTimeFormat`, `format()` of date-fns |
+| A status | One `defineStatuses({ paid: { label: "Paid", tone: "success" }, … })` beside the type, then `<Status of={invoiceStatuses} value={invoice.status} />`; choices: `invoiceStatuses.options()` | A `Badge` with `tone={status === … ? … : …}` or a map of colors |
+| Ask before something that cannot be undone | `const confirm = useConfirm()`, then `if (await confirm({ title: "Delete the task?", danger: true })) …`; a button that always asks: `AlertDialog` | `window.confirm()`, own open state for a dialog |
+| A person with their name | `<PersonName name={task.owner?.name} src={…} />` (shows "Unassigned" without one) | `<Avatar />` and a `<span>` |
+| An icon with a size | `<Icon as={Check} size="sm" />`: xs 12, sm 14, md 16, lg 20, xl 24px; inside a Button or MenuItem leave the size out | `<Check className="size-4" />`, `<Check size={16} />` |
 | Spacing between siblings | Parent `flex` / `grid` with `gap-*`; let `Card` / `Page` own padding | `mt-*`, `mb-*`, `mx-*`, `space-y-*`, or `p-0` resets on `CardHeader` / `CardContent` |
 
 ## Complete Example
@@ -76,7 +82,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.40.0",
+  "kitVersion": "0.41.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {

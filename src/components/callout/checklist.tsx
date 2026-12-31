@@ -6,6 +6,7 @@ import { useId, useState, type HTMLAttributes, type ReactNode, type Ref } from "
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
+import { SectionHeading } from "../section-heading/section-heading";
 import { getChecklistSummary, type ChecklistSummary } from "./checklist-summary";
 
 /** One readiness condition with an optional route or editing action. */
@@ -99,7 +100,7 @@ export function Checklist({ items, variant = "list", grouped = false, summary, m
     </div>;
   }
   return <div ref={ref} data-slot="checklist" {...props} className={cn("flex flex-col gap-2 text-body", className)}>
-    {grouped || summary ? <div className="flex items-center justify-between gap-2"><h3 className="m-0 text-xs font-medium text-foreground-secondary">{grouped ? t("To do") : ariaLabel}</h3>{summary?.(getChecklistSummary(items))}</div> : null}
+    {grouped || summary ? <div className="flex items-center justify-between gap-2"><SectionHeading title={grouped ? t("To do") : ariaLabel} level={3} size="sm" />{summary?.(getChecklistSummary(items))}</div> : null}
     {grouped ? <>
       {todo.length > 0 ? <ChecklistRows items={todo} label={t("To do")} /> : null}
       {done.length > 0 ? <div>

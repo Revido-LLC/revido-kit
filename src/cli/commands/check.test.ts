@@ -102,9 +102,14 @@ describe("check", { timeout: 60_000 }, () => {
     const saved = JSON.parse(readFileSync(path, "utf8"));
     delete saved.files["src/bad.tsx"].margin;
     writeFileSync(path, JSON.stringify({ ...saved, rules: saved.rules.filter((rule: string) => rule !== "margin") }));
-    expect((await check(dir)).code).toBe(1);
+    // An update of the Kit does not turn an app's check red.
+    const updated = await check(dir);
+    expect(updated.code).toBe(0);
+    expect(updated.out).toContain("New rules since the baseline was saved: margin, with 1 finding.");
     expect((await check(dir, "--save")).code).toBe(0);
     expect(JSON.parse(readFileSync(path, "utf8")).files["src/bad.tsx"].margin).toBe(1);
+    writeFileSync(join(dir, "src/worse.tsx"), BAD);
+    expect((await check(dir)).code).toBe(1);
   });
 
   it("checks only the files it is given, and refuses to save those", async () => {
@@ -130,6 +135,17 @@ export default [
     expect(new Set(result.findings.map(({ file }) => file))).toEqual(new Set(["src/bad.tsx"]));
     expect(result.findings.map(({ rule }) => rule).sort()).toEqual(["arbitrary-size", "palette-color"]);
     expect(result.setup.join("\n")).toContain("native-element, own-spinner, inline-color, margin");
+  });
+
+  it("finds parts written again, and leaves out the ones the app keeps", async () => {
+    const own = 'import { Check } from "lucide-react";\nexport const Own = () => <div><h2 className="text-lg">Team</h2><Check className="size-4" /></div>;\n';
+    const config = (options: string) => `import parser from "@typescript-eslint/parser";\nimport { kitEslint } from "@revido/kit/eslint";\nexport default [{ files: ["**/*.tsx"], languageOptions: { parser } }, ...kitEslint({ tailwindEntry: "src/index.css"${options} })];\n`;
+    const all = await data(app({ "eslint.config.mjs": config(""), "src/main.tsx": MAIN, "src/own.tsx": own }));
+    expect(all.findings.map(({ rule }) => rule).sort()).toEqual(["own-heading", "own-icon-size"]);
+    expect(all.setup).toEqual([]);
+    const some = await data(app({ "eslint.config.mjs": config(', allowOwnParts: ["icon-size"]'), "src/main.tsx": MAIN, "src/own.tsx": own }));
+    expect(some.findings.map(({ rule }) => rule)).toEqual(["own-heading"]);
+    expect(some.setup.join("\n")).toMatch(/: own-icon-size\.$/);
   });
 
   it("counts findings that a comment allows, and fails on a file it cannot read", async () => {

@@ -36,7 +36,7 @@ describe("Timeline examples", () => {
     expect(trailing[1]).toContain("1.5");
     expect(screen.getByRole("heading", { name: "Today" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Yesterday" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Oct 1" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "1 Oct" })).toBeVisible();
     expect(container.querySelector("time")).toHaveTextContent(/\d{1,2}:\d{2}/);
   });
   it("shows Dutch day titles and labels through the Kit locale and the label props", () => {

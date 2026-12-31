@@ -23,7 +23,7 @@ function Booking() {
   const [slot, setSlot] = useState<string | null>(null);
   const isWeekend = [0, 6].includes(day.toDate("UTC").getUTCDay());
   return (
-    <Card padding="lg" className="w-full max-w-(--size-step-192)">
+    <Card padding="lg" className="w-(--size-step-192) max-w-full">
       <div className="flex flex-col gap-6 sm:flex-row">
         <Calendar className="self-center sm:self-start" aria-label="Day" timeZone={ZONE} value={day} onChange={(next) => { setDay(next); setSlot(null); }} showFooter={false} />
         <TimeSlotPicker
@@ -52,14 +52,14 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Tab — go to the chosen time, or the first one", "Arrow keys — move and choose"],
     tokens: ["primary", "primary-foreground", "input", "background-control", "radius-control", "control-height-md"],
     related: ["Calendar", "TimeField", "WeeklyHoursEditor"],
-    preview: () => <I18nProvider locale="en-GB"><TimeSlotPicker className="w-full max-w-(--size-step-96)" label="Time" timeZone={ZONE} slots={FEW} defaultValue={String(FEW[2]!.start)} /></I18nProvider>,
+    preview: () => <I18nProvider locale="en-GB"><div className="w-(--size-step-80) max-w-full"><TimeSlotPicker label="Time" timeZone={ZONE} slots={DAY.slice(0, 9)} defaultValue={String(DAY[2]!.start)} /></div></I18nProvider>,
     controls: {
       hourCycle: { type: "select", options: ["12", "24"], default: "24" },
       isGrouped: { type: "boolean", default: true },
       isLoading: { type: "boolean", default: false },
       isDisabled: { type: "boolean", default: false },
     },
-    playground: ({ hourCycle, ...props }) => <TimeSlotPicker className="w-full max-w-(--size-step-96)" label="Time" timeZone={ZONE} slots={DAY} hourCycle={Number(hourCycle) as 12 | 24} {...props} />,
+    playground: ({ hourCycle, ...props }) => <div className="w-(--size-step-96) max-w-full"><TimeSlotPicker label="Time" timeZone={ZONE} slots={DAY} hourCycle={Number(hourCycle) as 12 | 24} {...props} /></div>,
   },
   [
     {
@@ -82,12 +82,13 @@ export const { meta, examples } = defineExamples(
       description: "`description` says what is different about a time. `isDisabled` keeps a full one in sight.",
       render: () => (
         <I18nProvider locale="en-GB">
-          <TimeSlotPicker
-            className="w-full max-w-(--size-step-120)"
-            label="Workshop"
-            timeZone={ZONE}
-            slots={FEW.map((slot, index) => ({ ...slot, description: PLACES[index] === 0 ? "Full" : PLACES[index] === 1 ? "1 place left" : `${PLACES[index]} places left`, isDisabled: PLACES[index] === 0 }))}
-          />
+          <div className="w-(--size-step-120) max-w-full">
+            <TimeSlotPicker
+              label="Workshop"
+              timeZone={ZONE}
+              slots={FEW.map((slot, index) => ({ ...slot, description: PLACES[index] === 0 ? "Full" : PLACES[index] === 1 ? "1 place left" : `${PLACES[index]} places left`, isDisabled: PLACES[index] === 0 }))}
+            />
+          </div>
         </I18nProvider>
       ),
       code: `<TimeSlotPicker
@@ -102,7 +103,7 @@ export const { meta, examples } = defineExamples(
       description: "While the times load it keeps their place. Without `emptyState` one line says there are none.",
       render: () => (
         <I18nProvider locale="en-GB">
-          <div className="grid w-full max-w-(--size-step-192) gap-6 sm:grid-cols-3">
+          <div className="grid w-(--size-step-192) max-w-full gap-6 sm:grid-cols-3">
             <TimeSlotPicker label="Loading" slots={[]} isLoading />
             <TimeSlotPicker label="No times" slots={[]} />
             <TimeSlotPicker label="Not chosen yet" timeZone={ZONE} slots={FEW.slice(0, 4)} isRequired isInvalid errorMessage="Choose a time." />

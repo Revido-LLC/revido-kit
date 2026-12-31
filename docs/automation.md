@@ -13,7 +13,7 @@ GitHub runs scheduled workflows from the default branch, `main`. They start afte
 | `maintenance.yml` | Weekdays, and on a `merge-ready` pull request | Rebuilds the docs. On a pull request it commits the refreshed files to that branch; on `staging` it opens a pull request. | No |
 | `maintenance.yml` | Tuesdays | When changesets are pending, opens the release pull request with the version, changelog and docs. | No |
 | `automation-merge.yml` | After the checks pass on those two branches | Merges them if they contain only the files `scripts/automation/policy.mjs` allows. After a release merge it starts `release.yml`. | No |
-| `release.yml` | After a release merge, or by hand | Tests the package again and stages it on npm. | **Yes: a maintainer approves it on npm, then moves `latest`** ([releases](releases.md)) |
+| `release.yml` | After a release merge, or by hand | Tests the package again. After a release merge it stages it on npm; by hand it publishes it as `latest`. | **After a release merge: a maintainer approves it on npm, then moves `latest`** ([releases](releases.md)) |
 | `site-release.yml` | Every 6 hours | Ships kit.revido.co once npm installs the version by default and the builder serves it. Checks the live site; if it is unhealthy, rolls back and pauses that commit with an issue. Then opens the pull request that promotes `staging` to `main`. | Merge that pull request |
 | `site-monitor.yml` | Every 6 hours | Checks pages, versions, the builder and generation. Keeps one issue open while something is wrong and closes it afterwards. | No |
 | `evals.yml` | Monthly | Asks an agent to build nine screens with the packed Kit and grades them. Fails below 70%. | No |

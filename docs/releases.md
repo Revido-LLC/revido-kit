@@ -26,10 +26,19 @@ playground. `pnpm smoke` packs the Kit and builds fresh Next and Vite consumers;
    GitHub-hosted runner; the validated build and tests run on Boat.
 4. Dispatch the release workflow from `staging` with the exact version and
    `publish` false. Verify all checks and the uploaded artifact digest. With
-   `publish` true, the hosted publisher verifies and stages that artifact with
-   public access and the `next` tag. An authorized npm maintainer approves the
-   staged release. A pre-existing version or registry error stops the workflow.
-5. Verify the published artifact and promote the tag after acceptance.
+   `publish` true, the hosted publisher verifies that artifact and publishes it
+   as `latest`, without a step by hand. This needs **Allow npm publish** (and
+   **Allow npm dist-tag**, so `next` follows) on the trusted publisher. With
+   `staged` true it is only staged with the `next` tag, and an npm maintainer
+   approves it. A pre-existing version, a version that is not newer than
+   `latest`, or a registry error stops the workflow.
+5. Verify the published artifact.
+
+After a change to the trusted publisher on npm, prove it without a release:
+
+```sh
+gh workflow run release.yml --ref staging -f version=none -f check_access=true
+```
 
 ### First release under the new scope
 
@@ -42,7 +51,7 @@ npm stage publish ./revido-kit-0.15.1.tgz --ignore-scripts --access public --tag
 ```
 
 Use the staged package review to approve the first release with 2FA. Verify
-the public tarball and a fresh unpinned install. Configure the stage-only GitHub
+the public tarball and a fresh unpinned install. Configure the GitHub
 trusted publisher in the new package's npm settings for subsequent releases.
 
 ## Verifying and promoting a published version
@@ -64,10 +73,8 @@ interactions in both consumers.
 
 Record the current `latest` target immediately before promotion. A package
 maintainer with npm write access can move `latest` to the verified artifact
-after signing in and completing any npm two-factor prompt. The trusted
-publisher in `release.yml` is configured for staging only. CI-based tag
-changes would require the separate **Allow npm dist-tag** permission and a
-reviewed tag operation in the protected release workflow.
+after signing in and completing any npm two-factor prompt. That is only needed
+after a staged release or to roll back: `release.yml` moves `latest` itself.
 
 ```sh
 npm dist-tag ls @revido/kit

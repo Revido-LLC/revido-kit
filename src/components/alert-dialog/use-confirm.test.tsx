@@ -86,6 +86,18 @@ describe("useConfirm", () => {
     expect(answered).toHaveBeenCalledWith(false);
   });
 
+  it("stops its closing timer when the app goes away while it closes", async () => {
+    const start = vi.spyOn(globalThis, "setTimeout"), stop = vi.spyOn(globalThis, "clearTimeout");
+    const { unmount } = show();
+    const answer = ask();
+    press("Cancel");
+    await expect(answer).resolves.toBe(false);
+    const timer = start.mock.results[start.mock.calls.findIndex(([, delay]) => delay === 400)]!.value;
+    unmount();
+    expect(stop).toHaveBeenCalledWith(timer);
+    vi.restoreAllMocks();
+  });
+
   it("says that it needs KitProvider", () => {
     const quiet = vi.spyOn(console, "error").mockImplementation(() => undefined);
     expect(() => render(<App />)).toThrow("useConfirm needs a KitProvider around the app");

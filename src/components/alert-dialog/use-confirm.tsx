@@ -25,10 +25,12 @@ function ConfirmDialog({ options, onAnswer, onGone }: { options: ConfirmOptions;
   const isConfirmed = useRef(false);
   const { onConfirm, ...content } = options;
   const isMounted = useRef(false);
+  const exit = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => {
     isMounted.current = true;
     return () => {
       isMounted.current = false;
+      clearTimeout(exit.current);
       // Gone with its KitProvider: nobody can answer any more. StrictMode mounts twice, so look again after that.
       setTimeout(() => { if (!isMounted.current) onAnswer(false); });
     };
@@ -45,7 +47,7 @@ function ConfirmDialog({ options, onAnswer, onGone }: { options: ConfirmOptions;
         if (open) return;
         setOpen(false);
         onAnswer(isConfirmed.current);
-        setTimeout(onGone, EXIT_MS);
+        exit.current = setTimeout(onGone, EXIT_MS);
       }}
     />
   );

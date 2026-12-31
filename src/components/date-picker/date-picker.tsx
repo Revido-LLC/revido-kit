@@ -93,7 +93,8 @@ function Segments({ slot, className, format }: { slot?: "start" | "end"; classNa
     <DateInput slot={slot} className={cn("min-w-0 whitespace-nowrap", className)}>
       {(segment) => formatted
         // px-0: the separators carry the spacing, so the text reads as one date ("4 Jan 2027") not as spaced chips.
-        ? <FormattedSegments segment={segment} layout={displayLayout(formatted)} text={(field, value) => displayField(field, value, formatted, locale, dateText)} className="px-0" />
+        // inline-block: React Aria writes each part from left to right; as a box, a date with a month name still follows the page.
+        ? <FormattedSegments segment={segment} layout={displayLayout(formatted)} text={(field, value) => displayField(field, value, formatted, locale, dateText)} className="inline-block px-0 py-0" />
         : dateText.numericPattern ? <FormattedSegments segment={segment} layout={dateText.numericPattern} />
         : <KitDateSegment segment={segment} />}
     </DateInput>

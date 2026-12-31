@@ -13,7 +13,7 @@
 
 ### Patch Changes
 
-- In languages written from right to left, `TimeField` and `DatePicker` show their parts in the right order: a time read "30:09" in Hebrew and Arabic instead of "09:30". In all languages there is now a space before AM and PM.
+- In languages written from right to left, `TimeField` and `DatePicker` show their parts in the right order. Before, 09:30 showed as "30:09" in Hebrew and Arabic. In all languages there is now a space before AM and PM.
 
 ## 0.41.0
 

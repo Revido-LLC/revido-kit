@@ -69,7 +69,7 @@ test("times and buttons are easy to press on a touch screen", async ({ browser, 
 });
 
 for (const query of ["", "?rtl&locale=he"]) {
-  test(`the parts of a large time are easy to press, stay in the middle and in order on touch ${query}`, async ({ browser, baseURL }) => {
+  test(`the parts of a large time are easy to press, stay in the middle and in order on touch ${query}`, { tag: "@webkit" }, async ({ browser, baseURL }) => {
     const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, baseURL });
     const page = await context.newPage();
     await page.goto(`/scheduling.html${query}`);
@@ -96,16 +96,17 @@ for (const query of ["", "?rtl&locale=he"]) {
 }
 
 for (const locale of ["he", "ar-EG", "fa-IR"]) {
-  test(`times and dates read in the right order from right to left, ${locale}`, async ({ page }) => {
+  test(`times and dates read in the right order from right to left, ${locale}`, { tag: "@webkit" }, async ({ page }) => {
     await page.goto(`/scheduling.html?rtl&locale=${locale}`);
-    for (const name of ["Alarm", "Day"]) {
+    for (const name of ["Alarm", "Day", "Words", "Month first", "Stay"]) {
       await expect(page.locator('[data-type="year"]').first()).toBeVisible();
       // The field places its parts where the browser puts them in the same text.
       const [parts, text] = await page.evaluate((label) => {
         const root = [...document.querySelectorAll("*")].filter((el) => el.textContent?.startsWith(label) && el.querySelector("[data-type]")).at(-1)!;
-        const segments = [...root.querySelectorAll<HTMLElement>("[data-type]")].filter((el) => el.offsetParent && el.dataset.type !== "literal");
+        const input = root.querySelector("[data-type]")!.parentElement!;
+        const segments = [...input.querySelectorAll<HTMLElement>("[data-type]")].filter((el) => el.offsetParent && el.dataset.type !== "literal");
         const line = document.createElement("div");
-        line.append(root.querySelector("[data-type]")!.parentElement!.textContent!);
+        line.append(input.textContent!);
         document.querySelector("main")!.append(line);
         const node = line.firstChild as Text;
         let from = 0;

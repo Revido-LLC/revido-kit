@@ -1,7 +1,7 @@
 import { parseDate, parseTime } from "@internationalized/date";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { DatePicker, KitProvider, TimeField, TimeSlotPicker, WeeklyHoursEditor, type TimeSlot, type WeeklyHours } from "../../src";
+import { DatePicker, DateRangePicker, KitProvider, TimeField, TimeSlotPicker, WeeklyHoursEditor, type TimeSlot, type WeeklyHours } from "../../src";
 import { examples as slotExamples } from "../../src/components/time-slot-picker/time-slot-picker.examples";
 import { examples as hourExamples } from "../../src/components/weekly-hours/weekly-hours-editor.examples";
 import "./style.css";
@@ -24,6 +24,9 @@ function Fixture() {
     <TimeField label="Alarm" defaultValue={parseTime("09:30")} />
     <TimeField label="Touch" size="lg" defaultValue={parseTime("09:30")} />
     <DatePicker label="Day" defaultValue={parseDate("2026-01-09")} />
+    <DatePicker label="Words" displayFormat="day-month" defaultValue={parseDate("2026-01-09")} />
+    <DatePicker label="Month first" displayFormat="month-day" defaultValue={parseDate("2026-01-09")} />
+    <DateRangePicker label="Stay" displayFormat="day-month" defaultValue={{ start: parseDate("2026-01-09"), end: parseDate("2026-02-11") }} />
     <output data-testid="hours">{hours.map(({ weekday, start, end }) => `${weekday} ${start}-${end}`).join(", ")}</output>
   </>;
 }

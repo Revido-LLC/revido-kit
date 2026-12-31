@@ -1,5 +1,11 @@
 # @revido/kit
 
+## 0.39.1
+
+### Patch Changes
+
+- The buttons of a toast, such as Undo, work while a `Peek` or `RecordDrawer` fills the screen, as on a phone. The toast stood above the drawer, but a tap on it went to the drawer. Wherever your app mounts its `Toaster`, only the toasts stay usable; the controls of the page are out of reach as before.
+
 ## 0.39.0
 
 ### Minor Changes

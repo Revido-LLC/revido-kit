@@ -2,4 +2,4 @@
 import type { KitManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
-export const manifestVersions: Pick<KitManifest, "kitVersion" | "schemaVersion"> = {"kitVersion":"0.39.0","schemaVersion":1};
+export const manifestVersions: Pick<KitManifest, "kitVersion" | "schemaVersion"> = {"kitVersion":"0.39.1","schemaVersion":1};

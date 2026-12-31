@@ -19,6 +19,9 @@ const OVERLAY_ABOVE_PEEK = [
   '[data-slot="toast-region"]',
 ].join(",");
 
+/** Layers for messages, above everything for as long as the app runs. They stay usable beside a modal Peek. */
+const MESSAGE_LAYER = '[data-react-aria-top-layer],[data-slot="toast"],[data-slot="toast-region"]';
+
 /**
  * Page layers a Peek must leave alone: overlays marked above, floating Kit
  * layers (popover, menu, listbox, tooltip) and anything portaled into `<body>`
@@ -54,11 +57,20 @@ function panelRect(panel: HTMLElement) {
   return { left: panel.offsetLeft, top: panel.offsetTop, right: panel.offsetLeft + panel.offsetWidth, bottom: panel.offsetTop + panel.offsetHeight };
 }
 
-/** Full-width Peek: everything else in the document is inert, so Peek behaves as a modal. */
+/** Makes `element` inert. Where a message layer sits deeper in it, what stands around that layer instead. */
+function inertAroundMessages(element: Element, made: Set<Element>) {
+  if (element.matches(MESSAGE_LAYER) || element.tagName === "SCRIPT" || element.tagName === "STYLE") return;
+  if (!element.querySelector(MESSAGE_LAYER)) return setInert(element, made);
+  // The layer may have arrived after the element was made inert.
+  if (made.has(element)) unsetInert(element, made);
+  for (const child of Array.from(element.children)) inertAroundMessages(child, made);
+}
+
+/** Full-width Peek: everything else in the document but the toasts is inert, so Peek behaves as a modal. */
 export function inertEverythingElse(panel: HTMLElement, made: Set<Element>, pageRoots: ReadonlySet<Element>) {
   for (const child of Array.from(document.body.children)) {
-    if (child === panel || child.contains(panel) || !pageRoots.has(child) || child.tagName === "SCRIPT" || child.tagName === "STYLE") continue;
-    setInert(child, made);
+    if (child === panel || child.contains(panel) || !pageRoots.has(child)) continue;
+    inertAroundMessages(child, made);
   }
 }
 

@@ -72,7 +72,7 @@ const stackedLabel = "stacked:data-label:before:pe-1 stacked:data-label:before:f
 const stackedValue = "contents stacked:block stacked:min-w-0";
 const stackedEmpty = "stacked:has-[>[data-slot=data-table-value]:empty]:hidden";
 /** A dot after each value that another one follows. */
-const stackedMeta = cn("stacked:order-4 stacked:flex stacked:items-baseline stacked:leading-5 stacked:[&>*>*]:align-top stacked:text-foreground-tertiary stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:self-end stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:ps-1.5 stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:text-foreground-quaternary stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:content-['·'_/_'']", stackedEmpty);
+const stackedMeta = cn("stacked:order-4 stacked:font-normal stacked:flex stacked:items-baseline stacked:leading-5 stacked:[&>*>*]:align-top stacked:text-foreground-tertiary stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:self-end stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:ps-1.5 stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:text-foreground-quaternary stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:content-['·'_/_'']", stackedEmpty);
 const stackedTitle = "stacked:order-1 stacked:flex-1 stacked:basis-1/2 stacked:leading-6 stacked:font-medium stacked:text-foreground stacked:[&_[data-slot=link]]:text-foreground";
 /** An icon, a checkbox or an expand button in a column before the title stands before it here too. */
 const stackedLead = cn("stacked:order-0 stacked:flex stacked:min-h-(--size-step-6) stacked:shrink-0 stacked:items-center stacked:leading-6", stackedEmpty);
@@ -83,9 +83,9 @@ const stackedLink =
 const stackedControls =
 // position-exception: controls beside the title lie above the tap area of its link
 "stacked:[&_:is(a,button,label)]:relative stacked:[&_:is(a,button,label)]:z-raised";
-const stackedEnd = cn("stacked:order-2 stacked:shrink-0 stacked:ps-3 stacked:leading-6 stacked:text-foreground-secondary stacked:tabular-nums", stackedEmpty);
+const stackedEnd = cn("stacked:order-2 stacked:font-normal stacked:shrink-0 stacked:ps-3 stacked:leading-6 stacked:text-foreground-secondary stacked:tabular-nums", stackedEmpty);
 /** A second value at the end closes the line under the title. */
-const stackedEndBelow = cn("stacked:order-5 stacked:grow stacked:ps-3 stacked:text-end stacked:leading-5 stacked:text-foreground-secondary stacked:tabular-nums", stackedEmpty);
+const stackedEndBelow = cn("stacked:order-5 stacked:font-normal stacked:grow stacked:ps-3 stacked:text-end stacked:leading-5 stacked:text-foreground-secondary stacked:tabular-nums", stackedEmpty);
 const stackedPlaces = { lead: cn(stackedLead, stackedControls), title: cn(stackedTitle, stackedLink), meta: cn(stackedMeta, stackedControls), end: cn(stackedEnd, stackedControls), endBelow: cn(stackedEndBelow, stackedControls), hidden: "stacked:hidden" } as const;
 const stackedSelection =
 // position-exception: the checkbox stands before the text, over the full height of its row
@@ -529,14 +529,16 @@ export function DataTable<TData extends { id: string }>({
   /** The name a column shows; empty when it has none, `undefined` until a header that is a component has rendered. */
   const nameOf = (index: number) => {
     const header = headers[index]?.column.columnDef.header;
-    return typeof header === "string" ? header.trim() : headerNames[headers[index]?.column.id ?? ""];
+    const id = headers[index]?.column.id ?? "";
+    // Without a header of its own, a display column shows nothing there.
+    return typeof header === "string" ? header.trim() : headerNames[id] ?? (columns.some((column) => column.id === id && column.header === undefined) ? "" : undefined);
   };
   const labelOf = (index: number) => nameOf(index) || undefined;
   /** A column that shows no value of the row under a name: an icon, a checkbox, an expand button, the row actions. */
-  const isBare = (index: number) => headers[index]!.column.accessorFn === undefined && !nameOf(index);
+  const isBare = (index: number) => headers[index]!.column.accessorFn === undefined && nameOf(index) === "";
   const chosenTitle = headers.findIndex((header) => narrowColumns?.[header.column.id] === "title");
   const titleIndex = Math.max(0, chosenTitle === -1 ? headers.findIndex((_, index) => !isBare(index)) : chosenTitle);
-  const holdsActions = (index: number) => index === headers.length - 1 && (labelOf(index) === undefined || (headers[index]!.column.accessorFn === undefined && ACTIONS_ID.test(headers[index]!.column.id)));
+  const holdsActions = (index: number) => index === headers.length - 1 && (nameOf(index) === "" || (headers[index]!.column.accessorFn === undefined && ACTIONS_ID.test(headers[index]!.column.id)));
   /** Where the value of a column goes in a stacked row, and whether the name of the column stands before it. */
   function narrowPlace(index: number): { place: keyof typeof stackedPlaces; label?: string } {
     const id = headers[index]!.column.id;

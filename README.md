@@ -240,13 +240,13 @@ Restyled components. Use the prop the message names; className is for placement 
 ```
 
 The score is the share of elements without a finding. The check runs the Kit's [lint rules](#lint) through the
-app's own ESLint, so your ignores, options and `eslint-disable` comments count.
+app's own ESLint (9 or 10), so your ignores, options and `eslint-disable` comments count. Tests and stories are left out.
 
 An app that already has findings starts with a baseline, and gets better from there:
 
 1. `npx @revido/kit check --save` writes today's findings to `kit-baseline.json`. Commit it.
 2. From then on only findings above the baseline fail the check, per file and per rule.
-3. After fixing some, run `--save` again. The baseline can only get smaller, except for a rule that came with a newer Kit.
+3. After fixing or deleting some, run `--save` again. The baseline can only get smaller, except for a rule that came with a newer Kit.
 
 Run it in CI next to your tests; it exits with 1 when something new came in:
 
@@ -269,6 +269,10 @@ pnpm add -D eslint eslint-plugin-better-tailwindcss
 import { kitEslint } from "@revido/kit/eslint";
 export default [...kitEslint({ tailwindEntry: "src/app/globals.css", allowRawScales: ["src/charts/**"] })];
 ```
+
+The preset also sets two rules of ESLint itself, `no-restricted-imports` and `no-restricted-syntax`. ESLint keeps
+only the last list of a rule, so if your config has its own, put the Kit's preset above it to keep yours, or add
+yours to a list that has both.
 
 The rules are the same ones the Revido ERP runs. Messages are written as fix
 instructions for people and coding agents; `eslint --fix` applies the safe

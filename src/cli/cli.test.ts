@@ -135,7 +135,7 @@ describe("init", () => {
     expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
     expect(readFileSync(join(dir, "eslint.config.cjs"), "utf8")).toBe(config);
     expect(captured.out.join("\n")).toContain("Add the Kit's rules to eslint.config.cjs:");
-    expect(captured.out.join("\n")).toContain("Put <NextKitProvider> around the whole app");
+    expect(captured.out.join("\n")).toContain("Put <NextKitProvider> around everything in the app");
   });
 
   it("collapses pre-existing duplicate imports", () => {

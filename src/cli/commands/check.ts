@@ -77,7 +77,8 @@ function saveBaseline(options: CheckOptions, report: LintReport, baseline: Basel
 
 function printReport(result: CheckResult, options: CheckOptions, baseline: Baseline | undefined, io: CliIO): void {
   io.out(`Revido Kit ${result.kit} check\n`);
-  io.out(`Score ${result.score} of 100: ${count(result.elements, "element")} in ${count(result.files, "file")}, ${result.findings.length ? count(result.findings.length, "finding") : "nothing found"}.`);
+  if (!result.files && !result.unreadable.length) io.out("No components in these files, so there is nothing to check.");
+  else io.out(`Score ${result.score} of 100: ${count(result.elements, "element")} in ${count(result.files, "file")}, ${result.findings.length ? count(result.findings.length, "finding") : "nothing found"}.`);
   if (result.excused) io.out(`${count(result.excused, "finding")} allowed by a comment in the code.`);
 
   const found = result.families.filter((family) => family.found || family.baseline);
@@ -113,7 +114,7 @@ export async function checkProject(options: CheckOptions, io: CliIO): Promise<Ch
   const kit = kitVersion();
   const baseline = readBaseline(options.cwd);
   const report = await lintApp(options.cwd, options.paths);
-  if (!report.files && !report.unreadable.length) throw new Error("No files with components found. Check the folder, and the files your ESLint config covers.");
+  if (!report.files && !report.unreadable.length && !options.paths.length) throw new Error("No files with components found. Check the folder, and the files your ESLint config covers.");
 
   const isGone = (file: string) => !existsSync(join(options.cwd, file));
   const over = overBaseline(report.counts, baseline, isGone);

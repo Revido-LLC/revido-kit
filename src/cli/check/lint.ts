@@ -60,13 +60,14 @@ async function kitPreset(cwd: string): Promise<typeof import("../../../eslint/in
 }
 
 const OUTPUT = [".next", ".output", "dist", "build", "out", "coverage", "public", "storybook-static"].map((folder) => `**/${folder}/**`);
-const TESTS = ["**/*.{test,spec,stories}.*", "**/{__tests__,__mocks__,e2e,test,tests,fixtures}/**"];
+/** Tests and stories show no screen of the app. They are left out whatever the ESLint config covers, so the count stays the same when that changes. */
+const TESTS = /\.(?:test|spec|stories)\.[^/]+$|(?:^|\/)(?:__tests__|__mocks__)\/|^(?:e2e|tests?|fixtures)\//;
 
 /** The Kit's preset for an app whose own config does not load it yet. */
 async function presetConfig(cwd: string, hasConfig: boolean): Promise<Linter.Config[]> {
   const { kitEslint } = await kitPreset(cwd);
   const stylesheet = findKitStylesheet(cwd);
-  const preset = kitEslint({ ignores: TESTS, ...(stylesheet ? { tailwindEntry: join(cwd, stylesheet) } : {}) });
+  const preset = kitEslint(stylesheet ? { tailwindEntry: join(cwd, stylesheet) } : {});
   if (hasConfig) return preset;
   const parser = (await fromApp(cwd, "typescript-eslint"))?.parser ?? (await fromApp(cwd, "@typescript-eslint/parser"));
   if (!parser) throw new Error(`ESLint cannot read TypeScript here yet. Install its parser: ${installCommand(cwd, ["typescript-eslint"])}`);
@@ -104,18 +105,20 @@ function elementCounter(seen: Map<string, FileElements>, onProvider: () => void)
 
 const SKIPPED = new Set(["node_modules", "dist", "build", "out", "coverage", "public", "storybook-static"]);
 
+const CODE = /(?<!\.d)\.[jt]sx?$/;
+
 /** The code files at these paths. ESLint's own ignores come after this. */
 function codeFiles(path: string): string[] {
   let entries: Dirent[];
   try {
-    if (statSync(path).isFile()) return [path];
+    if (statSync(path).isFile()) return CODE.test(path) ? [path] : [];
     entries = readdirSync(path, { withFileTypes: true });
   } catch {
     throw new Error(`${path} does not exist.`);
   }
   return entries.flatMap((entry) => {
     if (entry.isDirectory()) return entry.name.startsWith(".") || SKIPPED.has(entry.name) ? [] : codeFiles(join(path, entry.name));
-    return entry.isFile() && /(?<!\.d)\.[jt]sx?$/.test(entry.name) ? [join(path, entry.name)] : [];
+    return entry.isFile() && CODE.test(entry.name) ? [join(path, entry.name)] : [];
   });
 }
 
@@ -142,9 +145,12 @@ export async function lintApp(cwd: string, paths: string[]): Promise<LintReport>
 async function lint(cwd: string, paths: string[]): Promise<LintReport> {
   const Eslint = (await fromApp(cwd, "eslint"))?.ESLint as (typeof ESLint) | undefined;
   if (!Eslint) throw new Error(`The check uses ESLint. Install it: ${installCommand(cwd, ["eslint", "eslint-plugin-better-tailwindcss", "typescript-eslint"])}`);
+  const version = String((Eslint as { version?: string }).version ?? "");
+  if (Number.parseInt(version, 10) < 9) throw new Error(`The check needs ESLint 9 or 10; this app has ${version}. Update it: ${installCommand(cwd, ["eslint"])}`);
   const hasConfig = Boolean(await new Eslint({ cwd }).findConfigFile());
 
-  const files = [...new Set((paths.length ? paths : ["."]).flatMap((path) => codeFiles(resolve(cwd, path))))];
+  const filesIn = (places: string[]) => [...new Set(places.flatMap((path) => codeFiles(resolve(cwd, path))))].filter((file) => !TESTS.test(relative(cwd, file).split(sep).join("/")));
+  const files = filesIn(paths.length ? paths : ["."]);
 
   const elements = new Map<string, FileElements>();
   let hasProvider = false;
@@ -158,17 +164,25 @@ async function lint(cwd: string, paths: string[]): Promise<LintReport> {
       // Only the Kit's rules: an app's other rules are its own business, and slow.
       ruleFilter: ({ ruleId }) => ruleId === "revido-check/elements" || ESLINT_RULES.has(ruleId),
     });
+    /** The rules for a file, when the Kit's are among them. */
+    const kitRules = async (file: string): Promise<Partial<Linter.RulesRecord> | undefined> => {
+      if (await eslint.isPathIgnored(file)) return undefined;
+      const rules = ((await eslint.calculateConfigForFile(file)) as Linter.Config | undefined)?.rules ?? {};
+      return Object.entries(rules).some(([name, entry]) => name.startsWith("revido-kit/") && severityOf(entry) > 0) ? rules : undefined;
+    };
     const covered = new Map<string, Partial<Linter.RulesRecord>>();
     for (const file of files) {
-      if (await eslint.isPathIgnored(file)) continue;
-      const rules = ((await eslint.calculateConfigForFile(file)) as Linter.Config | undefined)?.rules ?? {};
-      if (Object.entries(rules).some(([name, entry]) => name.startsWith("revido-kit/") && severityOf(entry) > 0)) covered.set(file, rules);
+      const rules = await kitRules(file);
+      if (rules) covered.set(file, rules);
     }
-    return { eslint, covered };
+    return { eslint, covered, kitRules };
   };
 
-  let { eslint, covered } = await prepare(hasConfig ? [] : await presetConfig(cwd, false));
-  const isConfigured = hasConfig && covered.size > 0;
+  const own = await prepare(hasConfig ? [] : await presetConfig(cwd, false));
+  let { eslint, covered } = own;
+  let isConfigured = hasConfig && covered.size > 0;
+  // None of the given files is covered: the config may leave out just these, and then so does the check.
+  if (hasConfig && !isConfigured && paths.length) for (const file of filesIn(["."])) if (await own.kitRules(file)) { isConfigured = true; break; }
   if (hasConfig && !isConfigured) ({ eslint, covered } = await prepare(await presetConfig(cwd, true)));
   const results = covered.size ? await eslint.lintFiles([...covered.keys()]) : [];
 

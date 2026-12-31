@@ -1,3 +1,4 @@
+import { renderToString } from "react-dom/server";
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -678,6 +679,15 @@ describe("DataTable", () => {
       expect(places()).toEqual([["title", null], ["meta", null], ["meta", "Story points"], ["end", null]]);
       fireEvent.click(within(document.querySelector<HTMLElement>('[data-slot="data-table-narrow-bar"]')!).getByRole("button", { hidden: true }));
       expect(screen.getByRole("menuitemradio", { name: "Story points" })).toBeInTheDocument();
+    });
+
+    it("puts values where they belong in the page the server sends", () => {
+      const columns = work.columns([
+        work.display({ id: "expand", cell: () => <Button aria-label="Open">›</Button> }), work.display({ id: "name", header: () => <span>Name</span>, cell: ({ row }) => row.original.title }),
+        work.accessor("kind", { header: "Type" }), work.accessor("points", { header: () => <span>Points</span> }),
+      ]);
+      const html = renderToString(<DataTable aria-label="Work" data={WORK.slice(0, 1)} columns={columns} />);
+      expect([...html.matchAll(/data-narrow="(\w+)"/g)].map((match) => match[1])).toEqual(["lead", "title", "meta", "meta"]);
     });
 
     it("keeps an icon and an expand button before the title, which also names the row", () => {

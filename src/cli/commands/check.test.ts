@@ -141,6 +141,33 @@ export default [
     expect(broken.err).toContain("src/broken.tsx:1");
   });
 
+  it("passes files without components, and files the app leaves out", async () => {
+    const config = 'import parser from "@typescript-eslint/parser";\nimport { kitEslint } from "@revido/kit/eslint";\nexport default [{ files: ["**/*.ts*"], languageOptions: { parser } }, ...kitEslint({ ignores: ["src/old/**"] })];\n';
+    const dir = app({ "src/main.tsx": MAIN, "src/use-it.ts": "export const x = 1;\n", "src/bad.test.tsx": BAD, "src/old/bad.tsx": BAD, "eslint.config.mjs": config });
+    for (const file of ["src/use-it.ts", "src/bad.test.tsx", "src/old/bad.tsx", "src/index.css"]) {
+      const { code, out } = await check(dir, file);
+      expect(out, file).toContain("nothing to check");
+      expect(out, file).not.toContain("does not load");
+      expect(code, file).toBe(0);
+    }
+  });
+
+  it("finds the same before and after init", async () => {
+    const dir = app({ "src/main.jsx": MAIN, "src/bad.jsx": BAD, "src/bad.test.jsx": BAD, "e2e/helper.tsx": BAD, "node_modules/typescript-eslint/package.json": '{ "type": "module", "exports": "./index.js" }', "node_modules/typescript-eslint/index.js": `import { createRequire } from "node:module";\nexport default { parser: createRequire(${JSON.stringify(join(KIT, "package.json"))})("@typescript-eslint/parser") };\n` });
+    expect((await check(dir, "--save")).code).toBe(0);
+    expect(await runCli(["init", "--yes", "--cwd", dir], { out: () => {}, err: () => {} })).toBe(0);
+    const after = await check(dir);
+    expect(after.err).toBe("");
+    expect(after.out).toContain("4 findings");
+    expect(after.out).not.toContain("does not load");
+    expect(after.code).toBe(0);
+  });
+
+  it("says which ESLint it needs", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "node_modules/eslint/package.json": '{ "name": "eslint", "main": "index.js" }', "node_modules/eslint/index.js": 'exports.ESLint = class { static version = "8.57.1"; };\n' }, []);
+    expect((await check(dir)).err).toContain("needs ESLint 9 or 10; this app has 8.57.1");
+  });
+
   it("says what to install", async () => {
     const withoutEslint = app({ "src/main.tsx": MAIN, "pnpm-lock.yaml": "" }, []);
     expect((await check(withoutEslint)).err).toContain("pnpm add -D eslint eslint-plugin-better-tailwindcss typescript-eslint");

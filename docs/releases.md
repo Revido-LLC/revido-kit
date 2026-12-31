@@ -29,12 +29,14 @@ playground. `pnpm smoke` packs the Kit and builds fresh Next and Vite consumers;
    `publish` true, the hosted publisher verifies that artifact and publishes it
    as `latest`, without a step by hand. This needs **Allow npm publish** (and
    **Allow npm dist-tag**, so `next` follows) on the trusted publisher. With
-   `staged` true it is only staged with the `next` tag, and an npm maintainer
+   `staged` true, or when a workflow started the run, it is only staged with the `next` tag, and an npm maintainer
    approves it. A pre-existing version, a version that is not newer than
    `latest`, or a registry error stops the workflow.
 5. Verify the published artifact.
 
-After a change to the trusted publisher on npm, prove it without a release:
+After a change to the trusted publisher on npm, test it without a release. The run adds and
+removes a tag named `access-check`, which proves the tag permission, and shows how the
+registry answers a second publish of `latest`. Only a real release fully proves the first:
 
 ```sh
 gh workflow run release.yml --ref staging -f version=none -f check_access=true

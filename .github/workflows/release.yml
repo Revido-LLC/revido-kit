@@ -63,7 +63,7 @@ jobs:
           pnpm pack --pack-destination "$RUNNER_TEMP/kit-artifact"
           cd "$RUNNER_TEMP/kit-artifact"
           set -- ./*.tgz
-          [ "$#" -eq 1 ] && [ -f "$1" ]
+          if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then echo 'Expected exactly one package' >&2; exit 1; fi
           ARTIFACT_PATH="$PWD/$1"
           sha256sum "$1" > SHA256SUMS
           # The same verifier the publish job runs, so a dry run catches a package file the allow-list doesn't know.
@@ -114,13 +114,14 @@ jobs:
       - name: Verify artifact and publish immutable version
         env:
           EXPECTED_VERSION: ${{ inputs.version }}
-          STAGED: ${{ inputs.staged }}
+          # A run that a workflow started by itself never publishes without an approval.
+          STAGED: ${{ inputs.staged || github.actor == 'github-actions[bot]' }}
         run: |
           set -eu
           cd "$RUNNER_TEMP/kit-artifact"
           sha256sum --check SHA256SUMS
           set -- ./*.tgz
-          [ "$#" -eq 1 ] && [ -f "$1" ]
+          if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then echo 'Expected exactly one package' >&2; exit 1; fi
           ARTIFACT_PATH="$PWD/$1"
           ARTIFACT_SHA=$(sha256sum "$ARTIFACT_PATH" | cut -d ' ' -f 1)
           node "$GITHUB_WORKSPACE/scripts/release-artifact.ts" "$ARTIFACT_PATH" "$ARTIFACT_SHA" "$EXPECTED_VERSION"
@@ -145,13 +146,14 @@ jobs:
             const step = next.map((n, i) => n - latest[i]).find((n) => n !== 0) ?? 0;
             if (!(step > 0)) { console.error(`${process.argv[1]} is not newer than latest ${process.argv[2]}`); process.exit(1); }' "$EXPECTED_VERSION" "$LATEST"
           if ! npm publish "$ARTIFACT_PATH" --ignore-scripts --access public --tag latest; then
-            echo '::error::npm refused to publish. The trusted publisher needs "Allow npm publish" in the package settings on npmjs.com (docs/releases.md). Or run this workflow again with staged on.'
+            echo '::error::npm did not publish; its reason is above. If it is a permission: the trusted publisher needs "Allow npm publish" in the package settings on npmjs.com (docs/releases.md). Or run this workflow again with staged on.'
             exit 1
           fi
           # `next` follows, when the publisher may also move tags.
-          npm dist-tag add "@revido/kit@$EXPECTED_VERSION" next || echo '::warning::next was not moved: the trusted publisher has no "Allow npm dist-tag".'
-  # Uses the real permissions without a new version: npm versions cannot be overwritten, so publishing
-  # `latest` a second time always fails. The reason it gives tells whether publishing is allowed.
+          npm dist-tag add "@revido/kit@$EXPECTED_VERSION" next || { sleep 20; npm dist-tag add "@revido/kit@$EXPECTED_VERSION" next; } || echo '::warning::latest is published, but next was not moved; npm gives the reason above.'
+  # Uses the real permissions without a new version. A tag of its own always sends a real change to npm.
+  # Versions cannot be overwritten, so publishing `latest` again always fails; --force lets npm's registry
+  # answer instead of the command line. That answer is a strong hint; only a release is full proof.
   access:
     if: inputs.check_access == true && github.ref == 'refs/heads/staging'
     runs-on: ubuntu-latest
@@ -166,17 +168,24 @@ jobs:
           node-version: '24.15.0'
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      - run: npm install --global npm@12.2.2
-      - name: Point next at latest
-        run: npm dist-tag add "@revido/kit@$(npm view @revido/kit dist-tags.latest)" next
-      - name: Try to publish latest again
-        if: always()
+      - run: |
+          npm install --global npm@12.2.2
+          test "$(npm --version)" = 12.2.2
+      - name: Add and remove a tag
         run: |
-          set -u
+          LATEST=$(npm view @revido/kit dist-tags.latest)
+          npm dist-tag add "@revido/kit@$LATEST" access-check | tee added
+          grep -qF '+access-check' added
+          npm dist-tag rm @revido/kit access-check
+      - name: Try to publish latest again
+        if: success() || failure()
+        run: |
+          test "$(npm --version)" = 12.2.2
           cd "$RUNNER_TEMP"
           npm pack @revido/kit@latest > /dev/null
-          if npm publish ./revido-kit-*.tgz --ignore-scripts --access public --tag next > answer 2>&1; then
+          if npm publish ./revido-kit-*.tgz --force --ignore-scripts --access public --tag access-check --loglevel verbose > answer 2>&1; then
             echo '::error::npm accepted a version that already exists'; exit 1
           fi
-          grep -E 'npm (error|notice)' answer | tail -20
+          grep -iE 'oidc|npm error' answer | tail -20
+          grep -qi 'oidc.*success' answer
           grep -qiE 'previously published|cannot publish over' answer

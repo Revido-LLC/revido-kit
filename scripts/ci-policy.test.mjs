@@ -185,14 +185,16 @@ test('public publication is an explicit protected OIDC job using an exact artifa
   // By hand it goes straight to latest (the owner's choice, 2026-12-31); `staged` waits for an approval. --provenance fails (E422) while the repo is private.
   assert.match(release,/npm publish .*--ignore-scripts.*--access public.*--tag latest/);
   assert.match(release,/npm stage publish .*--ignore-scripts.*--access public.*--tag next/);
-  // An unattended release merge never publishes by itself.
+  // An unattended release merge never publishes by itself, also when the merge workflow on main is older than this one.
+  assert.match(release,/STAGED: \$\{\{ inputs\.staged \|\| github\.actor == 'github-actions\[bot\]' \}\}/);
   assert.match(read('.github/workflows/automation-merge.yml'),/gh workflow run release\.yml .*-f staged=true/);
   // Only the protected publish job, only after the check that the version is newer than latest.
   assert.ok(release.indexOf('is not newer than latest') > release.indexOf('environment: npm-public-release'));
   assert.ok(release.indexOf('if ! npm publish ') > release.indexOf('is not newer than latest'));
   assert.equal(release.match(/npm publish "/g)?.length, 1);
   // The access test may only send the version that npm already has.
-  assert.match(release,/npm pack @revido\/kit@latest[^]*npm publish \.\/revido-kit-\*\.tgz/);
+  assert.match(release,/npm pack @revido\/kit@latest[^]*npm publish \.\/revido-kit-\*\.tgz --force/);
+  assert.equal(release.match(/--force/g)?.length, 2);
   assert.doesNotMatch(release,/^\s*npm [^\n#]*--provenance/m);
   assert.match(release,/npm install --global npm@12\.2\.2/);
   // npm 12.2.2 engines: ^22.22.2 || ^24.15.0 || >=26. The publish job pins a matching Node and checks it before installing npm.

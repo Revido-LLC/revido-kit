@@ -127,7 +127,8 @@ function asIcon(opening, name) {
 function isLaidOut(node, kit) {
   let parent = node.parent.parent;
   while (/^(?:JSXExpressionContainer|JSXFragment|LogicalExpression|ConditionalExpression)$/.test(parent?.type)) parent = parent.parent;
-  if (parent?.type === "Property") return true;
+  // An entry with a `kind` is drawn by a part that lays its icon out.
+  if (parent?.type === "Property") return parent.parent.properties.some((each) => each.key?.name === "kind");
   return parent?.type === "JSXElement" && (kit(parent.openingElement) === "Button" || classes(parent.openingElement).some((each) => /^(?:inline-)?(?:flex|grid)$/.test(each)));
 }
 

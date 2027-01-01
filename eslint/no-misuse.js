@@ -152,6 +152,8 @@ const noMisuse = {
       } else if (NAMED_GROUPS.includes(component)) {
         // A `Label` among the choices names none of them: the group takes its name only from its own props.
         if (!elementsIn(node.children, (each) => /^(?:Radio|Checkbox)/.test(kit(each) ?? ""))) return;
+        // The `legend` of a fieldset around it says what the choice is about.
+        for (const parent of ancestors(node)) if (parent.type === "JSXElement" && /^(?:fieldset|FieldSet)$/.test(parent.openingElement.name.name ?? "")) return;
         hint = "Add `label`, or `aria-label` when the words are already above it. A `Label` inside does not name the group.";
       } else if (shown(node.children).some((child) => child.type !== "JSXElement" || !/Item$|Section$/.test(kit(child) ?? "")) && !["Select", "ComboBox", "MultiComboBox"].includes(component)) return;
       else if (attribute(opening, "placeholder")) hint = "A placeholder is gone as soon as people type. Add `label`, or `aria-label` with the same words.";
@@ -255,8 +257,8 @@ const noMisuse = {
       const reason = attribute(opening, "disabledReason");
       if (reason && !attribute(opening, "disabled")) context.report({ node: reason, messageId: "reason" });
       const reload = attribute(opening, "reloadDocument");
-      // `_self` is what a link does anyway.
-      const extra = ["target", "download"].map((name) => attribute(opening, name)).find((attr) => attr && valueOf(attr)?.value !== "_self") ?? reload;
+      // `_self` is what a link does anyway, and `download={false}` asks for nothing.
+      const extra = ["target", "download"].map((name) => attribute(opening, name)).find((attr) => attr && !["_self", false].includes(valueOf(attr)?.value)) ?? reload;
       if (!extra) return;
       if (!attribute(opening, "href")) context.report({ node: extra, messageId: "link", data: { prop: extra.name.name, need: "works only on a button with an `href`. Add the `href`" } });
       else if (!reload) context.report({ node: extra, messageId: "link", data: { prop: extra.name.name, need: "works only with `reloadDocument`, which makes the button a plain link. Add `reloadDocument`" }, ...remedy(context, "addReload", {}, (extra.name.name === "download" || valueOf(extra)?.value === "_blank") && write(opening, "reloadDocument")) });

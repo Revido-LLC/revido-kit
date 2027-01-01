@@ -99,6 +99,7 @@ describe("no-own-part", () => {
     ['<Inbox className="hidden size-4 md:block" />', '<Icon as={Inbox} size="md" tone="inherit" className="hidden md:block" />'],
     ['<Button size="icon"><Inbox size={16} /></Button>', '<Button size="icon"><Icon as={Inbox} size="md" tone="inherit" /></Button>'],
     ['<Button size="sm"><Inbox className="size-4" /></Button>', '<Button size="sm"><Icon as={Inbox} size="md" tone="inherit" /></Button>'],
+    ['x = { icon: <Inbox className="size-4" /> }', 'x = { icon: <Icon as={Inbox} size="md" tone="inherit" className="block" /> }'],
     // The Button gives it 16px whatever the prop says.
     ["<Button>{on && <Inbox size={14} aria-hidden />} Save</Button>", "<Button>{on && <Inbox aria-hidden />} Save</Button>"],
     ['x = { kind: "icon", icon: <Inbox size={16} /> }', 'x = { kind: "icon", icon: <Icon as={Inbox} size="md" tone="inherit" /> }'],

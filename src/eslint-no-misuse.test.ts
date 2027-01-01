@@ -63,6 +63,8 @@ new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
     '<Button disabled={!ready} disabledReason="Fill in the name first">Save</Button>',
     '<Button href="/file.pdf" reloadDocument target="_blank">Open</Button>',
     '<Button href="/a" target="_self">Open</Button>',
+    '<Button href="/a.pdf" download={false}>Open</Button>',
+    "<fieldset><legend>Plan</legend><RadioGroup><Radio value=\"a\">A</Radio></RadioGroup></fieldset>",
     '<Button asChild target="_blank"><a href="/">Home</a></Button>',
   ].map((code) => kit + code).concat(["<TextField />", '<DataTable data={rows} />']),
   invalid: [

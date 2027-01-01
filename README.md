@@ -268,7 +268,7 @@ it would do, and it respects the rules and lines your app turned off. What needs
 
 Read the changes before you commit them. Three kinds can be seen: an `Icon` has the line weight of the Kit, a little thinner
 than Lucide's own; text in `text-primary` gets the text shade of that color, which is easier to read; and a `Button` with
-`target="_blank"` really opens a new tab.
+`target="_blank"` or `download` really opens a new tab or downloads.
 
 ## Lint
 
@@ -346,7 +346,8 @@ sure: an element with `{...props}`, or a part of your own around it, is left alo
 | `value`, `isSelected`, `selectedKey`, `isOpen` or `isExpanded` without its handler | The handler, or the `default…` prop when the app does not need the value |
 | A prop that does nothing where it stands: `errorMessage` without `isInvalid`, `disabledReason` without `disabled`, `target` without `reloadDocument`, `value` beside `defaultValue` | The prop it waits for |
 
-`eslint --fix` makes the repairs that change nothing people see. The others are suggestions in your editor, and
+`eslint --fix` makes the repairs that change nothing people see, except that text in `text-primary` gets the text shade of that
+color. The others are suggestions in your editor, and
 [`revido upgrade`](#upgrade) makes those with one answer. `isInvalid` stays a suggestion: an invalid field also stops its form
 from being sent, so clear the error when people change the value.
 

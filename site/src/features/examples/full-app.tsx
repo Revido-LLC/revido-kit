@@ -36,8 +36,7 @@ export function FullApp({slug, title}: {slug: WorkflowSlug; title: string}) {
     setTimeout(() => show('ready'), 900);
   }
 
-  return <main id="main-content" tabIndex={-1} className={styles.fullApp} data-example-app={slug} data-look={look} data-state={status} data-ready={ready}>
-    <h1 className="sr-only">{title}</h1>
+  return <main aria-label={title} id="main-content" tabIndex={-1} className={styles.fullApp} data-example-app={slug} data-look={look} data-state={status} data-ready={ready}>
     <KitThemeScope theme={themeOf(slug, look)}><KitProvider><WorkflowDemo workflow={slug} status={status} onRetry={retry} onReady={onReady} /></KitProvider></KitThemeScope>
   </main>;
 }

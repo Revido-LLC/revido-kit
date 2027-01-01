@@ -130,7 +130,7 @@ export interface KanbanColumnProps extends Omit<ComponentProps<"section">, "chil
   isOver?: boolean;
   /** Placement classes for the column's body. */
   bodyClassName?: string;
-  /** The cards, or a `KanbanEmptyState`. */
+  /** The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper. */
   children?: ReactNode;
 }
 
@@ -168,7 +168,9 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
       </div>
       <div ref={setNodeRef} data-slot="kanban-column-body" data-over={isOver || undefined}
         className={cn("flex min-h-0 flex-1 flex-col overflow-hidden rounded-card transition-colors duration-(--duration-fast)", isOver && "bg-background-hover ring-2 ring-primary/20", bodyClassName)}>
-        <div data-slot="kanban-column-scroll" className="relative min-h-0 flex-1 overflow-y-auto p-1 scrollbar-subtle">{children}</div>
+        <div data-slot="kanban-column-scroll" className={cn("relative min-h-0 flex-1 overflow-y-auto p-1 scrollbar-subtle",
+          // Cards placed straight in the lane are spaced by it. A wrapper of the app keeps its own layout.
+          "has-[>[data-slot=kanban-card]]:grid has-[>[data-slot=kanban-card]]:grid-cols-1 has-[>[data-slot=kanban-card]]:content-start has-[>[data-slot=kanban-card]]:gap-2")}>{children}</div>
       </div>
     </section>
   );

@@ -15710,7 +15710,7 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "The cards, or a `KanbanEmptyState`."
+          "description": "The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper."
         },
         "className": {
           "type": "string",

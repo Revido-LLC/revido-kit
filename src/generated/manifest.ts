@@ -14518,6 +14518,7 @@ export const manifest: KitManifest = {
       "description": "Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.",
       "whenToUse": [
         "Workflow boards with a status lane per column, inside Page bleed fill.",
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
         "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": ["Tables or grouped task lists.","Drag/drop sensors or business mutations — the consuming app owns those."],
@@ -15104,7 +15105,7 @@ export const manifest: KitManifest = {
           "setNodeRef": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Attach the app's droppable ref to the column body."},
           "isOver": {"type":"boolean","description":"A card is dragged over the column: highlights its body.","default":false},
           "bodyClassName": {"type":"string","description":"Placement classes for the column's body."},
-          "children": {"x-kit":"node","description":"The cards, or a `KanbanEmptyState`."},
+          "children": {"x-kit":"node","description":"The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."

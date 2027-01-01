@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Revido Kit',
     short_name: 'Revido Kit',
-    description: 'Accessible React components, themes, and a builder you can chat with.',
+    description: 'React components that fit together. Choose your colors, corners and font once, and every screen follows.',
     start_url: '/',
     display: 'standalone',
     theme_color: REVIDO_BLUE,

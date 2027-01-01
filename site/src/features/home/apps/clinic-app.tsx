@@ -3,21 +3,22 @@
 import {useState} from 'react';
 import {parseDate, type CalendarDate} from '@internationalized/date';
 import {
-  AppFrame, Badge, Button, Calendar, Card, EmptyState, ListRow, ListView, Notice, PageBar, PageContent, PageProvider, SectionHeading, Select, Sidebar,
-  SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, TimeSlotPicker,
+  AppFrame, Button, Calendar, Card, EmptyState, ListRow, ListView, Notice, PageBar, PageContent, PageProvider, SectionHeading, Select, Sidebar,
+  SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, Status, TimeSlotPicker, defineStatuses, formatDate,
 } from '@revido/kit';
 import {CalendarDays, CalendarX, HeartPulse, MessageCircle, Settings2, Users} from 'lucide-react';
 import {AppLogo} from './app-logo';
 
 const ZONE = 'Europe/Amsterdam';
 const FIRST = '2026-10-14';
+const VISIT = defineStatuses({here: {label: 'Here', tone: 'success'}, confirmed: {label: 'Confirmed', tone: 'info'}, open: {label: 'Not confirmed', tone: 'warning'}});
 const VISITS = [
-  {id: 'v1', time: '09:00', name: 'Ines Carvalho', reason: 'Knee, second visit', state: 'Here', tone: 'success'},
-  {id: 'v2', time: '09:30', name: 'Oscar Lindqvist', reason: 'First visit, back pain', state: 'Here', tone: 'success'},
-  {id: 'v3', time: '10:15', name: 'Hana Mori', reason: 'Shoulder exercises', state: 'Confirmed', tone: 'info'},
-  {id: 'v4', time: '11:00', name: 'Daan Visser', reason: 'Running injury', state: 'Confirmed', tone: 'info'},
-  {id: 'v5', time: '13:30', name: 'Leila Haddad', reason: 'Check after surgery', state: 'Not confirmed', tone: 'warning'},
-  {id: 'v6', time: '14:15', name: 'Marco Bianchi', reason: 'Neck and posture', state: 'Confirmed', tone: 'info'},
+  {id: 'v1', time: '09:00', name: 'Ines Carvalho', reason: 'Knee, second visit', state: 'here'},
+  {id: 'v2', time: '09:30', name: 'Oscar Lindqvist', reason: 'First visit, back pain', state: 'here'},
+  {id: 'v3', time: '10:15', name: 'Hana Mori', reason: 'Shoulder exercises', state: 'confirmed'},
+  {id: 'v4', time: '11:00', name: 'Daan Visser', reason: 'Running injury', state: 'confirmed'},
+  {id: 'v5', time: '13:30', name: 'Leila Haddad', reason: 'Check after surgery', state: 'open'},
+  {id: 'v6', time: '14:15', name: 'Marco Bianchi', reason: 'Neck and posture', state: 'confirmed'},
 ] as const;
 const PATIENTS = ['Ines Carvalho', 'Oscar Lindqvist', 'Hana Mori', 'Daan Visser', 'Leila Haddad'].map(name => ({id: name, label: name}));
 const slotsOn = (day: CalendarDate) => Array.from({length: 16}, (_, index) => index).filter(index => (index * 5 + day.day) % 3 !== 0)
@@ -29,7 +30,7 @@ export function ClinicApp() {
   const [patient, setPatient] = useState('Hana Mori');
   const [booked, setBooked] = useState<string | null>(null);
   const weekend = [0, 6].includes(day.toDate('UTC').getUTCDay());
-  const when = (iso: string) => new Intl.DateTimeFormat('en-GB', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: ZONE}).format(new Date(iso));
+  const when = (iso: string) => formatDate(iso, {format: 'dateTime', timeZone: ZONE});
 
   return <SidebarProvider>
     <PageProvider>
@@ -51,7 +52,7 @@ export function ClinicApp() {
             <div className="flex min-w-0 flex-col gap-3">
               <SectionHeading level={4} title="Today" count={VISITS.length} />
               <ListView aria-label="Visits today">
-                {VISITS.map(visit => <ListRow key={visit.id} id={visit.id} textValue={visit.name} leading={{kind: 'avatar', name: visit.name}} title={visit.name} subtitle={`${visit.time} · ${visit.reason}`} trailing={<Badge size="sm" tone={visit.tone}>{visit.state}</Badge>} />)}
+                {VISITS.map(visit => <ListRow key={visit.id} id={visit.id} textValue={visit.name} leading={{kind: 'avatar', name: visit.name}} title={visit.name} subtitle={`${visit.time} · ${visit.reason}`} trailing={<Status size="sm" of={VISIT} value={visit.state} />} />)}
               </ListView>
             </div>
             <Card padding="lg">

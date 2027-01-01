@@ -8,8 +8,8 @@ import {SiteShell} from '../features/navigation/site-shell';
 import registry from '@revido/kit/registry.json';
 
 const searchIndex = registry.components.map(({slug, component, category, description}) => ({slug, component, category, description}));
-const title='Revido Kit — Make it look like you';
-const description='React components, themes, and a builder you can chat with.';
+const title='Revido Kit: one kit for any kind of app';
+const description='React components that fit together. Choose your colors, corners and font once, and every screen follows.';
 const displayFont = localFont({src:'../features/home/fonts/bricolage-grotesque-latin.woff2',weight:'400 800',variable:'--font-landing-display',display:'swap',fallback:['Display Fallback','Display Fallback Roboto']});
 const dmSans = localFont({src:'../features/brand/fonts/dm-sans.ttf',weight:'100 1000',variable:'--font-dm-sans',display:'swap',preload:false});
 const instrumentSerif = localFont({src:'../features/brand/fonts/instrument-serif.ttf',weight:'400',variable:'--font-instrument-serif',display:'swap',preload:false});

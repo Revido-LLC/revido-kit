@@ -22,10 +22,9 @@
 .step{font-weight:600}
 .hex{overflow:hidden;white-space:nowrap}
 .compact [data-yours]::before{content:"";inline-size:.375rem;block-size:.375rem;border-radius:99px;background:currentColor}
-@media(max-width:1100px){
-  .strip .hex{display:none}
-}
+.strip .hex{display:none}
 @media(max-width:700px){
+  .strip [data-yours]{--apart:0}
   .strip{--row:3rem;grid-template-columns:repeat(6,minmax(0,1fr))}
   .strip[data-rows]{grid-template-columns:repeat(5,minmax(0,1fr))}
   .strip .shade{border-radius:0}
@@ -33,6 +32,28 @@
   .strip .shade:last-child{border-end-end-radius:var(--radius-card)}
   .strip:not([data-rows]) .shade:nth-child(6),.strip[data-rows] .shade:nth-child(5){border-start-end-radius:var(--radius-card)}
   .strip:not([data-rows]) .shade:nth-child(7),.strip[data-rows] .shade:nth-child(16){border-end-start-radius:var(--radius-card)}
+}
+
+/* The big one, with what each shade is for written on it. On a phone it is a list, which has room for the words. */
+.large{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(8rem,9.4vw,10rem);overflow:hidden;border-radius:inherit}
+.large[data-rows]{grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:8.5rem;border-radius:var(--site-round);box-shadow:0 0 0 1px var(--border)}
+.large .shade{block-size:100%;justify-content:flex-start;gap:.125rem;padding:.875rem .375rem .75rem .75rem;font-size:.75rem;line-height:1rem}
+.large .shade:nth-child(n){border-radius:0}
+.large .step{font-size:1rem;line-height:1.375rem}
+.use{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.125rem;font-size:.8125rem;line-height:1.0625rem;font-weight:500}
+.use>span{display:flex;align-items:center;gap:.25rem}
+.large .shade:focus-visible{outline-color:currentColor;outline-offset:-4px}
+.large .shade:hover,.large .shade[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
+@media(max-width:1180px){
+  .large{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:7.5rem}
+  .large[data-rows]{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:7rem}
+}
+@media(max-width:640px){
+  .large,.large[data-rows]{grid-template-columns:minmax(0,1fr);grid-auto-rows:3rem}
+  .large .shade{display:grid;grid-template-columns:2.75rem minmax(0,1fr) auto;align-items:center;gap:.5rem;padding:.25rem 1rem}
+  .large .use{grid-area:1/2;justify-content:center;gap:0}
+  .large .use>span:nth-child(2){display:none}
+  .large .hex{grid-area:1/3}
 }
 
 .details{display:flex;flex-direction:column;gap:.75rem;font-size:.8125rem;line-height:1.125rem}

@@ -17,7 +17,7 @@ interface SocialImage {url: string; width: number; height: number; alt: string}
 
 // The brand cards in src/app (opengraph-image.png, twitter-image.png, both 1200 by 630 pixels). Next only attaches those
 // files to pages that leave openGraph and twitter alone, so pages that set their own name them explicitly.
-const CARD_ALT = 'Revido Kit. Make it look like you. React components, themes, and a builder you can chat with.';
+const CARD_ALT = 'One kit. Any kind of app. React components that fit together. Choose your colors, corners and font once, and every screen follows. Revido Kit, kit.revido.co';
 const OPEN_GRAPH_IMAGE: SocialImage = {url: '/opengraph-image.png', ...SHARE_CARD_SIZE, alt: CARD_ALT};
 const TWITTER_IMAGE: SocialImage = {url: '/twitter-image.png', ...SHARE_CARD_SIZE, alt: CARD_ALT};
 

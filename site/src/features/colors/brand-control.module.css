@@ -1,0 +1,5 @@
+.control{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(16px,1.5vw,22px);border-radius:clamp(14px,1.4vw,20px);background:var(--background-raised);color:var(--foreground);font-size:14px;line-height:20px;box-shadow:var(--shadow-dialog)}
+.row{display:flex;gap:8px}
+.hue{display:grid;gap:10px}
+/* The wheel as a line, in the colors a turn really gives, above the thumb that walks along it. */
+.wheel{block-size:10px;border-radius:99px;background:linear-gradient(to right,var(--wheel))}

@@ -4,34 +4,70 @@ import { expectCopied } from './clipboard';
 test('navigation and theme persist across the public site',async({page})=>{
   await page.goto('/');
   await expect(page.getByRole('banner', {name: 'Revido Kit'})).toHaveCount(1);
-  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Components'}).click();
+  const nav=page.getByRole('navigation',{name:'Main navigation'});
+  await nav.getByRole('link',{name:'Components'}).click();
   await expect(page).toHaveURL(/\/components$/);
-  await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Components'})).toHaveAttribute('aria-current','page');
-  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Quickstart'}).click();
+  await expect(nav.getByRole('link',{name:'Components'})).toHaveAttribute('aria-current','page');
+  await nav.getByRole('link',{name:'Docs'}).click();
   await expect(page).toHaveURL(/\/docs$/);
+  await expect(nav.locator('[aria-current=page]')).toHaveText('Docs');
   await page.getByRole('button',{name:'Toggle theme'}).click();
   await expect(page.locator('.site')).toHaveAttribute('data-theme','dark');
-  await page.getByRole('link',{name:/Start building/}).click();
+  await page.getByRole('contentinfo').getByRole('link',{name:'Page builder'}).click();
   await expect(page).toHaveURL(/\/build$/);
   await expect(page.locator('.site')).toHaveAttribute('data-theme','dark');
   await expect(page.getByRole('contentinfo')).toHaveCount(1);
 });
 
-test('mobile navigation opens, follows a link, and closes',async({page})=>{
+test('the phone menu is a sheet with large links that follows one and closes',async({page})=>{
   await page.setViewportSize({width:375,height:812});
   await page.goto('/');
-  const toggle=page.getByRole('button',{name:'Open navigation'});
+  const toggle=page.getByRole('banner').getByRole('button',{name:'Open navigation'});
   await expect(toggle).toHaveAttribute('aria-expanded','false');
   await toggle.click();
-  // The dropdown is a Kit Popover, not a hand-rolled hidden <nav>.
-  await expect(page.locator('[data-slot="popover"]')).toBeVisible();
-  const nav=page.getByRole('navigation',{name:'Mobile navigation'});
-  await expect(nav).toBeVisible();
+  const sheet=page.getByRole('dialog',{name:'Menu'});
+  await expect(sheet).toBeVisible();
+  const nav=sheet.getByRole('navigation',{name:'Mobile navigation'});
+  for(const link of await nav.getByRole('link').all())expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await sheet.getByRole('radio',{name:'Dark'}).press('Space');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await toggle.click();
   await nav.getByRole('link',{name:'Examples'}).click();
   await expect(page).toHaveURL(/\/examples$/);
-  await expect(page.getByRole('button',{name:'Open navigation'})).toHaveAttribute('aria-expanded','false');
+  await expect(page.getByRole('banner').getByRole('button',{name:'Open navigation'})).toHaveAttribute('aria-expanded','false');
   await expect(nav).toBeHidden();
   await expect(page.getByRole('contentinfo')).toHaveCount(1);
+});
+
+test('header buttons are large enough for a finger on a phone',async({page})=>{
+  await page.setViewportSize({width:375,height:812});
+  await page.goto('/');
+  for(const name of ['Search site','Customize site theme','Open navigation']){
+    const box=(await page.getByRole('banner').getByRole('button',{name}).boundingBox())!;
+    expect(Math.min(box.width,box.height),name).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('the header gets its edge only while content passes under it',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/docs');
+  const edge=()=>page.locator('.nav').evaluate(element=>getComputedStyle(element,'::before').opacity);
+  expect(await edge()).toBe('0');
+  await page.evaluate(()=>scrollTo(0,400));
+  await expect.poll(edge).toBe('1');
+  await page.evaluate(()=>scrollTo(0,0));
+  await expect.poll(edge).toBe('0');
+});
+
+test('links to sections that left the home page arrive at their new place',async({page})=>{
+  for(const [hash,path] of [['#revos','/examples'],['#builder','/build'],['#brand-studio','/playground']]){
+    await page.goto('about:blank');
+    await page.goto(`/${hash}`);
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+  }
 });
 
 test('footer uses the Kit link for safe external navigation',async({page})=>{
@@ -68,19 +104,22 @@ test('the skip link focuses the quickstart before scripts load', async ({browser
   }
 });
 
-test('quickstart shows and copies npm and pnpm commands for the same release',async({page,context})=>{
+test('quickstart shows and copies the install command of each package manager for the same release',async({page,context})=>{
   await page.setViewportSize({width:375,height:812});
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/docs');
   await expect(page.getByRole('heading',{name:'Quickstart',level:1})).toBeVisible();
-  const commands=page.getByRole('group',{name:'Install commands'});
-  const npm=commands.getByText(/^npm install --save-exact @revido(?:-llc)?\/kit@\d+\.\d+\.\d+$/);
-  await expect(npm).toBeVisible();
-  const npmCommand=(await npm.textContent())!;
-  const pnpmCommand=npmCommand.replace('npm install','pnpm add');
-  await expect(commands.getByText(pnpmCommand,{exact:true})).toBeVisible();
-  for (const [manager,command] of [['npm',npmCommand],['pnpm',pnpmCommand]]) {
-    await expectCopied(page,()=>commands.getByRole('button',{name:`Copy ${manager} install command`}).click(),text=>expect(text).toBe(command));
+  const install=page.getByRole('figure',{name:'install command',exact:true});
+  const version=(await install.locator('code').textContent())!.match(/^npm install --save-exact @revido\/kit(@\d+\.\d+\.\d+)?\n/)![1]??'';
+  for (const [manager,command] of [
+    ['npm',`npm install --save-exact @revido/kit${version}\nnpx @revido/kit init`],
+    ['pnpm',`pnpm add --save-exact @revido/kit${version}\npnpm exec revido init`],
+    ['yarn',`yarn add --exact @revido/kit${version} lucide-react motion\nyarn revido init`],
+    ['bun',`bun add --exact @revido/kit${version}\nbunx @revido/kit init`],
+  ]) {
+    await install.getByText(manager!,{exact:true}).first().click();
+    await expect(install.locator('code')).toHaveText(command!);
+    await expectCopied(page,()=>install.getByRole('button',{name:'Copy install command'}).click(),text=>expect(text).toBe(command));
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

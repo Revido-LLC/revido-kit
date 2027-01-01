@@ -33,34 +33,40 @@ test('the wordmark has no underline and retains its keyboard focus ring', async 
   await expect(home).not.toHaveCSS('box-shadow','none');
 });
 
-test('site presets persist across routes, reach Spotlight, and reset on a phone', async ({page}) => {
+test('a theme from the panel dresses every route and the search, and resets on a phone', async ({page}) => {
   await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
   // Exercise a built site so a dev-server compile cannot stall client navigation.
   await page.goto('http://localhost:3188/');
   const header = page.getByRole('banner',{name:'Revido Kit'});
+  const site = page.locator('.site');
   const initial = await accent(header);
-  const paper = await header.evaluate(element => getComputedStyle(element).backgroundColor);
-  await page.getByRole('button',{name:'Grove',exact:true}).click();
+  const paper = await site.evaluate(element => getComputedStyle(element).backgroundColor);
+  const styleButton = header.getByRole('button',{name:'Customize site theme'});
+  const appearance = page.getByRole('dialog',{name:'Site appearance'});
+  await styleButton.click();
+  await appearance.getByText('Grove',{exact:true}).click();
   await expect.poll(() => accent(header)).not.toBe(initial);
   const grove = await accent(header);
-  await expect(header).not.toHaveCSS('background-color',paper);
+  await expect(site).not.toHaveCSS('background-color',paper);
+  await page.keyboard.press('Escape');
+  await expect(appearance).toBeHidden();
   await header.getByRole('link',{name:'Components',exact:true}).click();
   await expect(page).toHaveURL(/\/components$/);
-  await expect.poll(() => accent(page.locator('.components-rail'))).toBe(grove);
   await page.reload();
   await expect.poll(() => accent(header)).toBe(grove);
 
   await page.setViewportSize({width:320,height:650});
   await page.evaluate(() => {document.documentElement.dir = 'rtl';});
-  const styleButton = header.getByRole('button',{name:'Customize site theme'});
   await styleButton.focus();
   await expect(styleButton).toBeFocused();
   await styleButton.press('Enter');
-  const appearance = page.getByRole('dialog',{name:'Site appearance'});
-  await expect(appearance.getByRole('button',{name:'Grove',exact:true})).toHaveAttribute('aria-pressed','true');
-  await appearance.getByRole('button',{name:'Ember',exact:true}).click();
+  await expect(appearance.getByRole('radio',{name:/Grove/})).toBeChecked();
+  // Arrow keys move and choose, like any radio group.
+  await appearance.getByRole('radio',{name:/Grove/}).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(appearance.getByRole('radio',{name:/Ember/})).toBeChecked();
   await expect.poll(() => accent(header)).not.toBe(grove);
-  await appearance.getByRole('button',{name:'Dark mode'}).click();
+  await appearance.getByText('Dark',{exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   await page.keyboard.press('Escape');
   await expect(appearance).toBeHidden();
@@ -68,14 +74,13 @@ test('site presets persist across routes, reach Spotlight, and reset on a phone'
   await header.getByRole('button',{name:'Search site'}).click();
   const search = page.getByRole('dialog',{name:'Search site'});
   await expect.poll(() => accent(search)).toBe(await accent(header));
-  await expect(search.locator('.spotlight-field')).toHaveCSS('background-color',await header.evaluate(element => getComputedStyle(element).backgroundColor));
   await search.getByRole('button',{name:'Close search'}).click();
   await expect(search).toBeHidden();
 
   await styleButton.click();
-  await appearance.getByRole('button',{name:'Light mode'}).click();
-  await appearance.getByRole('button',{name:'Kit default'}).click();
+  await appearance.getByText('Light',{exact:true}).click();
+  await appearance.getByText('Kit default',{exact:true}).click();
   await expect.poll(() => accent(header)).toBe(initial);
-  await expect(header).toHaveCSS('background-color',paper);
+  await expect(site).toHaveCSS('background-color',paper);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

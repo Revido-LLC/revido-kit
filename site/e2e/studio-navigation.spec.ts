@@ -12,17 +12,17 @@ test('keeps one studio and its draft across workspace navigation without inferen
  await page.route('**/api/health',r=>r.fulfill({json:{generationEnabled:false}}));
  await page.route('**/api/compose',r=>{requests++;return r.abort()});
  await page.route('**/studio-assets/releases/**',r=>r.fulfill({contentType:'application/javascript',body:code}));
- await page.goto('/');await page.locator('revido-studio').waitFor({state:'attached'});await page.getByLabel('What page do you want to build?').fill('A project dashboard');
- await expect(page.getByRole('button', {name: 'Send'})).toBeDisabled();
- await expect(page.getByRole('status').filter({hasText:'Page generation is unavailable right now.'})).toBeVisible();
+ await page.goto('/build');await page.locator('revido-studio').waitFor({state:'attached'});await page.getByLabel('What page do you want to build?').fill('A project dashboard');
+ await expect(page.getByRole('button', {name: 'Send'})).toHaveCount(0);
+ await expect(page.getByText('Making pages by chat on this site is switched off for now.')).toBeVisible();
  await page.getByRole('button',{name:'Toggle theme'}).click();
  await page.evaluate(()=>{(window as unknown as {studio:Element|null}).studio=document.querySelector('revido-studio')});
- await page.locator('#builder').getByRole('link',{name:'Read the quickstart'}).click();await expect(page).toHaveURL(/\/docs$/);
- await page.getByRole('link',{name:/Start building/}).click();await expect(page).toHaveURL(/\/build/);await expect(page.locator('#build-prompt')).toHaveValue('A project dashboard');
+ await page.getByRole('banner').getByRole('link',{name:'Docs',exact:true}).click();await expect(page).toHaveURL(/\/docs$/);
+ await page.getByRole('contentinfo').getByRole('link',{name:'Page builder'}).click();await expect(page).toHaveURL(/\/build/);await expect(page.locator('#build-prompt')).toHaveValue('A project dashboard');
  expect(await page.evaluate(()=>(window as unknown as {studio:Element|null}).studio===document.querySelector('revido-studio'))).toBe(true);expect(requests).toBe(0);await page.goBack();await expect(page.locator('.site')).toHaveAttribute('data-theme','dark');
 });
 
-test('says plainly that generation is off and still offers starters, examples and an agent prompt',async({page,context})=>{
+test('says plainly that generation is off and offers starters, examples and an agent prompt, without an error look',async({page,context})=>{
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  const code=`customElements.define('revido-studio',class extends HTMLElement{async mount(options){this.textContent='Curated example';const root=this;return {setMode(){},selectSeed(){},reset(seed){root.textContent='Starter: '+(seed||'none')},setPrompt(){},async submit(){throw Error('unavailable')},playRecording(){},inspect(){},snapshot(){return {selectedVersionId:null,phase:'unavailable'}},destroy(){}}}});`;
  const id='d'.repeat(40);
@@ -30,12 +30,15 @@ test('says plainly that generation is off and still offers starters, examples an
  await page.route('**/api/health',r=>r.fulfill({json:{status:'degraded',generationEnabled:false}}));
  await page.route('**/studio-assets/releases/**',r=>r.fulfill({contentType:'application/javascript',body:code}));
  await page.goto('/build');
- await expect(page.getByRole('status').filter({hasText:'Page generation is unavailable right now.'})).toBeVisible({timeout:15000});
+ await expect(page.getByText('Making pages by chat on this site is switched off for now.')).toBeVisible();
+ await expect(page.locator('main').getByRole('alert')).toHaveCount(0);
  await expect(page.getByText('3 AI requests per session',{exact:false})).toHaveCount(0);
- await page.getByRole('group',{name:'Starters'}).getByRole('button',{name:'Billing overview'}).click();
- await expect(page.getByRole('region',{name:'Page preview'})).toContainText('Starter: billing');
- await expect(page.locator('#main-content').getByRole('link',{name:'Run a working example'})).toHaveAttribute('href','/examples');
  await page.getByRole('textbox',{name:'What page do you want to build?'}).fill('A client directory');
- await expect(page.getByRole('button',{name:'Send'})).toBeDisabled();
- await expectCopied(page,()=>page.getByRole('button',{name:'Copy prompt for a coding agent'}).click(),text=>expect(text).toContain('A client directory'));
+ await page.getByRole('radiogroup',{name:'Starter'}).getByText('Billing overview').click();
+ await expect(page.getByRole('region',{name:'Page preview'})).toContainText('Starter: billing');
+ await expect(page.locator('#main-content').getByRole('link',{name:'See all examples'})).toHaveAttribute('href','/examples');
+ // Opening a starter keeps the idea that was written before, and the page shows exactly what is copied.
+ await expect(page.getByRole('textbox',{name:'What page do you want to build?'})).toHaveValue('A client directory');
+ await expect(page.getByRole('region',{name:'What your agent gets'})).toContainText('A client directory');
+ await expectCopied(page,()=>page.getByRole('button',{name:'Copy the prompt'}).click(),text=>expect(text).toContain('A client directory'));
 });

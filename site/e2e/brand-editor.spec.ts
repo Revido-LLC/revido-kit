@@ -1,17 +1,16 @@
-import {expect,test} from '@playwright/test';
+import {expect,test,type Page} from '@playwright/test';
 
-test('the public beta is labelled in the hero', async ({page}) => {
-  await page.goto('/');
-  const hero = page.getByRole('region',{name:'Build a real React workflow.'});
-  await expect(hero.getByText('Public beta',{exact:true})).toBeInViewport();
-});
+/** The one way in, from the header of any page. */
+async function openEditor(page: Page) {
+  await page.getByRole('button',{name:'Customize site theme'}).click();
+  await page.getByRole('dialog',{name:'Site appearance'}).getByRole('button',{name:'Fine-tune'}).click();
+  return page.getByRole('dialog',{name:'Fine-tune your brand'});
+}
 
 test('heading and body font searches preview different typefaces and apply across routes', async ({page}) => {
   await page.setViewportSize({width:1130,height:960});
   await page.goto('/');
-  const hero = page.getByRole('region',{name:'Make it look like you.'});
-  await hero.getByRole('button',{name:'Fine-tune',exact:true}).click();
-  const editor = page.getByRole('dialog',{name:'Fine-tune your brand'});
+  const editor = await openEditor(page);
   const preview = editor.getByRole('region',{name:'Brand preview'});
   const family = {heading: /instrument.?serif/i, body: /dm.?sans/i};
   await expect(editor.getByRole('button',{name:'Accent color'})).toBeVisible();
@@ -30,7 +29,6 @@ test('heading and body font searches preview different typefaces and apply acros
   await expect(preview).toHaveCSS('font-family',family.body);
   await editor.getByRole('button',{name:'Apply style'}).click();
   await expect(editor).toBeHidden();
-  await expect(hero.getByRole('heading',{name:'Make it look like you.'})).toHaveCSS('font-family',family.heading);
   await expect(page.locator('main h1')).toHaveCSS('font-family',family.heading);
   await page.goto('/docs');
   await expect(page.locator('main h1')).toHaveCSS('font-family',family.heading);
@@ -40,9 +38,7 @@ test('heading and body font searches preview different typefaces and apply acros
 test('the editor opens from the mobile header with a contained preview and font list', async ({page}) => {
   await page.setViewportSize({width:375,height:614});
   await page.goto('/docs');
-  await page.getByRole('button',{name:'Customize site theme'}).click();
-  await page.getByRole('dialog',{name:'Site appearance'}).getByRole('button',{name:'Fine-tune'}).click();
-  const editor = page.getByRole('dialog',{name:'Fine-tune your brand'});
+  const editor = await openEditor(page);
   await expect(editor.getByRole('region',{name:'Brand preview'})).toBeInViewport();
   await editor.getByRole('tab',{name:'Typography'}).click();
   const heading = editor.getByRole('combobox',{name:'Heading font'});
@@ -50,10 +46,30 @@ test('the editor opens from the mobile header with a contained preview and font 
   await page.getByRole('option',{name:/System Mono/}).click();
   await expect(heading).toHaveValue('System Mono');
   const body = editor.getByRole('combobox',{name:'Body font'});
+  // Both fields are in full view, so opening one never scrolls the dialog, which would close the list again.
+  await expect(body).toBeInViewport({ratio:1});
   await body.fill('geo');
   await page.getByRole('option',{name:/DM Sans/}).click();
   await expect(body).toHaveValue('DM Sans');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
   await editor.getByRole('button',{name:'Cancel'}).click();
   await expect(editor).toBeHidden();
+});
+
+test('a preset and the preview mode change the preview, and cancel leaves the site alone', async ({page}) => {
+  await page.goto('/docs');
+  const ground = () => page.locator('body').evaluate(body => getComputedStyle(body).getPropertyValue('--primary'));
+  const before = await ground();
+  const editor = await openEditor(page);
+  const preview = editor.getByRole('region',{name:'Brand preview'});
+  const primary = () => preview.evaluate(element => getComputedStyle(element).getPropertyValue('--primary'));
+  const first = await primary();
+  const preset = editor.getByRole('group',{name:'Brand presets'}).locator('button[aria-pressed=false]').last();
+  await preset.click();
+  await expect.poll(primary).not.toBe(first);
+  await preview.getByRole('radio',{name:'Dark'}).click();
+  await expect(preview).toHaveCSS('color-scheme','dark');
+  await editor.getByRole('button',{name:'Cancel'}).click();
+  await expect(editor).toBeHidden();
+  expect(await ground()).toBe(before);
 });

@@ -1,101 +1,224 @@
-import {Button, Card, Icon, Link, MessageCopyButton, PageInset, Prose} from '@revido/kit';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {Button, Icon, Link} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
-import {importText, scriptText} from '../../features/playground/export-theme';
-import {CodeBlock} from '../../features/catalog/code-block';
+import {BadgeCode} from '../../features/docs/badge-code';
+import {Code} from '../../features/docs/code';
+import {Command} from '../../features/docs/command';
+import {addDev, inOrder, installKit, KIT, RUN_PROJECT, runKit} from '../../features/docs/commands';
+import {asPage} from '../../features/docs/first-screen-code';
+import {OnThisPage, type Part} from '../../features/docs/on-this-page';
+import {ColorStep, DarkPicture, FirstScreenPicture, LanguagePicture, StartPicture} from '../../features/docs/pictures';
+import styles from '../../features/docs/docs.module.css';
 import {StructuredData} from '../../features/seo/json-ld';
 import {pageMetadata} from '../../features/seo/metadata';
 import {breadcrumbJsonLd, docsPageJsonLd} from '../../features/seo/structured-data';
 
 export const metadata = pageMetadata({path: '/docs', title: 'Quickstart — install the React component kit', description: 'Install Revido Kit in a React 19 and Tailwind CSS v4 app, load the font and theme, or start from the Next.js starter. Includes a guide for coding agents.', card: 'docs', type: 'article'});
+
+const PARTS: readonly Part[] = [
+  {id: 'start', title: 'Start'},
+  {id: 'what-it-did', title: 'What it did'},
+  {id: 'colors', title: 'Choose your colors'},
+  {id: 'first-screen', title: 'Build a first screen'},
+  {id: 'dark-mode', title: 'Dark mode'},
+  {id: 'languages', title: 'Languages'},
+  {id: 'check', title: 'Keep up to date'},
+  {id: 'coding-agents', title: 'Coding agents'},
+  {id: 'without-nextjs', title: 'Without Next.js'},
+  {id: 'badge', title: 'Badge'},
+];
+
+const LAYOUT = `import type { Metadata } from "next";
+import "./globals.css";
+import { revidoFont } from "${KIT}/next/font";
+import { NextKitProvider } from "${KIT}/next";
+
+export const metadata: Metadata = { title: "My app" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={revidoFont.variable}>
+      <body><NextKitProvider>{children}</NextKitProvider></body>
+    </html>
+  );
+}`;
+
+const DARK_LAYOUT = `import { ThemeScript } from "${KIT}/next/theme-script";
+
+<html lang="en" className={revidoFont.variable} suppressHydrationWarning>
+  <head><ThemeScript /></head>
+  <body><NextKitProvider>{children}</NextKitProvider></body>
+</html>`;
+
+const SET_MODE = `export function setColorMode(mode: "light" | "dark") {
+  localStorage.setItem("revido-color-mode", mode);
+  document.documentElement.classList.toggle("dark", mode === "dark");
+  document.documentElement.style.colorScheme = mode;
+}`;
+
+const MESSAGES = `import { NextKitProvider } from "${KIT}/next";
+import type { KitMessages } from "${KIT}";
+
+const messages = {
+  "Display options": "Weergaveopties",
+  "Select row {row}": "Rij {row} selecteren",
+  "Retry": "Opnieuw proberen",
+} satisfies KitMessages;
+
+<NextKitProvider locale="nl-NL" messages={messages}>{children}</NextKitProvider>`;
+
+const CHECK_RESULT = `Score 77 of 100: 9 elements in 2 files, 2 findings.
+
+                      Found
+Restyled components       1
+Colors                    1
+
+Restyled components. Use the prop the message names; className is for placement only.
+  app/page.tsx:4:96  restyle  \`Button\` owns shape: rounded-none. Placement classes (width, position, order) are fine; space with the parent's \`gap-*\`.
+
+…`;
+
+const AGENT_PROMPT = `Use ${KIT} for the interface of this project.
+Read https://kit.revido.co/llms.txt first. If the Kit is not set up yet, follow https://kit.revido.co/docs.
+Find a component with "npx ${KIT} find <words>" and read its page with "npx ${KIT} docs <Component>" before you use it.
+Before you finish, run "npx ${KIT} check", fix each new finding, and look at the result in a browser at desktop and phone widths.`;
+
 export default function Docs() {
-  const verifiedVersion = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION;
-  const installVersion = verifiedVersion || '0.14.0';
-  const installPackage = verifiedVersion ? '@revido/kit' : '@revido-llc/kit';
-  const release = `${installPackage}@${installVersion}`;
-  const badgeHtmlSnippet = `${'<'}a href="https://kit.revido.co"><img src="https://kit.revido.co/badge.svg" alt="Built with Revido Kit" width="166" height="30" /></a>`;
-  const badgeDarkHtmlSnippet = `${'<'}a href="https://kit.revido.co"><img src="https://kit.revido.co/badge-dark.svg" alt="Built with Revido Kit" width="166" height="30" /></a>`;
-  const installCommands = [
-    {manager: 'npm', command: `npm install --save-exact ${release}`},
-    {manager: 'pnpm', command: `pnpm add --save-exact ${release}`},
-  ];
+  const version = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION || undefined;
+  const firstScreen = asPage(readFileSync(join(process.cwd(), 'src/features/docs/first-screen.tsx'), 'utf8'));
   return <main id="main-content" tabIndex={-1} className="document">
     <StructuredData data={[docsPageJsonLd(), breadcrumbJsonLd([{name: 'Quickstart', path: '/docs'}])]} />
-    <div className="document-hero">
-      <PageInset className="document-head">
+    <div className={styles.frame}>
+      <header className={styles.intro}>
         <h1>Quickstart</h1>
-        <p>Install Kit in your React app, or start with a working Next.js project.</p>
-        <div className="install-commands" role="group" aria-label="Install commands">
-          {installCommands.map(({manager, command}) => <div key={manager} className="install-command">
-            <pre><code>{command}</code></pre>
-            <MessageCopyButton text={command} label={`Copy ${manager} install command`} />
-          </div>)}
+        <p>Add the Kit to your React app, choose your colors and build a first screen.</p>
+        <div className={styles.actions}>
+          <Button size="lg" variant="outline" href="https://github.com/Revido-LLC/revido-kit-starter-public">Get the Next.js starter<Icon as={ArrowUpRight} /></Button>
+          <Button size="lg" variant="ghost" href="#coding-agents">Guide for coding agents</Button>
         </div>
-        <div className="document-actions">
-          <Button href="https://github.com/Revido-LLC/revido-kit-starter-public" variant="outline" shape="control">Get the Next.js starter <Icon as={ArrowUpRight} size="sm" /></Button>
-          <Button href="#coding-agents" variant="ghost" shape="control">Guide for coding agents</Button>
-        </div>
-      </PageInset>
+      </header>
+      <OnThisPage parts={PARTS} />
+      <div className={styles.parts}>
+
+        <section id="start" className={styles.part} aria-labelledby="start-title">
+          <h2 id="start-title">Start</h2>
+          <p className={styles.text}>Run this in your app. You need React 19 and Tailwind CSS v4.</p>
+          <Command label="install command" commands={inOrder(installKit(version), runKit('init'))} />
+          <p className={styles.text}>The first line installs the Kit from the <Link href={`https://www.npmjs.com/package/${KIT}`}>public npm registry</Link>; you need no account. The second sets up your app. It shows every change and asks before it writes.</p>
+          <p className={styles.text}>{version ? 'This is the version used by the component demos on this site.' : 'This installs the public release. The local catalog may show upcoming APIs.'} No app yet? The Next.js starter has all of this done.</p>
+          <StartPicture />
+        </section>
+
+        <section id="what-it-did" className={styles.part} aria-labelledby="what-it-did-title">
+          <h2 id="what-it-did-title">What it did</h2>
+          <p className={styles.text}>The setup adds a few lines to four files. You can also do it by hand. Does your app have no <code>src</code> folder? Then leave that part out of each path.</p>
+          <div className={styles.changes}>
+            <div className={styles.change}>
+              <div><h3>Styles</h3><p>Colors, sizes and dark mode of the Kit. Tailwind finds the Kit&apos;s classes by itself.</p></div>
+              <Code label="global stylesheet" file="src/app/globals.css" lang="css" added={[2]}>{`@import "tailwindcss";\n@import "${KIT}/css";`}</Code>
+            </div>
+            <div className={styles.change}>
+              <div><h3>Provider</h3><p>Connects links and buttons to your router, and sets up motion.</p></div>
+              <Code label="provider" file="src/app/layout.tsx" lang="tsx">{`import { NextKitProvider } from "${KIT}/next";\n\n<body><NextKitProvider>{children}</NextKitProvider></body>`}</Code>
+            </div>
+            <div className={styles.change}>
+              <div><h3>Lint rules</h3><p>Tell you, and your coding agent, when code works against the Kit.</p></div>
+              <Code label="lint rules" file="eslint.config.mjs" lang="tsx">{`import { kitEslint } from "${KIT}/eslint";\n\n...kitEslint({ tailwindEntry: "src/app/globals.css" }),`}</Code>
+            </div>
+            <div className={styles.change}>
+              <div><h3>Check script</h3><p>Shows how far your app uses the Kit. <Link href="#check">More about the check</Link>.</p></div>
+              <Code label="check script" file="package.json" lang="json">{'"kit:check": "revido check"'}</Code>
+            </div>
+          </div>
+          <h3>Add the font</h3>
+          <p className={styles.text}>One thing is left for you. The Kit comes with its own Inter font; load it in your root layout. With the provider from above, the whole file looks like this:</p>
+          <Code label="root layout" file="src/app/layout.tsx" lang="tsx" added={[3, 4, 10, 11]}>{LAYOUT}</Code>
+        </section>
+
+        <section id="colors" className={styles.part} aria-labelledby="colors-title">
+          <h2 id="colors-title">Choose your colors</h2>
+          <p className={styles.text}>Your brand color is enough. The Kit makes every shade, hover, border and text color from it, for light and dark. Without this step your app has the Kit&apos;s own look.</p>
+          <ColorStep />
+        </section>
+
+        <section id="first-screen" className={styles.part} aria-labelledby="first-screen-title">
+          <h2 id="first-screen-title">Build a first screen</h2>
+          <p className={styles.text}>A list of orders for a flower shop, with a form that adds one. Paste it into <code>src/app/page.tsx</code> and start your app.</p>
+          <FirstScreenPicture />
+          <Code label="first screen" file="src/app/page.tsx" lang="tsx" tall>{firstScreen}</Code>
+          <p className={styles.text}>Give each field a label, and each button with only an icon a name. The page of a component shows its props, its keyboard keys and examples to copy.</p>
+          <div className={styles.actions}><Button variant="outline" href="/components">Browse components</Button><Button variant="ghost" href="/examples">See whole pages</Button></div>
+        </section>
+
+        <section id="dark-mode" className={styles.part} aria-labelledby="dark-mode-title">
+          <h2 id="dark-mode-title">Dark mode</h2>
+          <p className={styles.text}>Put the class <code>dark</code> on the <code>html</code> element, and every component follows. To use the setting of the device and the choice somebody made before, add one script to your root layout. It runs before the page shows, so nothing flashes.</p>
+          <DarkPicture />
+          <Code label="dark mode script" file="src/app/layout.tsx" lang="tsx" added={[1, 3, 4]}>{DARK_LAYOUT}</Code>
+          <p className={styles.text}>Call this from your own button or menu. The script reads the same value on the next visit.</p>
+          <Code label="dark mode switch" file="src/color-mode.ts" lang="tsx">{SET_MODE}</Code>
+        </section>
+
+        <section id="languages" className={styles.part} aria-labelledby="languages-title">
+          <h2 id="languages-title">Right to left, and other languages</h2>
+          <p className={styles.text}>Give the provider a <code>locale</code> for dates, numbers and calendars. For a language such as Arabic or Hebrew, also put <code>dir=&quot;rtl&quot;</code> on the <code>html</code> element: the layout turns around.</p>
+          <LanguagePicture />
+          <p className={styles.text}>The words the Kit brings itself, such as the name of a close button, are English until you translate them. What you leave out stays English.</p>
+          <Code label="translation" file="src/app/layout.tsx" lang="tsx">{MESSAGES}</Code>
+          <p className={styles.text}><Link href="https://github.com/Revido-LLC/revido-kit/blob/main/LOCALIZATION.md">Every word you can translate</Link> is listed per component.</p>
+        </section>
+
+        <section id="check" className={styles.part} aria-labelledby="check-title">
+          <h2 id="check-title">Keep up to date</h2>
+          <p className={styles.text}>After you install a newer version, let the Kit repair your code. It rewrites old import paths and fixes what has only one answer. Commit your work first, and read the changes after.</p>
+          <Command label="upgrade command" commands={inOrder(installKit('latest'), runKit('upgrade'))} />
+          <h3>Check your app</h3>
+          <p className={styles.text}>See how far your app uses the Kit, from 0 to 100, and each place that does not, with its file, line and fix.</p>
+          <Command label="check command" commands={runKit('check')} />
+          <Code label="result of a check" file="What you get" lang="text" wrap>{CHECK_RESULT}</Code>
+          <p className={styles.text}>The check uses ESLint. If the setup said that packages are missing, add them:</p>
+          <Command label="lint packages command" commands={addDev('eslint eslint-plugin-better-tailwindcss typescript-eslint')} />
+          <h3>In an app that already exists</h3>
+          <p className={styles.text}>Accept what is there today. It is saved in <code>kit-baseline.json</code>; commit that file. From then on only new findings fail, so you can run the check on every pull request. The list can only get smaller.</p>
+          <Command label="baseline command" commands={runKit('check --save')} />
+        </section>
+
+        <section id="coding-agents" className={styles.part} aria-labelledby="coding-agents-title">
+          <h2 id="coding-agents-title">Use the Kit with AI agents</h2>
+          <p className={styles.text}>Paste this into Claude Code, Cursor, Codex or another agent. It tells the agent where to read, so it does not have to guess.</p>
+          <Code label="prompt for your agent" file="Prompt for your agent" lang="md" wrap>{AGENT_PROMPT}</Code>
+          <p className={styles.text}>Each component page also has a <strong>Use with AI</strong> menu: copy a ready prompt for that component, copy the page as Markdown, or open it in Claude, ChatGPT or Cursor.</p>
+          <h3>What agents can read</h3>
+          <ul className={styles.text}>
+            <li><Link href="/llms.txt">llms.txt</Link>: the styling rules of the Kit and an index of every component.</li>
+            <li><code>/components/&lt;name&gt;.md</code>: one component as Markdown, with props, keyboard keys and examples. <Link href="/components/button.md">See the one for Button</Link>.</li>
+            <li><code>dist/generated/llms.txt</code> and <code>dist/generated/docs/</code> inside the installed package: the same, for exactly your version.</li>
+          </ul>
+          <h3>Search from the command line</h3>
+          <p className={styles.text}>Both read the version that is installed in the project.</p>
+          <Command label="search commands" commands={inOrder(runKit('find date range'), runKit('docs DateRangePicker'))} />
+          <h3>Or build a page by chatting</h3>
+          <p className={styles.text}>Describe a page, edit the preview, and choose Download React project. You get a Vite project that runs, made from Kit components and synthetic sample data. Run this in it:</p>
+          <Command label="project commands" commands={RUN_PROJECT} />
+          <div className={styles.actions}><Button variant="outline" href="/build">Start a chat</Button></div>
+        </section>
+
+        <section id="without-nextjs" className={styles.part} aria-labelledby="without-nextjs-title">
+          <h2 id="without-nextjs-title">Without Next.js</h2>
+          <p className={styles.text}>The Kit works in any React app, and the setup command knows Vite too. Two things differ: the font comes from a stylesheet, and the provider has another name.</p>
+          <Code label="global stylesheet with font" file="src/index.css" lang="css">{`@import "tailwindcss";\n@import "${KIT}/css";\n@import "${KIT}/css/fonts.css";`}</Code>
+          <Code label="provider without Next.js" file="src/main.tsx" lang="tsx">{`import { KitProvider } from "${KIT}";\n\n<KitProvider navigate={(href) => router.push(href)}>\n  <App />\n</KitProvider>`}</Code>
+          <p className={styles.text}>Pass the function of your own router to <code>navigate</code>. Links and buttons with an <code>href</code> then change the page without loading it again. For dark mode, put the class <code>dark</code> on the <code>html</code> element yourself.</p>
+          <p className={styles.text}>The Kit also uses <code>lucide-react</code> and <code>motion</code>. The text editor is a part of its own, with extra packages: install those only when you use it.</p>
+        </section>
+
+        <section id="badge" className={styles.part} aria-labelledby="badge-title">
+          <h2 id="badge-title">Badge for your README or footer</h2>
+          <p className={styles.text}>Do you use Revido Kit in your app? Show it with a light or a dark badge.</p>
+          <BadgeCode />
+        </section>
+      </div>
     </div>
-    <PageInset className="document-body">
-    <Card padding="lg">
-      <Prose>
-      <h2>Before you start</h2>
-      <p>Revido Kit is available on the <Link href={`https://www.npmjs.com/package/${installPackage}`}>public npm registry</Link> without registry credentials. {verifiedVersion ? 'This guide installs the version used by the component demos.' : 'This guide installs the public release. The local catalog may show upcoming APIs.'}</p>
-      <p>The Kit uses React 19, Tailwind CSS v4, <code>lucide-react</code> and <code>motion</code>. Next.js is optional and is needed for the Next.js adapter. The editor is a separate optional entry point.</p>
-      <h2>Set up in one step</h2>
-      <p>After installing, run this in your app. It adds the styles, the Kit&apos;s lint rules, the provider and a check script, and shows every change before it writes. The steps below explain each part, for when you prefer to do it by hand.</p>
-      <CodeBlock label="Setup command code">{'npx @revido/kit init'}</CodeBlock>
-      <h2>1. Add styles</h2>
-      <p>Import Tailwind and the Kit styles once in your global stylesheet:</p>
-      <CodeBlock label="Global stylesheet code">{`@import "tailwindcss";\n@import "${installPackage}/css";`}</CodeBlock>
-      <p>The Kit stylesheet includes its tokens, theme and source scanning. For dark mode, put the <code>dark</code> class on the document&apos;s <code>html</code> element.</p>
-      <h2 id="colors">2. Choose your colors</h2>
-      <p>Your brand color is enough. The Kit makes every shade, hover, border and text color from it, for light and dark. Write your theme to a stylesheet with a small script, and run it again when a color changes:</p>
-      <CodeBlock label="Theme script code">{scriptText({'colors.brand': '#0F766E'}, '', installPackage)}</CodeBlock>
-      <p>Then import it after the Kit&apos;s own styles:</p>
-      <CodeBlock label="Theme stylesheet code">{importText(installPackage)}</CodeBlock>
-      <p><Link href="/colors">See every shade of your colors</Link>, or <Link href="/playground">change corners, depth and font too</Link> in the theme editor. Without this step your app has the Kit&apos;s own look.</p>
-      <h2>3. Load the font</h2>
-      <p>For Next.js, load the Kit&apos;s self-hosted Inter font in the root layout:</p>
-      <CodeBlock label="Next.js font code">{`import { revidoFont } from "${installPackage}/next/font";\n\n<html className={revidoFont.variable}>\n  {/* Your application */}\n</html>`}</CodeBlock>
-      <p>For other React setups, import the font stylesheet in your global CSS instead:</p>
-      <CodeBlock label="Font stylesheet code">{`@import "${installPackage}/css/fonts.css";`}</CodeBlock>
-      <h2>4. Wrap your app</h2>
-      <p>The provider connects Kit navigation to your router and sets up motion. For Next.js App Router, wrap your application with the adapter:</p>
-      <CodeBlock label="Next.js provider code">{`import { NextKitProvider } from "${installPackage}/next";\n\n<NextKitProvider>{children}</NextKitProvider>`}</CodeBlock>
-      <p>For other React apps, use <code>KitProvider</code>. Pass its <code>navigate</code> callback to use your router for links and buttons with an <code>href</code>.</p>
-      <CodeBlock label="React provider code">{`import { KitProvider } from "${installPackage}";\n\n<KitProvider navigate={(href) => router.push(href)}>\n  {children}\n</KitProvider>`}</CodeBlock>
-      <h2>5. Use a component</h2>
-      <CodeBlock label="Button example code">{`import { Button } from "${installPackage}";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</CodeBlock>
-      <p>Use labels for form fields and accessible names for icon-only controls. Each component reference includes its documented keyboard behavior and usage guidance where available.</p>
-      <Link href="/components">Browse components <Icon as={ArrowUpRight} size="sm" /></Link>
-      <h2 id="check">Check your app</h2>
-      <p>See how far your app uses the Kit, from 0 to 100, and each place that does not, with its file, line and fix:</p>
-      <CodeBlock label="Check command code">{'npx @revido/kit check'}</CodeBlock>
-      <p>For an app that already exists, <code>npx @revido/kit check --save</code> accepts what is there today in <code>kit-baseline.json</code>. From then on only new findings fail, so you can run the check on every pull request. The baseline can only get smaller.</p>
-      <h2 id="coding-agents">Use the Kit with AI agents</h2>
-      <p>Every component page has a <strong>Use with AI</strong> menu: copy a ready-made prompt for Claude Code, Cursor, Codex or Lovable, copy the page as Markdown, or open it in Claude, ChatGPT or Cursor. Agents can also read the Kit directly:</p>
-      <ul>
-        <li><Link href="/llms.txt">llms.txt</Link>: the Kit-wide styling rules and an index of every component.</li>
-        <li>Read each component as Markdown at <code>/components/&lt;name&gt;.md</code>, with props, keyboard behaviour and examples.</li>
-        <li>In an existing project, open <code>dist/generated/llms.txt</code> and <code>dist/generated/docs/</code> inside the installed Kit package to find guidance for its exact version.</li>
-        <li>Let your agent run <code>npx @revido/kit check</code> before it finishes: each finding names the fix.</li>
-      </ul>
-      <h2>Compose a page</h2>
-      <p>Start a chat, edit the preview, and select Download React project to keep a runnable Vite project. The preview and download use Kit components and synthetic sample data. Run these commands in the downloaded project.</p>
-      <CodeBlock label="Project commands code">{'npm install\nnpm run dev'}</CodeBlock>
-      <Link href="/#builder">Start a chat <Icon as={ArrowUpRight} size="sm" /></Link>
-      <h2 id="badge">Badge for your README or footer</h2>
-      <p>Using Revido Kit in your app? Add the light or dark badge to your README or site footer:</p>
-      <p style={{display:'flex',flexWrap:'wrap',gap:'12px',alignItems:'center'}}>
-        <img src="/badge.svg" alt="Built with Revido Kit (light)" width={166} height={30} />
-        <img src="/badge-dark.svg" alt="Built with Revido Kit (dark)" width={166} height={30} />
-      </p>
-      <CodeBlock label="Badge Markdown code">{'[![Built with Revido Kit](https://kit.revido.co/badge.svg)](https://kit.revido.co)'}</CodeBlock>
-      <CodeBlock label="Light badge HTML code">{badgeHtmlSnippet}</CodeBlock>
-      <CodeBlock label="Dark badge HTML code">{badgeDarkHtmlSnippet}</CodeBlock>
-      </Prose>
-    </Card>
-    </PageInset>
   </main>;
 }

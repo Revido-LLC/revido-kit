@@ -164,7 +164,7 @@ export function SegmentedControl<T extends string>({
             data-slot="segmented-control-option"
             className={cn(...segmentStyles.segment, segmentStyles.sizes[size], "group-data-overflow/segments:focus-visible:ring-inset",
               // A scrolling track cuts off what sticks out, so there the area to press fills the track.
-              emphasis === "primary" ? "pointer-coarse:group-data-overflow/segments:before:h-1 pointer-coarse:group-data-overflow/segments:after:h-1" : "pointer-coarse:group-data-overflow/segments:before:h-0.5 pointer-coarse:group-data-overflow/segments:after:h-0.5",
+              emphasis === "primary" ? "pointer-coarse:group-data-overflow/segments:before:h-(--size-step-1) pointer-coarse:group-data-overflow/segments:after:h-(--size-step-1)" : "pointer-coarse:group-data-overflow/segments:before:h-(--size-step-0-5) pointer-coarse:group-data-overflow/segments:after:h-(--size-step-0-5)",
               emphasis === "primary" && "rounded-control selected:bg-primary selected:text-primary-foreground selected:font-semibold")}
           >
             <OptionItemContent inheritIconColor={emphasis === "primary"} presentation="value" label={option.label} leading={option.leading} hideLabel={iconOnly} labelClassName={hideLabelsBelow ? HIDDEN_LABEL[hideLabelsBelow] : undefined} />

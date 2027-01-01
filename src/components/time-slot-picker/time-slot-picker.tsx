@@ -190,7 +190,8 @@ export function TimeSlotPicker({
       className={cn(fieldStyles.root, className)}
     >
       {label ? <FieldLabel>{label}</FieldLabel> : null}
-      <div className="flex flex-col gap-4" onFocus={(event) => { if (event.target instanceof HTMLInputElement) setTabStop({ id: event.target.value, round: tabStop.round }); }}>
+      {/* Under a label the first part of the day stands as far away as the next one. */}
+      <div className={cn("flex flex-col gap-4", isSplit && label && "pt-2.5")} onFocus={(event) => { if (event.target instanceof HTMLInputElement) setTabStop({ id: event.target.value, round: tabStop.round }); }}>
         {isLoading ? (
           <div className={grid}>
             {Array.from({ length: 8 }, (_, index) => <Skeleton key={index} className="h-control-height-md w-full pointer-coarse:h-(--size-step-11)" />)}

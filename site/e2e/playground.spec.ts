@@ -109,6 +109,16 @@ test.describe('the editor', () => {
     await expect.poll(width).toBeLessThan(wide);
   });
 
+  test('a late answer about a part does not open it again', async ({page}) => {
+    await open(page);
+    await choose(page,send(page),'Primary button');
+    await panel(page).getByRole('button',{name:'Theme',exact:true}).click();
+    await expect(panel(page).getByRole('heading',{name:'Theme'})).toBeVisible();
+    await send(page).evaluate(() => parent.postMessage({kit:'known',part:{place:'late',name:'Late part',values:[],inside:[],holds:[]}},location.origin));
+    await page.waitForTimeout(500);
+    await expect(panel(page).getByRole('heading',{level:2})).toHaveText('Theme');
+  });
+
   test('the big choices set many values, and undo names and reverses them', async ({page}) => {
     await open(page);
     await tile(page,'Start from','Sheet').click();

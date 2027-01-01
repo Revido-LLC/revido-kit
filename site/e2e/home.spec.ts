@@ -42,7 +42,7 @@ test('people can use the sample apps: move a task, book a visit, send a reply', 
 
   await choose(page, 'Clinic');
   const clinic = app(page, 'Clinic');
-  await clinic.getByRole('radio', {name: /\d\d:\d\d/}).first().click({timeout: 30_000, force: true});
+  await clinic.getByText(/^\d\d:\d\d$/).first().click({timeout: 30_000});
   await clinic.getByRole('button', {name: 'Book Hana'}).click();
   await expect(clinic.getByText(/^Hana Mori is booked for 14 Oct 2026/)).toBeVisible();
 

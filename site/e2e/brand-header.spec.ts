@@ -2,6 +2,23 @@ import {expect,test,type Locator} from '@playwright/test';
 
 const accent = (locator: Locator) => locator.evaluate(element => getComputedStyle(element).getPropertyValue('--primary-text'));
 
+/** The color a part stands on: its own, or the first one behind it. */
+const surface = (locator: Locator) => locator.evaluate(element => {
+  for (let node: Element | null = element; node; node = node.parentElement) {
+    const {backgroundColor} = getComputedStyle(node);
+    if (!/^(transparent|rgba\(0, 0, 0, 0\))$/.test(backgroundColor)) return backgroundColor;
+  }
+  return '';
+});
+/** What a token is in the theme of this part. */
+const token = (locator: Locator, name: string) => locator.evaluate((element, variable) => {
+  const probe = element.appendChild(document.createElement('i'));
+  probe.style.backgroundColor = `var(${variable})`;
+  const color = getComputedStyle(probe).backgroundColor;
+  probe.remove();
+  return color;
+}, name);
+
 // The Revido mark and wordmark must never push the header past the viewport on a phone.
 for (const width of [320,360,375,390,414]) {
   test(`header with the Revido mark fits a ${width}px phone`,async({page})=>{
@@ -54,6 +71,7 @@ test('a theme from the panel dresses every route and the search, and resets on a
   await expect(page).toHaveURL(/\/components$/);
   await page.reload();
   await expect.poll(() => accent(header)).toBe(grove);
+  await expect.poll(() => accent(page.locator('.components-rail'))).toBe(grove);
 
   await page.setViewportSize({width:320,height:650});
   await page.evaluate(() => {document.documentElement.dir = 'rtl';});
@@ -74,6 +92,10 @@ test('a theme from the panel dresses every route and the search, and resets on a
   await header.getByRole('button',{name:'Search site'}).click();
   const search = page.getByRole('dialog',{name:'Search site'});
   await expect.poll(() => accent(search)).toBe(await accent(header));
+  // The field stands on the raised surface of the theme that is on, as the panel around it.
+  const field = search.locator('.spotlight-field');
+  await expect.poll(() => surface(field)).toBe(await token(header, '--background-dialog'));
+  await expect.poll(() => accent(field)).toBe(await accent(header));
   await search.getByRole('button',{name:'Close search'}).click();
   await expect(search).toBeHidden();
 

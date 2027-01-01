@@ -111,10 +111,25 @@ test.describe('the colors page', () => {
     const text = page.getByRole('table',{name:/contrast/}).getByRole('row',{name:/text-foreground-tertiary/});
     await expect(text).toContainText('gray-600');
     await expect(text.getByRole('img',{name:'enough contrast'})).toHaveCount(2);
+    // The focus ring is measured like every text, and the sentence above the table names the least each needs.
+    const ring = page.getByRole('table',{name:/contrast/}).getByRole('row',{name:/ring-ring/});
+    await expect(ring.getByRole('img',{name:'enough contrast'})).toHaveCount(2);
+    for (const cell of await ring.getByRole('cell').filter({has:page.getByRole('img')}).all()) expect(Number(/(\d+\.\d)\D*$/.exec((await cell.textContent())!)![1])).toBeGreaterThanOrEqual(3);
+    await expect(page.getByRole('region',{name:'You say what a color is for'})).toContainText('Text needs a contrast of 4.5, a focus ring 3.');
     // Another page gets the site's own colors back.
     await page.locator('header.nav').getByRole('link',{name:'Revido Kit home'}).click();
     await expect(page).toHaveURL(/\/$/);
     expect(await page.locator('.site').evaluate(element => (element as HTMLElement).style.length)).toBe(0);
+  });
+
+  test('the numbers in the text are the numbers on the page', async ({page}) => {
+    await open(page);
+    const jobs = page.getByRole('region',{name:'One color does six jobs'});
+    await expect(jobs.getByRole('heading',{level:3})).toHaveCount(6);
+    const more = page.getByRole('region',{name:'Colors for groups and people'});
+    await expect(more.getByRole('heading',{name:'Eight categories'})).toBeVisible();
+    await expect(more.getByRole('heading',{name:'Eight colors for people'})).toBeVisible();
+    await expect(more.getByRole('list',{name:'Tasks by project'}).or(more.getByRole('grid',{name:'Tasks by project'})).locator('[data-slot=badge]')).toHaveCount(8);
   });
 
   test('the color stays at hand further down the page', async ({page}) => {

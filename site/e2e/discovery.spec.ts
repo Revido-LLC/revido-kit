@@ -48,21 +48,23 @@ test('documentation tells AI agents where to read the Kit', async ({ page }) => 
 test('the generation prompt has a visible keyboard focus indicator', async ({ page }) => {
   await page.goto('/build');
   const prompt = page.getByRole('textbox', { name: 'What page do you want to build?' });
+  /** The line of the field in the Kit's focus color, and a ring of at least 2px around it. */
   const ring = () => prompt.evaluate(el => {
-    // The ring may sit on the field or on the frame around it.
-    const styles: string[] = [];
-    for (let node: Element | null = el, i = 0; node && i < 4; node = node.parentElement, i++) {
-      const style = getComputedStyle(node);
-      styles.push(style.boxShadow, style.outlineStyle, style.borderColor);
-    }
-    return styles.join('|');
+    const probe = el.ownerDocument.body.appendChild(el.ownerDocument.createElement('i'));
+    probe.style.color = getComputedStyle(el).getPropertyValue('--ring');
+    const focusColor = getComputedStyle(probe).color;
+    probe.remove();
+    const {borderColor, boxShadow} = getComputedStyle(el);
+    const around = boxShadow.split(/,(?![^(]*\))/).filter(shadow => !shadow.includes('inset') && !/rgba\(0, 0, 0, 0\)/.test(shadow));
+    const widest = Math.max(0, ...around.map(shadow => Number(/(\S+)px$/.exec(shadow.trim())?.[1] ?? 0)));
+    return {line: borderColor === focusColor, ring: widest >= 2};
   });
-  const idle = await ring();
+  expect(await ring()).toEqual({line: false, ring: false});
   for (let i = 0; i < 40 && !(await prompt.evaluate(el => el === document.activeElement)); i++) {
     await page.keyboard.press('Tab');
   }
   await expect(prompt).toBeFocused();
-  await expect.poll(ring).not.toBe(idle);
+  await expect.poll(ring).toEqual({line: true, ring: true});
 });
 
 test('page headings use the homepage display font at phone widths', async ({ page }) => {

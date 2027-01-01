@@ -163,7 +163,7 @@ test.describe('components index',()=>{
   const before=await primary(page);
   expect(before).toBeTruthy();
   await page.getByRole('button',{name:'Customize site theme'}).click();
-  await page.getByRole('button',{name:'Grove',exact:true}).click();
+  await page.getByRole('dialog',{name:'Site appearance'}).getByText('Grove',{exact:true}).click();
   await expect.poll(()=>primary(page)).not.toBe(before);
   const themed=await primary(page);
   await expect(search(page)).toHaveValue('button');

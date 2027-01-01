@@ -1,5 +1,3 @@
-import registry from '@revido/kit/registry.json';
-
 /** Names a person would use where the component's own name is not one, and parts that are not components themselves. */
 const NAMES: Record<string, string> = {
   'app-frame': 'App shell', 'app-frame-content': 'Page', 'stage-page': 'Page', 'conversation-row': 'Conversation', conversation: 'Open conversation', 'thread-header': 'Conversation header',
@@ -12,7 +10,11 @@ const NAMES: Record<string, string> = {
 const PASSED = new Set(['icon', 'icon-badge', 'kit-provider', 'kit-theme-scope', 'slot', 'overlay-host', 'link', 'label', 'field-label', 'page-provider', 'sidebar-provider', 'sidebar-content', 'sidebar-group', 'option', 'option-item-content', 'option-leading-content', 'checkbox-indicator', 'spinner']);
 /** The pieces a component is built from. Someone means the card, not its header. */
 const PIECE = /-(header|title|description|body|content|footer|action|actions|group|section|separator|trigger|provider|image|fallback|label|icon|end|close)$/;
-const PARTS = new Set([...registry.components.map(component => component.slug).filter(slug => !PASSED.has(slug) && !PIECE.test(slug)), ...Object.keys(NAMES)]);
+const PARTS = new Set(Object.keys(NAMES));
+/** The page hands over the names of the Kit's components: the registry they come from is 1.5 MB, too much for a browser. */
+export function addParts(slugs: Iterable<string>) {
+  for (const slug of slugs) if (!PASSED.has(slug) && !PIECE.test(slug)) PARTS.add(slug);
+}
 
 const VARIANTS = new Set(['primary', 'secondary', 'outline', 'ghost', 'quiet', 'destructive', 'link']);
 const sentence = (words: string) => words[0]!.toUpperCase() + words.slice(1).replaceAll('-', ' ');

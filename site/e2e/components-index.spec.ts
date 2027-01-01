@@ -25,7 +25,7 @@ const choose=async(page:Page,role:'menuitemradio'|'menuitemcheckbox',name:string
 // the browser reports it, and that tile then stays pending however long we wait. So keep bringing the first pending card
 // into view until none is left; a preview that really never loads still runs into the timeout.
 /** On a small screen these show their start at real size and run off the far side. Anything else has to fit its tile. */
-const CROPPED=new Set(['stat-card','record-preview','card','collapsible-card','accordion','resizable-group','page','hover-card','overlay-host','email-message','toaster','app-frame','toolbar','country-select','icon','separator']);
+const CROPPED=new Set(['stat-card','record-preview','card','collapsible-card','accordion','resizable-group','page','kit-viewport-scope','hover-card','overlay-host','email-message','toaster','app-frame','toolbar','country-select','icon','separator']);
 const loadEveryPreview=async(page:Page)=>{
  await expect(cards(page)).toHaveCount(realComponents);
  await expect.poll(()=>page.evaluate(()=>{

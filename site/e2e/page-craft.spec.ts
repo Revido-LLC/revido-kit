@@ -1,4 +1,5 @@
 import {expect, test, type Page} from '@playwright/test';
+import {pressArea} from './press-area';
 
 /** Small things that made pages look unfinished. Each test is one of them. */
 const phone = {width: 390, height: 844};
@@ -58,16 +59,12 @@ for (const width of [320, 345, 390]) {
     const page = await context.newPage();
     await page.goto('/');
     const apps = page.getByRole('radiogroup', {name: 'Sample app'});
+    // The page of the server draws the switch before it knows its own width: then it cuts off what sticks out.
+    await expect(apps).not.toHaveAttribute('data-overflow');
     for (const name of ['Projects', 'Clinic', 'Finance', 'Support']) {
-      const app = apps.getByRole('radio', {name});
-      const size = await app.evaluate(option => {
-        const {left, top, width, height} = option.getBoundingClientRect();
-        const [x, y] = [left + width / 2, top + height / 2];
-        const reach = (dx: number, dy: number) => {let far = 0; while (far < 60 && option.contains(document.elementFromPoint(x + dx * (far + 1), y + dy * (far + 1)))) far++; return far;};
-        return {across: reach(-1, 0) + reach(1, 0) + 1, down: reach(0, -1) + reach(0, 1) + 1};
-      });
-      expect(size.across, name).toBeGreaterThanOrEqual(44);
-      expect(size.down, name).toBeGreaterThanOrEqual(44);
+      const size = await pressArea(apps.getByRole('radio', {name}));
+      expect(size.width, name).toBeGreaterThanOrEqual(44);
+      expect(size.height, name).toBeGreaterThanOrEqual(44);
     }
     expect(await apps.evaluate(track => track.scrollWidth - track.clientWidth)).toBeLessThanOrEqual(1);
     await context.close();

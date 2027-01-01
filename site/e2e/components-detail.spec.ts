@@ -14,6 +14,8 @@ const showCode=(example:Locator)=>expect(async()=>{
  if(!await example.locator('pre').isVisible())await example.getByRole('button',{name:'Show code'}).click({timeout:1500});
  await expect(example.locator('pre')).toBeVisible({timeout:1500});
 }).toPass({timeout:15000});
+/** Dialogs that lie over the page. One that is drawn `inline` stands in a stage or a still picture and covers nothing. */
+const openLayers=()=>[...document.querySelectorAll('[role="dialog"]')].filter(dialog=>!dialog.closest('.preview-stage, .stage-picture')).length;
 const toggle=(control:Locator,attribute:string,value:string)=>expect(async()=>{
  if(await control.getAttribute(attribute)!==value)await control.click();
  await expect(control).toHaveAttribute(attribute,value,{timeout:1500});
@@ -245,10 +247,9 @@ test.describe('catalog preview coverage',()=>{
   // Wait until the example blocks have finished loading, or a late modal would be missed.
   await expect(page.locator('[data-example-block] .example-canvas').first()).not.toContainText('Loading preview',{timeout:30000});
   await page.waitForTimeout(800);
-  // Modals portal to <body>, so count them anywhere.
-  await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+  await expect.poll(()=>page.evaluate(openLayers)).toBe(0);
   await page.locator('.doc-preview').getByRole('button',{name:'Show live preview'}).click();
-  await expect(page.locator('[role="dialog"]')).toHaveCount(1);
+  await expect.poll(()=>page.evaluate(openLayers)).toBe(1);
   await page.goto('/components/editable-title');
   await expect(page.locator('[data-example-block] .example-canvas').first()).not.toContainText('Loading preview',{timeout:30000});
   await page.waitForTimeout(800);
@@ -277,12 +278,12 @@ test.describe('catalog preview coverage',()=>{
     // Wait until the example blocks have actually rendered (a late modal would otherwise be missed), then let effects run.
     await tab.waitForFunction(()=>!document.querySelector('[data-example-loading]'),undefined,{timeout:20000}).catch(()=>undefined);
     await tab.waitForTimeout(500);
+    const dialogs=await tab.evaluate(openLayers);
     const state=await tab.evaluate(()=>({
-     dialogs:document.querySelectorAll('[role="dialog"]').length>1?document.querySelectorAll('[role="dialog"]').length:0,
      focused:!!document.activeElement?.closest('[data-example-block]'),
      scrolled:scrollY>50,
     }));
-    if(state.dialogs||state.focused||state.scrolled)offenders.push(`${slug} ${JSON.stringify(state)}`);
+    if(dialogs||state.focused||state.scrolled)offenders.push(`${slug} ${JSON.stringify({dialogs,...state})}`);
    }
    await tab.close();
   }));

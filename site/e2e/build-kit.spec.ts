@@ -1,6 +1,7 @@
 import {expect,test,type Page} from '@playwright/test';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {pressArea} from './press-area';
 
 const kit = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {version: string};
 
@@ -161,8 +162,9 @@ test.describe('the chat, when the builder can generate pages', () => {
     expect(await sideways(page)).toBeLessThanOrEqual(0);
   });
 
-  test('the composer holds the prompt and a phone-sized Send, also right to left', async ({page}) => {
-    await page.setViewportSize({width:438,height:614});
+  test('the composer holds the prompt and a phone-sized Send, also right to left', async ({browser}) => {
+    const context = await browser.newContext({viewport:{width:438,height:614},hasTouch:true,isMobile:true});
+    const page = await context.newPage();
     await page.addInitScript(() => document.addEventListener('DOMContentLoaded',() => {document.documentElement.dir = 'rtl';}));
     await connectBuilder(page);
     await page.goto('/build');
@@ -177,11 +179,13 @@ test.describe('the chat, when the builder can generate pages', () => {
     await expect(shell).not.toHaveCSS('box-shadow',resting);
     await expect(prompt).toHaveCSS('box-shadow','none');
     const [button,field] = [(await send.boundingBox())!,(await prompt.boundingBox())!];
-    expect(button.height).toBeGreaterThanOrEqual(44);
-    expect(button.width).toBeGreaterThanOrEqual(44);
     expect(button.x).toBeLessThan(field.x);
     expect(await sideways(page)).toBeLessThanOrEqual(0);
     await prompt.fill('A client directory');
     await expect(send).toBeEnabled();
+    const area = await pressArea(send);
+    expect(area.width).toBeGreaterThanOrEqual(44);
+    expect(area.height).toBeGreaterThanOrEqual(44);
+    await context.close();
   });
 });

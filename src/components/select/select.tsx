@@ -177,7 +177,9 @@ function SelectList({ items, children }: Pick<SelectProps, "items" | "children">
 export interface SelectProps
   extends Omit<
       AriaSelectProps<SelectOption, "single">,
-      "className" | "children" | "style" | "value" | "defaultValue" | "onChange" | "selectionMode" | "placeholder"
+      // React Aria deprecates its key props for `value`; the Kit keeps them, as in Tabs, so they are declared below without that mark.
+      | "selectedKey" | "defaultSelectedKey" | "onSelectionChange"
+      | "className" | "children" | "style" | "value" | "defaultValue" | "onChange" | "selectionMode" | "placeholder"
     >,
     FieldChromeProps {
   ref?: Ref<HTMLDivElement>;

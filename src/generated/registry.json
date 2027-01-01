@@ -33817,7 +33817,6 @@
           "type": "Key",
           "required": false,
           "description": "The initially selected option id (uncontrolled).",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -33853,7 +33852,6 @@
           "type": "((key: Key) => void)",
           "required": false,
           "description": "Called with the newly selected id.",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -33869,7 +33867,6 @@
           "type": "Key",
           "required": false,
           "description": "The selected option id (controlled). `null` = nothing selected.",
-          "deprecated": "yes",
           "source": "kit"
         },
         {

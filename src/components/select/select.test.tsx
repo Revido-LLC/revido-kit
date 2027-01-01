@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -240,4 +241,10 @@ describe("Select outside press", () => {
 it("has 44px to press on touch screens, without a larger look", () => {
   render(<Select aria-label="Status" size="compact" items={STATUSES} />);
   expect(screen.getByRole("button")).toHaveClass("relative", "pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]", "h-control-height-sm");
+});
+
+it("documents its key props as the ones to use, not as deprecated", () => {
+  const props = readFileSync("src/generated/docs/select.md", "utf8").split("\n").filter((line) => /^\| `(selectedKey|defaultSelectedKey|onSelectionChange)`/.test(line));
+  expect(props).toHaveLength(3);
+  for (const line of props) expect(line).not.toContain("Deprecated");
 });

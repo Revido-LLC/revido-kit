@@ -39,14 +39,14 @@ searchable lists (ComboBox), and not for actions (Menu).
 |---|---|---|---|
 | `children` | `ReactNode` |  | Hand-written `SelectItem` / `SelectSection` children (when not using `items`). |
 | `className` | `string` |  | Classes for the root (label + trigger + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
-| `defaultSelectedKey` | `Key` |  | **Deprecated:** yes. The initially selected option id (uncontrolled). |
+| `defaultSelectedKey` | `Key` |  | The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `items` | `SelectItems` |  | Options and/or sections. Omit to pass `SelectItem` children instead. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
-| `onSelectionChange` | `((key: Key) => void)` |  | **Deprecated:** yes. Called with the newly selected id. |
+| `onSelectionChange` | `((key: Key) => void)` |  | Called with the newly selected id. |
 | `placeholder` | `string` | `"Select…"` | Text shown while nothing is selected. |
-| `selectedKey` | `Key` |  | **Deprecated:** yes. The selected option id (controlled). `null` = nothing selected. |
+| `selectedKey` | `Key` |  | The selected option id (controlled). `null` = nothing selected. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables, filters and toolbars. |
 | `triggerClassName` | `string` |  | Classes for the trigger button. |

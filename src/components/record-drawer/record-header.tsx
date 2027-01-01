@@ -94,7 +94,9 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
         truncates, and narrow layouts fold actions into the menu. */}
     <div ref={toolbarRef} data-slot="record-header-toolbar" className={cn(narrow &&
       // position-exception: the toolbar of a narrow record stays while the record scrolls under it
-      `sticky top-0 z-sticky border-b ${surfaceTier.overlay} transition-colors duration-(--duration-fast) ${passedTitle ? "border-border-subtle" : "border-transparent"}`, "flex min-w-0 items-center gap-1 pe-[calc(var(--record-gutter)-var(--size-step-2))]", hasIdentity ? "py-2 record-phone:py-1.5 ps-[calc(var(--record-gutter)-var(--size-step-1-5))]" : "py-3 ps-(--record-gutter)")}>
+      `sticky top-0 z-sticky border-b ${surfaceTier.overlay} transition-colors duration-(--duration-fast) ${passedTitle ? "border-border-subtle" : "border-transparent"}`, "flex min-w-0 gap-1 pe-[calc(var(--record-gutter)-var(--size-step-2))]", hasIdentity ? "py-2 record-phone:py-1.5 ps-[calc(var(--record-gutter)-var(--size-step-1-5))]" : "py-3 ps-(--record-gutter)",
+      // A title of several lines: the buttons stay on the center line of its first one.
+      !hasIdentity && typeof title === "string" ? "items-start" : "items-center")}>
       {onBack ? <Tooltip content={t("Back")}><Button variant="ghost" size={iconSize(narrow)} aria-label={t("Back")} onPress={onBack}><ArrowLeft aria-hidden className="rtl:rotate-180" /></Button></Tooltip> : null}
       {hasIdentity ? nameByTitle ? <div data-slot="record-parent" className="flex min-w-0 flex-1 items-center">
         {/* The way up stays in reach: only its name makes place for the title. */}
@@ -105,7 +107,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
           {breadcrumb ?? <RecordIdentity label={recordId?.label ?? ""} />}
         </BreadcrumbCurrentActionContext.Provider>
       </div> : <div data-slot="record-header-inline-title" className="min-w-0 flex-1">
-        {typeof title === "string" ? <h2 title={title} className="m-0 truncate text-lg leading-tight font-semibold text-foreground">{title}</h2> : title}
+        {typeof title === "string" ? <h2 className={cn("m-0 text-lg leading-tight font-semibold break-words text-foreground", narrow ? "py-[calc((var(--control-height-md)_-_1lh)/2)]" : "py-[calc((var(--control-height-sm)_-_1lh)/2)]")}>{title}</h2> : title}
       </div>}
       <div className="flex shrink-0 items-center gap-0.5">
         {visible.map((action) => <HeaderAction key={action.id} action={action} />)}

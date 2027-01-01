@@ -287,7 +287,7 @@ export function SidebarHeader({ className, ...props }: HTMLAttributes<HTMLDivEle
 /** The theme's brand marker beside the current item, on the outer edge of the sidebar's 8px padding. */
 const markerClass =
   // position-exception: marker stands in the sidebar's own padding, beside the item
-  "before:absolute before:inset-y-1 before:-start-2 before:w-(--sidebar-marker) before:rounded-pill before:bg-primary before:content-['']";
+  "before:absolute before:inset-y-1 before:-start-2 before:w-(--sidebar-marker) before:rounded-pill before:bg-primary before:content-[''] before:forced-on";
 
 /** Scrollable middle: groups 24px apart (12px with a hairline in the rail). */
 export function SidebarContent({ className, children, ...props }: HTMLAttributes<HTMLElement>) {

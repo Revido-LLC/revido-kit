@@ -109,7 +109,7 @@ export function TopProgressBar({ active, delay = 120, label: labelMessageOverrid
     >
       <div
         key={run}
-        className="h-(--size-progress-track) origin-left bg-primary transition-transform duration-(--duration-slow) ease-standard motion-reduce:transition-none"
+        className="h-(--size-progress-track) origin-left bg-primary forced-on transition-transform duration-(--duration-slow) ease-standard motion-reduce:transition-none"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

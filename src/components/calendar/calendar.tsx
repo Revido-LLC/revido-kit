@@ -214,7 +214,7 @@ function pickerItemClassName(isSelected: boolean, isCurrent: boolean, isLarge: b
     "focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
     isLarge && touchHeight,
     isSelected
-      ? "bg-primary font-medium text-primary-foreground hover:bg-primary-hover"
+      ? "bg-primary font-medium text-primary-foreground hover:bg-primary-hover forced-chosen"
       : "text-foreground hover:bg-background-hover pressed:bg-background-active",
     isCurrent && !isSelected && "font-semibold text-primary-text",
     isCurrent && isSelected && currentSelectionClassName,
@@ -318,6 +318,7 @@ function cellClassName(state: CalendarCellRenderProps, date: CalendarDate, { ran
     // Range ends: the band starts/stops at the middle of the cell, behind the cobalt cap.
     inBand && isSelectionStart && "bg-linear-to-r rtl:bg-linear-to-l from-transparent from-50% to-primary-subtle to-50%",
     inBand && isSelectionEnd && "bg-linear-to-l rtl:bg-linear-to-r from-transparent from-50% to-primary-subtle to-50%",
+    inBand && "forced-track",
     inBand && rowStart && "rounded-s-pill",
     inBand && rowEnd && "rounded-e-pill",
     isOutsideMonth && (multiMonth ? "invisible" : "pointer-events-none"),
@@ -349,7 +350,7 @@ function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { rang
     !isCap && (isWeekend(date, locale) ? "text-foreground-secondary" : "text-foreground"),
     !isCap && !muted && isHovered && (isSelected ? "bg-background-selected" : "bg-background-hover"),
     !isCap && !muted && isPressed && "bg-background-active",
-    isCap && "bg-primary font-semibold text-primary-foreground",
+    isCap && "bg-primary font-semibold text-primary-foreground forced-chosen",
     isCap && isHovered && "bg-primary-hover",
     isCap && isInvalid && "bg-destructive text-destructive-foreground",
     // A selected today uses inner contrast instead of placing a dot on the fill.

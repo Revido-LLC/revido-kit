@@ -104,7 +104,7 @@ export function ResizableHandle({ className, variant = "line", ...props }: Resiz
         // direction-exception: resize handle center uses physical coordinates
 
         // position-exception: drag target and grip overlay the divider
-        "before:absolute before:top-1/2 before:left-1/2 before:z-raised before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-pill before:content-[''] before:transition-colors data-[separator=hover]:before:bg-foreground-tertiary data-[separator=active]:before:bg-primary",
+        "before:absolute before:top-1/2 before:left-1/2 before:z-raised before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-pill before:content-[''] before:forced-mark before:transition-colors data-[separator=hover]:before:bg-foreground-tertiary data-[separator=active]:before:bg-primary",
         HANDLE[variant],
         className,
       )}

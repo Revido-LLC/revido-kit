@@ -54,7 +54,7 @@ export function radioCircleClassName({
 }
 
 function RadioDot({ isSelected }: Pick<RadioRenderProps, "isSelected">) {
-  return isSelected ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary-foreground" /> : null;
+  return isSelected ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary-foreground forced-mark" /> : null;
 }
 
 export interface RadioGroupProps

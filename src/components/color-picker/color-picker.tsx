@@ -74,7 +74,7 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
             className={cn(controlVariants({ size, variant }), "p-0", className)}
           >
             {/* Rounded itself: cutting it off at the trigger would cut off the area to press on touch screens too. */}
-            <ColorSwatch aria-hidden className="size-full rounded-[inherit]" />
+            <ColorSwatch aria-hidden className="size-full rounded-[inherit] forced-data" />
           </Button>
           <Popover aria-label={ariaLabel} size="xs">
             <div className="flex flex-col gap-3">
@@ -83,13 +83,13 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
                 colorSpace="hsb"
                 xChannel="saturation"
                 yChannel="brightness"
-                className="relative h-(--size-step-40) w-full touch-none rounded-control border border-input"
+                className="relative h-(--size-step-40) w-full touch-none rounded-control border border-input forced-data"
               >
                 <ColorThumb className={thumbStyles} />
               </ColorArea>
               <ColorSlider colorSpace="hsb" channel="hue" className="flex flex-col gap-2">
                 <Label>{t("Hue")}</Label>
-                <SliderTrack className="relative h-(--size-step-4) w-full rounded-pill border border-input">
+                <SliderTrack className="relative h-(--size-step-4) w-full rounded-pill border border-input forced-data">
                   <ColorThumb className={cn(thumbStyles, "top-1/2")} />
                 </SliderTrack>
               </ColorSlider>

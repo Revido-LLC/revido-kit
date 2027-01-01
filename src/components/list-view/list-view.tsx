@@ -123,7 +123,7 @@ export function ListDropIndicator({ target }: { target: DropTarget }) {
     <DropIndicator
       target={target}
       data-slot="list-drop-indicator"
-      className="h-(--size-step-1) rounded-pill bg-transparent outline-none drop-target:bg-primary"
+      className="h-(--size-step-1) rounded-pill bg-transparent outline-none drop-target:bg-primary drop-target:forced-on"
     />
   );
 }

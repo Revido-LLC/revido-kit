@@ -145,7 +145,7 @@ export function Slider({
                     className={cn(
 
                       // position-exception: range and track overlay the slider axis
-                      "absolute rounded-pill bg-background-active",
+                      "absolute rounded-pill bg-background-active forced-track",
                       vertical ?
                       // direction-exception: slider track center uses physical coordinates
                       "inset-y-0 left-1/2 w-(--size-step-1-5) -translate-x-1/2" : "inset-x-0 top-1/2 h-(--size-step-1-5) -translate-y-1/2",
@@ -156,7 +156,7 @@ export function Slider({
                     className={cn(
 
                       // position-exception: range and track overlay the slider axis
-                      "absolute rounded-pill bg-primary",
+                      "absolute rounded-pill bg-primary forced-on",
                       vertical ?
                       // direction-exception: slider track center uses physical coordinates
                       "left-1/2 w-(--size-step-1-5) -translate-x-1/2" : "top-1/2 h-(--size-step-1-5) -translate-y-1/2",

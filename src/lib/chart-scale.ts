@@ -6,11 +6,11 @@ export const CHART_TONE_CLASS: Record<
   ChartTone,
   { solid: string; stroke: string; text: string }
 > = {
-  1: { solid: "bg-chart-1", stroke: "stroke-chart-1", text: "text-chart-1" },
-  2: { solid: "bg-chart-2", stroke: "stroke-chart-2", text: "text-chart-2" },
-  3: { solid: "bg-chart-3", stroke: "stroke-chart-3", text: "text-chart-3" },
-  4: { solid: "bg-chart-4", stroke: "stroke-chart-4", text: "text-chart-4" },
-  5: { solid: "bg-chart-5", stroke: "stroke-chart-5", text: "text-chart-5" },
+  1: { solid: "bg-chart-1 forced-data", stroke: "stroke-chart-1", text: "text-chart-1" },
+  2: { solid: "bg-chart-2 forced-data", stroke: "stroke-chart-2", text: "text-chart-2" },
+  3: { solid: "bg-chart-3 forced-data", stroke: "stroke-chart-3", text: "text-chart-3" },
+  4: { solid: "bg-chart-4 forced-data", stroke: "stroke-chart-4", text: "text-chart-4" },
+  5: { solid: "bg-chart-5 forced-data", stroke: "stroke-chart-5", text: "text-chart-5" },
 };
 
 /** A series' tone: the one it names, else by order (1, 2, … capped at 5). */

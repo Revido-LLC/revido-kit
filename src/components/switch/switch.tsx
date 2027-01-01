@@ -26,7 +26,8 @@ export function switchTrackClassName({
   isPressed = false,
 }: Pick<SwitchRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isDisabled"> & Partial<Pick<SwitchRenderProps, "isPressed">>, size: "sm" | "md" = "md") {
   return cn(
-    "inline-flex shrink-0 items-center rounded-pill p-0.5",
+    "inline-flex shrink-0 items-center rounded-pill p-0.5 forced-track",
+    isSelected && "forced-on",
     size === "sm" ? "h-(--size-step-4) w-(--size-step-7)" : "h-(--size-step-4-5) w-(--size-step-8)",
     "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard",
     isSelected ? (isPressed && !isDisabled ? "bg-primary-hover brightness-90" : isHovered && !isDisabled ? "bg-primary-hover" : "bg-primary") : isPressed && !isDisabled ? "bg-foreground-tertiary" : isHovered && !isDisabled ? "bg-foreground-quaternary" : "bg-border-strong",
@@ -44,7 +45,7 @@ function SwitchThumb({ isSelected, size }: Pick<SwitchRenderProps, "isSelected">
       className={cn(
         "pointer-events-none block rounded-pill",
         // The text color of the brand belongs on the brand fill only: on a light brand it is nearly black.
-        isSelected ? "bg-primary-foreground" : "bg-(--gray-0)",
+        isSelected ? "bg-primary-foreground forced-on-mark" : "bg-(--gray-0) forced-mark",
         size === "sm" ? "size-(--size-step-3)" : "size-(--size-step-3-5)",
         "transition-[translate,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
         isSelected ? (size === "sm" ? "translate-x-3 rtl:-translate-x-3" : "translate-x-3.5 rtl:-translate-x-3.5") : "translate-x-0",

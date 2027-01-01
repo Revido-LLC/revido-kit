@@ -75,6 +75,7 @@ export function BarChart({
               // direction-exception: chart x axis uses physical coordinates
               "top-1/2 left-0 h-(--size-step-3) -translate-y-1/2 rounded-r-sm",
               emphasized ? "bg-chart-1" : "bg-chart-1/45",
+              "forced-data",
             )}
             style={vertical ? { height: percentage } : { width: percentage }}
           />

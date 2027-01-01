@@ -259,7 +259,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   >
     <span aria-hidden data-slot="meter-track" className={cn(
     // position-exception: meter track and markers overlay the numeric scale
-    "absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-pill bg-background-active", thickness)} />
+    "absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-pill bg-background-active forced-track", thickness)} />
     {targets.map((segment, index) => <span
       key={segment.key} aria-hidden data-meter-segment={segment.id} data-meter-remainder={segment.isRemainder || undefined}
       className="relative flex min-h-(--size-step-4) shrink-0 items-center"
@@ -299,18 +299,18 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
       }}
     >
       {!segment.isRemainder && <span data-slot="meter-fill" data-tone={segment.tone} data-variant={segment.variant === "projected" ? "projected" : undefined}
-        className={cn("block w-full", thickness, segment.variant === "projected" ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone], index === 0 && "rounded-s-pill", (index === targets.length - 1 || targets[index + 1]?.isRemainder) && "rounded-e-pill", index < targets.length - 1 && "border-e-2 border-background")}
+        className={cn("block w-full forced-data", thickness, segment.variant === "projected" ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone], index === 0 && "rounded-s-pill", (index === targets.length - 1 || targets[index + 1]?.isRemainder) && "rounded-e-pill", index < targets.length - 1 && "border-e-2 border-background")}
       />}
     </span>)}
     {target && <span aria-hidden data-meter-target className={cn(
     // position-exception: meter track and markers overlay the numeric scale
-    "pointer-events-none absolute top-1/2 w-(--size-step-0-5) -translate-x-1/2 -translate-y-1/2 rounded-pill bg-foreground ring-1 ring-background", size === "sm" ? "h-(--size-step-3)" : "h-(--size-step-4)")} style={{
+    "pointer-events-none absolute top-1/2 w-(--size-step-0-5) -translate-x-1/2 -translate-y-1/2 rounded-pill bg-foreground ring-1 ring-background forced-mark", size === "sm" ? "h-(--size-step-3)" : "h-(--size-step-4)")} style={{
       // direction-exception: meter markers use a physical numeric x axis
       left: `${target.value / scaleMax * 100}%`,
     }} />}
     {markers?.map((mark) => <span key={markKey(mark)} aria-hidden data-meter-marker={markKey(mark)} className={cn(
     // position-exception: meter track and markers overlay the numeric scale
-    "pointer-events-none absolute top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-foreground-tertiary ring-1 ring-background", size === "sm" ? "h-(--size-step-2)" : "h-(--size-step-3)")} style={{
+    "pointer-events-none absolute top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-foreground-tertiary ring-1 ring-background forced-mark", size === "sm" ? "h-(--size-step-2)" : "h-(--size-step-3)")} style={{
       // direction-exception: meter markers use a physical numeric x axis
       left: `${mark.value / scaleMax * 100}%`,
     }} />)}
@@ -340,11 +340,11 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
     {showScaleLabels && <div aria-hidden data-slot="meter-scale-labels" className="flex justify-between text-2xs tabular-nums text-foreground-tertiary"><span>{number(0)}</span><span>{number(scaleMax)}</span></div>}
     {segments && showLegend && <ul className="m-0 flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground-tertiary">
       {parts.map((segment) => <li key={segment.id} className="inline-flex min-w-0 items-center gap-1.5">
-        <span aria-hidden className={cn("size-(--size-step-2) shrink-0 rounded-pill", isProjected(segment) ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone])} />
+        <span aria-hidden className={cn("size-(--size-step-2) shrink-0 rounded-pill forced-data", isProjected(segment) ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone])} />
         <span className="min-w-0 wrap-anywhere">{isProjected(segment) ? `${projectedName(segment)}: ${number(segment.value)}` : `${segment.label}: ${ofBasis(segment.value)}`}</span>
       </li>)}
       {marks.map((mark) => <li key={markKey(mark)} className="inline-flex min-w-0 items-center gap-1.5">
-        <span aria-hidden className={cn("h-(--size-step-3) shrink-0", mark === target ? "w-(--size-step-0-5) bg-foreground" : "w-px bg-foreground-tertiary")} />
+        <span aria-hidden className={cn("h-(--size-step-3) shrink-0 forced-mark", mark === target ? "w-(--size-step-0-5) bg-foreground" : "w-px bg-foreground-tertiary")} />
         <span className="min-w-0 wrap-anywhere">{mark.label}: {number(mark.value)}</span>
       </li>)}
     </ul>}

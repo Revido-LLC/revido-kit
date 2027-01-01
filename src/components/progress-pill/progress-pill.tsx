@@ -77,8 +77,8 @@ export function ProgressPill({ value, label: labelMessageOverride, detail, value
     >
       {({ percentage, valueText }) => (
         <>
-          <span aria-hidden data-slot="progress-pill-track" className={cn("h-(--size-step-1) overflow-hidden rounded-pill bg-background-active", variant === "ghost" ? "w-(--size-step-8)" : "w-(--size-step-16)")}>
-            <span data-slot="progress-pill-fill" className={cn("block h-full rounded-pill", FILLS[tone])} style={{ width: `${percentage ?? 0}%` }} />
+          <span aria-hidden data-slot="progress-pill-track" className={cn("h-(--size-step-1) overflow-hidden rounded-pill bg-background-active forced-track", variant === "ghost" ? "w-(--size-step-8)" : "w-(--size-step-16)")}>
+            <span data-slot="progress-pill-fill" className={cn("block h-full rounded-pill forced-on", FILLS[tone])} style={{ width: `${percentage ?? 0}%` }} />
           </span>
           <span aria-hidden data-slot="progress-pill-value">{customValueText ?? valueText}</span>
         </>

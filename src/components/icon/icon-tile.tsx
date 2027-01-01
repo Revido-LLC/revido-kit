@@ -111,7 +111,7 @@ export function IconTile({
       style={{ ...style, ...(colors ? { "--icon-tile-background": colors.background, "--icon-tile-foreground": colors.foreground } : {}) } as CSSProperties}
       className={cn(
         "inline-flex shrink-0 items-center justify-center",
-        variant === "dot" ? "size-(--size-step-2) rounded-pill" : [dimensions.className, shape === "circle" ? "rounded-pill" : dimensions.radius],
+        variant === "dot" ? "size-(--size-step-2) rounded-pill forced-data" : [dimensions.className, shape === "circle" ? "rounded-pill" : dimensions.radius],
         colors && "bg-(--icon-tile-background)",
         !colors && (variant === "soft" || variant === "ring") && SOFT[tone],
         variant === "outline" && ["border border-border shadow-control", !colors && "bg-background-control"],

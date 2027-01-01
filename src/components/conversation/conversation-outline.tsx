@@ -196,7 +196,7 @@ export function ConversationOutline({
             onPointerLeave={() => setHovered(null)}
             onPress={() => navigate(item)}
           >
-            <span aria-hidden className={cn("h-(--size-step-0-5) rounded-pill transition-[width,background-color] duration-(--duration-fast) motion-reduce:transition-none", current === index ? "w-(--size-step-5) bg-primary" : "w-(--size-step-3) bg-border-graphic")} />
+            <span aria-hidden className={cn("h-(--size-step-0-5) rounded-pill transition-[width,background-color] duration-(--duration-fast) motion-reduce:transition-none", current === index ? "w-(--size-step-5) bg-primary forced-on" : "w-(--size-step-3) bg-border-graphic forced-mark")} />
           </OutlineAction>
         </li>)}
       </ol>

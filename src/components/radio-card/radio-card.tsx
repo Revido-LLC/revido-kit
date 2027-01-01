@@ -84,7 +84,7 @@ export function RadioCard({ ref, title, description, leading, trailing, classNam
         {(state) => (
           <>
             <span data-slot="radio-card-indicator" className={radioCircleClassName(state)}>
-              {state.isSelected ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary-foreground" /> : null}
+              {state.isSelected ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary-foreground forced-mark" /> : null}
             </span>
             {leading ? (
               <span data-slot="radio-card-leading" className="flex shrink-0 items-center">

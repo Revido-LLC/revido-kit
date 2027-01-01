@@ -173,7 +173,7 @@ export function DisplayOptions({
         className={cn(viewControlClass(isCustom), className)}
       >
         <SlidersHorizontal /> <span className="max-sm:sr-only">{label}</span>
-        {isCustom ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary" /> : null}
+        {isCustom ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary forced-on" /> : null}
       </Button>
       <Popover aria-label={t("Display options")} size="md" className="p-0">
         <div className="flex flex-col divide-y divide-border-subtle">

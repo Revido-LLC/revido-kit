@@ -161,6 +161,19 @@
   }
 }
 
+/*
+ * Forced colors take the focus ring away, which is a shadow, and the fill of the option the arrow keys are on. This
+ * stands outside the layers, because it replaces `outline-none`. For shapes, see `forced-*` in utilities.css.
+ */
+@media (forced-colors: active) {
+  :focus-visible,
+  [data-rac][data-focus-visible],
+  :is([role="option"], [role^="menuitem"])[data-focused],
+  [cmdk-item][data-selected="true"] {
+    outline: 2px solid CanvasText;
+  }
+}
+
 /* State on app-supplied triggers must win over their own utility colours. */
 [data-slot="property-field"][data-empty="true"] [data-slot="property-control"] button,
 [data-slot="property-field"][data-empty="true"] [data-slot="property-value"],

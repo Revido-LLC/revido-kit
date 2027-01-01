@@ -110,6 +110,9 @@ export function keyboardRows(notes: readonly string[]): KeyboardRow[] {
 /** Where an exported name comes from, for the import line of a sample. */
 export type ImportPaths = Readonly<Record<string, string>>;
 
+/** What the samples use from React itself. */
+const REACT_HOOKS: ReadonlySet<string> = new Set(['useState', 'useRef', 'useEffect', 'useMemo', 'useCallback', 'useId']);
+
 /** The icons the samples use. They come from the icon package the Kit itself is built on. */
 const SAMPLE_ICONS: ReadonlySet<string> = new Set(['AlertTriangle', 'Archive', 'Check', 'Clock', 'Info', 'LayoutGrid', 'List', 'Sparkles', 'XCircle']);
 
@@ -119,8 +122,10 @@ export function withImports(code: string, paths: ImportPaths, fallback: string):
   const named = [...new Set([...code.matchAll(/(?<![\w$.])(?:<([A-Z]\w*)|(create[A-Z]\w*|use[A-Z]\w*)(?=[<(]))/g)].map(match => match[1] ?? match[2]!))];
   const used = named.filter(name => Object.hasOwn(paths, name));
   const icons = named.filter(name => !Object.hasOwn(paths, name) && SAMPLE_ICONS.has(name));
+  const hooks = named.filter(name => !Object.hasOwn(paths, name) && REACT_HOOKS.has(name));
   if (used.length + icons.length === 0) return `${fallback}\n\n${code}`;
   const byPath = new Map<string, string[]>();
+  if (hooks.length > 0) byPath.set('react', hooks);
   for (const name of used) byPath.set(paths[name]!, [...(byPath.get(paths[name]!) ?? []), name]);
   if (icons.length > 0) byPath.set('lucide-react', icons);
   return `${[...byPath].map(([path, names]) => importStatement(names, path)).join('\n')}\n\n${code}`;

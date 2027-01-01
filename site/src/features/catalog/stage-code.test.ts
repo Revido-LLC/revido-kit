@@ -1,5 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import registry from '@revido/kit/registry.json';
+import {withImports} from './component-doc-helpers';
 import {SITE_STAGES} from './site-stages';
 import {stageCode, stageCodeSlugs, stageSamples} from './stage-code';
 import {isDrawnOnly, loadStagePicture, stagePicture, stagePictureSlugs} from './stage-pictures';
@@ -42,5 +43,14 @@ describe('stages this site draws', () => {
   }, 30_000);
   it('draws every map: without a key the Kit shows an empty box', () => {
     for (const {slug} of registry.components) if (slug.startsWith('map-')) expect(isDrawnOnly(slug), slug).toBe(true);
+  });
+});
+
+describe('withImports', () => {
+  it('names React and the icon package next to the Kit', () => {
+    const code = withImports('const [open, setOpen] = useState(false);\n\n<Button><Archive /></Button>', {Button: '@revido/kit'}, '');
+    expect(code).toContain("import { useState } from 'react';");
+    expect(code).toContain("import { Button } from '@revido/kit';");
+    expect(code).toContain("import { Archive } from 'lucide-react';");
   });
 });

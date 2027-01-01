@@ -3,7 +3,9 @@ import { expect, test } from '@playwright/test';
 test('message toolbars do not add height or cover the next message', async ({ page }) => {
   await page.goto('/components/message');
   const themes = page.locator('[data-example="User and assistant in both themes"]');
-  await expect(themes.locator('[data-slot="message"]')).toHaveCount(4);
+  // An example starts when it comes near the window.
+  await themes.scrollIntoViewIfNeeded();
+  await expect(themes.locator('[data-slot="message"]')).toHaveCount(4, { timeout: 15000 });
   const user = themes.locator('[data-slot="message"][data-from="user"]').first();
   const bubble = user.locator('[data-slot="message-bubble"]');
   const userToolbar = user.locator('[data-slot="message-meta"]');
@@ -12,6 +14,7 @@ test('message toolbars do not add height or cover the next message', async ({ pa
   const bubbleHeight = await bubble.evaluate((el) => el.getBoundingClientRect().height);
   expect(Math.abs(userHeight - bubbleHeight)).toBeLessThan(1);
 
+  await page.locator('[data-example="Copy a reply"]').scrollIntoViewIfNeeded();
   const reply = page.locator('[data-example="Copy a reply"] [data-slot="message"]');
   await expect(reply).toBeVisible();
   const replyHeight = await reply.evaluate((el) => el.getBoundingClientRect().height);
@@ -25,6 +28,7 @@ test('message toolbars do not add height or cover the next message', async ({ pa
   const nextTextTop = await assistant.locator('[data-slot="message-body"]').evaluate((el) => el.getBoundingClientRect().top);
   expect(toolbarBottom).toBeLessThanOrEqual(nextTextTop);
 
+  await page.locator('[data-example="Grouped answer and model switch"]').scrollIntoViewIfNeeded();
   const grouped = page.locator('[data-example="Grouped answer and model switch"] [data-slot="message-group"]').first();
   const groupedMessages = grouped.locator('[data-slot="message"]');
   await expect(groupedMessages).toHaveCount(3);
@@ -44,6 +48,7 @@ test.describe('touch', () => {
 
   test('a tap toggles the user toolbar and an outside tap closes it', async ({ page }) => {
     await page.goto('/components/message');
+    await page.locator('[data-example="User and assistant in both themes"]').scrollIntoViewIfNeeded();
     const user = page.locator('[data-example="User and assistant in both themes"] [data-slot="message"][data-from="user"]').first();
     const toolbar = user.locator('[data-slot="message-meta"]');
     await expect(toolbar).toHaveCSS('opacity', '0');

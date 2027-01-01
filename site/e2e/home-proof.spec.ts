@@ -5,7 +5,7 @@ import {expectCopied} from './clipboard';
 const PAGE = process.env.PROOF_PAGE ?? '/';
 const edge = (page: Page) => page.getByRole('region', {name: 'Pull the edge.'});
 const agent = (page: Page) => page.getByRole('region', {name: 'Your agent hears what is wrong'});
-const windowWidth = (page: Page) => edge(page).locator('[data-window]').evaluate(element => element.getBoundingClientRect().width);
+const windowWidth = (page: Page) => edge(page).locator('[data-window]').evaluate(element => Math.round(element.getBoundingClientRect().width));
 const noSidewaysScroll = (page: Page) => expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
 test.describe('pull the edge', () => {

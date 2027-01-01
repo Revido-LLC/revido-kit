@@ -1,0 +1,77 @@
+/* Component list, its side navigation and the component pages. */
+/* The catalog uses the same outer frame and sidebar width as the header. PageContent owns the body gutter. */
+.components-shell{display:flex;align-items:flex-start;max-inline-size:var(--site-frame-width)}
+.components-rail{position:sticky;inset-block-start:var(--site-nav-height);align-self:flex-start;block-size:calc(100dvh - var(--site-nav-height));border-inline-end:1px solid var(--site-brand-border)}
+.catalog-sidebar {
+  --sidebar: var(--site-brand-paper);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent: color-mix(in srgb, var(--primary-text) 15%, var(--sidebar));
+  --sidebar-accent-foreground: var(--primary-text);
+  --background-hover: color-mix(in srgb, var(--primary-text) 8%, transparent);
+  --input: var(--site-brand-border);
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+  flex-direction: column;
+  background: var(--sidebar);
+}
+.catalog-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-step-1);
+  font-family: var(--site-display-font);
+}
+.catalog-section-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-step-0-5);
+  padding-inline-start: var(--size-step-6);
+  font-family: var(--font-sans), sans-serif;
+}
+/* A component and, while it or one of its parts is the current page, its parts nested beneath it. */
+.catalog-item{display:flex;flex-direction:column;gap:var(--size-step-0-5);min-inline-size:0}
+.catalog-part-count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--foreground-tertiary)}
+.catalog-part-links{display:flex;flex-direction:column;gap:var(--size-step-0-5);padding-inline-start:var(--size-step-3);border-inline-start:1px solid var(--site-brand-border)}
+.components-main{flex:1;min-inline-size:0}
+.catalog-content{gap:16px;overflow:visible;padding-block:clamp(20px,3vw,36px) 96px}
+.components-empty{padding:12px;color:var(--sidebar-foreground);font-size:12px}
+.components-mobilebar{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+@media(min-width:768px){.components-mobilebar{display:none}}
+/* Components overview: category sections of cards, each with a lazily mounted live thumbnail. */
+.components-overview>[data-slot=page]>[data-slot=page-body]{gap:clamp(28px,4vw,44px)}
+.components-intro h1{font:740 clamp(38px,5vw,64px)/1 var(--site-display-font);letter-spacing:-.052em}
+.components-intro p{color:var(--site-muted);font-size:15px;margin:0}
+.components-category{display:flex;flex-direction:column;gap:16px;scroll-margin-block-start:calc(var(--site-nav-height) + 16px)}
+.components-category-head{display:flex;align-items:baseline;gap:10px}
+.components-category-head h2{font:690 23px/1.1 var(--site-display-font);letter-spacing:-.03em;margin:0}
+.components-category-head span{color:var(--site-muted);font-size:12px}
+.components-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.components-card{position:relative;overflow:hidden}
+.components-card-body{padding:12px 14px}
+.components-card-link{display:flex;flex-direction:column;gap:2px;font-size:13px}
+.components-card-link span:not([data-slot=badge]){color:var(--site-muted);font-size:12px}
+.components-card-link .components-card-part{font-weight:600}
+.components-card-link .components-card-use{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;padding-block:2px}
+.components-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.components-toolbar{display:flex;flex-direction:column;gap:10px;padding-block:10px;background:var(--site-surface);border-block-end:1px solid var(--site-brand-border)}
+/* Sticky only where everything fits in two rows; narrower screens get a taller toolbar that scrolls away. A focused card link keeps clear of the nav and the toolbar through a scroll margin on the link itself: a scroll padding on the root would also act on the toolbar's own buttons, and focusing one would scroll the page. */
+@media(min-width:1440px){.components-toolbar{position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky)}.components-card-link{scroll-margin-block-start:calc(var(--site-nav-height) + 136px)}}
+.components-toolbar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.components-search{flex:1 1 260px;max-inline-size:420px}
+.components-appearance{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.components-appearance-label{color:var(--site-muted);font-size:12px;font-weight:600}
+.components-appearance .site-appearance-presets,.components-appearance .site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0}
+/* On narrow screens the job chips scroll sideways inside the Kit SegmentedControl, which fades the edges that hide more.
+   The control measures that after hydration, so until then this clip keeps the chips from widening the page; the margin
+   leaves room for the focus ring. */
+.components-jobs{flex:1 0 min(100%,804px);min-inline-size:0;overflow:clip;overflow-clip-margin:4px}
+@media(max-width:479px){.components-appearance-label{display:none}.components-appearance .appearance-name{display:none}}
+@media(max-width:719px){.components-appearance .appearance-action-label{display:none}}
+.components-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.components-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.components-start{display:flex;flex-direction:column;gap:16px;scroll-margin-block-start:calc(var(--site-nav-height) + 16px)}
+.components-grid-large{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.components-category-blurb{margin:0;color:var(--site-muted);font-size:13px}
+.components-empty-state{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-block:40px;color:var(--site-muted)}
+.components-empty-state p{margin:0}
+.components-card-link::after{content:"";position:absolute;inset:0}

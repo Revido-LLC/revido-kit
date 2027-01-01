@@ -1,0 +1,17 @@
+/* Reading pages: docs, shared pages and the full-page preview header. */
+.document{align-content:start;min-block-size:calc(100dvh - var(--site-nav-height));padding-block-end:clamp(36px,6vw,88px)}
+.document-hero{background:var(--site-brand-paper);border-block-end:1px solid var(--site-brand-border)}
+.document-head,.document-body{max-inline-size:54rem}
+.document-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;padding-block:clamp(32px,6vw,66px)}
+.document-head h1{font:740 clamp(40px,6vw,76px)/.98 var(--site-display-font);letter-spacing:-.053em;text-wrap:balance}
+.document-head p{max-inline-size:55ch;color:var(--site-muted);font-size:clamp(15px,1.4vw,18px);line-height:1.5}
+.document-actions{display:flex;flex-wrap:wrap;gap:8px}
+.install-commands{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;inline-size:min(100%,30rem)}
+.install-command{display:flex;align-items:center;justify-content:space-between;gap:12px;min-inline-size:0;max-inline-size:100%;padding:8px 10px 8px 14px;border:1px solid var(--site-brand-border);border-radius:var(--radius-control);background:var(--background-raised);box-shadow:var(--shadow-card)}
+.install-command pre{min-inline-size:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(11px,1.2vw,13px)}
+.document-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-block-start:clamp(20px,3vw,40px)}
+.document-body [id]{scroll-margin-block-start:calc(var(--site-nav-height) + 20px)}
+.share-body{max-inline-size:var(--site-frame-width)}
+.share-body [role=alert],.share-body [role=status]{padding:12px 16px;border-radius:var(--radius-control);background:var(--background-raised);color:var(--site-muted)}
+.full-preview-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding-block:14px;max-inline-size:var(--site-frame-width)}
+.full-preview-header h1{font:690 clamp(18px,2.2vw,28px)/1.1 var(--site-display-font);letter-spacing:-.03em}

@@ -1,0 +1,2 @@
+.command{display:flex;align-items:center;gap:8px;min-inline-size:0;padding-block:5px;padding-inline:14px 6px;border-radius:999px;background:var(--background-raised);color:var(--foreground);box-shadow:0 0 0 1px color-mix(in srgb,currentColor 12%,transparent)}
+.command code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px/1.5 var(--font-mono),ui-monospace,monospace}

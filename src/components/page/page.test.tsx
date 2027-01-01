@@ -523,3 +523,19 @@ describe("PageSummary", () => {
     expect(container).toBeEmptyDOMElement();
   });
 });
+
+describe("PageBar landmark and room", () => {
+  it("is the banner of the page by its element alone, so inside main it is none", () => {
+    const { container } = render(<PageProvider><PageBar crumbs={[{ label: "Deals" }]} /></PageProvider>);
+    const bar = container.querySelector("[data-slot=page-bar]")!;
+    expect(bar.tagName).toBe("HEADER");
+    expect(bar).not.toHaveAttribute("role");
+  });
+  it("gives its controls a row of their own instead of hiding them", () => {
+    const { container } = render(<Shell><PageHeader title="Deals" secondaryActions={[{ label: "Export" }]} /></Shell>);
+    const slot = container.querySelector("[data-slot=page-bar-actions]")!;
+    expect(slot).toHaveClass("flex-wrap");
+    expect(slot).not.toHaveClass("overflow-x-auto");
+    expect(container.querySelector("[data-slot=page-bar]")!.firstElementChild).toHaveClass("flex-wrap", "min-h-(--header-height)");
+  });
+});

@@ -28316,7 +28316,7 @@
         },
         "value": {
           "x-kit": "node",
-          "description": "The number or short value — use tabular numerals via the default styles."
+          "description": "The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole."
         },
         "detail": {
           "x-kit": "node",

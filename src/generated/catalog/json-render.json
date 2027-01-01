@@ -30380,7 +30380,7 @@
           },
           "value": {
             "x-kit": "node",
-            "description": "The number or short value — use tabular numerals via the default styles."
+            "description": "The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole."
           },
           "detail": {
             "x-kit": "node",
@@ -50249,6 +50249,24 @@
               "value": "$42k",
               "detail": "+8%",
               "valueClassName": "text-success"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stat-card/in-a-narrow-place",
+      "description": "A number stays whole: it gets smaller where the card has no room for it at full size.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StatCard",
+            "props": {
+              "label": "Revenue",
+              "value": "€1.284.500,00"
             }
           }
         }

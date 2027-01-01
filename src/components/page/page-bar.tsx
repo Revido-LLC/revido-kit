@@ -97,8 +97,8 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
       data-title-size={titleSize}
       className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}
     >
-      <div className="flex min-h-(--header-height) items-center justify-between gap-1 ps-4 pe-2 py-1 md:gap-3 md:px-6">
-        {/* The title keeps at least min-w-(--size-step-32); only the page actions shrink (they scroll). */}
+      <div className="flex min-h-(--header-height) flex-wrap items-center justify-end gap-1 ps-4 pe-2 py-1 md:gap-x-3 md:px-6">
+        {/* The title gives way first, down to min-w-(--size-step-32). Then the controls take a row of their own. */}
         <div className="flex min-w-(--size-step-32) flex-1 items-center gap-2">
           {leading}
           <div className="flex min-w-0 flex-1 items-center gap-1">
@@ -130,7 +130,7 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
           <div
             ref={slotRef}
             data-slot="page-bar-actions"
-            className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden md:flex md:border-e md:border-border-subtle md:pe-3 [&::-webkit-scrollbar]:hidden"
+            className="hidden min-w-0 flex-wrap items-center justify-end gap-2 empty:hidden md:flex md:border-e md:border-border-subtle md:pe-3"
           />
           {trailing}
           {/* Compact page actions follow app controls, so the one ⋯ is at the far end on phones. */}

@@ -28358,7 +28358,7 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Metric label (e.g. “Pipeline”)."},
-          "value": {"x-kit":"node","description":"The number or short value — use tabular numerals via the default styles."},
+          "value": {"x-kit":"node","description":"The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole."},
           "detail": {"x-kit":"node","description":"Optional context under the value (period, unit, delta). Always above the action."},
           "action": {
             "x-kit": "node",
@@ -28410,7 +28410,7 @@ export const manifest: KitManifest = {
       "actions": [],
       "state": {
         "type": "object",
-        "properties": {"value":{"x-kit":"node","description":"The number or short value — use tabular numerals via the default styles."}},
+        "properties": {"value":{"x-kit":"node","description":"The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole."}},
         "additionalProperties": false
       },
       "candidates": [
@@ -28423,6 +28423,11 @@ export const manifest: KitManifest = {
           "id": "stat-card/metrics-row#won-mtd",
           "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
           "element": {"type":"StatCard","props":{"label":"Won (MTD)","value":"$42k","detail":"+8%","valueClassName":"text-success"}}
+        },
+        {
+          "id": "stat-card/in-a-narrow-place",
+          "description": "A number stays whole: it gets smaller where the card has no room for it at full size.",
+          "element": {"type":"StatCard","props":{"label":"Revenue","value":"€1.284.500,00"}}
         }
       ],
       "readiness": "composable",

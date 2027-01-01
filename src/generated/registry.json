@@ -37466,6 +37466,11 @@
           "code": "<StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n<StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />"
         },
         {
+          "name": "In a narrow place",
+          "description": "A number stays whole: it gets smaller where the card has no room for it at full size.",
+          "code": "<StatCard label=\"Revenue\" value=\"€1.284.500,00\" />"
+        },
+        {
           "name": "Aligned footer actions",
           "description": "Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
           "code": "<StatCard\n  label=\"Receivables\"\n  value=\"$73.5k\"\n  detail=\"12 open\"\n  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n/>"
@@ -37483,7 +37488,7 @@
           "name": "value",
           "type": "ReactNode",
           "required": true,
-          "description": "The number or short value — use tabular numerals via the default styles.",
+          "description": "The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole.",
           "source": "kit"
         },
         {

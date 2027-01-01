@@ -105,16 +105,16 @@ export function CardHeader({ className, colors, style, ...props }: CardHeaderPro
  * its height. Two or more buttons stand under the title in a narrow card, which leaves it where it is.
  */
 const TITLE_BESIDE_CONTROL = [
-  "[&:has(>[data-slot=card-action]:not([data-several])_:is(button,a)):not(:has(>:not([data-slot=card-title],[data-slot=card-action])))>[data-slot=card-title]]:row-span-2",
-  "[&:has(>[data-slot=card-action]:not([data-several])_:is(button,a)):not(:has(>:not([data-slot=card-title],[data-slot=card-action])))>[data-slot=card-title]]:self-center",
-  "[&:has(>[data-slot=card-action][data-several]_:is(button,a)):not(:has(>:not([data-slot=card-title],[data-slot=card-action])))>[data-slot=card-title]]:@md/card-header:row-span-2",
-  "[&:has(>[data-slot=card-action][data-several]_:is(button,a)):not(:has(>:not([data-slot=card-title],[data-slot=card-action])))>[data-slot=card-title]]:@md/card-header:self-center",
+  "title-by-action:row-span-2",
+  "title-by-action:self-center",
+  "title-by-actions:@md/card-header:row-span-2",
+  "title-by-actions:@md/card-header:self-center",
 ].join(" ");
 
 /** With a second line under the title, the action is centered on the title: it takes the height of that line and sticks out evenly. */
 const ACTION_ON_TITLE = [
-  "[&:has(>[data-slot=card-title]):has(>:not([data-slot=card-title],[data-slot=card-action]))>[data-slot=card-action]:not([data-several])]:h-(--card-title-line)",
-  "[&:has(>[data-slot=card-title]):has(>:not([data-slot=card-title],[data-slot=card-action]))>[data-slot=card-action][data-several]]:@md/card-header:h-(--card-title-line)",
+  "action-by-lines:h-(--card-title-line)",
+  "actions-by-lines:@md/card-header:h-(--card-title-line)",
 ].join(" ");
 
 export interface CardTitleProps extends ComponentProps<"div"> {

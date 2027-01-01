@@ -218,6 +218,8 @@ export function SegmentedControl<T extends string>({
         segmentStyles.track,
         "group/segments relative isolate",
         "data-overflow:overflow-x-auto data-overflow:overscroll-x-contain data-overflow:[scrollbar-width:none] data-overflow:[&::-webkit-scrollbar]:hidden",
+        // A scrolling track cuts off what sticks out, so there the area to press fills the track.
+        emphasis === "primary" ? "data-overflow:[--touch-reach:var(--size-step-1)]" : "data-overflow:[--touch-reach:var(--size-step-0-5)]",
         emphasis === "primary" && "gap-1 rounded-control border border-border p-1",
         className,
       )}
@@ -233,8 +235,6 @@ export function SegmentedControl<T extends string>({
             excludeFromTabOrder={option.value !== tabStop}
             data-slot="segmented-control-option"
             className={cn(...segmentStyles.segment, segmentStyles.sizes[size], "group-data-overflow/segments:focus-visible:ring-inset",
-              // A scrolling track cuts off what sticks out, so there the area to press fills the track.
-              emphasis === "primary" ? "pointer-coarse:group-data-overflow/segments:before:h-(--size-step-1) pointer-coarse:group-data-overflow/segments:after:h-(--size-step-1)" : "pointer-coarse:group-data-overflow/segments:before:h-(--size-step-0-5) pointer-coarse:group-data-overflow/segments:after:h-(--size-step-0-5)",
               emphasis === "primary" && "rounded-control selected:bg-primary selected:text-primary-foreground selected:font-semibold")}
           >
             <OptionItemContent inheritIconColor={emphasis === "primary"} presentation="value" label={option.label} leading={option.leading} hideLabel={iconOnly} labelClassName={hideLabelsBelow ? HIDDEN_LABEL[hideLabelsBelow] : undefined} />

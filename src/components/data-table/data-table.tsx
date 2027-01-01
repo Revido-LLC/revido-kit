@@ -73,7 +73,7 @@ const stackedValue = "contents stacked:block stacked:min-w-0";
 /** A value with nothing to see, such as an element without text, which `:empty` does not know: `StackedValue` marks it. */
 const stackedEmpty = "stacked:has-[>[data-slot=data-table-value]:is(:empty,[data-empty])]:hidden";
 /** A dot after each value that another one follows. */
-const stackedMeta = cn("stacked:order-4 stacked:font-normal stacked:flex stacked:items-baseline stacked:leading-5 stacked:[&>*>*]:align-top stacked:text-foreground-tertiary stacked:[&:has(~[data-narrow=meta]>:not(:empty,[data-empty]))]:after:self-end stacked:[&:has(~[data-narrow=meta]>:not(:empty,[data-empty]))]:after:ps-1.5 stacked:[&:has(~[data-narrow=meta]>:not(:empty,[data-empty]))]:after:text-foreground-quaternary stacked:[&:has(~[data-narrow=meta]>:not(:empty,[data-empty]))]:after:content-['·'_/_'']", stackedEmpty);
+const stackedMeta = cn("stacked:order-4 stacked:font-normal stacked:flex stacked:items-baseline stacked:leading-5 stacked:[&>*>*]:align-top stacked:text-foreground-tertiary stacked:before-meta:after:self-end stacked:before-meta:after:ps-1.5 stacked:before-meta:after:text-foreground-quaternary stacked:before-meta:after:content-['·'_/_'']", stackedEmpty);
 const stackedTitle = "stacked:order-1 stacked:flex-1 stacked:basis-1/2 stacked:leading-6 stacked:font-medium stacked:text-foreground stacked:[&_[data-slot=link]]:text-foreground";
 /** An icon, a checkbox or an expand button in a column before the title stands before it here too. */
 const stackedLead = cn("stacked:order-0 stacked:flex stacked:min-h-(--size-step-6) stacked:shrink-0 stacked:items-center stacked:leading-6", stackedEmpty);
@@ -816,7 +816,7 @@ export function DataTable<TData extends { id: string }>({
                       data-label={narrowAs?.label}
                       data-sticky-shadow={(index === 0 && showShadow) || undefined}
                       className={cn(
-                        "border-b border-border-subtle px-4 [&>[data-slot=badge]]:align-middle [&>[data-slot=data-table-value]>[data-slot=badge]]:align-middle", cellPlace, edge(index), index === 0 ? "font-medium text-foreground [&_[data-slot=link]]:text-foreground" : columnAlign?.[cell.column.id] === "end" ? "text-foreground" : "text-foreground-secondary", !footerRow && rowIndex === rows.length - 1 && details == null && "border-b-0",
+                        "border-b border-border-subtle px-4 cell-badge:align-middle", cellPlace, edge(index), index === 0 ? "font-medium text-foreground [&_[data-slot=link]]:text-foreground" : columnAlign?.[cell.column.id] === "end" ? "text-foreground" : "text-foreground-secondary", !footerRow && rowIndex === rows.length - 1 && details == null && "border-b-0",
                         columnAlign?.[cell.column.id] === "end" && endAlignClassName,
                         stackedCell, stackedLabel, narrowAs && stackedPlaces[narrowAs.place], narrowAs?.isActions && [stackedActions, hasEndValue && stackedActionsBesideValue],
                         stickyFirstColumn && "whitespace-nowrap",

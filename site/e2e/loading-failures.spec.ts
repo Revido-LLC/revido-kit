@@ -112,3 +112,11 @@ test('a page whose code does not load says so in the look of the site', async ({
   await expect(page).toHaveURL(/\/colors/);
   await expect(page.getByRole('heading', {level: 1})).not.toHaveText('This page could not be shown');
 });
+
+for (const width of [1440, 390]) test(`the words of a page that is not there start under the logo at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await page.goto('/404.html');
+  const start = (selector: string) => page.locator(selector).first().evaluate(element => element.getBoundingClientRect().left);
+  const logo = await start('.nav .brand-mark');
+  expect(Math.abs(await start('main h1') - logo)).toBeLessThan(4);
+});

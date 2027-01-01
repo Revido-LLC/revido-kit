@@ -163,3 +163,14 @@ it("lets a link of the trail be pressed 44px high on touch screens, so nothing c
   expect(link.className).toMatch(/pointer-coarse:(?:after|before):/);
   expect(link).not.toHaveClass("overflow-hidden", "truncate");
 });
+
+it("keeps the text of the first crumb on the page edge at every size, and lets a class of the app win", () => {
+  const nav = () => screen.getByRole("navigation");
+  for (const [size, breakout] of [["default", "-start-1.5"], ["medium", "-start-1.5"], ["large", "-start-2"]] as const) {
+    render(<Breadcrumbs size={size} items={SHORT} />);
+    expect(nav()).toHaveClass(breakout);
+    cleanup();
+  }
+  render(<Breadcrumbs items={SHORT} className="start-0" />);
+  expect(nav()).not.toHaveClass("-start-1.5");
+});

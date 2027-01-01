@@ -102,7 +102,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
         {/* The way up stays in reach: only its name makes place for the title. */}
         <div className={cn("flex min-w-0", passedTitle && (onBack ? "hidden" : "shrink-0 [&_[data-slot=breadcrumb-parent]]:sr-only"))}><BreadcrumbParentContext.Provider value={onBack ? "name" : "back"}>{breadcrumb}</BreadcrumbParentContext.Provider></div>
         {passedTitle ? <span aria-hidden data-slot="record-toolbar-title" className="min-w-0 truncate text-body font-semibold text-foreground transition-opacity duration-(--duration-base) ease-standard motion-reduce:transition-none starting:opacity-0">{passedTitle}</span> : null}
-      </div> : <div data-slot="record-identity" data-breadcrumb-fit="" className="group/record-id flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden text-xs [&>*]:min-w-0 [&>*]:truncate [&>:not(nav):first-child]:ps-1.5">
+      </div> : <div data-slot="record-identity" data-breadcrumb-fit="" className="group/record-id flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden text-xs [&>*]:min-w-0 [&>*]:truncate [&>:first-child]:ps-1.5">
         <BreadcrumbCurrentActionContext.Provider value={copyLink}>
           {breadcrumb ?? <RecordIdentity label={recordId?.label ?? ""} />}
         </BreadcrumbCurrentActionContext.Provider>

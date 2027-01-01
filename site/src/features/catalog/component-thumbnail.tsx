@@ -1,5 +1,5 @@
 'use client';
-import {createElement, startTransition, useEffect, useState, type CSSProperties, type ReactNode} from 'react';
+import {createElement, startTransition, useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {KitProvider} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
 import type {JobId} from './component-jobs';
@@ -10,7 +10,7 @@ import {PreviewStage} from './preview-stage';
 import {actsOnMountPreview, type PreviewPolicy} from './preview-policy';
 import {RegistryText} from './registry-text';
 import {loadShowcase} from './showcase';
-import {useInView} from './use-in-view';
+import {waitForTurn} from './tile-queue';
 
 type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
 interface Props extends Pick<Tile, 'width' | 'crop' | 'poster'> {
@@ -31,29 +31,34 @@ async function loadPicture(slug: string, job: JobId | undefined, previewPolicy: 
 }
 
 /**
- * The real component at its real size, or made smaller to fit the small tiles of a phone. It mounts once the tile is near the viewport, is inert and hidden from
- * assistive tech (the tile's link carries the name), and never throws. The box has its height from the start and
- * contains fixed-position children, so nothing moves when a preview arrives and none can cover the page.
+ * The real component at its real size, or made smaller to fit the small tiles of a phone. It mounts when its turn comes,
+ * the tiles near the screen first, is inert and hidden from assistive tech (the tile's link carries the name), and never
+ * throws. The box has its height from the start and contains fixed-position children, so nothing moves when a preview
+ * arrives and none can cover the page.
  */
 export function ComponentThumbnail({slug, job, fallback, previewPolicy, width, crop, poster}: Props) {
-  const [ref, inView] = useInView<HTMLDivElement>({rootMargin: '600px'});
+  const box = useRef<HTMLDivElement>(null);
+  const isDrawn = useRef<(() => void) | null>(null);
   const fit = useGalleryFit();
   const [state, setState] = useState<ThumbnailState>('pending');
   const [picture, setPicture] = useState<ReactNode>(null);
 
   useEffect(() => {
-    if (!inView) return;
-    let active = true;
-    loadPicture(slug, job, previewPolicy)
-      // A transition, so drawing a big preview never holds up the scrolling that asked for it.
-      .then(next => { if (active) startTransition(() => { setPicture(next); setState(next === null ? 'static' : 'ready'); }); })
-      .catch(() => { if (active) setState('failed'); });
-    return () => { active = false; };
-  }, [inView, slug, job, previewPolicy]);
+    const leave = waitForTurn(box.current!, {
+      load: () => loadPicture(slug, job, previewPolicy),
+      draw: next => new Promise(resolve => {
+        isDrawn.current = resolve;
+        startTransition(() => { setPicture(next); setState(next === null ? 'static' : 'ready'); });
+      }),
+      fail: () => setState('failed'),
+    });
+    return () => { leave(); isDrawn.current?.(); };
+  }, [slug, job, previewPolicy]);
+  useEffect(() => { if (state !== 'pending') isDrawn.current?.(); }, [state]);
 
   const words = fallback ? <span className="gallery-words"><RegistryText links={false}>{fallback}</RegistryText></span> : null;
   return <div
-    ref={ref}
+    ref={box}
     className="gallery-stage"
     data-thumbnail={state}
     data-crop={crop || undefined}

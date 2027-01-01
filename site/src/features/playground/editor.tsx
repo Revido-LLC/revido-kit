@@ -1,6 +1,6 @@
 'use client';
 
-import {useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps, type PointerEvent} from 'react';
 import {Button, Callout, EditableTitle, Icon, Link, Menu, MenuItem, MenuSection, MenuTrigger, Popover, PopoverTrigger, SegmentedControl, Tooltip} from '@revido/kit';
 import type {Mode} from '@revido/kit/tokens';
 import {ArrowLeft, Check, Columns2, Ellipsis, Monitor, Moon, MousePointer2, Pointer, Redo2, Smartphone, Sun, TriangleAlert, Undo2} from 'lucide-react';
@@ -15,10 +15,15 @@ import {AllSettings, PartPanel, ProblemNote, ThemePanel, partValues} from './pan
 import {ScreenPicker} from './screen-picker';
 import {StageFrames, type Side} from './stage-frames';
 import {contentKey, undoOrRedo, type PartInfo, type StageMessage, type StageView} from './stage-protocol';
-import {PasteDialog, UseThemeDialog} from './theme-dialogs';
+import type {Problem} from './readability';
+import type {PasteDialog, UseThemeDialog} from './theme-dialogs';
+import {laterPart} from '../loading/later-part';
 import {useProblems} from './use-problems';
 import type {Change} from './value-controls';
 import styles from './editor.module.css';
+
+const useTakeDialog = laterPart<ComponentProps<typeof UseThemeDialog>>(() => import('./theme-dialogs').then(part => part.UseThemeDialog));
+const usePasteDialog = laterPart<ComponentProps<typeof PasteDialog>>(() => import('./theme-dialogs').then(part => part.PasteDialog));
 
 const KIT: Look = {};
 const MODES = [{id: 'light', label: 'Light', icon: Sun}, {id: 'dark', label: 'Dark', icon: Moon}, {id: 'both', label: 'Split', icon: Columns2}] as const;
@@ -37,6 +42,8 @@ export interface EditorProps {
   history: History;
   ignored: readonly string[];
   opened: boolean;
+  /** What is hard to read in the theme the page opens with. */
+  problemsAtStart: readonly Problem[];
   onPatch: (patch: Partial<Omit<PlaygroundState, 'look'>>) => void;
   onChange: Change;
   onUndo: () => void;
@@ -44,7 +51,7 @@ export interface EditorProps {
 }
 
 /** A theme on a real app: the stage, the controls for it, and the ways to take it along. */
-export function Editor({entries, state, history, ignored, opened, onPatch, onChange, onUndo, onRedo}: EditorProps) {
+export function Editor({entries, state, history, ignored, opened, problemsAtStart, onPatch, onChange, onUndo, onRedo}: EditorProps) {
   const {look, mode, compare, show, examples, name} = state;
   const [scope, setScope] = useState<Scope>('both');
   const [selected, setSelected] = useState<string | null>(null);
@@ -57,9 +64,11 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
   const [narrow, setNarrow] = useState(false);
   const [settled, setSettled] = useState<Readonly<Record<string, string | null>>>({});
   const [dialog, setDialog] = useState<'use' | 'paste' | null>(null);
+  const take = useTakeDialog();
+  const paste = usePasteDialog();
   const [sheet, setSheet] = useState<Sheet>('closed');
   const panel = useRef<HTMLElement>(null);
-  const problems = useProblems(look);
+  const problems = useProblems(look, problemsAtStart);
   const small = useSyncExternalStore(onSmall, () => window.matchMedia(SMALL).matches, () => false);
 
   const split = mode === 'both';
@@ -189,7 +198,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
             <MenuItem id="share">Copy link</MenuItem>
           </Menu>
         </MenuTrigger>
-        <Button onPress={() => setDialog('use')}>Use theme</Button>
+        <Button onPress={() => take.open(() => setDialog('use'))}>Use theme</Button>
       </div>
     </header>
 
@@ -199,7 +208,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
       <div data-panel-body className={styles.panelBody}>
         {part ? <PartPanel {...panelProps} part={part} onBack={back} onMark={setMarked} onPart={setSelected} />
           : all ? <AllSettings {...panelProps} onBack={() => setAll(false)} />
-            : <ThemePanel {...panelProps} onPaste={() => setDialog('paste')} onAll={() => setAll(true)} />}
+            : <ThemePanel {...panelProps} onPaste={() => paste.open(() => setDialog('paste'))} onAll={() => setAll(true)} />}
       </div>
       <div className={styles.foot} role="status">
         {problems === null ? <span className={styles.hint}>Checking contrast</span>
@@ -215,12 +224,12 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
       {ignored.length > 0 && <div className={styles.ignored}><Callout tone="warning" title="Some of this link was not used"><span data-ignored>{ignored.join(', ')}</span></Callout></div>}
       {opened && <StageFrames sides={sides} phone={phone} app={app} onMessage={onMessage} onNarrow={setNarrow} />}
     </main>
-    <UseThemeDialog isOpen={dialog === 'use'} onOpenChange={open => setDialog(open ? 'use' : null)} look={look} name={name} link={link} />
-    <PasteDialog isOpen={dialog === 'paste'} onOpenChange={open => setDialog(open ? 'paste' : null)} onTheme={({look: pasted, name: named, colorOnly}) => {
+    {take.render({isOpen: dialog === 'use', onOpenChange: open => setDialog(open ? 'use' : null), look, name, link})}
+    {paste.render({isOpen: dialog === 'paste', onOpenChange: open => setDialog(open ? 'paste' : null), onTheme: ({look: pasted, name: named, colorOnly}) => {
       onChange(colorOnly ? withColor(look, 'colors.brand', String(pasted['colors.brand'] ?? BRANDS[0]!.color)) : pasted, 'Pasted theme', `paste ${Date.now()}`);
       // Code only has the short form of a name; the one already here can be the long form of the same.
       if (named && themeId(named) !== themeId(name)) onPatch({name: cleanName(named)});
-    }} />
+    }})}
   </div>;
 }
 

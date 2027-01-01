@@ -1,4 +1,7 @@
 import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import type { NextConfig } from 'next';
 
 // Local development has no /api/* routes of its own, so `next dev` rewrites
@@ -16,7 +19,14 @@ const proof = process.env.KIT_SITE_PUBLIC === '1'
   }
   : undefined;
 
+// `motion/react` puts every animation feature (50 kB) in each page that imports anything from it, because it copies two
+// names out of `framer-motion`. That package is the same code without the copies, so the Kit's own lazy loading works.
+const fromKit = createRequire(new URL('../package.json', import.meta.url));
+const motionFile = createRequire(fromKit.resolve('motion/react')).resolve('framer-motion').replace(/dist[/\\].*$/, 'dist/es/index.mjs');
+const motion = `./${relative(fileURLToPath(new URL('.', import.meta.url)), motionFile)}`;
+
 const config: NextConfig = {
+  turbopack: { resolveAlias: { 'motion/react': motion } },
   env: {
     NEXT_PUBLIC_KIT_VERIFIED_VERSION: proof?.version ?? '',
     NEXT_PUBLIC_KIT_DOCS_HASH: proof?.docsHash ?? '',

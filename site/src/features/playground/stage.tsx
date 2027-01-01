@@ -7,6 +7,7 @@ import {createKitThemeSnapshot} from '@revido/kit/tokens';
 import {PreviewBoundary} from '../catalog/preview-boundary';
 import {PreviewStage} from '../catalog/preview-stage';
 import {themeFromLook} from './model';
+import {addParts} from './parts';
 import {loadPieces, screenOf, type Loaded} from './specimen';
 import {contentKey, type EditorMessage, type StageMessage, type StageView} from './stage-protocol';
 import {StageMarks} from './stage-marks';
@@ -16,7 +17,7 @@ const tell = (message: StageMessage) => window.parent.postMessage(message, windo
 
 const at = (element: Element) => `${Math.round(element.scrollLeft)} ${Math.round(element.scrollTop)}`;
 
-export interface StageEntry {slug: string; name: string; parent?: string}
+export interface StageEntry {slug: string; name: string; parent?: string; isScreen?: boolean}
 
 /** The page inside the editor's frame: a screen or some components in one theme, at the frame's own window size. */
 export function Stage({entries}: {entries: readonly StageEntry[]}) {
@@ -26,6 +27,8 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
   /** Where an element was put without a person scrolling it: its scroll event is no news. */
   const placed = useRef(new WeakMap<Element, string>());
   const names = useMemo(() => new Map(entries.map(entry => [entry.slug, entry])), [entries]);
+
+  useEffect(() => addParts(entries.filter(entry => !entry.isScreen).map(entry => entry.slug)), [entries]);
 
   useEffect(() => {
     const receive = ({data, origin, source}: MessageEvent<EditorMessage>) => {

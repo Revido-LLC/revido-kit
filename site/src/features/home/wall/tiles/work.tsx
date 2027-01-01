@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {
   Avatar, Badge, Button, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, Card, KanbanCardMenuButton, KanbanColumn, Menu, MenuItem, MenuTrigger,
   WorkItemKanbanCard,
@@ -37,12 +37,15 @@ const GROUPS = [
 
 export function Commands() {
   const [last, setLast] = useState<string | null>(null);
+  // Before it runs, the list cannot tell that it has results, and would say that it has none.
+  const [isLive, setLive] = useState(false);
+  useEffect(() => setLive(true), []);
   return <Card className="overflow-hidden">
     <h3 className="sr-only">Find anything in Trailhead</h3>
     <Command label="Commands" className="flex-1">
       <CommandInput placeholder="Type a command or search…" />
       <CommandList>
-        <CommandEmpty>Nothing found.</CommandEmpty>
+        {isLive && <CommandEmpty>Nothing found.</CommandEmpty>}
         {GROUPS.map(({heading, items}) => <CommandGroup key={heading} heading={heading}>
           {items.map(({label, icon: Glyph, keys}) => <CommandItem key={label} leading={{kind: 'icon', icon: <Glyph />}} shortcut={keys} onSelect={() => setLast(label)}>{label}</CommandItem>)}
         </CommandGroup>)}

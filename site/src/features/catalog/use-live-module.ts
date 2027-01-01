@@ -1,5 +1,5 @@
 'use client';
-import {useEffect, useState, type ReactNode} from 'react';
+import {startTransition, useEffect, useState, type ReactNode} from 'react';
 import {loadPreview} from '../examples/load-preview';
 import type {LiveExample} from './pair-examples';
 
@@ -25,7 +25,8 @@ export function useLiveModule(slug: string, parentSlug?: string): LiveModule | n
       .then(module => {
         if (!active) return;
         const meta = module?.meta as unknown as Omit<LiveModule, 'examples'> | undefined;
-        setLive({examples: [...(module?.examples ?? [])], preview: meta?.preview, playground: meta?.playground, playgroundCode: meta?.playgroundCode});
+        // In steps, so the page answers while it draws a stage and every example.
+        startTransition(() => setLive({examples: [...(module?.examples ?? [])], preview: meta?.preview, playground: meta?.playground, playgroundCode: meta?.playgroundCode}));
       })
       .catch(() => { if (active) setLive({examples: []}); });
     return () => { active = false; };

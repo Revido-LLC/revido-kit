@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@revido/kit/css";
+@import "../styles/fonts.css";
 @import "../styles/navigation.css";
 @import "../styles/document.css";
 @import "../styles/preview.css";

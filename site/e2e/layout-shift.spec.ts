@@ -52,7 +52,7 @@ for(const width of [1440,390])test(`descriptions keep their lines when the web f
  },registry.components.map(item=>plainLine({slug:item.slug,description:item.description,isPart:'composedWith' in item})));
  const before=await heights();
  release();
- await page.waitForFunction(()=>[...document.fonts].some(font=>font.family.includes('revidoFont')&&font.status==='loaded'));
+ await page.waitForFunction(()=>[...document.fonts].some(font=>font.family.includes('Inter Variable')&&font.status==='loaded'));
  await page.evaluate(()=>document.fonts.ready);
  const after=await heights();
  const moved=registry.components.filter((_,index)=>before[index]!==after[index]).map(item=>item.slug);

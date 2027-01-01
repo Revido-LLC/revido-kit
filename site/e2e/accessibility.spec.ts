@@ -1,5 +1,5 @@
 import {createRequire} from 'node:module';
-import {expect, test, type Page} from '@playwright/test';
+import {expect, test, type Page, type Request} from '@playwright/test';
 
 // The production export: many pages, and the styles people really get.
 test.use({baseURL: 'http://localhost:3188', contextOptions: {reducedMotion: 'reduce'}});
@@ -8,6 +8,22 @@ const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const PAGES = ['/', '/components', '/components/button', '/examples', '/examples/projects', '/examples/projects/app', '/colors', '/playground', '/docs', '/build', '/share', '/404'];
 
 interface Violation {id: string; nodes: {target: unknown; html: string}[]}
+
+// Playwright's own `networkidle` is lost for good when a page with a frame loads something after it was idle once.
+const traffic = new WeakMap<Page, {open: Set<Request>; last: number}>();
+test.beforeEach(({page}) => {
+  const state = {open: new Set<Request>(), last: Date.now()};
+  traffic.set(page, state);
+  const end = (request: Request) => {state.open.delete(request); state.last = Date.now();};
+  page.on('request', request => {state.open.add(request); state.last = Date.now();});
+  page.on('requestfinished', end);
+  page.on('requestfailed', end);
+});
+/** No request in any frame for half a second. */
+const quiet = (page: Page) => expect.poll(() => {
+  const {open, last} = traffic.get(page)!;
+  return open.size === 0 && Date.now() - last > 500;
+}, {timeout: 20_000}).toBe(true);
 
 /** Everything that loads when it comes near is there, and the page is back at its top. */
 async function readAll(page: Page) {
@@ -18,7 +34,7 @@ async function readAll(page: Page) {
     }
     scrollTo(0, 0);
   });
-  await page.waitForLoadState('networkidle');
+  await quiet(page);
 }
 
 async function axe(page: Page) {

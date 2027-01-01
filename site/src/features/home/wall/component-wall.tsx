@@ -1,6 +1,6 @@
 'use client';
 
-import {lazy, memo, useDeferredValue, useMemo, useState} from 'react';
+import {memo, useDeferredValue, useMemo, useState} from 'react';
 import {KitThemeScope} from '@revido/kit';
 import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
 import '../../playground/font-files';
@@ -9,28 +9,25 @@ import {UseThemeDialog} from '../../playground/theme-dialogs';
 import {useStudio} from '../../studio/provider';
 import {SAMPLES, themeValuesOf} from './looks';
 import {ThemeBar} from './theme-bar';
-import {Later, Tile} from './tile';
+import {Tile} from './tile';
+import Booking from './tiles/booking';
+import Chat from './tiles/chat';
+import Hours from './tiles/hours';
+import {MoneyChart, Payments} from './tiles/money';
 import {Code, Delivery, DeliveryTime, GiftCard, Invoice, Money, NextVisit, Notices, Settings, Setup, Team} from './tiles/small';
 import {Files} from './tiles/files';
 import {Sound} from './tiles/sound';
+import {Commands, Tasks} from './tiles/work';
 import styles from './wall.module.css';
-
-const Booking = lazy(() => import('./tiles/booking'));
-const Chat = lazy(() => import('./tiles/chat'));
-const Hours = lazy(() => import('./tiles/hours'));
-const MoneyChart = lazy(() => import('./tiles/money').then(({MoneyChart: tile}) => ({default: tile})));
-const Payments = lazy(() => import('./tiles/money').then(({Payments: tile}) => ({default: tile})));
-const Tasks = lazy(() => import('./tiles/work').then(({Tasks: tile}) => ({default: tile})));
-const Commands = lazy(() => import('./tiles/work').then(({Commands: tile}) => ({default: tile})));
 
 /** The tiles never depend on the theme, so a new one only changes the variables around them. */
 const Tiles = memo(function Tiles() {
   return <div className={styles.ground}><div className={styles.wall}>
     <div className={styles.block}>
-      <Tile label="Booking a visit" parts={[['Calendar', 'calendar'], ['TimeSlotPicker', 'time-slot-picker']]}><Later tile={Booking} room={[732, 454, 454, 454]} /></Tile>
+      <Tile label="Booking a visit" parts={[['Calendar', 'calendar'], ['TimeSlotPicker', 'time-slot-picker']]}><Booking /></Tile>
       <div className={styles.pair}>
         <div className={styles.column}>
-          <Tile label="Conversation with a customer" parts={[['ChatThread', 'chat-thread'], ['ChatBubble', 'chat-bubble']]} grows><Later tile={Chat} room={[614, 592, 614, 614]} /></Tile>
+          <Tile label="Conversation with a customer" parts={[['ChatThread', 'chat-thread'], ['ChatBubble', 'chat-bubble']]} grows><Chat /></Tile>
         </div>
         <div className={styles.column}>
           <Tile label="Next visit" parts={[['Card', 'card'], ['Button', 'button']]} grows><NextVisit /></Tile>
@@ -38,24 +35,24 @@ const Tiles = memo(function Tiles() {
           <Tile label="Sign-in code" parts={[['OneTimeCodeField', 'one-time-code-field']]}><Code /></Tile>
         </div>
       </div>
-      <Tile label="Opening hours" parts={[['WeeklyHoursEditor', 'weekly-hours-editor']]} grows desktop><Later tile={Hours} room={[500, 500, 500, 500]} /></Tile>
+      <Tile label="Opening hours" parts={[['WeeklyHoursEditor', 'weekly-hours-editor']]} grows desktop><Hours /></Tile>
     </div>
     <div className={styles.block}>
       <div className={styles.pair}>
         <Tile label="Money in" parts={[['StatCard', 'stat-card']]}><Money of="in" /></Tile>
         <Tile label="Money out" parts={[['StatCard', 'stat-card']]} desktop><Money of="out" /></Tile>
       </div>
-      <Tile label="Money by month" parts={[['ComboChart', 'combo-chart'], ['SegmentedControl', 'segmented-control']]}><Later tile={MoneyChart} room={[346, 362, 362, 362]} /></Tile>
+      <Tile label="Money by month" parts={[['ComboChart', 'combo-chart'], ['SegmentedControl', 'segmented-control']]}><MoneyChart /></Tile>
       <div className={styles.pair}>
         <div className={styles.column}>
-          <Tile label="Commands" parts={[['Command', 'command']]} grows desktop><Later tile={Commands} room={[359, 359, 359, 359]} /></Tile>
+          <Tile label="Commands" parts={[['Command', 'command']]} grows desktop><Commands /></Tile>
           <Tile label="People" parts={[['AvatarGroup', 'avatar-group']]}><Team /></Tile>
         </div>
         <div className={styles.column}>
-          <Tile label="Tasks" parts={[['KanbanColumn', 'kanban-column'], ['Menu', 'menu']]} grows desktop><Later tile={Tasks} room={[537, 537, 537, 537]} /></Tile>
+          <Tile label="Tasks" parts={[['KanbanColumn', 'kanban-column'], ['Menu', 'menu']]} grows desktop><Tasks /></Tile>
         </div>
       </div>
-      <Tile label="Payments" parts={[['DataTable', 'data-table'], ['Status', 'status']]} grows desktop><Later tile={Payments} room={[503, 503, 503, 503]} /></Tile>
+      <Tile label="Payments" parts={[['DataTable', 'data-table'], ['Status', 'status']]} grows desktop><Payments /></Tile>
     </div>
     <div className={styles.rail}>
       <Tile label="Setup" parts={[['SetupChecklist', 'setup-checklist']]}><Setup /></Tile>

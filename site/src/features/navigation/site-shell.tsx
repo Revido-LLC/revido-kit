@@ -5,7 +5,6 @@ import {Button, Icon, Link, PageInset} from '@revido/kit';
 import {Moon, Sun} from 'lucide-react';
 import {usePathname, useRouter} from 'next/navigation';
 import {useStudio} from '../studio/provider';
-import type {SearchComponent} from '../catalog/search';
 import {SpotlightSearch} from './spotlight-search';
 import {SiteAppearance} from './site-appearance';
 import {MobileMenu} from './mobile-menu';
@@ -14,16 +13,29 @@ import {GitHubMark} from '../brand/github-mark';
 import {SiteFooter} from './site-footer';
 import {GITHUB_URL, isCurrent, movedSection, SITE_LINKS} from './site-links';
 
+// Noted after a frame and on scroll. Reading scrollY while React takes over the page makes the browser lay it all out first.
+let isScrolled = false;
 const subscribeScroll = (onChange: () => void) => {
-  addEventListener('scroll', onChange, {passive: true});
-  return () => removeEventListener('scroll', onChange);
+  const note = () => {
+    if (isScrolled === scrollY > 4) return;
+    isScrolled = !isScrolled;
+    onChange();
+  };
+  let second = 0;
+  const first = requestAnimationFrame(() => {second = requestAnimationFrame(note);});
+  addEventListener('scroll', note, {passive: true});
+  return () => {
+    cancelAnimationFrame(first);
+    cancelAnimationFrame(second);
+    removeEventListener('scroll', note);
+  };
 };
 
-export function SiteShell({children,searchIndex}:{children:React.ReactNode;searchIndex:readonly SearchComponent[]}) {
+export function SiteShell({children}:{children:React.ReactNode}) {
   const {theme,toggleTheme}=useStudio();
   const pathname=usePathname();
   const router=useRouter();
-  const scrolled=useSyncExternalStore(subscribeScroll,()=>scrollY>4,()=>false);
+  const scrolled=useSyncExternalStore(subscribeScroll,()=>isScrolled,()=>false);
   const catalog=pathname==='/components'||pathname.startsWith('/components/');
   useEffect(()=>{
     const target=movedSection(pathname,location.hash);
@@ -37,7 +49,7 @@ export function SiteShell({children,searchIndex}:{children:React.ReactNode;searc
         <div className="nav-content">
           <nav aria-label="Main navigation">{SITE_LINKS.map(({href,label})=><Link variant="subtle" underline={false} key={href} href={href} aria-current={isCurrent(pathname,href)?'page':undefined}>{label}</Link>)}</nav>
           <div className="nav-end">
-            <SpotlightSearch components={searchIndex} theme={theme} toggleTheme={toggleTheme} />
+            <SpotlightSearch theme={theme} toggleTheme={toggleTheme} />
             <SiteAppearance />
             {/* Both icons are in the page and the stylesheet shows one, so a saved dark theme never swaps them while loading. */}
             <Button variant="ghost" size="icon" className="theme-toggle" onPress={toggleTheme} aria-label="Toggle theme"><span className="theme-toggle-light"><Icon as={Moon} /></span><span className="theme-toggle-dark"><Icon as={Sun} /></span></Button>

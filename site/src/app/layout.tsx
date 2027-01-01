@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import {NextKitProvider} from '@revido/kit/next';
-import {revidoFont} from '@revido/kit/next/font';
+import {preload} from 'react-dom';
 import localFont from 'next/font/local';
 import {StudioProvider} from '../features/studio/provider';
 import {SiteShell} from '../features/navigation/site-shell';
-import registry from '@revido/kit/registry.json';
 
-const searchIndex = registry.components.map(({slug, component, category, description}) => ({slug, component, category, description}));
 const title='Revido Kit: one kit for any kind of app';
 const description='React components that fit together. Choose your colors, corners and font once, and every screen follows.';
 const displayFont = localFont({src:'../features/home/fonts/bricolage-grotesque-latin.woff2',weight:'400 800',variable:'--font-landing-display',display:'swap',fallback:['Display Fallback','Display Fallback Roboto']});
@@ -21,4 +19,7 @@ export const viewport: Viewport = {interactiveWidget:'resizes-content',themeColo
 // The inline theme script runs before first paint so a saved dark theme
 // never flashes light while React hydrates (mirrors StudioProvider's effect).
 const themeInit = `try{var t=localStorage.getItem('revido-kit-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var e=document.documentElement;e.dataset.theme=t;e.classList.toggle('dark',t==='dark')}catch(x){}`;
-export default function RootLayout({children}:{children: React.ReactNode}) {return <html lang="en" className={`${revidoFont.variable} ${displayFont.variable} ${dmSans.variable} ${instrumentSerif.variable}`} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{__html:themeInit}} /><NextKitProvider><StudioProvider><SiteShell searchIndex={searchIndex}>{children}</SiteShell></StudioProvider></NextKitProvider></body></html>}
+// React Aria adds this rule when the first button goes live, and a new layer makes the browser restyle the whole page.
+// It skips that when an element with this id is there, so the rule comes before the first paint instead.
+const pressableStyle = `try{var s=document.createElement('style');s.id='react-aria-pressable-style';s.textContent='@layer{[data-react-aria-pressable]{touch-action:pan-x pan-y pinch-zoom}}';document.head.prepend(s)}catch(x){}`;
+export default function RootLayout({children}:{children: React.ReactNode}) {preload('/fonts/inter-latin-4.1.woff2',{as:'font',type:'font/woff2',crossOrigin:'anonymous'});return <html lang="en" className={`${displayFont.variable} ${dmSans.variable} ${instrumentSerif.variable}`} suppressHydrationWarning><body><script dangerouslySetInnerHTML={{__html:themeInit+';'+pressableStyle}} /><NextKitProvider><StudioProvider><SiteShell>{children}</SiteShell></StudioProvider></NextKitProvider></body></html>}

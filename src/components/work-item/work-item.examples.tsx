@@ -35,9 +35,18 @@ function TasksDemo({ compact = true, actionsAlwaysVisible = true }: { compact?: 
   </div>;
 }
 
+/** One tree that shows all of them. */
+const WORK_ITEM_ROW_SAMPLE = `<WorkItemList aria-label="Tasks">
+  <WorkItemRow item={{ id: "1", name: "Write the release notes" }} identifier="WEB-1" leading={{ kind: "status", category: "in-progress" }} />
+</WorkItemList>`;
+
 export const { meta, examples } = defineExamples(
   {
     component: "WorkItemRow",
+    samples: {
+      WorkItemRow: WORK_ITEM_ROW_SAMPLE,
+      WorkItemList: WORK_ITEM_ROW_SAMPLE,
+    },
     subcomponents: ["WorkItemList"],
     category: "data-display",
     status: "stable",

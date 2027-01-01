@@ -179,6 +179,20 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <SidebarPreview />,
     component: "Sidebar",
+    samples: {
+      SidebarAccount: `<SidebarProvider>
+  <Sidebar aria-label="Main">
+    <SidebarFooter>
+      <SidebarAccount name="Alex" description="alex@example.com" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
+    </SidebarFooter>
+  </Sidebar>
+</SidebarProvider>`,
+      SidebarAction: `<SidebarProvider>
+  <Sidebar aria-label="Main">
+    <SidebarContent><SidebarAction href="/invoices/new" icon={<Icon name="plus" />}>New invoice</SidebarAction></SidebarContent>
+  </Sidebar>
+</SidebarProvider>`,
+    },
     category: "navigation",
     status: "stable",
     description: "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",

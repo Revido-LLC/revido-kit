@@ -40,7 +40,21 @@ function Records({ loading = false, readonly = false, large = false, failure = f
 }
 
 export const { meta, examples } = defineExamples({
-  component: "DataGrid", category: "data-display", status: "beta",
+  component: "DataGrid",
+  samples: {
+    DataGrid: `const [rows, setRows] = useState([{ id: "1", name: "Design", hours: 12 }, { id: "2", name: "Build", hours: 30 }]);
+
+<DataGrid
+  aria-label="Hours"
+  data={rows}
+  columns={[
+    { id: "name", header: "Task", kind: "text", getValue: (row) => row.name },
+    { id: "hours", header: "Hours", kind: "number", getValue: (row) => row.hours },
+  ]}
+  emptyState={<EmptyState density="compact" icon="inbox" title="No tasks yet" description="Add a task to plan hours." />}
+  onCellCommit={async ({ rowId, columnId, value }) => setRows(rows.map((row) => (row.id === rowId ? { ...row, [columnId]: value } : row)))}
+/>`,
+  }, category: "data-display", status: "beta",
   description: "Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.",
   whenToUse: ["Spreadsheet-style bulk editing of records with application-owned persistence."],
   whenNotToUse: ["Read-only reports or sortable lists — use DataTable.", "A single record with complex validation — use a form."],

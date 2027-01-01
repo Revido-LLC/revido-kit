@@ -33,6 +33,10 @@ function Reviewers() {
 export const { meta, examples } = defineExamples(
   {
     component: "RecipientFields",
+    samples: {
+      RecipientField: `<RecipientField label="To" defaultValue={[{ email: "alex@example.com", name: "Alex" }]} suggestions={[{ email: "sam@example.com", name: "Sam" }]} />`,
+      RecipientFields: `<RecipientFields defaultValue={{ to: [{ email: "alex@example.com", name: "Alex" }] }} suggestions={[{ email: "sam@example.com", name: "Sam" }]} />`,
+    },
     subcomponents: ["RecipientField"],
     category: "forms",
     status: "beta",

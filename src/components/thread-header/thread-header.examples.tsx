@@ -34,6 +34,9 @@ function OwnerAndMenu() {
 export const { meta, examples } = defineExamples(
   {
     component: "ThreadHeader",
+    samples: {
+      ThreadHeader: `<ThreadHeader title="Alex" description="Last seen today" leading={<Avatar name="Alex" />} actions={<Button size="sm">Assign</Button>} />`,
+    },
     category: "layout",
     status: "beta",
     description: "The top of a conversation or record pane: who it is, one quiet line, and its actions.",

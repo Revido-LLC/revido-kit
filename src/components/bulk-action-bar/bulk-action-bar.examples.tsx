@@ -41,6 +41,11 @@ function Selection() {
 export const { meta, examples } = defineExamples(
   {
     component: "BulkActionBar",
+    samples: {
+      BulkActionBar: `const [count, setCount] = useState(3);
+
+<BulkActionBar count={count} onClear={() => setCount(0)} actions={<Button size="sm">Archive</Button>} />`,
+    },
     category: "actions",
     status: "beta",
     description: "Floating bar for acting on selected rows: count, Clear, visible actions and a ⋯ overflow menu.",

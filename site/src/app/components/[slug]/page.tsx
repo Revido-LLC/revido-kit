@@ -89,6 +89,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <ul>{usedIn.map(example => <li key={example.slug}><Link href={`/examples/${example.slug}`}>{example.title}</Link>: {example.description}</li>)}</ul>
         </section>}
         <h2>Import</h2><CodeBlock label="Import code">{componentImport(component)}</CodeBlock>
+        {'sample' in component && typeof component.sample === 'string' && <><h2>Sample</h2><CodeBlock label="Sample code">{component.sample.trim()}</CodeBlock></>}
         {component.keyboard.length > 0 && <><h2>Keyboard interaction</h2><ul>{component.keyboard.map(item => <li key={item}><RegistryText>{item}</RegistryText></li>)}</ul></>}
         {anatomy.includes('\n') && <>
           <h2>Anatomy</h2>

@@ -78,10 +78,27 @@ function WithoutKey() {
   );
 }
 
+/** One tree that shows all of them. */
+const MAP_VIEW_SAMPLE = `<MapProvider apiKey="your-maps-key" mapId="your-map-id">
+  <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+    <MapMarker position={{ lat: 52.37, lng: 4.9 }} label="Warehouse" number={1} />
+  </MapView>
+</MapProvider>`;
+
 export const { meta, examples } = defineExamples(
   {
     preview: () => <WithoutKey />,
     component: "MapView",
+    samples: {
+      MapView: MAP_VIEW_SAMPLE,
+      MapProvider: MAP_VIEW_SAMPLE,
+      MapMarker: MAP_VIEW_SAMPLE,
+      MapRoute: `<MapProvider apiKey="your-maps-key" mapId="your-map-id">
+  <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+    <MapRoute path={[{ lat: 52.37, lng: 4.9 }, { lat: 52.38, lng: 4.92 }]} />
+  </MapView>
+</MapProvider>`,
+    },
     category: "data-display",
     status: "beta",
     description: "A Google map with numbered markers, a route line and live traffic. It needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",

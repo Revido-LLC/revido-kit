@@ -40,9 +40,27 @@ function SettingsAccordion({
   );
 }
 
+/** One tree that shows all of them. */
+const ACCORDION_SAMPLE = `<Accordion variant="bordered">
+  <AccordionItem id="delivery">
+    <AccordionTrigger>Delivery</AccordionTrigger>
+    <AccordionContent>Orders leave the same day.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem id="returns">
+    <AccordionTrigger>Returns</AccordionTrigger>
+    <AccordionContent>Send items back within 30 days.</AccordionContent>
+  </AccordionItem>
+</Accordion>`;
+
 export const { meta, examples } = defineExamples(
   {
     component: "Accordion",
+    samples: {
+      Accordion: ACCORDION_SAMPLE,
+      AccordionItem: ACCORDION_SAMPLE,
+      AccordionTrigger: ACCORDION_SAMPLE,
+      AccordionContent: ACCORDION_SAMPLE,
+    },
     category: "layout",
     status: "beta",
     description: "A stack of collapsible sections: one open at a time by default, or several with type=\"multiple\".",

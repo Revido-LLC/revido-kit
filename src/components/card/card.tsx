@@ -82,6 +82,8 @@ export function CardHeader({ className, colors, style, ...props }: CardHeaderPro
       data-slot="card-header"
       className={cn(
         "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-(--card-inset,var(--size-step-6)) pt-(--card-inset,var(--size-step-6)) pb-4 has-data-[slot=card-action]:grid-cols-[1fr_auto] *:data-[slot=card-description]:col-start-1 *:data-[slot=card-title]:col-start-1 [.border-b]:pb-(--card-inset,var(--size-step-6))",
+        // The height of the title's first line: its text without leading, or 24px for a large title or one with a Badge.
+        "[--card-title-line:1em] has-[>[data-slot=card-title][data-size=large],>[data-slot=card-title]>[data-slot=badge]]:[--card-title-line:var(--size-step-6)]",
         // Inset rows bring their own space above the first one. React Aria puts a <template> and a <span> before a list.
         "has-[+[data-inset=inside],+template+span+[data-inset=inside]]:pb-0",
         // A table starts with its own band: the header above it is a full bar with a line under it. In a CardContent or
@@ -114,7 +116,11 @@ export function CardDescription({ className, ...props }: ComponentProps<"div">) 
   return <div data-slot="card-description" className={cn("text-body wrap-anywhere text-foreground-tertiary", className)} {...props} />;
 }
 
-/** Top-right slot in a CardHeader for a button or menu. Two or more buttons move below the text in a narrow card and share its width. */
+/** A status is as high as the title's line here and centered on it, so it reads as one row with the title and moves nothing. */
+const ON_TITLE_LINE = "has-[>:is([data-slot=badge],[data-slot=status-label])]:not-has-[button,a]:h-(--card-title-line)";
+const ON_TITLE_LINE_WIDE = "@md/card-header:has-[>:is([data-slot=badge],[data-slot=status-label])]:not-has-[button,a]:h-(--card-title-line)";
+
+/** Top-right slot in a CardHeader for a button, menu or status. A Badge or Status is centered on the title. Two or more buttons move below the text in a narrow card and share its width. */
 export function CardAction({ className, children, ...props }: ComponentProps<"div">) {
   const several = flattenChildren(children).length > 1;
   return (
@@ -122,6 +128,7 @@ export function CardAction({ className, children, ...props }: ComponentProps<"di
       data-slot="card-action"
       className={cn(
         "col-start-2 row-span-2 row-start-1 flex items-center gap-2 self-start justify-self-end",
+        several ? ON_TITLE_LINE_WIDE : ON_TITLE_LINE,
         several && "@max-md/card-header:col-span-full @max-md/card-header:col-start-1 @max-md/card-header:row-span-1 @max-md/card-header:row-start-3 @max-md/card-header:justify-self-stretch @max-md/card-header:pt-2 @max-md/card-header:*:grow",
         className,
       )}

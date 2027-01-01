@@ -2082,6 +2082,8 @@ export const runtimeManifest: RuntimeManifest = {
           "defaultOpen": {"type":"boolean"},
           "label": {"type":"string"},
           "size": {"type":"string","enum":["md","lg"]},
+          "width": {"type":"string","enum":["md","lg","xl"]},
+          "preview": {"x-kit":"node"},
           "className": {"type":"string"},
           "id": {"type":"string"},
           "value": {"type":"string"}
@@ -2091,7 +2093,7 @@ export const runtimeManifest: RuntimeManifest = {
       },
       "aria": true,
       "inherits": {"from":"Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes"},
-      "slots": ["children"],
+      "slots": ["children","preview"],
       "events": [{"name":"onOpenChange"},{"name":"onValueChange"}],
       "actions": []
     },
@@ -10906,7 +10908,13 @@ export const runtimeManifest: RuntimeManifest = {
       "import": "@revido/kit",
       "props": {
         "type": "object",
-        "properties": {"children":{"x-kit":"node"},"className":{"type":"string"},"id":{"type":"string"},"disabled":{"type":"boolean"}},
+        "properties": {
+          "variant": {"type":"string","enum":["line","grip"]},
+          "children": {"x-kit":"node"},
+          "className": {"type":"string"},
+          "id": {"type":"string"},
+          "disabled": {"type":"boolean"}
+        },
         "additionalProperties": false,
         "x-kit-aria": true
       },
@@ -13450,6 +13458,7 @@ export const runtimeManifest: RuntimeManifest = {
           "density": {"type":"string","enum":["default","compact"]},
           "timeZone": {"type":"string"},
           "timeFormat": {"type":"string","enum":["relative","time","dateTime"]},
+          "hourCycle": {"type":"number","enum":[12,24]},
           "earlierLabel": {"type":"string"},
           "showMoreLabel": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "showLessLabel": {"type":"string"},
@@ -13552,6 +13561,7 @@ export const runtimeManifest: RuntimeManifest = {
           "density": {"type":"string","enum":["default","compact"]},
           "timeZone": {"type":"string"},
           "timeFormat": {"type":"string","enum":["relative","time","dateTime"]},
+          "hourCycle": {"type":"number","enum":[12,24]},
           "timeUnavailableLabel": {"type":"string"}
         },
         "additionalProperties": false,

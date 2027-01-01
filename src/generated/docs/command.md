@@ -70,7 +70,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Palette dialog
 
-Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.
+Medium dialog (`width` makes it wider), top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.
 
 Usage fragment · Supply the application values shown below.
 
@@ -149,6 +149,32 @@ Usage fragment · Supply the application values shown below.
     </CommandList>
   </CommandDialog>
 </DialogTrigger>
+```
+
+### Palette with a preview
+
+`preview` stands beside the list on wide screens and shows more about the marked item, which `value` and `onValueChange` follow. Smaller screens show only the list.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const [marked, setMarked] = useState("");
+const project = projects.find(({ name }) => name === marked);
+
+<CommandDialog
+  isOpen={open}
+  onOpenChange={setOpen}
+  label="Find a project"
+  value={marked}
+  onValueChange={setMarked}
+  preview={project ? <p>{project.about}</p> : null}
+>
+  <CommandInput placeholder="Search projects…" />
+  <CommandList>
+    <CommandEmpty>No projects match.</CommandEmpty>
+    {projects.map(({ name }) => <CommandItem key={name} value={name}>{name}</CommandItem>)}
+  </CommandList>
+</CommandDialog>
 ```
 
 ## Tokens

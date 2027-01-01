@@ -130,7 +130,7 @@ export interface KanbanColumnProps extends Omit<ComponentProps<"section">, "chil
   isOver?: boolean;
   /** Placement classes for the column's body. */
   bodyClassName?: string;
-  /** The cards, or a `KanbanEmptyState`. */
+  /** The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper. */
   children?: ReactNode;
 }
 
@@ -168,29 +168,33 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
       </div>
       <div ref={setNodeRef} data-slot="kanban-column-body" data-over={isOver || undefined}
         className={cn("flex min-h-0 flex-1 flex-col overflow-hidden rounded-card transition-colors duration-(--duration-fast)", isOver && "bg-background-hover ring-2 ring-primary/20", bodyClassName)}>
-        <div data-slot="kanban-column-scroll" className="relative min-h-0 flex-1 overflow-y-auto p-1 scrollbar-subtle">{children}</div>
+        <div data-slot="kanban-column-scroll" className={cn("relative min-h-0 flex-1 overflow-y-auto p-1 scrollbar-subtle",
+          // Cards placed straight in the lane are spaced by it. A wrapper of the app keeps its own layout.
+          "has-[>[data-slot=kanban-card]]:grid has-[>[data-slot=kanban-card]]:grid-cols-1 has-[>[data-slot=kanban-card]]:content-start has-[>[data-slot=kanban-card]]:gap-2")}>{children}</div>
       </div>
     </section>
   );
 }
 
-/** Empty lane hint or creation action; drop feedback takes precedence over the action. */
+/** Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane. */
 export function KanbanEmptyState({ isOver = false, message, onAction, actionLabel: actionLabelMessageOverride }: {
-  /** A card is dragged over the column: shows "Drop here" instead of the message. */
+  /** A card is dragged over the column: shows "Drop here" instead of the message and the button. */
   isOver?: boolean;
-  /** Text for a column without cards. */
+  /** Text for a column without cards. With `onAction`, an empty text leaves only the button. */
   message: string;
-  /** Shows an add button instead of the message. */
+  /** Shows an add button under the message. */
   onAction?: () => void;
   /** Text of the add button. @default "Add item" */
   actionLabel?: string;
 }) {
   const t = useKitMessages();
   const actionLabel = actionLabelMessageOverride === undefined ? t("Add item") : actionLabelMessageOverride;
-  if (!isOver && onAction) return <Button variant="ghost" size="sm" className="w-full justify-start text-foreground-tertiary" onPress={onAction}><Icon as={Plus} size="sm" />{actionLabel}</Button>;
+  const action = !isOver && onAction ? { onPress: onAction, children: <><Icon as={Plus} size="sm" />{actionLabel}</> } : undefined;
+  if (action && !message) return <Button variant="ghost" size="sm" className="w-full justify-start text-foreground-tertiary" {...action} />;
   return <div data-slot="kanban-empty-state" role={isOver ? "status" : undefined}
-    className={cn("flex min-h-(--size-step-24) items-center justify-center rounded-card border border-dashed text-body", isOver ? "border-primary/40 text-primary-text" : "border-border-strong text-foreground-tertiary")}>
+    className={cn("flex min-h-(--size-step-24) flex-col items-center justify-center gap-1 rounded-card border border-dashed text-body", isOver ? "border-primary/40 text-primary-text" : "border-border-strong text-foreground-tertiary")}>
     {isOver ? t("Drop here") : message}
+    {action ? <Button variant="ghost" size="sm" {...action} /> : null}
   </div>;
 }
 

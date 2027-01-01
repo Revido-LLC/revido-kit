@@ -4,9 +4,11 @@ import { useMemo, type ReactNode } from "react";
 import {
   Dialog as AriaDialog,
   Popover as AriaPopover,
+  PopoverContext,
   type DialogProps,
   type DialogRenderProps,
   type PopoverProps as AriaPopoverProps,
+  useSlottedContext,
 } from "react-aria-components";
 import { mergeRefs } from "react-aria/mergeRefs";
 import { cn } from "../../lib/cn";
@@ -18,6 +20,9 @@ import { DialogTrigger, type DialogTriggerProps } from "../dialog/dialog";
 // Shared overlay styling lives in lib/overlay (Menu, Select, Tooltip… use it
 // without depending on Popover); re-exported here for existing imports.
 export { kitLayerStyle, popoverSurface } from "../../lib/overlay";
+
+/** With nothing but a Menu inside, the items reach the edges as in a Menu's own popover. React Aria puts a <template> and a hidden <span> beside the menu. */
+const MENU_ONLY = "has-[>section>[data-slot=menu]]:not-has-[>section>:not(template,[hidden],[data-slot=menu])]:p-0";
 
 export type PopoverSize = keyof typeof popoverWidths;
 
@@ -40,7 +45,7 @@ export interface PopoverProps extends Omit<AriaPopoverProps, "children" | "class
  * moves in. `preview` uses React Aria's preview mode and keeps trigger focus.
  *
  * Put it inside a `DialogTrigger` after the trigger button (or pass
- * `triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use
+ * `triggerRef` + `isOpen`). Not for lists of actions (use `Menu`, which brings its own popover), hints (use
  * `Tooltip`) or blocking tasks (use `Dialog`).
  */
 export function Popover({
@@ -56,6 +61,9 @@ export function Popover({
   ...props
 }: PopoverProps) {
   const placementProps = useOverlayPlacement();
+  const context = useSlottedContext(PopoverContext);
+  // A MenuTrigger names the menu and not the dialog around it.
+  const labelledBy = !ariaLabel && context?.trigger === "MenuTrigger" ? context["aria-labelledby"] : undefined;
   return (
     <AriaPopover
       {...placementProps}
@@ -63,12 +71,12 @@ export function Popover({
       placement={placement}
       data-slot="popover"
       aria-label={preview ? ariaLabel : undefined}
-      className={cn(popoverSurface, popoverWidths[size], "p-3", className)}
+      className={cn(popoverSurface, popoverWidths[size], "p-3", MENU_ONLY, className)}
       style={(values) => ({ ...kitLayerStyle, ...(typeof style === "function" ? style(values) : style) })}
       {...props}
       trigger={preview ? "PreviewTrigger" : trigger}
     >
-      {preview ? <div className="outline-none">{typeof children === "function" ? children({ close: () => props.onOpenChange?.(false) }) : children}</div> : <PopoverDialog aria-label={ariaLabel}>{children}</PopoverDialog>}
+      {preview ? <div className="outline-none">{typeof children === "function" ? children({ close: () => props.onOpenChange?.(false) }) : children}</div> : <PopoverDialog aria-label={ariaLabel} aria-labelledby={labelledBy}>{children}</PopoverDialog>}
     </AriaPopover>
   );
 }
@@ -78,7 +86,8 @@ function PopoverDialog(props: DialogProps) {
   const remember = useRememberOpeners();
   const reopened = useReopenFocus<HTMLElement>();
   const refs = useMemo(() => mergeRefs<HTMLElement>(remember, reopened), [remember, reopened]);
-  return <AriaDialog ref={refs} className="outline-none" {...props} />;
+  // A menu scrolls within the height the popover has.
+  return <AriaDialog ref={refs} className="outline-none has-[>[data-slot=menu]]:not-has-[>:not(template,[hidden],[data-slot=menu])]:max-h-[inherit]" {...props} />;
 }
 
 /**

@@ -83,10 +83,25 @@ Usage fragment · Supply the application values shown below.
 </ResizableGroup>
 ```
 
+### Large grip
+
+Two cards with a grip and no line between them. On a touch screen 44px around the grip can be grabbed.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<ResizableGroup>
+  <ResizablePanel id="board" minSize="25%"><Card className="h-full">…</Card></ResizablePanel>
+  <ResizableHandle variant="grip" />
+  <ResizablePanel id="notes" minSize="25%"><Card className="h-full">…</Card></ResizablePanel>
+</ResizableGroup>
+```
+
 ## Tokens
 
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--border-strong` — Emphasised separators: hovered cards, split views. (oklch(0.13 0.0044 75 / 26%) / dark oklch(1 0 75 / 24%))
+- `--foreground-quaternary` — Disabled text and decorative icons only. Fails AA on purpose: never use it for text someone must read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--ring` — Role: focus indicator tier above controls. Focus ring colour, 3:1 or better on every surface. Apply it solid: `focus-visible:ring-2 focus-visible:ring-ring`. A translucent ring fails contrast. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 

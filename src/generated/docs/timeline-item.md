@@ -29,6 +29,7 @@ Shared activity row for Timeline and interleaved RecordCommentStream events; use
 | `event` (required) | `TimelineEvent` |  | The event to show. |
 | `as` | `"li" \| "div"` | `"li"` | HTML element: `div` outside a list. |
 | `density` | `"default" \| "compact"` | `"compact"` | Row spacing for the timeline item; use compact in dense lists and default or comfortable where space allows. |
+| `hourCycle` | `12 \| 24` | `what the locale uses` | 12 or 24 hours, for every time of day, also the one in the tooltip. |
 | `now` | `Date` | `new Date()` | Reference time used by timeline item for relative labels; provide it for deterministic rendering or tests. |
 | `timeFormat` | `"relative" \| "time" \| "dateTime"` | `"relative"` | "relative" ("3 hours ago"), "time" (time of day; the day heading carries the date) or "dateTime" (date and time of day, for logs read item by item; no tooltip, since the text is already complete). |
 | `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. |
@@ -264,6 +265,14 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
       "default": "relative"
+    },
+    "hourCycle": {
+      "type": "number",
+      "enum": [
+        12,
+        24
+      ],
+      "description": "12 or 24 hours, for every time of day, also the one in the tooltip."
     },
     "timeUnavailableLabel": {
       "type": "string",

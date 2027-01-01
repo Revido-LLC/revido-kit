@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 
-import { useCallback, useMemo, useRef, useState, type MouseEvent, type ReactNode, type Ref } from "react";
+import { useCallback, useContext, useMemo, useRef, useState, type MouseEvent, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
 import {
   Header,
@@ -10,6 +10,7 @@ import {
   MenuItem as AriaMenuItem,
   MenuSection as AriaMenuSection,
   MenuTrigger as AriaMenuTrigger,
+  OverlayTriggerStateContext,
   Popover as AriaPopover,
   PopoverContext,
   Separator,
@@ -83,7 +84,8 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
  * danger tone, sections, separators, submenus and single/multiple
  * selection (`selectionMode`).
  *
- * Use inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use
+ * Use inside `MenuTrigger` (or `SubmenuTrigger`). It brings its own popover; inside a
+ * `Popover` of yours it is only the list, and that popover owns size and placement. For right-click menus use
  * `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
  * navigation lists (use links).
  */
@@ -92,7 +94,14 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
   // A SubmenuTrigger supplies its own placement ("end top") through the
   // popover context; explicit props would override it and stack the submenu
   // on top of its parent. Only root menus get the Kit defaults.
-  const isSubmenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
+  const trigger = useSlottedContext(PopoverContext);
+  const isSubmenu = trigger?.trigger === "SubmenuTrigger";
+  // React Aria takes the trigger away from what a popover holds. So an open surface without one is already around
+  // this menu, and a second popover would have nothing to open from.
+  const surface = useContext(OverlayTriggerStateContext);
+  if (surface && !trigger && !triggerRef && isOpen === undefined) {
+    return <MenuList data-slot="menu" {...props} onClose={() => { props.onClose?.(); surface.close(); }} />;
+  }
   return (
     <AriaPopover
       {...placementProps}

@@ -183,7 +183,7 @@
         "name": "card-action",
         "type": "registry:ui",
         "title": "CardAction",
-        "description": "Top-right slot in a CardHeader for a button or menu."
+        "description": "Top-right slot in a CardHeader for a button, menu or status."
       },
       {
         "name": "card-content",
@@ -351,7 +351,7 @@
         "name": "command-dialog",
         "type": "registry:ui",
         "title": "CommandDialog",
-        "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh."
+        "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh."
       },
       {
         "name": "command-empty",
@@ -825,7 +825,7 @@
         "name": "kanban-empty-state",
         "type": "registry:ui",
         "title": "KanbanEmptyState",
-        "description": "Empty lane hint or creation action; drop feedback takes precedence over the action."
+        "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane."
       },
       {
         "name": "kbd",
@@ -2745,7 +2745,7 @@
       "name": "card-action",
       "type": "registry:ui",
       "title": "CardAction",
-      "description": "Top-right slot in a CardHeader for a button or menu.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3535,7 +3535,7 @@
       "name": "command-dialog",
       "type": "registry:ui",
       "title": "CommandDialog",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -5812,7 +5812,7 @@
       "name": "kanban-empty-state",
       "type": "registry:ui",
       "title": "KanbanEmptyState",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "dependencies": [
         "@revido/kit"
       ],

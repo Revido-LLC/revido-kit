@@ -39,7 +39,7 @@ It opens and closes with a smooth height. Once collapsed, the body unmounts, so 
 | `isExpanded` | `boolean` |  | Controlled expanded state; provide when the application owns disclosure state. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when the user toggles the card's expanded state. |
 | `persistenceKey` | `string` |  | Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`. |
-| `summary` | `ReactNode` |  | Concise status or progress content placed in `CardAction` beside the trailing chevron. |
+| `summary` | `ReactNode` |  | Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it. |
 | `titleSize` | `"default" \| "large"` | `"default"` | Heading size forwarded to `CardTitle`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -140,7 +140,7 @@ Usage fragment · Supply the application values shown below.
     },
     "summary": {
       "x-kit": "node",
-      "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron."
+      "description": "Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it."
     },
     "defaultExpanded": {
       "type": "boolean",

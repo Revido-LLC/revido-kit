@@ -4553,8 +4553,8 @@
       "component": "CardAction",
       "category": "layout",
       "status": "stable",
-      "description": "Top-right slot in a CardHeader for a button or menu.",
-      "docs": "Top-right slot in a CardHeader for a button or menu. Two or more buttons move below the text in a narrow card and share its width.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
+      "docs": "Top-right slot in a CardHeader for a button, menu or status. A Badge or Status is centered on the title. Two or more buttons move below the text in a narrow card and share its width.",
       "whenToUse": [
         "Use CardAction when composing Card.",
         "Dashboard widgets, settings sections and summary panels.",
@@ -7386,7 +7386,7 @@
           "name": "summary",
           "type": "ReactNode",
           "required": false,
-          "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron.",
+          "description": "Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it.",
           "source": "kit"
         },
         {
@@ -8033,7 +8033,7 @@
         },
         {
           "name": "Palette dialog",
-          "description": "Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.",
+          "description": "Medium dialog (`width` makes it wider), top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.",
           "code": "const [open, setOpen] = useState(false);\nuseShortcut(\"mod+k\", () => setOpen((o) => !o));\n\n<Button variant=\"outline\" onPress={() => setOpen(true)}>\n  Search <KbdGroup shortcut=\"mod+k\" />\n</Button>\n<CommandDialog isOpen={open} onOpenChange={setOpen} label=\"Search\">\n  <CommandInput placeholder=\"Type a command or search…\" />\n  <CommandList>\n    <CommandEmpty>No results.</CommandEmpty>\n    <CommandGroup heading=\"Navigate\">\n      <CommandItem onSelect={() => router.push(\"/projects\")}>Projects</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</CommandDialog>"
         },
         {
@@ -8050,6 +8050,11 @@
           "name": "Client search dialog",
           "description": "Wrap it in a DialogTrigger when a visible button opens the search.",
           "code": "<DialogTrigger>\n  <Button variant=\"outline\">Find a client</Button>\n  <CommandDialog label=\"Find a client\">\n    <CommandInput />\n    <CommandList>\n      <CommandItem value=\"harbor-studio\">Harbor Studio</CommandItem>\n      <CommandItem value=\"fernwood\">Fernwood</CommandItem>\n    </CommandList>\n  </CommandDialog>\n</DialogTrigger>"
+        },
+        {
+          "name": "Palette with a preview",
+          "description": "`preview` stands beside the list on wide screens and shows more about the marked item, which `value` and `onValueChange` follow. Smaller screens show only the list.",
+          "code": "const [marked, setMarked] = useState(\"\");\nconst project = projects.find(({ name }) => name === marked);\n\n<CommandDialog\n  isOpen={open}\n  onOpenChange={setOpen}\n  label=\"Find a project\"\n  value={marked}\n  onValueChange={setMarked}\n  preview={project ? <p>{project.about}</p> : null}\n>\n  <CommandInput placeholder=\"Search projects…\" />\n  <CommandList>\n    <CommandEmpty>No projects match.</CommandEmpty>\n    {projects.map(({ name }) => <CommandItem key={name} value={name}>{name}</CommandItem>)}\n  </CommandList>\n</CommandDialog>"
         }
       ],
       "props": [
@@ -8073,8 +8078,8 @@
       "component": "CommandDialog",
       "category": "navigation",
       "status": "stable",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
-      "docs": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.\nBind the shortcut in the app (`useShortcut(\"mod+k\", () => setOpen(true))`),\nput a `CommandInput` (it autofocuses) and a `CommandList` inside. Items\nclose the palette when selected (`closeOnSelect`); search resets each time\nit opens. It opens and closes without animation.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
+      "docs": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.\nBind the shortcut in the app (`useShortcut(\"mod+k\", () => setOpen(true))`),\nput a `CommandInput` (it autofocuses) and a `CommandList` inside. Items\nclose the palette when selected (`closeOnSelect`); search resets each time\nit opens. It opens and closes without animation.",
       "whenToUse": [
         "Use CommandDialog when composing Command.",
         "The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).",
@@ -8154,11 +8159,26 @@
           "source": "kit"
         },
         {
+          "name": "preview",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "CommandSize",
           "required": false,
           "default": "\"md\"",
           "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
+          "source": "kit"
+        },
+        {
+          "name": "width",
+          "type": "\"md\" | \"lg\" | \"xl\"",
+          "required": false,
+          "default": "\"md\", or \"xl\" with a `preview`",
+          "description": "Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800.",
           "source": "kit"
         },
         {
@@ -18196,7 +18216,8 @@
       "docs": "The horizontal board scroller. Use inside Page bleed fill for edge-to-edge\nlanes; first/last lanes and snap positions retain the 16px / md:24px gutter.\nIn an inset Page the existing gutter is preserved without double padding.\nArrow keys scroll one lane; Home/End reach the ends when the board itself\nis focused. Card controls keep their own keyboard events. Lanes own vertical\nscrolling; drag/drop sensors and mutations belong to the consuming app.",
       "whenToUse": [
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Tables or grouped task lists.",
@@ -18303,7 +18324,8 @@
       "whenToUse": [
         "Use KanbanCard when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCard alone.",
@@ -18424,7 +18446,8 @@
       "whenToUse": [
         "Use KanbanCardFooter when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardFooter alone.",
@@ -18489,7 +18512,8 @@
       "whenToUse": [
         "Use KanbanCardHeader when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardHeader alone.",
@@ -18569,7 +18593,8 @@
       "whenToUse": [
         "Use KanbanCardMenuButton when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardMenuButton alone.",
@@ -18718,7 +18743,8 @@
       "whenToUse": [
         "Use KanbanCardTag when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardTag alone.",
@@ -18797,7 +18823,8 @@
       "whenToUse": [
         "Use KanbanCardTags when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardTags alone.",
@@ -18862,7 +18889,8 @@
       "whenToUse": [
         "Use KanbanCardTitle when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardTitle alone.",
@@ -18927,7 +18955,8 @@
       "whenToUse": [
         "Use KanbanColumn when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanColumn alone.",
@@ -18998,7 +19027,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "The cards, or a `KanbanEmptyState`.",
+          "description": "The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper.",
           "source": "kit"
         },
         {
@@ -19067,12 +19096,13 @@
       "component": "KanbanEmptyState",
       "category": "layout",
       "status": "stable",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
-      "docs": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
+      "docs": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "whenToUse": [
         "Use KanbanEmptyState when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanEmptyState alone.",
@@ -19115,7 +19145,7 @@
           "name": "message",
           "type": "string",
           "required": true,
-          "description": "Text for a column without cards.",
+          "description": "Text for a column without cards. With `onAction`, an empty text leaves only the button.",
           "source": "kit"
         },
         {
@@ -19131,14 +19161,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message.",
+          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message and the button.",
           "source": "kit"
         },
         {
           "name": "onAction",
           "type": "(() => void)",
           "required": false,
-          "description": "Shows an add button instead of the message.",
+          "description": "Shows an add button under the message.",
           "source": "kit"
         }
       ],
@@ -21626,7 +21656,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.",
-      "docs": "A list of actions or options in a popover: row actions, \"more\" buttons,\ndisplay options. Items support a leading icon, a trailing shortcut,\ndanger tone, sections, separators, submenus and single/multiple\nselection (`selectionMode`).\n\nUse inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use\n`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for\nnavigation lists (use links).",
+      "docs": "A list of actions or options in a popover: row actions, \"more\" buttons,\ndisplay options. Items support a leading icon, a trailing shortcut,\ndanger tone, sections, separators, submenus and single/multiple\nselection (`selectionMode`).\n\nUse inside `MenuTrigger` (or `SubmenuTrigger`). It brings its own popover; inside a\n`Popover` of yours it is only the list, and that popover owns size and placement. For right-click menus use\n`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for\nnavigation lists (use links).",
       "whenToUse": [
         "Row and record actions behind a \"more\" button.",
         "Display options (group by, visible properties) with selection.",
@@ -27345,7 +27375,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Floating panel anchored to a trigger for quick edits, pickers and previews.",
-      "docs": "Floating, non-blocking panel anchored to a trigger: quick edits, pickers,\nsmall forms, previews. Interactive contents are wrapped in a dialog, so focus\nmoves in. `preview` uses React Aria's preview mode and keeps trigger focus.\n\nPut it inside a `DialogTrigger` after the trigger button (or pass\n`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use\n`Tooltip`) or blocking tasks (use `Dialog`).",
+      "docs": "Floating, non-blocking panel anchored to a trigger: quick edits, pickers,\nsmall forms, previews. Interactive contents are wrapped in a dialog, so focus\nmoves in. `preview` uses React Aria's preview mode and keeps trigger focus.\n\nPut it inside a `DialogTrigger` after the trigger button (or pass\n`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`, which brings its own popover), hints (use\n`Tooltip`) or blocking tasks (use `Dialog`).",
       "whenToUse": [
         "Inline editing of one property (assignee, due date, estimate).",
         "Small forms and previews tied to a control."
@@ -32490,6 +32520,7 @@
       "tokens": [
         "border",
         "border-strong",
+        "foreground-quaternary",
         "primary",
         "ring"
       ],
@@ -32508,6 +32539,14 @@
             "vertical"
           ],
           "default": "horizontal"
+        },
+        "variant": {
+          "type": "select",
+          "options": [
+            "line",
+            "grip"
+          ],
+          "default": "line"
         }
       },
       "hasPlayground": true,
@@ -32523,6 +32562,11 @@
           "name": "Projects beside details",
           "description": "Let people choose how much room the list and the open record each get.",
           "code": "<ResizableGroup>\n  <ResizablePanel>\n    <ListView aria-label=\"Projects\">\n      <ListRow id=\"portal\" title=\"Client portal\" />\n      <ListRow id=\"rebrand\" title=\"Fernwood rebrand\" />\n    </ListView>\n  </ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel>\n    <Card>\n      <CardHeader>\n        <CardTitle>Client portal</CardTitle>\n      </CardHeader>\n      <CardContent>Launches in November.</CardContent>\n    </Card>\n  </ResizablePanel>\n</ResizableGroup>"
+        },
+        {
+          "name": "Large grip",
+          "description": "Two cards with a grip and no line between them. On a touch screen 44px around the grip can be grabbed.",
+          "code": "<ResizableGroup>\n  <ResizablePanel id=\"board\" minSize=\"25%\"><Card className=\"h-full\">…</Card></ResizablePanel>\n  <ResizableHandle variant=\"grip\" />\n  <ResizablePanel id=\"notes\" minSize=\"25%\"><Card className=\"h-full\">…</Card></ResizablePanel>\n</ResizableGroup>"
         }
       ],
       "props": [
@@ -32548,7 +32592,7 @@
       "category": "layout",
       "status": "beta",
       "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo.",
-      "docs": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo. Must be a direct child of the group.",
+      "docs": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo. `variant=\"grip\"` leaves out the line for a larger grip. Must be a direct child of the group.",
       "whenToUse": [
         "Use ResizableHandle when composing ResizableGroup.",
         "List + peek, sidebar + content, editor + preview."
@@ -32567,6 +32611,7 @@
       "tokens": [
         "border",
         "border-strong",
+        "foreground-quaternary",
         "primary",
         "ring"
       ],
@@ -32586,6 +32631,14 @@
         }
       ],
       "props": [
+        {
+          "name": "variant",
+          "type": "\"line\" | \"grip\"",
+          "required": false,
+          "default": "\"line\"",
+          "description": "`line` is a 1px line with a small grip on it, for panels that touch. `grip` is a large grip without a line, in a 16px\ngutter of its own: for panels that are cards, and for touch screens, where 44px around it can be grabbed.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -32627,6 +32680,7 @@
       "tokens": [
         "border",
         "border-strong",
+        "foreground-quaternary",
         "primary",
         "ring"
       ],
@@ -37757,7 +37811,7 @@
           "name": "size",
           "type": "\"md\" | \"sm\"",
           "required": false,
-          "default": "\"md\"",
+          "default": "\"md\", and for a label \"sm\", the height of a line of text",
           "description": "Height of the badge.",
           "source": "kit"
         },
@@ -40713,6 +40767,11 @@
           "name": "Date and time per row",
           "description": "Each item shows its full date and time, for logs where a row is read on its own rather than under its day heading.",
           "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"dateTime\" />"
+        },
+        {
+          "name": "24-hour clock",
+          "description": "`hourCycle` sets 12 or 24 hours for every time, also in the tooltip, when the app does not follow the language.",
+          "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"time\" hourCycle={24} />"
         }
       ],
       "props": [
@@ -40751,6 +40810,14 @@
           "required": false,
           "default": "\"Earlier\"",
           "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "default": "what the locale uses",
+          "description": "12 or 24 hours, for every time of day, also the one in the tooltip.",
           "source": "kit"
         },
         {
@@ -40883,6 +40950,14 @@
           "required": false,
           "default": "\"compact\"",
           "description": "Row spacing for the timeline item; use compact in dense lists and default or comfortable where space allows.",
+          "source": "kit"
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "default": "what the locale uses",
+          "description": "12 or 24 hours, for every time of day, also the one in the tooltip.",
           "source": "kit"
         },
         {
@@ -42069,7 +42144,8 @@
       "whenToUse": [
         "Use WorkItemKanbanCard when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than WorkItemKanbanCard alone.",

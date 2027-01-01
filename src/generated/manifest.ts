@@ -3108,7 +3108,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "layout",
       "import": "@revido/kit",
-      "description": "Top-right slot in a CardHeader for a button or menu.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
       "whenToUse": ["Use CardAction in Card."],
       "whenNotToUse": ["Use Card for the full pattern."],
       "props": {
@@ -5016,7 +5016,10 @@ export const manifest: KitManifest = {
         "properties": {
           "title": {"x-kit":"node","description":"Visible heading rendered in the card header."},
           "description": {"x-kit":"node","description":"Optional supporting line rendered below the title."},
-          "summary": {"x-kit":"node","description":"Concise status or progress content placed in `CardAction` beside the trailing chevron."},
+          "summary": {
+            "x-kit": "node",
+            "description": "Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it."
+          },
           "defaultExpanded": {"type":"boolean","description":"Initial uncontrolled expanded state.","default":true},
           "isExpanded": {"type":"boolean","description":"Controlled expanded state; provide when the application owns disclosure state."},
           "persistenceKey": {"type":"string","description":"Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`."},
@@ -5571,7 +5574,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "navigation",
       "import": "@revido/kit",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
       "whenToUse": ["Use CommandDialog in Command."],
       "whenNotToUse": ["Use Command for the full pattern."],
       "props": {
@@ -5586,6 +5589,11 @@ export const manifest: KitManifest = {
             "enum": ["md","lg"],
             "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
             "default": "md"
+          },
+          "width": {"type":"string","enum":["md","lg","xl"],"description":"Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800."},
+          "preview": {
+            "x-kit": "node",
+            "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone."
           },
           "className": {
             "type": "string",
@@ -5603,7 +5611,7 @@ export const manifest: KitManifest = {
         "count": 283,
         "note": "standard attributes are accepted but not listed"
       },
-      "slots": ["children"],
+      "slots": ["children","preview"],
       "events": [{"name":"onOpenChange","payload":{"type":"boolean"}},{"name":"onValueChange","payload":{"type":"string"}}],
       "actions": [],
       "state": {
@@ -14518,7 +14526,8 @@ export const manifest: KitManifest = {
       "description": "Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.",
       "whenToUse": [
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": ["Tables or grouped task lists.","Drag/drop sensors or business mutations — the consuming app owns those."],
       "props": {
@@ -15104,7 +15113,7 @@ export const manifest: KitManifest = {
           "setNodeRef": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Attach the app's droppable ref to the column body."},
           "isOver": {"type":"boolean","description":"A card is dragged over the column: highlights its body.","default":false},
           "bodyClassName": {"type":"string","description":"Placement classes for the column's body."},
-          "children": {"x-kit":"node","description":"The cards, or a `KanbanEmptyState`."},
+          "children": {"x-kit":"node","description":"The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -15165,14 +15174,14 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "layout",
       "import": "@revido/kit",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "whenToUse": ["Use KanbanEmptyState in KanbanBoard."],
       "whenNotToUse": ["Use KanbanBoard for the full pattern."],
       "props": {
         "type": "object",
         "properties": {
-          "isOver": {"type":"boolean","description":"A card is dragged over the column: shows \"Drop here\" instead of the message.","default":false},
-          "message": {"type":"string","description":"Text for a column without cards."},
+          "isOver": {"type":"boolean","description":"A card is dragged over the column: shows \"Drop here\" instead of the message and the button.","default":false},
+          "message": {"type":"string","description":"Text for a column without cards. With `onAction`, an empty text leaves only the button."},
           "actionLabel": {"type":"string","description":"Text of the add button.","default":"Add item"}
         },
         "additionalProperties": false,
@@ -24421,7 +24430,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
+      "readinessReasons": ["Prop defaultLayout is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -24436,6 +24445,12 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "variant": {
+            "type": "string",
+            "enum": ["line","grip"],
+            "description": "`line` is a 1px line with a small grip on it, for panels that touch. `grip` is a large grip without a line, in a 16px\ngutter of its own: for panels that are cards, and for touch screens, where 44px around it can be grabbed.",
+            "default": "line"
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -24491,7 +24506,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
+      "readinessReasons": ["Prop defaultLayout is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -24561,7 +24576,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
+      "readinessReasons": ["Prop defaultLayout is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -28602,7 +28617,7 @@ export const manifest: KitManifest = {
             "description": "`badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists.",
             "default": "label"
           },
-          "size": {"type":"string","enum":["md","sm"],"description":"Height of the badge.","default":"md"},
+          "size": {"type":"string","enum":["md","sm"],"description":"Height of the badge."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -30882,6 +30897,7 @@ export const manifest: KitManifest = {
             "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact) or \"dateTime\" (date and time of day on each item, for logs where an item is read on its own).",
             "default": "relative"
           },
+          "hourCycle": {"type":"number","enum":[12,24],"description":"12 or 24 hours, for every time of day, also the one in the tooltip."},
           "earlierLabel": {
             "type": "string",
             "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
@@ -31062,6 +31078,7 @@ export const manifest: KitManifest = {
             "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
             "default": "relative"
           },
+          "hourCycle": {"type":"number","enum":[12,24],"description":"12 or 24 hours, for every time of day, also the one in the tooltip."},
           "timeUnavailableLabel": {
             "type": "string",
             "description": "Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs.",

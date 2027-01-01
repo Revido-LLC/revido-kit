@@ -53,7 +53,7 @@ function previousDayKey(key: string) {
 }
 
 /** Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list. */
-export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", timeUnavailableLabel: timeUnavailableLabelMessageOverride }: {
+export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", hourCycle, timeUnavailableLabel: timeUnavailableLabelMessageOverride }: {
   /** The event to show. */
   event: TimelineEvent;
   /** HTML element: `div` outside a list. @default "li" */
@@ -66,6 +66,8 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   timeZone?: string;
   /** "relative" ("3 hours ago"), "time" (time of day; the day heading carries the date) or "dateTime" (date and time of day, for logs read item by item; no tooltip, since the text is already complete). @default "relative" */
   timeFormat?: "relative" | "time" | "dateTime";
+  /** 12 or 24 hours, for every time of day, also the one in the tooltip. @default what the locale uses */
+  hourCycle?: 12 | 24;
   /** Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Time unavailable" */
   timeUnavailableLabel?: string;
 }) {
@@ -77,8 +79,8 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   const leading = event.leading;
   const date = new Date(event.createdAt);
   const validDate = !Number.isNaN(date.getTime());
-  const absolute = validDate ? shortDateTime(date, { locale, timeZone, names }) : timeUnavailableLabel;
-  const shownTime = validDate ? (timeFormat === "dateTime" ? absolute : timeFormat === "time" ? timeOfDay(date, locale, timeZone) : relativeTime(date, now, locale, timeZone)) : absolute;
+  const absolute = validDate ? shortDateTime(date, { locale, timeZone, names, hourCycle }) : timeUnavailableLabel;
+  const shownTime = validDate ? (timeFormat === "dateTime" ? absolute : timeFormat === "time" ? timeOfDay(date, locale, timeZone, hourCycle) : relativeTime(date, now, locale, timeZone)) : absolute;
   return <Element data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-s ps-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
     <span data-slot="timeline-marker" className={cn("inline-flex h-[1lh] w-(--size-step-4) shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
       {leading?.kind === "avatar" ? <Avatar name={leading.name} src={leading.src} size="xs" className="size-(--size-step-4)" /> : leading?.kind === "status" ? <StatusIcon category={leading.category} className="size-(--size-step-4) text-current" /> : <Icon as={leading?.kind === "bot" ? Bot : leading?.kind === "icon" ? leading.icon : Circle} className="text-current" />}
@@ -96,7 +98,7 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
 }
 
 /** A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream. */
-export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": labelMessageOverride, earlierLabel: earlierLabelMessageOverride, showMoreLabel: showMoreLabelMessageOverride, showLessLabel: showLessLabelMessageOverride, timeUnavailableLabel, className }: {
+export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", hourCycle, "aria-label": labelMessageOverride, earlierLabel: earlierLabelMessageOverride, showMoreLabel: showMoreLabelMessageOverride, showLessLabel: showLessLabelMessageOverride, timeUnavailableLabel, className }: {
   /** The events, in the order they are shown. */
   items: readonly TimelineEvent[];
   /** Reference time used by timeline for relative labels; provide it for deterministic rendering or tests. */
@@ -109,6 +111,8 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   timeZone?: string;
   /** "relative" ("3 hours ago"), "time" (time of day; the day heading already carries the date, for histories reviewed after the fact) or "dateTime" (date and time of day on each item, for logs where an item is read on its own). @default "relative" */
   timeFormat?: "relative" | "time" | "dateTime";
+  /** 12 or 24 hours, for every time of day, also the one in the tooltip. @default what the locale uses */
+  hourCycle?: 12 | 24;
   /** Accessible name of the list. */
   "aria-label"?: string;
   /** Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Earlier" */
@@ -145,7 +149,7 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   return <div role="group" data-slot="timeline" aria-label={label} className={cn("min-w-0 flex flex-col gap-3", className)}>
     {groups.map((group, index) => <div role="group" key={`${group.key}:${index}`} aria-label={group.title}>
       <SectionHeading title={group.title} level={4} size="sm" />
-      <ol className="m-0" role="list">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
+      <ol className="m-0" role="list">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} hourCycle={hourCycle} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
     </div>)}
     {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? showLessLabel : showMoreLabel(hidden)}</Button> : null}
   </div>;

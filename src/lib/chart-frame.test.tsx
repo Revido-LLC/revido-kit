@@ -69,6 +69,7 @@ describe("plots", () => {
     expect([...slots("new-chart-axis")[0]!.children].map((tick) => [tick.textContent, (tick as HTMLElement).style.top])).toEqual([["20", "0%"], ["10", "50%"], ["0", "100%"]]);
     expect(slots("new-chart-gridline").map((line) => line.style.top)).toEqual(["0%", "50%"]);
     expect(slots("new-chart-baseline")).toHaveLength(1);
+    expect(slots("new-chart-scroll")[0]).toHaveClass("overflow-x-auto", "scroll-fade-x");
   });
 
   it("draws the zero line of a signed axis at its own height", () => {

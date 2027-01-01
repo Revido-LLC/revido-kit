@@ -58,6 +58,16 @@
       #000 calc(100% - var(--kit-fade-end)),
       transparent
     );
+    /* The scroll starts at the right there, so the start of the fade does too. */
+    &:dir(rtl) {
+      mask-image: linear-gradient(
+        to left,
+        transparent,
+        #000 var(--kit-fade-start),
+        #000 calc(100% - var(--kit-fade-end)),
+        transparent
+      );
+    }
     animation: kit-scroll-fade linear both;
     animation-timeline: scroll(self inline);
   }

@@ -38,4 +38,14 @@ describe("Resizable", () => {
     expect(screen.getByRole("separator")).toHaveAttribute("aria-orientation", "horizontal");
     expect(document.querySelector('[data-slot="resizable-group"]')).not.toBeNull();
   });
+
+  it("has a large grip without a line on request", () => {
+    const split = (variant?: "grip") => <ResizableGroup><ResizablePanel id="a">A</ResizablePanel><ResizableHandle variant={variant} /><ResizablePanel id="b">B</ResizablePanel></ResizableGroup>;
+    const { rerender } = render(split());
+    expect(screen.getByRole("separator")).toHaveAttribute("data-variant", "line");
+    rerender(split("grip"));
+    const handle = screen.getByRole("separator");
+    expect(handle).toHaveAttribute("data-variant", "grip");
+    expect(handle).not.toHaveClass("bg-border");
+  });
 });

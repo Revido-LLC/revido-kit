@@ -44,3 +44,15 @@ describe("Status", () => {
     expect(slot("Draft")).toHaveAttribute("data-variant", "plain");
   });
 });
+
+describe("Status label", () => {
+  it("is as high as a line of text, unless asked otherwise", () => {
+    const { rerender } = render(<Status of={invoice} value="draft" variant="label" />);
+    const badge = () => document.querySelector('[data-slot="badge"]');
+    expect(badge()).toHaveClass("h-(--size-step-5)");
+    rerender(<Status of={invoice} value="draft" variant="label" size="md" />);
+    expect(badge()).toHaveClass("h-(--size-step-6)");
+    rerender(<Status of={invoice} value="draft" />);
+    expect(badge()).toHaveClass("h-(--size-step-6)");
+  });
+});

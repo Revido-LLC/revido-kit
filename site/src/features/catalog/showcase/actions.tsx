@@ -1,6 +1,6 @@
 'use client';
 import {Button, ButtonGroup, DisplayOptions, Icon, InlineAddRow, MenuItem, SortMenu, SplitButton, StatusLabel, Toolbar, ToolbarSeparator} from '@revido/kit';
-import {ArrowRight, Download, Pencil, Plus, Trash2} from 'lucide-react';
+import {ArrowRight, Download, Plus, Trash2} from 'lucide-react';
 import {LAYOUTS, SORTS} from './view-data';
 import type {Showcase} from './index';
 
@@ -21,9 +21,9 @@ export const showcase: Showcase = {
   </div>,
   'button-group': () => <div className="flex flex-col items-center-safe gap-3">
     <ButtonGroup aria-label="Period" isAttached>
-      <Button variant="outline">Day</Button><Button variant="outline">Week</Button><Button variant="outline">Month</Button>
+      <Button variant="outline">Week</Button><Button variant="outline">Month</Button>
     </ButtonGroup>
-    <ButtonGroup aria-label="Edit"><Button variant="secondary">Cancel</Button><Button><Icon as={Pencil} />Save</Button></ButtonGroup>
+    <ButtonGroup aria-label="Edit"><Button variant="secondary">Cancel</Button><Button>Save</Button></ButtonGroup>
   </div>,
   toolbar: () => <Toolbar aria-label="View controls">
     <SortMenu options={SORTS} value={{field: 'due', direction: 'asc'}} defaultValue={{field: 'due', direction: 'asc'}} onChange={nothing} />

@@ -47,7 +47,7 @@ export const showcase: Showcase = {
   steps: () => <Steps currentStep="parcels" steps={[{id: 'address', label: 'Address'}, {id: 'parcels', label: 'Parcels'}, {id: 'courier', label: 'Courier'}, {id: 'check', label: 'Check'}]} />,
   pagination: () => <Pagination page={3} pageSize={10} total={128} onPageChange={nothing} />,
   'list-row-button': () => <Card><ListRows role="group" aria-label="Messages"><ListRowButton title="Winter opening hours" description="A draft for the website" meta="10:32" selected /><ListRowButton title="Welcome reply" description="A team template" /></ListRows></Card>,
-  breadcrumbs: () => <Breadcrumbs items={[{label: 'Routes', href: '#'}, {label: 'Alps', href: '#alps'}, {label: 'Ridge loop'}]} />,
+  breadcrumbs: () => <Breadcrumbs items={[{label: 'Routes', href: '#'}, {label: 'Alps'}]} />,
   'command-trigger': () => <CommandTrigger label="Search" shortcut="⌘K" />,
   link: () => <p className="text-base">See the <Link href="#">trail map</Link></p>,
 };

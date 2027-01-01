@@ -139,7 +139,7 @@ const ON_PHONE: Record<OnPhone, readonly string[]> = {
     'sidebar', 'filter-bar', 'display-options', 'auth-layout', 'setup-checklist', 'empty-state',
     'menu', 'sheet', 'record-drawer', 'alert-dialog', 'popover',
   ],
-  low: ['tabs', 'color-picker', 'description-list', 'date-range-picker', 'phone-field', 'property-field', 'property-editor', 'work-item-row', 'project-card', 'progress-ring', 'thread-header', 'steps', 'breadcrumbs', 'property-grid', 'kit-provider', 'tier-stepper', 'page-header'],
+  low: ['tabs', 'color-picker', 'description-list', 'date-range-picker', 'phone-field', 'property-field', 'property-editor', 'work-item-row', 'project-card', 'progress-ring', 'thread-header', 'steps', 'property-grid', 'kit-provider', 'tier-stepper', 'page-header'],
   window: ['app-frame'],
   start: ['stat-card', 'record-preview', 'card', 'collapsible-card', 'accordion', 'resizable-group', 'page', 'kit-viewport-scope', 'peek', 'hover-card', 'overlay-host', 'email-message', 'toaster'],
 };

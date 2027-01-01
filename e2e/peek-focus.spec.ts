@@ -165,7 +165,22 @@ test("Tab goes from a list at the end of the page into the Peek, and back to its
     await row.focus();
   }
   await page.keyboard.press("Shift+Tab");
-  await expect(row).not.toBeFocused();
+  await expect(page.getByRole("textbox", { name: "Filter" })).toBeFocused();
+});
+
+for (const width of [375, 1440]) test(`Tab from a ComboBox at the end of the Peek takes the marked choice along at ${width}px`, async ({ page }) => {
+  await openPeek(page, { width, height: 900 }, "?end=combo");
+  const field = page.getByRole("combobox", { name: "Owner" });
+  await field.click();
+  await page.keyboard.type("be");
+  await page.keyboard.press("ArrowDown");
+  await expect(field).toHaveAttribute("aria-activedescendant", /.+/);
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId("status")).toHaveText("Owner ben");
+  await expect(field).toHaveValue("Ben");
+  await expect(field).not.toBeFocused();
+  const report = await focusReport(page);
+  expect([report.tag === "BODY", report.covered]).toEqual([false, false]);
 });
 
 test("resize handle: separator semantics, next to the Peek in tab order, arrows change width", async ({ page }) => {

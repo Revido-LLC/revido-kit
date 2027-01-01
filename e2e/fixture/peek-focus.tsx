@@ -7,6 +7,7 @@ import { Peek, PeekBody, PeekClose, PeekFooter, PeekHeader, PeekTitle } from "..
 import { AlertDialog } from "../../src/components/alert-dialog/alert-dialog";
 import { DialogTrigger } from "../../src/components/dialog/dialog";
 import { Menu, MenuItem, MenuTrigger } from "../../src/components/menu/menu";
+import { ComboBox } from "../../src/components/combobox/combobox";
 import { ListRow, ListView } from "../../src/components/list-view/list-view";
 import { Select } from "../../src/components/select/select";
 import { toast, Toaster } from "../../src/components/toast/toast";
@@ -71,7 +72,7 @@ function PeekFocusFixture() {
         ) : null}
         <Select aria-label="Stage" items={[{ id: "alpha", label: "Alpha" }, { id: "beta", label: "Beta" }]} onSelectionChange={(key) => setStatus(`Stage ${String(key)}`)} />
       </PeekBody>
-      <PeekFooter><Button variant="ghost" onPress={() => setOpen(false)}>Cancel</Button><Button>Save</Button></PeekFooter>
+      {new URLSearchParams(location.search).get("end") === "combo" ? <ComboBox aria-label="Owner" items={[{ id: "ada", label: "Ada" }, { id: "ben", label: "Ben" }]} onSelectionChange={(key) => setStatus(`Owner ${String(key)}`)} /> : <PeekFooter><Button variant="ghost" onPress={() => setOpen(false)}>Cancel</Button><Button>Save</Button></PeekFooter>}
     </Peek>
   </>;
 }

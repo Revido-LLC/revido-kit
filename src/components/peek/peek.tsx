@@ -269,6 +269,8 @@ export function Peek({
       const lastInPeek = inPeek[inPeek.length - 1]!;
       const go = (element: HTMLElement) => {
         event.preventDefault();
+        // With its choices open, a combobox takes the marked one on Tab. It has to see the key before the focus goes.
+        if (target.matches('[role="combobox"][aria-expanded="true"]')) return void setTimeout(() => element.focus());
         // A list handles Tab too, and would take the focus back to itself.
         event.stopPropagation();
         element.focus();

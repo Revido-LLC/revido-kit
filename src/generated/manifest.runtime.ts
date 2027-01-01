@@ -10905,7 +10905,13 @@ export const runtimeManifest: RuntimeManifest = {
       "import": "@revido/kit",
       "props": {
         "type": "object",
-        "properties": {"children":{"x-kit":"node"},"className":{"type":"string"},"id":{"type":"string"},"disabled":{"type":"boolean"}},
+        "properties": {
+          "variant": {"type":"string","enum":["line","grip"]},
+          "children": {"x-kit":"node"},
+          "className": {"type":"string"},
+          "id": {"type":"string"},
+          "disabled": {"type":"boolean"}
+        },
         "additionalProperties": false,
         "x-kit-aria": true
       },

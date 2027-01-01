@@ -32487,6 +32487,7 @@
       "tokens": [
         "border",
         "border-strong",
+        "foreground-quaternary",
         "primary",
         "ring"
       ],
@@ -32505,6 +32506,14 @@
             "vertical"
           ],
           "default": "horizontal"
+        },
+        "variant": {
+          "type": "select",
+          "options": [
+            "line",
+            "grip"
+          ],
+          "default": "line"
         }
       },
       "hasPlayground": true,
@@ -32520,6 +32529,11 @@
           "name": "Projects beside details",
           "description": "Let people choose how much room the list and the open record each get.",
           "code": "<ResizableGroup>\n  <ResizablePanel>\n    <ListView aria-label=\"Projects\">\n      <ListRow id=\"portal\" title=\"Client portal\" />\n      <ListRow id=\"rebrand\" title=\"Fernwood rebrand\" />\n    </ListView>\n  </ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel>\n    <Card>\n      <CardHeader>\n        <CardTitle>Client portal</CardTitle>\n      </CardHeader>\n      <CardContent>Launches in November.</CardContent>\n    </Card>\n  </ResizablePanel>\n</ResizableGroup>"
+        },
+        {
+          "name": "Large grip",
+          "description": "Two cards with a grip and no line between them. On a touch screen 44px around the grip can be grabbed.",
+          "code": "<ResizableGroup>\n  <ResizablePanel id=\"board\" minSize=\"25%\"><Card className=\"h-full\">…</Card></ResizablePanel>\n  <ResizableHandle variant=\"grip\" />\n  <ResizablePanel id=\"notes\" minSize=\"25%\"><Card className=\"h-full\">…</Card></ResizablePanel>\n</ResizableGroup>"
         }
       ],
       "props": [
@@ -32545,7 +32559,7 @@
       "category": "layout",
       "status": "beta",
       "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo.",
-      "docs": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo. Must be a direct child of the group.",
+      "docs": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo. `variant=\"grip\"` leaves out the line for a larger grip. Must be a direct child of the group.",
       "whenToUse": [
         "Use ResizableHandle when composing ResizableGroup.",
         "List + peek, sidebar + content, editor + preview."
@@ -32564,6 +32578,7 @@
       "tokens": [
         "border",
         "border-strong",
+        "foreground-quaternary",
         "primary",
         "ring"
       ],
@@ -32583,6 +32598,14 @@
         }
       ],
       "props": [
+        {
+          "name": "variant",
+          "type": "\"line\" | \"grip\"",
+          "required": false,
+          "default": "\"line\"",
+          "description": "`line` is a 1px line with a small grip on it, for panels that touch. `grip` is a large grip without a line, in a 16px\ngutter of its own: for panels that are cards, and for touch screens, where 44px around it can be grabbed.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -32624,6 +32647,7 @@
       "tokens": [
         "border",
         "border-strong",
+        "foreground-quaternary",
         "primary",
         "ring"
       ],

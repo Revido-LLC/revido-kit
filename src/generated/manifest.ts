@@ -24405,7 +24405,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
+      "readinessReasons": ["Prop defaultLayout is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -24420,6 +24420,12 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "variant": {
+            "type": "string",
+            "enum": ["line","grip"],
+            "description": "`line` is a 1px line with a small grip on it, for panels that touch. `grip` is a large grip without a line, in a 16px\ngutter of its own: for panels that are cards, and for touch screens, where 44px around it can be grabbed.",
+            "default": "line"
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -24475,7 +24481,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
+      "readinessReasons": ["Prop defaultLayout is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -24545,7 +24551,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
+      "readinessReasons": ["Prop defaultLayout is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {

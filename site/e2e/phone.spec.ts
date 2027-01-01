@@ -70,3 +70,12 @@ for(const width of [320,820,1024]){
   expect(small).toEqual([]);
  });
 }
+
+test('a long name or an example with its own width does not push a component page sideways at 320px',async({page})=>{
+ await page.setViewportSize({width:320,height:800});
+ for(const slug of ['conversation-outline-button','steps']){
+  await page.goto(`/components/${slug}`);
+  await expect(page.locator('.doc-preview .preview-stage').first()).toBeVisible({timeout:30000});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth),slug).toBe(320);
+ }
+});

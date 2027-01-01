@@ -22,6 +22,8 @@
 /* The stage at the top. */
 .doc-preview{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tray-pad);padding:var(--tray-pad);border-radius:var(--tray-round);background:var(--site-stage)}
 .stage-view{display:grid;grid-template:auto minmax(0,1fr) / minmax(0,1fr);min-inline-size:0}
+/* An example with a width of its own gets narrower on a small phone instead of pushing the page sideways. */
+.stage-view .preview-stage>*{max-inline-size:100%}
 .stage-tools{display:flex;justify-content:flex-end;gap:2px}
 /* Under a finger each icon reacts 44px wide, and these areas may not lie over each other. */
 @media(pointer:coarse){.stage-tools{gap:12px}}
@@ -54,6 +56,7 @@
 /* Code. */
 .example-code{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-inline-size:0;border-radius:var(--inner-round);background:var(--background)}
 .example-code-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;min-inline-size:0;padding:6px 6px 0 18px;font-size:14px;color:var(--foreground-secondary)}
+.example-code-tools>span:first-child{min-inline-size:0;overflow-wrap:anywhere}
 .component-detail .code-block{max-block-size:26rem;padding:8px 18px 18px;border-radius:var(--inner-round);overflow:auto;font:13.5px/1.7 var(--font-mono);tab-size:2}
 .example-code>.code-block:first-child{padding-block-start:18px}
 .code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}

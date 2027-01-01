@@ -51,7 +51,7 @@ const COMPACT: Record<string, readonly string[]> = {
   'phone-field': ['Dutch default, foreign numbers welcome', 'Controlled E.164 value'],
   'project-card': ['Project metrics', 'Project context'],
   'property-field': ['Stacked label and property icon', 'Compact row and adornment', 'Optional and empty placeholder', 'Property icon and value avatar', 'Narrow property rail', 'Spanning and explicit control association'],
-  'property-grid': ['Tracking grid', 'Single column'],
+  'property-grid': ['Single column'],
   'property-link': ['Empty and disabled', 'Branch reference'],
   'property-number': ['Suffix and bounds', 'Decimal comma', 'Empty and zero', 'Property icon in the label', 'Disabled', 'Hours logged'],
   'property-select': ['Assignee avatars and Unassigned', 'Labels with colour swatches', 'Custom icons and tones', 'Project and company avatars', 'Due date with plain text values', 'Empty property and placeholder', 'Disabled with reason', 'Searchable people', 'Grouped people with roles', 'Compact icon controls'],

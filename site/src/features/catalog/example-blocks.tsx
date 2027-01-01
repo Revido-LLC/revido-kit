@@ -10,6 +10,7 @@ import {LiveExample as Live} from './live-example';
 import {pairExamples, type LiveExample, type PairedExample, type RegistryExample} from './pair-examples';
 import {actsOnMountPreview, type PreviewPolicy} from './preview-policy';
 import {RegistryText} from './registry-text';
+import {isDrawnOnly} from './stage-pictures';
 import {SITE_EXAMPLES} from './site-examples';
 import {useLiveModule} from './use-live-module';
 
@@ -64,7 +65,7 @@ export function ExampleBlocks({slug, parentSlug, previewPolicy, examples, import
 }) {
   const live = useLiveModule(slug, parentSlug);
   const own = SITE_LIVE[slug];
-  const paired = pairExamples(examples, [...(live?.examples ?? []), ...(own ? [own] : [])]) as (PairedExample & ExampleItem)[];
+  const paired = pairExamples(examples, [...(isDrawnOnly(slug) ? [] : live?.examples ?? []), ...(own ? [own] : [])]) as (PairedExample & ExampleItem)[];
   // One more example each time the browser has a moment, so a page with twenty editors can be scrolled from the start.
   const [drawn, setDrawn] = useState(0);
   useEffect(() => setDrawn(0), [slug]);

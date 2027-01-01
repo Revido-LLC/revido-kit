@@ -14,9 +14,12 @@ import { toast, Toaster } from "../../src/components/toast/toast";
 import "./style.css";
 
 const expandedFromUrl = new URLSearchParams(location.search).get("expanded") === "1";
-/** Where the app mounts its Toaster: in its own tree, straight in the body, or in its tree with the first message (and more content). */
 /** A page-wide list and field behind a Peek that is open from the first render, as with a shared link. `last`: at the end of the page. */
 const list = new URLSearchParams(location.search).get("list");
+/** A ComboBox as the last control of the Peek, or of the page, where a choice closes the Peek. */
+const end = new URLSearchParams(location.search).get("end");
+const OWNERS = [{ id: "ada", label: "Ada" }, { id: "ben", label: "Ben" }];
+/** Where the app mounts its Toaster: in its own tree, straight in the body, or in its tree with the first message (and more content). */
 const toaster = new URLSearchParams(location.search).get("toaster");
 
 /** A page with focusable controls across the whole viewport: header, search, sidebar, filter chips, rows. */
@@ -44,6 +47,7 @@ function PeekFocusFixture() {
       {Array.from({ length: 8 }, (_, index) => <button type="button" key={index}>Chip {index + 1}</button>)}
       {Array.from({ length: 40 }, (_, index) => <a href={`#row-${index}`} key={index}>Row {index + 1}</a>)}
       {list === "last" ? records : null}
+      {end === "page-combo" ? <ComboBox aria-label="Owner" items={OWNERS} onSelectionChange={() => setOpen(false)} /> : null}
     </main>
     {toaster === "late" && isLate ? <div><button type="button" data-testid="added">Added later</button><Toaster /></div> : toaster === "app" ? <div><Toaster /></div> : toaster === "body" ? createPortal(<Toaster />, document.body) : null}
     <Peek isOpen={open} onOpenChange={setOpen} aria-label="Record" defaultExpanded={expandedFromUrl}>
@@ -72,7 +76,7 @@ function PeekFocusFixture() {
         ) : null}
         <Select aria-label="Stage" items={[{ id: "alpha", label: "Alpha" }, { id: "beta", label: "Beta" }]} onSelectionChange={(key) => setStatus(`Stage ${String(key)}`)} />
       </PeekBody>
-      {new URLSearchParams(location.search).get("end") === "combo" ? <ComboBox aria-label="Owner" items={[{ id: "ada", label: "Ada" }, { id: "ben", label: "Ben" }]} onSelectionChange={(key) => setStatus(`Owner ${String(key)}`)} /> : <PeekFooter><Button variant="ghost" onPress={() => setOpen(false)}>Cancel</Button><Button>Save</Button></PeekFooter>}
+      {end === "combo" ? <ComboBox aria-label="Owner" items={OWNERS} onSelectionChange={(key) => setStatus(`Owner ${String(key)}`)} /> : <PeekFooter><Button variant="ghost" onPress={() => setOpen(false)}>Cancel</Button><Button>Save</Button></PeekFooter>}
     </Peek>
   </>;
 }

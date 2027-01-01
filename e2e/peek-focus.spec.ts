@@ -168,6 +168,18 @@ test("Tab goes from a list at the end of the page into the Peek, and back to its
   await expect(page.getByRole("textbox", { name: "Filter" })).toBeFocused();
 });
 
+test("Tab that picks a choice which closes the Peek does not lose the focus", async ({ page }) => {
+  await openPeek(page, { width: 1440, height: 900 }, "?end=page-combo");
+  const field = page.getByRole("combobox", { name: "Owner" });
+  await field.click();
+  await page.keyboard.type("be");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Tab");
+  await expect(page.locator('[data-slot="peek"]')).toHaveCount(0);
+  await expect(field).toHaveValue("Ben");
+  await expect(field).toBeFocused();
+});
+
 for (const width of [375, 1440]) test(`Tab from a ComboBox at the end of the Peek takes the marked choice along at ${width}px`, async ({ page }) => {
   await openPeek(page, { width, height: 900 }, "?end=combo");
   const field = page.getByRole("combobox", { name: "Owner" });

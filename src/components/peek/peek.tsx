@@ -256,6 +256,7 @@ export function Peek({
   // Tab never leaves the peek for BODY or a covered control: wrap, or hand focus to the page.
   useEffect(() => {
     if (!state.isOpen) return;
+    let moving = 0;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Tab" || event.ctrlKey || event.altKey || event.metaKey || event.defaultPrevented) return;
       const panel = panelRef.current;
@@ -270,7 +271,11 @@ export function Peek({
       const go = (element: HTMLElement) => {
         event.preventDefault();
         // With its choices open, a combobox takes the marked one on Tab. It has to see the key before the focus goes.
-        if (target.matches('[role="combobox"][aria-expanded="true"]')) return void setTimeout(() => element.focus());
+        if (target.matches('[role="combobox"][aria-expanded="true"]')) {
+          // Unless the choice closes the Peek.
+          moving = window.setTimeout(() => element.focus());
+          return;
+        }
         // A list handles Tab too, and would take the focus back to itself.
         event.stopPropagation();
         element.focus();
@@ -297,7 +302,10 @@ export function Peek({
       }
     };
     document.addEventListener("keydown", onKeyDown, true);
-    return () => document.removeEventListener("keydown", onKeyDown, true);
+    return () => {
+      window.clearTimeout(moving);
+      document.removeEventListener("keydown", onKeyDown, true);
+    };
   }, [state.isOpen, fullWidth]);
 
   // Enter expands/collapses when focus is inside the peek (not in a field).

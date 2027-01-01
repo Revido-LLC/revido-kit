@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from
 import { Info, Plus } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { observeResize } from "../../lib/use-resize-observer";
+import { surfaceTier } from "../../lib/surface-styles";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
 import { usePageGutter } from "../../lib/page-gutter";
@@ -158,7 +159,7 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
   return (
     <section {...props} aria-label={props["aria-label"] ?? name} data-slot="kanban-column"
       style={{ width: "var(--kanban-column-width, calc(var(--spacing) * 80))", ...style }}
-      className={cn("relative flex h-full min-h-0 shrink-0 snap-start flex-col gap-1 rounded-card border border-border-subtle bg-background-sunken/50 p-1.5", className)}>
+      className={cn("relative flex h-full min-h-0 shrink-0 snap-start flex-col gap-1 rounded-card border border-border-subtle p-1.5", surfaceTier.lane, className)}>
       <div data-slot="kanban-column-header" className="flex h-(--size-step-8) shrink-0 items-center gap-2 px-1 text-body">
         <StatusIcon category={statusIcon} color={statusColor} />
         <span className="truncate font-medium text-foreground">{name}</span>

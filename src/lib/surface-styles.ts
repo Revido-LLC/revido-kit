@@ -8,6 +8,8 @@ export const surfaceTier = {
   quietControl: "bg-background-input-subtle",
   popover: "bg-popover",
   overlay: "bg-background-dialog",
+  /** Halfway between the page and the sunken fill, and opaque, so nothing behind a lane shows through it. */
+  lane: "bg-[color-mix(in_srgb,var(--background-sunken),var(--background))]",
 } as const;
 
 /** The surface of a Card: radius, line, fill and shadow. `Card` itself, and a frame that cannot be a Card (a scroll area, an editor), take it from here; never write it by hand. */

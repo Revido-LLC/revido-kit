@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { surfaceTier } from "../../lib/surface-styles";
 import { KitProvider } from "../../providers/kit-provider";
 import { Page, PageContent } from "../page/page";
 import { KanbanBoard, KanbanCard, KanbanColumn, KanbanEmptyState } from "./kanban";
@@ -101,6 +102,15 @@ describe("KanbanColumn", () => {
     expect(screen.queryByText(/\(\d+\)/)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Add feature" }));
     expect(onAction).toHaveBeenCalledOnce();
+  });
+});
+
+describe("KanbanColumn surface", () => {
+  it("is opaque, so a page or a dragged card does not show through it", () => {
+    render(<KanbanColumn name="Todo" count={0} />);
+    const fills = screen.getByRole("region", { name: "Todo" }).className.split(" ").filter((name) => name.startsWith("bg-"));
+    expect(fills).toEqual([surfaceTier.lane]);
+    expect(surfaceTier.lane).not.toMatch(/\/\d|transparent/);
   });
 });
 

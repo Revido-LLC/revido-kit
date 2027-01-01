@@ -104,19 +104,22 @@ test('the skip link focuses the quickstart before scripts load', async ({browser
   }
 });
 
-test('quickstart shows and copies npm and pnpm commands for the same release',async({page,context})=>{
+test('quickstart shows and copies the install command of each package manager for the same release',async({page,context})=>{
   await page.setViewportSize({width:375,height:812});
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/docs');
   await expect(page.getByRole('heading',{name:'Quickstart',level:1})).toBeVisible();
-  const commands=page.getByRole('group',{name:'Install commands'});
-  const npm=commands.getByText(/^npm install --save-exact @revido(?:-llc)?\/kit@\d+\.\d+\.\d+$/);
-  await expect(npm).toBeVisible();
-  const npmCommand=(await npm.textContent())!;
-  const pnpmCommand=npmCommand.replace('npm install','pnpm add');
-  await expect(commands.getByText(pnpmCommand,{exact:true})).toBeVisible();
-  for (const [manager,command] of [['npm',npmCommand],['pnpm',pnpmCommand]]) {
-    await expectCopied(page,()=>commands.getByRole('button',{name:`Copy ${manager} install command`}).click(),text=>expect(text).toBe(command));
+  const install=page.getByRole('figure',{name:'install command',exact:true});
+  const version=(await install.locator('code').textContent())!.match(/^npm install --save-exact @revido\/kit(@\d+\.\d+\.\d+)?\n/)![1]??'';
+  for (const [manager,command] of [
+    ['npm',`npm install --save-exact @revido/kit${version}\nnpx @revido/kit init`],
+    ['pnpm',`pnpm add --save-exact @revido/kit${version}\npnpm exec revido init`],
+    ['yarn',`yarn add --exact @revido/kit${version} lucide-react motion\nyarn revido init`],
+    ['bun',`bun add --exact @revido/kit${version}\nbunx @revido/kit init`],
+  ]) {
+    await install.getByText(manager!,{exact:true}).first().click();
+    await expect(install.locator('code')).toHaveText(command!);
+    await expectCopied(page,()=>install.getByRole('button',{name:'Copy install command'}).click(),text=>expect(text).toBe(command));
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

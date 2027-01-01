@@ -25,20 +25,24 @@ test('mobile navigation exposes component, example and documentation links', asy
 
 test('documentation explains setup and prototype scope honestly', async ({ page }) => {
   await page.goto('/docs');
-  await expect(page.getByRole('link', { name: 'public npm registry' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@revido-llc/kit');
-  await expect(page.getByRole('link', { name: /Get the Next.js starter/ })).toHaveAttribute('href', 'https://github.com/Revido-LLC/revido-kit-starter-public');
-  await expect(page.getByText('npm install --save-exact @revido-llc/kit@0.14.0', {exact:true})).toBeVisible();
-  await expect(page.getByText(/the local catalog may show upcoming APIs/i)).toBeVisible();
-  await expect(page.getByText('@revido-llc/kit/css', {exact:false}).first()).toBeVisible();
-  await expect(page.getByText('KitProvider', {exact:false}).first()).toBeVisible();
-  await expect(page.getByText(/synthetic/i)).toBeVisible();
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: 'public npm registry' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@revido/kit');
+  await expect(main.getByRole('link', { name: /Get the Next.js starter/ })).toHaveAttribute('href', 'https://github.com/Revido-LLC/revido-kit-starter-public');
+  // Only a build with a verified release names a version; any other says that it installs the public release.
+  await expect(main.getByRole('figure', { name: 'install command', exact: true }).locator('code')).toHaveText('npm install --save-exact @revido/kit\nnpx @revido/kit init');
+  await expect(main.getByText(/the local catalog may show upcoming APIs/i)).toBeVisible();
+  await expect(main.getByRole('figure', { name: 'global stylesheet', exact: true })).toContainText('@import "@revido/kit/css";');
+  await expect(main.getByRole('figure', { name: 'provider', exact: true })).toContainText('NextKitProvider');
+  await expect(main.getByText(/synthetic/i)).toBeVisible();
 });
 
 test('documentation tells AI agents where to read the Kit', async ({ page }) => {
-  await page.goto('/docs');
-  await expect(page.getByRole('heading', { name: 'Use the Kit with AI agents' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'llms.txt' })).toHaveAttribute('href', '/llms.txt');
-  await expect(page.getByText('Use with AI', { exact: false }).first()).toBeVisible();
+  await page.goto('/docs#coding-agents');
+  const agents = page.getByRole('region', { name: 'Use the Kit with AI agents' });
+  await expect(agents.getByRole('heading', { level: 2 })).toBeInViewport();
+  await expect(agents.getByRole('link', { name: 'llms.txt' })).toHaveAttribute('href', '/llms.txt');
+  await expect(agents.getByText('Use with AI', { exact: true })).toBeVisible();
+  await expect(agents.getByRole('figure', { name: 'prompt for your agent' })).toContainText('https://kit.revido.co/llms.txt');
 });
 
 test('the generation prompt has a visible keyboard focus indicator', async ({ page }) => {

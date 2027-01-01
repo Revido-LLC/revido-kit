@@ -1,17 +1,18 @@
-/* Reading pages: docs, shared pages and the full-page preview header. */
-.document{align-content:start;min-block-size:calc(100dvh - var(--site-nav-height));padding-block-end:clamp(36px,6vw,88px)}
-.document-hero{background:var(--site-brand-paper);border-block-end:1px solid var(--site-brand-border)}
-.document-head,.document-body{max-inline-size:54rem}
-.document-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;padding-block:clamp(32px,6vw,66px)}
-.document-head h1{font:740 clamp(40px,6vw,76px)/.98 var(--site-display-font);letter-spacing:-.053em;text-wrap:balance}
-.document-head p{max-inline-size:55ch;color:var(--site-muted);font-size:clamp(15px,1.4vw,18px);line-height:1.5}
-.document-actions{display:flex;flex-wrap:wrap;gap:8px}
-.install-commands{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;inline-size:min(100%,30rem)}
-.install-command{display:flex;align-items:center;justify-content:space-between;gap:12px;min-inline-size:0;max-inline-size:100%;padding:8px 10px 8px 14px;border:1px solid var(--site-brand-border);border-radius:var(--radius-control);background:var(--background-raised);box-shadow:var(--shadow-card)}
-.install-command pre{min-inline-size:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(11px,1.2vw,13px)}
-.document-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-block-start:clamp(20px,3vw,40px)}
-.document-body [id]{scroll-margin-block-start:calc(var(--site-nav-height) + 20px)}
-.share-body{max-inline-size:var(--site-frame-width)}
-.share-body [role=alert],.share-body [role=status]{padding:12px 16px;border-radius:var(--radius-control);background:var(--background-raised);color:var(--site-muted)}
+/* Pages with a title and one thing below it: a shared page, a page that is not there, and a preview in full. The docs
+   have their own file, src/features/docs/docs.module.css. */
+.document{align-content:start;min-block-size:calc(100dvh - var(--site-nav-height));padding-block-end:clamp(64px,8vw,120px)}
+.document-head,.document-body{max-inline-size:1360px;padding-inline:clamp(18px,3.4vw,32px)}
+.document-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:20px;padding-block:clamp(36px,4.4vw,64px) clamp(24px,3vw,40px)}
+.document-head h1{font:var(--type-title);letter-spacing:var(--track-title);text-wrap:balance}
+.document-head p{max-inline-size:44ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}
+.document-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:768px){.share-head{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
 .full-preview-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding-block:14px;max-inline-size:var(--site-frame-width)}
-.full-preview-header h1{font:690 clamp(18px,2.2vw,28px)/1.1 var(--site-display-font);letter-spacing:-.03em}
+.full-preview-header h1{font:600 clamp(18px,2.2vw,28px)/1.1 var(--site-display-font);letter-spacing:-.022em}
+/* Messages the builder itself puts in its place. */
+.share-body [data-studio-mode] :is([role=alert],[role=status]){padding:20px 24px;border-radius:16px;background:var(--site-stage);font-size:15px;color:var(--foreground-secondary)}
+/* While a shared page loads: its frame, so that nothing jumps when it comes in. */
+.share-wait{display:grid;align-content:center;justify-items:center;gap:20px;min-block-size:clamp(280px,50dvh,520px);padding:32px 20px;border-radius:20px;background:var(--site-stage);text-align:center;color:var(--foreground-secondary)}
+.share-wait h2{font:var(--type-heading);color:var(--foreground)}
+.share-wait p{max-inline-size:48ch;font-size:16px;text-wrap:pretty}
+@media(scripting:none){.share-wait{display:none}}

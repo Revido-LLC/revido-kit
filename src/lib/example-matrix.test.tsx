@@ -19,11 +19,10 @@ describe("ExampleMatrix", () => {
     const table = screen.getByRole("table", { name: "Button variants and sizes" });
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(3);
-    expect(within(rows[0]!).getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual(["sm", "md"]);
+    expect(within(rows[0]!).getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual(["", "sm", "md"]);
     expect(within(rows[1]!).getByRole("rowheader")).toHaveTextContent("primary");
     expect(within(rows[2]!).getByRole("rowheader")).toHaveTextContent("outline");
-    // An empty corner is a cell, not a header without a name.
-    expect(within(table).getAllByRole("cell").filter((cell) => cell.hasChildNodes())).toHaveLength(4);
+    expect(within(table).getAllByRole("cell")).toHaveLength(4);
     fireEvent.click(screen.getByRole("button", { name: "outline md" }));
     expect(onPress).toHaveBeenCalledWith("outline", "md");
   });
@@ -66,6 +65,6 @@ describe("ExampleMatrix", () => {
     expect(screen.getByRole("rowheader")).toHaveTextContent("Small");
     expect(screen.getByRole("columnheader", { name: "Medium" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Size" })).toBeInTheDocument();
-    expect(screen.getAllByRole("cell").at(-1)).toHaveTextContent("sm/md");
+    expect(screen.getByRole("cell")).toHaveTextContent("sm/md");
   });
 });

@@ -28,7 +28,7 @@ export function ExampleMatrix<R, C>({
       <div role="table" aria-label={label} className="grid w-max min-w-full"
         style={{ gridTemplateColumns: `max-content repeat(${columns.length}, minmax(max-content, 1fr))` }}>
         <div role="row" className="contents">
-          <div role={rowHeading ? "columnheader" : "cell"} className="sticky start-0 z-raised bg-background-sunken px-3 py-2 text-xs font-medium whitespace-nowrap text-foreground-secondary">{rowHeading}</div>
+          <div role="columnheader" className="sticky start-0 z-raised bg-background-sunken px-3 py-2 text-xs font-medium whitespace-nowrap text-foreground-secondary">{rowHeading}</div>
           {columns.map((column, index) => <div key={index} role="columnheader" className="bg-background-sunken px-3 py-2 text-center text-xs font-medium whitespace-nowrap text-foreground-secondary">{columnLabel(column)}</div>)}
         </div>
         {rows.map((row, index) => (

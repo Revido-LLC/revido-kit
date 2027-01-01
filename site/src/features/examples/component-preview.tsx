@@ -1,5 +1,5 @@
 'use client';
-import {createElement, useEffect, useMemo, useState, type CSSProperties, type ReactNode} from 'react';
+import {createElement, lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type ReactNode} from 'react';
 import {Button, Icon, KitProvider, KitThemeScope, Link, OverlayHost, Tooltip} from '@revido/kit';
 import {createKitThemeSnapshot, revidoTheme} from '@revido/kit/tokens';
 import {Moon, PilcrowLeft, Smartphone, Sun, type LucideIcon} from 'lucide-react';
@@ -9,9 +9,9 @@ import {withImports, type ImportPaths} from '../catalog/component-doc-helpers';
 import {wrapLongElements} from '../catalog/highlight';
 import {LiveExample} from '../catalog/live-example';
 import type {PreviewPolicy} from '../catalog/preview-policy';
-import {PropControls, defaultValues, genericSnippet, type PreviewControls} from '../catalog/prop-controls';
+import {FEW, PropControls, defaultValues, genericSnippet, type PreviewControls} from '../catalog/prop-controls';
 import {PreviewBoundary} from '../catalog/preview-boundary';
-import {SITE_STAGES} from '../catalog/site-stages';
+import {editorCode, SITE_STAGES} from '../catalog/site-stages';
 import {stageCode, type PropDefaults} from '../catalog/stage-code';
 import {loadStagePicture, stagePicture, type StagePicture} from '../catalog/stage-pictures';
 import {stageRoom} from '../catalog/stage-room';
@@ -34,6 +34,8 @@ export interface ComponentPreviewProps {
   importLine: string;
   importPaths: ImportPaths;
 }
+
+const EditorStage = lazy(() => import('../catalog/showcase/editor-stage'));
 
 /** Stages that would put a dialog over the page as soon as they run, so they wait for a click. */
 const OPENS_BY_ITSELF: ReadonlySet<string> = new Set(['attachment-preview']);
@@ -92,11 +94,12 @@ export function ComponentPreview({slug, parentSlug, component, controls, propNam
   const picture = stagePicture(slug);
   const hasControls = Object.keys(controls).length > 0;
   const shown = live?.examples.find(item => item.name === example?.name);
-  const render = siteCode ? siteStage : hasControls && live?.playground ? () => live.playground!(values, update) : shown?.render ?? live?.preview;
-  const source = siteCode ? siteCode : hasControls ? live?.playgroundCode?.(values) ?? stageCode(slug, values, propDefaults) ?? genericSnippet(component, values, propNames) : example?.code ?? genericSnippet(component, {}, propNames);
+  const isEditor = slug === 'editor';
+  const render = isEditor ? () => <Suspense fallback={null}><EditorStage {...values} /></Suspense> : siteCode ? siteStage : hasControls && live?.playground ? () => live.playground!(values, update) : shown?.render ?? live?.preview;
+  const source = isEditor ? editorCode(values) : siteCode ? siteCode : hasControls ? live?.playgroundCode?.(values) ?? stageCode(slug, values, propDefaults) ?? genericSnippet(component, values, propNames) : example?.code ?? genericSnippet(component, {}, propNames);
   const code = withImports(wrapLongElements(source), importPaths, importLine);
 
-  return <section aria-label={`${component}, live`} className="doc-preview" data-controls={hasControls || undefined} data-live={live ? '' : undefined} style={stageRoom(slug)}>
+  return <section aria-label={`${component}, live`} className="doc-preview" data-controls={hasControls ? Object.keys(controls).length > FEW ? 'beside' : 'below' : undefined} data-live={live ? '' : undefined} style={stageRoom(slug)}>
     <div className="stage-view">
       <div className="stage-tools" role="group" aria-label="Stage">
         <Toggle icon={theme === 'dark' ? Sun : Moon} label={theme === 'dark' ? 'Light stage' : 'Dark stage'} isOn={isFlipped} onPress={() => setFlipped(value => !value)} />
@@ -114,7 +117,7 @@ export function ComponentPreview({slug, parentSlug, component, controls, propNam
         </Direction>
       </KitThemeScope>
     </div>
-    {hasControls ? <PropControls controls={controls} values={values} onChange={update} onReset={() => setValues(defaultValues(controls))} /> : null}
+    {hasControls ? <PropControls slug={slug} controls={controls} values={values} onChange={update} onReset={() => setValues(defaultValues(controls))} /> : null}
     <div className="example-code">
       <div className="example-code-tools"><span>{!hasControls && !siteCode && example ? example.name : 'Code'}</span><span className="example-code-start"><Link href="/docs" variant="subtle">First time? Install the Kit</Link></span><CopyCode code={code} /></div>
       <CodeBlock label={`${component} code`}>{code}</CodeBlock>

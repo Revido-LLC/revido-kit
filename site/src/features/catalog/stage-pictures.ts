@@ -41,6 +41,7 @@ const PICTURES: Readonly<Record<string, StagePicture>> = {
   'record-peek': framed('layer-on-top', 'record-drawer', 560, 340),
   'file-preview-dialog': open('chat-and-assistants', 'file-preview-dialog', 460, 340),
   'command-dialog': open('navigate', 'command', 480, 330),
+  'toaster': open('feedback-and-status', 'toaster', 340, 150),
   'date-picker': open('open', 'date-picker', 300, 410),
   'date-range-picker': open('open', 'date-range-picker', 300, 410),
   'select': SELECT, 'select-item': SELECT, 'select-section': SELECT,

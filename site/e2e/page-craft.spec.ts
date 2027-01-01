@@ -176,6 +176,54 @@ test('the stages of Toaster and Editor show what they are for', async ({page}) =
   await page.goto('/components/editor');
   const editor = page.locator('.stage-view').getByRole('textbox', {name: 'Plan for the winter routes'});
   await expect(editor.getByRole('heading', {name: 'Winter routes'})).toBeVisible();
-  await page.getByRole('switch', {name: 'readOnly'}).click({force: true});
+  const readOnly = page.getByRole('switch', {name: 'readOnly'});
+  // The switch itself is hidden for the eye; people press the label around it.
+  await page.locator('label[data-slot=switch]').filter({has: readOnly}).click();
+  await expect(readOnly).toBeChecked();
   await expect(page.locator('.doc-preview pre').first()).toContainText('readOnly');
+});
+
+test('an English note under a stage keeps its own direction in a page that reads right to left', async ({page}) => {
+  await page.setViewportSize(phone);
+  await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {document.documentElement.dir = 'rtl';}));
+  await page.goto('/components/date-picker');
+  const note = page.locator('.doc-preview .stage-note').first();
+  await expect(note).toBeVisible();
+  // The mark at the end of the sentence stands to the right of the letter before it.
+  expect(await note.evaluate(element => {
+    const text = [...element.childNodes].findLast(node => node.nodeType === Node.TEXT_NODE)! as Text;
+    const box = (at: number) => {const range = new Range(); range.setStart(text, at); range.setEnd(text, at + 1); return range.getBoundingClientRect();};
+    const end = text.data.trimEnd().length - 1;
+    return {mark: /[.:]/.test(text.data[end]!), isAfter: box(end).left >= box(end - 1).right - 1};
+  })).toEqual({mark: true, isAfter: true});
+});
+
+test('the cards of the first sample app show their points and their person on the smallest phone', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 844});
+  await page.goto('/');
+  const lane = page.getByRole('group', {name: /^Projects/}).locator('[data-slot=kanban-column]').first();
+  await expect(lane).toBeVisible();
+  const right = await lane.evaluate(element => {
+    let edge = innerWidth;
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) if (getComputedStyle(parent).overflowX !== 'visible') edge = Math.min(edge, parent.getBoundingClientRect().right);
+    return {lane: element.getBoundingClientRect().right, edge};
+  });
+  expect(right.lane).toBeLessThanOrEqual(right.edge);
+});
+
+test('the swatches of /colors stay together and whole on the smallest phone', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 844});
+  await page.goto('/colors');
+  await expect(page.locator('main[data-ready=true]')).toBeVisible();
+  const rows = (dots: {top: number}[]) => new Set(dots.map(dot => Math.round(dot.top))).size;
+  const boxes = (group: ReturnType<Page['locator']>) => group.getByRole('radio').evaluateAll(all => all.map(dot => (dot.closest('label') ?? dot).getBoundingClientRect().toJSON() as {top: number; right: number}));
+  const first = await boxes(page.locator('main').getByRole('radiogroup').first());
+  expect(first.length).toBeGreaterThan(4);
+  expect(rows(first)).toBe(1);
+  await page.locator('#status').evaluate(heading => heading.scrollIntoView());
+  const strip = page.getByRole('group', {name: 'Your brand color, always at hand'});
+  await expect(strip).toBeVisible();
+  const docked = await boxes(strip);
+  expect(rows(docked)).toBe(1);
+  expect(Math.max(...docked.map(dot => dot.right))).toBeLessThanOrEqual(320);
 });

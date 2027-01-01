@@ -29,10 +29,9 @@ test('related components stand in tiles of one height', async ({page}) => {
   const tiles = page.locator('.related-tiles .gallery-stage');
   await expect(tiles.first()).toBeAttached();
   const heights = await tiles.evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().height)));
-  // One height for all of them, as tall as the tallest window among them needs.
-  expect(new Set(heights).size).toBe(1);
-  expect(heights[0]).toBeGreaterThanOrEqual(200);
-  expect(heights[0]).toBeLessThanOrEqual(340);
+  // One height for all of them: what the tallest one has in the gallery (Calendar, 360px), up to the limit of 340px.
+  expect(heights.length).toBeGreaterThan(0);
+  expect(new Set(heights)).toEqual(new Set([340]));
 });
 
 test('a map page shows a drawing and says what the real map needs', async ({page}) => {

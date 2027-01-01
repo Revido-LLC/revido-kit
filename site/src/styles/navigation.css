@@ -1,11 +1,9 @@
 /* Header, search, theme panel, phone menu and footer. */
 
-/* Header. Logo and icons stand on the same edges as the page below, so they stay in place from page to page. */
+/* Header. Logo and icons stand on the same edges as the page below, so they stay in place from page to page. It has the
+   page's own color and nothing of what passes under it: a colored poster ends at its lower edge. */
 .site{--nav-edge:var(--site-edge);--nav-icon-inset:7px}
-.nav{grid-template-rows:minmax(0,1fr);position:sticky;inset-block-start:0;z-index:var(--layer-sticky-header);block-size:var(--site-nav-height)}
-/* The soft edge: it exists only while content passes under the header, and ends in a fade, not a line. */
-.nav::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;opacity:0;background:color-mix(in srgb,var(--background) 94%,transparent);backdrop-filter:blur(14px) saturate(1.5);mask-image:linear-gradient(var(--foreground) calc(100% - 28px),transparent);transition:opacity 200ms var(--ease-standard)}
-.nav[data-scrolled]::before{opacity:1}
+.nav{grid-template-rows:minmax(0,1fr);position:sticky;inset-block-start:0;z-index:var(--layer-sticky-header);block-size:var(--site-nav-height);background:var(--background)}
 .nav-inner{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);max-inline-size:var(--site-frame-width);block-size:100%;padding-inline:var(--nav-edge) calc(var(--nav-edge) - var(--nav-icon-inset))}
 .nav-content{display:flex;justify-content:flex-end;align-items:center;gap:var(--size-step-4);min-inline-size:0;flex:1}
 .nav-content>nav{flex:1;display:flex;align-items:center;gap:2px;font-size:14px;color:var(--site-muted);font-weight:500;white-space:nowrap}

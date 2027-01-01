@@ -77,7 +77,7 @@ const STAGE_ROOM: Record<string, readonly [wide: number, phone: number]> = {
   'page-summary': [352, 380],
   'radio-card': [0, 272],
   'radio-card-group': [0, 272],
-  'range-calendar': [412, 516],
+  'range-calendar': [412, 788],
   'record-chip': [0, 312],
   'record-comment-stream': [524, 532],
   'record-drawer': [0, 316],

@@ -105,7 +105,7 @@ test.describe('the stage at the top',()=>{
   await page.goto('/components/record-row');
   await expect(stage(page).locator('[data-slot="record-row"]').first()).toBeVisible({timeout:30000});
   await expect(stage(page).locator('.example-code-tools')).toContainText(row.examples[0]!.name);
-  await expect(page.locator('[data-example-block]')).toHaveCount(row.examples.length-1);
+  await expect(page.locator('[data-example-block]')).toHaveCount(row.examples.length-1+(row.sample?1:0));
   await expect(page.locator('[data-example-block]').getByRole('heading',{level:3,name:row.examples[0]!.name,exact:true})).toHaveCount(0);
  });
 });
@@ -238,7 +238,9 @@ test.describe('catalog preview coverage',()=>{
  test('code stays at hand for a part with a single example',async({page})=>{
   await page.goto('/components/message-copy-button');
   await expect(page.locator('.doc-preview pre')).toContainText('MessageCopyButton');
-  await expect(page.locator('[data-example-block]')).toHaveCount(0);
+  // The stage has the example. Below it stands only the code that is complete as it is.
+  await expect(page.locator('[data-example-block]').getByRole('heading',{level:3})).toHaveText(['Complete code']);
+  await expect(page.locator('#complete-code pre')).toContainText('import {');
  });
 
  test('examples that act on their own wait to be asked',async({page})=>{

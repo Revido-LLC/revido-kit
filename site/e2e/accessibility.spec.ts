@@ -108,6 +108,8 @@ for (const path of ['/', '/docs', '/colors', '/examples/projects', '/components/
 }
 
 test('somebody faster than the home page goes back up with the keyboard and misses nothing', async ({page}) => {
+  // A processor four times slower needs about 20 seconds for this, even when nothing else runs.
+  test.setTimeout(90_000);
   await page.setViewportSize({width: 1280, height: 700});
   await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', {rate: 4});
   await page.goto('/', {waitUntil: 'commit'});

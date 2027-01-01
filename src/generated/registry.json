@@ -1949,7 +1949,7 @@
         {
           "name": "Plain text",
           "description": "Wrapped monospace text stays readable and signals a truncated response.",
-          "code": "<AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }} onOpenChange={setOpen} />"
+          "code": "import { AttachmentPreview, type AttachmentItem } from \"@revido/kit\";\n\nconst [file, setFile] = useState<AttachmentItem | null>(null);\n<AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }}\n  onOpenChange={(open) => { if (!open) setFile(null); }} />"
         },
         {
           "name": "Markdown",
@@ -3621,7 +3621,7 @@
         },
         {
           "name": "Toggle (pressed)",
-          "description": "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).",
+          "description": "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (for example the assistant button in an app header).",
           "code": "const [open, setOpen] = useState(false);\n<Button variant=\"ghost\" aria-pressed={open} onPress={() => setOpen(!open)}>\n  <Sparkles /> Rev\n</Button>"
         },
         {
@@ -6378,7 +6378,7 @@
       "category": "forms",
       "status": "stable",
       "description": "18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.",
-      "docs": "A checkbox: 18px box with a clear resting border and a light check.\nCobalt fill when checked (or a dash when indeterminate), soft focus halo.\nPass `children` for a clickable label.\n\nUse for independent on/off choices in forms and multi-select in lists or\ntables. Not for settings that apply immediately (use Switch) or for picking\none of several options (use RadioGroup or Select). Group related boxes in a\nCheckboxGroup.\n\nOn touch screens a labelled box is 44px high to press, without growing. Put boxes under each other in a CheckboxGroup:\nit gives each its own 44px there.\n\nAccepts the Radix props the ERP used (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,\nand exposes `data-state=\"checked|unchecked|indeterminate\"` on the root.",
+      "docs": "A checkbox: 18px box with a clear resting border and a light check.\nCobalt fill when checked (or a dash when indeterminate), soft focus halo.\nPass `children` for a clickable label.\n\nUse for independent on/off choices in forms and multi-select in lists or\ntables. Not for settings that apply immediately (use Switch) or for picking\none of several options (use RadioGroup or Select). Group related boxes in a\nCheckboxGroup.\n\nOn touch screens a labelled box is 44px high to press, without growing. Put boxes under each other in a CheckboxGroup:\nit gives each its own 44px there. A box without a label reaches 6px around itself, so that it leaves its neighbours alone.\n\nAccepts the Radix props of the older wrapper (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,\nand exposes `data-state=\"checked|unchecked|indeterminate\"` on the root.",
       "whenToUse": [
         "Independent yes/no answers in a form that is submitted later.",
         "Selecting rows in a list or table (with indeterminate for “select all”).",
@@ -16172,7 +16172,7 @@
           "name": "maxSize",
           "type": "number",
           "required": false,
-          "description": "Maximum bytes per file.",
+          "description": "Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both \"5 MB\".",
           "source": "kit"
         },
         {
@@ -16180,7 +16180,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Allow several files in file drop zone; enable it when the upload accepts a batch.",
+          "description": "Accept several files at once.",
           "source": "kit"
         },
         {
@@ -19446,7 +19446,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
+          "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion.",
           "source": "kit"
         },
         {
@@ -24357,10 +24357,10 @@
       "category": "forms",
       "status": "stable",
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
-      "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ and `step`, counted from `minValue`. Only the arrows\nand buttons follow the step: a typed 15 stays 15. Tabular numerals.\n\n`3,80` is read as 3.8 in every language, never as 380. Decimals a format does not\nallow are rounded when the field loses focus.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).\nReplaces the ERP's FormattedNumberInput.",
+      "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ and `step`, counted from `minValue`. Only the arrows\nand buttons follow the step: a typed 15 stays 15. Tabular numerals.\n\n`3,80` is read as 3.8 in every language, never as 380. Decimals a format does not\nallow are rounded when the field loses focus.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).",
       "whenToUse": [
         "Money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
-        "ERP rates, capacity, estimates, billing and time entry."
+        "Rates, capacity, estimates, billing and time entry."
       ],
       "whenNotToUse": [
         "IDs, phone numbers, postcodes — use a text input.",
@@ -26617,7 +26617,8 @@
       "component": "PeekBody",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekBody is a part of Peek.",
+      "description": "The content of a Peek.",
+      "docs": "The content of a Peek. It scrolls, while the header and the footer stay in view.",
       "whenToUse": [
         "Use PeekBody when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -26681,7 +26682,8 @@
       "component": "PeekClose",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekClose is a part of Peek.",
+      "description": "A button that closes the Peek, for a Cancel or Done in its footer.",
+      "docs": "A button that closes the Peek, for a Cancel or Done in its footer.",
       "whenToUse": [
         "Use PeekClose when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -26836,7 +26838,8 @@
       "component": "PeekDescription",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekDescription is a part of Peek.",
+      "description": "One line under the title of a Peek, read out as its description.",
+      "docs": "One line under the title of a Peek, read out as its description.",
       "whenToUse": [
         "Use PeekDescription when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -26900,7 +26903,8 @@
       "component": "PeekFooter",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekFooter is a part of Peek.",
+      "description": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
+      "docs": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
       "whenToUse": [
         "Use PeekFooter when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -26964,7 +26968,8 @@
       "component": "PeekHeader",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekHeader is a part of Peek.",
+      "description": "Top row of a Peek: the title, the description and the actions beside them.",
+      "docs": "Top row of a Peek: the title, the description and the actions beside them.",
       "whenToUse": [
         "Use PeekHeader when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -27028,7 +27033,8 @@
       "component": "PeekTitle",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekTitle is a part of Peek.",
+      "description": "Names the record in a Peek, and names the panel for screen readers.",
+      "docs": "Names the record in a Peek, and names the panel for screen readers.",
       "whenToUse": [
         "Use PeekTitle when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -30134,7 +30140,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.",
-      "docs": "Pick exactly one of a few visible options (2–5). Arrow keys move and select.\n\nUse when every option should be visible at once (rule types, destinations).\nFor more options or tight space use Select; for on/off use Switch or\nCheckbox; for switching views use segmented Tabs.\n\nAccepts the Radix props the ERP used (`value`, `defaultValue`,\n`onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.\nWithout a `label`/`description` the root is a plain `grid gap-2` around the\nchildren, exactly like the old Radix wrapper.",
+      "docs": "Pick exactly one of a few visible options (2–5). Arrow keys move and select.\n\nUse when every option should be visible at once (rule types, destinations).\nFor more options or tight space use Select; for on/off use Switch or\nCheckbox; for switching views use segmented Tabs.\n\nAccepts the Radix props of the older wrapper (`value`, `defaultValue`,\n`onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.\nWithout a `label`/`description` the root is a plain `grid gap-2` around the\nchildren, exactly like the old Radix wrapper.\n\nOn touch screens the options of a group with a label or description stand further apart, and each is 44px high to\npress. In a plain group they stay where the app puts them and reach 4px above and below themselves.",
       "whenToUse": [
         "2–5 mutually exclusive options that should all be visible (rule type, destination)."
       ],
@@ -30364,8 +30370,8 @@
       "component": "RadioGroupItem",
       "category": "forms",
       "status": "stable",
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`).",
-      "docs": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.",
+      "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`).",
+      "docs": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.",
       "whenToUse": [
         "Use RadioGroupItem when composing RadioGroup.",
         "2–5 mutually exclusive options that should all be visible (rule type, destination)."
@@ -36752,7 +36758,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.",
-      "docs": "Pick a number (or a range with two thumbs) by dragging along a track:\n6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,\nPage Up/Down jump, Home/End go to the ends.\n\nUse for approximate values where the position matters more than the exact\nnumber (zoom, thresholds, budgets in a filter). For exact amounts use\nNumberField.\n\n`formatOptions` writes the value as money, a percentage or a unit that `Intl.NumberFormat` knows; `valueFormat`\nwrites it in any other way.\n\nAccepts the Radix props the ERP used (`value: number[]`, `defaultValue`,\n`onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so\n`components/ui/slider` can re-export it.",
+      "docs": "Pick a number (or a range with two thumbs) by dragging along a track:\n6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,\nPage Up/Down jump, Home/End go to the ends.\n\nUse for approximate values where the position matters more than the exact\nnumber (zoom, thresholds, budgets in a filter). For exact amounts use\nNumberField.\n\n`formatOptions` writes the value as money, a percentage or a unit that `Intl.NumberFormat` knows; `valueFormat`\nwrites it in any other way.\n\nAccepts the Radix props of the older wrapper (`value: number[]`, `defaultValue`,\n`onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so\n`components/ui/slider` can re-export it.",
       "whenToUse": [
         "Approximate values where position matters more than the exact number (zoom, thresholds, filter ranges)."
       ],
@@ -38612,7 +38618,7 @@
       "category": "forms",
       "status": "stable",
       "description": "32×18 pill toggle that turns cobalt when on, for settings that apply immediately.",
-      "docs": "An on/off toggle for settings that take effect immediately: a 32×18 pill\ntrack that turns cobalt when on. Pass `children` for a clickable label.\n\nUse for preferences and feature toggles that save on change. Not for form\nfields that are submitted later (use Checkbox) or for choosing between\nviews (use segmented Tabs).\n\nAccepts the Radix props the ERP used (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,\nand exposes `data-state=\"checked|unchecked\"` on the root.",
+      "docs": "An on/off toggle for settings that take effect immediately: a 32×18 pill\ntrack that turns cobalt when on. Pass `children` for a clickable label.\n\nUse for preferences and feature toggles that save on change. Not for form\nfields that are submitted later (use Checkbox) or for choosing between\nviews (use segmented Tabs).\n\nOn touch screens it is 44px high to press, without growing.\n\nAccepts the Radix props of the older wrapper (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,\nand exposes `data-state=\"checked|unchecked\"` on the root.",
       "whenToUse": [
         "Preferences and feature toggles that save on change (record calls, notifications)."
       ],
@@ -39071,7 +39077,8 @@
       "component": "TableBody",
       "category": "data-display",
       "status": "stable",
-      "description": "TableBody is a part of Table.",
+      "description": "The data rows of a Table.",
+      "docs": "The data rows of a Table.",
       "whenToUse": [
         "Use TableBody when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -39128,7 +39135,8 @@
       "component": "TableCell",
       "category": "data-display",
       "status": "stable",
-      "description": "TableCell is a part of Table.",
+      "description": "One value in a row of a Table.",
+      "docs": "One value in a row of a Table. `align=\"end\"` lines numbers up under each other.",
       "whenToUse": [
         "Use TableCell when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -39193,7 +39201,8 @@
       "component": "TableFooter",
       "category": "data-display",
       "status": "stable",
-      "description": "TableFooter is a part of Table.",
+      "description": "The closing rows of a Table, for totals.",
+      "docs": "The closing rows of a Table, for totals.",
       "whenToUse": [
         "Use TableFooter when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -39250,7 +39259,8 @@
       "component": "TableHead",
       "category": "data-display",
       "status": "stable",
-      "description": "TableHead is a part of Table.",
+      "description": "The name of a column.",
+      "docs": "The name of a column. Align it like the cells under it.",
       "whenToUse": [
         "Use TableHead when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -39315,7 +39325,8 @@
       "component": "TableHeader",
       "category": "data-display",
       "status": "stable",
-      "description": "TableHeader is a part of Table.",
+      "description": "The header rows of a Table: one TableRow with a TableHead for each column.",
+      "docs": "The header rows of a Table: one TableRow with a TableHead for each column.",
       "whenToUse": [
         "Use TableHeader when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -39372,7 +39383,8 @@
       "component": "TableRow",
       "category": "data-display",
       "status": "stable",
-      "description": "TableRow is a part of Table.",
+      "description": "One row of a Table, with the same hover and selected tint as a DataTable row.",
+      "docs": "One row of a Table, with the same hover and selected tint as a DataTable row.",
       "whenToUse": [
         "Use TableRow when composing Table.",
         "Displaying a small static table without sorting or selection."

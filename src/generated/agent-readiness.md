@@ -14,7 +14,7 @@
 - **AttachmentCard — composable:** No declared agent action or target adapter.
 - **AttachmentChip — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
 - **AttachmentList — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
-- **AttachmentPreview — documented:** No valid candidate tree: Prop item is not a literal or binding.
+- **AttachmentPreview — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop item is not a literal or binding.
 - **AudioPlayer — composable:** No declared agent action or target adapter.
 - **AuthLayout — documented:** No valid candidate tree: Prop header is not a literal or binding.; Element WorkspaceChooser is outside the Kit catalog.
 - **Avatar — composable:** No declared agent action or target adapter.

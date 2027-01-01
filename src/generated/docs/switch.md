@@ -14,7 +14,9 @@ Use for preferences and feature toggles that save on change. Not for form
 fields that are submitted later (use Checkbox) or for choosing between
 views (use segmented Tabs).
 
-Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
+On touch screens it is 44px high to press, without growing.
+
+Accepts the Radix props of the older wrapper (`checked`, `defaultChecked`,
 `onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,
 and exposes `data-state="checked|unchecked"` on the root.
 

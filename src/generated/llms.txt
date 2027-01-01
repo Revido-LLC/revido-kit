@@ -92,8 +92,8 @@ when selected.
 - [RadioCardGroup](https://kit.revido.co/components/radio-card-group.md) [beta]: A RadioGroup whose options are cards (`RadioCard`), stacked or side by side
 (`orientation="horizontal"`).
 - [RadioGroup](https://kit.revido.co/components/radio-group.md): Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.
-- [RadioGroupItem](https://kit.revido.co/components/radio-group-item.md): Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
-paired with a sibling `<label htmlFor>`).
+- [RadioGroupItem](https://kit.revido.co/components/radio-group-item.md): Radix-compatible name for `Radio` (`<RadioGroupItem value id />`
+with your own `<label htmlFor>`).
 - [RangeCalendar](https://kit.revido.co/components/range-calendar.md): Calendar for picking a start and end date: cobalt caps at the ends joined
 by a soft cobalt band (previewed while you hover after the first click).
 - [RecipientField](https://kit.revido.co/components/recipient-field.md) [beta]: One line of people with an e-mail address, as chips.
@@ -204,12 +204,12 @@ property slots.
 - [StatusIcon](https://kit.revido.co/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.
 - [StatusLabel](https://kit.revido.co/components/status-label.md): Status icon + status name — the standard way to show a work item's status.
 - [Table](https://kit.revido.co/components/table.md): A plain semantic table with the same light header band and rows as DataTable and DataGrid.
-- [TableBody](https://kit.revido.co/components/table-body.md): TableBody is a part of Table.
-- [TableCell](https://kit.revido.co/components/table-cell.md): TableCell is a part of Table.
-- [TableFooter](https://kit.revido.co/components/table-footer.md): TableFooter is a part of Table.
-- [TableHead](https://kit.revido.co/components/table-head.md): TableHead is a part of Table.
-- [TableHeader](https://kit.revido.co/components/table-header.md): TableHeader is a part of Table.
-- [TableRow](https://kit.revido.co/components/table-row.md): TableRow is a part of Table.
+- [TableBody](https://kit.revido.co/components/table-body.md): The data rows of a Table.
+- [TableCell](https://kit.revido.co/components/table-cell.md): One value in a row of a Table.
+- [TableFooter](https://kit.revido.co/components/table-footer.md): The closing rows of a Table, for totals.
+- [TableHead](https://kit.revido.co/components/table-head.md): The name of a column.
+- [TableHeader](https://kit.revido.co/components/table-header.md): The header rows of a Table: one TableRow with a TableHead for each column.
+- [TableRow](https://kit.revido.co/components/table-row.md): One row of a Table, with the same hover and selected tint as a DataTable row.
 - [TableTitle](https://kit.revido.co/components/table-title.md): First cell of a row that carries two lines: the title, a Link or text, over a quieter detail.
 - [Timeline](https://kit.revido.co/components/timeline.md): Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.
 - [TimelineItem](https://kit.revido.co/components/timeline-item.md): Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list.
@@ -267,12 +267,12 @@ at a specific image (`index`).
 Space or ArrowDown.
 - [OverlayHost](https://kit.revido.co/components/overlay-host.md): Portal boundary that keeps Kit overlays inside a foreign modal's content.
 - [Peek](https://kit.revido.co/components/peek.md): Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.
-- [PeekBody](https://kit.revido.co/components/peek-body.md): PeekBody is a part of Peek.
-- [PeekClose](https://kit.revido.co/components/peek-close.md): PeekClose is a part of Peek.
-- [PeekDescription](https://kit.revido.co/components/peek-description.md): PeekDescription is a part of Peek.
-- [PeekFooter](https://kit.revido.co/components/peek-footer.md): PeekFooter is a part of Peek.
-- [PeekHeader](https://kit.revido.co/components/peek-header.md): PeekHeader is a part of Peek.
-- [PeekTitle](https://kit.revido.co/components/peek-title.md): PeekTitle is a part of Peek.
+- [PeekBody](https://kit.revido.co/components/peek-body.md): The content of a Peek.
+- [PeekClose](https://kit.revido.co/components/peek-close.md): A button that closes the Peek, for a Cancel or Done in its footer.
+- [PeekDescription](https://kit.revido.co/components/peek-description.md): One line under the title of a Peek, read out as its description.
+- [PeekFooter](https://kit.revido.co/components/peek-footer.md): Actions at the bottom of a Peek, under a line: open the full record, or save.
+- [PeekHeader](https://kit.revido.co/components/peek-header.md): Top row of a Peek: the title, the description and the actions beside them.
+- [PeekTitle](https://kit.revido.co/components/peek-title.md): Names the record in a Peek, and names the panel for screen readers.
 - [Popover](https://kit.revido.co/components/popover.md): Floating panel anchored to a trigger for quick edits, pickers and previews.
 - [PopoverTrigger](https://kit.revido.co/components/popover-trigger.md): Opens a `Popover` placed after its trigger.
 - [RecordCommentStream](https://kit.revido.co/components/record-comment-stream.md): One chronological conversation after the record body: quiet interleaved events, expandable history, composer last.

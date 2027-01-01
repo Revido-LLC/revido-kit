@@ -19,12 +19,11 @@ allow are rounded when the field loses focus.
 Use for any numeric value a person types: `{ style: "currency", currency: "EUR" }`
 for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
 codes (use a text input) and not for rough values (use Slider).
-Replaces the ERP's FormattedNumberInput.
 
 ## When to use
 
 - Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
-- ERP rates, capacity, estimates, billing and time entry.
+- Rates, capacity, estimates, billing and time entry.
 
 ## When not to use
 

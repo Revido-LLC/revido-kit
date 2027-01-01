@@ -1662,11 +1662,11 @@ export const manifest: KitManifest = {
           "id": "attachment-preview/plain-text",
           "description": "Wrapped monospace text stays readable and signals a truncated response.",
           "element": {"type":"AttachmentPreview","props":{}},
-          "unsupported": "Prop item is not a literal or binding."
+          "unsupported": "Example requires local variables, functions or state."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Prop item is not a literal or binding."],
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop item is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"content.onRetry","reason":"Event handler; use component events/actions with an app binding."},
@@ -12967,8 +12967,8 @@ export const manifest: KitManifest = {
         "properties": {
           "label": {"type":"string","description":"Visible and accessible label."},
           "accept": {"type":"array","items":{"type":"string"},"description":"MIME types, wildcard MIME families, or extensions (for example image/*, .pdf).","default":[]},
-          "maxSize": {"type":"number","description":"Maximum bytes per file."},
-          "multiple": {"type":"boolean","description":"Allow several files in file drop zone; enable it when the upload accepts a batch.","default":true},
+          "maxSize": {"type":"number","description":"Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both \"5 MB\"."},
+          "multiple": {"type":"boolean","description":"Accept several files at once.","default":true},
           "isDisabled": {"type":"boolean","description":"Turns the drop zone off.","default":false},
           "children": {"x-kit":"node"},
           "className": {
@@ -15518,7 +15518,7 @@ export const manifest: KitManifest = {
           },
           "motion": {
             "type": "boolean",
-            "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
+            "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion.",
             "default": true
           }
         },
@@ -18544,7 +18544,7 @@ export const manifest: KitManifest = {
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
       "whenToUse": [
         "Money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
-        "ERP rates, capacity, estimates, billing and time entry."
+        "Rates, capacity, estimates, billing and time entry."
       ],
       "whenNotToUse": ["IDs, phone numbers, postcodes — use a text input.","Rough values — use Slider."],
       "props": {
@@ -19990,7 +19990,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekBody is a part of Peek.",
+      "description": "The content of a Peek.",
       "whenToUse": ["Use PeekBody in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -20047,7 +20047,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekClose is a part of Peek.",
+      "description": "A button that closes the Peek, for a Cancel or Done in its footer.",
       "whenToUse": ["Use PeekClose in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -20162,7 +20162,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekDescription is a part of Peek.",
+      "description": "One line under the title of a Peek, read out as its description.",
       "whenToUse": ["Use PeekDescription in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -20219,7 +20219,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekFooter is a part of Peek.",
+      "description": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
       "whenToUse": ["Use PeekFooter in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -20276,7 +20276,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekHeader is a part of Peek.",
+      "description": "Top row of a Peek: the title, the description and the actions beside them.",
       "whenToUse": ["Use PeekHeader in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -20333,7 +20333,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekTitle is a part of Peek.",
+      "description": "Names the record in a Peek, and names the panel for screen readers.",
       "whenToUse": ["Use PeekTitle in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -22057,7 +22057,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "forms",
       "import": "@revido/kit",
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`).",
+      "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`).",
       "whenToUse": ["Use RadioGroupItem in RadioGroup."],
       "whenNotToUse": ["Use RadioGroup for the full pattern."],
       "props": {
@@ -29782,7 +29782,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableBody is a part of Table.",
+      "description": "The data rows of a Table.",
       "whenToUse": ["Use TableBody in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -29871,7 +29871,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableCell is a part of Table.",
+      "description": "One value in a row of a Table.",
       "whenToUse": ["Use TableCell in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -29967,7 +29967,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableFooter is a part of Table.",
+      "description": "The closing rows of a Table, for totals.",
       "whenToUse": ["Use TableFooter in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -30010,7 +30010,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableHead is a part of Table.",
+      "description": "The name of a column.",
       "whenToUse": ["Use TableHead in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -30106,7 +30106,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableHeader is a part of Table.",
+      "description": "The header rows of a Table: one TableRow with a TableHead for each column.",
       "whenToUse": ["Use TableHeader in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -30195,7 +30195,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableRow is a part of Table.",
+      "description": "One row of a Table, with the same hover and selected tint as a DataTable row.",
       "whenToUse": ["Use TableRow in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {

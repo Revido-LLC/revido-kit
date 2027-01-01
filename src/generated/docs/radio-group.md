@@ -13,10 +13,13 @@ Use when every option should be visible at once (rule types, destinations).
 For more options or tight space use Select; for on/off use Switch or
 Checkbox; for switching views use segmented Tabs.
 
-Accepts the Radix props the ERP used (`value`, `defaultValue`,
+Accepts the Radix props of the older wrapper (`value`, `defaultValue`,
 `onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.
 Without a `label`/`description` the root is a plain `grid gap-2` around the
 children, exactly like the old Radix wrapper.
+
+On touch screens the options of a group with a label or description stand further apart, and each is 44px high to
+press. In a plain group they stay where the app puts them and reach 4px above and below themselves.
 
 ## When to use
 

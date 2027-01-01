@@ -92,8 +92,8 @@ when selected.
 - [RadioCardGroup](https://kit.revido.co/components/radio-card-group.md) [beta]: A RadioGroup whose options are cards (`RadioCard`), stacked or side by side
 (`orientation="horizontal"`).
 - [RadioGroup](https://kit.revido.co/components/radio-group.md): Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.
-- [RadioGroupItem](https://kit.revido.co/components/radio-group-item.md): Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
-paired with a sibling `<label htmlFor>`).
+- [RadioGroupItem](https://kit.revido.co/components/radio-group-item.md): Radix-compatible name for `Radio` (`<RadioGroupItem value id />`
+with your own `<label htmlFor>`).
 - [RangeCalendar](https://kit.revido.co/components/range-calendar.md): Calendar for picking a start and end date: cobalt caps at the ends joined
 by a soft cobalt band (previewed while you hover after the first click).
 - [RecipientField](https://kit.revido.co/components/recipient-field.md) [beta]: One line of people with an e-mail address, as chips.
@@ -204,12 +204,12 @@ property slots.
 - [StatusIcon](https://kit.revido.co/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.
 - [StatusLabel](https://kit.revido.co/components/status-label.md): Status icon + status name — the standard way to show a work item's status.
 - [Table](https://kit.revido.co/components/table.md): A plain semantic table with the same light header band and rows as DataTable and DataGrid.
-- [TableBody](https://kit.revido.co/components/table-body.md): TableBody is a part of Table.
-- [TableCell](https://kit.revido.co/components/table-cell.md): TableCell is a part of Table.
-- [TableFooter](https://kit.revido.co/components/table-footer.md): TableFooter is a part of Table.
-- [TableHead](https://kit.revido.co/components/table-head.md): TableHead is a part of Table.
-- [TableHeader](https://kit.revido.co/components/table-header.md): TableHeader is a part of Table.
-- [TableRow](https://kit.revido.co/components/table-row.md): TableRow is a part of Table.
+- [TableBody](https://kit.revido.co/components/table-body.md): The data rows of a Table.
+- [TableCell](https://kit.revido.co/components/table-cell.md): One value in a row of a Table.
+- [TableFooter](https://kit.revido.co/components/table-footer.md): The closing rows of a Table, for totals.
+- [TableHead](https://kit.revido.co/components/table-head.md): The name of a column.
+- [TableHeader](https://kit.revido.co/components/table-header.md): The header rows of a Table: one TableRow with a TableHead for each column.
+- [TableRow](https://kit.revido.co/components/table-row.md): One row of a Table, with the same hover and selected tint as a DataTable row.
 - [TableTitle](https://kit.revido.co/components/table-title.md): First cell of a row that carries two lines: the title, a Link or text, over a quieter detail.
 - [Timeline](https://kit.revido.co/components/timeline.md): Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.
 - [TimelineItem](https://kit.revido.co/components/timeline-item.md): Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list.
@@ -267,12 +267,12 @@ at a specific image (`index`).
 Space or ArrowDown.
 - [OverlayHost](https://kit.revido.co/components/overlay-host.md): Portal boundary that keeps Kit overlays inside a foreign modal's content.
 - [Peek](https://kit.revido.co/components/peek.md): Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.
-- [PeekBody](https://kit.revido.co/components/peek-body.md): PeekBody is a part of Peek.
-- [PeekClose](https://kit.revido.co/components/peek-close.md): PeekClose is a part of Peek.
-- [PeekDescription](https://kit.revido.co/components/peek-description.md): PeekDescription is a part of Peek.
-- [PeekFooter](https://kit.revido.co/components/peek-footer.md): PeekFooter is a part of Peek.
-- [PeekHeader](https://kit.revido.co/components/peek-header.md): PeekHeader is a part of Peek.
-- [PeekTitle](https://kit.revido.co/components/peek-title.md): PeekTitle is a part of Peek.
+- [PeekBody](https://kit.revido.co/components/peek-body.md): The content of a Peek.
+- [PeekClose](https://kit.revido.co/components/peek-close.md): A button that closes the Peek, for a Cancel or Done in its footer.
+- [PeekDescription](https://kit.revido.co/components/peek-description.md): One line under the title of a Peek, read out as its description.
+- [PeekFooter](https://kit.revido.co/components/peek-footer.md): Actions at the bottom of a Peek, under a line: open the full record, or save.
+- [PeekHeader](https://kit.revido.co/components/peek-header.md): Top row of a Peek: the title, the description and the actions beside them.
+- [PeekTitle](https://kit.revido.co/components/peek-title.md): Names the record in a Peek, and names the panel for screen readers.
 - [Popover](https://kit.revido.co/components/popover.md): Floating panel anchored to a trigger for quick edits, pickers and previews.
 - [PopoverTrigger](https://kit.revido.co/components/popover-trigger.md): Opens a `Popover` placed after its trigger.
 - [RecordCommentStream](https://kit.revido.co/components/record-comment-stream.md): One chronological conversation after the record body: quiet interleaved events, expandable history, composer last.
@@ -3898,7 +3898,11 @@ Wrapped monospace text stays readable and signals a truncated response.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<AttachmentPreview item={file} content={{ kind: "text", text: fileText }} onOpenChange={setOpen} />
+import { AttachmentPreview, type AttachmentItem } from "@revido/kit";
+
+const [file, setFile] = useState<AttachmentItem | null>(null);
+<AttachmentPreview item={file} content={{ kind: "text", text: fileText }}
+  onOpenChange={(open) => { if (!open) setFile(null); }} />
 ```
 
 ### Markdown
@@ -4373,7 +4377,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `attachment-preview/plain-text` — Wrapped monospace text stays readable and signals a truncated response. (documented: Prop item is not a literal or binding.)
+- `attachment-preview/plain-text` — Wrapped monospace text stays readable and signals a truncated response. (documented: Example requires local variables, functions or state.)
 
 ## Unsupported props
 
@@ -6692,7 +6696,7 @@ const [confirmed, setConfirmed] = useState(0);
 
 ### Toggle (pressed)
 
-`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).
+`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (for example the assistant button in an app header).
 
 Usage fragment · Supply the application values shown below.
 
@@ -11211,9 +11215,9 @@ one of several options (use RadioGroup or Select). Group related boxes in a
 CheckboxGroup.
 
 On touch screens a labelled box is 44px high to press, without growing. Put boxes under each other in a CheckboxGroup:
-it gives each its own 44px there.
+it gives each its own 44px there. A box without a label reaches 6px around itself, so that it leaves its neighbours alone.
 
-Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
+Accepts the Radix props of the older wrapper (`checked`, `defaultChecked`,
 `onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,
 and exposes `data-state="checked|unchecked|indeterminate"` on the root.
 
@@ -32873,8 +32877,8 @@ label/empty-state props still take precedence. The complete catalog is in
 | `onFiles` (required) | `(files: File[]) => void` |  | Called only when the entire selection is valid; an invalid batch is rejected atomically. |
 | `accept` | `string[]` | `[]` | MIME types, wildcard MIME families, or extensions (for example image/*, .pdf). |
 | `isDisabled` | `boolean` | `false` | Turns the drop zone off. |
-| `maxSize` | `number` |  | Maximum bytes per file. |
-| `multiple` | `boolean` | `true` | Allow several files in file drop zone; enable it when the upload accepts a batch. |
+| `maxSize` | `number` |  | Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both "5 MB". |
+| `multiple` | `boolean` | `true` | Accept several files at once. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -32951,11 +32955,11 @@ Usage fragment · Supply the application values shown below.
     },
     "maxSize": {
       "type": "number",
-      "description": "Maximum bytes per file."
+      "description": "Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both \"5 MB\"."
     },
     "multiple": {
       "type": "boolean",
-      "description": "Allow several files in file drop zone; enable it when the upload accepts a batch.",
+      "description": "Accept several files at once.",
       "default": true
     },
     "isDisabled": {
@@ -39349,7 +39353,7 @@ Also provides motion for the Kit's animated components (see `motion`) and the pl
 | `children` (required) | `ReactNode` |  | The app. |
 | `locale` | `string` |  | BCP 47 locale for dates, numbers and calendars (e.g. "nl-NL"). Defaults to the browser locale. |
 | `messages` | `Partial<Record<"“{address}” is not a valid email address" \| "(opens in a new tab)" \| "{action} {label}" \| "{actor} suggests" \| "{actor} suggests {description…` |  | Kit-owned visible and accessible copy; partial catalogs retain English defaults. |
-| `motion` | `boolean` | `true` | Sets up motion: `LazyMotion` with lazily loaded features, and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and Disclosure animate with motion's `m` components, which only move inside LazyMotion; without it a Sheet stays off-screen. Default `true`. Pass `false` only when the app already wraps the Kit in its own LazyMotion (the Revido ERP does). |
+| `motion` | `boolean` | `true` | Sets up motion: `LazyMotion` with lazily loaded features, and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and Disclosure animate with motion's `m` components, which only move inside LazyMotion; without it a Sheet stays off-screen. Default `true`. Pass `false` only when the app already wraps the Kit in its own LazyMotion. |
 | `navigate` | `((href: string) => void)` |  | Client-side navigation for every Kit link and `href` button. Framework-agnostic: pass your router's push (Next: use NextKitProvider). |
 | `useHref` | `((href: string) => string)` |  | Turns router hrefs into real hrefs (e.g. a basePath). |
 
@@ -39409,7 +39413,7 @@ Usage fragment · Supply the application values shown below.
     },
     "motion": {
       "type": "boolean",
-      "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
+      "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion.",
       "default": true
     }
   },
@@ -47066,12 +47070,11 @@ allow are rounded when the field loses focus.
 Use for any numeric value a person types: `{ style: "currency", currency: "EUR" }`
 for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
 codes (use a text input) and not for rough values (use Slider).
-Replaces the ERP's FormattedNumberInput.
 
 ## When to use
 
 - Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
-- ERP rates, capacity, estimates, billing and time entry.
+- Rates, capacity, estimates, billing and time entry.
 
 ## When not to use
 
@@ -50796,12 +50799,14 @@ Usage fragment · Supply the application values shown below.
 
 # PeekBody
 
-> PeekBody is a part of Peek.
+> The content of a Peek.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekBody } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-body
+
+The content of a Peek. It scrolls, while the header and the footer stay in view.
 
 ## When to use
 
@@ -50902,12 +50907,14 @@ Usage fragment · Supply the application values shown below.
 
 # PeekClose
 
-> PeekClose is a part of Peek.
+> A button that closes the Peek, for a Cancel or Done in its footer.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekClose } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-close
+
+A button that closes the Peek, for a Cancel or Done in its footer.
 
 ## When to use
 
@@ -51188,12 +51195,14 @@ Usage fragment · Supply the application values shown below.
 
 # PeekDescription
 
-> PeekDescription is a part of Peek.
+> One line under the title of a Peek, read out as its description.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekDescription } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-description
+
+One line under the title of a Peek, read out as its description.
 
 ## When to use
 
@@ -51300,12 +51309,14 @@ Usage fragment · Supply the application values shown below.
 
 # PeekFooter
 
-> PeekFooter is a part of Peek.
+> Actions at the bottom of a Peek, under a line: open the full record, or save.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekFooter } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-footer
+
+Actions at the bottom of a Peek, under a line: open the full record, or save.
 
 ## When to use
 
@@ -51412,12 +51423,14 @@ Usage fragment · Supply the application values shown below.
 
 # PeekHeader
 
-> PeekHeader is a part of Peek.
+> Top row of a Peek: the title, the description and the actions beside them.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekHeader } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-header
+
+Top row of a Peek: the title, the description and the actions beside them.
 
 ## When to use
 
@@ -51518,12 +51531,14 @@ Usage fragment · Supply the application values shown below.
 
 # PeekTitle
 
-> PeekTitle is a part of Peek.
+> Names the record in a Peek, and names the panel for screen readers.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekTitle } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-title
+
+Names the record in a Peek, and names the panel for screen readers.
 
 ## When to use
 
@@ -56890,10 +56905,13 @@ Use when every option should be visible at once (rule types, destinations).
 For more options or tight space use Select; for on/off use Switch or
 Checkbox; for switching views use segmented Tabs.
 
-Accepts the Radix props the ERP used (`value`, `defaultValue`,
+Accepts the Radix props of the older wrapper (`value`, `defaultValue`,
 `onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.
 Without a `label`/`description` the root is a plain `grid gap-2` around the
 children, exactly like the old Radix wrapper.
+
+On touch screens the options of a group with a label or description stand further apart, and each is 44px high to
+press. In a plain group they stay where the app puts them and reach 4px above and below themselves.
 
 ## When to use
 
@@ -57153,16 +57171,16 @@ Usage fragment · Supply the application values shown below.
 
 # RadioGroupItem
 
-> Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
-paired with a sibling `<label htmlFor>`).
+> Radix-compatible name for `Radio` (`<RadioGroupItem value id />`
+with your own `<label htmlFor>`).
 
 - Status: **stable**
 - Category: Forms
 - Import: `import { RadioGroupItem } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/radio-group-item
 
-Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
-paired with a sibling `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
+Radix-compatible name for `Radio` (`<RadioGroupItem value id />`
+with your own `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
 
 ## When to use
 
@@ -70874,7 +70892,7 @@ NumberField.
 `formatOptions` writes the value as money, a percentage or a unit that `Intl.NumberFormat` knows; `valueFormat`
 writes it in any other way.
 
-Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
+Accepts the Radix props of the older wrapper (`value: number[]`, `defaultValue`,
 `onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so
 `components/ui/slider` can re-export it.
 
@@ -74082,7 +74100,9 @@ Use for preferences and feature toggles that save on change. Not for form
 fields that are submitted later (use Checkbox) or for choosing between
 views (use segmented Tabs).
 
-Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
+On touch screens it is 44px high to press, without growing.
+
+Accepts the Radix props of the older wrapper (`checked`, `defaultChecked`,
 `onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,
 and exposes `data-state="checked|unchecked"` on the root.
 
@@ -74772,12 +74792,14 @@ Usage fragment · Supply the application values shown below.
 
 # TableBody
 
-> TableBody is a part of Table.
+> The data rows of a Table.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableBody } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-body
+
+The data rows of a Table.
 
 ## When to use
 
@@ -74883,12 +74905,14 @@ Usage fragment · Supply the application values shown below.
 
 # TableCell
 
-> TableCell is a part of Table.
+> One value in a row of a Table.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableCell } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-cell
+
+One value in a row of a Table. `align="end"` lines numbers up under each other.
 
 ## When to use
 
@@ -75006,12 +75030,14 @@ Usage fragment · Supply the application values shown below.
 
 # TableFooter
 
-> TableFooter is a part of Table.
+> The closing rows of a Table, for totals.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableFooter } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-footer
+
+The closing rows of a Table, for totals.
 
 ## When to use
 
@@ -75101,12 +75127,14 @@ Usage fragment · Supply the application values shown below.
 
 # TableHead
 
-> TableHead is a part of Table.
+> The name of a column.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableHead } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-head
+
+The name of a column. Align it like the cells under it.
 
 ## When to use
 
@@ -75224,12 +75252,14 @@ Usage fragment · Supply the application values shown below.
 
 # TableHeader
 
-> TableHeader is a part of Table.
+> The header rows of a Table: one TableRow with a TableHead for each column.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableHeader } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-header
+
+The header rows of a Table: one TableRow with a TableHead for each column.
 
 ## When to use
 
@@ -75335,12 +75365,14 @@ Usage fragment · Supply the application values shown below.
 
 # TableRow
 
-> TableRow is a part of Table.
+> One row of a Table, with the same hover and selected tint as a DataTable row.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableRow } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-row
+
+One row of a Table, with the same hover and selected tint as a DataTable row.
 
 ## When to use
 

@@ -1,11 +1,13 @@
 # PeekDescription
 
-> PeekDescription is a part of Peek.
+> One line under the title of a Peek, read out as its description.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekDescription } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-description
+
+One line under the title of a Peek, read out as its description.
 
 ## When to use
 

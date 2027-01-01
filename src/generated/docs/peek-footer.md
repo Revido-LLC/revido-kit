@@ -1,11 +1,13 @@
 # PeekFooter
 
-> PeekFooter is a part of Peek.
+> Actions at the bottom of a Peek, under a line: open the full record, or save.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekFooter } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-footer
+
+Actions at the bottom of a Peek, under a line: open the full record, or save.
 
 ## When to use
 

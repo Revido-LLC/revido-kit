@@ -1,15 +1,15 @@
 # RadioGroupItem
 
-> Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
-paired with a sibling `<label htmlFor>`).
+> Radix-compatible name for `Radio` (`<RadioGroupItem value id />`
+with your own `<label htmlFor>`).
 
 - Status: **stable**
 - Category: Forms
 - Import: `import { RadioGroupItem } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/radio-group-item
 
-Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
-paired with a sibling `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
+Radix-compatible name for `Radio` (`<RadioGroupItem value id />`
+with your own `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
 
 ## When to use
 

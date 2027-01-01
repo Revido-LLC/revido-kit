@@ -131,7 +131,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | editable-title/editable-title | `Edit {label}`; `Enter`; `Name…` |
 | email-message/email-message | `Attachments`; `Couldn't send`; `Date`; `Edit draft`; `Email from {sender}`; `From`; `Hide quoted text`; `Not sent`; `Retry`; `Sending…`; `Sent`; `Show details`; `Show quoted text`; `Subject`; `Unread`; `Unsent email from {sender}`; `bcc {recipients}`; `cc {recipients}`; `me`; `sending`; `sent`; `to {recipients}`; `{name} and {count} more` |
 | email-message/email-thread | `1 message`; `Last activity: {time}`; `Unread`; `{count} earlier messages`; `{count} messages` |
-| file-drop-zone/file-drop-zone | `Accepted: {types}. `; `All file types. `; `Choose files`; `Choose files for {label}`; `Choose only one file.`; `Could not read the dropped files. Choose the files again.`; `Drop files here or choose files`; `Maximum {maxSize} bytes per file.`; `{file}: exceeds the {maxSize} byte size limit.`; `{file}: file type is not accepted. Allowed: {types}.`; `{label} errors` |
+| file-drop-zone/file-drop-zone | `Accepted: {types}. `; `All file types. `; `Choose files`; `Choose files for {label}`; `Choose only one file.`; `Could not read the dropped files. Choose the files again.`; `Drop files here or choose files`; `Maximum {maxSize} bytes per file.`; `Maximum {size} per file.`; `{file}: exceeds the {maxSize} byte size limit.`; `{file}: file type is not accepted. Allowed: {types}.`; `{file}: larger than {size}.`; `{label} errors` |
 | file-preview/file-preview-dialog | `Download`; `Download the file to open it on your device.`; `Loading preview…`; `Preview isn't available for {type} files`; `Preview unavailable` |
 | file-preview/file-preview | `1 page`; `Archive`; `File`; `Fit to view`; `Fit to width`; `Loading preview…`; `Open in new tab`; `PDF`; `Page {page} of {total}`; `Presentation`; `Showing {shown} of {total} pages. Download the file to see the rest.`; `Spreadsheet`; `Zoom in`; `Zoom out`; `{count} pages` |
 | filter-bar/filter-bar | `Active filters`; `Add filter`; `All filters`; `Backspace`; `Clear`; `Clear all filters`; `Clear filters`; `Filter`; `Filters`; `Filter…`; `Loading options…`; `Next`; `Next results`; `No matching filters.`; `No matching options.`; `Previous`; `Previous results`; `Remove {label} filter`; `Search {label}…`; `is`; `is any of`; `is none of`; `is not`; `{count} selected`; `{count} selected in {label}`; `{label} operator`; `{label} values`; `{label} {operator} {values}`; `{label} · any of`; `{label}, {count} active` |
@@ -147,8 +147,9 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | list-view/list-view | `Drag`; `Drag {label}`; `Move down`; `Move up`; `Move {label} down`; `Move {label} up`; `Reordering is unavailable right now` |
 | menu/menu | `Context menu` |
 | message-preview/message-preview | `Not sent` |
+| message/message-actions | `Copied`; `Copy`; `Couldn't copy`; `Edit` |
 | message/message-group | `Answer actions`; `Copy answer` |
-| message/message | `+{count} more`; `Attachments`; `Copied`; `Copy`; `Couldn't copy`; `Edit`; `Message actions`; `This response did not finish. Review what was saved before retrying.`; `This response was cancelled. Any visible text is a saved partial response.` |
+| message/message | `+{count} more`; `Attachments`; `Message actions`; `This response did not finish. Review what was saved before retrying.`; `This response was cancelled. Any visible text is a saved partial response.` |
 | meter/meter | `Not started`; `Remaining`; `projected`; `{value} of {total}` |
 | model-picker/model-picker | `${input} / ${output} per M`; `Default`; `Loading models…`; `Model: {label}`; `Models`; `No models match`; `Search models`; `Select model`; `{amount} context` |
 | multi-combobox/multi-combobox | `Backspace`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Selected values`; `Show options` |

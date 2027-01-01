@@ -59,7 +59,11 @@ Wrapped monospace text stays readable and signals a truncated response.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<AttachmentPreview item={file} content={{ kind: "text", text: fileText }} onOpenChange={setOpen} />
+import { AttachmentPreview, type AttachmentItem } from "@revido/kit";
+
+const [file, setFile] = useState<AttachmentItem | null>(null);
+<AttachmentPreview item={file} content={{ kind: "text", text: fileText }}
+  onOpenChange={(open) => { if (!open) setFile(null); }} />
 ```
 
 ### Markdown
@@ -534,7 +538,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `attachment-preview/plain-text` — Wrapped monospace text stays readable and signals a truncated response. (documented: Prop item is not a literal or binding.)
+- `attachment-preview/plain-text` — Wrapped monospace text stays readable and signals a truncated response. (documented: Example requires local variables, functions or state.)
 
 ## Unsupported props
 

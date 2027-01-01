@@ -52,7 +52,7 @@ export function ComposerShell({ "data-slot": slot, elevation, isCompact = false,
           {/* Rows wrap and grow; past this height they scroll, so the text below stays in reach on a phone. */}
           {/* The fade is a mask, which also cuts off a focus ring, so the ring is drawn around it. */}
           <div className="rounded-sm has-[>:focus-visible]:ring-2 has-[>:focus-visible]:ring-ring">
-            <ScrollRegion skipWhenTabbable className={cn("flex max-h-[min(12rem,30dvh)] flex-col gap-2 overflow-y-auto scrollbar-subtle scroll-fade-y focus-visible:ring-0", raised && look.inset)}>{header}</ScrollRegion>
+            <ScrollRegion skipWhenTabbable fades className={cn("flex max-h-[min(12rem,30dvh)] flex-col gap-2 overflow-y-auto scrollbar-subtle focus-visible:ring-0", raised && look.inset)}>{header}</ScrollRegion>
           </div>
         </div>
       ) : null}

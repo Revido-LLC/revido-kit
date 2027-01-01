@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from
 import { Info, Plus } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { observeResize } from "../../lib/use-resize-observer";
+import { useScrollFade } from "../../lib/use-scroll-fade";
 import { surfaceTier } from "../../lib/surface-styles";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -32,6 +33,7 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
   const breakout = gutter?.edge ?? false;
   const laneGutter = breakout || !gutter?.inset;
   const [scrollable, setScrollable] = useState(false);
+  useScrollFade(boardRef, "x", scrollable);
 
   useEffect(() => {
     const board = boardRef.current;

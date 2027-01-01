@@ -1,12 +1,13 @@
 "use client";
 
-import type { HTMLAttributes, ReactNode, Ref } from "react";
+import { useRef, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
 import { useKitMessages } from "../providers/kit-messages";
 import { CHART_TONE_CLASS, chartToneFor, reportedValue, type ChartTone } from "./chart-scale";
 import { cn } from "./cn";
 import { cachedNumberFormat } from "./intl-formatters";
+import { useScrollFade } from "./use-scroll-fade";
 
 /**
  * Everything around the marks of a Kit chart. A chart draws its own bars, lines and tooltips; its frame, legend, axes,
@@ -184,6 +185,8 @@ export interface VerticalPlotProps {
 
 /** Value axis and gridlines around upright marks, which scroll sideways when they do not fit; the edge that has more then fades. @internal */
 export function VerticalPlot({ slot, ticks, positionOf, format, children }: VerticalPlotProps) {
+  const scroller = useRef<HTMLDivElement>(null);
+  useScrollFade(scroller);
   const top = (tick: number, indexFromTop: number) => `${positionOf ? positionOf(tick) * 100 : (indexFromTop / (ticks.length - 1)) * 100}%`;
   const hasNegatives = ticks.some((tick) => tick < 0);
   return (
@@ -201,7 +204,7 @@ export function VerticalPlot({ slot, ticks, positionOf, format, children }: Vert
           } style={{ top: top(tick, index) }}>{format(tick)}</span>
         ))}
       </div></div>
-      <div data-slot={`${slot}-scroll`} className="min-w-0 flex-1 overflow-x-auto scroll-fade-x pt-5 pb-1">
+      <div ref={scroller} data-slot={`${slot}-scroll`} className="min-w-0 flex-1 overflow-x-auto scroll-fade-x pt-5 pb-1">
         <div className="relative min-w-max">
           <div aria-hidden className={
             // position-exception: chart marks and gridlines overlay the numeric plot

@@ -719,7 +719,7 @@ place of `sm:`, `md:`, `lg:` and `max-sm:`; without a scope they mean the same.
 | Class | Use for |
 |---|---|
 | `scrollbar-subtle` | Thin, token-coloured scrollbar on large scroll areas (boards, columns, long panels). |
-| `scroll-fade-x` | Fades the edge of a horizontally scrolling row (tab bars, chip rows) where more content is hidden; no fade when it fits. Pair it with a hidden scrollbar. Pure CSS (scroll-driven animation); browsers without scroll timelines show no fade. |
+| `scroll-fade-x` | Fades the edge of a horizontally scrolling row (tab bars, chip rows) where more content is hidden; no fade when it fits. Pair it with a hidden scrollbar. A scroll-driven animation in CSS. In a browser without scroll timelines the Kit's own components keep their fades with a small script; an element of yours shows none there, unless you set `--kit-fade-start` and `--kit-fade-end` to a width. |
 | `scroll-fade-y` | The same for a region that scrolls up and down, such as a list with a maximum height. |
 
 ## Developing the Kit

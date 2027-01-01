@@ -39,7 +39,7 @@ const OUTLINE_ITEMS = OUTLINE_QUESTIONS.map(({ id, text }) => ({ targetId: id, l
 
 function PanelOutlineScene() {
   const logRef = useRef<HTMLDivElement>(null);
-  return <div className="dark flex h-(--size-step-80) w-(--size-step-80) flex-col rounded-dialog border border-border-subtle bg-background text-foreground shadow-dialog"><header className="flex justify-end border-b border-border-subtle p-2"><ConversationOutlineButton items={OUTLINE_ITEMS} scrollContainer={logRef} /></header><Conversation logRef={logRef} width="full" density="compact" footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />} outline={OUTLINE_ITEMS}>
+  return <div className="dark flex h-(--size-step-80) w-(--size-step-80) max-w-full flex-col rounded-dialog border border-border-subtle bg-background text-foreground shadow-dialog"><header className="flex justify-end border-b border-border-subtle p-2"><ConversationOutlineButton items={OUTLINE_ITEMS} scrollContainer={logRef} /></header><Conversation logRef={logRef} width="full" density="compact" footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />} outline={OUTLINE_ITEMS}>
     {OUTLINE_QUESTIONS.map((question) => <Message key={question.id} id={question.id} from="user">{question.text}</Message>)}
   </Conversation></div>;
 }

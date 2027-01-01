@@ -26,7 +26,7 @@ export const { meta, examples } = defineExamples(
       invalid: { type: "boolean", default: false },
     },
     playground: ({ placeholder, disabled, invalid }) => (
-      <Textarea className="w-(--size-step-80)" aria-label="Note" placeholder={placeholder} disabled={disabled} aria-invalid={invalid || undefined} />
+      <Textarea className="w-(--size-step-80) max-w-full" aria-label="Note" placeholder={placeholder} disabled={disabled} aria-invalid={invalid || undefined} />
     ),
   },
   [
@@ -34,7 +34,7 @@ export const { meta, examples } = defineExamples(
       name: "Default",
       description: "Shows Textarea with its default props. Use it for notes, descriptions and comments — free text longer than one line.",
       render: () => (
-        <div className="flex w-(--size-step-80) flex-col gap-1.5">
+        <div className="flex w-(--size-step-80) max-w-full flex-col gap-1.5">
           <Label htmlFor="example-notes">Notes</Label>
           <Textarea id="example-notes" placeholder="Add a note…" />
         </div>
@@ -46,7 +46,7 @@ export const { meta, examples } = defineExamples(
       name: "Rows",
       description: "`rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.",
       render: () => (
-        <div className="flex w-(--size-step-80) flex-col gap-3">
+        <div className="flex w-(--size-step-80) max-w-full flex-col gap-3">
           <Textarea aria-label="Short reply" placeholder="Starts at one line" />
           <Textarea aria-label="Description" rows={5} placeholder="Starts at five lines" />
         </div>

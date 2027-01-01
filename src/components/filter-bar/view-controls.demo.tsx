@@ -129,7 +129,7 @@ export function ViewControlsDemo({ initialFilters = {}, initialSort = DEFAULT_SO
   };
 
   return (
-    <div className="w-full min-w-(--size-step-120) overflow-hidden rounded-card border border-border bg-background text-start">
+    <div className="w-full sm:min-w-(--size-step-120) overflow-hidden rounded-card border border-border bg-background text-start">
       <div className="flex h-row items-center gap-1 border-b border-border-subtle px-2">
         <Toolbar aria-label="View controls" className="min-w-0 flex-1">
           <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />

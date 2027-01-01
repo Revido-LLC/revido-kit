@@ -4999,7 +4999,7 @@
         {
           "path": "components/field-error.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
         }
       ],
       "meta": {
@@ -8486,7 +8486,7 @@
         {
           "path": "components/record-preview.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-preview\n// Supply your own: properties\nimport { RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-preview\n// Supply your own: properties\nimport { RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
         }
       ],
       "meta": {

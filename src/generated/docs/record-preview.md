@@ -46,7 +46,7 @@ Shows RecordPreview after its data has loaded. Use it to give an inline record c
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div className="w-(--popover-width-md)"><RecordPreview type="feature" displayId="HBR-WEB-1" title="Navigation" status={{ label: "In review", tone: "info" }} properties={properties} /></div>
+<div className="w-(--popover-width-md) max-w-full"><RecordPreview type="feature" displayId="HBR-WEB-1" title="Navigation" status={{ label: "In review", tone: "info" }} properties={properties} /></div>
 ```
 
 ### Loading and error
@@ -56,7 +56,7 @@ Shows loading and error with RecordPreview. Use it to give an inline record chip
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div className="w-(--popover-width-md)"><RecordPreview loading /></div>
+<div className="w-(--popover-width-md) max-w-full"><RecordPreview loading /></div>
 ```
 
 ## Tokens

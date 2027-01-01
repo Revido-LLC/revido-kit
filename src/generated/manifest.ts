@@ -3310,7 +3310,7 @@ export const manifest: KitManifest = {
           "description": "Hover strengthens the border; put the link or button inside.",
           "element": {
             "type": "Card",
-            "props": {"variant":"interactive","className":"w-(--size-step-72)"},
+            "props": {"variant":"interactive","className":"w-(--size-step-72) max-w-full"},
             "children": [
               {
                 "type": "CardHeader",
@@ -3604,7 +3604,7 @@ export const manifest: KitManifest = {
           "description": "Hover strengthens the border; put the link or button inside.",
           "element": {
             "type": "Card",
-            "props": {"variant":"interactive","className":"w-(--size-step-72)"},
+            "props": {"variant":"interactive","className":"w-(--size-step-72) max-w-full"},
             "children": [
               {
                 "type": "CardHeader",
@@ -15522,7 +15522,7 @@ export const manifest: KitManifest = {
         {
           "id": "launcher-button/title-only",
           "description": "Without a hint line or mark the launcher keeps its height and insets the text from the start.",
-          "element": {"type":"LauncherButton","props":{"className":"w-(--size-step-80)","title":"Write a reply…","shortcut":"mod+enter"}}
+          "element": {"type":"LauncherButton","props":{"className":"w-(--size-step-80) max-w-full","title":"Write a reply…","shortcut":"mod+enter"}}
         }
       ],
       "readiness": "composable",
@@ -20287,7 +20287,13 @@ export const manifest: KitManifest = {
           "description": "NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958` switches the picker to GB. Neighbours are pinned on top.",
           "element": {
             "type": "PhoneField",
-            "props": {"className":"w-(--size-step-80)","label":"Telefoonnummer","defaultCountry":"NL","preferredCountries":["NL","BE","DE"],"placeholder":"06 12345678"}
+            "props": {
+              "className": "w-(--size-step-80) max-w-full",
+              "label": "Telefoonnummer",
+              "defaultCountry": "NL",
+              "preferredCountries": ["NL","BE","DE"],
+              "placeholder": "06 12345678"
+            }
           }
         },
         {
@@ -27826,7 +27832,7 @@ export const manifest: KitManifest = {
         {
           "id": "slider/single-value",
           "description": "Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
-          "element": {"type":"Slider","props":{"className":"w-(--size-step-72)","label":"Confidence","showValue":true,"defaultValue":60}}
+          "element": {"type":"Slider","props":{"className":"w-(--size-step-72) max-w-full","label":"Confidence","showValue":true,"defaultValue":60}}
         },
         {
           "id": "slider/disabled",

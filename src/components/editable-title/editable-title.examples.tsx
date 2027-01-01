@@ -8,7 +8,7 @@ import { EditableTitle } from "./editable-title";
 function AlwaysInputDemo() {
   const [value, setValue] = useState("");
   return (
-    <div className="w-(--size-step-80)">
+    <div className="w-(--size-step-80) max-w-full">
       <EditableTitle mode="input" value={value} onChange={setValue} placeholder="New deal name…" autoFocus />
     </div>
   );
@@ -26,7 +26,7 @@ function CompactHeaderDemo() {
 function EditableTitlePlayground({ mode }: { mode: "clickToEdit" | "input" }) {
   const [value, setValue] = useState("Acme rollout");
   return (
-    <div className="w-(--size-step-80)">
+    <div className="w-(--size-step-80) max-w-full">
       <EditableTitle mode={mode} value={value} onChange={setValue} placeholder="Name…" />
     </div>
   );

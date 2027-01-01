@@ -91,7 +91,7 @@ export const { meta, examples } = defineExamples(
     preview: () => <PreviewPalette />,
     controls: { placeholder: { type: "text", default: "Search…" } },
     playground: ({ placeholder }) => (
-      <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
+      <div className="w-(--size-step-96) max-w-full overflow-hidden rounded-card border border-border">
         <Command label="Commands">
           <CommandInput placeholder={placeholder} />
           <CommandList>
@@ -108,7 +108,7 @@ export const { meta, examples } = defineExamples(
       name: "Inline",
       description: "A \"jump to\" picker in the page. Groups, keywords, shortcut hints and the empty state; the list scrolls inside itself.",
       render: () => (
-        <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
+        <div className="w-(--size-step-96) max-w-full overflow-hidden rounded-card border border-border">
           <Command label="Commands">
             <PaletteContent />
           </Command>
@@ -308,7 +308,7 @@ function RemoteExample() {
   }, [query]);
 
   return (
-    <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
+    <div className="w-(--size-step-96) max-w-full overflow-hidden rounded-card border border-border">
       <Command label="Search projects" shouldFilter={false}>
         <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
         <CommandList>

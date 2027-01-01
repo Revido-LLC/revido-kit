@@ -15847,7 +15847,7 @@
           "name": "Field anatomy",
           "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
           "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
         }
       ],
       "props": [
@@ -15951,7 +15951,7 @@
           "name": "Field anatomy",
           "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
           "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
         },
         {
           "name": "Compact control",
@@ -31913,12 +31913,12 @@
         {
           "name": "Loaded",
           "description": "Shows RecordPreview after its data has loaded. Use it to give an inline record chip a short, non-interactive preview.",
-          "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>"
+          "code": "<div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>"
         },
         {
           "name": "Loading and error",
           "description": "Shows loading and error with RecordPreview. Use it to give an inline record chip a short, non-interactive preview.",
-          "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview loading /></div>"
+          "code": "<div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview loading /></div>"
         }
       ],
       "props": [
@@ -32259,7 +32259,7 @@
         {
           "name": "Preview body",
           "description": "Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
-          "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview summary={summary} /></div>"
+          "code": "<div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview summary={summary} /></div>"
         },
         {
           "name": "Default density rows",

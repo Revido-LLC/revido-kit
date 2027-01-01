@@ -71,7 +71,7 @@ function Simulation() {
     }, ms);
   };
   return (
-    <div className="relative flex w-(--size-step-72) flex-col items-center gap-2 overflow-hidden rounded-control pt-4">
+    <div className="relative flex w-(--size-step-72) max-w-full flex-col items-center gap-2 overflow-hidden rounded-control pt-4">
       <div className={
         // position-exception: the example frame positions its progress overlay
         "pointer-events-none absolute inset-x-0 top-0 z-toast"

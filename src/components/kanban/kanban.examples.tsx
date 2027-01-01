@@ -59,7 +59,7 @@ export const { meta, examples } = defineExamples(
 </KanbanCard>` },
     { name: "Drop and empty states",
     description: "Shows drop and empty states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.", render: () => <ExampleMatrix label="Kanban drop states" rows={["Empty", "Drag over"] as const} columns={["Lane"] as const}
-      renderCell={(state) => <div className="flex h-(--size-step-48) w-(--size-step-72)">
+      renderCell={(state) => <div className="flex h-(--size-step-48) w-(--size-step-72) max-w-full">
         <KanbanColumn name={state === "Empty" ? "Todo" : "Doing"} count={0} statusIcon={state === "Empty" ? "todo" : "in-progress"} isOver={state === "Drag over"}>
           <KanbanEmptyState isOver={state === "Drag over"} message="No items" onAction={state === "Empty" ? () => {} : undefined} actionLabel="Add item" />
         </KanbanColumn>

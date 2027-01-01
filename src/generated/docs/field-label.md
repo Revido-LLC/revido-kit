@@ -73,7 +73,7 @@ import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName
 
 export default function InvalidReference() {
   return (
-  <TextField className={fieldStyles.root + " w-(--size-step-72)"} defaultValue="INV-" isInvalid>
+  <TextField className={fieldStyles.root + " w-(--size-step-72) max-w-full"} defaultValue="INV-" isInvalid>
     <FieldLabel>Invoice reference</FieldLabel>
     <div className={fieldControlVariants()}>
       <Input className={fieldInputClassName} />

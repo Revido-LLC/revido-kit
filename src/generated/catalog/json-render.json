@@ -38519,7 +38519,7 @@
             "type": "Card",
             "props": {
               "variant": "interactive",
-              "className": "w-(--size-step-72)"
+              "className": "w-(--size-step-72) max-w-full"
             },
             "children": [
               "element-1"
@@ -39012,7 +39012,7 @@
             "type": "Card",
             "props": {
               "variant": "interactive",
-              "className": "w-(--size-step-72)"
+              "className": "w-(--size-step-72) max-w-full"
             },
             "children": [
               "element-1"
@@ -43314,7 +43314,7 @@
           "element-0": {
             "type": "LauncherButton",
             "props": {
-              "className": "w-(--size-step-80)",
+              "className": "w-(--size-step-80) max-w-full",
               "title": "Write a reply…",
               "shortcut": "mod+enter"
             }
@@ -45761,7 +45761,7 @@
           "element-0": {
             "type": "PhoneField",
             "props": {
-              "className": "w-(--size-step-80)",
+              "className": "w-(--size-step-80) max-w-full",
               "label": "Telefoonnummer",
               "defaultCountry": "NL",
               "preferredCountries": [
@@ -49916,7 +49916,7 @@
           "element-0": {
             "type": "Slider",
             "props": {
-              "className": "w-(--size-step-72)",
+              "className": "w-(--size-step-72) max-w-full",
               "label": "Confidence",
               "showValue": true,
               "defaultValue": 60

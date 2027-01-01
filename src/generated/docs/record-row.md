@@ -52,7 +52,7 @@ Shows preview body with RecordRow. Use it to show mixed record summaries in a Re
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div className="w-(--popover-width-md)"><RecordPreview summary={summary} /></div>
+<div className="w-(--popover-width-md) max-w-full"><RecordPreview summary={summary} /></div>
 ```
 
 ### Default density rows

@@ -1,6 +1,7 @@
 import betterTailwind from "eslint-plugin-better-tailwindcss";
 import noKitRestyle from "./no-kit-restyle.js";
 import noCutOffButton from "./no-cut-off-button.js";
+import noMisuse from "./no-misuse.js";
 import noMargin from "./no-margin.js";
 import noOwnPart from "./no-own-part.js";
 import { DEFAULT_DOCS, restrictions, withoutScales, SYNTAX_RULES } from "./restrictions.js";
@@ -10,7 +11,7 @@ export { classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS, DEFAUL
 
 // One plugin object for every kitEslint() block: ESLint refuses two different
 // objects under the same plugin name when blocks overlap.
-const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-restyle-strict": noKitRestyle, "no-margin": noMargin, "no-cut-off-button": noCutOffButton, "no-own-part": noOwnPart } };
+const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-restyle-strict": noKitRestyle, "no-margin": noMargin, "no-cut-off-button": noCutOffButton, "no-own-part": noOwnPart, "no-misuse": noMisuse } };
 
 /** @typedef {{ pattern: string, message: string, fix?: string }} DesignRestriction */
 /**
@@ -26,6 +27,7 @@ const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-resty
  * @property {"warn" | "error" | "off"} [cutOffButtons] Severity of no-cut-off-button (default "warn"): a Button with several lines needs `height="content"`.
  * @property {"warn" | "error" | "off"} [ownParts] Severity of no-own-part (default "warn"): headings, dates, status colors, confirms, people and icon sizes come from their Kit part.
  * @property {("heading" | "date" | "status" | "confirm" | "person" | "icon-size")[]} [allowOwnParts] Parts this app may write itself.
+ * @property {"warn" | "error" | "off"} [misuse] Severity of no-misuse (default "warn"): a field without a name, a list without an empty state, a control without its handler, a prop that does nothing.
  * @property {string[]} [strictRestyle] Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
  * @property {string[]} [kitImportSources] Extra import sources whose components count as Kit components (for re-export shims). An entry ending in `*` is a prefix match, e.g. `"@/components/ui/*"`.
  */
@@ -50,6 +52,7 @@ export function kitEslint(options = {}) {
     cutOffButtons = "warn",
     ownParts = "warn",
     allowOwnParts = [],
+    misuse = "warn",
     strictRestyle = [],
     kitImportSources = [],
   } = options;
@@ -69,6 +72,7 @@ export function kitEslint(options = {}) {
       "revido-kit/no-margin": margins,
       "revido-kit/no-cut-off-button": cutOffButtons === "off" ? "off" : [cutOffButtons, { importSources }],
       "revido-kit/no-own-part": ownParts === "off" ? "off" : [ownParts, { importSources, except: allowOwnParts }],
+      "revido-kit/no-misuse": misuse === "off" ? "off" : [misuse, { importSources }],
       ...(strictRestyle.length
         ? { "revido-kit/no-kit-restyle-strict": ["error", { importSources, only: strictRestyle }] }
         : {}),

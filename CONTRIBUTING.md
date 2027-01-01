@@ -115,6 +115,7 @@ map package, and no type it publishes may need Google's types. Its examples run 
 - No `next/*`, no `@/` imports, no Supabase, no app code (a test enforces this).
   Routing goes through React Aria's RouterProvider (KitProvider).
 - If apps restyle a component with `className`, add a variant or prop and a hint in `eslint/restyle.js` instead; examples must pass `no-kit-restyle`.
+- A new field, list or part with a controlled state also goes in `eslint/usage.js`, so `no-misuse` asks for its name, empty state and handler.
 - Every exported component gets a JSDoc block: what it is, when to use, when not.
 
 ## Examples file contract (`src/lib/examples.ts`)

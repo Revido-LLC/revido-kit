@@ -1,5 +1,22 @@
 # @revido/kit
 
+## 0.43.0
+
+### Minor Changes
+
+- `revido check` and your editor now warn about Kit parts that cannot do their work, with the new lint rule `revido-kit/no-misuse`:
+
+  - a field, a group of choices, an icon button or a dialog without a name for screen readers;
+  - a `DataTable`, `DataGrid` or `ListView` without an empty state;
+  - `value`, `isSelected`, `selectedKey`, `isOpen` or `isExpanded` without the handler that changes it;
+  - a prop that does nothing where it stands, such as `errorMessage` without `isInvalid` or `target` without `reloadDocument`.
+
+  It reports only what the code shows for sure. It is a warning, and no types changed: every app still builds. `misuse` in `kitEslint()` sets it to `"error"` or `"off"`. `revido check` lists these as "Parts that cannot work", and they do not fail a check with an older `kit-baseline.json` until you save it again.
+
+- `revido upgrade` repairs what has one answer, besides the old import paths: a size on a Lucide icon becomes `Icon`, a class with an equal prop becomes that prop, an icon button gets the words of its tooltip as its name, and `w-[320px]` becomes `w-80`. It works on a clean git tree, `--dry-run` shows the changes first, and it counts what is left for you.
+
+  Three repairs can be seen. An `Icon` has the line weight of the Kit, a little thinner than Lucide's own. Text in `text-primary` gets the text shade of that color, which is easier to read. A `Button` with `target="_blank"` or `download` really opens a new tab or downloads. An `errorMessage` without `isInvalid` is never repaired for you, because an invalid field also stops its form from being sent: your editor offers it.
+
 ## 0.42.0
 
 ### Minor Changes

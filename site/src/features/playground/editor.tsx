@@ -48,7 +48,9 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
   const {look, mode, compare, show, examples, name} = state;
   const [scope, setScope] = useState<Scope>('both');
   const [selected, setSelected] = useState<string | null>(null);
-  const [part, setPart] = useState<PartInfo | null>(null);
+  const [found, setPart] = useState<PartInfo | null>(null);
+  // The frame can still answer about a part after someone left it.
+  const part = selected === null ? null : found;
   const [marked, setMarked] = useState<string | null>(null);
   const [all, setAll] = useState(false);
   const [trying, setTrying] = useState(false);

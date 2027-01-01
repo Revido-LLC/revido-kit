@@ -156,6 +156,20 @@ export const RESTYLE_HINTS = [
   { component: "StatusIcon", group: "color", match: /^text-/, hint: "the color prop" },
 ];
 
+/**
+ * Classes with a prop that looks exactly the same. Card is not among them: its `padding` also spaces and reshapes what is inside. `isVisible` marks a prop that brings a little more, such as the
+ * stroke of an icon size: `revido upgrade` and the editor offer that one, `eslint --fix` does not make it unasked.
+ */
+export const EXACT_PROPS = [
+  { component: "Button", class: "rounded-full", prop: 'shape="pill"' },
+  { component: "Label", class: "text-body", prop: 'size="md"' },
+  { component: "Label", class: "text-muted-foreground", prop: 'tone="muted"' },
+  { component: "Label", class: "text-foreground-tertiary", prop: 'tone="muted"' },
+  ...[["3", "xs"], ["3.5", "sm"], ["4", "md"], ["5", "lg"], ["6", "xl"]].map(([step, size]) => ({ component: "Icon", class: `size-${step}`, prop: `size="${size}"`, isVisible: true })),
+  ...[["foreground-secondary", "secondary"], ["foreground-tertiary", "tertiary"], ["muted-foreground", "tertiary"], ["primary-text", "primary"], ["success", "success"], ["warning", "warning"], ["destructive", "danger"], ["info", "info"]]
+    .map(([token, tone]) => ({ component: "Icon", class: `text-${token}`, prop: `tone="${tone}"` })),
+];
+
 /** Headings of overlays start at the start, everywhere: a centered one beside the others looks like a mistake. */
 const START_ALIGNED = /^(?:Dialog|Sheet|AlertDialog)(?:Header|Title|Description)$/;
 /** `items-*` moves the text sideways only in a column: DialogTitle and the descriptions are rows, and a header can be made one. */

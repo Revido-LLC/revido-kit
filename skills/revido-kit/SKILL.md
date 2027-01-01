@@ -1,6 +1,6 @@
 ---
 name: revido-kit
-description: Use when building, editing, or composing React UI screens, forms, dashboards, or JSON specs with @revido/kit, or when fixing findings of `revido check`, revido-kit/no-kit-restyle, revido-kit/no-margin or revido-kit/no-own-part.
+description: Use when building, editing, or composing React UI screens, forms, dashboards, or JSON specs with @revido/kit, or when fixing findings of `revido check`, revido-kit/no-kit-restyle, revido-kit/no-margin, revido-kit/no-own-part or revido-kit/no-misuse.
 ---
 
 # Revido Kit
@@ -53,6 +53,10 @@ Use the Kit primitive and semantic props directly instead of custom wrappers, SV
 | Ask before something that cannot be undone | `const confirm = useConfirm()`, then `if (await confirm({ title: "Delete the task?", danger: true })) …`; a button that always asks: `AlertDialog` | `window.confirm()`, own open state for a dialog |
 | A person with their name | `<PersonName name={task.owner?.name} src={…} />` (shows "Unassigned" without one) | `<Avatar />` and a `<span>` |
 | An icon with a size | `<Icon as={Check} size="sm" />`: xs 12, sm 14, md 16, lg 20, xl 24px; inside a Button or MenuItem leave the size out | `<Check className="size-4" />`, `<Check size={16} />` |
+| A list that can be empty | `DataTable` / `DataGrid` with `emptyState={<EmptyState density="compact" icon="inbox" title="No invoices yet" description="…" />}`, `ListView` with `renderEmptyState` | The bare "No rows" |
+| A field or icon button without visible words | `aria-label="Search orders"`; a placeholder or a tooltip is no name | `<TextField placeholder="Search" />` |
+| An error under a field | `errorMessage={errors.name}` with `isInvalid={Boolean(errors.name)}` | `errorMessage` alone: it never shows. Clear the error when the value changes, or the form cannot be sent |
+| A link that opens a new tab or downloads | `<Button href="…" reloadDocument target="_blank">` | `target` without `reloadDocument`: it does nothing |
 | Spacing between siblings | Parent `flex` / `grid` with `gap-*`; let `Card` / `Page` own padding | `mt-*`, `mb-*`, `mx-*`, `space-y-*`, or `p-0` resets on `CardHeader` / `CardContent` |
 
 ## Complete Example
@@ -82,7 +86,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.42.0",
+  "kitVersion": "0.43.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {
@@ -117,6 +121,8 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 - **Correct subpaths.** `@revido/kit` (UI), `@revido/kit/agent`, `@revido/kit/compose`, `@revido/kit/editor`, `@revido/kit/map` (Google Maps), `@revido/kit/next` (client adapter), `@revido/kit/next/font` (server font), `@revido/kit/tokens`, `@revido/kit/manifest`, `@revido/kit/eslint`.
 
 ## Verification Gate
+
+After an update of the Kit, first run `npx @revido/kit upgrade` on a clean git tree and read what it changed: it makes the repairs that have one answer.
 
 1. Run `npx @revido/kit check`. It lists what does not follow the Kit, with file, line and fix, and fails on anything new. Fix every new finding; also run it on the files you changed with `--all`. Never raise `kit-baseline.json` by hand, and never add an `eslint-disable` comment to get past it: only when no prop or part of the Kit fits, with the reason in the comment. After fixing old findings, run it with `--save`.
 2. Run TypeScript check (`tsc --noEmit`).

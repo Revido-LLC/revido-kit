@@ -2,7 +2,7 @@
 
 import {useState} from 'react';
 import {
-  Badge, Button, Card, DataTable, Icon, Link, MessageCopyButton, Select, Sheet, SheetBody,
+  Badge, Button, Card, DataTable, EmptyState, Icon, Link, MessageCopyButton, Select, Sheet, SheetBody,
   SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle, TextField,
   createDataTableColumnHelper,
 } from '@revido/kit';
@@ -62,7 +62,7 @@ export function RevosShowcase() {
               <h2>Project delivery</h2>
               <p>Select a project to edit it.</p>
             </div>
-            <DataTable aria-label="RevOS sample projects" data={projects} columns={columns} onRowAction={setSelected} hidePagination />
+            <DataTable aria-label="RevOS sample projects" data={projects} columns={columns} emptyState={<EmptyState density="compact" icon="inbox" title="No projects yet" description="Create one to follow its delivery." />} onRowAction={setSelected} hidePagination />
           </div>
         </Card>
       </div>

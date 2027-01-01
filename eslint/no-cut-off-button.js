@@ -3,7 +3,7 @@
 // a row in a list needs ListRowButton. Only what the code shows is checked: a
 // line break, a column, or two blocks under each other.
 
-import { classStrings, classTokens } from "./class-strings.js";
+import { attribute, classes, valueOf } from "./jsx.js";
 import { kitComponent } from "./kit-import.js";
 import { DEFAULT_KIT_SOURCES } from "./restyle.js";
 
@@ -11,9 +11,6 @@ const BLOCK_TAGS = new Set(["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "ul"
 /** Classes that give the button a height of its own; `revido-kit/no-kit-restyle` speaks about those. */
 const OWN_HEIGHT = /^(?:h-|min-h-|size-)/;
 
-const attribute = (opening, name) => opening.attributes.find((attr) => attr.type === "JSXAttribute" && attr.name.name === name);
-const classes = (opening) => classStrings(attribute(opening, "className")?.value).flatMap(classTokens);
-const literal = (attr) => attr?.value?.type === "Literal" ? attr.value.value : attr?.value?.expression?.value;
 
 /** The elements a node renders: through fragments, `a && b`, `a ? b : c` and `{…}`. */
 function rendered(node) {
@@ -66,7 +63,7 @@ const noCutOffButton = {
       JSXElement(node) {
         const opening = node.openingElement;
         if (kitComponent(sourceCode, opening, sources) !== "Button") return;
-        if (attribute(opening, "height") || literal(attribute(opening, "variant")) === "link") return;
+        if (attribute(opening, "height") || valueOf(attribute(opening, "variant"))?.value === "link") return;
         const own = classes(opening);
         if (own.some((name) => OWN_HEIGHT.test(name))) return;
         const what = own.includes("flex-col") && node.children.flatMap(rendered).length > 1 ? "a column" : severalLines(node.children, true);

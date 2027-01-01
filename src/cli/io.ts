@@ -7,8 +7,8 @@ export interface CliIO {
   cwd: string;
   out: (text: string) => void;
   err: (text: string) => void;
-  /** Asks before writing; resolves false when there is no interactive terminal. */
-  confirm: (message: string) => Promise<boolean>;
+  /** Asks before writing; undefined when there is no terminal to ask in, as in CI or for an agent. */
+  confirm: (message: string) => Promise<boolean | undefined>;
   /** Runs a command in a folder and shows its output; false when it cannot start or fails. */
   run: (command: string, args: string[], cwd: string) => boolean;
 }
@@ -27,8 +27,8 @@ function runInTerminal(command: string, args: string[], cwd: string): boolean {
   return line !== undefined && spawnSync(line, { cwd, stdio: "inherit", shell: true }).status === 0;
 }
 
-async function askInTerminal(message: string): Promise<boolean> {
-  if (!process.stdin.isTTY) return false;
+async function askInTerminal(message: string): Promise<boolean | undefined> {
+  if (!process.stdin.isTTY) return undefined;
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
     const answer = (await rl.question(`${message} [Y/n] `)).trim();

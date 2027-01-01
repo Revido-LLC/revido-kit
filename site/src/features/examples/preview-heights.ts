@@ -32,6 +32,7 @@ const PREVIEW_HEIGHTS: Record<string, number | readonly [wide: number, phone: nu
   'file-drop-zone': 211,
   'file-preview': 257,
   'grouped-bar-chart': 241,
+  'kit-viewport-scope': 123,
   'map-area': 385,
   'map-area-editor': 513,
   'map-marker': 321,
@@ -45,7 +46,7 @@ const PREVIEW_HEIGHTS: Record<string, number | readonly [wide: number, phone: nu
   'setup-checklist': 398,
   'stacked-bar-chart': 241,
   'stat-card': 147,
-  'time-slot-picker': 190,
+  'time-slot-picker': 200,
   'weekly-hours-editor': [382, 582],
 };
 

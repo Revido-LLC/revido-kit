@@ -261,9 +261,19 @@ export const installCommand = (cwd: string, packages: string[]): string => `${IN
 
 const KIT_PACKAGE = "@revido/kit";
 
+const kitPackage = () => JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string; peerDependencies: Record<string, string> };
+
 /** The version of the Kit that this command is part of. */
-export function kitVersion(): string {
-  return (JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }).version;
+export const kitVersion = (): string => kitPackage().version;
+
+/**
+ * The packages that every screen of the Kit needs beside React and Tailwind, where the app does not list them. npm, pnpm
+ * and Bun add them by themselves, and Yarn does not. By major version, such as `motion@14`.
+ */
+function missingPeers(cwd: string): string[] {
+  if (detectPackageManager(cwd) !== "yarn") return [];
+  const { peerDependencies } = kitPackage();
+  return ["lucide-react", "motion"].filter((name) => !isInstalled(cwd, name)).map((name) => `${name}@${/\d+/.exec(peerDependencies[name]!)![0]}`);
 }
 
 /** The command that adds the Kit to the app itself, in exactly the version that is running, as the README has it. */
@@ -276,7 +286,7 @@ export function addKitCommand(cwd: string): { command: PackageManager; args: str
     yarn: ["add", "--exact", ...(isYarnOneRoot(cwd) ? ["--ignore-workspace-root-check"] : [])],
     bun: ["add", "--exact"],
   }[command];
-  return { command, args: [...args, `${KIT_PACKAGE}@${kitVersion()}`] };
+  return { command, args: [...args, `${KIT_PACKAGE}@${kitVersion()}`, ...missingPeers(cwd)] };
 }
 
 /** Later versions of Yarn do not know the option. */
@@ -399,6 +409,9 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
     io.err(`Tailwind CSS is not in package.json. The Kit is nearly unstyled without it: install ${TAILWIND_PACKAGES[framework]} (version 4) and add the plugin to your build. See https://tailwindcss.com/docs/installation`);
   }
 
+  const peers = add ? [] : missingPeers(options.cwd);
+  if (peers.length) io.err(`The Kit needs packages that Yarn does not add by itself. Run: yarn add ${peers.join(" ")}`);
+
   for (const { manual } of steps) if (manual) io.out(manual);
   const missing = ["eslint", "eslint-plugin-better-tailwindcss", ...(needsParser(options.cwd, edits) ? ["typescript-eslint"] : [])].filter((name) => !isInstalled(options.cwd, name));
   if (missing.length) io.out(`The lint rules and "revido check" need: ${installCommand(options.cwd, missing)}`);
@@ -420,9 +433,14 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
     io.out("Dry run: no files written.");
     return result;
   }
-  if (!options.yes && !(await io.confirm("Apply these changes?"))) {
-    io.out("Aborted. Re-run with --yes to apply without prompting.");
-    return { ...result, skipped: true };
+  if (!options.yes) {
+    const answer = await io.confirm("Apply these changes?");
+    // An agent reads the exit code: nothing done is not success.
+    if (answer === undefined) throw new Error("init asks before it changes anything, and there is no terminal to ask in. Nothing was changed. To apply these changes, run it again with --yes.");
+    if (!answer) {
+      io.out("Aborted. Re-run with --yes to apply without prompting.");
+      return { ...result, skipped: true };
+    }
   }
 
   if (add) {
@@ -430,7 +448,7 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
     if (!io.run(add.command, add.args, options.cwd) || !isInstalled(options.cwd, KIT_PACKAGE)) {
       throw new Error(`The Kit was not installed, so init wrote no files. Run: ${addText}\nThen run init again.`);
     }
-    io.out(`Added ${add.args.at(-1)}.`);
+    io.out(`Added ${add.args.filter((arg) => !arg.startsWith("-") && arg !== "add" && arg !== "install").join(", ")}.`);
   }
   if (isCssChanged) {
     mkdirSync(dirname(cssPath), { recursive: true });

@@ -10,7 +10,8 @@ describe("Pagination", () => {
   it("shows the range, item label and current page in a navigation landmark", () => {
     render(<Pagination total={34} page={2} pageSize={10} itemLabel="tasks" />);
     expect(screen.getByRole("navigation", { name: "Pagination" })).toBeInTheDocument();
-    expect(screen.getByText("11–20 of 34 tasks")).toBeInTheDocument();
+    // In a right-to-left page without translations the English words keep their order.
+    expect(screen.getByText("11–20 of 34 tasks")).toHaveAttribute("dir", "auto");
     const currentPage = screen.getByRole("button", { name: "Page 2" });
     expect(currentPage).toHaveAttribute("aria-current", "page");
     expect(currentPage).toHaveClass("bg-secondary");

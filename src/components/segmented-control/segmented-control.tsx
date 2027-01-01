@@ -82,6 +82,19 @@ function hiddenWidth(track: HTMLElement): number {
     : room + Math.max(...options.map((option) => option.offsetLeft + option.offsetWidth)) - track.clientWidth;
 }
 
+/** Scrolls the selected option clear of the fades, if it is not. */
+function revealSelected(track: HTMLElement) {
+  const selected = track.querySelector<HTMLElement>(`${SEGMENT_SELECTOR}[data-selected="true"]`);
+  if (!selected) return;
+  const isRtl = directionOf(track) === "rtl";
+  // In a right-to-left track both run from 0 at the right edge to below 0, so the same sums hold.
+  const left = selected.offsetLeft;
+  const right = left + selected.offsetWidth;
+  const fade = SCROLL_FADE * rootRem();
+  if (left - fade < track.scrollLeft) track.scrollLeft = isRtl ? left - fade : Math.max(0, left - fade);
+  else if (right + fade > track.scrollLeft + track.clientWidth) track.scrollLeft = isRtl ? Math.min(0, right + fade - track.clientWidth) : right + fade - track.clientWidth;
+}
+
 /**
  * When the options are wider than the room the track has, the track scrolls sideways instead of spilling out. Each
  * edge that hides options fades out, and the selected option is scrolled clear of the fade. The scroll treatment is
@@ -93,6 +106,8 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
   // the page out once for every control.
   const [state, setState] = useState<TrackOverflow>(useMounted() ? FITS : UNMEASURED);
   const isMeasured = useRef(false);
+  /** Where the track was left when the selected option was last shown: somewhere else means that a person scrolled. */
+  const shownAt = useRef(0);
 
   useIsomorphicLayoutEffect(() => {
     const track = trackRef.current;
@@ -116,7 +131,14 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
     }
     update();
     track.addEventListener("scroll", update, { passive: true });
-    const stopObserving = observeResize([track, ...track.querySelectorAll(SEGMENT_SELECTOR)], update);
+    const stopObserving = observeResize([track, ...track.querySelectorAll(SEGMENT_SELECTOR)], () => {
+      // Options grow when the web font arrives, and push the selected one out of sight.
+      if (track.hasAttribute("data-overflow") && Math.abs(track.scrollLeft - shownAt.current) <= 1) {
+        revealSelected(track);
+        shownAt.current = track.scrollLeft;
+      }
+      update();
+    });
     return () => {
       track.removeEventListener("scroll", update);
       stopObserving();
@@ -126,14 +148,8 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
   useIsomorphicLayoutEffect(() => {
     const track = trackRef.current;
     if (!track || !state.overflow || state === UNMEASURED) return;
-    const selected = track.querySelector<HTMLElement>(`${SEGMENT_SELECTOR}[data-selected="true"]`);
-    if (!selected) return;
-    // In a right-to-left track both run from 0 at the right edge to below 0, so the same sums hold.
-    const left = selected.offsetLeft;
-    const right = left + selected.offsetWidth;
-    const fade = SCROLL_FADE * rootRem();
-    if (left - fade < track.scrollLeft) track.scrollLeft = state.rtl ? left - fade : Math.max(0, left - fade);
-    else if (right + fade > track.scrollLeft + track.clientWidth) track.scrollLeft = state.rtl ? Math.min(0, right + fade - track.clientWidth) : right + fade - track.clientWidth;
+    revealSelected(track);
+    shownAt.current = track.scrollLeft;
   }, [value, state.overflow, state.rtl, state === UNMEASURED]);
 
   return state;

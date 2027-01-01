@@ -203,8 +203,11 @@ test.describe('components index',()=>{
   await page.goto('/components');
   await expect(search(page)).toBeVisible();
   await jobChip(page,/^Navigate/).scrollIntoViewIfNeeded();
-  await jobChip(page,/^Navigate/).click();
-  await expect(jobChip(page,/^Navigate/)).toBeChecked();
+  // A click before the page hydrates moves the focus and chooses nothing, so retry it.
+  await expect(async()=>{
+   await jobChip(page,/^Navigate/).click();
+   await expect(jobChip(page,/^Navigate/)).toBeChecked({timeout:1000});
+  }).toPass();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  });
  test('the filter toolbar sits on the page surface rather than a box of its own',async({page})=>{

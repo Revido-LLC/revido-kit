@@ -211,6 +211,24 @@ for (const dir of ["ltr", "rtl"]) for (const value of ["Overview", "Activity", "
   });
 }
 
+for (const dir of ["ltr", "rtl"]) test(`the selected segment stays in sight when a late font makes the options wider: ${dir}`, async ({ page }) => {
+  await open(page, `part=segments&dir=${dir}&value=Messages`);
+  const track = page.locator("[data-slot=segmented-control]");
+  await expect(track).toHaveAttribute("data-overflow");
+  const hidden = () => track.evaluate((element) => {
+    const outer = element.getBoundingClientRect(), inner = element.querySelector("[data-selected=true]")!.getBoundingClientRect();
+    return Math.max(0, outer.left - inner.left, inner.right - outer.right);
+  });
+  await expect.poll(hidden).toBe(0);
+  await page.addStyleTag({ content: "[data-slot=segmented-control-option] { letter-spacing: 2px }" });
+  await expect.poll(hidden).toBe(0);
+  // Somebody who scrolled to look at the other options is left there.
+  await track.evaluate((element) => { element.scrollLeft = 0; });
+  await page.addStyleTag({ content: "[data-slot=segmented-control-option] { letter-spacing: 4px }" });
+  await page.waitForTimeout(300);
+  expect(await track.evaluate((element) => element.scrollLeft)).toBe(0);
+});
+
 test.describe("segmented control before scripts run", () => {
   test.use({ viewport: { width: 320, height: 400 } });
   const width = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth);

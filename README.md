@@ -14,7 +14,7 @@ All four package managers install the current public release from npm without re
 | --- | --- |
 | npm | `npm install --save-exact @revido/kit` |
 | pnpm | `pnpm add --save-exact @revido/kit` |
-| Yarn | `yarn add --exact @revido/kit` |
+| Yarn | `yarn add --exact @revido/kit lucide-react motion` |
 | Bun | `bun add --exact @revido/kit` |
 
 For a working Next.js project, use the [public starter template](https://github.com/Revido-LLC/revido-kit-starter-public).

@@ -91,7 +91,7 @@
 - 7b021c7: A `Sidebar` with many items draws in about half the time: one tooltip serves all icons of the rail. `SegmentedControl` and `KanbanBoard` no longer make the browser lay out the page for each of them when they start.
 - 7b021c7: The examples of `FieldLabel` use the Kit's `Input`, and a React Aria `ColorField` for a field that the Kit has none for. They showed React Aria's `TextField`, which has the name of the Kit's and works in another way.
 - 0d7358d: `FileDropZone` writes its limit as "Maximum 5 MB per file." instead of "Maximum 5000000 bytes per file." New messages to translate: `Maximum {size} per file.` and `{file}: larger than {size}.` A translation of the two earlier messages still shows until you add these.
-- 30ce6cb: `npx @revido/kit init` adds the package to an app that does not list it, in the version that is running and with the app's own package manager. In an app that names none yet, that is the one that runs the command, as in `pnpm dlx`, `yarn dlx` or `bunx`. It shows the command and asks first. When that fails, or the folder has no package.json, it writes nothing and prints the command to run. It looks for installed packages no further up than the root of the repository.
+- 30ce6cb: `npx @revido/kit init` adds the package to an app that does not list it, in the version that is running and with the app's own package manager. In an app that names none yet, that is the one that runs the command, as in `pnpm dlx`, `yarn dlx` or `bunx`. It shows the command and asks first. When that fails, or the folder has no package.json, it writes nothing and prints the command to run. It looks for installed packages no further up than the root of the repository. With Yarn, which does not add peer packages, it adds `lucide-react` and `motion` too. Without a terminal to ask in, as for an agent or in CI, it fails and asks for `--yes`; before, it did nothing and reported success.
 - 9b5696e: `KanbanColumn` is opaque, so a colored page or a dragged card no longer shows through it.
 - 1112b7d: `KanbanEmptyState` shows its message and its add button together. With `onAction`, the message was dropped. Pass `message=""` to keep only the button.
 - 1a79efb: `KanbanBoard` shows its whole focus ring; the box around it cut it off.
@@ -111,7 +111,7 @@
 - 72d4e37: The docs of ImageViewer, FileDropZone and RecordChip point to related components that exist: AttachmentList, AttachmentChip and Editor.
 - 480e86a: The `no-kit-restyle` message puts class names and suggested props in backticks.
 - 09ef5c6: The fades of charts, `KanbanBoard`, page actions and the message composer also show in browsers without scroll timelines.
-- d4bc7ae: A `SegmentedControl` whose options get narrower, as when its web font arrives, no longer keeps a fade at its edge as if there were more options to scroll to.
+- d4bc7ae: A `SegmentedControl` whose options get narrower, as when its web font arrives, no longer keeps a fade at its edge as if there were more options to scroll to. One whose options get wider keeps the chosen one in sight.
 - 533279d: A `SegmentedControl` wider than its place scrolls before scripts run too, so a server-rendered page on a small phone is no longer pushed wider. In right-to-left pages it brings the selected option into view, clear of the fade.
 - 6cacbd1: The docs and your editor no longer call `selectedKey`, `defaultSelectedKey` and `onSelectionChange` of `Select` deprecated. They are the props to use.
 - 01662b7: `revido-kit/no-misuse` no longer calls a `Select` or `ComboBox` a dead control when its `SelectItem`s are links (`href`), or when its options are not written out where the lint rule looks.
@@ -137,6 +137,7 @@
 
 - 0aadcc1: On touch screens a `MenuItem` is 44px high and a labelled `Checkbox` is 44px high to press. The boxes of a `CheckboxGroup` stand further apart there, so that their areas do not overlap.
 - cdcd7d6: On touch screens `SegmentedControl`, `Tab`, `Select`, `ColorPicker`, the − / + buttons of `NumberField`, the clear button of `SearchField`, the sort buttons of `DataTable` and `CommandItem` are 44px high to press. They look as before, except that the − / + buttons stand further apart where the field has room, and a `CommandItem` and the header of a `DataTable` are 44px high. With a mouse nothing changes.
+- The range and the selection count in the footer of a `Pagination` or `DataTable` keep their word order when English text stands in a right-to-left page.
 
 ## 0.43.1
 

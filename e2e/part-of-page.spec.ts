@@ -73,3 +73,44 @@ for (const [dir, local] of [["ltr", "rtl"], ["rtl", "ltr"]] as const) {
     expect(hint.start).toBe(Math.round(at.width) + 6);
   });
 }
+
+/* ---- Color picker ---- */
+
+/** How far a press on and around the middle of an element still reaches it, as [width, height]. */
+const reach = (locator: Locator) => locator.evaluateAll((elements) => elements.map((element) => {
+  const { x, y, width, height } = element.getBoundingClientRect();
+  const count = (dx: number, dy: number) => {
+    let steps = 0;
+    while (steps < 60 && element.contains(document.elementFromPoint(x + width / 2 + dx * (steps + 1), y + height / 2 + dy * (steps + 1)))) steps += 1;
+    return steps;
+  };
+  return [count(-1, 0) + count(1, 0) + 1, count(0, -1) + count(0, 1) + 1];
+}));
+
+for (const dir of ["ltr", "rtl"]) test(`the hue slider in the page follows a drag: ${dir}`, async ({ page }) => {
+  await open(page, `part=color&inline&dir=${dir}`);
+  const slider = page.getByRole("slider").last();
+  const track = await box(page.getByRole("group").first().locator("[style*=gradient]").last());
+  await page.mouse.move(track.x + track.width * 0.25, track.y + track.height / 2);
+  await page.mouse.down();
+  const near = Number(await slider.inputValue());
+  await page.mouse.move(track.x + track.width * 0.75, track.y + track.height / 2, { steps: 4 });
+  await page.mouse.up();
+  const far = Number(await slider.inputValue());
+  expect([near, far].map((hue) => Math.round(hue / 90))).toEqual(dir === "ltr" ? [1, 3] : [3, 1]);
+  expect(await page.getByRole("textbox").inputValue()).not.toBe("#4460E6");
+});
+
+test.describe("color picker on touch screens", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  for (const inline of ["", "&inline"]) test(`each preset has 44px of its own${inline}`, async ({ page }) => {
+    await open(page, `part=color${inline}`);
+    if (!inline) await page.getByRole("button", { name: "Brand" }).tap();
+    await expect(page.getByRole("option")).toHaveCount(6);
+    await page.waitForTimeout(100);
+    for (const [width, height] of await reach(page.getByRole("option"))) {
+      expect(width).toBeGreaterThanOrEqual(43);
+      expect(height).toBeGreaterThanOrEqual(43);
+    }
+  });
+});

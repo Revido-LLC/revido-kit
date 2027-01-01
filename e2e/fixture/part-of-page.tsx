@@ -23,6 +23,10 @@ function Scroller({ smooth }: { smooth?: boolean }) {
     <div className="flex flex-col gap-10 px-4 py-80"><ComboBox label="One" items={ITEMS} menuTrigger={menuTrigger} /><MultiComboBox label="Many" items={ITEMS} menuTrigger={menuTrigger} /><div className="h-(--size-step-96) shrink-0" /></div>
   </div>;
 }
+function Colors() {
+  const [value, setValue] = useState("#4460E6");
+  return <ColorPicker inline={params.has("inline")} aria-label="Brand" value={value} onChange={setValue} presets={["#4460E6", "#16A34A", "#7C3AED", "#EA580C", "#0EA5E9", "#DB2777"]} />;
+}
 function Overlays() {
   return <div className="flex flex-wrap items-center justify-center gap-4 p-20">
     <PopoverTrigger><Button>Popover</Button><Popover size="sm" aria-label="Panel">Panel text</Popover></PopoverTrigger>
@@ -37,7 +41,7 @@ function Overlays() {
 const PARTS: Record<string, () => React.ReactNode> = {
   combobox: () => <Scroller smooth={params.has("smooth")} />,
   overlays: () => <div dir={params.get("local") ?? undefined} data-testid="part"><Overlays /></div>,
-  color: () => <ColorPicker aria-label="Brand" value="#4460E6" onChange={() => {}} presets={["#4460E6", "#16A34A", "#7C3AED", "#EA580C"]} />,
+  color: () => <Colors />,
   switch: () => <div className="flex flex-col gap-4"><TextField label="Name" /><Switch>Labelled</Switch><Switch size="sm" description="Help">Small</Switch><Switch description="Help">With help</Switch><div className="flex gap-4">{(["sm", "md", "lg"] as const).map((size) => <Switch key={size} size={size} aria-label={`Bare ${size}`} />)}</div></div>,
   sidebar: () => <SidebarProvider><div className="flex h-(--size-step-96)"><Sidebar className="max-md:block"><SidebarContent><SidebarGroup label="Work"><SidebarItem icon={<Home />} isActive count={12} countTone="quiet">Current</SidebarItem><SidebarItem icon={<Home />} count={48} countTone="quiet">Other</SidebarItem></SidebarGroup></SidebarContent></Sidebar></div></SidebarProvider>,
   segments: () => <div className="w-(--size-step-60)"><Segments initial={params.get("value") ?? "Messages"} /></div>,

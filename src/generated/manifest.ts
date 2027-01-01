@@ -5076,19 +5076,24 @@ export const manifest: KitManifest = {
       "status": "beta",
       "category": "forms",
       "import": "@revido/kit",
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.",
       "whenToUse": ["Choosing a brand color in a theme builder.","Editing an arbitrary color with visual and exact hex controls."],
       "whenNotToUse": ["Named categories — use Select.","Displaying a status — use Badge or StatusIcon."],
       "props": {
         "type": "object",
         "properties": {
           "value": {"type":"string","description":"Current color as a hex string."},
-          "presets": {"type":"array","items":{"type":"string"},"description":"Optional hex colors offered as quick picks inside the popover."},
+          "presets": {"type":"array","items":{"type":"string"},"description":"Optional hex colors offered as quick picks under the other controls."},
+          "inline": {
+            "type": "boolean",
+            "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
+            "default": false
+          },
           "className": {
             "type": "string",
-            "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
-          "isDisabled": {"type":"boolean","description":"Disables the swatch trigger."},
+          "isDisabled": {"type":"boolean","description":"Disables the swatch trigger, or the controls with `inline`."},
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],

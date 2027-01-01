@@ -327,7 +327,7 @@
         "name": "color-picker",
         "type": "registry:ui",
         "title": "ColorPicker",
-        "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors."
+        "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page."
       },
       {
         "name": "combo-box",
@@ -3422,7 +3422,7 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "ColorPicker",
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.",
       "dependencies": [
         "@revido/kit"
       ],

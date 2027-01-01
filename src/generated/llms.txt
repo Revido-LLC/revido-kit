@@ -56,7 +56,7 @@ fill that grows across the button while you hold.
 - [Checkbox](https://kit.revido.co/components/checkbox.md): 18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.
 - [CheckboxGroup](https://kit.revido.co/components/checkbox-group.md): A labelled set of checkboxes whose selected `value`s are one string array.
 - [CheckboxIndicator](https://kit.revido.co/components/checkbox-indicator.md): Check / dash glyph for a checkbox box — used by DataTable selection slots.
-- [ColorPicker](https://kit.revido.co/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
+- [ColorPicker](https://kit.revido.co/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.
 - [ComboBox](https://kit.revido.co/components/combo-box.md): Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 - [CountrySelect](https://kit.revido.co/components/country-select.md) [beta]: Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.
 - [CurrencyField](https://kit.revido.co/components/currency-field.md) [beta]: Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.

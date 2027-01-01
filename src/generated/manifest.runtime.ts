@@ -1800,6 +1800,7 @@ export const runtimeManifest: RuntimeManifest = {
         "properties": {
           "value": {"type":"string"},
           "presets": {"type":"array","items":{"type":"string"}},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "isDisabled": {"type":"boolean"},
           "size": {"type":"string","enum":["sm","md","lg","compact"]},

@@ -14,15 +14,16 @@ test('recovers when the studio manifest is temporarily unavailable',async({page}
  await expect(page.getByRole('button',{name:'Send'})).toBeEnabled({timeout:8000});
  expect(manifests).toBeGreaterThan(2);
 });
-test('explains a persistent connection failure without consuming a generation',async({page})=>{
+test('explains a persistent connection failure quietly, and the prompt still works',async({page})=>{
  let compose=0;
  await page.route('**/api/studio-manifest',route=>route.fulfill({status:503}));
  await page.route('**/api/health',route=>route.fulfill({status:503}));
  await page.route('**/api/compose',route=>{compose++;return route.abort()});
  await page.goto('/build');
  await page.getByRole('textbox',{name:'What page do you want to build?'}).fill('A project dashboard');
- await expect(page.getByRole('alert').filter({hasText:'could not connect'})).toContainText('could not connect',{timeout:8000});
- await expect(page.getByRole('button',{name:'Send'})).toBeDisabled();
+ await expect(page.getByText('The builder could not connect.',{exact:false})).toBeVisible({timeout:8000});
+ await expect(page.locator('main').getByRole('alert')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Copy the prompt'})).toBeEnabled();
  expect(compose).toBe(0);
 });
 test('retries when the studio health check fails after the site health check',async({page})=>{

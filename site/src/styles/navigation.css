@@ -1,76 +1,139 @@
-/* Header, search, appearance panel, phone menu and footer. */
-.nav{grid-template-rows:minmax(0,1fr);position:sticky;inset-block-start:0;z-index:var(--layer-sticky-header);block-size:var(--site-nav-height);background:color-mix(in srgb,var(--background) 86%,transparent);backdrop-filter:blur(16px) saturate(1.6)}
-.nav-inner{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);max-inline-size:var(--site-frame-width);block-size:100%}
+/* Header, search, theme panel, phone menu and footer. */
+
+/* Header. Logo and icons stand on the same edges as the page below; the catalog has the Kit's page gutter instead. */
+.site{--nav-edge:var(--site-edge);--nav-icon-inset:7px}
+.site[data-catalog]{--nav-edge:24px}
+.nav{grid-template-rows:minmax(0,1fr);position:sticky;inset-block-start:0;z-index:var(--layer-sticky-header);block-size:var(--site-nav-height)}
+/* The soft edge: it exists only while content passes under the header, and ends in a fade, not a line. */
+.nav::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;opacity:0;background:color-mix(in srgb,var(--background) 94%,transparent);backdrop-filter:blur(14px) saturate(1.5);mask-image:linear-gradient(var(--foreground) calc(100% - 28px),transparent);transition:opacity 200ms var(--ease-standard)}
+.nav[data-scrolled]::before{opacity:1}
+.nav-inner{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);max-inline-size:var(--site-frame-width);block-size:100%;padding-inline:var(--nav-edge) calc(var(--nav-edge) - var(--nav-icon-inset))}
 .nav-content{display:flex;justify-content:flex-end;align-items:center;gap:var(--size-step-4);min-inline-size:0;flex:1}
 .nav-content>nav{flex:1;display:flex;align-items:center;gap:2px;font-size:14px;color:var(--site-muted);font-weight:500;white-space:nowrap}
+.nav-content>nav a{display:flex;align-items:center;min-block-size:36px;padding-inline:10px;border-radius:var(--radius-control);transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
+.nav-content>nav a:hover{background:var(--background-hover);color:var(--foreground)}
+.nav-content>nav a:active{background:var(--background-active);color:var(--foreground)}
+.nav-content>nav a[aria-current=page]{color:var(--foreground);background:var(--background-active)}
+.nav-content>nav a:focus-visible,.mobile-navigation a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .nav-end{display:flex;align-items:center;gap:4px;min-inline-size:0}
-.brand{color:var(--foreground);display:flex;align-items:center;gap:9px;font-family:var(--site-display-font);font-size:19px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;flex:none}
+.brand{color:var(--foreground);display:flex;align-items:center;gap:9px;font-family:var(--site-display-font);font-size:19px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;flex:none}
 .brand b{color:var(--foreground-secondary);font-weight:550}
-.brand[data-hovered]{color:var(--primary-text)}
 .brand-mark{flex:none}
-.theme-toggle,.appearance-toggle{color:var(--foreground);flex:none}
-.nav .site-search-trigger{gap:8px;justify-content:flex-start;inline-size:clamp(180px,17vw,260px);min-block-size:36px;padding-inline:12px 8px;border-color:transparent;background:var(--background-canvas);color:var(--foreground-secondary);box-shadow:none}
+.theme-toggle,.appearance-toggle,.nav-github{color:var(--foreground);flex:none}
+.theme-toggle-light,.theme-toggle-dark{display:contents}
+:root:not(.dark) .theme-toggle-dark,:root.dark .theme-toggle-light{display:none}
+.theme-dots{display:grid;grid-template-columns:repeat(2,8px);gap:2px}
+.theme-dots i{block-size:8px;border-radius:50%;background:var(--poster-cobalt);transition:border-radius 220ms var(--ease-standard)}
+.theme-dots i:nth-child(2){background:var(--poster-coral);border-radius:2px}
+.theme-dots i:nth-child(3){background:var(--poster-lime);border-radius:2px}
+.theme-dots i:nth-child(4){background:var(--poster-mint)}
+:root:not(.dark) .theme-dots i:nth-child(n+3){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--foreground) 18%,transparent)}
+.appearance-toggle:is([data-hovered],[aria-expanded=true]) .theme-dots i{border-radius:2px}
+.appearance-toggle:is([data-hovered],[aria-expanded=true]) .theme-dots i:is(:nth-child(2),:nth-child(3)){border-radius:50%}
+.nav .site-search-trigger{gap:8px;justify-content:flex-start;inline-size:clamp(180px,17vw,260px);min-block-size:36px;padding-inline:12px 8px;border-color:transparent;background:var(--site-stage);color:var(--foreground-secondary);box-shadow:none}
 .nav .site-search-trigger>kbd{margin-inline-start:auto} /* spacing-exception: pushes the shortcut to the far end inside a Kit button */
-.site-spotlight{--background-hover:color-mix(in srgb,var(--primary-text) 11%,var(--popover))}
-.spotlight-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px 10px 8px 6px;background:var(--site-brand-paper);border-block-end:1px solid var(--site-brand-border)}
-.spotlight-field [data-slot=command-input]{border-block-end:0}
-.spotlight-field .spotlight-input{font-size:16px}
-.site-search-results{max-block-size:min(var(--size-step-80),65dvh);padding:6px}
-.site-appearance-content{display:grid;gap:12px}
-.site-appearance-content h2{font:700 19px/1.2 var(--site-display-font);letter-spacing:-.025em}
-.site-appearance-content p{font-size:13px;color:var(--foreground-secondary)}
-.site-appearance-presets,.site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px}
-.site-appearance-presets [aria-pressed=true]{border-color:var(--ring);background:var(--site-brand-paper)}
-/* In the navigation popover the presets sit in an even grid; the toolbar keeps them in a row. */
-.site-appearance-content .site-appearance-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.site-appearance-content .site-appearance-presets>*{justify-content:flex-start}
-/* A preview tile: the neutral as a frame, accent and stage split on the diagonal, corners at half the preset's card radius so sharp and soft presets read differently. */
-.appearance-swatch{inline-size:18px;block-size:14px;flex:none;border-radius:calc(var(--swatch-radius,8px) / 2);background:linear-gradient(135deg,var(--swatch) 0 52%,var(--swatch-stage,var(--swatch)) 52% 100%);box-shadow:inset 0 0 0 2px var(--swatch-neutral,transparent),0 0 0 1px color-mix(in oklch,var(--foreground) 14%,transparent)}
-.site-appearance-presets [aria-pressed=true] .appearance-swatch{box-shadow:inset 0 0 0 2px var(--swatch-neutral,transparent),0 0 0 1px var(--ring)}
-.site-appearance-actions{border-block-start:1px solid var(--site-brand-border);padding-block-start:8px}
-.site-footer{background:var(--background-canvas)}
-.site-footer-columns{display:grid;gap:40px clamp(24px,4vw,64px);grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
-.site-footer-columns>div:first-child{grid-column:span 2;display:grid;align-content:start;justify-items:start;gap:14px}
-.site-footer-columns p{max-inline-size:32ch;font-size:14px;line-height:1.55;color:var(--site-muted)}
-.site-footer-columns nav{display:grid;align-content:start;justify-items:start;gap:10px;font-size:14px}
-.site-footer-columns h2{font-size:14px;font-weight:600;color:var(--foreground)}
-.site-footer-inner{max-inline-size:var(--site-frame-width);padding-block:clamp(48px,6vw,88px)}
+.nav .mobile-menu-toggle{display:none}
 .site-skip{position:fixed;inset-block-start:8px;inset-inline-start:16px;z-index:var(--layer-modal)}
 .site-skip:not(:focus-within){clip-path:inset(50%);pointer-events:none}
 #main-content{scroll-margin-block-start:var(--site-nav-height)}
 #main-content:focus{outline:none}
+/* In the catalog the first link starts exactly where the page's text does. */
 @media(min-width:768px){
-  .site[data-catalog] .nav-inner{display:grid;grid-template-columns:var(--sidebar-width) minmax(0,1fr);gap:0}
+  .site[data-catalog] .nav-inner{display:grid;grid-template-columns:calc(var(--sidebar-width) - 10px) minmax(0,1fr);gap:0}
 }
-@media(max-width:767px){
-  .site{--site-nav-height:60px}
-  .nav-inner{gap:10px}
-  .nav .brand{font-size:16px;gap:7px}
-  .nav .brand-mark{inline-size:22px;block-size:22px}
-}
-.mobile-menu-toggle{display:none}
-.mobile-navigation{display:flex;flex-direction:column;gap:2px}
-.mobile-navigation a{display:flex;align-items:center;padding:8px 10px;font-size:14px;border-radius:var(--radius-control);color:var(--foreground-secondary);transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
-.mobile-navigation a:hover{background:var(--background-hover);color:var(--foreground)}
-.mobile-navigation a:active{background:var(--background-active);color:var(--foreground)}
-.mobile-navigation a[aria-current=page]{background:var(--primary-subtle);color:var(--primary-text);font-weight:500}
-.mobile-navigation a[aria-current=page]:hover{background:var(--background-selected);color:var(--primary-text-hover)}
-.mobile-navigation a:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 28%,transparent)}
-.nav-content>nav a{padding:6px 10px;border-radius:var(--radius-control);transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
-.nav-content>nav a:hover{background:var(--background-hover);color:var(--foreground)}
-.nav-content>nav a:active{background:var(--background-active);color:var(--foreground)}
-.nav-content>nav a[aria-current=page]{color:var(--foreground);background:var(--background-active)}
-.nav-content>nav a[aria-current=page]:hover{background:var(--background-active)}
-.nav-content>nav a:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 28%,transparent)}
-/* The five links need room: first the search button gives up its words, then the links move into the menu. */
+/* First the search gives up its words, then the links move into the menu. */
 @media(max-width:1039px){
   .nav .site-search-trigger{justify-content:center;inline-size:36px;min-block-size:36px;padding:0;background:transparent}
   .nav .site-search-trigger>span,.nav .site-search-trigger>kbd{display:none}
 }
 @media(max-width:859px){
-  .nav .mobile-menu-toggle{display:inline-flex;min-inline-size:36px;min-block-size:36px}
-  .nav-content>nav{display:none}
+  .site{--nav-icon-inset:14px}
+  .nav .mobile-menu-toggle{display:inline-flex}
+  .nav-content>nav,.nav .nav-github{display:none}
+  .nav-end{gap:0}
+  .nav .nav-end>*{min-inline-size:44px;min-block-size:44px}
 }
-@media(max-width:480px){
-  .nav .theme-toggle{display:none}
+@media(max-width:767px){
+  .site{--site-nav-height:60px}
+  .site[data-catalog]{--nav-edge:16px}
+  .nav-inner{gap:10px}
+  .nav .brand{font-size:18px;gap:8px}
+}
+@media(max-width:480px){.nav .theme-toggle{display:none}}
+
+/* Search. */
+.site-spotlight{--spotlight-stage:var(--background-canvas);block-size:min(560px,72dvh)}
+.dark .site-spotlight{--spotlight-stage:var(--background-sunken)}
+.spotlight-field{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px 10px 8px 6px;border-block-end:1px solid var(--border-subtle)}
+.spotlight-field [data-slot=command-input]{border-block-end:0}
+.spotlight-field .spotlight-input{font-size:17px}
+.spotlight-body{flex:1;min-block-size:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.site-search-results{max-block-size:none;padding:6px}
+.spotlight-kind{font-size:12px;color:var(--foreground-tertiary)}
+.spotlight-empty{display:grid;justify-items:center;gap:8px;padding:40px 20px;color:var(--foreground-secondary);text-wrap:balance}
+.spotlight-empty p:first-child{font-weight:600;font-size:16px;color:var(--foreground);overflow-wrap:anywhere}
+.spotlight-empty [data-slot=button]{justify-self:center}
+.spotlight-hints{flex:none;display:none;align-items:center;gap:18px;min-block-size:42px;padding-inline:14px 8px;border-block-start:1px solid var(--border-subtle);font-size:12px;color:var(--foreground-secondary)}
+.spotlight-hints span{display:flex;align-items:center;gap:5px}
+.spotlight-hints>[data-slot=button]{margin-inline-start:auto} /* spacing-exception: the one action stands at the far end of the row of hints */
+@media(min-width:60rem){
+  .spotlight-body[data-picture]{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+}
+/* Without the picture a row also carries its description, and a finger has to hit it. */
+@media(max-width:59.99rem){.site-search-results [data-slot=command-item]{min-block-size:48px;padding-block:6px}}
+@media(hover:hover) and (min-width:40rem){.spotlight-hints{display:flex}}
+.search-preview{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:14px;min-block-size:0;padding:10px 14px 16px 6px}
+.search-picture{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-block-size:0;padding:20px;overflow:hidden;contain:layout paint;border-radius:var(--radius-card);background:var(--picture-ground,var(--spotlight-stage));color:var(--picture-ink,inherit);animation:search-picture 180ms var(--ease-standard)}
+.search-picture[data-picture=poster] svg{inline-size:88px;block-size:88px;stroke-width:1.5}
+@keyframes search-picture{from{opacity:.4}}
+.search-picture-fit{inline-size:max-content;max-inline-size:640px;transform:scale(var(--fit,1))}
+/* A component that takes its width from its container needs one to show itself in. */
+.search-picture-fit:not([data-app]):has([class*="@container"],table,input,textarea,[data-slot=map-view],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){min-inline-size:340px}
+.search-picture-fit[data-app]{inline-size:640px;max-block-size:620px;overflow:hidden;border-radius:12px;background:var(--background)}
+.search-picture-fit[data-app]:has(.search-picture-app){inline-size:1040px;max-inline-size:none}
+.search-picture-app{display:flex;block-size:900px;background:var(--background);color:var(--foreground);font-family:var(--font-sans),sans-serif}
+.search-about{display:grid;gap:4px;align-content:start;min-block-size:88px;padding-inline:4px}
+.search-about-title{font-size:16px;font-weight:600}
+.search-about-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;line-height:1.45;color:var(--foreground-secondary)}
+
+/* Theme panel, and the theme row above the components list (appearance-panel.tsx). */
+.site-appearance-content{display:grid;gap:14px}
+.site-appearance-content h2{font:650 20px/1.2 var(--site-display-font);letter-spacing:-.02em}
+.site-appearance-content p{padding-block-start:3px;font-size:14px;color:var(--foreground-secondary)}
+/* spacing-exception: lets the two quiet buttons start and end at the panel's edge */
+.theme-panel-actions{display:flex;justify-content:space-between;gap:6px;margin-inline:-6px}
+.theme-picture{display:grid;place-items:end center;inline-size:76px;block-size:52px;overflow:hidden;border-radius:8px;background:var(--look-stage)}
+.theme-picture>span{display:grid;align-content:start;justify-items:start;gap:4px;inline-size:54px;block-size:40px;padding:8px;border-start-start-radius:calc(var(--look-radius) * .6);border-start-end-radius:calc(var(--look-radius) * .6);background:color-mix(in srgb,var(--look-neutral) 35%,var(--gray-0))}
+.theme-picture i{block-size:3px;inline-size:60%;border-radius:2px;background:color-mix(in srgb,var(--look-accent) 30%,var(--gray-950))}
+.theme-picture i+i{inline-size:100%;background:color-mix(in srgb,var(--look-accent) 30%,var(--look-neutral))}
+.theme-picture b{block-size:11px;inline-size:24px;border-radius:calc(var(--look-radius) * .35);background:var(--look-accent)}
+.site-appearance-presets,.site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px}
+.site-appearance-presets [aria-pressed=true]{border-color:var(--ring);background:var(--site-brand-paper)}
+/* A preview tile: the neutral as a frame, accent and stage split on the diagonal, corners at half the preset's card radius so sharp and soft presets read differently. */
+.appearance-swatch{inline-size:18px;block-size:14px;flex:none;border-radius:calc(var(--swatch-radius,8px) / 2);background:linear-gradient(135deg,var(--swatch) 0 52%,var(--swatch-stage,var(--swatch)) 52% 100%);box-shadow:inset 0 0 0 2px var(--swatch-neutral,transparent),0 0 0 1px color-mix(in oklch,var(--foreground) 14%,transparent)}
+.site-appearance-presets [aria-pressed=true] .appearance-swatch{box-shadow:inset 0 0 0 2px var(--swatch-neutral,transparent),0 0 0 1px var(--ring)}
+
+/* Phone menu. */
+.mobile-menu-head{flex-direction:row;align-items:center;justify-content:space-between}
+.mobile-navigation{display:grid}
+.mobile-navigation a{display:flex;align-items:center;min-block-size:60px;border-radius:var(--radius-control);font:600 30px/1.1 var(--site-display-font);letter-spacing:-.026em;color:var(--foreground)}
+.mobile-navigation a:active{color:var(--primary-text)}
+.mobile-navigation a[aria-current=page]{color:var(--primary-text)}
+.mobile-menu-foot{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+
+/* Footer: a last quiet block, with the same outer edge as a poster and its text on the page's edge. */
+.site-footer{padding:var(--site-section-gap) clamp(8px,1.1vw,16px) clamp(8px,1.1vw,16px)}
+.site-footer-inner{--inset:clamp(8px,1.1vw,16px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(40px,5vw,72px) clamp(32px,5vw,80px);padding-block:clamp(36px,5vw,72px) clamp(24px,2.4vw,36px);padding-inline:max(calc(var(--nav-edge) - var(--inset)),calc(50% - var(--site-frame-width) / 2 + var(--nav-edge)));border-radius:var(--site-round);background:var(--site-stage);font-size:14px}
+.site-footer-about{display:grid;align-content:start;justify-items:start;gap:14px}
+.site-footer-about p{max-inline-size:30ch;font-size:15px;line-height:1.5;color:var(--site-muted);text-wrap:pretty}
+.site-footer-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(20px,4vw,64px)}
+.site-footer-columns nav{display:grid;align-content:start;justify-items:start}
+.site-footer-columns h2{padding-block-end:6px;font-size:14px;font-weight:600;color:var(--foreground)}
+.site-footer-columns nav [data-slot=link]{display:inline-flex;align-items:center;min-block-size:44px}
+.site-footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;color:var(--site-muted)}
+@media(min-width:600px){.site-footer-columns{grid-template-columns:repeat(4,auto);justify-content:space-between}}
+@media(min-width:768px){.site-footer-columns nav [data-slot=link]{min-block-size:32px}}
+@media(min-width:1040px){
+  .site-footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
+  .site-footer-legal{grid-column:1/-1}
 }

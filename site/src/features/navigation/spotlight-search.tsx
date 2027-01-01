@@ -1,119 +1,70 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useMemo, useState, useSyncExternalStore} from 'react';
 import {
-  CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
-  Button, CommandTrigger, formatShortcut, Icon, useShortcut,
+  Button, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandTrigger, Dialog, Icon, Kbd, formatShortcut, useShortcut,
 } from '@revido/kit';
-import {ArrowUpRight, Blocks, FileText, X} from 'lucide-react';
+import {Blocks, FileText, LayoutGrid, Moon, PanelsTopLeft, Sun, X, type LucideIcon} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {categoryLabel} from '../catalog/browse';
 import {RegistryText} from '../catalog/registry-text';
-import {searchComponents, type SearchComponent} from '../catalog/search';
+import type {SearchComponent} from '../catalog/search';
+import {componentEntries, searchSite, startGroups, type SearchEntry, type SearchKind} from './search-model';
+import {SearchPreview} from './search-preview';
+import {clearRecents, loadRecents, rememberRecent} from './search-recents';
 
 const shortcutKey = 'mod+k';
-const pages = [
-  {slug:'components', component:'Components', description:'Browse the component catalog', category:'catalog', href:'/components'},
-  {slug:'examples', component:'Examples', description:'Try ready-made pages', category:'starters', href:'/examples'},
-  {slug:'colors', component:'Colors', description:'Choose a few colors and get every shade, hover, border and text color', category:'starters', href:'/colors'},
-  {slug:'playground', component:'Theme editor', description:'Click any part of an app and make it look like yours', category:'starters', href:'/playground'},
-  {slug:'quickstart', component:'Quickstart', description:'Install and set up Kit in React', category:'docs', href:'/docs'},
-  {slug:'builder', component:'Page builder', description:'Build a React page by chatting', category:'studio', href:'/build'},
-  {slug:'coding-agents', component:'Coding agent guide', description:'Use Kit with Codex, Claude Code, and Cursor', category:'docs', href:'/docs#coding-agents'},
-  {slug:'revos', component:'RevOS', description:'See a real project using Kit', category:'showcase', href:'/#revos'},
-];
-const suggested = ['button', 'data-table', 'editor'];
-
-/** One entry of the optional /search-index.json: a docs page, guide or prose section the build may publish. */
-export type SearchDoc = {title: string; href: string; description: string; searchText: string; category: string};
-
-const firstString = (entry: Record<string, unknown>, keys: readonly string[]): string | undefined => {
-  for (const key of keys) {
-    const value = entry[key];
-    if (typeof value === 'string' && value.trim()) return value.trim();
-  }
-  return undefined;
+const ICONS: Record<SearchKind, LucideIcon> = {component: Blocks, page: PanelsTopLeft, docs: FileText, example: LayoutGrid};
+const MODE_ACTION = 'action:mode';
+const wideQuery = '(width >= 60rem)';
+const subscribeWide = (onChange: () => void) => {
+  const query = matchMedia(wideQuery);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
 };
 
-function toSearchDoc(entry: unknown): SearchDoc | null {
-  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return null;
-  const record = entry as Record<string, unknown>;
-  const title = firstString(record, ['title', 'name', 'heading', 'label']);
-  const explicitHref = firstString(record, ['href', 'url', 'path']);
-  const slug = firstString(record, ['slug']);
-  const section = firstString(record, ['section']);
-  const href = explicitHref ?? (slug ? (section === 'Guides' ? `/docs` : `/components/${slug}`) : undefined);
-  if (!title || !href?.startsWith('/')) return null;
-  const description = firstString(record, ['description', 'summary', 'excerpt']) ?? '';
-  const category = firstString(record, ['category', 'kind', 'type', 'section']) ?? 'docs';
-  const keywords = Array.isArray(record.keywords)
-    ? record.keywords.filter((word): word is string => typeof word === 'string').join(' ')
-    : firstString(record, ['keywords']);
-  const body = firstString(record, ['text', 'content', 'body']);
-  // Everything searchable, while the displayed description stays short.
-  const searchText = [title, description, keywords, body].filter(Boolean).join(' ').slice(0, 4000);
-  return {title, href, description, searchText, category};
-}
+interface SpotlightSearchProps {components: readonly SearchComponent[]; theme: 'light' | 'dark'; toggleTheme: () => void}
 
-/** Tolerant reader for the index: a bare array, or an object holding documents/pages/items/entries. */
-export function toSearchDocs(payload: unknown): SearchDoc[] {
-  const list = Array.isArray(payload)
-    ? payload
-    : payload && typeof payload === 'object'
-      ? ['documents', 'pages', 'items', 'entries'].map(key => (payload as Record<string, unknown>)[key]).find(Array.isArray)
-      : undefined;
-  if (!Array.isArray(list)) return [];
-  const seen = new Set<string>();
-  return list.flatMap(entry => {
-    const doc = toSearchDoc(entry);
-    if (!doc || seen.has(doc.href)) return [];
-    seen.add(doc.href);
-    return [doc];
-  });
-}
-
-export function SpotlightSearch({components}: {components: readonly SearchComponent[]}) {
+export function SpotlightSearch({components, theme, toggleTheme}: SpotlightSearchProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [chosen, setChosen] = useState('');
+  const [recents, setRecents] = useState<string[]>([]);
   const [shortcut, setShortcut] = useState('Ctrl+K');
-  const [docs, setDocs] = useState<SearchDoc[]>([]);
-  const docsRequested = useRef(false);
+  const wide = useSyncExternalStore(subscribeWide, () => matchMedia(wideQuery).matches, () => false);
   const router = useRouter();
 
   useEffect(() => setShortcut(formatShortcut(shortcutKey)), []);
 
-  // The docs index is optional and only needed once someone searches: load it on first open and keep the
-  // page/component results when it is missing or malformed.
-  useEffect(() => {
-    if (!open || docsRequested.current) return;
-    docsRequested.current = true;
-    fetch('/search-index.json')
-      .then(response => (response.ok ? response.json() : []))
-      .then(payload => setDocs(toSearchDocs(payload)))
-      .catch(() => undefined);
-  }, [open]);
+  const entries = useMemo(() => componentEntries(components), [components]);
+  const searching = Boolean(query.trim());
+  const groups = useMemo(() => !open ? [] : searching ? searchSite(query, entries) : startGroups(entries, recents), [open, searching, query, entries, recents]);
+  const results = useMemo(() => groups.flatMap(group => group.entries), [groups]);
+  const modeMatches = !searching || /^(dark|light|theme|mode|appearance|night)/i.test(query.trim());
+  // The first result is highlighted until an arrow key or the pointer chooses another one that is still listed.
+  const first = results[0]?.href ?? (modeMatches ? MODE_ACTION : '');
+  const highlighted = results.some(entry => entry.href === chosen) || (chosen === MODE_ACTION && modeMatches) ? chosen : first;
+  const entry = results.find(item => item.href === highlighted);
 
   function onOpenChange(next: boolean) {
     setOpen(next);
-    if (!next) setQuery('');
+    setQuery('');
+    setChosen('');
+    if (next) setRecents(loadRecents());
+  }
+  function search(next: string) {
+    setQuery(next);
+    setChosen('');
+  }
+  function go({href}: SearchEntry) {
+    rememberRecent(href);
+    onOpenChange(false);
+    router.push(href);
   }
 
   useShortcut(shortcutKey, () => onOpenChange(!open));
 
-  const searching = open && Boolean(query.trim());
-  const matchingPages = searching ? searchComponents(query, pages) : pages.slice(0, 5);
-  const matchingComponents = searching
-    ? searchComponents(query, components).slice(0, 20)
-    : suggested.flatMap(slug => components.find(component => component.slug === slug) ?? []);
-  const knownHrefs = new Set([...pages.map(page => page.href), ...components.map(component => `/components/${component.slug}`)]);
-  const matchingDocs = searching
-    ? searchComponents(query, docs
-        .filter(doc => !knownHrefs.has(doc.href))
-        .map(doc => ({...doc, slug: doc.href, component: doc.title, description: doc.searchText})))
-        .slice(0, 12)
-    : [];
-
-
+  const nextMode = theme === 'light' ? 'dark' : 'light';
   return <>
     <CommandTrigger
       className="site-search-trigger"
@@ -125,45 +76,45 @@ export function SpotlightSearch({components}: {components: readonly SearchCompon
       size="md"
       onPress={() => onOpenChange(true)}
     />
-    <CommandDialog label="Search site" className="site-spotlight" isOpen={open} onOpenChange={onOpenChange} shouldFilter={false}>
-      <div className="spotlight-field">
-        <CommandInput className="spotlight-input" value={query} onValueChange={setQuery} placeholder="Find components and docs…" />
-        <Button variant="ghost" size="icon-sm" aria-label="Close search" onPress={() => onOpenChange(false)}>
-          <Icon as={X} size="sm" />
-        </Button>
-      </div>
-      <CommandList label="Search results" className="site-search-results">
-        <CommandEmpty>No results found.</CommandEmpty>
-        {matchingPages.length > 0 && <CommandGroup heading="Pages">
-          {matchingPages.map(page => <CommandItem
-            key={page.slug}
-            value={page.href}
-            leading={{kind:'icon', icon:<Icon as={FileText} size="sm" tone="primary" />}}
-            trailing={<Icon as={ArrowUpRight} size="xs" tone="secondary" />}
-            onSelect={() => router.push(page.href)}
-          >{page.component}</CommandItem>)}
-        </CommandGroup>}
-        {matchingDocs.length > 0 && <CommandGroup heading="Docs">
-          {matchingDocs.map(doc => <CommandItem
-            key={doc.href}
-            value={doc.href}
-            leading={{kind:'icon', icon:<Icon as={FileText} size="sm" tone="primary" />}}
-            description={doc.description || undefined}
-            trailing={<Icon as={ArrowUpRight} size="xs" tone="secondary" />}
-            onSelect={() => router.push(doc.href)}
-          >{doc.title}</CommandItem>)}
-        </CommandGroup>}
-        {matchingComponents.length > 0 && <CommandGroup heading={searching ? 'Components' : 'Popular components'}>
-          {matchingComponents.map(component => <CommandItem
-            key={component.slug}
-            value={`/components/${component.slug}`}
-            leading={{kind:'icon', icon:<Icon as={Blocks} size="sm" tone="primary" />}}
-            description={searching ? <RegistryText links={false}>{component.description}</RegistryText> : undefined}
-            trailing={<span className="text-2xs text-foreground-secondary">{categoryLabel(component.category)}</span>}
-            onSelect={() => router.push(`/components/${component.slug}`)}
-          >{component.component}</CommandItem>)}
-        </CommandGroup>}
-      </CommandList>
-    </CommandDialog>
+    {/* It opens many times a day, so it is there at once, without a fade. */}
+    <Dialog aria-label="Search site" size={wide ? 'xl' : 'md'} placement="top" isOpen={open} onOpenChange={onOpenChange} overlayClassName="transition-none! *:transition-none!">
+      <Command label="Search site" className="site-spotlight" shouldFilter={false} vimBindings={false} value={highlighted} onValueChange={setChosen}>
+        <div className="spotlight-field">
+          <CommandInput autoFocus className="spotlight-input" value={query} onValueChange={search} placeholder="Search components and docs" />
+          <Button variant="ghost" size="icon-sm" aria-label="Close search" onPress={() => onOpenChange(false)}><Icon as={X} size="sm" /></Button>
+        </div>
+        <div className="spotlight-body" data-picture={wide && Boolean(entry) || undefined}>
+          <CommandList label="Search results" className="site-search-results">
+            <CommandEmpty>
+              <div className="spotlight-empty">
+                <p>Nothing found for “{query.trim()}”</p>
+                <p>Try a shorter word, or what it does: “date”, “upload”, “chart”.</p>
+                <Button variant="outline" size="sm" onPress={() => {onOpenChange(false); router.push('/components');}}>Browse all components</Button>
+              </div>
+            </CommandEmpty>
+            {groups.map(group => <CommandGroup key={group.id} heading={group.heading}>
+              {group.entries.map(item => <CommandItem
+                key={item.href}
+                value={item.href}
+                leading={{kind: 'icon', icon: <Icon as={ICONS[item.kind]} size="sm" tone="secondary" />}}
+                description={searching && !wide ? <RegistryText links={false}>{item.description}</RegistryText> : undefined}
+                trailing={item.category ? <span className="spotlight-kind">{categoryLabel(item.category)}</span> : undefined}
+                onSelect={() => go(item)}
+              >{item.title}</CommandItem>)}
+            </CommandGroup>)}
+            {modeMatches && <CommandGroup heading="This site">
+              <CommandItem value={MODE_ACTION} leading={{kind: 'icon', icon: <Icon as={nextMode === 'dark' ? Moon : Sun} size="sm" tone="secondary" />}} onSelect={toggleTheme}>{`Switch to ${nextMode} mode`}</CommandItem>
+            </CommandGroup>}
+          </CommandList>
+          {wide && entry && <SearchPreview entry={entry} />}
+        </div>
+        <div className="spotlight-hints">
+          <span><Kbd>↑</Kbd><Kbd>↓</Kbd> to move</span>
+          <span><Kbd>↵</Kbd> to open</span>
+          <span><Kbd>Esc</Kbd> to close</span>
+          {!searching && recents.length > 0 && <Button variant="ghost" size="xs" onPress={() => {clearRecents(); setRecents([]); setChosen('');}}>Clear recent</Button>}
+        </div>
+      </Command>
+    </Dialog>
   </>;
 }

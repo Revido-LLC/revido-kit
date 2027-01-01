@@ -10,20 +10,22 @@ Your code:
 - When `onConfirm` of `useConfirm` fails, the dialog stays open with a message and the error goes to the console. It is no longer an unhandled rejection, so an error reporter that listens for those no longer gets it: report it in `onError`.
 - The summary of a `CollapsibleCard` has its own `data-slot="collapsible-card-summary"` and is no longer inside `card-action`.
 - `KanbanEmptyState` with `onAction` also shows its message. Pass `message=""` to keep only the button.
+- The input of a `TextField` and of a `PhoneField` stands in an extra `<div data-slot="field-touch-area">`. CSS such as `[data-slot=text-field] > input` needs that step.
 - `RangeCalendar` fills its place on a phone: a `w-full` of your own can go.
 
 Your tests:
 
-- The month button of a `Calendar` is named "Choose month, October 2026", with the year.
+- The month button of a `Calendar` is named "Choose month, October 2026", with the year, and the year button of its year view "Back to days, 2026".
 - `SidebarAccount` is named by both lines that it shows.
 - `PageBar` inside `<main>` no longer has the role `banner`: find it by `[data-slot=page-bar]`.
 - Empty header cells of a `DataTable` have the names "Actions" and "Selection", and its loading rows have a name.
 - `CommandEmpty` is not in the HTML that a server sends.
+- A test that fakes `matchMedia` for the phone layout of `Sidebar`, `PageBar`, `ResponsivePanel` or `DateRangePicker` gets `(min-width: 48rem)` instead of `(min-width: 768px)`.
 - Classes on fields, cards, stacked table rows and press areas have other, shorter names. Snapshots of class names change.
 
 Your translations:
 
-- New messages: `Maximum {size} per file.`, `{file}: larger than {size}.`, `Actions`, `Selection`, `Drag`, `Drag {label}` and `Couldn't complete the action. Try again.`
+- New messages: `Maximum {size} per file.`, `{file}: larger than {size}.`, `Actions`, `Selection`, `Drag`, `Drag {label}`, `Back to days, {year}` and `Couldn't complete the action. Try again.`
 
 What people see:
 
@@ -32,6 +34,7 @@ What people see:
 - A labelled `Switch` starts on the line of the fields above it, 4px earlier. The thumb of a switch that is off is white with a light brand color too.
 - A `SidebarItem` count with `countTone="quiet"` stays plain text on the current row.
 - `StatCard` shows a long number smaller in a narrow card instead of on two lines. `PropertyGrid columns={2}` and a calendar with several months become one column where two do not fit.
+- A `Status` label with a dot is 20px high instead of 24px; `size="md"` gives the old height.
 - A long plain title of a `RecordDrawer` takes more lines, and a `RecordDrawer` or `Peek` of size `sm`, `md` or `record` fills a phone.
 - In a narrow place the buttons of a `PageBar` take a row of their own.
 - The default info color is a little darker and the success tint a little lighter in light mode. The tints of your own status colors can change a little.

@@ -516,7 +516,9 @@ test.describe('the plain views for scripts', () => {
   test('a screen fills the window in one theme, without the page around it', async ({page}) => {
     await open(page,'?show=inbox,button&screen=1&frame.inset=8&mode=dark',{width:1280,height:800});
     await expect(page.locator('[data-specimen]')).toHaveCount(1);
-    await expect(page.getByRole('heading',{level:1})).toHaveCount(0);
+    // The app has drawn its own title, and the only one: the playground's is gone.
+    await expect(page.locator('[data-specimen]').getByRole('heading',{level:1,name:'Inbox'})).toBeVisible();
+    await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
     await expect(page.getByRole('complementary',{name:'Theme values'})).toHaveCount(0);
     expect(await page.locator('[data-slot=app-frame]').boundingBox()).toEqual({x:0,y:0,width:1280,height:800});
     expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([1280,800]);

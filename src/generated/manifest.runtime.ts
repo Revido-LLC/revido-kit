@@ -11202,6 +11202,7 @@ export const runtimeManifest: RuntimeManifest = {
           "summary": {"x-kit":"node"},
           "review": {"x-kit":"node"},
           "selected": {"type":"boolean"},
+          "framed": {"type":"boolean"},
           "children": {"x-kit":"node"},
           "className": {"type":"string"},
           "id": {"type":"string"}

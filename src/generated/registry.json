@@ -32888,7 +32888,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "Source, prepared content and explicit action aligned in a responsive review row.",
-      "docs": "Review a prepared action beside its source. Container width, not device width, determines the layout.",
+      "docs": "Review a prepared action beside its source. Container width, not device width, determines the layout. In a list the rows are divided by a line; `framed` is for one on its own.",
       "whenToUse": [
         "Review a prepared action alongside its source and values"
       ],
@@ -32919,7 +32919,12 @@
         {
           "name": "Wide and narrow",
           "description": "Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values.",
-          "code": "<ReviewRow context={source} summary={preparedContent} review={explicitAction} />"
+          "code": "<ReviewRow framed context={source} summary={preparedContent} review={explicitAction} />"
+        },
+        {
+          "name": "Rows in a list",
+          "description": "Rows that share the frame of a Card have a line between them and no frame of their own.",
+          "code": "<Card padding=\"none\">\n  <ReviewRow selected context={request} summary={reply} review={sendReply} />\n  <ReviewRow context={change} summary={order} review={confirmOrder} />\n</Card>"
         }
       ],
       "props": [
@@ -32928,6 +32933,13 @@
           "type": "ReactNode",
           "required": true,
           "description": "What is reviewed, with its source.",
+          "source": "kit"
+        },
+        {
+          "name": "framed",
+          "type": "boolean",
+          "required": false,
+          "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame.",
           "source": "kit"
         },
         {

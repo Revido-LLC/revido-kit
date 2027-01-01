@@ -48,7 +48,7 @@ const PARTS: Record<string, () => React.ReactNode> = {
   switch: () => <div className="flex flex-col gap-4"><TextField label="Name" /><Switch>Labelled</Switch><Switch size="sm" description="Help">Small</Switch><Switch description="Help">With help</Switch><div className="flex gap-4">{(["sm", "md", "lg"] as const).map((size) => <Switch key={size} size={size} aria-label={`Bare ${size}`} />)}</div></div>,
   sidebar: () => <SidebarProvider><div className="flex h-(--size-step-96)"><Sidebar className="max-md:block"><SidebarContent><SidebarGroup label="Work"><SidebarItem icon={<Home />} isActive count={12} countTone="quiet">Current</SidebarItem><SidebarItem icon={<Home />} count={48} countTone="quiet">Other</SidebarItem></SidebarGroup></SidebarContent></Sidebar></div></SidebarProvider>,
   segments: () => params.has("plain") ? <Segments initial="Overview" /> : params.has("row") ? <div className="flex items-center gap-3"><Segments initial="Overview" /><Button>Add</Button></div> : <div className="w-(--size-step-60)"><Segments initial={params.get("value") ?? "Messages"} /></div>,
-  review: () => <div className="bg-background-canvas p-4"><ReviewRow context="Request" summary="Reply" selected /></div>,
+  review: () => <div className="flex flex-col gap-4 bg-background-canvas p-4"><ReviewRow framed={params.has("framed")} context="Request" summary="Reply" selected /><ReviewRow framed={params.has("framed")} context="Request" summary="Reply" /></div>,
 };
 
 const page = (

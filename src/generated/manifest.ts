@@ -24924,6 +24924,10 @@ export const manifest: KitManifest = {
           "summary": {"x-kit":"node","description":"Facts beside it, such as extracted values."},
           "review": {"x-kit":"node","description":"Review content shown by review row; provide it for the proposed change being inspected."},
           "selected": {"type":"boolean","description":"Marks the current row."},
+          "framed": {
+            "type": "boolean",
+            "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame."
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",

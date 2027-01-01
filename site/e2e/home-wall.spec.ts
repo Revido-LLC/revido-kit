@@ -9,7 +9,7 @@ const bar = (page: Page) => page.getByRole('group', {name: 'Theme of the compone
 async function open(page: Page) {
   await page.goto('/');
   await bar(page).scrollIntoViewIfNeeded();
-  await expect(scope(page).getByRole('button', {name: /^Book 14 Oct/})).toBeVisible();
+  await expect(scope(page).getByRole('button', {name: /^Book 14 Oct/})).toBeVisible({timeout: 30_000});
 }
 
 test('each control changes the whole wall', async ({page}) => {

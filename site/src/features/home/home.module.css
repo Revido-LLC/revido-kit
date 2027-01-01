@@ -1,0 +1,4 @@
+/* The home page: one space between its parts, and one left edge. --inset is that edge, the same as the header's;
+   --bleed is the smaller one of the colored stages. */
+.home{--inset:24px;--bleed:clamp(8px,1.1vw,16px);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--site-section-gap);padding-block-end:var(--site-section-gap)}
+@media(max-width:767px){.home{--inset:16px}}

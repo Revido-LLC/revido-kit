@@ -1,12 +1,12 @@
-.hero{--inset:clamp(12px,3vw,48px);display:grid;gap:clamp(32px,3.4vw,48px);padding-block-start:clamp(36px,4.4vw,64px)}
+.hero{--stage-inset:clamp(12px,3vw,48px);display:grid;gap:clamp(32px,3.4vw,48px);padding-block-start:clamp(36px,4.4vw,64px)}
 .intro{display:grid;gap:clamp(20px,3vw,48px);inline-size:100%;max-inline-size:var(--site-frame-width);justify-self:center}
 .intro h1{font:var(--type-display);letter-spacing:var(--track-display);text-wrap:balance}
 .pitch{display:grid;gap:24px;align-content:end;justify-items:start}
 .pitch p{max-inline-size:34ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 @media(min-width:1024px){.intro{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
-.bleed{display:grid;grid-template-columns:minmax(0,1fr);padding-inline:clamp(8px,1.1vw,16px)}
-.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.6vw,24px);padding:clamp(12px,2vw,28px) var(--inset);border-radius:clamp(20px,2.4vw,36px);background:var(--stage);color:var(--stage-ink);transition:background-color 420ms var(--ease-standard),color 420ms var(--ease-standard)}
+.bleed{display:grid;grid-template-columns:minmax(0,1fr);padding-inline:var(--bleed)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.6vw,24px);padding:clamp(12px,2vw,28px) var(--stage-inset);border-radius:clamp(20px,2.4vw,36px);background:var(--stage);color:var(--stage-ink);transition:background-color 420ms var(--ease-standard),color 420ms var(--ease-standard)}
 .scope{display:grid;grid-template-columns:minmax(0,1fr);gap:inherit;justify-items:center;background:transparent}
 .switch{display:grid;grid-template-columns:minmax(0,auto);max-inline-size:100%}
 .window{display:flex;inline-size:100%;max-inline-size:calc(var(--site-frame-width) - 48px);block-size:clamp(560px,68vh,740px);overflow:hidden;border-radius:clamp(12px,1.3vw,18px);background:var(--background);color:var(--foreground);font-family:var(--font-sans),sans-serif;box-shadow:0 0 0 1px rgb(0 0 0/.06),0 2px 4px rgb(0 0 0/.06),0 32px 64px -24px rgb(0 0 0/.35);transition:opacity 260ms var(--ease-standard),transform 420ms cubic-bezier(.23,1,.32,1)}

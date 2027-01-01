@@ -1,4 +1,4 @@
-.section{display:grid;gap:clamp(36px,5vw,72px);inline-size:100%;max-inline-size:1392px;justify-self:center;padding-inline:clamp(18px,3.4vw,48px)}
+.section{display:grid;gap:clamp(36px,5vw,72px);inline-size:100%;max-inline-size:var(--site-frame-width);justify-self:center;padding-inline:var(--inset)}
 .section h2{font:var(--type-display);letter-spacing:var(--track-display);text-wrap:balance}
 .section h3{font:600 clamp(24px,2.2vw,32px)/1.12 var(--site-display-font);letter-spacing:var(--track-title)}
 .section p{font-size:16px;line-height:1.55;color:var(--foreground-secondary);text-wrap:pretty}

@@ -25920,6 +25920,15 @@
           ],
           "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs a `leading` visual."
         },
+        "keyboardActivation": {
+          "type": "string",
+          "enum": [
+            "automatic",
+            "manual"
+          ],
+          "description": "What the arrow keys do. `automatic` chooses each option they reach, as in every radio group. `manual` only moves\nthe focus until Space or Enter: for choices that start slow work, such as loading a large report.",
+          "default": "automatic"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import { ToggleButton, ToggleButtonGroup } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
@@ -36,6 +36,12 @@ export interface SegmentedControlProps<T extends string> {
    * Every option needs a `leading` visual.
    */
   hideLabelsBelow?: "sm" | "md";
+  /**
+   * What the arrow keys do. `automatic` chooses each option they reach, as in every radio group. `manual` only moves
+   * the focus until Space or Enter: for choices that start slow work, such as loading a large report.
+   * @default "automatic"
+   */
+  keyboardActivation?: "automatic" | "manual";
   className?: string;
 }
 
@@ -106,8 +112,10 @@ function edgeMask({ overflow, start, end, rtl }: TrackOverflow): CSSProperties |
 /**
  * An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,
  * or chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,
- * and Select when there are more than about five choices. Arrow keys move
- * between choices; Space and Enter select the focused choice. When the options
+ * and Select when there are more than about five choices. Tab reaches the chosen
+ * option and the arrow keys choose the next one, so `onChange` runs for each option
+ * passed on the way; `keyboardActivation="manual"` waits for Space or Enter. Inside
+ * a Toolbar the arrow keys always move only the focus. When the options
  * are wider than the room available, the track scrolls sideways with a fade at
  * each edge that hides more, and keeps the selected choice in view.
  */
@@ -120,15 +128,42 @@ export function SegmentedControl<T extends string>({
   emphasis = "neutral",
   iconOnly = false,
   hideLabelsBelow,
+  keyboardActivation = "automatic",
   className,
 }: SegmentedControlProps<T>) {
   const trackRef = useRef<HTMLDivElement>(null);
   const { box, animated } = useSegmentIndicator(trackRef, SEGMENT_SELECTOR, [value, options.length, size, iconOnly, hideLabelsBelow]);
   const overflow = useTrackOverflow(trackRef, value, [options.length, size, iconOnly, hideLabelsBelow]);
 
+  const enabled = options.filter((option) => !option.isDisabled);
+  // One Tab stop, as in every radio group: the chosen option, or the first one while nothing is chosen.
+  const tabStop = (enabled.find((option) => option.value === value) ?? enabled[0])?.value;
+
+  // The radio group pattern, which React Aria's ToggleButtonGroup leaves out. A Toolbar around it handles the keys first.
+  function chooseNext(event: KeyboardEvent<HTMLElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
+    const horizontal = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    const vertical = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+    const step = vertical || (getComputedStyle(event.currentTarget).direction === "rtl" ? -horizontal : horizontal);
+    if (!step) return false;
+    const segments = [...event.currentTarget.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR)].filter((_, index) => !options[index]?.isDisabled);
+    const from = segments.indexOf(event.target as HTMLElement);
+    if (from < 0) return false;
+    const to = (from + step + segments.length) % segments.length;
+    event.preventDefault();
+    event.stopPropagation();
+    segments[to]!.focus();
+    const next = enabled[to]!.value;
+    if (next !== value) onChange(next);
+    return true;
+  }
+
   return (
     <ToggleButtonGroup
       ref={trackRef}
+      render={keyboardActivation === "manual" ? undefined : ({ onKeyDownCapture, ...props }) => (
+        <div {...props} onKeyDownCapture={(event) => { if (!chooseNext(event)) onKeyDownCapture?.(event); }} />
+      )}
       data-slot="segmented-control"
       data-emphasis={emphasis}
       aria-label={ariaLabel}
@@ -161,6 +196,7 @@ export function SegmentedControl<T extends string>({
             id={option.value}
             aria-label={iconOnly ? option.label : undefined}
             isDisabled={option.isDisabled}
+            excludeFromTabOrder={option.value !== tabStop}
             data-slot="segmented-control-option"
             className={cn(...segmentStyles.segment, segmentStyles.sizes[size], "group-data-overflow/segments:focus-visible:ring-inset",
               // A scrolling track cuts off what sticks out, so there the area to press fills the track.

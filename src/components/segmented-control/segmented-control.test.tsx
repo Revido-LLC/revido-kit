@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { LayoutGrid, List } from "lucide-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Tab, TabList, Tabs } from "../tabs/tabs";
+import { Toolbar } from "../toolbar/toolbar";
 import { SegmentedControl } from "./segmented-control";
 
 afterEach(cleanup);
@@ -35,12 +36,68 @@ describe("SegmentedControl", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("moves focus with arrow keys and skips disabled options", () => {
-    render(<SegmentedControl aria-label="Project view" value="board" onChange={vi.fn()} options={[...options, { value: "calendar", label: "Calendar", isDisabled: true }]} />);
-    const board = screen.getByRole("radio", { name: "Board" });
-    act(() => board.focus());
-    fireEvent.keyDown(board, { key: "ArrowRight" });
-    expect(screen.getByRole("radio", { name: "List" })).toHaveFocus();
+  describe("arrow keys", () => {
+    const withDisabled = [...options, { value: "calendar", label: "Calendar", isDisabled: true }];
+    function press(name: string, key: string) {
+      const option = screen.getByRole("radio", { name });
+      act(() => option.focus());
+      fireEvent.keyDown(option, { key });
+    }
+
+    it.each([["ArrowRight", "Board", "list"], ["ArrowDown", "Board", "list"], ["ArrowLeft", "List", "board"], ["ArrowUp", "List", "board"]])("%s chooses the next option, as in every radio group", (key, from, to) => {
+      const onChange = vi.fn();
+      render(<SegmentedControl aria-label="Project view" value={from.toLowerCase()} onChange={onChange} options={withDisabled} />);
+      press(from, key);
+      expect(onChange).toHaveBeenCalledExactlyOnceWith(to);
+      expect(document.activeElement).toHaveTextContent(new RegExp(to, "i"));
+    });
+
+    it("wraps around and skips disabled options", () => {
+      const onChange = vi.fn();
+      render(<SegmentedControl aria-label="Project view" value="list" onChange={onChange} options={withDisabled} />);
+      press("List", "ArrowRight");
+      expect(onChange).toHaveBeenCalledExactlyOnceWith("board");
+      expect(screen.getByRole("radio", { name: "Board" })).toHaveFocus();
+    });
+
+    it("follows the reading direction", () => {
+      const onChange = vi.fn();
+      render(<div style={{ direction: "rtl" }}><SegmentedControl aria-label="Project view" value="board" onChange={onChange} options={[...options, { value: "table", label: "Table" }]} /></div>);
+      press("Board", "ArrowLeft");
+      expect(onChange).toHaveBeenCalledExactlyOnceWith("list");
+    });
+
+    it("leaves shortcuts with a modifier key alone", () => {
+      const onChange = vi.fn();
+      render(<SegmentedControl aria-label="Project view" value="board" onChange={onChange} options={options} />);
+      act(() => screen.getByRole("radio", { name: "Board" }).focus());
+      expect(fireEvent.keyDown(screen.getByRole("radio", { name: "Board" }), { key: "ArrowDown", altKey: true })).toBe(true);
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("only moves the focus with keyboardActivation=\"manual\"", () => {
+      const onChange = vi.fn();
+      render(<SegmentedControl aria-label="Project view" value="board" onChange={onChange} options={withDisabled} keyboardActivation="manual" />);
+      press("Board", "ArrowRight");
+      expect(screen.getByRole("radio", { name: "List" })).toHaveFocus();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("only moves the focus inside a Toolbar, where the arrow keys belong to the toolbar", () => {
+      const onChange = vi.fn();
+      render(<Toolbar aria-label="Tools"><SegmentedControl aria-label="Project view" value="board" onChange={onChange} options={options} /><button type="button">Next</button></Toolbar>);
+      press("Board", "ArrowRight");
+      expect(screen.getByRole("radio", { name: "List" })).toHaveFocus();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("is one Tab stop: the chosen option, or the first one while nothing is chosen", () => {
+      const stops = () => screen.getAllByRole("radio").filter((option) => option.tabIndex === 0).map((option) => option.textContent);
+      const { rerender } = render(<SegmentedControl aria-label="Project view" value="list" onChange={vi.fn()} options={options} />);
+      expect(stops()).toEqual(["List"]);
+      rerender(<SegmentedControl aria-label="Project view" value="" onChange={vi.fn()} options={options as never} />);
+      expect(stops()).toEqual(["Board"]);
+    });
   });
 
   it.each([" ", "Enter"])("selects the focused option with %s", (key) => {

@@ -65410,8 +65410,10 @@ Usage fragment · Supply the application values shown below.
 
 An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,
 or chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,
-and Select when there are more than about five choices. Arrow keys move
-between choices; Space and Enter select the focused choice. When the options
+and Select when there are more than about five choices. Tab reaches the chosen
+option and the arrow keys choose the next one, so `onChange` runs for each option
+passed on the way; `keyboardActivation="manual"` waits for Space or Enter. Inside
+a Toolbar the arrow keys always move only the focus. When the options
 are wider than the room available, the track scrolls sideways with a fade at
 each edge that hides more, and keeps the selected choice in view.
 
@@ -65428,8 +65430,9 @@ each edge that hides more, and keeps the selected choice in view.
 
 ## Keyboard
 
-- ArrowLeft / ArrowRight — move focus
-- Space / Enter — select focused option
+- Tab — reach the chosen option
+- Arrow keys — choose the next or previous option, and wrap around; with keyboardActivation="manual" and inside a Toolbar they only move the focus
+- Space / Enter — choose the focused option
 
 ## Props
 
@@ -65443,6 +65446,7 @@ each edge that hides more, and keeps the selected choice in view.
 | `emphasis` | `"neutral" \| "primary"` | `"neutral"` | Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment. |
 | `hideLabelsBelow` | `"sm" \| "md"` |  | Hide the labels visually below this breakpoint (icons stay; the label stays the accessible name). For view switches in tight toolbars on small screens. Every option needs a `leading` visual. |
 | `iconOnly` | `boolean` | `false` | Shows only the icons; each label becomes the accessible name and a tooltip. |
+| `keyboardActivation` | `"automatic" \| "manual"` | `"automatic"` | What the arrow keys do. `automatic` chooses each option they reach, as in every radio group. `manual` only moves the focus until Space or Enter: for choices that start slow work, such as loading a large report. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control size for the segmented control; choose a compact size in dense layouts or a larger size for touch targets. |
 
 ## Examples
@@ -65814,6 +65818,15 @@ Usage fragment · Supply the application values shown below.
         "md"
       ],
       "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs a `leading` visual."
+    },
+    "keyboardActivation": {
+      "type": "string",
+      "enum": [
+        "automatic",
+        "manual"
+      ],
+      "description": "What the arrow keys do. `automatic` chooses each option they reach, as in every radio group. `manual` only moves\nthe focus until Space or Enter: for choices that start slow work, such as loading a large report.",
+      "default": "automatic"
     },
     "className": {
       "type": "string",

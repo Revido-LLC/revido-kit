@@ -11451,6 +11451,7 @@ export const runtimeManifest: RuntimeManifest = {
           "emphasis": {"type":"string","enum":["neutral","primary"]},
           "iconOnly": {"type":"boolean"},
           "hideLabelsBelow": {"type":"string","enum":["sm","md"]},
+          "keyboardActivation": {"type":"string","enum":["automatic","manual"]},
           "className": {"type":"string"}
         },
         "additionalProperties": false,

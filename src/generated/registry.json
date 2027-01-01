@@ -33617,7 +33617,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.",
-      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,\nand Select when there are more than about five choices. Arrow keys move\nbetween choices; Space and Enter select the focused choice. When the options\nare wider than the room available, the track scrolls sideways with a fade at\neach edge that hides more, and keeps the selected choice in view.",
+      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,\nand Select when there are more than about five choices. Tab reaches the chosen\noption and the arrow keys choose the next one, so `onChange` runs for each option\npassed on the way; `keyboardActivation=\"manual\"` waits for Space or Enter. Inside\na Toolbar the arrow keys always move only the focus. When the options\nare wider than the room available, the track scrolls sideways with a fade at\neach edge that hides more, and keeps the selected choice in view.",
       "whenToUse": [
         "Switching Board and List views of one collection.",
         "Switching a calendar period or chart type."
@@ -33628,8 +33628,9 @@
         "More than about five choices — use Select."
       ],
       "keyboard": [
-        "ArrowLeft / ArrowRight — move focus",
-        "Space / Enter — select focused option"
+        "Tab — reach the chosen option",
+        "Arrow keys — choose the next or previous option, and wrap around; with keyboardActivation=\"manual\" and inside a Toolbar they only move the focus",
+        "Space / Enter — choose the focused option"
       ],
       "tokens": [
         "background-sunken",
@@ -33750,6 +33751,14 @@
           "required": false,
           "default": "false",
           "description": "Shows only the icons; each label becomes the accessible name and a tooltip.",
+          "source": "kit"
+        },
+        {
+          "name": "keyboardActivation",
+          "type": "\"automatic\" | \"manual\"",
+          "required": false,
+          "default": "\"automatic\"",
+          "description": "What the arrow keys do. `automatic` chooses each option they reach, as in every radio group. `manual` only moves\nthe focus until Space or Enter: for choices that start slow work, such as loading a large report.",
           "source": "kit"
         },
         {

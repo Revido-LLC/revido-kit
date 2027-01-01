@@ -4,7 +4,8 @@ import {lookForProblems, type Problem} from './readability';
 
 /**
  * Finds what is hard to read once a change has settled, in steps that leave room for everything else. `atStart` is what
- * the build found for the theme the page opens with, so the page says it from the start.
+ * the build found for the Kit's own theme. Null while nobody has looked at this theme yet and the last answer was that all
+ * is well: that is not known for the new one. What was hard to read before stays until the new answer is there.
  */
 export function useProblems(look: Look, atStart?: readonly Problem[]): readonly Problem[] | null {
   const [found, setFound] = useState<{look: Look; problems: readonly Problem[]} | null>(atStart ? {look, problems: atStart} : null);
@@ -20,5 +21,6 @@ export function useProblems(look: Look, atStart?: readonly Problem[]): readonly 
     }, 200);
     return () => clearTimeout(timer);
   }, [look, atStart]);
-  return found && found.problems;
+  if (atStart && Object.keys(look).length === 0) return atStart;
+  return found && (found.look === look || found.problems.length > 0) ? found.problems : null;
 }

@@ -68,7 +68,9 @@ export function Editor({entries, state, history, ignored, opened, problemsAtStar
   const paste = usePasteDialog();
   const [sheet, setSheet] = useState<Sheet>('closed');
   const panel = useRef<HTMLElement>(null);
-  const problems = useProblems(look, problemsAtStart);
+  const answer = useProblems(look, problemsAtStart);
+  // Before the address is read nobody knows which theme this is.
+  const problems = opened ? answer : null;
   const small = useSyncExternalStore(onSmall, () => window.matchMedia(SMALL).matches, () => false);
 
   const split = mode === 'both';

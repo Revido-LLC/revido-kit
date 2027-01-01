@@ -35,6 +35,7 @@ const PICTURES: Readonly<Record<string, StagePicture>> = {
   'popover': open('layer-on-top', 'popover', 260, 210), 'popover-trigger': open('layer-on-top', 'popover', 260, 210),
   'hover-card': open('layer-on-top', 'hover-card', 320, 170),
   'tooltip': open('layer-on-top', 'tooltip', 160, 90),
+  'attachment-preview': open('chat-and-assistants', 'attachment-preview', 480, 236),
   'image-viewer': VIEWER, 'image-viewer-counter': VIEWER, 'image-viewer-trigger': VIEWER,
   'overlay-host': open('layer-on-top', 'overlay-host', 380, 240),
   'record-peek': framed('layer-on-top', 'record-drawer', 560, 340),

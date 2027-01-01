@@ -14,7 +14,7 @@ export const PHONE_STAGE = 640;
 
 export interface Side {id: string; label: string; view: StageView}
 
-interface Scrolled {/** The content these places are in. */ key: string | null; places: Map<string | null, ScrollMessage>}
+interface Scrolled {/** The content these places are in. */ key: string | null; places: Map<string | null, {message: ScrollMessage; /** The side it was scrolled on. */ from: string}>}
 
 function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** How far each place on the page has scrolled, for a side that comes later. */ scrolled: Scrolled; title: string; size: {width: number; height: number; scale: number}; clip?: string; onMessage: (side: string, message: StageMessage) => void}) {
   const frame = useRef<HTMLIFrameElement>(null);
@@ -38,13 +38,14 @@ function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** 
         if (data.key !== scrolled.key) {
           scrolled.key = data.key;
           scrolled.places.clear();
-        } else for (const message of scrolled.places.values()) frame.current.contentWindow?.postMessage(message, window.location.origin);
+        } else for (const {message} of scrolled.places.values()) frame.current.contentWindow?.postMessage(message, window.location.origin);
       }
       if (data.kit === 'scroll') {
-        // A side that comes later goes to where a person left the first one, not the other way round.
+        // A side that comes later goes to where a person left the first one, not the other way round. The first one itself
+        // may go anywhere: find in page and screen readers scroll it without a press or a key that it could see.
         const known = scrolled.places.get(data.place);
-        if (data.initial && known) return void frame.current.contentWindow?.postMessage(known, window.location.origin);
-        scrolled.places.set(data.place, data);
+        if (data.initial && known && known.from !== id) return void frame.current.contentWindow?.postMessage(known.message, window.location.origin);
+        scrolled.places.set(data.place, {message: data, from: id});
         for (const other of frame.current.closest('[data-device]')!.querySelectorAll('iframe')) if (other !== frame.current) other.contentWindow?.postMessage(data, window.location.origin);
         return;
       }

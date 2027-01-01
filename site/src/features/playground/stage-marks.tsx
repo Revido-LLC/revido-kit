@@ -71,6 +71,7 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
       const found = tracer.current!.partAt(target);
       chosen.current = found?.element ?? null;
       tell({kit: 'chosen', part: found?.info ?? null});
+      if (found) tracer.current!.catchUp(found.element);
     };
     const block = (event: Event) => {
       if (!inPage(event.target)) return;

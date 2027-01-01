@@ -232,6 +232,17 @@ const columns = helper.columns([
   narrowColumns={{ amount: "end", status: "end", due: "labelled" }} />`,
     },
     {
+      name: "Rows named by another column",
+      description: "The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: \"title\" }}`.",
+      render: () => (
+        <DataTable aria-label="Sessions" className="w-full max-w-2xl" hidePagination
+          data={[{ id: "1", time: "09:00", client: "Harbor Studio", status: "Booked" }, { id: "2", time: "10:30", client: "North Studio", status: "Open" }]}
+          columns={[{ accessorKey: "time", header: "Time" }, { accessorKey: "client", header: "Client" }, { accessorKey: "status", header: "Status" }]}
+          narrowColumns={{ client: "title", status: "end" }} />
+      ),
+      code: `<DataTable aria-label="Sessions" data={sessions} columns={columns} narrowColumns={{ client: "title", status: "end" }} />`,
+    },
+    {
       name: "In a card",
       description: "A Card gives the table its frame and its title. The header, the rows and the pages below reach the edges of the card, in line with the title. Rows are 48px high; `density=\"compact\"` makes them 36px for long reports.",
       render: () => (

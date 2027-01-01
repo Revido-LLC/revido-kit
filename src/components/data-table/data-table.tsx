@@ -219,6 +219,9 @@ export interface DataTableProps<TData extends { id: string }> {
    * or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned
    * number has the name of its column before it, and a last column with row actions stands beside the title.
    * Use `end` for the one value people look for, such as an amount.
+   *
+   * The `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the
+   * first column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: "title" }}`.
    */
   narrowColumns?: Readonly<Partial<Record<string, DataTableNarrowPlace>>>;
   /** Pin the first data column and any selection column during horizontal scroll. */
@@ -269,7 +272,7 @@ export interface DataTableProps<TData extends { id: string }> {
   onRowAction?: (row: TData) => void;
   /** Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. */
   onRowPress?: (row: TData, event: DataTableRowPressEvent) => void;
-  /** Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. */
+  /** Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`. */
   getRowLabel?: (row: TData) => string;
   /** Disable interactions on auxiliary data rows such as totals and empty placeholders. */
   isRowDisabled?: (row: TData) => boolean;

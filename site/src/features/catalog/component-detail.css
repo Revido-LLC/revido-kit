@@ -39,6 +39,13 @@
   .preview-content{--stage-room:var(--stage-room-wide,0px);min-block-size:max(348px,var(--stage-room))}
 }
 
+/* A still picture on the stage. Its size is known from the start. */
+.stage-picture-frame{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;padding:clamp(16px,2.4vw,32px) clamp(12px,2vw,32px) 0;text-align:center}
+.stage-picture{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);align-items:center;inline-size:min(100%,var(--picture-width));block-size:var(--picture-height);text-align:start}
+.stage-picture[data-framed]{border-radius:var(--inner-round);overflow:hidden}
+.stage-picture-frame+.example-canvas{min-block-size:max(112px,var(--stage-room))}
+.stage-picture-frame:last-child{padding-block-end:clamp(16px,2.4vw,24px)}
+
 /* The props as controls: the name at the start of a row, its control at the end. */
 .prop-controls{display:grid;align-content:start;gap:2px;min-inline-size:0;padding:12px 16px 16px;border-radius:var(--inner-round);background:var(--background)}
 .prop-controls-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block-end:4px}
@@ -55,6 +62,8 @@
 .component-detail .code-block{max-block-size:26rem;padding:8px 18px 18px;border-radius:var(--inner-round);overflow:auto;font:13.5px/1.7 var(--font-mono);tab-size:2}
 .example-code>.code-block:first-child{padding-block-start:18px}
 .code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+
+.example-code-start{display:flex;flex:1;justify-content:flex-end}
 
 /* The rest of the page: the list of sections in a column of its own once there is room, before the content otherwise. */
 .component-body{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-block-start:clamp(8px,2vw,32px)}
@@ -141,8 +150,9 @@
 
 .related-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:20px 12px;list-style:none;padding:0}
 .related-tiles>li{position:relative;display:grid;align-content:start;gap:12px}
-.related-tiles .thumbnail{block-size:148px;border:0;border-radius:20px;background-image:none;transition:background-color var(--duration-fast) var(--ease-standard)}
-.related-tiles>li:hover .thumbnail{background-color:var(--background-sunken)}
+.related-tiles .gallery-stage{--row-height:200px;border-radius:20px}
+.related-tiles .gallery-picture{padding:16px}
+@media(hover:hover){.related-tiles>li:hover .gallery-stage{box-shadow:0 0 0 2px var(--primary)}}
 .related-tiles>li>div:last-child{display:grid;gap:2px;padding-inline:4px}
 .related-tiles>li>div:last-child a{font-size:15px;font-weight:600;color:var(--foreground)}
 /* position-exception: the link covers the whole tile */

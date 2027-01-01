@@ -1,9 +1,10 @@
 import {Link} from '@revido/kit';
 import {ComponentThumbnail} from './component-thumbnail';
+import type {JobId} from './component-jobs';
 import type {PreviewPolicy} from './preview-policy';
 import {RegistryText} from './registry-text';
 
-export interface RelatedComponent {slug: string; name: string; summary: string; hasPreview: boolean; previewPolicy?: PreviewPolicy}
+export interface RelatedComponent {slug: string; name: string; summary: string; hasPreview: boolean; previewPolicy?: PreviewPolicy; job?: JobId}
 
 const TILES = 4;
 
@@ -13,7 +14,7 @@ export function RelatedComponents({components}: {components: readonly RelatedCom
   const others = components.filter(item => !tiles.includes(item));
   return <>
     {tiles.length > 0 ? <ul className="related-tiles">{tiles.map(item => <li key={item.slug}>
-      <ComponentThumbnail slug={item.slug} fallback={item.summary} previewPolicy={item.previewPolicy} />
+      <ComponentThumbnail slug={item.slug} job={item.job} fallback={item.summary} previewPolicy={item.previewPolicy} />
       <div>
         <Link variant="subtle" underline={false} href={`/components/${item.slug}`}>{item.name}</Link>
         <p><RegistryText links={false}>{item.summary}</RegistryText></p>

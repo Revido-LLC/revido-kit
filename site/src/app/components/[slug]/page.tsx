@@ -9,19 +9,23 @@ import { jobNeighbors, toIndexComponents } from '../../../features/catalog/index
 import { componentImport, relatedComponentPath } from '../../../features/catalog/documentation';
 import { AgentMenu } from '../../../features/catalog/agent-menu';
 import { ComponentHeader, ComponentPager } from '../../../features/catalog/component-header';
-import { anchor, elementParts, goodToKnow, groupPropsBySource, importStatement, leadSentence } from '../../../features/catalog/component-doc-helpers';
+import { anchor, elementParts, goodToKnow, groupPropsBySource, importStatement } from '../../../features/catalog/component-doc-helpers';
 import { ExampleBlocks, type ExampleItem } from '../../../features/catalog/example-blocks';
 import { halfWidth } from '../../../features/catalog/compact-examples';
+import { SITE_STAGES } from '../../../features/catalog/site-stages';
+import { isDrawnOnly } from '../../../features/catalog/stage-pictures';
 import { SITE_EXAMPLES } from '../../../features/catalog/site-examples';
+import { stageSamples } from '../../../features/catalog/stage-code';
 import { importPathsFor } from '../../../features/catalog/import-paths';
 import type { PreviewControls } from '../../../features/catalog/prop-controls';
 import type { PreviewPolicy } from '../../../features/catalog/preview-policy';
 import { CodeBlock, CopyCode } from '../../../features/catalog/code-block';
 import { KeyboardTable } from '../../../features/catalog/keyboard-table';
+import { exampleWords, plainLine, saysNothing } from '../../../features/catalog/plain-words';
 import { OnThisPage, type PageSection } from '../../../features/catalog/on-this-page';
 import { PropsTable } from '../../../features/catalog/props-table';
 import { RegistryText } from '../../../features/catalog/registry-text';
-import { RelatedComponents } from '../../../features/catalog/related-components';
+import { RelatedComponents, type RelatedComponent } from '../../../features/catalog/related-components';
 import { UseCases } from '../../../features/catalog/use-cases';
 import { StructuredData } from '../../../features/seo/json-ld';
 import { componentDescription, componentMetadata } from '../../../features/seo/metadata';
@@ -33,8 +37,8 @@ type RegistryComponent = (typeof registry.components)[number];
 function snippetSource(component: RegistryComponent) {
   return {
     component: component.component,
-    description: component.description,
-    docs: 'docs' in component ? component.docs : undefined,
+    // The same plain sentence the page starts with: somebody who finds it in a search reads that first.
+    description: plainLine({ slug: component.slug, description: component.description, isPart: 'composedWith' in component }),
     whenToUse: component.whenToUse,
     composedWith: 'composedWith' in component ? String(component.composedWith) : undefined,
   };
@@ -59,21 +63,24 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const current = items.find(item => item.slug === slug)!;
   const around = jobNeighbors(items, slug);
   const importLine = componentImport(component);
-  const importPaths = importPathsFor(component, registry.components);
+  const ownStage = Object.hasOwn(SITE_STAGES, slug) ? SITE_STAGES[slug]! : undefined;
+  const importPaths = importPathsFor(component, registry.components, ownStage ?? stageSamples(slug, component.controls as unknown as PreviewControls));
   // The names of other components inside a text lead to their pages.
   const pathOf = (name: string) => name === component.component ? undefined : relatedComponentPath(name, registry.components);
 
   const recipe = component.examples.find(example => 'recipe' in example && typeof example.recipe === 'string');
   const examples = component.examples.map((example, index): ExampleItem => ({
     name: example.name,
-    description: example.description || undefined,
+    description: exampleWords(example.description),
     code: 'recipe' in example ? String(example.recipe) : example.code,
     fullPage: revDraftSlugs.has(slug) ? `/preview/${slug}/${index}` : undefined,
   }));
   // With controls the stage is a playground. Without them it shows the first example, which then is not repeated below.
-  const controls = component.controls as unknown as PreviewControls;
+  // A map can only be drawn here, so there are no props to try.
+  const controls = isDrawnOnly(slug) ? {} : component.controls as unknown as PreviewControls;
   const hasControls = Object.keys(controls).length > 0;
-  const shown = [...(hasControls ? examples : examples.slice(1)), ...(SITE_EXAMPLES[slug] ? [SITE_EXAMPLES[slug]] : [])];
+  // "ChatSystemNotice part" is the part without the thing it belongs to. The stage shows it in place.
+  const shown = [...(hasControls ? examples : ownStage ? examples.filter(example => !example.name.endsWith(' part')) : examples.slice(1)), ...(SITE_EXAMPLES[slug] ? [SITE_EXAMPLES[slug]] : [])];
   const halves = halfWidth(slug, shown.map(example => example.name));
   const listed = shown.map((example, index): ExampleItem => ({ ...example, isHalf: halves[index] }));
 
@@ -88,8 +95,12 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const parts = elementParts(component.component, component.subcomponents)
     .map(name => ({ name, entry: registry.components.find(item => item.component === name) }));
   const importAll = importStatement([component.component, ...parts.map(part => part.name)], importPaths[component.component] ?? '@revido/kit');
-  const notes = goodToKnow(component.description, 'docs' in component ? component.docs : undefined);
-  const related = component.related.flatMap(name => registry.components.find(item => item.component === name) ?? []);
+  const line = plainLine(current);
+  const notes = goodToKnow(component.description, 'docs' in component ? component.docs : undefined, line).filter(note => !saysNothing(note));
+  const related = component.related.flatMap((name): RelatedComponent[] => {
+    const item = items.find(candidate => candidate.component === name);
+    return item ? [{ slug: item.slug, name: item.component, summary: plainLine(item), hasPreview: registry.components.some(entry => entry.slug === item.slug && entry.hasPreview), previewPolicy: item.previewPolicy, job: item.job }] : [];
+  });
   const usedIn = examplesUsing(component.component);
   const sections: PageSection[] = [
     ...(listed.length > 0 ? [{ id: 'examples', label: 'Examples', items: listed.length > 1 ? listed.map(example => ({ id: anchor(example.name), label: example.name })) : undefined }] : []),
@@ -109,6 +120,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     <Page>
       <ComponentHeader
         component={current}
+        line={line}
         actions={<AgentMenu slug={slug} name={component.component} description={component.description} importLine={importLine} example={recipe && 'recipe' in recipe ? {name: recipe.name, code: String(recipe.recipe)} : undefined} />}
       />
       <ComponentPreview
@@ -117,6 +129,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         component={component.component}
         controls={controls}
         propNames={component.props.map(prop => prop.name)}
+        propDefaults={Object.fromEntries(component.props.flatMap(prop => 'default' in prop && Object.hasOwn(controls, prop.name) ? [[prop.name, prop.default]] : []))}
         previewPolicy={(component as { previewPolicy?: PreviewPolicy }).previewPolicy}
         example={hasControls ? undefined : examples[0]}
         importLine={importLine}
@@ -139,7 +152,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             <p className="doc-section-lead">{component.component} comes with {parts.length === 1 ? 'one more part' : `${parts.length} more parts`}. Import only what you use.</p>
             <dl className="anatomy-parts">{parts.map(({ name, entry }) => <div key={name}>
               <dt>{entry ? <Link href={`/components/${entry.slug}`}>{name}</Link> : name}</dt>
-              {entry && <dd><RegistryText links={false}>{leadSentence(entry.description)}</RegistryText></dd>}
+              {entry && <dd><RegistryText links={false}>{plainLine({ ...entry, isPart: true })}</RegistryText></dd>}
             </div>)}</dl>
             <div className="example-code anatomy-import">
               <div className="example-code-tools"><span>Import</span><CopyCode code={importAll} /></div>
@@ -166,7 +179,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </section>}
           {(related.length > 0 || usedIn.length > 0) && <section id="related" aria-labelledby="related-heading" className="doc-section">
             <h2 id="related-heading">Related</h2>
-            {related.length > 0 && <RelatedComponents components={related.map(item => ({ slug: item.slug, name: item.component, summary: leadSentence(item.description), hasPreview: item.hasPreview, previewPolicy: (item as { previewPolicy?: PreviewPolicy }).previewPolicy }))} />}
+            {related.length > 0 && <RelatedComponents components={related} />}
             {usedIn.length > 0 && <div className="used-in">
               <h3 id="used-in-examples">See it in a working example</h3>
               <ul aria-labelledby="used-in-examples">{usedIn.map(example => <li key={example.slug}><Link href={`/examples/${example.slug}`}>{example.title}</Link><span>{example.description}</span></li>)}</ul>

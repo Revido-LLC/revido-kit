@@ -14,7 +14,9 @@
 .scope{display:grid;min-inline-size:0;min-block-size:0;block-size:100%}
 .window{display:flex;min-inline-size:0;min-block-size:0;overflow:hidden;border-radius:clamp(12px,1.3vw,18px);background:var(--background);color:var(--foreground);font-family:var(--font-sans),sans-serif;box-shadow:0 0 0 1px color-mix(in srgb,var(--poster-lime-ink) 10%,transparent),0 32px 64px -24px color-mix(in srgb,var(--poster-lime-ink) 45%,transparent)}
 .grip{position:absolute;inset-block-start:50%;inset-inline-start:50%;display:grid;place-items:center;inline-size:26px;block-size:128px;border-radius:999px;translate:-50% -50%;background:var(--poster-lime-ink);color:var(--poster-lime);transition:scale 160ms var(--ease-standard)}
-.edge:hover .grip{scale:1.06}
+/* The middle of the grip stands on the line in both reading directions. */
+:global([dir=rtl]) .grip{translate:50% -50%}
+@media(hover:hover){.edge:hover .grip{scale:1.06}}
 .beside{container-type:inline-size;block-size:100%;overflow:hidden}
 .facts{display:flex;flex-direction:column;justify-content:space-between;gap:24px;block-size:100%;padding-inline-start:40px}
 .number{font:600 clamp(64px,24cqi,220px)/.84 var(--site-display-font);letter-spacing:var(--track-display);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -25,6 +27,7 @@
   .slider{display:block;inline-size:100%}
   .stage{block-size:600px}
   .zoom{transform-origin:0 0}
+  :global([dir=rtl]) .zoom{transform-origin:100% 0}
   .facts{justify-content:start;gap:16px;padding-inline-start:0}
   .number{font-size:64px;line-height:1}
   .facts ul{font-size:20px}

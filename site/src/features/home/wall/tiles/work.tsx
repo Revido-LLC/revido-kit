@@ -20,7 +20,7 @@ export function Tasks() {
   const tasks = [...MORE.slice(0, added).map((title, index) => ({id: `TRL-${65 + index}`, title, project: 'Map', who: 'Priya Nair', points: 3, priority: 'Low', tone: 'neutral' as const})).reverse(), ...TASKS];
   const doing = tasks.filter(({id}) => lanes[id] !== 'done');
   const done = tasks.length - doing.length;
-  return <KanbanColumn className="w-full" name="In progress" statusIcon="in-progress" count={doing.length} addAction={{label: 'Add a task', onPress: () => setAdded(count => Math.min(count + 1, MORE.length))}}>
+  return <KanbanColumn className="w-full" name="In progress" aria-label="In progress, all projects" statusIcon="in-progress" count={doing.length} addAction={{label: 'Add a task', onPress: () => setAdded(count => Math.min(count + 1, MORE.length))}}>
     <div className="flex flex-col gap-2">
       {doing.map(task => <WorkItemKanbanCard key={task.id} displayId={task.id} title={task.title} client={task.project} points={`${task.points} pts`}
         priority={<Badge size="sm" tone={task.tone}>{task.priority}</Badge>} assignee={<Avatar size="sm" name={task.who} />}

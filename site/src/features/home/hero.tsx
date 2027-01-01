@@ -41,7 +41,7 @@ export function Hero({components}: {components: number}) {
       <div className={styles.pitch}>
         <p>{components} React components that fit together. Choose your colors, corners and font once, and every screen follows.</p>
         <div className={styles.actions}>
-          <Button size="lg" href="/docs">Get started<Icon as={ArrowRight} /></Button>
+          <Button size="lg" href="/docs">Get started<Icon as={ArrowRight} className="rtl:-scale-x-100" /></Button>
           <Button size="lg" variant="outline" href="/components">Browse components</Button>
         </div>
       </div>

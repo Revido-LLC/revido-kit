@@ -61,15 +61,15 @@ export const InvoicesApp = memo(function InvoicesApp({language, dense}: {languag
   return <KitProvider motion={false} locale={LOCALES[language]} messages={language === 'ar' ? AR_MESSAGES : undefined}>
     <SidebarProvider><PageProvider>
       <div className="@container/app flex min-h-0 min-w-0 flex-1" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
-        <AppFrame contentAs="div" sidebar={<Sidebar aria-label="Tally" className="hidden @4xl/app:block">
+        <AppFrame contentAs="div" sidebar={<Sidebar role="region" aria-label="Tally" className="hidden @4xl/app:block">
           <SidebarHeader><AppLogo icon={Landmark} name="Tally" /></SidebarHeader>
-          <SidebarContent><SidebarGroup label={words.money}>
+          <SidebarContent aria-label={words.pages}><SidebarGroup label={words.money}>
             {PAGES.map(([id, icon]) => <SidebarItem key={id} icon={<Icon as={icon} tone="inherit" />} aria-current={id === 'invoices' ? 'true' : undefined} count={id === 'invoices' ? invoices.length : undefined}>{words[id]}</SidebarItem>)}
           </SidebarGroup></SidebarContent>
         </Sidebar>}>
           <PageBar headingLevel={3} crumbs={[{label: words.invoices}]}
             leading={<div className="@4xl/app:hidden"><MenuTrigger>
-              <Button variant="ghost" size="icon-sm" aria-label={words.menu}><Icon as={MenuIcon} tone="inherit" /></Button>
+              <Button variant="ghost" size="icon-sm" aria-label={words.pages}><Icon as={MenuIcon} tone="inherit" /></Button>
               <Menu>{PAGES.map(([id, icon]) => <MenuItem key={id} id={id} textValue={words[id]}><Icon as={icon} tone="inherit" />{words[id]}</MenuItem>)}</Menu>
             </MenuTrigger></div>}
             trailing={<Button size="sm"><Icon as={Plus} size="sm" tone="inherit" />{words.newInvoice}</Button>} />

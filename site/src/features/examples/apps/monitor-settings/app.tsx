@@ -16,7 +16,7 @@ const FILLS: Record<string, string> = {u: 'bg-success', s: 'bg-warning', d: 'bg-
 /** The last 30 days, one bar per day. */
 function Days({days}: {days: string}) {
   return <div className="flex items-center gap-3"><div role="img" aria-label={`${uptime(days).toFixed(1)}% up in the last 30 days`} className="flex h-(--size-step-5) min-w-0 flex-1 items-stretch gap-0.5">{[...days].map((day, index) => <span key={index} className={`min-w-0.5 flex-1 rounded-xs ${FILLS[day]}`} />)}</div>
-    <span className="w-(--size-step-12) text-end text-foreground-secondary tabular-nums">{uptime(days).toFixed(1)}%</span></div>;
+    <span className="min-w-(--size-step-12) shrink-0 whitespace-nowrap text-end text-foreground-secondary tabular-nums">{uptime(days).toFixed(1)}%</span></div>;
 }
 
 const column = createDataTableColumnHelper<Monitor>();

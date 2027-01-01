@@ -50,9 +50,9 @@ export function ProjectsApp() {
     <PageProvider>
       <AppFrame
         contentAs="div"
-        sidebar={<Sidebar aria-label="Trailhead">
+        sidebar={<Sidebar role="region" aria-label="Trailhead">
           <SidebarHeader><AppLogo icon={Rocket} name="Trailhead" /></SidebarHeader>
-          <SidebarContent>
+          <SidebarContent aria-label="Pages of Trailhead">
             <SidebarGroup>
               <SidebarItem icon={<Inbox />} count={3}>Inbox</SidebarItem>
             </SidebarGroup>
@@ -66,7 +66,7 @@ export function ProjectsApp() {
           </SidebarFooter>
         </Sidebar>}
       >
-        <PageBar headingLevel={3} crumbs={[{label: project}]} leading={<SidebarTrigger />} trailing={<Button size="sm" onPress={() => add('todo')}><Icon as={Plus} size="sm" />New task</Button>} />
+        <PageBar headingLevel={2} crumbs={[{label: project}]} leading={<SidebarTrigger label="Open the menu of Trailhead" />} trailing={<Button size="sm" onPress={() => add('todo')}><Icon as={Plus} size="sm" />New task</Button>} />
         <PageContent>
           <div className="flex min-h-0 flex-1 flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">

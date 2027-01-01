@@ -167,10 +167,10 @@ export function Editor({entries, state, history, ignored, opened, problemsAtStar
   const count = problems?.length ?? 0;
 
   return <div data-playground="full" data-ready={ready} className={styles.editor} data-sheet={sheet}>
-    <h1 className="sr-only">Theme editor</h1>
     <header className={styles.bar}>
+      <h1 className="sr-only">Theme editor</h1>
       <div className={styles.barStart}>
-        <Link href="/" variant="subtle" underline={false} aria-label="Back to Revido Kit" className={styles.homeLink}><span className={styles.home}><Icon as={ArrowLeft} size="sm" /><RevidoMark size={24} tone="brand" /><span className={styles.homeName}>Revido <b>Kit</b></span></span></Link>
+        <Link href="/" variant="subtle" underline={false} aria-label="Back to Revido Kit" className={styles.homeLink}><span className={styles.home}><Icon as={ArrowLeft} size="sm" className="rtl:-scale-x-100" /><RevidoMark size={24} tone="brand" /><span className={styles.homeName}>Revido <b>Kit</b></span></span></Link>
         <div className={styles.name}><EditableTitle mode="clickToEdit" size="sm" value={name} onChange={next => onPatch({name: cleanName(next)})} placeholder="My theme" aria-label="Theme name" commitMode="blur" truncate /></div>
         <Tooltip content={step ? `Undo ${step.toLowerCase()}` : 'Undo'} shortcut={['Ctrl', 'Z']}><Button variant="ghost" size="icon" aria-label="Undo" disabled={history.past.length === 0} onPress={onUndo}><Icon as={Undo2} /></Button></Tooltip>
         <Tooltip content={history.future[0] ? `Redo ${history.future[0].label.toLowerCase()}` : 'Redo'} shortcut={['Ctrl', 'Shift', 'Z']}><Button variant="ghost" size="icon" aria-label="Redo" disabled={history.future.length === 0} onPress={onRedo}><Icon as={Redo2} /></Button></Tooltip>
@@ -210,14 +210,14 @@ export function Editor({entries, state, history, ignored, opened, problemsAtStar
           : all ? <AllSettings {...panelProps} onBack={() => setAll(false)} />
             : <ThemePanel {...panelProps} onPaste={() => paste.open(() => setDialog('paste'))} onAll={() => setAll(true)} />}
       </div>
-      <footer className={styles.foot} role="status">
+      <div className={styles.foot} role="status">
         {problems === null ? <span className={styles.hint}>Checking contrast</span>
           : count === 0 ? <><Icon as={Check} size="sm" tone="success" /><span>Readable in light and dark</span></>
             : <PopoverTrigger>
               <Button variant="ghost" size="sm"><Icon as={TriangleAlert} size="sm" tone="warning" />{count === 1 ? '1 thing to fix' : `${count} things to fix`}</Button>
               <Popover aria-label="Things to fix" size="sm" placement="top start"><div className="flex flex-col gap-2">{problems.map(problem => <ProblemNote key={problem.path} problem={problem} look={look} onChange={onChange} />)}</div></Popover>
             </PopoverTrigger>}
-      </footer>
+      </div>
     </aside>
 
     <main id="main-content" tabIndex={-1} className={styles.work}>

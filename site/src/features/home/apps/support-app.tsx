@@ -55,7 +55,7 @@ export function SupportApp() {
     <div className="flex min-w-0 flex-1 flex-col">
       <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3">
         <Avatar name={talk.name} size="lg" />
-        <SectionHeading className="flex-1" level={3} title={talk.name} description={`Customer since ${talk.since}`} />
+        <SectionHeading className="flex-1" level={2} title={talk.name} description={`Customer since ${talk.since}`} />
         <Button variant="outline" size="sm">Close</Button>
       </div>
       <ChatThread key={openId} variant="direct" aria-label={`Conversation with ${talk.name}`} messageIds={messages.map(({id}) => id)} className="min-h-0 flex-1">

@@ -53,7 +53,7 @@ test.describe('the editor', () => {
     await choose(page,stage(page).locator('[data-slot=avatar]').first(),'Avatar');
     await expect(panel(page).getByRole('button',{name:/Initials/})).toBeVisible();
     await choose(page,stage(page).getByPlaceholder('Search'),'Search field');
-    await choose(page,stage(page).getByText('Sent',{exact:true}),'Menu item');
+    await choose(page,stage(page).getByText('Snoozed',{exact:true}),'Menu item');
     // What it sits in is one click away.
     await panel(page).getByRole('button',{name:'Sidebar'}).click({timeout:20_000});
     await expect(panel(page).getByRole('heading',{name:'Sidebar'})).toBeVisible();
@@ -97,16 +97,15 @@ test.describe('the editor', () => {
 
   test('clicks choose, or use the app when asked to', async ({page}) => {
     await open(page);
-    const toggle = stage(page).getByRole('button',{name:/sidebar/i}).first();
-    const width = () => stage(page).locator('[data-slot=sidebar-panel],[data-slot=sidebar]').first().evaluate(element => Math.round(element.getBoundingClientRect().width));
-    const wide = await width();
-    await toggle.click();
+    const folder = stage(page).getByText('Snoozed',{exact:true});
+    const title = (name: string) => stage(page).getByRole('heading',{level:1,name});
+    await folder.click();
     await expect(panel(page).getByRole('heading',{level:2})).not.toHaveText('Theme',{timeout:20_000});
-    expect(await width()).toBe(wide);
+    await expect(title('Inbox')).toBeVisible();
     await page.getByRole('radio',{name:'Use the app'}).click();
     await expect(panel(page).getByRole('heading',{name:'Theme'})).toBeVisible();
-    await toggle.click();
-    await expect.poll(width).toBeLessThan(wide);
+    await folder.click();
+    await expect(title('Snoozed')).toBeVisible();
   });
 
   test('a late answer about a part does not open it again', async ({page}) => {
@@ -202,11 +201,13 @@ test.describe('the editor', () => {
   test('both sides of a divider scroll together, also one that comes later', async ({page}) => {
     await open(page,'?show=card,calendar,callout,sidebar,chat-thread,filter-bar&examples=1');
     const top = (side: string) => stage(page,side).locator('body').evaluate(() => Math.round(document.scrollingElement!.scrollTop));
-    await stage(page).locator('body').evaluate(() => scrollTo(0,500));
+    // Like a person: a side only leads once its wheel, a key or a press was used.
+    const scroll = (side: string, to: number) => stage(page,side).locator('body').evaluate((_, y) => { window.dispatchEvent(new WheelEvent('wheel')); scrollTo(0,y); }, to);
+    await scroll('theme',500);
     await expect.poll(() => top('theme')).toBe(500);
     await page.getByRole('radiogroup',{name:'Mode'}).getByRole('radio',{name:'Split'}).click();
     await expect.poll(() => top('dark').catch(() => 0),{timeout:30_000}).toBe(500);
-    await stage(page,'dark').locator('body').evaluate(() => scrollTo(0,300));
+    await scroll('dark',300);
     await expect.poll(() => top('theme')).toBe(300);
     expect(await top('dark')).toBe(300);
     // Other content can start scrolled down; a side that comes after it starts there too.

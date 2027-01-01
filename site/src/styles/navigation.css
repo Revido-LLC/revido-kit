@@ -11,12 +11,12 @@
 .nav-content{display:flex;justify-content:flex-end;align-items:center;gap:var(--size-step-4);min-inline-size:0;flex:1}
 .nav-content>nav{flex:1;display:flex;align-items:center;gap:2px;font-size:14px;color:var(--site-muted);font-weight:500;white-space:nowrap}
 .nav-content>nav a{display:flex;align-items:center;min-block-size:36px;padding-inline:10px;border-radius:var(--radius-control);transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
-.nav-content>nav a:hover{background:var(--background-hover);color:var(--foreground)}
+@media(hover:hover){.nav-content>nav a:hover{background:var(--background-hover);color:var(--foreground)}}
 .nav-content>nav a:active{background:var(--background-active);color:var(--foreground)}
 .nav-content>nav a[aria-current=page]{color:var(--foreground);background:var(--background-active)}
 .nav-content>nav a:focus-visible,.mobile-navigation a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .nav-end{display:flex;align-items:center;gap:4px;min-inline-size:0}
-.brand{color:var(--foreground);display:flex;align-items:center;gap:9px;font-family:var(--site-display-font);font-size:19px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;flex:none}
+.brand{color:var(--foreground);display:flex;min-block-size:44px;align-items:center;gap:9px;font-family:var(--site-display-font);font-size:19px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;flex:none}
 .brand b{color:var(--foreground-secondary);font-weight:550}
 .brand-mark{flex:none}
 .theme-toggle,.appearance-toggle,.nav-github{color:var(--foreground);flex:none}
@@ -30,13 +30,20 @@
 :root:not(.dark) .theme-dots i:nth-child(n+3){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--foreground) 18%,transparent)}
 .appearance-toggle:is([data-hovered],[aria-expanded=true]) .theme-dots i{border-radius:2px}
 .appearance-toggle:is([data-hovered],[aria-expanded=true]) .theme-dots i:is(:nth-child(2),:nth-child(3)){border-radius:50%}
-.nav .site-search-trigger{gap:8px;justify-content:flex-start;inline-size:clamp(180px,17vw,260px);min-block-size:36px;padding-inline:12px 8px;border-color:transparent;background:var(--site-stage);color:var(--foreground-secondary);box-shadow:none}
+.nav .site-search-trigger{gap:8px;justify-content:flex-start;inline-size:clamp(180px,17vw,260px);min-block-size:36px;padding-inline:12px 8px;border-color:transparent;background:var(--site-stage);color:var(--foreground-secondary)}
+.nav .site-search-trigger:not(:focus-visible){box-shadow:none}
 .nav .site-search-trigger>kbd{margin-inline-start:auto} /* spacing-exception: pushes the shortcut to the far end inside a Kit button */
 .nav .mobile-menu-toggle{display:none}
+/* When a device sets its own colors, backgrounds are gone: the dots keep theirs and the current page gets a line. */
+.theme-dots,.theme-picture{forced-color-adjust:none}
+@media(forced-colors:active){.nav-content>nav a[aria-current=page],.mobile-navigation a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}}
 .site-skip{position:fixed;inset-block-start:8px;inset-inline-start:16px;z-index:var(--layer-modal)}
 .site-skip:not(:focus-within){clip-path:inset(50%);pointer-events:none}
 #main-content{scroll-margin-block-start:var(--site-nav-height)}
 #main-content:focus{outline:none}
+/* What the keyboard reaches stops in view, also on the way back up, and not behind the header. A sticky bar on a page
+   raises --focus-clear for its page; inside such a bar it is 0, or using the bar would move the page. */
+:where(#main-content,.site-footer) :where(a,button,input,select,textarea,[tabindex="0"]){scroll-margin-block:var(--focus-clear,calc(var(--site-nav-height) + 16px)) var(--focus-clear-end,16px)}
 /* In the catalog the first link starts exactly where the page's text does. */
 @media(min-width:768px){
   .site[data-catalog] .nav-inner{display:grid;grid-template-columns:calc(var(--sidebar-width) - 10px) minmax(0,1fr);gap:0}
@@ -60,6 +67,12 @@
   .nav .brand{font-size:18px;gap:8px}
 }
 @media(max-width:480px){.nav .theme-toggle{display:none}}
+
+/* A tablet has the wide header too, under a finger. */
+@media(pointer:coarse){
+  .nav-content>nav a,.nav .nav-end>*,.nav .site-search-trigger{min-block-size:44px}
+  .nav .nav-end>*{min-inline-size:44px}
+}
 
 /* Search. */
 .site-spotlight{--spotlight-stage:var(--background-canvas);block-size:min(560px,72dvh)}
@@ -132,7 +145,8 @@
 .site-footer-columns nav [data-slot=link]{display:inline-flex;align-items:center;min-block-size:44px}
 .site-footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;color:var(--site-muted)}
 @media(min-width:600px){.site-footer-columns{grid-template-columns:repeat(4,auto);justify-content:space-between}}
-@media(min-width:768px){.site-footer-columns nav [data-slot=link]{min-block-size:32px}}
+.site-footer-legal [data-slot=link]{display:inline-flex;align-items:center;min-block-size:44px}
+@media(min-width:768px) and (pointer:fine){.site-footer :is(.site-footer-columns nav,.site-footer-legal) [data-slot=link]{min-block-size:32px}}
 @media(min-width:1040px){
   .site-footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
   .site-footer-legal{grid-column:1/-1}

@@ -29,7 +29,7 @@
 .gallery-start ul{display:flex;flex-wrap:wrap;gap:4px 20px}
 
 /* One row that follows. It stands on the page's ground and lets the tiles fade out beneath it. */
-.gallery-toolbar{position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky);display:flex;align-items:center;gap:8px 20px;min-block-size:var(--gallery-bar);background:var(--background)}
+.gallery-toolbar{--focus-clear:0px;position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky);display:flex;align-items:center;gap:8px 20px;min-block-size:var(--gallery-bar);background:var(--background)}
 .gallery-toolbar::after{content:"";position:absolute;inset-inline:0;inset-block-start:100%;block-size:12px;background:linear-gradient(var(--background),transparent);pointer-events:none}
 .gallery-search{flex:0 1 260px;min-inline-size:0}
 .gallery-found{flex:1;min-inline-size:0;font-size:14px;color:var(--foreground-secondary)}

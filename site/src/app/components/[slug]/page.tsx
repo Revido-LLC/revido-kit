@@ -70,7 +70,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
   const recipe = component.examples.find(example => 'recipe' in example && typeof example.recipe === 'string');
   // Code that is complete as it is, where no example of the registry is.
-  const sample = 'sample' in component && typeof component.sample === 'string' ? { name: 'Complete code', description: 'Paste it into your app as it is.', code: component.sample.trim() } : undefined;
+  const sample = 'sample' in component && typeof component.sample === 'string' ? { name: 'Complete code', description: 'Paste it into your app as it is.', code: component.sample.trim(), isCodeOnly: true } : undefined;
   const examples = component.examples.map((example, index): ExampleItem => ({
     name: example.name,
     description: exampleWords(example.description),

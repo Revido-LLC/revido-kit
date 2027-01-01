@@ -18,6 +18,8 @@ import {useLiveModule} from './use-live-module';
 export interface ExampleItem extends RegistryExample {
   /** A page that shows only this example, at the full width of the window. */
   fullPage?: string;
+  /** Has nothing live to wait for: its code shows from the start. */
+  isCodeOnly?: boolean;
   /** Small enough to stand beside its neighbour. */
   isHalf?: boolean;
 }
@@ -37,9 +39,9 @@ const ExampleBlock = memo(function ExampleBlock({example, loading, onRetry, onDe
   const panel = useId();
   const {first, rest} = splitSentence(example.description ?? '');
   // Without something live to look at, the code is the example.
-  const isCodeOnly = !loading && !onRetry && !example.render;
+  const isCodeOnly = example.isCodeOnly || (!loading && !onRetry && !example.render);
   const showsCode = isOpen || isCodeOnly;
-  return <section id={anchor(example.name)} data-example-block data-example-loading={loading ? '' : undefined} aria-label={example.name} data-half={example.isHalf || undefined} className="example-block">
+  return <section id={anchor(example.name)} data-example-block data-example-loading={loading && !isCodeOnly ? '' : undefined} aria-label={example.name} data-half={example.isHalf || undefined} className="example-block">
     <div className="example-block-head">
       <h3>{example.name}</h3>
       {first ? <p><RegistryText>{first}</RegistryText></p> : null}

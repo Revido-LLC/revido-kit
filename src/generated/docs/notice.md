@@ -83,7 +83,7 @@ Usage fragment · Supply the application values shown below.
 
 - `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--warning-subtle` — Soft warning tint for badges, callouts and the soft-tint chip. (oklch(0.82 0.15 80 / 16%) / dark oklch(0.65 0.1346 80 / 18%))
-- `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
+- `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.505 0.1271 245) / dark oklch(0.79 0.1141 245))
 - `--info-subtle` — Soft info tint for badges, callouts and the soft-tint chip. (oklch(0.7 0.15 245 / 12%) / dark oklch(0.65 0.15 245 / 18%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.5rem)
 

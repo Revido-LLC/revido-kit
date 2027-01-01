@@ -1,11 +1,13 @@
 # TableFooter
 
-> TableFooter is a part of Table.
+> The closing rows of a Table, for totals.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableFooter } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-footer
+
+The closing rows of a Table, for totals.
 
 ## When to use
 

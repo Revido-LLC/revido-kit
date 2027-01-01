@@ -1,11 +1,13 @@
 # PeekClose
 
-> PeekClose is a part of Peek.
+> A button that closes the Peek, for a Cancel or Done in its footer.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekClose } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-close
+
+A button that closes the Peek, for a Cancel or Done in its footer.
 
 ## When to use
 

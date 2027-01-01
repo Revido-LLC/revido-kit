@@ -37,7 +37,13 @@ const SIZE: Record<AvatarSize, string> = {
   xl: "size-(--size-step-10) text-sm",
   "2xl": "size-(--size-step-16) text-2xl",
 };
-const OVERLAP_WIDTH: Record<AvatarSize, string> = { xs: "w-(--size-step-2-5)", sm: "w-(--size-step-3-5)", md: "w-(--size-step-4-5)", lg: "w-(--size-step-6-5)", xl: "w-(--size-step-8-5)", "2xl": "w-(--size-step-14)" };
+const OVERLAP_WIDTH: Record<AvatarSize, string> = { xs: "w-(--size-step-3-5)", sm: "w-(--size-step-3-5)", md: "w-(--size-step-4-5)", lg: "w-(--size-step-6-5)", xl: "w-(--size-step-8-5)", "2xl": "w-(--size-step-14)" };
+/** Moves the initial of a covered avatar into the part that still shows. From `lg` up it fits beside the next avatar where it is. */
+const COVERED_INITIAL: Partial<Record<AvatarSize, string>> = {
+  xs: "[&_[data-slot=avatar-fallback]]:pe-(--size-step-0-5)",
+  sm: "[&_[data-slot=avatar-fallback]]:pe-(--size-step-1-5)",
+  md: "[&_[data-slot=avatar-fallback]]:pe-(--size-step-1-5)",
+};
 
 /**
  * The badge at each avatar size, in px: its diameter, how far it reaches past the corner, and the gap cut around it.
@@ -148,7 +154,7 @@ export function Avatar({ size, shape, src, name, isDecorative = false, color, ba
   const content = simple ? (
     <>
       {src ? <AvatarImage src={src} alt="" /> : null}
-      <AvatarFallback aria-hidden>{LETTER.test(initials) || EMOJI.test(initials) ? initials : <Nameless className="size-3/5" />}</AvatarFallback>
+      <AvatarFallback aria-hidden>{LETTER.test(initials) || EMOJI.test(initials) ? initials : <Nameless className="h-3/5 w-auto shrink-0" />}</AvatarFallback>
     </>
   ) : (
     children
@@ -324,7 +330,7 @@ export function AvatarGroup({ max, size = "md", shape, className, children, ...p
       >
         {visible.map((child, index) => {
           const childSize = isValidElement<AvatarProps>(child) && child.type === Avatar ? child.props.size ?? size : size;
-          return <span key={isValidElement(child) ? child.key ?? index : index} className={cn("relative inline-flex shrink-0", index < visible.length - 1 || overflow > 0 ? OVERLAP_WIDTH[childSize] : undefined)}>{child}</span>;
+          return <span key={isValidElement(child) ? child.key ?? index : index} className={cn("relative inline-flex shrink-0", (index < visible.length - 1 || overflow > 0) && [OVERLAP_WIDTH[childSize], COVERED_INITIAL[childSize]])}>{child}</span>;
         })}
         {overflow > 0 && (
           <span

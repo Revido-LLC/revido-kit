@@ -1,7 +1,7 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { useContext, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { Button } from "../button/button";
 import { DEFAULT_HOLD_DURATION_MS, formatSeconds, HoldToConfirmButton } from "../button/hold-to-confirm-button";
@@ -65,6 +65,8 @@ export interface AlertDialogProps {
   defaultOpen?: boolean;
   /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
+  /** Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row. */
+  finalFocusRef?: RefObject<HTMLElement | null>;
   className?: string;
 }
 
@@ -93,6 +95,7 @@ export function AlertDialog({
   isOpen,
   defaultOpen,
   onOpenChange,
+  finalFocusRef,
   className,
 }: AlertDialogProps) {
   const t = useKitMessages();
@@ -119,6 +122,7 @@ export function AlertDialog({
             }
           : undefined
       }
+      finalFocusRef={finalFocusRef}
       className={className}
     >
       <DialogHeader>
@@ -186,6 +190,14 @@ function ConfirmButton({
   closeOnConfirm: boolean;
 }) {
   const state = useContext(OverlayTriggerStateContext);
+  const ref = useRef<HTMLButtonElement>(null);
+  const wasPending = useRef(false);
+  useEffect(() => {
+    // The browser takes focus away from a button that is disabled while it loads. Still open after that, as when the
+    // action failed, the dialog would not hear Escape or Tab.
+    if (wasPending.current && !pending && state?.isOpen !== false && document.activeElement === document.body) ref.current?.focus();
+    wasPending.current = pending;
+  }, [pending, state?.isOpen]);
 
   async function confirm() {
     if (pending || isDisabled) return;
@@ -207,6 +219,7 @@ function ConfirmButton({
   if (holdDurationMs !== undefined) {
     return (
       <HoldToConfirmButton
+        ref={ref}
         disabled={isDisabled}
         variant={variant}
         loading={pending}
@@ -220,7 +233,7 @@ function ConfirmButton({
   }
 
   return (
-    <Button variant={variant} disabled={isDisabled} loading={pending} data-slot="alert-dialog-confirm" onPress={() => void confirm()}>
+    <Button ref={ref} variant={variant} disabled={isDisabled} loading={pending} data-slot="alert-dialog-confirm" onPress={() => void confirm()}>
       {children}
     </Button>
   );

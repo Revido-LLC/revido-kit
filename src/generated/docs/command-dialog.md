@@ -1,13 +1,13 @@
 # CommandDialog
 
-> The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+> The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.
 
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandDialog } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/command-dialog
 
-The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.
 Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
 put a `CommandInput` (it autofocuses) and a `CommandList` inside. Items
 close the palette when selected (`closeOnSelect`); search resets each time
@@ -38,7 +38,9 @@ it opens. It opens and closes without animation.
 | `isOpen` | `boolean` |  | Open state, when the app controls it. |
 | `label` | `string` |  | Accessible name of the dialog and the search. Default "Command palette". |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
+| `preview` | `ReactNode` |  | Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and `onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only the list, so nothing may be found here alone. |
 | `size` | `CommandSize` | `"md"` | Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups. |
+| `width` | `"md" \| "lg" \| "xl"` | `` "md", or "xl" with a `preview` `` | Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Command](https://kit.revido.co/components/command.md) for the complete composition.
@@ -89,7 +91,7 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `children`
+- Slots: `children`, `preview`
 
 ### Props schema
 
@@ -121,6 +123,19 @@ useShortcut("mod+k", () => setOpen((o) => !o));
       ],
       "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
       "default": "md"
+    },
+    "width": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg",
+        "xl"
+      ],
+      "description": "Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800."
+    },
+    "preview": {
+      "x-kit": "node",
+      "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone."
     },
     "className": {
       "type": "string",

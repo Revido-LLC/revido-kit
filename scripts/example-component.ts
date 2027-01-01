@@ -109,7 +109,7 @@ export function exampleComponent(code: string, { header, own, sources }: { heade
   for (const name of free.keys()) {
     if (name === own.name) continue;
     const path = existing.get(name) ?? sources.get(name);
-    if (path) byPath.set(path, (byPath.get(path) ?? new Set()).add(name));
+    if (path) byPath.set(path, (byPath.get(path) ?? new Set()).add(free.get(name) ? name : `type ${name}`));
     else if (BROWSER.has(name) || (!(name in globalThis) && !LANGUAGE.has(name))) missing.push(name);
   }
   const imports = [...byPath].sort(([a], [b]) => Number(b === own.path) - Number(a === own.path) || a.localeCompare(b)).map(([path, names]) => `import { ${[...names].join(", ")} } from "${path}";`).join("\n");

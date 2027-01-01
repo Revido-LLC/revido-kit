@@ -44,7 +44,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. Ignored by the ghost variant. |
-| `size` | `ControlSize` | `"md"` | `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. |
+| `size` | `ControlSize` | `"md"` | `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is. |
 | `variant` | `"default" \| "outline" \| "subtle" \| "ghost"` | `"default"` | Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `defaultValue` | `RangeValue<T>` |  | The default value (uncontrolled). |
@@ -138,7 +138,7 @@ export default function RangeFormats() {
         "lg",
         "compact"
       ],
-      "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+      "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
       "default": "md"
     },
     "variant": {

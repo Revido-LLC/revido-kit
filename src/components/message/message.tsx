@@ -1,17 +1,16 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { AlertTriangle, Ban, Check, Copy, Pencil, Sparkles, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Ban, Sparkles, type LucideIcon } from "lucide-react";
 import { Fragment, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { useLocale, useObjectRef } from "react-aria";
 import { cn } from "../../lib/cn";
 import { useDateText } from "../../lib/date-names";
 import { sentTime, shortDateTime } from "../../lib/format-date";
-import { Button } from "../button/button";
 import { AttachmentList } from "../attachment/attachment-list";
 import type { AttachmentItem } from "../attachment/attachment-chip";
 import { iconRegistry, type IconName } from "../icon/icon-registry";
-import { Tooltip } from "../tooltip/tooltip";
+import { MessageCopyControl, useMessageCopy } from "./message-actions";
 
 export type MessageStatus = "complete" | "streaming" | "cancelled" | "failed";
 
@@ -68,32 +67,6 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   attachmentTypeLabel?: (item: AttachmentItem) => string;
 }
 
-export interface MessageCopyButtonProps extends Omit<HTMLAttributes<HTMLSpanElement>, "onCopy"> {
-  /** Ref to the root span. */
-  ref?: Ref<HTMLSpanElement>;
-  /** The text to copy, or a function returning it (called on press, so an expensive conversion such as Markdown export only runs when used). */
-  text: string | (() => string);
-  /** Accessible name and tooltip at rest. Pass a translation for non-English UIs. @default "Copy" */
-  label?: string;
-  /** Shown for 2 seconds after a successful copy. Pass a translation for non-English UIs. @default "Copied" */
-  copiedLabel?: string;
-  /** Shown for 2 seconds when the clipboard is unavailable or refuses. Pass a translation for non-English UIs. @default "Couldn't copy" */
-  failedLabel?: string;
-  /** Called after each attempt, with the outcome. */
-  onCopy?: (result: "copied" | "failed") => void;
-}
-
-export interface MessageEditButtonProps extends Omit<HTMLAttributes<HTMLSpanElement>, "onPress"> {
-  /** Ref to the root span. */
-  ref?: Ref<HTMLSpanElement>;
-  /** Called on press, typically to show the message's inline `editor`. */
-  onPress: () => void;
-  /** Accessible name and tooltip. Pass a translation for non-English UIs. @default "Edit" */
-  label?: string;
-  /** Blocks editing, for example while a reply is still streaming. */
-  isDisabled?: boolean;
-}
-
 export interface MessageMarkProps extends HTMLAttributes<HTMLSpanElement> {
   /** Ref to the mark root. */
   ref?: Ref<HTMLSpanElement>;
@@ -144,71 +117,6 @@ export function MessageMark({ icon, tone = "neutral", busy = false, inline = fal
       {Icon ? <Icon className={inline ? "size-(--size-step-3)" : "size-(--size-step-3-5)"} strokeWidth={1.5} /> : null}
     </span>
   );
-}
-
-function useMessageCopy(text: string | (() => string), label = "Copy", copiedLabel = "Copied", failedLabel = "Couldn't copy", onCopy?: MessageCopyButtonProps["onCopy"]) {
-  const [result, setResult] = useState<"copied" | "failed" | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (timer.current !== null) clearTimeout(timer.current); }, []);
-  const currentLabel = result === "copied" ? copiedLabel : result === "failed" ? failedLabel : label;
-  const copy = async () => {
-    if (timer.current !== null) clearTimeout(timer.current);
-    let outcome: "copied" | "failed" = "failed";
-    try {
-      const value = typeof text === "function" ? text() : text;
-      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(value);
-      outcome = "copied";
-    } catch {
-      outcome = "failed";
-    }
-    setResult(outcome);
-    onCopy?.(outcome);
-    timer.current = setTimeout(() => { setResult(null); timer.current = null; }, 2000);
-  };
-  return { result, currentLabel, copiedLabel, failedLabel, copy };
-}
-
-type CopyAction = ReturnType<typeof useMessageCopy>;
-
-function MessageCopyControl({ action, className, ref, ...props }: Omit<MessageCopyButtonProps, "text" | "label" | "copiedLabel" | "failedLabel" | "onCopy"> & { action: CopyAction }) {
-  return <span ref={ref} {...props} data-slot="message-copy-button" className={cn("inline-flex items-center", className)}>
-    <Tooltip content={action.currentLabel}>
-      <Button variant="ghost" size="icon-xs" aria-label={action.currentLabel} onPress={action.copy}>
-        {action.result === "copied" ? <Check aria-hidden /> : <Copy aria-hidden />}
-      </Button>
-    </Tooltip>
-    <span role="status" aria-live="polite" className="sr-only">{action.result === "copied" ? action.copiedLabel : action.result === "failed" ? action.failedLabel : null}</span>
-  </span>;
-}
-
-/**
- * A quiet copy action for an assistant message's actions row. Use it when the
- * application can supply the exact text to copy; do not use it for an unfinished reply.
- */
-export function MessageCopyButton({ text, label: labelOverride, copiedLabel: copiedLabelOverride, failedLabel: failedLabelOverride, onCopy, ...props }: MessageCopyButtonProps) {
-  const t = useKitMessages();
-  const label = labelOverride ?? t("Copy");
-  const copiedLabel = copiedLabelOverride ?? t("Copied");
-  const failedLabel = failedLabelOverride ?? t("Couldn't copy");
-  const action = useMessageCopy(text, label, copiedLabel, failedLabel, onCopy);
-  return <MessageCopyControl action={action} {...props} />;
-}
-
-/**
- * A quiet edit action for a user message's actions row. Use it when the
- * application can replace the message, for example to resend it with changes.
- */
-export function MessageEditButton({ onPress, label: labelOverride, isDisabled, className, ref, ...props }: MessageEditButtonProps) {
-  const t = useKitMessages();
-  const label = labelOverride ?? t("Edit");
-  return <span ref={ref} {...props} data-slot="message-edit-button" className={cn("inline-flex items-center", className)}>
-    <Tooltip content={label}>
-      <Button variant="ghost" size="icon-xs" aria-label={label} disabled={isDisabled} onPress={onPress}>
-        <Pencil aria-hidden />
-      </Button>
-    </Tooltip>
-  </span>;
 }
 
 /**

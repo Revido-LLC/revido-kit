@@ -640,6 +640,10 @@
             "type": "boolean",
             "description": "Starts open, when uncontrolled."
           },
+          "finalFocusRef": {
+            "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+            "description": "Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row."
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -1705,9 +1709,18 @@
             "x-kit": "node",
             "description": "Product identity and utilities, such as a theme switch."
           },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "split",
+              "centered"
+            ],
+            "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
+            "default": "split"
+          },
           "aside": {
             "x-kit": "node",
-            "description": "Optional supporting content, visible beside the form on wide screens."
+            "description": "Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."
           },
           "footer": {
             "x-kit": "node",
@@ -2655,7 +2668,7 @@
               "md",
               "lg"
             ],
-            "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+            "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
             "default": "md"
           },
           "className": {
@@ -2963,7 +2976,7 @@
       "slots": [
         "default"
       ],
-      "description": "Top-right slot in a CardHeader for a button or menu.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
       "events": []
     },
     "CardContent": {
@@ -3943,6 +3956,10 @@
             "type": "boolean",
             "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
           },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -4462,8 +4479,189 @@
         "type": "object",
         "properties": {
           "leading": {
-            "x-kit": "node",
-            "description": "Avatar, tiny picture or icon at the start. Decorative: the text names the chip."
+            "anyOf": [
+              {
+                "x-kit": "node"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "icon"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "enum": [
+                      "bell",
+                      "check",
+                      "chevron-down",
+                      "chevron-left",
+                      "chevron-right",
+                      "chevron-up",
+                      "circle-help",
+                      "clipboard",
+                      "file-text",
+                      "flag",
+                      "folder-kanban",
+                      "folder-open",
+                      "inbox",
+                      "info",
+                      "mail",
+                      "message-square",
+                      "minus",
+                      "octagon-alert",
+                      "pencil",
+                      "plus",
+                      "search",
+                      "settings",
+                      "sparkles",
+                      "trash-2",
+                      "user",
+                      "users",
+                      "x",
+                      "revido-assistant"
+                    ]
+                  },
+                  "tone": {
+                    "type": "string",
+                    "enum": [
+                      "danger",
+                      "default",
+                      "info",
+                      "primary",
+                      "secondary",
+                      "success",
+                      "tertiary",
+                      "warning"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "icon"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "status"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "backlog",
+                      "blocked",
+                      "cancelled",
+                      "done",
+                      "in-progress",
+                      "in-review",
+                      "todo"
+                    ]
+                  },
+                  "color": {
+                    "type": "string"
+                  },
+                  "progress": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "category"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "avatar"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "src": {
+                    "type": "string"
+                  },
+                  "shape": {
+                    "type": "string",
+                    "enum": [
+                      "person",
+                      "company"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "color"
+                  },
+                  "color": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "flag"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "country"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "priority"
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "low",
+                      "medium",
+                      "high",
+                      "urgent"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "level"
+                ],
+                "additionalProperties": false
+              }
+            ],
+            "description": "Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`. Decorative: the text names the chip."
           },
           "removeLabel": {
             "type": "string",
@@ -4557,7 +4755,7 @@
           },
           "summary": {
             "x-kit": "node",
-            "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron."
+            "description": "Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it."
           },
           "defaultExpanded": {
             "type": "boolean",
@@ -4639,15 +4837,20 @@
             "items": {
               "type": "string"
             },
-            "description": "Optional hex colors offered as quick picks inside the popover."
+            "description": "Optional hex colors offered as quick picks under the other controls."
+          },
+          "inline": {
+            "type": "boolean",
+            "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
+            "default": false
           },
           "className": {
             "type": "string",
-            "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "isDisabled": {
             "type": "boolean",
-            "description": "Disables the swatch trigger."
+            "description": "Disables the swatch trigger, or the controls with `inline`."
           },
           "size": {
             "type": "string",
@@ -4684,7 +4887,7 @@
         ]
       },
       "slots": [],
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.",
       "events": [
         "onChange",
         "onOpenChange"
@@ -5411,6 +5614,19 @@
             "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
             "default": "md"
           },
+          "width": {
+            "type": "string",
+            "enum": [
+              "md",
+              "lg",
+              "xl"
+            ],
+            "description": "Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800."
+          },
+          "preview": {
+            "x-kit": "node",
+            "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone."
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -5426,9 +5642,10 @@
         "x-kit-aria": true
       },
       "slots": [
-        "default"
+        "default",
+        "preview"
       ],
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
       "events": [
         "onOpenChange",
         "onValueChange"
@@ -5572,7 +5789,10 @@
             "description": "Supporting line below the text."
           },
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {
+                "x-kit": "node"
+              },
               {
                 "type": "object",
                 "properties": {
@@ -5751,7 +5971,7 @@
                 "additionalProperties": false
               }
             ],
-            "description": "Icon, avatar, status or other visual before the text."
+            "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
           },
           "disabledReason": {
             "type": "string",
@@ -5804,6 +6024,7 @@
       },
       "slots": [
         "description",
+        "leading",
         "trailing",
         "default"
       ],
@@ -6177,6 +6398,14 @@
                   },
                   "y": {
                     "type": "number"
+                  },
+                  "dir": {
+                    "type": "string",
+                    "enum": [
+                      "ltr",
+                      "rtl"
+                    ],
+                    "description": "Reading direction of what was right-clicked; the menu follows it. Without it the menu follows the page."
                   }
                 },
                 "required": [
@@ -8087,6 +8316,15 @@
             "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
             "default": "comfortable"
           },
+          "verticalAlign": {
+            "type": "string",
+            "enum": [
+              "middle",
+              "top"
+            ],
+            "description": "Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the\ncheckbox, on one line; a row of one line looks the same as with `middle`.",
+            "default": "middle"
+          },
           "striped": {
             "type": "boolean",
             "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
@@ -8113,7 +8351,7 @@
                 "hidden"
               ]
             },
-            "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount."
+            "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it. Row actions (a last column without a header, or any display column with an\nid such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or\nwhen a value is at the `end`.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
           },
           "stickyFirstColumn": {
             "type": "boolean",
@@ -8232,7 +8470,7 @@
           },
           "getRowLabel": {
             "x-kit-unsupported": "Function or render prop; needs app code.",
-            "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
+            "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`."
           },
           "isRowDisabled": {
             "x-kit-unsupported": "Function or render prop; needs app code.",
@@ -8351,7 +8589,7 @@
               "lg",
               "compact"
             ],
-            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
             "default": "md"
           },
           "variant": {
@@ -8489,7 +8727,7 @@
               "lg",
               "compact"
             ],
-            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
             "default": "md"
           },
           "variant": {
@@ -8838,6 +9076,11 @@
           "finalFocusRef": {
             "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
             "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
+          },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
           },
           "className": {
             "type": "string",
@@ -9883,8 +10126,7 @@
               "end",
               "start"
             ],
-            "description": "Keep this alignment in both the displayed title and the editable field.",
-            "default": "start"
+            "description": "Alignment of both the displayed title and the editable field. Without it the title follows the text around it."
           },
           "size": {
             "type": "string",
@@ -13703,6 +13945,19 @@
             "x-kit": "node",
             "description": "Short headline (one line)."
           },
+          "headingLevel": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "description": "Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading.",
+            "default": 3
+          },
           "description": {
             "x-kit": "node",
             "description": "One supporting sentence."
@@ -13710,6 +13965,10 @@
           "actionLabel": {
             "type": "string",
             "description": "Label for the optional primary action. Requires `onAction`."
+          },
+          "action": {
+            "x-kit": "node",
+            "description": "Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size=\"sm\"` as the built-in one does."
           },
           "actionVariant": {
             "anyOf": [
@@ -13773,6 +14032,7 @@
       "slots": [
         "title",
         "description",
+        "action",
         "default"
       ],
       "description": "Empty result: icon + one line + optional action for lists, boards and search.",
@@ -13887,11 +14147,11 @@
           },
           "maxSize": {
             "type": "number",
-            "description": "Maximum bytes per file."
+            "description": "Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both \"5 MB\"."
           },
           "multiple": {
             "type": "boolean",
-            "description": "Allow several files in file drop zone; enable it when the upload accepts a batch.",
+            "description": "Accept several files at once.",
             "default": true
           },
           "isDisabled": {
@@ -16729,7 +16989,7 @@
           },
           "children": {
             "x-kit": "node",
-            "description": "The cards, or a `KanbanEmptyState`."
+            "description": "The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper."
           },
           "className": {
             "type": "string",
@@ -16759,12 +17019,12 @@
         "properties": {
           "isOver": {
             "type": "boolean",
-            "description": "A card is dragged over the column: shows \"Drop here\" instead of the message.",
+            "description": "A card is dragged over the column: shows \"Drop here\" instead of the message and the button.",
             "default": false
           },
           "message": {
             "type": "string",
-            "description": "Text for a column without cards."
+            "description": "Text for a column without cards. With `onAction`, an empty text leaves only the button."
           },
           "actionLabel": {
             "type": "string",
@@ -16778,7 +17038,7 @@
         ]
       },
       "slots": [],
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "events": [
         "onAction"
       ]
@@ -16864,7 +17124,7 @@
           },
           "motion": {
             "type": "boolean",
-            "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
+            "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion.",
             "default": true
           }
         },
@@ -16928,6 +17188,30 @@
         "default"
       ],
       "description": "Apply one Kit theme to a region and the overlays it opens.",
+      "events": []
+    },
+    "KitViewportScope": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "x-kit": "node",
+            "description": "The app or screen that takes its layout from the width of this region."
+          },
+          "className": {
+            "type": "string",
+            "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "children"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
       "events": []
     },
     "Label": {
@@ -17134,7 +17418,10 @@
             "description": "Trailing property pickers / badges (status, assignee, priority)."
           },
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {
+                "x-kit": "node"
+              },
               {
                 "type": "object",
                 "properties": {
@@ -17313,7 +17600,7 @@
                 "additionalProperties": false
               }
             ],
-            "description": "Semantic leading visual (status, priority, avatar, icon)."
+            "description": "Visual before the text: `{ kind: \"avatar\", name }` and the like in the Kit's size, or an element such as `<Avatar size=\"md\" />`, as in `Chip`. Decorative: the title names the row."
           },
           "children": {
             "x-kit": "node",
@@ -17354,6 +17641,7 @@
         "title",
         "subtitle",
         "trailing",
+        "leading",
         "default"
       ],
       "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots.",
@@ -17658,6 +17946,11 @@
               }
             ],
             "description": "The `ListRow`s, or a function that renders one per item."
+          },
+          "disallowEmptySelection": {
+            "type": "boolean",
+            "description": "Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list\nbeside the record it opens, where one row is always the open one.",
+            "default": false
           },
           "density": {
             "type": "string",
@@ -18375,6 +18668,11 @@
           "offset": {
             "type": "number",
             "description": "Distance from the trigger in px. Default 6."
+          },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+            "default": false
           },
           "className": {
             "type": "string",
@@ -20143,7 +20441,7 @@
           },
           "showStepper": {
             "type": "boolean",
-            "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
+            "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. On touch screens they stand further apart\nwhere the field has room, so each has 44px to press. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
             "default": false
           },
           "placeholder": {
@@ -20561,7 +20859,10 @@
             "description": "Neutral role/category chip, shown beside the name in lists only."
           },
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {
+                "x-kit": "node"
+              },
               {
                 "type": "object",
                 "properties": {
@@ -20740,7 +21041,7 @@
                 "additionalProperties": false
               }
             ],
-            "description": "Icon, avatar, status or other visual before the text."
+            "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
           },
           "shortcut": {
             "type": "string",
@@ -20822,6 +21123,7 @@
       "slots": [
         "label",
         "description",
+        "leading",
         "trailing"
       ],
       "description": "Shared option row anatomy.",
@@ -20832,7 +21134,10 @@
         "type": "object",
         "properties": {
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {
+                "x-kit": "node"
+              },
               {
                 "type": "object",
                 "properties": {
@@ -21011,7 +21316,7 @@
                 "additionalProperties": false
               }
             ],
-            "description": "Icon, avatar, status or other visual."
+            "description": "Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size."
           },
           "inheritColor": {
             "type": "boolean",
@@ -21021,7 +21326,9 @@
         },
         "additionalProperties": false
       },
-      "slots": [],
+      "slots": [
+        "leading"
+      ],
       "description": "The same decorative 16px leading box in lists, selected values and chips.",
       "events": []
     },
@@ -21143,7 +21450,7 @@
               5,
               6
             ],
-            "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+            "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`.",
             "default": 1
           },
           "titleSize": {
@@ -21660,7 +21967,7 @@
               "record",
               "sm"
             ],
-            "description": "Initial width from Kit layout tokens, before optional user resizing.",
+            "description": "Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone.",
             "default": "default"
           },
           "expanded": {
@@ -21716,7 +22023,7 @@
       "slots": [
         "default"
       ],
-      "description": "PeekBody is a part of Peek.",
+      "description": "The content of a Peek.",
       "events": []
     },
     "PeekClose": {
@@ -21874,7 +22181,7 @@
       "slots": [
         "default"
       ],
-      "description": "PeekClose is a part of Peek.",
+      "description": "A button that closes the Peek, for a Cancel or Done in its footer.",
       "events": [
         "onPress",
         "onPressStart",
@@ -21902,7 +22209,7 @@
       "slots": [
         "default"
       ],
-      "description": "PeekDescription is a part of Peek.",
+      "description": "One line under the title of a Peek, read out as its description.",
       "events": []
     },
     "PeekFooter": {
@@ -21926,7 +22233,7 @@
       "slots": [
         "default"
       ],
-      "description": "PeekFooter is a part of Peek.",
+      "description": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
       "events": []
     },
     "PeekHeader": {
@@ -21950,7 +22257,7 @@
       "slots": [
         "default"
       ],
-      "description": "PeekHeader is a part of Peek.",
+      "description": "Top row of a Peek: the title, the description and the actions beside them.",
       "events": []
     },
     "PeekTitle": {
@@ -21975,7 +22282,7 @@
       "slots": [
         "default"
       ],
-      "description": "PeekTitle is a part of Peek.",
+      "description": "Names the record in a Peek, and names the panel for screen readers.",
       "events": []
     },
     "PersonName": {
@@ -22242,6 +22549,11 @@
           "preview": {
             "type": "boolean",
             "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+            "default": false
+          },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
             "default": false
           },
           "className": {
@@ -22691,7 +23003,7 @@
               1,
               2
             ],
-            "description": "One or two columns; a drawer rail always has one.",
+            "description": "One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one.",
             "default": 1
           },
           "children": {
@@ -22711,7 +23023,7 @@
       "slots": [
         "default"
       ],
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
       "events": []
     },
     "PropertyLink": {
@@ -23802,6 +24114,15 @@
             ],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "vertical",
+              "horizontal"
+            ],
+            "description": "`vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row\nas fit: on a phone or in a narrow panel they stack. Arrow keys work the same.",
+            "default": "vertical"
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -23867,7 +24188,7 @@
         "description",
         "default"
       ],
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`).",
       "events": [
         "onChange",
         "onValueChange"
@@ -24016,7 +24337,7 @@
         "description",
         "default"
       ],
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`).",
+      "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`).",
       "events": []
     },
     "RangeCalendar": {
@@ -24033,7 +24354,7 @@
               "md",
               "lg"
             ],
-            "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+            "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
             "default": "md"
           },
           "className": {
@@ -26635,6 +26956,15 @@
       "props": {
         "type": "object",
         "properties": {
+          "variant": {
+            "type": "string",
+            "enum": [
+              "line",
+              "grip"
+            ],
+            "description": "`line` is a 1px line with a small grip on it, for panels that touch. `grip` is a large grip without a line, in a 16px\ngutter of its own: for panels that are cards, and for touch screens, where 44px around it can be grabbed.",
+            "default": "line"
+          },
           "children": {
             "x-kit": "node"
           },
@@ -27015,6 +27345,10 @@
           "selected": {
             "type": "boolean",
             "description": "Marks the current row."
+          },
+          "framed": {
+            "type": "boolean",
+            "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame."
           },
           "children": {
             "x-kit": "node"
@@ -27720,6 +28054,15 @@
               "md"
             ],
             "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs a `leading` visual."
+          },
+          "keyboardActivation": {
+            "type": "string",
+            "enum": [
+              "automatic",
+              "manual"
+            ],
+            "description": "What the arrow keys do. `automatic` chooses each option they reach, as in every radio group. `manual` only moves\nthe focus until Space or Enter: for choices that start slow work, such as loading a large report.",
+            "default": "automatic"
           },
           "className": {
             "type": "string",
@@ -28824,6 +29167,11 @@
             "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
             "default": "95dvh"
           },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -29308,7 +29656,20 @@
         "properties": {
           "label": {
             "x-kit": "node",
-            "description": "Small group heading; a hairline in the rail."
+            "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`."
+          },
+          "headingLevel": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "description": "Outline level of the heading, to fit the headings around the sidebar. It does not change the look.",
+            "default": 2
           },
           "children": {
             "x-kit": "node"
@@ -29410,7 +29771,7 @@
               "attention",
               "quiet"
             ],
-            "description": "`quiet` is a plain total: text, solid on the current row, not in the rail."
+            "description": "`quiet` is a plain total: text, on the current row too, and not in the rail."
           },
           "tooltip": {
             "type": "string",
@@ -29636,6 +29997,10 @@
             "type": "boolean",
             "description": "Show the formatted value next to the label.",
             "default": false
+          },
+          "valueFormat": {
+            "x-kit-unsupported": "Function or render prop; needs app code.",
+            "description": "Writes a value as text, next to the label and for screen readers, such as `(value) => value + \" px\"`. For what\n`formatOptions` cannot write: `Intl.NumberFormat` has no pixels, for example. It wins over `formatOptions`."
           },
           "value": {
             "anyOf": [
@@ -30322,7 +30687,7 @@
           },
           "value": {
             "x-kit": "node",
-            "description": "The number or short value — use tabular numerals via the default styles."
+            "description": "The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole."
           },
           "detail": {
             "x-kit": "node",
@@ -30584,8 +30949,7 @@
               "md",
               "sm"
             ],
-            "description": "Height of the badge.",
-            "default": "md"
+            "description": "Height of the badge."
           },
           "className": {
             "type": "string",
@@ -31239,7 +31603,7 @@
       "slots": [
         "default"
       ],
-      "description": "TableBody is a part of Table.",
+      "description": "The data rows of a Table.",
       "events": []
     },
     "TableCell": {
@@ -31273,7 +31637,7 @@
       "slots": [
         "default"
       ],
-      "description": "TableCell is a part of Table.",
+      "description": "One value in a row of a Table.",
       "events": []
     },
     "TableFooter": {
@@ -31297,7 +31661,7 @@
       "slots": [
         "default"
       ],
-      "description": "TableFooter is a part of Table.",
+      "description": "The closing rows of a Table, for totals.",
       "events": []
     },
     "TableHead": {
@@ -31331,7 +31695,7 @@
       "slots": [
         "default"
       ],
-      "description": "TableHead is a part of Table.",
+      "description": "The name of a column.",
       "events": []
     },
     "TableHeader": {
@@ -31355,7 +31719,7 @@
       "slots": [
         "default"
       ],
-      "description": "TableHeader is a part of Table.",
+      "description": "The header rows of a Table: one TableRow with a TableHead for each column.",
       "events": []
     },
     "TableRow": {
@@ -31379,7 +31743,7 @@
       "slots": [
         "default"
       ],
-      "description": "TableRow is a part of Table.",
+      "description": "One row of a Table, with the same hover and selected tint as a DataTable row.",
       "events": []
     },
     "TableTitle": {
@@ -31995,6 +32359,11 @@
             "x-kit": "node",
             "description": "Visible label. Without one, pass `aria-label`."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
+            "default": false
+          },
           "labelAction": {
             "x-kit": "node",
             "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
@@ -32601,6 +32970,14 @@
             "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact) or \"dateTime\" (date and time of day on each item, for logs where an item is read on its own).",
             "default": "relative"
           },
+          "hourCycle": {
+            "type": "number",
+            "enum": [
+              12,
+              24
+            ],
+            "description": "12 or 24 hours, for every time of day, also the one in the tooltip."
+          },
           "earlierLabel": {
             "type": "string",
             "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
@@ -32619,6 +32996,19 @@
             "type": "string",
             "description": "Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item.",
             "default": "Time unavailable"
+          },
+          "headingLevel": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "description": "Outline level of the day headings: one below the heading of the section the timeline is in. It does not change the look.",
+            "default": 4
           },
           "className": {
             "type": "string",
@@ -32828,6 +33218,14 @@
             ],
             "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
             "default": "relative"
+          },
+          "hourCycle": {
+            "type": "number",
+            "enum": [
+              12,
+              24
+            ],
+            "description": "12 or 24 hours, for every time of day, also the one in the tooltip."
           },
           "timeUnavailableLabel": {
             "type": "string",
@@ -37304,7 +37702,7 @@
     },
     {
       "id": "button/variants#xs",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -37322,7 +37720,7 @@
     },
     {
       "id": "button/variants#sm",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -37340,7 +37738,7 @@
     },
     {
       "id": "button/variants#primary",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -37357,7 +37755,7 @@
     },
     {
       "id": "button/variants#lg",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -37375,7 +37773,7 @@
     },
     {
       "id": "button/variants#secondary",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -37393,7 +37791,7 @@
     },
     {
       "id": "button/variants#outline",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -37410,8 +37808,26 @@
       }
     },
     {
+      "id": "button/variants#primary-outline",
+      "description": "Compare all eight variants across the four text-button sizes.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Button",
+            "props": {
+              "variant": "primary-outline",
+              "children": "Assign"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "button/variants#ghost",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -37429,7 +37845,7 @@
     },
     {
       "id": "button/variants#quiet",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -37447,7 +37863,7 @@
     },
     {
       "id": "button/variants#danger",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -37465,7 +37881,7 @@
     },
     {
       "id": "button/variants#link",
-      "description": "Compare all seven variants across the four text-button sizes.",
+      "description": "Compare all eight variants across the four text-button sizes.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -38433,7 +38849,7 @@
             "type": "Card",
             "props": {
               "variant": "interactive",
-              "className": "w-(--size-step-72)"
+              "className": "w-(--size-step-72) max-w-full"
             },
             "children": [
               "element-1"
@@ -38926,7 +39342,7 @@
             "type": "Card",
             "props": {
               "variant": "interactive",
-              "className": "w-(--size-step-72)"
+              "className": "w-(--size-step-72) max-w-full"
             },
             "children": [
               "element-1"
@@ -40945,6 +41361,57 @@
       }
     },
     {
+      "id": "data-table/rows-named-by-another-column",
+      "description": "The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: \"title\" }}`.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "DataTable",
+            "props": {
+              "aria-label": "Sessions",
+              "className": "w-full max-w-2xl",
+              "hidePagination": true,
+              "data": [
+                {
+                  "id": "1",
+                  "time": "09:00",
+                  "client": "Harbor Studio",
+                  "status": "Booked"
+                },
+                {
+                  "id": "2",
+                  "time": "10:30",
+                  "client": "North Studio",
+                  "status": "Open"
+                }
+              ],
+              "columns": [
+                {
+                  "accessorKey": "time",
+                  "header": "Time"
+                },
+                {
+                  "accessorKey": "client",
+                  "header": "Client"
+                },
+                {
+                  "accessorKey": "status",
+                  "header": "Status"
+                }
+              ],
+              "narrowColumns": {
+                "client": "title",
+                "status": "end"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "date-picker/compact-and-invalid#compact",
       "description": "Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).",
       "spec": {
@@ -41107,6 +41574,66 @@
       }
     },
     {
+      "id": "dialog/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "dialog-body/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
@@ -41255,6 +41782,66 @@
       }
     },
     {
+      "id": "dialog-close/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "dialog-description/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
@@ -41323,6 +41910,66 @@
             "type": "DialogClose",
             "props": {
               "children": "Close"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dialog-description/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
             }
           }
         }
@@ -41403,6 +42050,66 @@
       }
     },
     {
+      "id": "dialog-footer/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "dialog-header/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
@@ -41477,6 +42184,66 @@
       }
     },
     {
+      "id": "dialog-header/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "dialog-title/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
@@ -41545,6 +42312,66 @@
             "type": "DialogClose",
             "props": {
               "children": "Close"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dialog-title/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
             }
           }
         }
@@ -43228,7 +44055,7 @@
           "element-0": {
             "type": "LauncherButton",
             "props": {
-              "className": "w-(--size-step-80)",
+              "className": "w-(--size-step-80) max-w-full",
               "title": "Write a reply…",
               "shortcut": "mod+enter"
             }
@@ -43567,6 +44394,58 @@
       }
     },
     {
+      "id": "menu/open-in-the-page",
+      "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Menu",
+            "props": {
+              "inline": true,
+              "size": "xs",
+              "aria-label": "Task actions"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "MenuItem",
+            "props": {
+              "id": "open",
+              "children": "Open task"
+            }
+          },
+          "element-2": {
+            "type": "MenuItem",
+            "props": {
+              "id": "copy",
+              "shortcut": "⌘L",
+              "children": "Copy link"
+            }
+          },
+          "element-3": {
+            "type": "MenuSeparator",
+            "props": {}
+          },
+          "element-4": {
+            "type": "MenuItem",
+            "props": {
+              "id": "delete",
+              "tone": "danger",
+              "children": "Delete"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "menu-item/actions-with-a-submenu",
       "description": "Keep everyday actions at the top and move a set of choices into a submenu.",
       "spec": {
@@ -43695,6 +44574,58 @@
             "props": {
               "id": "copy",
               "children": "Copy link"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "menu-item/open-in-the-page",
+      "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Menu",
+            "props": {
+              "inline": true,
+              "size": "xs",
+              "aria-label": "Task actions"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "MenuItem",
+            "props": {
+              "id": "open",
+              "children": "Open task"
+            }
+          },
+          "element-2": {
+            "type": "MenuItem",
+            "props": {
+              "id": "copy",
+              "shortcut": "⌘L",
+              "children": "Copy link"
+            }
+          },
+          "element-3": {
+            "type": "MenuSeparator",
+            "props": {}
+          },
+          "element-4": {
+            "type": "MenuItem",
+            "props": {
+              "id": "delete",
+              "tone": "danger",
+              "children": "Delete"
             }
           }
         }
@@ -43887,6 +44818,58 @@
             "props": {
               "id": "on-hold",
               "children": "On hold"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "menu-separator/open-in-the-page",
+      "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Menu",
+            "props": {
+              "inline": true,
+              "size": "xs",
+              "aria-label": "Task actions"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "MenuItem",
+            "props": {
+              "id": "open",
+              "children": "Open task"
+            }
+          },
+          "element-2": {
+            "type": "MenuItem",
+            "props": {
+              "id": "copy",
+              "shortcut": "⌘L",
+              "children": "Copy link"
+            }
+          },
+          "element-3": {
+            "type": "MenuSeparator",
+            "props": {}
+          },
+          "element-4": {
+            "type": "MenuItem",
+            "props": {
+              "id": "delete",
+              "tone": "danger",
+              "children": "Delete"
             }
           }
         }
@@ -45675,7 +46658,7 @@
           "element-0": {
             "type": "PhoneField",
             "props": {
-              "className": "w-(--size-step-80)",
+              "className": "w-(--size-step-80) max-w-full",
               "label": "Telefoonnummer",
               "defaultCountry": "NL",
               "preferredCountries": [
@@ -45757,6 +46740,26 @@
           "element-2": {
             "type": "Popover",
             "props": {
+              "children": "Invoices are due 30 days after they are sent."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "popover/open-in-the-page",
+      "description": "`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Popover",
+            "props": {
+              "inline": true,
+              "size": "xs",
+              "aria-label": "Payment terms",
               "children": "Invoices are due 30 days after they are sent."
             }
           }
@@ -46306,6 +47309,102 @@
             "props": {
               "value": "l",
               "children": "Large"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "radio-card/side-by-side",
+      "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RadioCardGroup",
+            "props": {
+              "label": "Plan",
+              "orientation": "horizontal",
+              "defaultValue": "team"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-1": {
+            "type": "RadioCard",
+            "props": {
+              "value": "solo",
+              "title": "Solo",
+              "description": "One person"
+            }
+          },
+          "element-2": {
+            "type": "RadioCard",
+            "props": {
+              "value": "team",
+              "title": "Team",
+              "description": "Up to 20 people"
+            }
+          },
+          "element-3": {
+            "type": "RadioCard",
+            "props": {
+              "value": "company",
+              "title": "Company",
+              "description": "No limit"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "radio-card-group/side-by-side",
+      "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RadioCardGroup",
+            "props": {
+              "label": "Plan",
+              "orientation": "horizontal",
+              "defaultValue": "team"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-1": {
+            "type": "RadioCard",
+            "props": {
+              "value": "solo",
+              "title": "Solo",
+              "description": "One person"
+            }
+          },
+          "element-2": {
+            "type": "RadioCard",
+            "props": {
+              "value": "team",
+              "title": "Team",
+              "description": "Up to 20 people"
+            }
+          },
+          "element-3": {
+            "type": "RadioCard",
+            "props": {
+              "value": "company",
+              "title": "Company",
+              "description": "No limit"
             }
           }
         }
@@ -47839,6 +48938,73 @@
       }
     },
     {
+      "id": "sheet/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sheet-body/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
@@ -47997,6 +49163,73 @@
             "props": {}
           },
           "element-9": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheet-body/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
             "type": "Button",
             "props": {
               "children": "Save changes"
@@ -48173,6 +49406,73 @@
       }
     },
     {
+      "id": "sheet-close/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sheet-description/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
@@ -48331,6 +49631,73 @@
             "props": {}
           },
           "element-9": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheet-description/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
             "type": "Button",
             "props": {
               "children": "Save changes"
@@ -48507,6 +49874,73 @@
       }
     },
     {
+      "id": "sheet-footer/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sheet-header/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
@@ -48674,6 +50108,73 @@
       }
     },
     {
+      "id": "sheet-header/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sheet-title/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
@@ -48832,6 +50333,73 @@
             "props": {}
           },
           "element-9": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheet-title/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
             "type": "Button",
             "props": {
               "children": "Save changes"
@@ -49734,7 +51302,7 @@
           "element-0": {
             "type": "Slider",
             "props": {
-              "className": "w-(--size-step-72)",
+              "className": "w-(--size-step-72) max-w-full",
               "label": "Confidence",
               "showValue": true,
               "defaultValue": 60
@@ -50067,6 +51635,24 @@
               "value": "$42k",
               "detail": "+8%",
               "valueClassName": "text-success"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stat-card/in-a-narrow-place",
+      "description": "A number stays whole: it gets smaller where the card has no room for it at full size.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StatCard",
+            "props": {
+              "label": "Revenue",
+              "value": "€1.284.500,00"
             }
           }
         }

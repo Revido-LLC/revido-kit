@@ -97,4 +97,14 @@ describe("AuthLayout", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 3, name: "Welcome back" })).toBeVisible();
   });
+
+  it("keeps everything in one column at every width when centered", () => {
+    const { container, rerender } = render(<AuthLayout title="Sign in" layout="centered" aside={<p>Why us</p>} footer="Private">Form</AuthLayout>);
+    expect(container.querySelector('[data-layout="centered"]')).not.toBeNull();
+    expect(container.innerHTML).not.toContain("lg:grid-cols-2");
+    expect(screen.queryByText("Why us")).toBeNull();
+    rerender(<AuthLayout title="Sign in" aside={<p>Why us</p>}>Form</AuthLayout>);
+    expect(container.innerHTML).toContain("lg:grid-cols-2");
+    expect(screen.getByText("Why us")).toBeInTheDocument();
+  });
 });

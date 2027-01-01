@@ -3,7 +3,7 @@
   "name": "table-header",
   "type": "registry:ui",
   "title": "TableHeader",
-  "description": "TableHeader is a part of Table.",
+  "description": "The header rows of a Table: one TableRow with a TableHead for each column.",
   "dependencies": [
     "@revido/kit"
   ],

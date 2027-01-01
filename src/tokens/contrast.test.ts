@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { clampColors } from "../../scripts/gamut";
 import { AVATAR_COLORS } from "./avatar-colors";
 import { clampToSrgb, contrastRatio, contrastReport, CONTRAST_PAIRS, parseOklch, resolver } from "./contrast";
+import { compositeOver, oklchToSrgb } from "./color";
 import { defineTokens } from "./definitions";
 import { scaleEntries } from "./ramp";
 import { renderTokensCss, themeVariables } from "./render";
@@ -152,6 +153,52 @@ describe.each(themes.map((theme) => [String(theme.colors.brand), theme] as const
         expect(contrastRatio(solid(border, "background-control"), solid(surface)), `${label} ${border} around ${surface}`).toBeGreaterThanOrEqual(3);
         expect(contrastRatio(solid(border, surface), solid(surface)), `${label} ${border} on ${surface}`).toBeGreaterThanOrEqual(3);
       }
+    }
+  });
+});
+
+describe("status text", () => {
+  const SURFACES = ["background", "background-canvas", "background-raised", "background-dialog", "popover", "background-sunken"] as const;
+  const ROLES = [["info", "info"], ["success", "success"], ["warning", "warning"], ["destructive", "destructive"], ["primary-text", "primary"]] as const;
+  const withStatus = ["#0369A1", "#1D4ED8", "#0E7490", "#137738", "#8A5600", "#B91C1C", "#7E22CE"].map((color) => createTheme({ name: "acme", colors: { info: color, success: color, warning: color, error: color } }));
+  const all = [...themes, ...["#000000", "#3354F4", "#DC2626"].map((brand) => createTheme({ name: "acme", colors: { brand } })), ...withStatus];
+
+  // Notice, Callout and chips put the text of a tone on its tint; InlineStatus puts it on the surface itself.
+  it.each(["light", "dark"] as const)("reads on its own tint and without one, over every surface and for every theme in %s", (mode) => {
+    const tooFaint: string[] = [];
+    for (const theme of all) {
+      const { solid } = resolver(theme, mode);
+      for (const surface of SURFACES) for (const [text, role] of ROLES) {
+        for (const [on, fill] of [["tint", solid(`${role}-subtle`, surface)], ["surface", solid(surface)]] as const) {
+          const ratio = contrastRatio(solid(text), fill);
+          // A color of the app that hardly reads on a bare sunken area has no room for a tint there.
+          if (on === "tint" && surface === "background-sunken" && contrastRatio(solid(text), solid(surface)) < 4.7 && withStatus.includes(theme)) continue;
+          if (ratio < 4.5) tooFaint.push(`${JSON.stringify(theme.colors)} ${text} on the ${on} over ${surface}: ${ratio.toFixed(2)}`);
+        }
+      }
+      for (const text of ["foreground-secondary", "foreground-tertiary"]) for (const surface of SURFACES) {
+        if (contrastRatio(solid(text), solid(surface)) < 4.5) tooFaint.push(`${text} over ${surface}`);
+      }
+    }
+    expect(tooFaint).toEqual([]);
+  });
+
+  it("reads in a hovered or pressed notice, which turns its text to the default color", () => {
+    for (const mode of ["light", "dark"] as const) for (const theme of all) {
+      const { solid, raw } = resolver(theme, mode);
+      for (const surface of SURFACES) for (const [, role] of ROLES) for (const layer of ["background-hover", "background-active"]) {
+        const fill = compositeOver(oklchToSrgb(parseOklch(raw(layer))), solid(`${role}-subtle`, surface));
+        expect(contrastRatio(solid("foreground"), fill), `${mode} ${role} ${layer} over ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("lightens a tint only where its text needs it, and never takes it away", () => {
+    const alpha = (theme: typeof revidoTheme, role: string) => Math.round((parseOklch(resolver(theme, "light").raw(`${role}-subtle`)).alpha ?? 1) * 100);
+    expect(["info", "success", "warning", "destructive"].map((role) => alpha(revidoTheme, role))).toEqual([12, 12, 16, 12]);
+    for (const theme of withStatus) for (const [role, full] of [["info", 12], ["success", 14], ["warning", 16], ["destructive", 12]] as const) {
+      expect(alpha(theme, role)).toBeGreaterThanOrEqual(3);
+      expect(alpha(theme, role)).toBeLessThanOrEqual(full);
     }
   });
 });

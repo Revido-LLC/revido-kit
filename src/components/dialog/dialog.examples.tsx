@@ -148,6 +148,32 @@ export const { meta, examples } = defineExamples(
   </Dialog>
 </DialogTrigger>`,
     },
+    {
+      name: "Open in the page",
+      description: "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      render: () => (
+        <Dialog inline size="sm">
+          <DialogHeader>
+            <DialogTitle>Archive project?</DialogTitle>
+            <DialogDescription>Its tasks stay available in reports.</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose />
+            <Button>Archive</Button>
+          </DialogFooter>
+        </Dialog>
+      ),
+      code: `<Dialog inline size="sm">
+  <DialogHeader>
+    <DialogTitle>Archive project?</DialogTitle>
+    <DialogDescription>Its tasks stay available in reports.</DialogDescription>
+  </DialogHeader>
+  <DialogFooter>
+    <DialogClose />
+    <Button>Archive</Button>
+  </DialogFooter>
+</Dialog>`,
+    },
   ],
 );
 

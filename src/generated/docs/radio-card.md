@@ -55,6 +55,20 @@ Usage fragment · Supply the application values shown below.
 </RadioCardGroup>
 ```
 
+### Side by side
+
+Short cards stand side by side, all equally wide, and stack where there is no room for two.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<RadioCardGroup label="Plan" orientation="horizontal" defaultValue="team">
+  <RadioCard value="solo" title="Solo" description="One person" />
+  <RadioCard value="team" title="Team" description="Up to 20 people" />
+  <RadioCard value="company" title="Company" description="No limit" />
+</RadioCardGroup>
+```
+
 ## Tokens
 
 - `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
@@ -69,7 +83,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -122,7 +136,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `radio-card/carrier-choice` — Each card has the carrier logo, a title, a line of description and the price; the selected card is tinted. (documented: Prop value is not a literal or binding.)
+- `radio-card/side-by-side` — Short cards stand side by side, all equally wide, and stack where there is no room for two.
 
 ## Unsupported props
 

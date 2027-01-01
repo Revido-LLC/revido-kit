@@ -55,7 +55,7 @@ export const { meta, examples } = defineExamples({
   { name: "Compact rows and card",
   description: "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.", render: () => <Demo />, code: '<RecordRow summary={summary} density="compact" onOpen={openRecord} />' },
   { name: "Preview body",
-  description: "Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.", render: () => <div className="w-(--popover-width-md)"><RecordPreview summary={records[1]!} /></div>, code: '<div className="w-(--popover-width-md)"><RecordPreview summary={summary} /></div>' },
+  description: "Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.", render: () => <div className="w-(--popover-width-md) max-w-full"><RecordPreview summary={records[1]!} /></div>, code: '<div className="w-(--popover-width-md) max-w-full"><RecordPreview summary={summary} /></div>' },
   { name: "Default density rows",
   description: "Default density keeps the same full-width flex row with roomier padding; titles truncate cleanly while identifiers, status and the right-aligned metric keep their width.", render: () => <div className="flex max-w-lg flex-col"><RecordRow summary={records[0]!} density="default" onOpen={() => {}} /><RecordRow summary={longMeeting} density="default" onOpen={() => {}} /></div>, code: '<RecordRow summary={summary} density="default" onOpen={openRecord} />' },
   { name: "Long meeting title and metric",

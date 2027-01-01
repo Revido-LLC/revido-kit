@@ -7,7 +7,7 @@ const NAMES: Record<string, string> = {
   'segmented-control': 'Tabs', 'segmented-control-option': 'Tab', 'one-time-code-box': 'Code box', 'calendar-cell': 'Day', 'switch-track': 'Switch', 'filter-chip': 'Filter', 'stat-card': 'Number card', 'icon-tile': 'Icon', 'email-message': 'Email',
 };
 /** Components that are never what someone means to style: they only place or label other things. */
-const PASSED = new Set(['icon', 'icon-badge', 'kit-provider', 'kit-theme-scope', 'slot', 'overlay-host', 'link', 'label', 'field-label', 'page-provider', 'sidebar-provider', 'sidebar-content', 'sidebar-group', 'option', 'option-item-content', 'option-leading-content', 'checkbox-indicator', 'spinner']);
+const PASSED = new Set(['icon', 'icon-badge', 'kit-provider', 'kit-theme-scope', 'kit-viewport-scope', 'slot', 'overlay-host', 'link', 'label', 'field-label', 'page-provider', 'sidebar-provider', 'sidebar-content', 'sidebar-group', 'option', 'option-item-content', 'option-leading-content', 'checkbox-indicator', 'spinner']);
 /** The pieces a component is built from. Someone means the card, not its header. */
 const PIECE = /-(header|title|description|body|content|footer|action|actions|group|section|separator|trigger|provider|image|fallback|label|icon|end|close)$/;
 const PARTS = new Set(Object.keys(NAMES));

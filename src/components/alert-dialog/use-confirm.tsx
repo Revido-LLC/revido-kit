@@ -2,16 +2,23 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { UNSAFE_PortalProvider, useUNSAFE_PortalContext } from "react-aria/PortalProvider";
+import { cn } from "../../lib/cn";
 import { useOverlayOutlet, type OverlayOutlet } from "../../providers/overlay-outlet";
+import { useKitMessages } from "../../providers/kit-messages";
+import { fieldStyles } from "../field/field";
 import { AlertDialog, type AlertDialogProps } from "./alert-dialog";
 
-export interface ConfirmOptions extends Pick<AlertDialogProps, "title" | "description" | "children" | "confirmLabel" | "cancelLabel" | "danger" | "confirmMode" | "holdDurationMs"> {
+export interface ConfirmOptions extends Pick<AlertDialogProps, "title" | "description" | "children" | "confirmLabel" | "cancelLabel" | "danger" | "confirmMode" | "holdDurationMs" | "finalFocusRef"> {
   /**
-   * The work itself. The dialog stays open with a loading button until it is done, and closes. When it fails the dialog
-   * stays open, so the person can try again: show the error in a toast and throw it again. As with `AlertDialog` the
-   * error then also reaches your error tracking.
+   * The work itself. The dialog stays open with a loading button until it is done, and closes. When it throws or
+   * rejects the dialog stays open and says so, and the person can try again.
    */
   onConfirm?: () => void | Promise<unknown>;
+  /**
+   * Takes the error of a failed `onConfirm`, to show your own message (a toast) or to report it. The dialog still stays
+   * open, but shows no message itself. Without it the error is written to the console.
+   */
+  onError?: (error: unknown) => void;
 }
 
 /** Asks and answers `true` when confirmed, `false` when cancelled. */
@@ -21,9 +28,10 @@ export type Confirm = (options: ConfirmOptions) => Promise<boolean>;
 const EXIT_MS = 400;
 
 function ConfirmDialog({ options, onAnswer, onGone }: { options: ConfirmOptions; onAnswer: (isConfirmed: boolean) => void; onGone: () => void }) {
+  const t = useKitMessages();
   const [isOpen, setOpen] = useState(true);
-  const isConfirmed = useRef(false);
-  const { onConfirm, ...content } = options;
+  const [hasFailed, setFailed] = useState(false);
+  const { onConfirm, onError, children, ...content } = options;
   const isMounted = useRef(false);
   const exit = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => {
@@ -35,21 +43,37 @@ function ConfirmDialog({ options, onAnswer, onGone }: { options: ConfirmOptions;
       setTimeout(() => { if (!isMounted.current) onAnswer(false); });
     };
   }, [onAnswer]);
+  const close = (isConfirmed: boolean) => {
+    if (!isMounted.current) return;
+    setOpen(false);
+    onAnswer(isConfirmed);
+    exit.current = setTimeout(onGone, EXIT_MS);
+  };
   return (
     <AlertDialog
       {...content}
       isOpen={isOpen}
+      closeOnConfirm={false}
       onConfirm={async () => {
-        await onConfirm?.();
-        isConfirmed.current = true;
+        setFailed(false);
+        try {
+          await onConfirm?.();
+        } catch (error) {
+          if (onError) onError(error);
+          else {
+            console.error(error);
+            setFailed(true);
+          }
+          return;
+        }
+        close(true);
       }}
       onOpenChange={(open) => {
-        if (open) return;
-        setOpen(false);
-        onAnswer(isConfirmed.current);
-        exit.current = setTimeout(onGone, EXIT_MS);
+        if (!open) close(false);
       }}
-    />
+    >
+      {hasFailed ? <>{children}<p role="alert" className={cn("m-0", fieldStyles.error)}>{t("Couldn't complete the action. Try again.")}</p></> : children}
+    </AlertDialog>
   );
 }
 

@@ -1,11 +1,13 @@
 # TableHead
 
-> TableHead is a part of Table.
+> The name of a column.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableHead } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-head
+
+The name of a column. Align it like the cells under it.
 
 ## When to use
 

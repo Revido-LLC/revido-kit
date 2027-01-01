@@ -35,7 +35,7 @@ export const { meta, examples } = defineExamples(
     category: "layout",
     status: "stable",
     description: "Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.",
-    whenToUse: ["Workflow boards with a status lane per column, inside Page bleed fill.", "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."],
+    whenToUse: ["Workflow boards with a status lane per column, inside Page bleed fill.", "Put the cards straight in KanbanColumn: it keeps them 8px apart.", "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."],
     whenNotToUse: ["Tables or grouped task lists.", "Drag/drop sensors or business mutations — the consuming app owns those."],
     keyboard: ["Tab focuses the board or its card controls.", "ArrowLeft/ArrowRight scroll one column when the board is focused; Home/End reach the ends.", "Card and drag controls retain their own keyboard events."],
     tokens: ["kanban-column-width", "spacing", "background-sunken", "border-border-subtle", "radius-card", "ring"],
@@ -59,7 +59,7 @@ export const { meta, examples } = defineExamples(
 </KanbanCard>` },
     { name: "Drop and empty states",
     description: "Shows drop and empty states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.", render: () => <ExampleMatrix label="Kanban drop states" rows={["Empty", "Drag over"] as const} columns={["Lane"] as const}
-      renderCell={(state) => <div className="flex h-(--size-step-48) w-(--size-step-72)">
+      renderCell={(state) => <div className="flex h-(--size-step-48) w-(--size-step-72) max-w-full">
         <KanbanColumn name={state === "Empty" ? "Todo" : "Doing"} count={0} statusIcon={state === "Empty" ? "todo" : "in-progress"} isOver={state === "Drag over"}>
           <KanbanEmptyState isOver={state === "Drag over"} message="No items" onAction={state === "Empty" ? () => {} : undefined} actionLabel="Add item" />
         </KanbanColumn>

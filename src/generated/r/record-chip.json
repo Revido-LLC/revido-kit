@@ -9,7 +9,8 @@
   ],
   "registryDependencies": [
     "record-preview",
-    "hover-card"
+    "hover-card",
+    "editor"
   ],
   "files": [
     {

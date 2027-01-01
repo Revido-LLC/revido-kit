@@ -38,7 +38,7 @@ on mouse and on touch (long press); controls inside the row never start a drag.
 | `title` (required) | `ReactNode` |  | Primary label (title). |
 | `children` | `ReactNode` |  | The row's content. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
-| `leading` | `OptionLeading` |  | Semantic leading visual (status, priority, avatar, icon). |
+| `leading` | `LeadingVisual` |  | Visual before the text: `{ kind: "avatar", name }` and the like in the Kit's size, or an element such as `<Avatar size="md" />`, as in `Chip`. Decorative: the title names the row. |
 | `subtitle` | `ReactNode` |  | Secondary meta under the title (id, client, due…). |
 | `trailing` | `ReactNode` |  | Trailing property pickers / badges (status, assignee, priority). |
 | `allowsArrowNavigation` | `boolean` |  | Whether the row should support arrow key navigation even when the containing collection uses tab keyboard navigation. Allows users to navigate between rows with arrow keys while focus is on an interactive child element within the row. |
@@ -103,7 +103,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `title`, `subtitle`, `trailing`, `children`
+- Slots: `title`, `subtitle`, `trailing`, `leading`, `children`
 
 ### Props schema
 
@@ -128,7 +128,10 @@ Usage fragment · Supply the application values shown below.
       "description": "Trailing property pickers / badges (status, assignee, priority)."
     },
     "leading": {
-      "oneOf": [
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
         {
           "type": "object",
           "properties": {
@@ -307,7 +310,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Semantic leading visual (status, priority, avatar, icon)."
+      "description": "Visual before the text: `{ kind: \"avatar\", name }` and the like in the Kit's size, or an element such as `<Avatar size=\"md\" />`, as in `Chip`. Decorative: the title names the row."
     },
     "children": {
       "x-kit": "node",

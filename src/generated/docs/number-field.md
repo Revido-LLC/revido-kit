@@ -19,12 +19,11 @@ allow are rounded when the field loses focus.
 Use for any numeric value a person types: `{ style: "currency", currency: "EUR" }`
 for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
 codes (use a text input) and not for rough values (use Slider).
-Replaces the ERP's FormattedNumberInput.
 
 ## When to use
 
 - Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
-- ERP rates, capacity, estimates, billing and time entry.
+- Rates, capacity, estimates, billing and time entry.
 
 ## When not to use
 
@@ -52,7 +51,7 @@ Replaces the ERP's FormattedNumberInput.
 | `placeholder` | `string` |  | Placeholder shown while empty. |
 | `separators` | `NumberSeparators` |  | The characters numbers are written with, such as `{ decimal: ",", group: "." }`. Default: the locale's. Set them for a language the browser has no number data for (Chromium then quietly uses English), such as Albanian. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
-| `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's languages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other. |
+| `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. On touch screens they stand further apart where the field has room, so each has 44px to press. Their names follow React Aria's languages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides. |
 | `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the number field; choose the variant that matches its context and emphasis. |
@@ -247,7 +246,7 @@ Usage fragment · Supply the application values shown below.
     },
     "showStepper": {
       "type": "boolean",
-      "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
+      "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. On touch screens they stand further apart\nwhere the field has room, so each has 44px to press. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
       "default": false
     },
     "placeholder": {

@@ -1,9 +1,10 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import type { HTMLAttributes, Ref } from "react";
+import { useMemo, useRef, type HTMLAttributes, type Ref } from "react";
+import { mergeRefs } from "react-aria/mergeRefs";
 import { Button as AriaButton } from "react-aria-components";
-import { ChartColumnLabel, ChartFrame, ChartLegend, ChartRowLabel, HorizontalPlot, seriesSummary, useChartFormat, useSeriesTable, VerticalPlot } from "../../lib/chart-frame";
+import { ChartColumnLabel, ChartFrame, ChartLegend, ChartRowLabel, figureRoom, HorizontalPlot, seriesSummary, useChartFormat, useSeriesTable, VerticalPlot } from "../../lib/chart-frame";
 import {
   CHART_TONE_CLASS,
   chartAxis,
@@ -13,6 +14,8 @@ import {
   type ChartTone,
 } from "../../lib/chart-scale";
 import { cn } from "../../lib/cn";
+import { pressSpanTarget } from "../../lib/control-styles";
+import { usePressSpans } from "../../lib/press-spans";
 import { Tooltip } from "../tooltip/tooltip";
 
 export type StackedBarChartTone = ChartTone;
@@ -73,6 +76,9 @@ export function StackedBarChart({
   ...props
 }: StackedBarChartProps) {
   const t = useKitMessages();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(ref, frameRef), [ref]);
+  usePressSpans(frameRef, '[data-slot="stacked-bar-chart-target"]', orientation === "vertical" ? "y" : "x");
   const format = useChartFormat(valueFormat);
   const name = ariaLabel ?? title ?? t("Stacked bar chart");
   const vertical = orientation === "vertical";
@@ -80,6 +86,7 @@ export function StackedBarChart({
     series.reduce((sum, item) => sum + drawnValue(category.values[item.id]), 0);
   const { maximum, axisMaximum, ticks } = chartAxis(data.map(totalOf));
   const table = useSeriesTable(data, series, format, totalOf);
+  const figuresRoom = figureRoom(data.map((category) => format(totalOf(category))), 3.5);
 
   function segments(category: StackedBarChartCategory) {
     const dimmed = highlight !== undefined && highlight !== category.label;
@@ -98,7 +105,8 @@ export function StackedBarChart({
             data-slot="stacked-bar-chart-target"
             onPress={onCategoryPress ? () => onCategoryPress(category.label) : undefined}
             className={cn(
-              "relative block shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "block shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              pressSpanTarget[vertical ? "y" : "x"],
               vertical ? "w-full" : "h-control",
             )}
             style={vertical ? { height: size } : { width: size }}
@@ -114,12 +122,8 @@ export function StackedBarChart({
                 "pointer-events-none absolute",
                 vertical
                   ? "inset-x-0 bottom-0 top-0"
-                  :
-                  // direction-exception: chart x axis uses physical coordinates
-                  "top-1/2 left-0 right-0 h-(--size-step-3) -translate-y-1/2",
-                item.id === lastVisible && (vertical ? "rounded-t-sm" :
-                // direction-exception: chart x axis uses physical coordinates
-                "rounded-r-sm"),
+                  : "top-1/2 inset-x-0 h-(--size-step-3) -translate-y-1/2",
+                item.id === lastVisible && (vertical ? "rounded-t-sm" : "rounded-e-sm"),
                 // Dim with opacity, not a paler tone: a light part of a
                 // stack would disappear against the page.
                 tone.solid,
@@ -138,7 +142,7 @@ export function StackedBarChart({
         aria-hidden
         data-slot="stacked-bar-chart-total"
         className={cn(
-          "text-2xs tabular-nums",
+          "text-2xs whitespace-nowrap tabular-nums",
           highlight === category.label ? "font-medium text-foreground" : "text-foreground-tertiary",
         )}
       >
@@ -154,7 +158,7 @@ export function StackedBarChart({
         key={`${category.label}-${index}`}
         data-slot="stacked-bar-chart-category"
         data-highlighted={categoryHighlighted || undefined}
-        className={vertical ? "flex min-w-(--size-step-14) flex-1 flex-col items-center gap-2" : undefined}
+        className={vertical ? "flex min-w-(--size-step-10) flex-1 flex-col items-center gap-2" : undefined}
       >
         {vertical ? (
           <>
@@ -171,7 +175,7 @@ export function StackedBarChart({
                     // direction-exception: chart x axis uses physical coordinates
 
                     // position-exception: chart marks and gridlines overlay the numeric plot
-                    "absolute left-1/2 -translate-x-1/2"
+                    "pointer-events-none absolute left-1/2 -translate-x-1/2"
                   }
                   style={{ bottom: `calc(${(totalOf(category) / axisMaximum) * 100}% + 0.25rem)` }}
                 >
@@ -179,16 +183,17 @@ export function StackedBarChart({
                 </div>
               </div>
             </div>
-            <ChartColumnLabel slot="stacked-bar-chart" label={category.label} isHighlighted={categoryHighlighted} />
+            <div className="w-full">
+              {/* Makes the column as wide as its total, which lies over the plot and has no width of its own there. */}
+              <div aria-hidden className="invisible h-0 text-2xs font-medium whitespace-nowrap tabular-nums">{format(totalOf(category))}</div>
+              <ChartColumnLabel slot="stacked-bar-chart" label={category.label} isHighlighted={categoryHighlighted} />
+            </div>
           </>
         ) : (
           <div className="flex items-center gap-2">
             <ChartRowLabel label={category.label} isHighlighted={categoryHighlighted} />
-            {/* The total follows the last segment; pr-14 keeps room for it when a bar spans the axis. */}
-            <div className={
-              // direction-exception: chart x axis uses physical coordinates
-              "flex min-w-0 flex-1 items-center pr-14"
-            }>
+            {/* The total follows the last segment; the padding keeps room for it when a bar spans the axis. */}
+            <div className="flex min-w-0 flex-1 items-center" style={{ paddingInlineEnd: figuresRoom }}>
               {segments(category)}
               <span className="shrink-0 ps-2">{totalLabel(category)}</span>
             </div>
@@ -200,7 +205,7 @@ export function StackedBarChart({
 
   return (
     <ChartFrame
-      ref={ref}
+      ref={mergedRef}
       slot="stacked-bar-chart"
       orientation={orientation}
       name={name}
@@ -223,14 +228,8 @@ export function StackedBarChart({
             slot="stacked-bar-chart"
             ticks={ticks}
             format={format}
-            gridInset={
-              // direction-exception: chart x axis uses physical coordinates
-              "inset-y-0 left-30 right-14"
-            }
-            axisInset={
-              // direction-exception: chart x axis uses physical coordinates
-              "pl-30 pr-14 pt-2"
-            }
+            labelRoom="var(--size-step-30)"
+            figuresRoom={figuresRoom}
           >
             <div className="relative flex flex-col gap-0.5">
               {data.map((category, index) => categoryGroup(category, index))}

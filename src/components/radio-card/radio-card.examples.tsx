@@ -41,5 +41,21 @@ export const { meta, examples } = defineExamples(
   <RadioCard value="dpd" title="DPD Classic" description="1-2 days" leading={<Logo />} trailing="€6.20" />
 </RadioCardGroup>`,
     },
+    {
+      name: "Side by side",
+      description: "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+      render: () => (
+        <RadioCardGroup label="Plan" orientation="horizontal" defaultValue="team">
+          <RadioCard value="solo" title="Solo" description="One person" />
+          <RadioCard value="team" title="Team" description="Up to 20 people" />
+          <RadioCard value="company" title="Company" description="No limit" />
+        </RadioCardGroup>
+      ),
+      code: `<RadioCardGroup label="Plan" orientation="horizontal" defaultValue="team">
+  <RadioCard value="solo" title="Solo" description="One person" />
+  <RadioCard value="team" title="Team" description="Up to 20 people" />
+  <RadioCard value="company" title="Company" description="No limit" />
+</RadioCardGroup>`,
+    },
   ],
 );

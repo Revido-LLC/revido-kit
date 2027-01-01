@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, type ReactNode, type Ref } from "react";
+import { createContext, useContext, type ReactNode, type Ref } from "react";
 import {
   RadioButton,
   LabelContext,
@@ -18,6 +18,7 @@ import {
   FieldLabel,
   type FieldChromeProps,
 } from "../field/field";
+import { touchReach, touchTarget, touchTargetBlock } from "../../lib/control-styles";
 import { splitDataAttributes } from "../../lib/split-data-attributes";
 
 /** Classes for the 16px circle, computed from React Aria's render state. */
@@ -54,8 +55,11 @@ export function radioCircleClassName({
 }
 
 function RadioDot({ isSelected }: Pick<RadioRenderProps, "isSelected">) {
-  return isSelected ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary-foreground" /> : null;
+  return isSelected ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary-foreground forced-mark" /> : null;
 }
+
+/** Whether the group keeps its options 44px apart on touch screens. Without a label its layout belongs to the app. */
+const HasTouchRoomContext = createContext(false);
 
 export interface RadioGroupProps
   extends Omit<AriaRadioGroupProps, "className" | "children" | "style" | "value" | "defaultValue" | "onChange" | "orientation">,
@@ -88,10 +92,13 @@ export interface RadioGroupProps
  * For more options or tight space use Select; for on/off use Switch or
  * Checkbox; for switching views use segmented Tabs.
  *
- * Accepts the Radix props the ERP used (`value`, `defaultValue`,
+ * Accepts the Radix props of the older wrapper (`value`, `defaultValue`,
  * `onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.
  * Without a `label`/`description` the root is a plain `grid gap-2` around the
  * children, exactly like the old Radix wrapper.
+ *
+ * On touch screens the options of a group with a label or description stand further apart, and each is 44px high to
+ * press. In a plain group they stay where the app puts them and reach 4px above and below themselves.
  */
 export function RadioGroup({
   ref,
@@ -128,7 +135,7 @@ export function RadioGroup({
       {label ? <FieldLabel>{label}</FieldLabel> : null}
       {/* The group's label slot belongs to the group, not to labels inside items. */}
       <LabelContext.Provider value={null}>
-        {hasChrome ? <div className={itemsLayout}>{children}</div> : children}
+        {hasChrome ? <HasTouchRoomContext value><div className={cn(itemsLayout, orientation === "horizontal" ? "pointer-coarse:gap-y-6" : "pointer-coarse:gap-6")}>{children}</div></HasTouchRoomContext> : children}
       </LabelContext.Provider>
       {hasChrome ? <FieldHelp description={description} errorMessage={errorMessage} /> : null}
     </AriaRadioGroup>
@@ -156,6 +163,7 @@ export function Radio({ ref, className, children, disabled, isDisabled, descript
   const { data, rest: props } = splitDataAttributes(rest);
   const hasLabel = children != null && children !== false;
   const groupState = useContext(RadioGroupStateContext);
+  const hasTouchRoom = useContext(HasTouchRoomContext);
   const isSelected = groupState?.selectedValue === props.value;
   return (
     <RadioField
@@ -174,10 +182,11 @@ export function Radio({ ref, className, children, disabled, isDisabled, descript
           hasLabel
             ? cn(
                 "relative inline-flex w-fit cursor-pointer items-center gap-2 text-body wrap-anywhere text-foreground",
+                touchTargetBlock, !hasTouchRoom && touchReach.row,
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn(radioCircleClassName(state), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
+            : cn(radioCircleClassName(state), "relative cursor-pointer", touchTarget, !hasTouchRoom && touchReach.mark, state.isDisabled && "cursor-not-allowed", className)
         }
       >
         {(state) =>
@@ -193,14 +202,16 @@ export function Radio({ ref, className, children, disabled, isDisabled, descript
           )
         }
       </RadioButton>
-      {description && hasLabel ? <FieldDescription className="ps-6">{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className={
+      // A link in the description stays above the area to press of the option.
+      "ps-6 pointer-coarse:[&_:is(a,button)]:relative"}>{description}</FieldDescription> : null}
     </RadioField>
   );
 }
 
 /**
- * Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
- * paired with a sibling `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
+ * Radix-compatible name for `Radio` (`<RadioGroupItem value id />`
+ * with your own `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
  */
 export const RadioGroupItem = Radio;
 export type RadioGroupItemProps = RadioProps;

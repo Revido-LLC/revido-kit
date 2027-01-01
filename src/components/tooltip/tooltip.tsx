@@ -1,16 +1,19 @@
 "use client";
 
-import { cloneElement, isValidElement, useRef, type ReactElement, type ReactNode, type Ref } from "react";
+import { cloneElement, isValidElement, useContext, useMemo, useRef, type ReactElement, type ReactNode, type Ref } from "react";
 import { mergeProps, mergeRefs, useFocusable } from "react-aria";
 import {
   Tooltip as AriaTooltip,
+  TooltipContext,
   TooltipTrigger,
   TooltipTriggerStateContext,
+  useSlottedContext,
   type TooltipProps as AriaTooltipProps,
 } from "react-aria-components";
 import { useTooltipTriggerState } from "react-stately";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
+import { useLocalDirection } from "../../lib/local-direction";
 import { kitLayerStyle, popoverMotion, useOverlayPlacement } from "../../lib/overlay";
 
 export interface TooltipProps {
@@ -72,7 +75,6 @@ export function Tooltip({
   onOpenChange,
   className,
 }: TooltipProps) {
-  const placementProps = useOverlayPlacement();
   const keys = shortcut === undefined ? [] : Array.isArray(shortcut) ? shortcut : [shortcut];
   const child = isValidElement<{ className?: string }>(children) ? children : <span>{children}</span>;
   return (
@@ -85,13 +87,9 @@ export function Tooltip({
       onOpenChange={onOpenChange}
     >
       <TooltipTarget>{child}</TooltipTarget>
-      <AriaTooltip
-        {...placementProps}
+      <LayerTooltip
         placement={placement}
         crossOffset={crossOffset}
-        offset={6}
-        data-slot="tooltip"
-        style={kitLayerStyle}
         className={cn(tooltipSurface(size), className)}
       >
         <span>{content}</span>
@@ -108,7 +106,7 @@ export function Tooltip({
             ))}
           </kbd>
         ) : null}
-      </AriaTooltip>
+      </LayerTooltip>
     </TooltipTrigger>
   );
 }
@@ -119,16 +117,25 @@ export function Tooltip({
  * @internal
  */
 export function AnchoredTooltip({ anchor, onClose, children }: { anchor: Element; onClose: () => void; children: ReactNode }) {
-  const placementProps = useOverlayPlacement();
   const state = useTooltipTriggerState({ isOpen: true, onOpenChange: (open) => { if (!open) onClose(); } });
+  const trigger = useMemo(() => ({ current: anchor }), [anchor]);
   return (
     // React Aria's Tooltip reads its state from here, also without a trigger.
     <TooltipTriggerStateContext.Provider value={state}>
-      <AriaTooltip {...placementProps} isOpen triggerRef={{ current: anchor }} placement="top" offset={6} data-slot="tooltip" style={kitLayerStyle} className={tooltipSurface("wide")}>
+      <LayerTooltip isOpen triggerRef={trigger} placement="top" className={tooltipSurface("wide")}>
         <span className="min-w-0 break-all">{children}</span>
-      </AriaTooltip>
+      </LayerTooltip>
     </TooltipTriggerStateContext.Provider>
   );
+}
+
+/** React Aria's Tooltip in the Kit's layer, reading in the direction of the part of the page its trigger is in. */
+function LayerTooltip({ placement, ...props }: AriaTooltipProps) {
+  const placementProps = useOverlayPlacement();
+  const trigger = useSlottedContext(TooltipContext);
+  const state = useContext(TooltipTriggerStateContext);
+  const { dir, place } = useLocalDirection(props.triggerRef ?? trigger?.triggerRef, state?.isOpen ?? false);
+  return <AriaTooltip {...placementProps} offset={6} data-slot="tooltip" style={kitLayerStyle} dir={dir} {...props} placement={place(placement)} />;
 }
 
 function TooltipTarget({ children }: { children: ReactElement<{ className?: string; ref?: Ref<HTMLElement> }> }) {

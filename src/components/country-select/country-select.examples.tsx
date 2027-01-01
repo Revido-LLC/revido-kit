@@ -7,7 +7,7 @@ import { CountrySelect } from "./country-select";
 function ControlledCountry() {
   const [country, setCountry] = useState<string | null>("NL");
   return (
-    <div className="flex w-(--size-step-80) flex-col gap-2">
+    <div className="flex w-(--size-step-80) max-w-full flex-col gap-2">
       <CountrySelect label="Country of origin" value={country} onChange={setCountry} />
       <span className="text-xs text-foreground-tertiary">Value: {country ?? "none"}</span>
     </div>
@@ -16,7 +16,7 @@ function ControlledCountry() {
 
 export const { meta, examples } = defineExamples(
   {
-    preview: () => <CountrySelect className="w-(--size-step-72)" aria-label="Country" defaultValue="NL" countries={["NL", "BE", "DE", "FR"]} />,
+    preview: () => <CountrySelect className="w-(--size-step-72) max-w-full" aria-label="Country" defaultValue="NL" countries={["NL", "BE", "DE", "FR"]} />,
     component: "CountrySelect",
     category: "forms",
     status: "beta",
@@ -42,7 +42,7 @@ export const { meta, examples } = defineExamples(
     },
     playground: ({ size, disabled, invalid }) => (
       <CountrySelect
-        className="w-(--size-step-80)"
+        className="w-(--size-step-80) max-w-full"
         label="Country of origin"
         defaultValue="NL"
         preferredCountries={["NL", "BE", "DE"]}
@@ -66,7 +66,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Restricted list with preferred countries",
       description: "Only the shipping countries are listed, in the given order; `preferredCountries` pins a group above the rest.",
-      render: () => <CountrySelect className="w-(--size-step-80)" label="Ship to" countries={["NL", "BE", "DE", "FR", "GB", "CH", "NO", "US"]} preferredCountries={["NL", "BE"]} />,
+      render: () => <CountrySelect className="w-(--size-step-80) max-w-full" label="Ship to" countries={["NL", "BE", "DE", "FR", "GB", "CH", "NO", "US"]} preferredCountries={["NL", "BE"]} />,
       code: `<CountrySelect label="Ship to" countries={["NL", "BE", "DE", "FR", "GB", "CH", "NO", "US"]} preferredCountries={["NL", "BE"]} />`,
     },
   ],

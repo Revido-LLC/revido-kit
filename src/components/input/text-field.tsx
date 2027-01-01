@@ -13,6 +13,7 @@ import {
   type ValidationResult,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { FieldTouchArea } from "../../lib/field-touch-area";
 import { controlInputVariants, controlMultilineVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { inputHints, type AutoCapitalizeProps } from "../../lib/input-hints";
 import { useClipboard } from "../../lib/use-clipboard";
@@ -26,6 +27,12 @@ import { singleLineStyles } from "./input";
 export interface TextFieldProps extends Omit<AriaTextFieldProps, "children">, AutoCapitalizeProps {
   /** Visible label. Without one, pass `aria-label`. */
   label?: ReactNode;
+  /**
+   * Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.
+   * The field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction="Optional"`.
+   * @default false
+   */
+  hideRequiredMark?: boolean;
   /** Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). */
   labelAction?: ReactNode;
   /** Helper text under the field (linked via aria-describedby). */
@@ -72,6 +79,7 @@ function focusSiblingInput(event: MouseEvent<HTMLElement>) {
  */
 export function TextField({
   label,
+  hideRequiredMark = false,
   labelAction,
   description,
   errorMessage,
@@ -127,11 +135,11 @@ export function TextField({
       {({ isInvalid, isDisabled }) => <>
       {label != null && labelAction != null ? (
         <div className="flex items-center justify-between gap-2">
-          <Label isRequired={props.isRequired}>{label}</Label>
+          <Label isRequired={props.isRequired && !hideRequiredMark}>{label}</Label>
           {labelAction}
         </div>
       ) : label != null ? (
-        <Label isRequired={props.isRequired}>{label}</Label>
+        <Label isRequired={props.isRequired && !hideRequiredMark}>{label}</Label>
       ) : labelAction != null ? (
         <div className="flex items-center justify-end">{labelAction}</div>
       ) : null}
@@ -143,7 +151,7 @@ export function TextField({
           isDisabled={isDisabled}
           className={cn(
             fieldControlVariants({ size, variant, shape }),
-            "cursor-text overflow-hidden",
+            "cursor-text overflow-hidden pointer-coarse:overflow-visible",
             prefix != null && "ps-0",
             suffix != null && "pe-0",
           )}
@@ -151,7 +159,7 @@ export function TextField({
           {prefix != null ? (
             <span
               data-slot="field-prefix"
-              className="flex h-full shrink-0 select-none items-center border-e border-input bg-background-sunken px-2.5 text-foreground-tertiary"
+              className="flex h-full shrink-0 select-none items-center rounded-s-[inherit] border-e border-input bg-background-sunken px-2.5 text-foreground-tertiary"
               onMouseDown={focusSiblingInput}
             >
               {prefix}
@@ -181,7 +189,7 @@ export function TextField({
           {suffix != null ? (
             <span
               data-slot="field-suffix"
-              className="flex h-full shrink-0 select-none items-center border-s border-input bg-background-sunken px-2.5 text-foreground-tertiary"
+              className="flex h-full shrink-0 select-none items-center rounded-e-[inherit] border-s border-input bg-background-sunken px-2.5 text-foreground-tertiary"
               onMouseDown={focusSiblingInput}
             >
               {suffix}
@@ -195,7 +203,9 @@ export function TextField({
           className={cn(controlMultilineVariants({ size, variant }), "min-h-(--size-step-20) py-1.5", inputClassName)}
         />
       ) : (
-        <AriaInput data-slot="input" placeholder={placeholder} className={cn(controlInputVariants({ size, variant, shape }), singleLineStyles, inputClassName)} />
+        <FieldTouchArea>
+          <AriaInput data-slot="input" placeholder={placeholder} className={cn(controlInputVariants({ size, variant, shape }), singleLineStyles, inputClassName)} />
+        </FieldTouchArea>
       )}
       {description != null && (
         <Text slot="description" className="text-xs text-foreground-tertiary">

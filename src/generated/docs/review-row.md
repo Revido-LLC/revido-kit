@@ -7,7 +7,7 @@
 - Import: `import { ReviewRow, ReviewValues, ReviewSummaryButton } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/review-row
 
-Review a prepared action beside its source. Container width, not device width, determines the layout.
+Review a prepared action beside its source. Container width, not device width, determines the layout. In a list the rows are divided by a line; `framed` is for one on its own.
 
 ## When to use
 
@@ -26,6 +26,7 @@ Review a prepared action beside its source. Container width, not device width, d
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `context` (required) | `ReactNode` |  | What is reviewed, with its source. |
+| `framed` | `boolean` |  | Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame. |
 | `review` | `ReactNode` |  | Review content shown by review row; provide it for the proposed change being inspected. |
 | `selected` | `boolean` |  | Marks the current row. |
 | `summary` | `ReactNode` |  | Facts beside it, such as extracted values. |
@@ -41,7 +42,20 @@ Shows wide and narrow with ReviewRow. Use it for review a prepared action alongs
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ReviewRow context={source} summary={preparedContent} review={explicitAction} />
+<ReviewRow framed context={source} summary={preparedContent} review={explicitAction} />
+```
+
+### Rows in a list
+
+Rows that share the frame of a Card have a line between them and no frame of their own.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Card padding="none">
+  <ReviewRow selected context={request} summary={reply} review={sendReply} />
+  <ReviewRow context={change} summary={order} review={confirmOrder} />
+</Card>
 ```
 
 ## Tokens
@@ -84,6 +98,10 @@ Usage fragment · Supply the application values shown below.
     "selected": {
       "type": "boolean",
       "description": "Marks the current row."
+    },
+    "framed": {
+      "type": "boolean",
+      "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame."
     },
     "children": {
       "x-kit": "node"

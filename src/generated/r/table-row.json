@@ -3,7 +3,7 @@
   "name": "table-row",
   "type": "registry:ui",
   "title": "TableRow",
-  "description": "TableRow is a part of Table.",
+  "description": "One row of a Table, with the same hover and selected tint as a DataTable row.",
   "dependencies": [
     "@revido/kit"
   ],

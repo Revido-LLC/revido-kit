@@ -3,7 +3,7 @@
   "name": "peek-header",
   "type": "registry:ui",
   "title": "PeekHeader",
-  "description": "PeekHeader is a part of Peek.",
+  "description": "Top row of a Peek: the title, the description and the actions beside them.",
   "dependencies": [
     "@revido/kit"
   ],

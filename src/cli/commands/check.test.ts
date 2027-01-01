@@ -23,7 +23,7 @@ function app(files: Record<string, string>, packages = ["eslint", "@typescript-e
   };
   link("@revido/kit", KIT);
   for (const name of packages) link(name, join(KIT, "node_modules", name));
-  const all = { "package.json": '{ "name": "app", "dependencies": { "vite": "6.0.0" } }\n', "src/index.css": '@import "tailwindcss";\n@import "@revido/kit/css";\n', ...files };
+  const all = { "package.json": '{ "name": "app", "dependencies": { "@revido/kit": "0.0.0", "vite": "6.0.0" } }\n', "src/index.css": '@import "tailwindcss";\n@import "@revido/kit/css";\n', ...files };
   for (const [file, content] of Object.entries(all)) {
     mkdirSync(dirname(join(dir, file)), { recursive: true });
     writeFileSync(join(dir, file), content);

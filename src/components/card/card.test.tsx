@@ -134,4 +134,11 @@ describe("Card", () => {
     rerender(<CardAction data-testid="action"><><button>Filter</button>{null}<button>Add</button></></CardAction>);
     expect(screen.getByTestId("action")).toHaveClass(below);
   });
+
+  it("marks an action with two or more parts, which a narrow card puts under the title", () => {
+    const { rerender } = render(<CardAction data-testid="action"><button>Add</button></CardAction>);
+    expect(screen.getByTestId("action")).not.toHaveAttribute("data-several");
+    rerender(<CardAction data-testid="action"><span>New</span><button>Add</button></CardAction>);
+    expect(screen.getByTestId("action")).toHaveAttribute("data-several");
+  });
 });

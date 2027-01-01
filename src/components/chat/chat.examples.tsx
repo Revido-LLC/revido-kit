@@ -120,7 +120,7 @@ function ChannelsExample() {
     { id: "phone", icon: Smartphone, name: "Sarah de Vries", channel: "Text message", ask: "Is my order on its way?", answer: "Yes, it arrives today before 16:00." },
     { id: "web", icon: Globe, name: "Tom Bakker", channel: "Web chat", ask: "Do you have this lamp in green?", answer: "We do. I've put one aside for you 🙂" },
   ];
-  return <div className="flex flex-wrap gap-4">{channels.map(({ id, icon, name, channel, ask, answer }) => <div key={id} className="flex min-w-(--size-step-72) flex-1 flex-col overflow-hidden rounded-dialog border border-border bg-background">
+  return <div className="flex flex-wrap gap-4">{channels.map(({ id, icon, name, channel, ask, answer }) => <div key={id} className="flex min-w-0 grow basis-(--size-step-72) flex-col overflow-hidden rounded-dialog border border-border bg-background">
     <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3"><IconTile as={icon} /><div className="min-w-0"><div className="truncate text-body font-medium text-foreground">{name}</div><div className="text-xs text-foreground-secondary">{channel}</div></div></div>
     <ChatThread variant="direct" messageIds={[`${id}-1`, `${id}-2`]} aria-label={`${channel} with ${name}`}>
       <ChatMessageGroup direction="in" sender={name}><ChatBubble messageId={`${id}-1`} sender={name} direction="in" time="11:02" text={ask} /></ChatMessageGroup>

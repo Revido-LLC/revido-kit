@@ -919,8 +919,8 @@
       "examples": [
         {
           "name": "Asking from code",
-          "description": "`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done.",
-          "code": "const confirm = useConfirm();\n\nasync function removeComment() {\n  const isDeleted = await confirm({\n    danger: true,\n    title: \"Delete this comment?\",\n    description: \"It is removed for everyone. This can't be undone.\",\n    onConfirm: () => api.deleteComment(comment.id),\n  });\n  if (isDeleted) toast.success(\"Comment deleted\");\n}"
+          "description": "`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done. When the work fails the dialog stays open and says so; `onError` takes the error instead, for a message of your own.",
+          "code": "const confirm = useConfirm();\n\nasync function removeComment() {\n  const isDeleted = await confirm({\n    danger: true,\n    title: \"Delete this comment?\",\n    description: \"It is removed for everyone. This can't be undone.\",\n    onConfirm: () => api.deleteComment(comment.id),\n    onError: () => toast.error(\"Couldn't delete the comment. Try again.\"), // optional\n    finalFocusRef: listRef, // optional: where focus goes when the button that asked is gone\n  });\n  if (isDeleted) toast.success(\"Comment deleted\");\n}"
         },
         {
           "name": "Destructive",
@@ -1020,6 +1020,13 @@
           "type": "boolean",
           "required": false,
           "description": "Starts open, when uncontrolled.",
+          "source": "kit"
+        },
+        {
+          "name": "finalFocusRef",
+          "type": "RefObject<HTMLElement>",
+          "required": false,
+          "description": "Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row.",
           "source": "kit"
         },
         {
@@ -1942,7 +1949,7 @@
         {
           "name": "Plain text",
           "description": "Wrapped monospace text stays readable and signals a truncated response.",
-          "code": "<AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }} onOpenChange={setOpen} />"
+          "code": "import { AttachmentPreview, type AttachmentItem } from \"@revido/kit\";\n\nconst [file, setFile] = useState<AttachmentItem | null>(null);\n<AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }}\n  onOpenChange={(open) => { if (!open) setFile(null); }} />"
         },
         {
           "name": "Markdown",
@@ -2351,6 +2358,11 @@
           "code": "<AuthLayout title=\"Welcome back\" eyebrow=\"Sign in\" description=\"Continue to your workspace.\" header={<Brand />} footer={<PrivacyLinks />}>\n  <SignInCard />\n</AuthLayout>"
         },
         {
+          "name": "Centered",
+          "description": "`layout=\"centered\"` keeps the title and the form in one column in the middle at every width, for a short form with nothing beside it.",
+          "code": "<AuthLayout layout=\"centered\" title=\"Check your email\" description=\"Enter the address you signed up with.\" header={<Brand />}>\n  <EmailForm />\n</AuthLayout>"
+        },
+        {
           "name": "Multiple setup panels",
           "description": "The content column owns the gap even when chooser and error panels appear conditionally. Product authentication and workspace data stay in the app.",
           "code": "<AuthLayout title=\"Choose your workspace\" description=\"Open an existing workspace or create a new one.\">\n  <WorkspaceChooser />\n  {error ? <Callout tone=\"danger\">{error}</Callout> : null}\n  <CreateWorkspaceCard />\n</AuthLayout>"
@@ -2368,7 +2380,7 @@
           "name": "aside",
           "type": "ReactNode",
           "required": false,
-          "description": "Optional supporting content, visible beside the form on wide screens.",
+          "description": "Optional supporting content, visible beside the form on wide screens. Only with the `split` layout.",
           "source": "kit"
         },
         {
@@ -2405,6 +2417,14 @@
           "required": false,
           "default": "1",
           "description": "Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main.",
+          "source": "kit"
+        },
+        {
+          "name": "layout",
+          "type": "\"split\" | \"centered\"",
+          "required": false,
+          "default": "\"split\"",
+          "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
           "source": "kit"
         },
         {
@@ -3566,8 +3586,8 @@
       "examples": [
         {
           "name": "Variants",
-          "description": "Compare all seven variants across the four text-button sizes.",
-          "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"quiet\">Edit</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
+          "description": "Compare all eight variants across the four text-button sizes.",
+          "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"primary-outline\">Assign</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"quiet\">Edit</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
         },
         {
           "name": "Text over more lines",
@@ -3601,7 +3621,7 @@
         },
         {
           "name": "Toggle (pressed)",
-          "description": "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).",
+          "description": "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (for example the assistant button in an app header).",
           "code": "const [open, setOpen] = useState(false);\n<Button variant=\"ghost\" aria-pressed={open} onPress={() => setOpen(!open)}>\n  <Sparkles /> Rev\n</Button>"
         },
         {
@@ -4079,7 +4099,7 @@
           "type": "CalendarSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+          "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
           "source": "kit"
         },
         {
@@ -4553,8 +4573,8 @@
       "component": "CardAction",
       "category": "layout",
       "status": "stable",
-      "description": "Top-right slot in a CardHeader for a button or menu.",
-      "docs": "Top-right slot in a CardHeader for a button or menu. Two or more buttons move below the text in a narrow card and share its width.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
+      "docs": "Top-right slot in a CardHeader for a button, menu or status. Everything is centered on the first line of the title. Two or more buttons move below the text in a narrow card and share its width.",
       "whenToUse": [
         "Use CardAction when composing Card.",
         "Dashboard widgets, settings sections and summary panels.",
@@ -5739,6 +5759,13 @@
           "source": "kit"
         },
         {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+          "source": "kit"
+        },
+        {
           "name": "preview",
           "type": "boolean",
           "required": false,
@@ -6351,7 +6378,7 @@
       "category": "forms",
       "status": "stable",
       "description": "18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.",
-      "docs": "A checkbox: 18px box with a clear resting border and a light check.\nCobalt fill when checked (or a dash when indeterminate), soft focus halo.\nPass `children` for a clickable label.\n\nUse for independent on/off choices in forms and multi-select in lists or\ntables. Not for settings that apply immediately (use Switch) or for picking\none of several options (use RadioGroup or Select). Group related boxes in a\nCheckboxGroup.\n\nAccepts the Radix props the ERP used (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,\nand exposes `data-state=\"checked|unchecked|indeterminate\"` on the root.",
+      "docs": "A checkbox: 18px box with a clear resting border and a light check.\nCobalt fill when checked (or a dash when indeterminate), soft focus halo.\nPass `children` for a clickable label.\n\nUse for independent on/off choices in forms and multi-select in lists or\ntables. Not for settings that apply immediately (use Switch) or for picking\none of several options (use RadioGroup or Select). Group related boxes in a\nCheckboxGroup.\n\nOn touch screens a labelled box is 44px high to press, without growing. Put boxes under each other in a CheckboxGroup:\nit gives each its own 44px there. A box without a label reaches 6px around itself, so that it leaves its neighbours alone.\n\nAccepts the Radix props of the older wrapper (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,\nand exposes `data-state=\"checked|unchecked|indeterminate\"` on the root.",
       "whenToUse": [
         "Independent yes/no answers in a form that is submitted later.",
         "Selecting rows in a list or table (with indeterminate for “select all”).",
@@ -7067,7 +7094,7 @@
       "examples": [
         {
           "name": "People",
-          "description": "An avatar at the start, a remove button at the end.",
+          "description": "An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`.",
           "code": "<Chip leading={<Avatar name=\"Ada Lovelace\" size=\"sm\" />} onRemove={remove}>Ada Lovelace</Chip>"
         },
         {
@@ -7105,9 +7132,9 @@
         },
         {
           "name": "leading",
-          "type": "ReactNode",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Avatar, tiny picture or icon at the start. Decorative: the text names the chip.",
+          "description": "Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`. Decorative: the text names the chip.",
           "source": "kit"
         },
         {
@@ -7386,7 +7413,7 @@
           "name": "summary",
           "type": "ReactNode",
           "required": false,
-          "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron.",
+          "description": "Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it.",
           "source": "kit"
         },
         {
@@ -7411,8 +7438,8 @@
       "component": "ColorPicker",
       "category": "forms",
       "status": "beta",
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
-      "docs": "Swatch control opening a saturation/brightness area, hue slider, hex field\nand optional presets. Use for choosing an arbitrary color in a theme or\nappearance editor; use Select for named categories and Badge for status.\n\nEnter / Space opens, arrow keys adjust color channels, and Escape closes.\nThe controlled API accepts and emits hex strings; React Aria supplies the\ncolor descriptions and keyboard behavior for each channel.",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.",
+      "docs": "Swatch control opening a saturation/brightness area, hue slider, hex field\nand optional presets. Use for choosing an arbitrary color in a theme or\nappearance editor; use Select for named categories and Badge for status.\n\nEnter / Space opens, arrow keys adjust color channels, and Escape closes.\n`inline` shows the same controls in the page, for a panel that is about the color.\n\nThe controlled API accepts and emits hex strings; React Aria supplies the\ncolor descriptions and keyboard behavior for each channel.",
       "whenToUse": [
         "Choosing a brand color in a theme builder.",
         "Editing an arbitrary color with visual and exact hex controls."
@@ -7464,6 +7491,11 @@
           "code": "<ColorPicker aria-label=\"Brand color\" value={color} onChange={setColor} presets={brandColors} />"
         },
         {
+          "name": "In the page",
+          "description": "`inline` shows the controls without a button and a popover, for a settings panel that is about the color.",
+          "code": "<ColorPicker inline aria-label=\"Accent color\" value={color} onChange={setColor} presets={brandColors} />"
+        },
+        {
           "name": "Client brand color",
           "description": "Save the value from onChange; the swatch and the hex field both follow it.",
           "code": "<ColorPicker aria-label=\"Client brand color\" value=\"hsl(210, 50%, 50%)\" onChange={setColor} />"
@@ -7474,7 +7506,7 @@
           "name": "aria-label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the swatch trigger and its popover.",
+          "description": "Accessible name for the swatch trigger and its popover, or for the group of controls with `inline`.",
           "source": "kit"
         },
         {
@@ -7495,14 +7527,22 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
           "source": "kit"
         },
         {
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
-          "description": "Disables the swatch trigger.",
+          "description": "Disables the swatch trigger, or the controls with `inline`.",
           "source": "kit"
         },
         {
@@ -7516,7 +7556,7 @@
           "name": "presets",
           "type": "string[]",
           "required": false,
-          "description": "Optional hex colors offered as quick picks inside the popover.",
+          "description": "Optional hex colors offered as quick picks under the other controls.",
           "source": "kit"
         },
         {
@@ -7638,7 +7678,6 @@
           "type": "Key",
           "required": false,
           "description": "The initially selected option id (uncontrolled).",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -7691,7 +7730,6 @@
           "type": "((key: Key) => void)",
           "required": false,
           "description": "Called with the newly selected id (`null` when cleared).",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -7706,7 +7744,6 @@
           "type": "Key",
           "required": false,
           "description": "The selected option id (controlled).",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -8033,7 +8070,7 @@
         },
         {
           "name": "Palette dialog",
-          "description": "Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.",
+          "description": "Medium dialog (`width` makes it wider), top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.",
           "code": "const [open, setOpen] = useState(false);\nuseShortcut(\"mod+k\", () => setOpen((o) => !o));\n\n<Button variant=\"outline\" onPress={() => setOpen(true)}>\n  Search <KbdGroup shortcut=\"mod+k\" />\n</Button>\n<CommandDialog isOpen={open} onOpenChange={setOpen} label=\"Search\">\n  <CommandInput placeholder=\"Type a command or search…\" />\n  <CommandList>\n    <CommandEmpty>No results.</CommandEmpty>\n    <CommandGroup heading=\"Navigate\">\n      <CommandItem onSelect={() => router.push(\"/projects\")}>Projects</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</CommandDialog>"
         },
         {
@@ -8050,6 +8087,11 @@
           "name": "Client search dialog",
           "description": "Wrap it in a DialogTrigger when a visible button opens the search.",
           "code": "<DialogTrigger>\n  <Button variant=\"outline\">Find a client</Button>\n  <CommandDialog label=\"Find a client\">\n    <CommandInput />\n    <CommandList>\n      <CommandItem value=\"harbor-studio\">Harbor Studio</CommandItem>\n      <CommandItem value=\"fernwood\">Fernwood</CommandItem>\n    </CommandList>\n  </CommandDialog>\n</DialogTrigger>"
+        },
+        {
+          "name": "Palette with a preview",
+          "description": "`preview` stands beside the list on wide screens and shows more about the marked item, which `value` and `onValueChange` follow. Smaller screens show only the list.",
+          "code": "const [marked, setMarked] = useState(\"\");\nconst project = projects.find(({ name }) => name === marked);\n\n<CommandDialog\n  isOpen={open}\n  onOpenChange={setOpen}\n  label=\"Find a project\"\n  value={marked}\n  onValueChange={setMarked}\n  preview={project ? <p>{project.about}</p> : null}\n>\n  <CommandInput placeholder=\"Search projects…\" />\n  <CommandList>\n    <CommandEmpty>No projects match.</CommandEmpty>\n    {projects.map(({ name }) => <CommandItem key={name} value={name}>{name}</CommandItem>)}\n  </CommandList>\n</CommandDialog>"
         }
       ],
       "props": [
@@ -8073,8 +8115,8 @@
       "component": "CommandDialog",
       "category": "navigation",
       "status": "stable",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
-      "docs": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.\nBind the shortcut in the app (`useShortcut(\"mod+k\", () => setOpen(true))`),\nput a `CommandInput` (it autofocuses) and a `CommandList` inside. Items\nclose the palette when selected (`closeOnSelect`); search resets each time\nit opens. It opens and closes without animation.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
+      "docs": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.\nBind the shortcut in the app (`useShortcut(\"mod+k\", () => setOpen(true))`),\nput a `CommandInput` (it autofocuses) and a `CommandList` inside. Items\nclose the palette when selected (`closeOnSelect`); search resets each time\nit opens. It opens and closes without animation.",
       "whenToUse": [
         "Use CommandDialog when composing Command.",
         "The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).",
@@ -8154,11 +8196,26 @@
           "source": "kit"
         },
         {
+          "name": "preview",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "CommandSize",
           "required": false,
           "default": "\"md\"",
           "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
+          "source": "kit"
+        },
+        {
+          "name": "width",
+          "type": "\"md\" | \"lg\" | \"xl\"",
+          "required": false,
+          "default": "\"md\", or \"xl\" with a `preview`",
+          "description": "Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800.",
           "source": "kit"
         },
         {
@@ -8450,9 +8507,9 @@
         },
         {
           "name": "leading",
-          "type": "OptionLeading",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Icon, avatar, status or other visual before the text.",
+          "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size.",
           "source": "kit"
         },
         {
@@ -11442,8 +11499,18 @@
         },
         {
           "name": "As a list on a phone",
-          "description": "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
+          "description": "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. A column of row actions, with an id such as `actions` or `menu`, stands beside the title. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
           "code": "<DataTable aria-label=\"Invoices\" data={invoices} columns={columns} columnAlign={{ amount: \"end\" }}\n  narrowColumns={{ amount: \"end\", status: \"end\", due: \"labelled\" }} />"
+        },
+        {
+          "name": "Rows named by another column",
+          "description": "The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: \"title\" }}`.",
+          "code": "<DataTable aria-label=\"Sessions\" data={sessions} columns={columns} narrowColumns={{ client: \"title\", status: \"end\" }} />"
+        },
+        {
+          "name": "Cells with several lines",
+          "description": "`verticalAlign=\"top\"` starts every cell on the first line, for rows with a note or an address of several lines. Rows of one line look the same either way.",
+          "code": "<DataTable aria-label=\"Visits\" data={visits} columns={columns} selectable verticalAlign=\"top\" />"
         },
         {
           "name": "In a card",
@@ -11560,7 +11627,7 @@
           "name": "getRowLabel",
           "type": "((row: TData) => string)",
           "required": false,
-          "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`.",
+          "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`.",
           "source": "kit"
         },
         {
@@ -11637,7 +11704,7 @@
           "name": "narrowColumns",
           "type": "Readonly<Partial<Record<string, DataTableNarrowPlace>>>",
           "required": false,
-          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount.",
+          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it. Row actions (a last column without a header, or any display column with an\nid such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or\nwhen a value is at the `end`.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`.",
           "source": "kit"
         },
         {
@@ -11797,6 +11864,14 @@
           "type": "number",
           "required": false,
           "description": "Total rows across all pages when manualPagination is enabled.",
+          "source": "kit"
+        },
+        {
+          "name": "verticalAlign",
+          "type": "\"middle\" | \"top\"",
+          "required": false,
+          "default": "\"middle\"",
+          "description": "Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the\ncheckbox, on one line; a row of one line looks the same as with `middle`.",
           "source": "kit"
         }
       ]
@@ -11985,7 +12060,7 @@
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
           "source": "kit"
         },
         {
@@ -12220,7 +12295,7 @@
           "type": "ControlSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
           "source": "kit"
         },
         {
@@ -12613,6 +12688,11 @@
           "name": "Invoice details",
           "description": "Compose these parts when people read a record and then return to the page.",
           "code": "<DialogTrigger>\n  <Button variant=\"outline\">View invoice</Button>\n  <Dialog>\n    <DialogHeader>\n      <DialogTitle>Invoice INV-204</DialogTitle>\n      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n    </DialogHeader>\n    <DialogBody>Design work, due on October 31.</DialogBody>\n    <DialogFooter>\n      <DialogClose>Close</DialogClose>\n    </DialogFooter>\n  </Dialog>\n</DialogTrigger>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "code": "<Dialog inline size=\"sm\">\n  <DialogHeader>\n    <DialogTitle>Archive project?</DialogTitle>\n    <DialogDescription>Its tasks stay available in reports.</DialogDescription>\n  </DialogHeader>\n  <DialogFooter>\n    <DialogClose />\n    <Button>Archive</Button>\n  </DialogFooter>\n</Dialog>"
         }
       ],
       "props": [
@@ -12656,6 +12736,14 @@
           "type": "RefObject<HTMLElement>",
           "required": false,
           "description": "Element to focus when the surface opens instead of the first tabbable element.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -13805,6 +13893,11 @@
           "code": "<EditableTitle mode=\"input\" value={name} onChange={setName} autoFocus />"
         },
         {
+          "name": "In centered text",
+          "description": "The title takes the alignment of the text around it, resting and while you edit. Set `align` to give it one of its own.",
+          "code": "<div className=\"text-center\"><EditableTitle value={name} onChange={setName} className=\"w-full\" /></div>"
+        },
+        {
           "name": "Long name in a one-row header",
           "description": "The resting title uses one ellipsized line; focus reveals the full name and grows to two lines before scrolling.",
           "code": "<EditableTitle mode=\"input\" size=\"compact\" maxRows={2} truncate value={name} onChange={setName} />"
@@ -13829,8 +13922,7 @@
           "name": "align",
           "type": "\"center\" | \"end\" | \"start\"",
           "required": false,
-          "default": "\"start\"",
-          "description": "Keep this alignment in both the displayed title and the editable field.",
+          "description": "Alignment of both the displayed title and the editable field. Without it the title follows the text around it.",
           "source": "kit"
         },
         {
@@ -15615,6 +15707,11 @@
           "code": "<EmptyState\n  icon={FolderOpen}\n  title=\"No projects\"\n  description=\"Start a project to organise modules, features and tasks.\"\n  actionLabel=\"New project\"\n  onAction={createProject}\n/>"
         },
         {
+          "name": "Your own action",
+          "description": "`action` takes the place of the built-in button. `headingLevel` puts the title one level under the heading above it; the default is 3.",
+          "code": "<EmptyState\n  icon={FolderOpen}\n  headingLevel={2}\n  title=\"No projects\"\n  description=\"Start from scratch or bring your projects along.\"\n  action={<div className=\"flex flex-wrap justify-center gap-2\"><Button size=\"sm\">New project</Button><Button size=\"sm\" variant=\"outline\">Import</Button></div>}\n/>"
+        },
+        {
           "name": "Record section with action",
           "description": "Main section: centered icon tile, sentence-case title and secondary sm action with tight padding.",
           "code": "<EmptyState icon={Inbox} title=\"No attachments yet\" density=\"compact\" actionLabel=\"Add attachment\" actionVariant=\"secondary\" onAction={addAttachment} />"
@@ -15638,6 +15735,13 @@
           "type": "ReactNode",
           "required": true,
           "description": "Short headline (one line).",
+          "source": "kit"
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size=\"sm\"` as the built-in one does.",
           "source": "kit"
         },
         {
@@ -15675,6 +15779,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "One supporting sentence.",
+          "source": "kit"
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "3",
+          "description": "Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading.",
           "source": "kit"
         },
         {
@@ -15827,7 +15939,7 @@
           "name": "Field anatomy",
           "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
           "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
         }
       ],
       "props": [
@@ -15931,7 +16043,7 @@
           "name": "Field anatomy",
           "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
           "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
         },
         {
           "name": "Compact control",
@@ -16009,7 +16121,7 @@
       ],
       "related": [
         "Button",
-        "Progress"
+        "AttachmentChip"
       ],
       "subcomponents": [],
       "controls": {
@@ -16077,7 +16189,7 @@
           "name": "maxSize",
           "type": "number",
           "required": false,
-          "description": "Maximum bytes per file.",
+          "description": "Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both \"5 MB\".",
           "source": "kit"
         },
         {
@@ -16085,7 +16197,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Allow several files in file drop zone; enable it when the upload accepts a batch.",
+          "description": "Accept several files at once.",
           "source": "kit"
         },
         {
@@ -17481,14 +17593,14 @@
       "category": "overlays",
       "status": "beta",
       "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter.",
-      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around, Escape or the\nclose button dismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use Attachment.",
+      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around, Escape or the\nclose button dismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use AttachmentList.",
       "whenToUse": [
         "Photo galleries and attachment previews that need a closer look.",
         "Evidence images in a review, with the position visible."
       ],
       "whenNotToUse": [
         "A single file of any type — use FilePreview.",
-        "A thumbnail row without a lightbox — use Attachment."
+        "A thumbnail row without a lightbox — use AttachmentList."
       ],
       "keyboard": [
         "← / → — previous / next image (wraps)",
@@ -17502,7 +17614,7 @@
       ],
       "related": [
         "FilePreview",
-        "Attachment",
+        "AttachmentList",
         "Dialog"
       ],
       "subcomponents": [
@@ -17612,7 +17724,7 @@
       "whenNotToUse": [
         "Use ImageViewer for the complete pattern rather than ImageViewerCounter alone.",
         "A single file of any type — use FilePreview.",
-        "A thumbnail row without a lightbox — use Attachment."
+        "A thumbnail row without a lightbox — use AttachmentList."
       ],
       "keyboard": [
         "← / → — previous / next image (wraps)",
@@ -17626,7 +17738,7 @@
       ],
       "related": [
         "FilePreview",
-        "Attachment",
+        "AttachmentList",
         "Dialog"
       ],
       "subcomponents": [],
@@ -17673,7 +17785,7 @@
       "whenNotToUse": [
         "Use ImageViewer for the complete pattern rather than ImageViewerTrigger alone.",
         "A single file of any type — use FilePreview.",
-        "A thumbnail row without a lightbox — use Attachment."
+        "A thumbnail row without a lightbox — use AttachmentList."
       ],
       "keyboard": [
         "← / → — previous / next image (wraps)",
@@ -17687,7 +17799,7 @@
       ],
       "related": [
         "FilePreview",
-        "Attachment",
+        "AttachmentList",
         "Dialog"
       ],
       "subcomponents": [],
@@ -18196,7 +18308,8 @@
       "docs": "The horizontal board scroller. Use inside Page bleed fill for edge-to-edge\nlanes; first/last lanes and snap positions retain the 16px / md:24px gutter.\nIn an inset Page the existing gutter is preserved without double padding.\nArrow keys scroll one lane; Home/End reach the ends when the board itself\nis focused. Card controls keep their own keyboard events. Lanes own vertical\nscrolling; drag/drop sensors and mutations belong to the consuming app.",
       "whenToUse": [
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Tables or grouped task lists.",
@@ -18303,7 +18416,8 @@
       "whenToUse": [
         "Use KanbanCard when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCard alone.",
@@ -18424,7 +18538,8 @@
       "whenToUse": [
         "Use KanbanCardFooter when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardFooter alone.",
@@ -18489,7 +18604,8 @@
       "whenToUse": [
         "Use KanbanCardHeader when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardHeader alone.",
@@ -18569,7 +18685,8 @@
       "whenToUse": [
         "Use KanbanCardMenuButton when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardMenuButton alone.",
@@ -18718,7 +18835,8 @@
       "whenToUse": [
         "Use KanbanCardTag when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardTag alone.",
@@ -18797,7 +18915,8 @@
       "whenToUse": [
         "Use KanbanCardTags when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardTags alone.",
@@ -18862,7 +18981,8 @@
       "whenToUse": [
         "Use KanbanCardTitle when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardTitle alone.",
@@ -18927,7 +19047,8 @@
       "whenToUse": [
         "Use KanbanColumn when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanColumn alone.",
@@ -18998,7 +19119,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "The cards, or a `KanbanEmptyState`.",
+          "description": "The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper.",
           "source": "kit"
         },
         {
@@ -19067,12 +19188,13 @@
       "component": "KanbanEmptyState",
       "category": "layout",
       "status": "stable",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
-      "docs": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
+      "docs": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "whenToUse": [
         "Use KanbanEmptyState when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanEmptyState alone.",
@@ -19115,7 +19237,7 @@
           "name": "message",
           "type": "string",
           "required": true,
-          "description": "Text for a column without cards.",
+          "description": "Text for a column without cards. With `onAction`, an empty text leaves only the button.",
           "source": "kit"
         },
         {
@@ -19131,14 +19253,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message.",
+          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message and the button.",
           "source": "kit"
         },
         {
           "name": "onAction",
           "type": "(() => void)",
           "required": false,
-          "description": "Shows an add button instead of the message.",
+          "description": "Shows an add button under the message.",
           "source": "kit"
         }
       ],
@@ -19341,7 +19463,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
+          "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion.",
           "source": "kit"
         },
         {
@@ -19415,6 +19537,58 @@
           "type": "string",
           "required": false,
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "kit-viewport-scope",
+      "component": "KitViewportScope",
+      "category": "layout",
+      "status": "beta",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
+      "docs": "Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that\npart. `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`, `FilterButton` and\n`DisplayOptions` inside it follow the region; without it they follow the window. Layers that open over the page\nstill follow the window, because they have all of it. Write `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` for the\nsame in your own classes: they follow the region in a scope, and the window elsewhere.",
+      "whenToUse": [
+        "Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window."
+      ],
+      "whenNotToUse": [
+        "An app that fills the window: it follows the window by itself.",
+        "A theme for one region — use KitThemeScope."
+      ],
+      "keyboard": [
+        "The scope adds no focus stop."
+      ],
+      "tokens": [],
+      "related": [
+        "KitThemeScope",
+        "PageBar",
+        "FilterButton"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/providers/kit-viewport-scope.examples.tsx",
+      "examples": [
+        {
+          "name": "An app in a narrow column",
+          "description": "The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title.",
+          "code": "<KitViewportScope>\n  <PageProvider>\n    <PageBar crumbs={crumbs} />\n    <PageContent>{children}</PageContent>\n  </PageProvider>\n</KitViewportScope>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The app or screen that takes its layout from the width of this region.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ]
@@ -19977,9 +20151,9 @@
         },
         {
           "name": "leading",
-          "type": "OptionLeading",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Semantic leading visual (status, priority, avatar, icon).",
+          "description": "Visual before the text: `{ kind: \"avatar\", name }` and the like in the Kit's size, or an element such as `<Avatar size=\"md\" />`, as in `Chip`. Decorative: the title names the row.",
           "source": "kit"
         },
         {
@@ -20546,6 +20720,11 @@
           "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
         },
         {
+          "name": "People beside the open record",
+          "description": "`disallowEmptySelection` keeps the open row selected when it is pressed again, for a list beside the record it opens. `leading` takes a semantic visual or an element, such as a larger `Avatar`.",
+          "code": "<ListView aria-label=\"People\" selectionMode=\"single\" selectionBehavior=\"replace\" disallowEmptySelection\n  selectedKeys={[personId]} onSelectionChange={openPerson}>\n  <ListRow id=\"ana\" title=\"Ana Costa\" subtitle=\"QA\" leading={<Avatar name=\"Ana Costa\" size=\"lg\" />} />\n</ListView>"
+        },
+        {
           "name": "With property slots",
           "description": "Shows with property slots with ListView. Use it for issue / task / lead lists with inline status and assignee.",
           "code": "<ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n  {(item) => (\n    <ListRow\n      id={item.id}\n      title={item.title}\n      trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n    />\n  )}\n</ListView>"
@@ -20592,6 +20771,14 @@
           "required": false,
           "default": "\"default\"",
           "description": "Dense 36px rows (default) matching DESIGN.md list density.",
+          "source": "kit"
+        },
+        {
+          "name": "disallowEmptySelection",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list\nbeside the record it opens, where one row is always the open one.",
           "source": "kit"
         },
         {
@@ -20665,13 +20852,6 @@
           "type": "Iterable<Key>",
           "required": false,
           "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise\ninteracted with.",
-          "source": "react-aria"
-        },
-        {
-          "name": "disallowEmptySelection",
-          "type": "boolean",
-          "required": false,
-          "description": "Whether the collection allows empty selection.",
           "source": "react-aria"
         },
         {
@@ -21626,7 +21806,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.",
-      "docs": "A list of actions or options in a popover: row actions, \"more\" buttons,\ndisplay options. Items support a leading icon, a trailing shortcut,\ndanger tone, sections, separators, submenus and single/multiple\nselection (`selectionMode`).\n\nUse inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use\n`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for\nnavigation lists (use links).",
+      "docs": "A list of actions or options in a popover: row actions, \"more\" buttons,\ndisplay options. Items support a leading icon, a trailing shortcut,\ndanger tone, sections, separators, submenus and single/multiple\nselection (`selectionMode`).\n\nUse inside `MenuTrigger` (or `SubmenuTrigger`). It brings its own popover; inside a\n`Popover` of yours it is only the list, and that popover owns size and placement. For right-click menus use\n`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for\nnavigation lists (use links).",
       "whenToUse": [
         "Row and record actions behind a \"more\" button.",
         "Display options (group by, visible properties) with selection.",
@@ -21712,6 +21892,11 @@
           "name": "Menu at a set position",
           "description": "Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.",
           "code": "<ContextMenu position={{ x: 240, y: 160 }}>\n  <MenuItem id=\"open\">Open task</MenuItem>\n  <MenuItem id=\"copy\">Copy link</MenuItem>\n</ContextMenu>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "code": "<Menu inline size=\"xs\" aria-label=\"Task actions\">\n  <MenuItem id=\"open\">Open task</MenuItem>\n  <MenuItem id=\"copy\" shortcut=\"⌘L\">Copy link</MenuItem>\n  <MenuSeparator />\n  <MenuItem id=\"delete\" tone=\"danger\">Delete</MenuItem>\n</Menu>"
         }
       ],
       "props": [
@@ -21720,6 +21905,14 @@
           "type": "string",
           "required": false,
           "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -24187,10 +24380,10 @@
       "category": "forms",
       "status": "stable",
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
-      "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ and `step`, counted from `minValue`. Only the arrows\nand buttons follow the step: a typed 15 stays 15. Tabular numerals.\n\n`3,80` is read as 3.8 in every language, never as 380. Decimals a format does not\nallow are rounded when the field loses focus.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).\nReplaces the ERP's FormattedNumberInput.",
+      "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ and `step`, counted from `minValue`. Only the arrows\nand buttons follow the step: a typed 15 stays 15. Tabular numerals.\n\n`3,80` is read as 3.8 in every language, never as 380. Decimals a format does not\nallow are rounded when the field loses focus.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).",
       "whenToUse": [
         "Money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
-        "ERP rates, capacity, estimates, billing and time entry."
+        "Rates, capacity, estimates, billing and time entry."
       ],
       "whenNotToUse": [
         "IDs, phone numbers, postcodes — use a text input.",
@@ -24378,7 +24571,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
+          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. On touch screens they stand further apart\nwhere the field has room, so each has 44px to press. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
           "source": "kit"
         },
         {
@@ -25053,9 +25246,9 @@
         },
         {
           "name": "leading",
-          "type": "OptionLeading",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Icon, avatar, status or other visual before the text.",
+          "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size.",
           "source": "kit"
         },
         {
@@ -25176,9 +25369,9 @@
         },
         {
           "name": "leading",
-          "type": "OptionLeading",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Icon, avatar, status or other visual.",
+          "description": "Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size.",
           "source": "kit"
         }
       ],
@@ -25369,7 +25562,7 @@
       "category": "layout",
       "status": "stable",
       "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
-      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact\nthemselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).\nIt looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.\nDo not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every\nsmall change on it.",
+      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nIn an app shown in a part of a page, put a `KitViewportScope` around it: `md` is then the width of that part.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact\nthemselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).\nIt looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.\nDo not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every\nsmall change on it.",
       "whenToUse": [
         "Use PageBar when composing Page.",
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
@@ -25429,7 +25622,7 @@
           "type": "1 | 2 | 3 | 4 | 5 | 6",
           "required": false,
           "default": "1",
-          "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+          "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`.",
           "source": "kit"
         },
         {
@@ -26430,7 +26623,7 @@
           "type": "\"default\" | \"md\" | \"record\" | \"sm\"",
           "required": false,
           "default": "\"default\"",
-          "description": "Initial width from Kit layout tokens, before optional user resizing.",
+          "description": "Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone.",
           "source": "kit"
         },
         {
@@ -26447,7 +26640,8 @@
       "component": "PeekBody",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekBody is a part of Peek.",
+      "description": "The content of a Peek.",
+      "docs": "The content of a Peek. It scrolls, while the header and the footer stay in view.",
       "whenToUse": [
         "Use PeekBody when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -26511,7 +26705,8 @@
       "component": "PeekClose",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekClose is a part of Peek.",
+      "description": "A button that closes the Peek, for a Cancel or Done in its footer.",
+      "docs": "A button that closes the Peek, for a Cancel or Done in its footer.",
       "whenToUse": [
         "Use PeekClose when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -26666,7 +26861,8 @@
       "component": "PeekDescription",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekDescription is a part of Peek.",
+      "description": "One line under the title of a Peek, read out as its description.",
+      "docs": "One line under the title of a Peek, read out as its description.",
       "whenToUse": [
         "Use PeekDescription when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -26730,7 +26926,8 @@
       "component": "PeekFooter",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekFooter is a part of Peek.",
+      "description": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
+      "docs": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
       "whenToUse": [
         "Use PeekFooter when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -26794,7 +26991,8 @@
       "component": "PeekHeader",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekHeader is a part of Peek.",
+      "description": "Top row of a Peek: the title, the description and the actions beside them.",
+      "docs": "Top row of a Peek: the title, the description and the actions beside them.",
       "whenToUse": [
         "Use PeekHeader when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -26858,7 +27056,8 @@
       "component": "PeekTitle",
       "category": "overlays",
       "status": "stable",
-      "description": "PeekTitle is a part of Peek.",
+      "description": "Names the record in a Peek, and names the panel for screen readers.",
+      "docs": "Names the record in a Peek, and names the panel for screen readers.",
       "whenToUse": [
         "Use PeekTitle when composing Peek.",
         "Space-to-peek on a list row (details beside the list).",
@@ -27345,7 +27544,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Floating panel anchored to a trigger for quick edits, pickers and previews.",
-      "docs": "Floating, non-blocking panel anchored to a trigger: quick edits, pickers,\nsmall forms, previews. Interactive contents are wrapped in a dialog, so focus\nmoves in. `preview` uses React Aria's preview mode and keeps trigger focus.\n\nPut it inside a `DialogTrigger` after the trigger button (or pass\n`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use\n`Tooltip`) or blocking tasks (use `Dialog`).",
+      "docs": "Floating, non-blocking panel anchored to a trigger: quick edits, pickers,\nsmall forms, previews. Interactive contents are wrapped in a dialog, so focus\nmoves in. `preview` uses React Aria's preview mode and keeps trigger focus.\n\nPut it inside a `DialogTrigger` after the trigger button (or pass\n`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`, which brings its own popover), hints (use\n`Tooltip`) or blocking tasks (use `Dialog`).",
       "whenToUse": [
         "Inline editing of one property (assignee, due date, estimate).",
         "Small forms and previews tied to a control."
@@ -27405,6 +27604,11 @@
           "name": "Payment terms",
           "description": "Tuck a short explanation behind a button when only some people need it.",
           "code": "<PopoverTrigger>\n  <Button variant=\"outline\">Payment terms</Button>\n  <Popover>Invoices are due 30 days after they are sent.</Popover>\n</PopoverTrigger>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "code": "<Popover inline size=\"xs\" aria-label=\"Payment terms\">\n  Invoices are due 30 days after they are sent.\n</Popover>"
         }
       ],
       "props": [
@@ -27427,6 +27631,14 @@
           "type": "string",
           "required": false,
           "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -28380,7 +28592,7 @@
       "component": "PropertyGrid",
       "category": "layout",
       "status": "stable",
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
       "docs": "One or two tightly spaced columns of record properties. Use inside a\ncompact Disclosure. RecordDrawer rail placement always uses one shared label track.\nUse a regular form layout for long data-entry forms.",
       "whenToUse": [
         "RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects.",
@@ -28451,7 +28663,7 @@
           "type": "1 | 2",
           "required": false,
           "default": "1",
-          "description": "One or two columns; a drawer rail always has one.",
+          "description": "One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one.",
           "source": "kit"
         }
       ]
@@ -29663,6 +29875,11 @@
           "name": "Carrier choice",
           "description": "Each card has the carrier logo, a title, a line of description and the price; the selected card is tinted.",
           "code": "<RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n  <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n</RadioCardGroup>"
+        },
+        {
+          "name": "Side by side",
+          "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+          "code": "<RadioCardGroup label=\"Plan\" orientation=\"horizontal\" defaultValue=\"team\">\n  <RadioCard value=\"solo\" title=\"Solo\" description=\"One person\" />\n  <RadioCard value=\"team\" title=\"Team\" description=\"Up to 20 people\" />\n  <RadioCard value=\"company\" title=\"Company\" description=\"No limit\" />\n</RadioCardGroup>"
         }
       ],
       "props": [
@@ -29750,8 +29967,8 @@
       "component": "RadioCardGroup",
       "category": "forms",
       "status": "beta",
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
-      "docs": "A RadioGroup whose options are full-width cards (`RadioCard`). Same props as\nRadioGroup: `label`, `description`, `errorMessage`, `value`, `onChange`.\nArrow keys move and select, like any radio group.\n\nUse when each option needs a logo, a description or a price (choose a\ncarrier, a plan). For short text-only options use RadioGroup.",
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`).",
+      "docs": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`). Same props as RadioGroup: `label`, `description`, `errorMessage`, `value`, `onChange`.\nArrow keys move and select, like any radio group.\n\nUse when each option needs a logo, a description or a price (choose a\ncarrier, a plan). For short text-only options use RadioGroup.",
       "whenToUse": [
         "Use RadioCardGroup when composing RadioCard.",
         "Choosing one option that needs a logo, a description or a price: carrier, plan, delivery method."
@@ -29852,6 +30069,14 @@
           "source": "kit"
         },
         {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "required": false,
+          "default": "\"vertical\"",
+          "description": "`vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row\nas fit: on a phone or in a narrow panel they stack. Arrow keys work the same.",
+          "source": "kit"
+        },
+        {
           "name": "required",
           "type": "boolean",
           "required": false,
@@ -29938,7 +30163,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.",
-      "docs": "Pick exactly one of a few visible options (2–5). Arrow keys move and select.\n\nUse when every option should be visible at once (rule types, destinations).\nFor more options or tight space use Select; for on/off use Switch or\nCheckbox; for switching views use segmented Tabs.\n\nAccepts the Radix props the ERP used (`value`, `defaultValue`,\n`onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.\nWithout a `label`/`description` the root is a plain `grid gap-2` around the\nchildren, exactly like the old Radix wrapper.",
+      "docs": "Pick exactly one of a few visible options (2–5). Arrow keys move and select.\n\nUse when every option should be visible at once (rule types, destinations).\nFor more options or tight space use Select; for on/off use Switch or\nCheckbox; for switching views use segmented Tabs.\n\nAccepts the Radix props of the older wrapper (`value`, `defaultValue`,\n`onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.\nWithout a `label`/`description` the root is a plain `grid gap-2` around the\nchildren, exactly like the old Radix wrapper.\n\nOn touch screens the options of a group with a label or description stand further apart, and each is 44px high to\npress. In a plain group they stay where the app puts them and reach 4px above and below themselves.",
       "whenToUse": [
         "2–5 mutually exclusive options that should all be visible (rule type, destination)."
       ],
@@ -30168,8 +30393,8 @@
       "component": "RadioGroupItem",
       "category": "forms",
       "status": "stable",
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`).",
-      "docs": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.",
+      "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`).",
+      "docs": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.",
       "whenToUse": [
         "Use RadioGroupItem when composing RadioGroup.",
         "2–5 mutually exclusive options that should all be visible (rule type, destination)."
@@ -30369,7 +30594,7 @@
           "type": "CalendarSize",
           "required": false,
           "default": "\"md\"",
-          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+          "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
           "source": "kit"
         },
         {
@@ -30897,7 +31122,7 @@
       ],
       "whenNotToUse": [
         "Unavailable records: render the saved label as plain text.",
-        "Composer references: use ReferenceChip."
+        "References while writing: use Editor with its reference sources."
       ],
       "keyboard": [
         "Tab focuses a linked chip.",
@@ -30918,7 +31143,7 @@
       "related": [
         "RecordPreview",
         "HoverCard",
-        "ReferenceChip"
+        "Editor"
       ],
       "subcomponents": [],
       "controls": {},
@@ -31870,12 +32095,12 @@
         {
           "name": "Loaded",
           "description": "Shows RecordPreview after its data has loaded. Use it to give an inline record chip a short, non-interactive preview.",
-          "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>"
+          "code": "<div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>"
         },
         {
           "name": "Loading and error",
           "description": "Shows loading and error with RecordPreview. Use it to give an inline record chip a short, non-interactive preview.",
-          "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview loading /></div>"
+          "code": "<div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview loading /></div>"
         }
       ],
       "props": [
@@ -32216,7 +32441,7 @@
         {
           "name": "Preview body",
           "description": "Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
-          "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview summary={summary} /></div>"
+          "code": "<div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview summary={summary} /></div>"
         },
         {
           "name": "Default density rows",
@@ -32477,6 +32702,7 @@
       "tokens": [
         "border",
         "border-strong",
+        "foreground-quaternary",
         "primary",
         "ring"
       ],
@@ -32495,6 +32721,14 @@
             "vertical"
           ],
           "default": "horizontal"
+        },
+        "variant": {
+          "type": "select",
+          "options": [
+            "line",
+            "grip"
+          ],
+          "default": "line"
         }
       },
       "hasPlayground": true,
@@ -32510,6 +32744,11 @@
           "name": "Projects beside details",
           "description": "Let people choose how much room the list and the open record each get.",
           "code": "<ResizableGroup>\n  <ResizablePanel>\n    <ListView aria-label=\"Projects\">\n      <ListRow id=\"portal\" title=\"Client portal\" />\n      <ListRow id=\"rebrand\" title=\"Fernwood rebrand\" />\n    </ListView>\n  </ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel>\n    <Card>\n      <CardHeader>\n        <CardTitle>Client portal</CardTitle>\n      </CardHeader>\n      <CardContent>Launches in November.</CardContent>\n    </Card>\n  </ResizablePanel>\n</ResizableGroup>"
+        },
+        {
+          "name": "Large grip",
+          "description": "Two cards with a grip and no line between them. On a touch screen 44px around the grip can be grabbed.",
+          "code": "<ResizableGroup>\n  <ResizablePanel id=\"board\" minSize=\"25%\"><Card className=\"h-full\">…</Card></ResizablePanel>\n  <ResizableHandle variant=\"grip\" />\n  <ResizablePanel id=\"notes\" minSize=\"25%\"><Card className=\"h-full\">…</Card></ResizablePanel>\n</ResizableGroup>"
         }
       ],
       "props": [
@@ -32535,7 +32774,7 @@
       "category": "layout",
       "status": "beta",
       "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo.",
-      "docs": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo. Must be a direct child of the group.",
+      "docs": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo. `variant=\"grip\"` leaves out the line for a larger grip. Must be a direct child of the group.",
       "whenToUse": [
         "Use ResizableHandle when composing ResizableGroup.",
         "List + peek, sidebar + content, editor + preview."
@@ -32554,6 +32793,7 @@
       "tokens": [
         "border",
         "border-strong",
+        "foreground-quaternary",
         "primary",
         "ring"
       ],
@@ -32573,6 +32813,14 @@
         }
       ],
       "props": [
+        {
+          "name": "variant",
+          "type": "\"line\" | \"grip\"",
+          "required": false,
+          "default": "\"line\"",
+          "description": "`line` is a 1px line with a small grip on it, for panels that touch. `grip` is a large grip without a line, in a 16px\ngutter of its own: for panels that are cards, and for touch screens, where 44px around it can be grabbed.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -32614,6 +32862,7 @@
       "tokens": [
         "border",
         "border-strong",
+        "foreground-quaternary",
         "primary",
         "ring"
       ],
@@ -32811,7 +33060,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "Source, prepared content and explicit action aligned in a responsive review row.",
-      "docs": "Review a prepared action beside its source. Container width, not device width, determines the layout.",
+      "docs": "Review a prepared action beside its source. Container width, not device width, determines the layout. In a list the rows are divided by a line; `framed` is for one on its own.",
       "whenToUse": [
         "Review a prepared action alongside its source and values"
       ],
@@ -32842,7 +33091,12 @@
         {
           "name": "Wide and narrow",
           "description": "Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values.",
-          "code": "<ReviewRow context={source} summary={preparedContent} review={explicitAction} />"
+          "code": "<ReviewRow framed context={source} summary={preparedContent} review={explicitAction} />"
+        },
+        {
+          "name": "Rows in a list",
+          "description": "Rows that share the frame of a Card have a line between them and no frame of their own.",
+          "code": "<Card padding=\"none\">\n  <ReviewRow selected context={request} summary={reply} review={sendReply} />\n  <ReviewRow context={change} summary={order} review={confirmOrder} />\n</Card>"
         }
       ],
       "props": [
@@ -32851,6 +33105,13 @@
           "type": "ReactNode",
           "required": true,
           "description": "What is reviewed, with its source.",
+          "source": "kit"
+        },
+        {
+          "name": "framed",
+          "type": "boolean",
+          "required": false,
+          "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame.",
           "source": "kit"
         },
         {
@@ -33550,7 +33811,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.",
-      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,\nand Select when there are more than about five choices. Arrow keys move\nbetween choices; Space and Enter select the focused choice. When the options\nare wider than the room available, the track scrolls sideways with a fade at\neach edge that hides more, and keeps the selected choice in view.",
+      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,\nand Select when there are more than about five choices. Tab reaches the chosen\noption and the arrow keys choose the next one, so `onChange` runs for each option\npassed on the way; `keyboardActivation=\"manual\"` waits for Space or Enter. Inside\na Toolbar the arrow keys always move only the focus. When the options\nare wider than the room available, the track scrolls sideways with a fade at\neach edge that hides more, and keeps the selected choice in view.",
       "whenToUse": [
         "Switching Board and List views of one collection.",
         "Switching a calendar period or chart type."
@@ -33561,8 +33822,9 @@
         "More than about five choices — use Select."
       ],
       "keyboard": [
-        "ArrowLeft / ArrowRight — move focus",
-        "Space / Enter — select focused option"
+        "Tab — reach the chosen option",
+        "Arrow keys — choose the next or previous option, and wrap around; with keyboardActivation=\"manual\" and inside a Toolbar they only move the focus",
+        "Space / Enter — choose the focused option"
       ],
       "tokens": [
         "background-sunken",
@@ -33686,6 +33948,14 @@
           "source": "kit"
         },
         {
+          "name": "keyboardActivation",
+          "type": "\"automatic\" | \"manual\"",
+          "required": false,
+          "default": "\"automatic\"",
+          "description": "What the arrow keys do. `automatic` chooses each option they reach, as in every radio group. `manual` only moves\nthe focus until Space or Enter: for choices that start slow work, such as loading a large report.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "required": false,
@@ -33804,7 +34074,6 @@
           "type": "Key",
           "required": false,
           "description": "The initially selected option id (uncontrolled).",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -33840,7 +34109,6 @@
           "type": "((key: Key) => void)",
           "required": false,
           "description": "Called with the newly selected id.",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -33856,7 +34124,6 @@
           "type": "Key",
           "required": false,
           "description": "The selected option id (controlled). `null` = nothing selected.",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -34618,6 +34885,11 @@
           "name": "Non-modal (peek)",
           "description": "modal={false}: no backdrop, the page stays usable; Escape inside closes it.",
           "code": "<Sheet modal={false} isOpen={open} onOpenChange={setOpen} aria-label=\"Peek\">…</Sheet>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "code": "<Sheet inline size=\"sm\">\n  <SheetHeader>\n    <SheetTitle>Website redesign</SheetTitle>\n    <SheetDescription>Deal · Acme Corp</SheetDescription>\n  </SheetHeader>\n  <SheetBody>Stage: Proposal sent</SheetBody>\n  <SheetFooter>\n    <SheetClose />\n    <Button>Save changes</Button>\n  </SheetFooter>\n</Sheet>"
         }
       ],
       "props": [
@@ -34661,6 +34933,14 @@
           "type": "RefObject<HTMLElement>",
           "required": false,
           "description": "Element to focus when the surface opens instead of the first tabbable element.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -35336,7 +35616,7 @@
         },
         {
           "name": "Totals and attention",
-          "description": "A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.",
+          "description": "A quiet total is plain text, on the current row too. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.",
           "code": "<SidebarItem icon={<Inbox />} count={12} countTone=\"quiet\" isActive>New</SidebarItem>\n<SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>\n<PopoverTrigger>\n  <SidebarItem icon={<Bell />} count={2} badgeLabel=\"2 unread\">Notifications</SidebarItem>\n  <Popover aria-label=\"Notifications\">…</Popover>\n</PopoverTrigger>"
         },
         {
@@ -35453,7 +35733,7 @@
           "name": "aria-label",
           "type": "string",
           "required": false,
-          "description": "Such as \"Account menu for Ada\". Defaults to the name.",
+          "description": "Such as \"Account menu for Ada, North Studio\": say what the row shows too, or people who speak its text to press it cannot. Defaults to the name and the second line.",
           "source": "kit"
         },
         {
@@ -35763,10 +36043,18 @@
       ],
       "props": [
         {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "2",
+          "description": "Outline level of the heading, to fit the headings around the sidebar. It does not change the look.",
+          "source": "kit"
+        },
+        {
           "name": "label",
           "type": "ReactNode",
           "required": false,
-          "description": "Small group heading; a hairline in the rail.",
+          "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`.",
           "source": "kit"
         },
         {
@@ -35956,7 +36244,7 @@
           "name": "countTone",
           "type": "\"attention\" | \"quiet\"",
           "required": false,
-          "description": "`quiet` is a plain total: text, solid on the current row, not in the rail.",
+          "description": "`quiet` is a plain total: text, on the current row too, and not in the rail.",
           "source": "kit"
         },
         {
@@ -36493,7 +36781,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.",
-      "docs": "Pick a number (or a range with two thumbs) by dragging along a track:\n6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,\nPage Up/Down jump, Home/End go to the ends.\n\nUse for approximate values where the position matters more than the exact\nnumber (zoom, thresholds, budgets in a filter). For exact amounts use\nNumberField.\n\nAccepts the Radix props the ERP used (`value: number[]`, `defaultValue`,\n`onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so\n`components/ui/slider` can re-export it.",
+      "docs": "Pick a number (or a range with two thumbs) by dragging along a track:\n6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,\nPage Up/Down jump, Home/End go to the ends.\n\nUse for approximate values where the position matters more than the exact\nnumber (zoom, thresholds, budgets in a filter). For exact amounts use\nNumberField.\n\n`formatOptions` writes the value as money, a percentage or a unit that `Intl.NumberFormat` knows; `valueFormat`\nwrites it in any other way.\n\nAccepts the Radix props of the older wrapper (`value: number[]`, `defaultValue`,\n`onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so\n`components/ui/slider` can re-export it.",
       "whenToUse": [
         "Approximate values where position matters more than the exact number (zoom, thresholds, filter ranges)."
       ],
@@ -36551,6 +36839,11 @@
           "name": "Range",
           "description": "Pass an array for one thumb per entry.",
           "code": "<Slider label=\"Budget\" defaultValue={[2000, 8000]} max={10000} step={500}\n  formatOptions={{ style: \"currency\", currency: \"EUR\" }} showValue />"
+        },
+        {
+          "name": "Pixels",
+          "description": "Write the value yourself with valueFormat when Intl.NumberFormat has no such unit, such as pixels.",
+          "code": "<Slider label=\"Column width\" showValue defaultValue={320} min={160} max={640} step={10}\n  valueFormat={(value) => `${value} px`} />"
         },
         {
           "name": "Disabled",
@@ -36644,6 +36937,13 @@
           "type": "SliderValue",
           "required": false,
           "description": "A number for one thumb, an array for one thumb per entry (a range).",
+          "source": "kit"
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "Writes a value as text, next to the label and for screen readers, such as `(value) => value + \" px\"`. For what\n`formatOptions` cannot write: `Intl.NumberFormat` has no pixels, for example. It wins over `formatOptions`.",
           "source": "kit"
         },
         {
@@ -37373,6 +37673,11 @@
           "code": "<StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n<StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />"
         },
         {
+          "name": "In a narrow place",
+          "description": "A number stays whole: it gets smaller where the card has no room for it at full size.",
+          "code": "<StatCard label=\"Revenue\" value=\"€1.284.500,00\" />"
+        },
+        {
           "name": "Aligned footer actions",
           "description": "Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
           "code": "<StatCard\n  label=\"Receivables\"\n  value=\"$73.5k\"\n  detail=\"12 open\"\n  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n/>"
@@ -37390,7 +37695,7 @@
           "name": "value",
           "type": "ReactNode",
           "required": true,
-          "description": "The number or short value — use tabular numerals via the default styles.",
+          "description": "The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole.",
           "source": "kit"
         },
         {
@@ -37735,7 +38040,7 @@
           "name": "size",
           "type": "\"md\" | \"sm\"",
           "required": false,
-          "default": "\"md\"",
+          "default": "\"md\", and for a label \"sm\", the height of a line of text",
           "description": "Height of the badge.",
           "source": "kit"
         },
@@ -38336,7 +38641,7 @@
       "category": "forms",
       "status": "stable",
       "description": "32×18 pill toggle that turns cobalt when on, for settings that apply immediately.",
-      "docs": "An on/off toggle for settings that take effect immediately: a 32×18 pill\ntrack that turns cobalt when on. Pass `children` for a clickable label.\n\nUse for preferences and feature toggles that save on change. Not for form\nfields that are submitted later (use Checkbox) or for choosing between\nviews (use segmented Tabs).\n\nAccepts the Radix props the ERP used (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,\nand exposes `data-state=\"checked|unchecked\"` on the root.",
+      "docs": "An on/off toggle for settings that take effect immediately: a 32×18 pill\ntrack that turns cobalt when on. Pass `children` for a clickable label.\n\nUse for preferences and feature toggles that save on change. Not for form\nfields that are submitted later (use Checkbox) or for choosing between\nviews (use segmented Tabs).\n\nOn touch screens it is 44px high to press, without growing.\n\nAccepts the Radix props of the older wrapper (`checked`, `defaultChecked`,\n`onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,\nand exposes `data-state=\"checked|unchecked\"` on the root.",
       "whenToUse": [
         "Preferences and feature toggles that save on change (record calls, notifications)."
       ],
@@ -38795,7 +39100,8 @@
       "component": "TableBody",
       "category": "data-display",
       "status": "stable",
-      "description": "TableBody is a part of Table.",
+      "description": "The data rows of a Table.",
+      "docs": "The data rows of a Table.",
       "whenToUse": [
         "Use TableBody when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -38852,7 +39158,8 @@
       "component": "TableCell",
       "category": "data-display",
       "status": "stable",
-      "description": "TableCell is a part of Table.",
+      "description": "One value in a row of a Table.",
+      "docs": "One value in a row of a Table. `align=\"end\"` lines numbers up under each other.",
       "whenToUse": [
         "Use TableCell when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -38917,7 +39224,8 @@
       "component": "TableFooter",
       "category": "data-display",
       "status": "stable",
-      "description": "TableFooter is a part of Table.",
+      "description": "The closing rows of a Table, for totals.",
+      "docs": "The closing rows of a Table, for totals.",
       "whenToUse": [
         "Use TableFooter when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -38974,7 +39282,8 @@
       "component": "TableHead",
       "category": "data-display",
       "status": "stable",
-      "description": "TableHead is a part of Table.",
+      "description": "The name of a column.",
+      "docs": "The name of a column. Align it like the cells under it.",
       "whenToUse": [
         "Use TableHead when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -39039,7 +39348,8 @@
       "component": "TableHeader",
       "category": "data-display",
       "status": "stable",
-      "description": "TableHeader is a part of Table.",
+      "description": "The header rows of a Table: one TableRow with a TableHead for each column.",
+      "docs": "The header rows of a Table: one TableRow with a TableHead for each column.",
       "whenToUse": [
         "Use TableHeader when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -39096,7 +39406,8 @@
       "component": "TableRow",
       "category": "data-display",
       "status": "stable",
-      "description": "TableRow is a part of Table.",
+      "description": "One row of a Table, with the same hover and selected tint as a DataTable row.",
+      "docs": "One row of a Table, with the same hover and selected tint as a DataTable row.",
       "whenToUse": [
         "Use TableRow when composing Table.",
         "Displaying a small static table without sorting or selection."
@@ -39891,6 +40202,14 @@
           "type": "ReactNode | ((validation: ValidationResult) => ReactNode)",
           "required": false,
           "description": "Shown when the field is invalid; defaults to the browser/validator message.",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
           "source": "kit"
         },
         {
@@ -40691,6 +41010,11 @@
           "name": "Date and time per row",
           "description": "Each item shows its full date and time, for logs where a row is read on its own rather than under its day heading.",
           "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"dateTime\" />"
+        },
+        {
+          "name": "24-hour clock",
+          "description": "`hourCycle` sets 12 or 24 hours for every time, also in the tooltip, when the app does not follow the language.",
+          "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"time\" hourCycle={24} />"
         }
       ],
       "props": [
@@ -40729,6 +41053,22 @@
           "required": false,
           "default": "\"Earlier\"",
           "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "4",
+          "description": "Outline level of the day headings: one below the heading of the section the timeline is in. It does not change the look.",
+          "source": "kit"
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "default": "what the locale uses",
+          "description": "12 or 24 hours, for every time of day, also the one in the tooltip.",
           "source": "kit"
         },
         {
@@ -40861,6 +41201,14 @@
           "required": false,
           "default": "\"compact\"",
           "description": "Row spacing for the timeline item; use compact in dense lists and default or comfortable where space allows.",
+          "source": "kit"
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "default": "what the locale uses",
+          "description": "12 or 24 hours, for every time of day, also the one in the tooltip.",
           "source": "kit"
         },
         {
@@ -41123,7 +41471,7 @@
       "category": "feedback",
       "status": "stable",
       "description": "Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.",
-      "docs": "Mount once near the app root; then call `toast(\"Saved\")`,\n`toast.success(…)`, `toast.error(…)` or `toast.promise(…)` from anywhere.\nBottom-center, popover surface, `z-toast`.\n\nUse for brief, non-blocking feedback about something the user just did —\nideally with an Undo action instead of a confirm dialog. Not for errors\nthat need action (inline error or `AlertDialog`) or persistent state\n(banner / empty state).",
+      "docs": "Mount once near the app root; then call `toast(\"Saved\")`,\n`toast.success(…)`, `toast.error(…)` or `toast.promise(…)` from anywhere.\nBottom-center, popover surface, `z-toast`.\n\nUse for brief, non-blocking feedback about something the user just did —\nideally with an Undo action instead of a confirm dialog. Not for errors\nthat need action (inline error or `AlertDialog`) or persistent state\n(banner / empty state).\n\nWith a Content-Security-Policy without `unsafe-inline` its styles take the nonce of the page, from\n`<meta property=\"csp-nonce\" content=\"…\">` or from a script that has one.",
       "whenToUse": [
         "Brief confirmation of something the user just did (saved, sent, archived).",
         "Offering Undo instead of asking for confirmation."
@@ -42047,7 +42395,8 @@
       "whenToUse": [
         "Use WorkItemKanbanCard when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than WorkItemKanbanCard alone.",

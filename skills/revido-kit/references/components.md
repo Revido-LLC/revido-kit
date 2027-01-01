@@ -178,6 +178,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **KanbanBoard**: Workflow boards with a status lane per column, inside Page bleed fill. Not for: Tables or grouped task lists.
 - **KitProvider**: Wrap the application once before rendering Kit controls. Not for: Individual controls should consume the existing provider instead of creating another root.
 - **KitThemeScope**: Show a themed preview or embed a differently themed app in an existing page. Not for: For an app-wide theme, set theme variables and mode on the document.
+- **KitViewportScope**: Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window. Not for: An app that fills the window: it follows the window by itself.
 - **MapSplit** (`@revido/kit/map`): Plan or follow a day of stops: the order in a list, the places on a map. Not for: A map alone — use MapView.
 - **Page**: Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>. Not for: A second h1 in the body — the bar's title is the page's only h1.
 - **PageHeader**: A page needs its title and actions in the shared PageBar. Not for: A second body heading that repeats the bar title.

@@ -10,6 +10,7 @@ import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { touchText } from "../../lib/control-styles";
 import { surfaceTier } from "../../lib/surface-styles";
+import { useMounted } from "../../lib/use-mounted";
 import { OptionItemContent, type OptionItemContentProps } from "../option/option-item-content";
 import { Dialog } from "../dialog/dialog";
 
@@ -46,6 +47,10 @@ const InDialogContext = createContext(false);
 /** Height of the results list: `md` (default) caps it at 320px, `lg` lets it grow to 60% of the viewport. */
 export type CommandSize = "md" | "lg";
 const CommandSizeContext = createContext<CommandSize>("md");
+/** What CommandDialog shows beside its list; undefined without a preview. */
+const CommandPreviewContext = createContext<ReactNode>(undefined);
+/** Keys that `Command` takes for its list. In the preview they belong to what has focus there. */
+const LIST_KEYS = ["Enter", "ArrowDown", "ArrowUp", "Home", "End"];
 
 /**
  * A searchable list of actions (cmdk): type to filter, arrows to move, Enter
@@ -104,13 +109,29 @@ export type CommandListProps = ComponentProps<typeof Cmdk.List> & {
 export function CommandList({ className, size, ...props }: CommandListProps) {
   const inherited = useContext(CommandSizeContext);
   const resolved = size ?? inherited;
-  return (
+  const preview = useContext(CommandPreviewContext);
+  const hasPreview = preview !== undefined;
+  const list = (
     <Cmdk.List
       data-slot="command-list"
       data-size={resolved}
-      className={cn(resolved === "lg" ? "max-h-[60vh]" : "max-h-(--size-step-80)", "scroll-py-1 overflow-x-hidden overflow-y-auto py-1", className)}
+      className={cn(resolved === "lg" ? "max-h-[60vh]" : "max-h-(--size-step-80)", "scroll-py-1 overflow-x-hidden overflow-y-auto py-1", hasPreview && "min-w-0 flex-1", className)}
       {...props}
     />
+  );
+  if (!hasPreview) return list;
+  return (
+    // One height on wide screens, so the palette does not jump while the preview changes.
+    <div data-slot="command-columns" className={cn("flex min-h-0", resolved === "lg" ? "md:h-[60vh]" : "md:h-(--size-step-80)")}>
+      {list}
+      <div
+        data-slot="command-preview"
+        className="hidden min-w-0 flex-1 overflow-y-auto border-s border-border-subtle p-4 md:block"
+        onKeyDown={(event) => { if (LIST_KEYS.includes(event.key)) event.stopPropagation(); }}
+      >
+        {preview}
+      </div>
+    </div>
   );
 }
 
@@ -118,6 +139,8 @@ export type CommandEmptyProps = ComponentProps<typeof Cmdk.Empty>;
 
 /** Shown when nothing matches the search. */
 export function CommandEmpty({ className, ...props }: CommandEmptyProps) {
+  // Items report themselves in the browser: until then cmdk counts none, and a server would send "nothing found".
+  if (!useMounted()) return null;
   return (
     <Cmdk.Empty
       data-slot="command-empty"
@@ -175,10 +198,12 @@ export function CommandItem({ className, leading, description, disabledReason, t
         if (inDialog && closeOnSelect) overlay?.close();
       }}
       className={cn(
-        "flex min-h-row cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-body text-foreground outline-none",
+        "flex min-h-row pointer-coarse:min-h-(--size-step-11) cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-body text-foreground outline-none",
         "transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
         "data-[selected=true]:bg-background-hover active:bg-background-active data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
+        // Two lines fill the height of a row, so they bring their own room.
+        (description != null || (props.disabled && disabledReason != null)) && "py-1",
         className,
       )}
       {...props}
@@ -238,10 +263,18 @@ export interface CommandDialogProps extends Omit<CommandProps, "children"> {
   label?: string;
   /** Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups. @default "md" */
   size?: CommandSize;
+  /** Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800. @default "md", or "xl" with a `preview` */
+  width?: "md" | "lg" | "xl";
+  /**
+   * Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and
+   * `onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only
+   * the list, so nothing may be found here alone.
+   */
+  preview?: ReactNode;
 }
 
 /**
- * The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+ * The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.
  * Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
  * put a `CommandInput` (it autofocuses) and a `CommandList` inside. Items
  * close the palette when selected (`closeOnSelect`); search resets each time
@@ -253,6 +286,8 @@ export function CommandDialog({
   onOpenChange,
   label: labelMessageOverride,
   size = "md",
+  preview,
+  width = preview === undefined ? "md" : "xl",
   children,
   className,
   ...props
@@ -261,7 +296,7 @@ export function CommandDialog({
   const label = labelMessageOverride === undefined ? t("Command palette") : labelMessageOverride;
   return (
     <Dialog
-      size="md"
+      size={width}
       placement="top"
       isOpen={isOpen}
       defaultOpen={defaultOpen}
@@ -272,10 +307,12 @@ export function CommandDialog({
     >
       <InDialogContext.Provider value>
         <CommandSizeContext.Provider value={size}>
+        <CommandPreviewContext.Provider value={preview}>
         {/* cmdk's vim bindings use Ctrl+K/J; Ctrl+K is the palette toggle on Windows and Linux. */}
         <Command label={label} className={className} vimBindings={false} {...props}>
           {children}
         </Command>
+        </CommandPreviewContext.Provider>
         </CommandSizeContext.Provider>
       </InDialogContext.Provider>
     </Dialog>

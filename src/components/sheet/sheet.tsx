@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, m, useIsPresent, useReducedMotion } from "motion/react";
+import { AnimatePresence, useIsPresent, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import {
   useEffect,
   useRef,
@@ -14,7 +15,6 @@ import {
 import { createPortal } from "react-dom";
 import { useUNSAFE_PortalContext } from "react-aria/PortalProvider";
 import {
-  Dialog as AriaDialog,
   Modal,
   ModalOverlay,
   OverlayTriggerStateContext,
@@ -38,6 +38,8 @@ import {
 } from "../dialog/dialog";
 import { DialogDescriptionProvider, useDescriptionWiring } from "../../lib/dialog-description";
 import { FocusTargets } from "../../lib/focus-targets";
+import { InlineDialog } from "../../lib/inline-dialog";
+import { LayerDialog } from "../../lib/layer-dialog";
 
 const MotionModalOverlay = m.create(ModalOverlay);
 const MotionModal = m.create(Modal);
@@ -116,6 +118,11 @@ export interface SheetProps {
   maxHeight?: CSSProperties["maxHeight"];
   /** Called when a bottom sheet is dragged or flicked down by its grabber. Return `false` to keep it open; it then slides back. */
   onRequestClose?: () => boolean | void;
+  /**
+   * Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take
+   * the focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.
+   */
+  inline?: boolean;
   /** Accessible name when the sheet has no `SheetTitle`. */
   "aria-label"?: string;
   className?: string;
@@ -147,6 +154,7 @@ export function Sheet({
   finalFocusRef,
   maxHeight = "95dvh",
   onRequestClose,
+  inline = false,
   className,
   "aria-label": ariaLabel,
 }: SheetProps) {
@@ -168,9 +176,32 @@ export function Sheet({
     className,
   );
   const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top)))` } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
+  if (inline) {
+    if (isOpen === false) return null;
+    return (
+      <div
+        data-slot="sheet-panel"
+        className={cn(
+          `flex h-full max-w-full flex-col overflow-clip border-border ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog`,
+          side === "bottom" ? "rounded-t-dialog border-t" : cn("rounded-dialog border", WIDTHS[size]),
+          className,
+        )}
+        style={side === "bottom" ? { maxHeight } : undefined}
+      >
+        <DialogDescriptionProvider value={value}>
+          <InlineDialog aria-label={ariaLabel} aria-describedby={describedBy} data-slot="sheet" data-side={side} onClose={() => onOpenChange?.(false)} className="flex min-h-0 flex-1 flex-col justify-between outline-none">
+            {(opts) => <>
+              {side === "bottom" ? <SheetGrabber /> : null}
+              {typeof children === "function" ? children(opts) : children}
+            </>}
+          </InlineDialog>
+        </DialogDescriptionProvider>
+      </div>
+    );
+  }
   const content = (
     <DialogDescriptionProvider value={value}>
-      <AriaDialog
+      <LayerDialog
         aria-label={ariaLabel}
         aria-describedby={describedBy}
         // A modal sheet says so to assistive tech (React Aria hides the page behind it but
@@ -185,7 +216,7 @@ export function Sheet({
           {side === "bottom" ? <SheetGrabber {...grabberProps} /> : null}
           {typeof children === "function" ? children(opts) : children}
         </>}
-      </AriaDialog>
+      </LayerDialog>
     </DialogDescriptionProvider>
   );
 

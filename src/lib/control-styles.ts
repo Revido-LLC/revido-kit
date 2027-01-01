@@ -134,10 +134,48 @@ export const controlMultilineVariants = cva([
 /**
  * A 44px area to press on touch screens, on a control that is drawn smaller: invisible, centred on the control, and it
  * moves nothing. The control itself is its containing block, so give it `relative` or another position.
+ * `touchReach` keeps it, and `touchTargetBlock`, off close neighbours.
  */
 export const touchTarget =
   // position-exception: invisible touch-target pseudo-element, centred on its own control
-  "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
+  "pointer-coarse:after:absolute pointer-coarse:after:inset-[max(calc(var(--touch-reach,var(--size-step-11))*-1),min(0px,calc((100%_-_var(--size-step-11))/2)))]";
+
+/**
+ * `touchTarget` for controls that stand side by side, such as tabs: 44px high and no wider, so none reaches over its
+ * neighbour. It is a strip above and one below, so a button inside a tab keeps its own press.
+ */
+export const touchTargetBlock = [
+  // position-exception: invisible touch-target pseudo-element above its own control
+  "pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:bottom-full pointer-coarse:before:h-[clamp(0px,calc((var(--size-step-11)_-_100%)/2),var(--touch-reach,var(--size-step-11)))]",
+  // position-exception: invisible touch-target pseudo-element below its own control
+  "pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-full pointer-coarse:after:h-[clamp(0px,calc((var(--size-step-11)_-_100%)/2),var(--touch-reach,var(--size-step-11)))]",
+].join(" ");
+
+/**
+ * How far `touchTarget` and `touchTargetBlock` may reach outside their control, where its neighbours can stand closer
+ * than 44px: `row` is half the 8px between two rows, `mark` half the room between two marks beside their text.
+ */
+export const touchReach = {
+  row: "[--touch-reach:var(--size-step-1)]",
+  mark: "[--touch-reach:var(--size-step-1-5)]",
+} as const;
+
+/** For the one control of a table cell: on touch screens the whole cell presses it. The cell is `relative` or `sticky`. */
+export const touchTargetCell =
+  // position-exception: invisible touch target that fills the control's own cell
+  "static pointer-coarse:after:absolute pointer-coarse:after:inset-0";
+
+/**
+ * The area to press of small controls in a row, along the axis they stand on: `usePressSpans` measures it. Across that
+ * axis it is at least 24px. Only this area takes the pointer, so a control gives its small neighbour the room it needs.
+ */
+export const pressSpanTarget = {
+  // position-exception: invisible area to press, measured around its own control
+  // direction-exception: measured physical coordinates
+  x: "relative pointer-events-none after:pointer-events-auto after:absolute after:left-[calc(var(--press-before,0px)*-1)] after:right-[calc(var(--press-after,0px)*-1)] after:inset-y-[min(0px,calc((100%_-_var(--size-step-6))/2))]",
+  // position-exception: see above
+  y: "relative pointer-events-none after:pointer-events-auto after:absolute after:top-[calc(var(--press-before,0px)*-1)] after:bottom-[calc(var(--press-after,0px)*-1)] after:inset-x-[min(0px,calc((100%_-_var(--size-step-6))/2))]",
+} as const;
 
 /**
  * The same for a small button inside a field frame: 44px high and 4px wider at each side, so it leaves the text and the
@@ -146,6 +184,22 @@ export const touchTarget =
 const fieldTouchTarget =
   // position-exception: invisible touch-target pseudo-element, centred on its own control
   "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:inset-y-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
+
+/**
+ * Room for the small buttons at the end of a field, so that they are 44px wide on touch screens as well. The row takes it
+ * from the text, which keeps its first 96px (`input`): in a narrower field nothing moves. Each button stands in a `cell`
+ * that it can be pressed in everywhere, which makes the cell its containing block: give the button `button`.
+ */
+export const fieldTouchRoom = {
+  input: "pointer-coarse:basis-(--size-step-24)",
+  row: "pointer-coarse:grow-[999]",
+  cell: "relative flex flex-1 items-center",
+  button: "static",
+  // position-exception: of two buttons, each touch target ends in the middle of the gap between them
+  first: "static pointer-coarse:after:-end-px",
+  // position-exception: see above
+  last: "static pointer-coarse:after:-start-px",
+} as const;
 
 export const controlAffordanceVariants = cva(
   [fieldTouchTarget, "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary data-disabled:hover:bg-transparent data-disabled:hover:text-foreground-tertiary motion-reduce:transition-none"],

@@ -1,14 +1,15 @@
 # RadioCardGroup
 
-> A RadioGroup whose options are full-width cards (`RadioCard`).
+> A RadioGroup whose options are cards (`RadioCard`), stacked or side by side
+(`orientation="horizontal"`).
 
 - Status: **beta**
 - Category: Forms
 - Import: `import { RadioCardGroup } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/radio-card-group
 
-A RadioGroup whose options are full-width cards (`RadioCard`). Same props as
-RadioGroup: `label`, `description`, `errorMessage`, `value`, `onChange`.
+A RadioGroup whose options are cards (`RadioCard`), stacked or side by side
+(`orientation="horizontal"`). Same props as RadioGroup: `label`, `description`, `errorMessage`, `value`, `onChange`.
 Arrow keys move and select, like any radio group.
 
 Use when each option needs a logo, a description or a price (choose a
@@ -40,6 +41,7 @@ carrier, a plan). For short text-only options use RadioGroup.
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onChange` | `((value: string) => void)` |  | Called with the newly selected value. |
 | `onValueChange` | `((value: string) => void)` |  | Radix compatibility: prefer `onChange`. |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | `vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row as fit: on a phone or in a narrow panel they stack. Arrow keys work the same. |
 | `required` | `boolean` |  | Radix compatibility: prefer `isRequired`. |
 | `value` | `string` |  | The selected value (controlled). |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
@@ -82,7 +84,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -112,6 +114,15 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
+    "orientation": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "description": "`vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row\nas fit: on a phone or in a narrow panel they stack. Arrow keys work the same.",
+      "default": "vertical"
     },
     "className": {
       "type": "string",
@@ -196,7 +207,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `radio-card-group/carrier-choice` — Each card has the carrier logo, a title, a line of description and the price; the selected card is tinted. (documented: Prop value is not a literal or binding.)
+- `radio-card-group/side-by-side` — Short cards stand side by side, all equally wide, and stack where there is no room for two.
 
 ## Unsupported props
 

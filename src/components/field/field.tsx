@@ -40,9 +40,13 @@ export const fieldStyles = {
 export const fieldControlVariants = ({ size, variant, shape }: { size?: ControlSize; variant?: "default" | "subtle" | "ghost"; shape?: ControlShape } = {}) =>
   `flex w-full items-center gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 ${controlVariants({ size, variant, shape })} ${touchText}`;
 
-/** Classes for the bare `<input>` inside a field frame. */
+/**
+ * Classes for the bare `<input>` inside a field frame. On touch screens it is 44px high to press: it reaches over the
+ * frame, which keeps its height: a frame of a fixed height centers it, and one that grows with its content gives it a
+ * line box of its own, as MultiComboBox does.
+ */
 export const fieldInputClassName =
-  "h-full min-w-0 flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden";
+  "pointer-coarse:relative pointer-coarse:h-(--size-step-11) h-full min-w-0 flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden";
 
 export type FieldSize = ControlSize;
 

@@ -44,7 +44,7 @@ export const { meta, examples } = defineExamples(
       placeholder: { type: "text", default: "Search tasks" },
     },
     playground: ({ size, placeholder }) => (
-      <SearchField className="w-(--size-step-72)" aria-label="Search" size={size as (typeof SIZES)[number]} placeholder={placeholder} />
+      <SearchField className="w-(--size-step-72) max-w-full" aria-label="Search" size={size as (typeof SIZES)[number]} placeholder={placeholder} />
     ),
   },
   [
@@ -77,7 +77,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "With label",
       description: "Shows with label with SearchField. Use it for filtering a list or table in place.",
-      render: () => <SearchField className="w-(--size-step-72)" label="Find a client" description="Name, email or KvK number." />,
+      render: () => <SearchField className="w-(--size-step-72) max-w-full" label="Find a client" description="Name, email or KvK number." />,
       code: `<SearchField label="Find a client" description="Name, email or KvK number." />`,
     },
   ],

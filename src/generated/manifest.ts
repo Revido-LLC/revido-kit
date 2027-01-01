@@ -847,6 +847,10 @@ export const manifest: KitManifest = {
           "closeOnConfirm": {"type":"boolean","description":"Close after onConfirm resolves. Set false when the app closes only after a successful save.","default":true},
           "isOpen": {"type":"boolean","description":"Controlled open state (only when not inside a `DialogTrigger`)."},
           "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
+          "finalFocusRef": {
+            "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+            "description": "Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row."
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -940,7 +944,8 @@ export const manifest: KitManifest = {
       "unsupported": [
         {"prop":"onConfirm","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onCancel","reason":"Event handler; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"finalFocusRef","reason":"React refs point to mounted objects; wire them in the app."}
       ]
     },
     {
@@ -1657,11 +1662,11 @@ export const manifest: KitManifest = {
           "id": "attachment-preview/plain-text",
           "description": "Wrapped monospace text stays readable and signals a truncated response.",
           "element": {"type":"AttachmentPreview","props":{}},
-          "unsupported": "Prop item is not a literal or binding."
+          "unsupported": "Example requires local variables, functions or state."
         }
       ],
       "readiness": "documented",
-      "readinessReasons": ["Prop item is not a literal or binding."],
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop item is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"content.onRetry","reason":"Event handler; use component events/actions with an app binding."},
@@ -1793,7 +1798,13 @@ export const manifest: KitManifest = {
           "eyebrow": {"x-kit":"node","description":"Short context above the heading, such as “Get started”."},
           "description": {"x-kit":"node","description":"Explain the current step, rather than repeating general product copy."},
           "header": {"x-kit":"node","description":"Product identity and utilities, such as a theme switch."},
-          "aside": {"x-kit":"node","description":"Optional supporting content, visible beside the form on wide screens."},
+          "layout": {
+            "type": "string",
+            "enum": ["split","centered"],
+            "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
+            "default": "split"
+          },
+          "aside": {"x-kit":"node","description":"Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."},
           "footer": {"x-kit":"node","description":"Optional reassurance or legal links below the content."},
           "children": {"x-kit":"node"},
           "className": {
@@ -2549,52 +2560,57 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "button/variants#xs",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"size":"xs","children":"Save"}}
         },
         {
           "id": "button/variants#sm",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"size":"sm","children":"Save"}}
         },
         {
           "id": "button/variants#primary",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"children":"Save"}}
         },
         {
           "id": "button/variants#lg",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"size":"lg","children":"Save"}}
         },
         {
           "id": "button/variants#secondary",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"secondary","children":"Cancel"}}
         },
         {
           "id": "button/variants#outline",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"outline","children":"Export"}}
         },
         {
+          "id": "button/variants#primary-outline",
+          "description": "Compare all eight variants across the four text-button sizes.",
+          "element": {"type":"Button","props":{"variant":"primary-outline","children":"Assign"}}
+        },
+        {
           "id": "button/variants#ghost",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"ghost","children":"More"}}
         },
         {
           "id": "button/variants#quiet",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"quiet","children":"Edit"}}
         },
         {
           "id": "button/variants#danger",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"danger","children":"Delete"}}
         },
         {
           "id": "button/variants#link",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"link","children":"Learn more"}}
         },
         {
@@ -2802,7 +2818,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["md","lg"],
-            "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+            "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
             "default": "md"
           },
           "className": {
@@ -3108,7 +3124,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "layout",
       "import": "@revido/kit",
-      "description": "Top-right slot in a CardHeader for a button or menu.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
       "whenToUse": ["Use CardAction in Card."],
       "whenNotToUse": ["Use Card for the full pattern."],
       "props": {
@@ -3310,7 +3326,7 @@ export const manifest: KitManifest = {
           "description": "Hover strengthens the border; put the link or button inside.",
           "element": {
             "type": "Card",
-            "props": {"variant":"interactive","className":"w-(--size-step-72)"},
+            "props": {"variant":"interactive","className":"w-(--size-step-72) max-w-full"},
             "children": [
               {
                 "type": "CardHeader",
@@ -3604,7 +3620,7 @@ export const manifest: KitManifest = {
           "description": "Hover strengthens the border; put the link or button inside.",
           "element": {
             "type": "Card",
-            "props": {"variant":"interactive","className":"w-(--size-step-72)"},
+            "props": {"variant":"interactive","className":"w-(--size-step-72) max-w-full"},
             "children": [
               {
                 "type": "CardHeader",
@@ -4269,6 +4285,10 @@ export const manifest: KitManifest = {
             "description": "Width from Kit layout tokens; auto follows content up to the wide limit."
           },
           "preview": {"type":"boolean","description":"Non-interactive preview: keep trigger focus and let React Aria label the popover itself."},
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -4910,7 +4930,94 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "leading": {"x-kit":"node","description":"Avatar, tiny picture or icon at the start. Decorative: the text names the chip."},
+          "leading": {
+            "anyOf": [
+              {"x-kit":"node"},
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {"type":"string","const":"icon"},
+                  "icon": {
+                    "type": "string",
+                    "enum": [
+                      "bell",
+                      "check",
+                      "chevron-down",
+                      "chevron-left",
+                      "chevron-right",
+                      "chevron-up",
+                      "circle-help",
+                      "clipboard",
+                      "file-text",
+                      "flag",
+                      "folder-kanban",
+                      "folder-open",
+                      "inbox",
+                      "info",
+                      "mail",
+                      "message-square",
+                      "minus",
+                      "octagon-alert",
+                      "pencil",
+                      "plus",
+                      "search",
+                      "settings",
+                      "sparkles",
+                      "trash-2",
+                      "user",
+                      "users",
+                      "x",
+                      "revido-assistant"
+                    ]
+                  },
+                  "tone": {"type":"string","enum":["danger","default","info","primary","secondary","success","tertiary","warning"]}
+                },
+                "required": ["kind","icon"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {"type":"string","const":"status"},
+                  "category": {"type":"string","enum":["backlog","blocked","cancelled","done","in-progress","in-review","todo"]},
+                  "color": {"type":"string"},
+                  "progress": {"type":"number"}
+                },
+                "required": ["kind","category"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {"type":"string","const":"avatar"},
+                  "name": {"type":"string"},
+                  "src": {"type":"string"},
+                  "shape": {"type":"string","enum":["person","company"]}
+                },
+                "required": ["kind","name"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"kind":{"type":"string","const":"color"},"color":{"type":"string"}},
+                "required": ["kind","color"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"kind":{"type":"string","const":"flag"},"country":{"type":"string"}},
+                "required": ["kind","country"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"kind":{"type":"string","const":"priority"},"level":{"type":"string","enum":["none","low","medium","high","urgent"]}},
+                "required": ["kind","level"],
+                "additionalProperties": false
+              }
+            ],
+            "description": "Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`. Decorative: the text names the chip."
+          },
           "removeLabel": {"type":"string","description":"Name of the remove button. Default \"Remove\" and the text."},
           "isInvalid": {"type":"boolean","description":"Danger ring and icon, e.g. for a wrong address."},
           "isDisabled": {"type":"boolean","description":"Dims the chip and stops its actions."},
@@ -4941,7 +5048,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "chip/people",
-          "description": "An avatar at the start, a remove button at the end.",
+          "description": "An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`.",
           "element": {"type":"Chip","props":{}},
           "unsupported": "Prop leading is not a literal or binding."
         }
@@ -5016,7 +5123,10 @@ export const manifest: KitManifest = {
         "properties": {
           "title": {"x-kit":"node","description":"Visible heading rendered in the card header."},
           "description": {"x-kit":"node","description":"Optional supporting line rendered below the title."},
-          "summary": {"x-kit":"node","description":"Concise status or progress content placed in `CardAction` beside the trailing chevron."},
+          "summary": {
+            "x-kit": "node",
+            "description": "Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it."
+          },
           "defaultExpanded": {"type":"boolean","description":"Initial uncontrolled expanded state.","default":true},
           "isExpanded": {"type":"boolean","description":"Controlled expanded state; provide when the application owns disclosure state."},
           "persistenceKey": {"type":"string","description":"Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`."},
@@ -5073,19 +5183,24 @@ export const manifest: KitManifest = {
       "status": "beta",
       "category": "forms",
       "import": "@revido/kit",
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.",
       "whenToUse": ["Choosing a brand color in a theme builder.","Editing an arbitrary color with visual and exact hex controls."],
       "whenNotToUse": ["Named categories — use Select.","Displaying a status — use Badge or StatusIcon."],
       "props": {
         "type": "object",
         "properties": {
           "value": {"type":"string","description":"Current color as a hex string."},
-          "presets": {"type":"array","items":{"type":"string"},"description":"Optional hex colors offered as quick picks inside the popover."},
+          "presets": {"type":"array","items":{"type":"string"},"description":"Optional hex colors offered as quick picks under the other controls."},
+          "inline": {
+            "type": "boolean",
+            "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
+            "default": false
+          },
           "className": {
             "type": "string",
-            "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+            "description": "Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
-          "isDisabled": {"type":"boolean","description":"Disables the swatch trigger."},
+          "isDisabled": {"type":"boolean","description":"Disables the swatch trigger, or the controls with `inline`."},
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
@@ -5571,7 +5686,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "navigation",
       "import": "@revido/kit",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
       "whenToUse": ["Use CommandDialog in Command."],
       "whenNotToUse": ["Use Command for the full pattern."],
       "props": {
@@ -5586,6 +5701,11 @@ export const manifest: KitManifest = {
             "enum": ["md","lg"],
             "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
             "default": "md"
+          },
+          "width": {"type":"string","enum":["md","lg","xl"],"description":"Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800."},
+          "preview": {
+            "x-kit": "node",
+            "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone."
           },
           "className": {
             "type": "string",
@@ -5603,7 +5723,7 @@ export const manifest: KitManifest = {
         "count": 283,
         "note": "standard attributes are accepted but not listed"
       },
-      "slots": ["children"],
+      "slots": ["children","preview"],
       "events": [{"name":"onOpenChange","payload":{"type":"boolean"}},{"name":"onValueChange","payload":{"type":"string"}}],
       "actions": [],
       "state": {
@@ -5915,7 +6035,8 @@ export const manifest: KitManifest = {
           },
           "description": {"x-kit":"node","description":"Supporting line below the text."},
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -5999,7 +6120,7 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Icon, avatar, status or other visual before the text."
+            "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
           },
           "disabledReason": {"type":"string","description":"Why the option cannot be chosen; shown below the text."},
           "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
@@ -6024,7 +6145,7 @@ export const manifest: KitManifest = {
         "count": 280,
         "note": "standard attributes are accepted but not listed"
       },
-      "slots": ["description","trailing","children"],
+      "slots": ["description","leading","trailing","children"],
       "events": [],
       "actions": [],
       "state": {
@@ -6533,7 +6654,23 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "position": {
-            "anyOf": [{"type":"object","properties":{"x":{"type":"number"},"y":{"type":"number"}},"required":["x","y"],"additionalProperties":false},{"type":"null"}],
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "x": {"type":"number"},
+                  "y": {"type":"number"},
+                  "dir": {
+                    "type": "string",
+                    "enum": ["ltr","rtl"],
+                    "description": "Reading direction of what was right-clicked; the menu follows it. Without it the menu follows the page."
+                  }
+                },
+                "required": ["x","y"],
+                "additionalProperties": false
+              },
+              {"type":"null"}
+            ],
             "description": "Where to open (from `useContextMenu().menuProps`); `null` = closed."
           },
           "className": {
@@ -7988,6 +8125,12 @@ export const manifest: KitManifest = {
             "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
             "default": "comfortable"
           },
+          "verticalAlign": {
+            "type": "string",
+            "enum": ["middle","top"],
+            "description": "Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the\ncheckbox, on one line; a row of one line looks the same as with `middle`.",
+            "default": "middle"
+          },
           "striped": {
             "type": "boolean",
             "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
@@ -8002,7 +8145,7 @@ export const manifest: KitManifest = {
             "type": "object",
             "properties": {},
             "additionalProperties": {"type":"string","enum":["title","meta","labelled","end","hidden"]},
-            "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount."
+            "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it. Row actions (a last column without a header, or any display column with an\nid such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or\nwhen a value is at the `end`.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
           },
           "stickyFirstColumn": {"type":"boolean","description":"Pin the first data column and any selection column during horizontal scroll.","default":false},
           "stickyHeader": {
@@ -8059,7 +8202,7 @@ export const manifest: KitManifest = {
           "loadingRows": {"type":"number","description":"Placeholder row count while loading.","default":5},
           "getRowLabel": {
             "x-kit-unsupported": "Function or render prop; needs app code.",
-            "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
+            "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`."
           },
           "isRowDisabled": {
             "x-kit-unsupported": "Function or render prop; needs app code.",
@@ -8213,6 +8356,21 @@ export const manifest: KitManifest = {
               "columns": [{"accessorKey":"name","header":"Name","enableSorting":true},{"accessorKey":"role","header":"Role"}]
             }
           }
+        },
+        {
+          "id": "data-table/rows-named-by-another-column",
+          "description": "The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: \"title\" }}`.",
+          "element": {
+            "type": "DataTable",
+            "props": {
+              "aria-label": "Sessions",
+              "className": "w-full max-w-2xl",
+              "hidePagination": true,
+              "data": [{"id":"1","time":"09:00","client":"Harbor Studio","status":"Booked"},{"id":"2","time":"10:30","client":"North Studio","status":"Open"}],
+              "columns": [{"accessorKey":"time","header":"Time"},{"accessorKey":"client","header":"Client"},{"accessorKey":"status","header":"Status"}],
+              "narrowColumns": {"client":"title","status":"end"}
+            }
+          }
         }
       ],
       "readiness": "agent-actionable",
@@ -8279,7 +8437,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
-            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
             "default": "md"
           },
           "variant": {
@@ -8399,7 +8557,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
-            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
             "default": "md"
           },
           "variant": {
@@ -8714,6 +8872,11 @@ export const manifest: KitManifest = {
             "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
             "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
           },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -8767,6 +8930,25 @@ export const manifest: KitManifest = {
                   {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{"children":"Close"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "dialog/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
             ]
           }
         }
@@ -8944,6 +9126,25 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "dialog-close/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -9012,6 +9213,25 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "dialog-description/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -9070,6 +9290,25 @@ export const manifest: KitManifest = {
                   {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{"children":"Close"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "dialog-footer/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
             ]
           }
         }
@@ -9132,6 +9371,25 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "dialog-header/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -9191,6 +9449,25 @@ export const manifest: KitManifest = {
                   {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{"children":"Close"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "dialog-title/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
             ]
           }
         }
@@ -9257,7 +9534,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop isOpen is not a literal or binding.","Parent example does not contain DialogTrigger."],
       "unsupported": [{"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -9739,8 +10016,7 @@ export const manifest: KitManifest = {
           "align": {
             "type": "string",
             "enum": ["center","end","start"],
-            "description": "Keep this alignment in both the displayed title and the editable field.",
-            "default": "start"
+            "description": "Alignment of both the displayed title and the editable field. Without it the title follows the text around it."
           },
           "size": {
             "type": "string",
@@ -9794,7 +10070,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop value is not a literal or binding."],
+      "readinessReasons": ["Prop value is not a literal or binding.","Element div is outside the Kit catalog."],
       "unsupported": [
         {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onBlur","reason":"Event handler; use component events/actions with an app binding."},
@@ -12591,8 +12867,18 @@ export const manifest: KitManifest = {
             ]
           },
           "title": {"x-kit":"node","description":"Short headline (one line)."},
+          "headingLevel": {
+            "type": "number",
+            "enum": [1,2,3,4,5,6],
+            "description": "Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading.",
+            "default": 3
+          },
           "description": {"x-kit":"node","description":"One supporting sentence."},
           "actionLabel": {"type":"string","description":"Label for the optional primary action. Requires `onAction`."},
+          "action": {
+            "x-kit": "node",
+            "description": "Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size=\"sm\"` as the built-in one does."
+          },
           "actionVariant": {
             "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
             "description": "Quiet secondary actions suit record sections; pages default to primary.",
@@ -12619,7 +12905,7 @@ export const manifest: KitManifest = {
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":274,"note":"standard attributes are accepted but not listed"},
-      "slots": ["title","description","children"],
+      "slots": ["title","description","action","children"],
       "events": [{"name":"onAction","payload":{"type":"object","properties":{},"additionalProperties":false}}],
       "actions": [],
       "candidates": [
@@ -12779,8 +13065,8 @@ export const manifest: KitManifest = {
         "properties": {
           "label": {"type":"string","description":"Visible and accessible label."},
           "accept": {"type":"array","items":{"type":"string"},"description":"MIME types, wildcard MIME families, or extensions (for example image/*, .pdf).","default":[]},
-          "maxSize": {"type":"number","description":"Maximum bytes per file."},
-          "multiple": {"type":"boolean","description":"Allow several files in file drop zone; enable it when the upload accepts a batch.","default":true},
+          "maxSize": {"type":"number","description":"Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both \"5 MB\"."},
+          "multiple": {"type":"boolean","description":"Accept several files at once.","default":true},
           "isDisabled": {"type":"boolean","description":"Turns the drop zone off.","default":false},
           "children": {"x-kit":"node"},
           "className": {
@@ -14141,7 +14427,7 @@ export const manifest: KitManifest = {
       "import": "@revido/kit",
       "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter.",
       "whenToUse": ["Photo galleries and attachment previews that need a closer look.","Evidence images in a review, with the position visible."],
-      "whenNotToUse": ["A single file of any type — use FilePreview.","A thumbnail row without a lightbox — use Attachment."],
+      "whenNotToUse": ["A single file of any type — use FilePreview.","A thumbnail row without a lightbox — use AttachmentList."],
       "props": {
         "type": "object",
         "properties": {
@@ -14518,7 +14804,8 @@ export const manifest: KitManifest = {
       "description": "Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.",
       "whenToUse": [
         "Workflow boards with a status lane per column, inside Page bleed fill.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": ["Tables or grouped task lists.","Drag/drop sensors or business mutations — the consuming app owns those."],
       "props": {
@@ -15104,7 +15391,7 @@ export const manifest: KitManifest = {
           "setNodeRef": {"x-kit-unsupported":"Function or render prop; needs app code.","description":"Attach the app's droppable ref to the column body."},
           "isOver": {"type":"boolean","description":"A card is dragged over the column: highlights its body.","default":false},
           "bodyClassName": {"type":"string","description":"Placement classes for the column's body."},
-          "children": {"x-kit":"node","description":"The cards, or a `KanbanEmptyState`."},
+          "children": {"x-kit":"node","description":"The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -15165,14 +15452,14 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "layout",
       "import": "@revido/kit",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "whenToUse": ["Use KanbanEmptyState in KanbanBoard."],
       "whenNotToUse": ["Use KanbanBoard for the full pattern."],
       "props": {
         "type": "object",
         "properties": {
-          "isOver": {"type":"boolean","description":"A card is dragged over the column: shows \"Drop here\" instead of the message.","default":false},
-          "message": {"type":"string","description":"Text for a column without cards."},
+          "isOver": {"type":"boolean","description":"A card is dragged over the column: shows \"Drop here\" instead of the message and the button.","default":false},
+          "message": {"type":"string","description":"Text for a column without cards. With `onAction`, an empty text leaves only the button."},
           "actionLabel": {"type":"string","description":"Text of the add button.","default":"Add item"}
         },
         "additionalProperties": false,
@@ -15329,7 +15616,7 @@ export const manifest: KitManifest = {
           },
           "motion": {
             "type": "boolean",
-            "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
+            "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion.",
             "default": true
           }
         },
@@ -15395,6 +15682,42 @@ export const manifest: KitManifest = {
       "readiness": "documented",
       "readinessReasons": ["Prop theme is not a literal or binding."],
       "unsupported": [{"prop":"theme.variables","reason":"Record<`--${string}`, string> has no expressible JSON fields."}]
+    },
+    {
+      "name": "KitViewportScope",
+      "slug": "kit-viewport-scope",
+      "status": "beta",
+      "category": "layout",
+      "import": "@revido/kit",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
+      "whenToUse": ["Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window."],
+      "whenNotToUse": ["An app that fills the window: it follows the window by itself.","A theme for one region — use KitThemeScope."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {"x-kit":"node","description":"The app or screen that takes its layout from the width of this region."},
+          "className": {
+            "type": "string",
+            "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "required": ["children"]
+      },
+      "slots": ["children"],
+      "events": [],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "kit-viewport-scope/an-app-in-a-narrow-column",
+          "description": "The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title.",
+          "element": {"type":"KitViewportScope","props":{}},
+          "unsupported": "Prop crumbs is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop crumbs is not a literal or binding."],
+      "unsupported": []
     },
     {
       "name": "Label",
@@ -15513,7 +15836,7 @@ export const manifest: KitManifest = {
         {
           "id": "launcher-button/title-only",
           "description": "Without a hint line or mark the launcher keeps its height and insets the text from the start.",
-          "element": {"type":"LauncherButton","props":{"className":"w-(--size-step-80)","title":"Write a reply…","shortcut":"mod+enter"}}
+          "element": {"type":"LauncherButton","props":{"className":"w-(--size-step-80) max-w-full","title":"Write a reply…","shortcut":"mod+enter"}}
         }
       ],
       "readiness": "composable",
@@ -15621,7 +15944,8 @@ export const manifest: KitManifest = {
           "subtitle": {"x-kit":"node","description":"Secondary meta under the title (id, client, due…)."},
           "trailing": {"x-kit":"node","description":"Trailing property pickers / badges (status, assignee, priority)."},
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -15705,7 +16029,7 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Semantic leading visual (status, priority, avatar, icon)."
+            "description": "Visual before the text: `{ kind: \"avatar\", name }` and the like in the Kit's size, or an element such as `<Avatar size=\"md\" />`, as in `Chip`. Decorative: the title names the row."
           },
           "children": {"x-kit":"node","description":"The row's content."},
           "href": {"type":"string"},
@@ -15723,7 +16047,7 @@ export const manifest: KitManifest = {
         "count": 89,
         "note": "standard attributes are accepted but not listed"
       },
-      "slots": ["title","subtitle","trailing","children"],
+      "slots": ["title","subtitle","trailing","leading","children"],
       "events": [],
       "actions": [],
       "state": {"type":"object","properties":{"value":{"x-kit-unsupported":"object is not a supported JSON type."}},"additionalProperties":false},
@@ -15751,7 +16075,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Element h2 is outside the Kit catalog.","Prop items is not a literal or binding.","Parent example does not contain ListRow."],
+      "readinessReasons": [
+        "Element h2 is outside the Kit catalog.",
+        "Prop selectedKeys is not a literal or binding.",
+        "Prop items is not a literal or binding.",
+        "Parent example does not contain ListRow."
+      ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"value","reason":"object is not a supported JSON type."}
@@ -15902,7 +16231,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Element h2 is outside the Kit catalog.","Parent example does not contain ListRowGroup.","Prop items is not a literal or binding."],
+      "readinessReasons": [
+        "Element h2 is outside the Kit catalog.",
+        "Parent example does not contain ListRowGroup.",
+        "Prop selectedKeys is not a literal or binding.",
+        "Prop items is not a literal or binding."
+      ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -15982,6 +16316,11 @@ export const manifest: KitManifest = {
             "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "The `ListRow`s, or a function that renders one per item."
           },
+          "disallowEmptySelection": {
+            "type": "boolean",
+            "description": "Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list\nbeside the record it opens, where one row is always the open one.",
+            "default": false
+          },
           "density": {"type":"string","enum":["default","compact"],"description":"Dense 36px rows (default) matching DESIGN.md list density.","default":"default"},
           "divided": {
             "type": "boolean",
@@ -16011,8 +16350,8 @@ export const manifest: KitManifest = {
       },
       "aria": true,
       "inherits": {
-        "from": "CollectionBase | GlobalDOMAttributes | GlobalDOMEvents | MultipleSelection | CollectionProps | GridListProps | StyleRenderProps | SlotProps | DOMRenderProps | AriaGridListProps",
-        "count": 93,
+        "from": "CollectionBase | GlobalDOMAttributes | GlobalDOMEvents | CollectionProps | GridListProps | StyleRenderProps | SlotProps | DOMRenderProps | AriaGridListProps",
+        "count": 92,
         "note": "standard attributes are accepted but not listed"
       },
       "slots": ["children"],
@@ -16067,7 +16406,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Element h2 is outside the Kit catalog.","Prop items is not a literal or binding.","Parent example does not contain ListView."],
+      "readinessReasons": [
+        "Element h2 is outside the Kit catalog.",
+        "Prop selectedKeys is not a literal or binding.",
+        "Prop items is not a literal or binding.",
+        "Parent example does not contain ListView."
+      ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"children","reason":"Function or render prop; needs app code."},
@@ -16682,6 +17026,11 @@ export const manifest: KitManifest = {
             "description": "Popover placement relative to the trigger. Default `bottom start`."
           },
           "offset": {"type":"number","description":"Distance from the trigger in px. Default 6."},
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -16748,6 +17097,20 @@ export const manifest: KitManifest = {
                   }
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "menu/open-in-the-page",
+          "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "element": {
+            "type": "Menu",
+            "props": {"inline":true,"size":"xs","aria-label":"Task actions"},
+            "children": [
+              {"type":"MenuItem","props":{"id":"open","children":"Open task"}},
+              {"type":"MenuItem","props":{"id":"copy","shortcut":"⌘L","children":"Copy link"}},
+              {"type":"MenuSeparator","props":{}},
+              {"type":"MenuItem","props":{"id":"delete","tone":"danger","children":"Delete"}}
             ]
           }
         }
@@ -16939,6 +17302,20 @@ export const manifest: KitManifest = {
             "props": {"position":{"x":240,"y":160}},
             "children": [{"type":"MenuItem","props":{"id":"open","children":"Open task"}},{"type":"MenuItem","props":{"id":"copy","children":"Copy link"}}]
           }
+        },
+        {
+          "id": "menu-item/open-in-the-page",
+          "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "element": {
+            "type": "Menu",
+            "props": {"inline":true,"size":"xs","aria-label":"Task actions"},
+            "children": [
+              {"type":"MenuItem","props":{"id":"open","children":"Open task"}},
+              {"type":"MenuItem","props":{"id":"copy","shortcut":"⌘L","children":"Copy link"}},
+              {"type":"MenuSeparator","props":{}},
+              {"type":"MenuItem","props":{"id":"delete","tone":"danger","children":"Delete"}}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -17106,6 +17483,20 @@ export const manifest: KitManifest = {
                   }
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "menu-separator/open-in-the-page",
+          "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "element": {
+            "type": "Menu",
+            "props": {"inline":true,"size":"xs","aria-label":"Task actions"},
+            "children": [
+              {"type":"MenuItem","props":{"id":"open","children":"Open task"}},
+              {"type":"MenuItem","props":{"id":"copy","shortcut":"⌘L","children":"Copy link"}},
+              {"type":"MenuSeparator","props":{}},
+              {"type":"MenuItem","props":{"id":"delete","tone":"danger","children":"Delete"}}
             ]
           }
         }
@@ -18272,7 +18663,7 @@ export const manifest: KitManifest = {
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
       "whenToUse": [
         "Money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
-        "ERP rates, capacity, estimates, billing and time entry."
+        "Rates, capacity, estimates, billing and time entry."
       ],
       "whenNotToUse": ["IDs, phone numbers, postcodes — use a text input.","Rough values — use Slider."],
       "props": {
@@ -18323,7 +18714,7 @@ export const manifest: KitManifest = {
           },
           "showStepper": {
             "type": "boolean",
-            "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
+            "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. On touch screens they stand further apart\nwhere the field has room, so each has 44px to press. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
             "default": false
           },
           "placeholder": {"type":"string","description":"Placeholder shown while empty."},
@@ -18582,7 +18973,8 @@ export const manifest: KitManifest = {
           "description": {"x-kit":"node","description":"Supporting line below the text."},
           "meta": {"type":"string","description":"Neutral role/category chip, shown beside the name in lists only."},
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -18666,7 +19058,7 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Icon, avatar, status or other visual before the text."
+            "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
           },
           "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
           "disabledReason": {"type":"string","description":"Why the option cannot be chosen; shown below the text."},
@@ -18685,7 +19077,7 @@ export const manifest: KitManifest = {
         "additionalProperties": false,
         "required": ["label"]
       },
-      "slots": ["label","description","trailing"],
+      "slots": ["label","description","leading","trailing"],
       "events": [],
       "actions": [],
       "state": {
@@ -18722,7 +19114,8 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -18806,13 +19199,13 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Icon, avatar, status or other visual."
+            "description": "Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size."
           },
           "inheritColor": {"type":"boolean","description":"Use the surrounding text colour.","default":false}
         },
         "additionalProperties": false
       },
-      "slots": [],
+      "slots": ["leading"],
       "events": [],
       "actions": [],
       "candidates": [
@@ -18986,7 +19379,7 @@ export const manifest: KitManifest = {
           "headingLevel": {
             "type": "number",
             "enum": [1,2,3,4,5,6],
-            "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+            "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`.",
             "default": 1
           },
           "titleSize": {
@@ -19655,7 +20048,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["default","md","record","sm"],
-            "description": "Initial width from Kit layout tokens, before optional user resizing.",
+            "description": "Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone.",
             "default": "default"
           },
           "expanded": {"type":"boolean","description":"Controlled expanded (full-width) state."},
@@ -19718,7 +20111,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekBody is a part of Peek.",
+      "description": "The content of a Peek.",
       "whenToUse": ["Use PeekBody in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -19775,7 +20168,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekClose is a part of Peek.",
+      "description": "A button that closes the Peek, for a Cancel or Done in its footer.",
       "whenToUse": ["Use PeekClose in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -19890,7 +20283,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekDescription is a part of Peek.",
+      "description": "One line under the title of a Peek, read out as its description.",
       "whenToUse": ["Use PeekDescription in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -19947,7 +20340,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekFooter is a part of Peek.",
+      "description": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
       "whenToUse": ["Use PeekFooter in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -20004,7 +20397,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekHeader is a part of Peek.",
+      "description": "Top row of a Peek: the title, the description and the actions beside them.",
       "whenToUse": ["Use PeekHeader in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -20061,7 +20454,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "overlays",
       "import": "@revido/kit",
-      "description": "PeekTitle is a part of Peek.",
+      "description": "Names the record in a Peek, and names the panel for screen readers.",
       "whenToUse": ["Use PeekTitle in Peek."],
       "whenNotToUse": ["Use Peek for the full pattern."],
       "props": {
@@ -20278,7 +20671,13 @@ export const manifest: KitManifest = {
           "description": "NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958` switches the picker to GB. Neighbours are pinned on top.",
           "element": {
             "type": "PhoneField",
-            "props": {"className":"w-(--size-step-80)","label":"Telefoonnummer","defaultCountry":"NL","preferredCountries":["NL","BE","DE"],"placeholder":"06 12345678"}
+            "props": {
+              "className": "w-(--size-step-80) max-w-full",
+              "label": "Telefoonnummer",
+              "defaultCountry": "NL",
+              "preferredCountries": ["NL","BE","DE"],
+              "placeholder": "06 12345678"
+            }
           }
         },
         {
@@ -20319,6 +20718,11 @@ export const manifest: KitManifest = {
           },
           "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],"description":"The popover's content."},
           "preview": {"type":"boolean","description":"Non-interactive preview: keep trigger focus and let React Aria label the popover itself.","default":false},
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -20387,6 +20791,11 @@ export const manifest: KitManifest = {
               {"type":"Popover","props":{"children":"Invoices are due 30 days after they are sent."}}
             ]
           }
+        },
+        {
+          "id": "popover/open-in-the-page",
+          "description": "`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "element": {"type":"Popover","props":{"inline":true,"size":"xs","aria-label":"Payment terms","children":"Invoices are due 30 days after they are sent."}}
         }
       ],
       "readiness": "composable",
@@ -20790,7 +21199,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "layout",
       "import": "@revido/kit",
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
       "whenToUse": [
         "RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects.",
         "Tracking and metadata groups in a record property rail."
@@ -20799,7 +21208,12 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "columns": {"type":"number","enum":[1,2],"description":"One or two columns; a drawer rail always has one.","default":1},
+          "columns": {
+            "type": "number",
+            "enum": [1,2],
+            "description": "One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one.",
+            "default": 1
+          },
           "children": {"x-kit":"node","description":"The `PropertyField`s."},
           "className": {
             "type": "string",
@@ -21555,13 +21969,20 @@ export const manifest: KitManifest = {
       "state": {"type":"object","properties":{"value":{"type":"string"}},"additionalProperties":false},
       "candidates": [
         {
-          "id": "radio-card/carrier-choice",
-          "description": "Each card has the carrier logo, a title, a line of description and the price; the selected card is tinted.",
-          "element": {"type":"RadioCard","props":{}},
-          "unsupported": "Prop value is not a literal or binding."
+          "id": "radio-card/side-by-side",
+          "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+          "element": {
+            "type": "RadioCardGroup",
+            "props": {"label":"Plan","orientation":"horizontal","defaultValue":"team"},
+            "children": [
+              {"type":"RadioCard","props":{"value":"solo","title":"Solo","description":"One person"}},
+              {"type":"RadioCard","props":{"value":"team","title":"Team","description":"Up to 20 people"}},
+              {"type":"RadioCard","props":{"value":"company","title":"Company","description":"No limit"}}
+            ]
+          }
         }
       ],
-      "readiness": "documented",
+      "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
@@ -21574,7 +21995,7 @@ export const manifest: KitManifest = {
       "status": "beta",
       "category": "forms",
       "import": "@revido/kit",
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`).",
       "whenToUse": ["Use RadioCardGroup in RadioCard."],
       "whenNotToUse": ["Use RadioCard for the full pattern."],
       "props": {
@@ -21585,6 +22006,12 @@ export const manifest: KitManifest = {
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
+          },
+          "orientation": {
+            "type": "string",
+            "enum": ["vertical","horizontal"],
+            "description": "`vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row\nas fit: on a phone or in a narrow panel they stack. Arrow keys work the same.",
+            "default": "vertical"
           },
           "className": {
             "type": "string",
@@ -21621,13 +22048,20 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "radio-card-group/carrier-choice",
-          "description": "Each card has the carrier logo, a title, a line of description and the price; the selected card is tinted.",
-          "element": {"type":"RadioCardGroup","props":{}},
-          "unsupported": "Prop value is not a literal or binding."
+          "id": "radio-card-group/side-by-side",
+          "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+          "element": {
+            "type": "RadioCardGroup",
+            "props": {"label":"Plan","orientation":"horizontal","defaultValue":"team"},
+            "children": [
+              {"type":"RadioCard","props":{"value":"solo","title":"Solo","description":"One person"}},
+              {"type":"RadioCard","props":{"value":"team","title":"Team","description":"Up to 20 people"}},
+              {"type":"RadioCard","props":{"value":"company","title":"Company","description":"No limit"}}
+            ]
+          }
         }
       ],
-      "readiness": "documented",
+      "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
@@ -21749,7 +22183,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "forms",
       "import": "@revido/kit",
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`).",
+      "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`).",
       "whenToUse": ["Use RadioGroupItem in RadioGroup."],
       "whenNotToUse": ["Use RadioGroup for the full pattern."],
       "props": {
@@ -21817,7 +22251,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["md","lg"],
-            "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+            "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
             "default": "md"
           },
           "className": {
@@ -22375,7 +22809,7 @@ export const manifest: KitManifest = {
       "import": "@revido/kit",
       "description": "An inline, read-only record tag for chat prose with an optional hover preview.",
       "whenToUse": ["Name a known, available record or person inside a message."],
-      "whenNotToUse": ["Unavailable records: render the saved label as plain text.","Composer references: use ReferenceChip."],
+      "whenNotToUse": ["Unavailable records: render the saved label as plain text.","References while writing: use Editor with its reference sources."],
       "props": {
         "type": "object",
         "properties": {
@@ -24401,7 +24835,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
+      "readinessReasons": ["Prop defaultLayout is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -24416,6 +24850,12 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "variant": {
+            "type": "string",
+            "enum": ["line","grip"],
+            "description": "`line` is a 1px line with a small grip on it, for panels that touch. `grip` is a large grip without a line, in a 16px\ngutter of its own: for panels that are cards, and for touch screens, where 44px around it can be grabbed.",
+            "default": "line"
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -24471,7 +24911,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
+      "readinessReasons": ["Prop defaultLayout is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -24541,7 +24981,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop defaultLayout is not a literal or binding."],
+      "readinessReasons": ["Prop defaultLayout is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -24868,6 +25308,10 @@ export const manifest: KitManifest = {
           "summary": {"x-kit":"node","description":"Facts beside it, such as extracted values."},
           "review": {"x-kit":"node","description":"Review content shown by review row; provide it for the proposed change being inspected."},
           "selected": {"type":"boolean","description":"Marks the current row."},
+          "framed": {
+            "type": "boolean",
+            "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame."
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -25346,6 +25790,12 @@ export const manifest: KitManifest = {
             "type": "string",
             "enum": ["sm","md"],
             "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs a `leading` visual."
+          },
+          "keyboardActivation": {
+            "type": "string",
+            "enum": ["automatic","manual"],
+            "description": "What the arrow keys do. `automatic` chooses each option they reach, as in every radio group. `manual` only moves\nthe focus until Space or Enter: for choices that start slow work, such as loading a large report.",
+            "default": "automatic"
           },
           "className": {
             "type": "string",
@@ -26071,6 +26521,11 @@ export const manifest: KitManifest = {
             "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
             "default": "95dvh"
           },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -26151,6 +26606,23 @@ export const manifest: KitManifest = {
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "sheet/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
             ]
           }
         }
@@ -26249,6 +26721,23 @@ export const manifest: KitManifest = {
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "sheet-body/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
             ]
           }
         }
@@ -26394,6 +26883,23 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "sheet-close/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -26495,6 +27001,23 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "sheet-description/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -26586,6 +27109,23 @@ export const manifest: KitManifest = {
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "sheet-footer/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
             ]
           }
         }
@@ -26681,6 +27221,23 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "sheet-header/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -26773,6 +27330,23 @@ export const manifest: KitManifest = {
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "sheet-title/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
             ]
           }
         }
@@ -27127,7 +27701,16 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"x-kit":"node","description":"Small group heading; a hairline in the rail."},
+          "label": {
+            "x-kit": "node",
+            "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`."
+          },
+          "headingLevel": {
+            "type": "number",
+            "enum": [1,2,3,4,5,6],
+            "description": "Outline level of the heading, to fit the headings around the sidebar. It does not change the look.",
+            "default": 2
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -27294,7 +27877,7 @@ export const manifest: KitManifest = {
             "type": "number",
             "description": "What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as \"8 ready\"."
           },
-          "countTone": {"type":"string","enum":["attention","quiet"],"description":"`quiet` is a plain total: text, solid on the current row, not in the rail."},
+          "countTone": {"type":"string","enum":["attention","quiet"],"description":"`quiet` is a plain total: text, on the current row too, and not in the rail."},
           "tooltip": {"type":"string","description":"Rail tooltip when `children` isn't text."},
           "asChild": {
             "type": "boolean",
@@ -27732,6 +28315,10 @@ export const manifest: KitManifest = {
           },
           "label": {"x-kit":"node","description":"Visible label above the track."},
           "showValue": {"type":"boolean","description":"Show the formatted value next to the label.","default":false},
+          "valueFormat": {
+            "x-kit-unsupported": "Function or render prop; needs app code.",
+            "description": "Writes a value as text, next to the label and for screen readers, such as `(value) => value + \" px\"`. For what\n`formatOptions` cannot write: `Intl.NumberFormat` has no pixels, for example. It wins over `formatOptions`."
+          },
           "value": {
             "anyOf": [{"type":"number"},{"type":"array","items":{"type":"number"}}],
             "description": "A number for one thumb, an array for one thumb per entry (a range)."
@@ -27775,7 +28362,7 @@ export const manifest: KitManifest = {
         {
           "id": "slider/single-value",
           "description": "Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
-          "element": {"type":"Slider","props":{"className":"w-(--size-step-72)","label":"Confidence","showValue":true,"defaultValue":60}}
+          "element": {"type":"Slider","props":{"className":"w-(--size-step-72) max-w-full","label":"Confidence","showValue":true,"defaultValue":60}}
         },
         {
           "id": "slider/disabled",
@@ -27784,10 +28371,15 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop value is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
+      "readinessReasons": [
+        "Prop value is not a literal or binding.",
+        "Element props require an app binding or do not satisfy the exported props schema.",
+        "Prop valueFormat is not a literal or binding."
+      ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"valueFormat","reason":"Function or render prop; needs app code."},
         {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onChangeEnd","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onValueChange","reason":"Event handler; use component events/actions with an app binding."},
@@ -28302,7 +28894,7 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Metric label (e.g. “Pipeline”)."},
-          "value": {"x-kit":"node","description":"The number or short value — use tabular numerals via the default styles."},
+          "value": {"x-kit":"node","description":"The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole."},
           "detail": {"x-kit":"node","description":"Optional context under the value (period, unit, delta). Always above the action."},
           "action": {
             "x-kit": "node",
@@ -28354,7 +28946,7 @@ export const manifest: KitManifest = {
       "actions": [],
       "state": {
         "type": "object",
-        "properties": {"value":{"x-kit":"node","description":"The number or short value — use tabular numerals via the default styles."}},
+        "properties": {"value":{"x-kit":"node","description":"The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole."}},
         "additionalProperties": false
       },
       "candidates": [
@@ -28367,6 +28959,11 @@ export const manifest: KitManifest = {
           "id": "stat-card/metrics-row#won-mtd",
           "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
           "element": {"type":"StatCard","props":{"label":"Won (MTD)","value":"$42k","detail":"+8%","valueClassName":"text-success"}}
+        },
+        {
+          "id": "stat-card/in-a-narrow-place",
+          "description": "A number stays whole: it gets smaller where the card has no room for it at full size.",
+          "element": {"type":"StatCard","props":{"label":"Revenue","value":"€1.284.500,00"}}
         }
       ],
       "readiness": "composable",
@@ -28573,7 +29170,7 @@ export const manifest: KitManifest = {
             "description": "`badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists.",
             "default": "label"
           },
-          "size": {"type":"string","enum":["md","sm"],"description":"Height of the badge.","default":"md"},
+          "size": {"type":"string","enum":["md","sm"],"description":"Height of the badge."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -29311,7 +29908,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableBody is a part of Table.",
+      "description": "The data rows of a Table.",
       "whenToUse": ["Use TableBody in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -29400,7 +29997,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableCell is a part of Table.",
+      "description": "One value in a row of a Table.",
       "whenToUse": ["Use TableCell in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -29496,7 +30093,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableFooter is a part of Table.",
+      "description": "The closing rows of a Table, for totals.",
       "whenToUse": ["Use TableFooter in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -29539,7 +30136,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableHead is a part of Table.",
+      "description": "The name of a column.",
       "whenToUse": ["Use TableHead in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -29635,7 +30232,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableHeader is a part of Table.",
+      "description": "The header rows of a Table: one TableRow with a TableHead for each column.",
       "whenToUse": ["Use TableHeader in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -29724,7 +30321,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "data-display",
       "import": "@revido/kit",
-      "description": "TableRow is a part of Table.",
+      "description": "One row of a Table, with the same hover and selected tint as a DataTable row.",
       "whenToUse": ["Use TableRow in Table."],
       "whenNotToUse": ["Use Table for the full pattern."],
       "props": {
@@ -30428,6 +31025,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
+            "default": false
+          },
           "labelAction": {
             "x-kit": "node",
             "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
@@ -30853,6 +31455,7 @@ export const manifest: KitManifest = {
             "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact) or \"dateTime\" (date and time of day on each item, for logs where an item is read on its own).",
             "default": "relative"
           },
+          "hourCycle": {"type":"number","enum":[12,24],"description":"12 or 24 hours, for every time of day, also the one in the tooltip."},
           "earlierLabel": {
             "type": "string",
             "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
@@ -30871,6 +31474,12 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item.",
             "default": "Time unavailable"
+          },
+          "headingLevel": {
+            "type": "number",
+            "enum": [1,2,3,4,5,6],
+            "description": "Outline level of the day headings: one below the heading of the section the timeline is in. It does not change the look.",
+            "default": 4
           },
           "className": {
             "type": "string",
@@ -31033,6 +31642,7 @@ export const manifest: KitManifest = {
             "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
             "default": "relative"
           },
+          "hourCycle": {"type":"number","enum":[12,24],"description":"12 or 24 hours, for every time of day, also the one in the tooltip."},
           "timeUnavailableLabel": {
             "type": "string",
             "description": "Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs.",

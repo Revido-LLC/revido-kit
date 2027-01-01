@@ -12,7 +12,7 @@ small forms, previews. Interactive contents are wrapped in a dialog, so focus
 moves in. `preview` uses React Aria's preview mode and keeps trigger focus.
 
 Put it inside a `DialogTrigger` after the trigger button (or pass
-`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use
+`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`, which brings its own popover), hints (use
 `Tooltip`) or blocking tasks (use `Dialog`).
 
 ## When to use
@@ -38,6 +38,7 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | The popover's content. |
 | `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `inline` | `boolean` | `false` | Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `preview` | `boolean` | `false` | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"auto"` | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
@@ -108,6 +109,18 @@ Usage fragment · Supply the application values shown below.
 </PopoverTrigger>
 ```
 
+### Open in the page
+
+`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Popover inline size="xs" aria-label="Payment terms">
+  Invoices are due 30 days after they are sent.
+</Popover>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -164,6 +177,11 @@ Usage fragment · Supply the application values shown below.
     "preview": {
       "type": "boolean",
       "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+      "default": false
+    },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
       "default": false
     },
     "className": {
@@ -238,6 +256,7 @@ Usage fragment · Supply the application values shown below.
 
 - `popover/placements` — Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).
 - `popover/payment-terms` — Tuck a short explanation behind a button when only some people need it.
+- `popover/open-in-the-page` — `inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ## Unsupported props
 

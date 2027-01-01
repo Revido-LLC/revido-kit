@@ -3,7 +3,7 @@
   "name": "peek-close",
   "type": "registry:ui",
   "title": "PeekClose",
-  "description": "PeekClose is a part of Peek.",
+  "description": "A button that closes the Peek, for a Cancel or Done in its footer.",
   "dependencies": [
     "@revido/kit"
   ],

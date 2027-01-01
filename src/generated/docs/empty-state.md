@@ -36,11 +36,13 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 |---|---|---|---|
 | `icon` (required) | `LucideIcon \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "fold…` |  | Leading Lucide icon in a muted circle. |
 | `title` (required) | `ReactNode` |  | Short headline (one line). |
+| `action` | `ReactNode` |  | Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size="sm"` as the built-in one does. |
 | `actionDisabledReason` | `string` |  | Why the action cannot be used, for assistive technology. |
 | `actionLabel` | `string` |  | Label for the optional primary action. Requires `onAction`. |
 | `actionVariant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` | Quiet secondary actions suit record sections; pages default to primary. |
 | `density` | `EmptyStateDensity` | `"default"` | `inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. |
 | `description` | `ReactNode` |  | One supporting sentence. |
+| `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading. |
 | `isActionDisabled` | `boolean` | `false` | Disabled actions remain focusable so their explanation can be read. |
 | `onAction` | `(() => void)` |  | Called when the action button is pressed. |
 | `children` | `ReactNode` |  |  |
@@ -88,6 +90,22 @@ Usage fragment · Supply the application values shown below.
 />
 ```
 
+### Your own action
+
+`action` takes the place of the built-in button. `headingLevel` puts the title one level under the heading above it; the default is 3.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<EmptyState
+  icon={FolderOpen}
+  headingLevel={2}
+  title="No projects"
+  description="Start from scratch or bring your projects along."
+  action={<div className="flex flex-wrap justify-center gap-2"><Button size="sm">New project</Button><Button size="sm" variant="outline">Import</Button></div>}
+/>
+```
+
 ### Record section with action
 
 Main section: centered icon tile, sentence-case title and secondary sm action with tight padding.
@@ -131,7 +149,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `title`, `description`, `children`
+- Slots: `title`, `description`, `action`, `children`
 
 ### Props schema
 
@@ -176,6 +194,19 @@ Usage fragment · Supply the application values shown below.
       "x-kit": "node",
       "description": "Short headline (one line)."
     },
+    "headingLevel": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading.",
+      "default": 3
+    },
     "description": {
       "x-kit": "node",
       "description": "One supporting sentence."
@@ -183,6 +214,10 @@ Usage fragment · Supply the application values shown below.
     "actionLabel": {
       "type": "string",
       "description": "Label for the optional primary action. Requires `onAction`."
+    },
+    "action": {
+      "x-kit": "node",
+      "description": "Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size=\"sm\"` as the built-in one does."
     },
     "actionVariant": {
       "anyOf": [

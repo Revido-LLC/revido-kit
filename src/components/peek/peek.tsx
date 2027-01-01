@@ -1,7 +1,8 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import {
   useCallback,
   useEffect,
@@ -12,15 +13,17 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { Dialog as AriaDialog, OverlayTriggerStateContext } from "react-aria-components";
+import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
+import { LayerDialog } from "../../lib/layer-dialog";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { springs } from "../../motion";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { useOverlayState } from "../../lib/overlay-state";
 import { currentOpeners, focusOpener, openersOf, rememberOpeners } from "../../lib/openers";
 import { getTabbables } from "../../lib/tabbable";
+import { useMediaQuery } from "../../lib/use-media-query";
 import { observeResize } from "../../lib/use-resize-observer";
 import { inertCoveredControls, inertEverythingElse, isOverlayAbovePeek, reachablePageControls, releaseInert } from "./peek-containment";
 import {
@@ -65,7 +68,7 @@ export interface PeekProps {
    * (e.g. `"revido-peek-width"`). Omit to skip persistence.
    */
   widthCookie?: string;
-  /** Initial width from Kit layout tokens, before optional user resizing. */
+  /** Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone. */
   size?: keyof typeof WIDTHS;
   /** Controlled expanded (full-width) state. */
   expanded?: boolean;
@@ -152,6 +155,10 @@ export function Peek({
     },
     [expandedProp, onExpandedChange],
   );
+
+  // What a narrow record would leave of a phone is a strip that nobody can use.
+  const fillsPhone = useMediaQuery("(width < 40rem)") && size !== "default";
+  const fills = expanded || fillsPhone;
 
   useEffect(() => setMounted(true), []);
   useEffect(() => {
@@ -360,9 +367,9 @@ export function Peek({
     right: `max(${PEEK_INSET}, var(--safe-right))`,
     bottom: `max(${PEEK_INSET}, var(--safe-bottom))`,
     // direction-exception: expanding Peek reaches the physical left screen edge
-    left: expanded ? `max(${PEEK_INSET}, var(--safe-left))` : undefined,
-    width: expanded ? undefined : width === null ? `var(${WIDTHS[size]})` : `${width}px`,
-    maxWidth: expanded ? undefined : `calc(100% - 2 * ${PEEK_INSET})`,
+    left: fills ? `max(${PEEK_INSET}, var(--safe-left))` : undefined,
+    width: fills ? undefined : width === null ? `var(${WIDTHS[size]})` : `${width}px`,
+    maxWidth: fills ? undefined : `calc(100% - 2 * ${PEEK_INSET})`,
   } as CSSProperties;
 
   if (!mounted) return null;
@@ -394,47 +401,48 @@ export function Peek({
               exit={{ x: "110%" }}
               transition={transition}
             >
-              {!expanded && !fullWidth ? (
-                <div
-                  role="separator"
-                  aria-orientation="vertical"
-                  aria-label={t("Resize peek")}
-                  aria-controls={panelId}
-                  aria-valuemin={MIN_WIDTH_PX}
-                  aria-valuemax={maxWidthPx}
-                  aria-valuenow={Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, Math.round(measuredWidth || width || MIN_WIDTH_PX)))}
-                  data-slot="peek-resize"
-                  tabIndex={0}
-                  className={cn(
-
-                    // direction-exception: peek resizes from the physical left edge
-
-                    // position-exception: resize handle overlaps the Peek edge
-                    "absolute top-0 left-0 z-raised h-full w-(--size-step-1-5) -translate-x-1/2 touch-none cursor-col-resize outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-                    // position-exception: the after pseudo-element widens the drag target past the visible edge
-                    "after:absolute after:inset-y-0 after:-inset-x-1 after:content-['']",
-                    "hover:bg-primary/40 active:bg-primary focus-visible:bg-primary focus-visible:ring-2 focus-visible:ring-ring",
-                  )}
-                  onPointerDown={onResizePointerDown}
-                  onKeyDown={(event) => {
-                    const direction = event.key === "ArrowLeft" ? 1 : event.key === "ArrowRight" ? -1 : 0;
-                    if (!direction) return;
-                    event.preventDefault();
-                    const current = width ?? (panelRef.current?.getBoundingClientRect().width || MIN_WIDTH_PX);
-                    const next = Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, current + direction * RESIZE_STEP_PX));
-                    setWidth(next);
-                    writeCookieWidth(widthCookie, next);
-                  }}
-                />
-              ) : null}
               <ModalPortalProvider panel={portalHost}>
-              <AriaDialog
+              <LayerDialog
                 aria-label={ariaLabel}
                 aria-describedby={describedBy}
                 className="flex h-full min-h-0 flex-col outline-none"
               >
+                {/* Inside the dialog, or a screen reader that reads the dialog does not reach it. It is placed against the panel. */}
+                {!fills && !fullWidth ? (
+                  <div
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label={t("Resize peek")}
+                    aria-controls={panelId}
+                    aria-valuemin={MIN_WIDTH_PX}
+                    aria-valuemax={maxWidthPx}
+                    aria-valuenow={Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, Math.round(measuredWidth || width || MIN_WIDTH_PX)))}
+                    data-slot="peek-resize"
+                    tabIndex={0}
+                    className={cn(
+
+                      // direction-exception: peek resizes from the physical left edge
+
+                      // position-exception: resize handle overlaps the Peek edge
+                      "absolute top-0 left-0 z-raised h-full w-(--size-step-1-5) -translate-x-1/2 touch-none cursor-col-resize outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+                      // position-exception: the after pseudo-element widens the drag target past the visible edge
+                      "after:absolute after:inset-y-0 after:-inset-x-1 after:content-['']",
+                      "hover:bg-primary/40 active:bg-primary focus-visible:bg-primary focus-visible:ring-2 focus-visible:ring-ring",
+                    )}
+                    onPointerDown={onResizePointerDown}
+                    onKeyDown={(event) => {
+                      const direction = event.key === "ArrowLeft" ? 1 : event.key === "ArrowRight" ? -1 : 0;
+                      if (!direction) return;
+                      event.preventDefault();
+                      const current = width ?? (panelRef.current?.getBoundingClientRect().width || MIN_WIDTH_PX);
+                      const next = Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, current + direction * RESIZE_STEP_PX));
+                      setWidth(next);
+                      writeCookieWidth(widthCookie, next);
+                    }}
+                  />
+                ) : null}
                 {children}
-              </AriaDialog>
+              </LayerDialog>
               </ModalPortalProvider>
             </m.div>
           ) : null}
@@ -445,16 +453,22 @@ export function Peek({
   );
 }
 
+/** Top row of a Peek: the title, the description and the actions beside them. */
 export const PeekHeader = DialogHeader;
+/** Names the record in a Peek, and names the panel for screen readers. */
 export const PeekTitle = DialogTitle;
+/** One line under the title of a Peek, read out as its description. */
 export const PeekDescription = DialogDescription;
+/** The content of a Peek. It scrolls, while the header and the footer stay in view. */
 export const PeekBody = DialogBody;
+/** Actions at the bottom of a Peek, under a line: open the full record, or save. */
 export function PeekFooter({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return <DialogFooter className={cn("border-t border-border-subtle pt-3 pb-3", className)} {...props} />;
 }
+/** A button that closes the Peek, for a Cancel or Done in its footer. */
 export const PeekClose = DialogClose;
 
 /** Read a peek width cookie on the server (for SSR default width). */

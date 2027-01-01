@@ -35,7 +35,7 @@ navigation: that is `SidebarItem`.
 |---|---|---|---|
 | `menu` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | The `Menu` the row opens, above it (`placement="top start"` by default). |
 | `name` (required) | `string` |  | The signed-in person. |
-| `aria-label` | `string` |  | Such as "Account menu for Ada". Defaults to the name. |
+| `aria-label` | `string` |  | Such as "Account menu for Ada, North Studio": say what the row shows too, or people who speak its text to press it cannot. Defaults to the name and the second line. |
 | `avatarSrc` | `string` |  | Optional picture; initials show without it. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | Optional second line under the name (company, role, email). |

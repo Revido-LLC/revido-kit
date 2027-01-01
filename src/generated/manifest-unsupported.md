@@ -40,6 +40,7 @@ Runtime export gaps: none.
 - `onConfirm` — Event handler; use component events/actions with an app binding.
 - `onCancel` — Event handler; use component events/actions with an app binding.
 - `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `finalFocusRef` — React refs point to mounted objects; wire them in the app.
 
 ## Amount
 
@@ -1573,6 +1574,7 @@ Runtime export gaps: none.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 - `ref` — DOM escape hatch or mounted reference; not settable.
+- `valueFormat` — Function or render prop; needs app code.
 - `onChange` — Event handler; use component events/actions with an app binding.
 - `onChangeEnd` — Event handler; use component events/actions with an app binding.
 - `onValueChange` — Event handler; use component events/actions with an app binding.

@@ -1,11 +1,13 @@
 # PeekHeader
 
-> PeekHeader is a part of Peek.
+> Top row of a Peek: the title, the description and the actions beside them.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekHeader } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-header
+
+Top row of a Peek: the title, the description and the actions beside them.
 
 ## When to use
 

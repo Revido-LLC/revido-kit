@@ -37,8 +37,8 @@ label/empty-state props still take precedence. The complete catalog is in
 | `onFiles` (required) | `(files: File[]) => void` |  | Called only when the entire selection is valid; an invalid batch is rejected atomically. |
 | `accept` | `string[]` | `[]` | MIME types, wildcard MIME families, or extensions (for example image/*, .pdf). |
 | `isDisabled` | `boolean` | `false` | Turns the drop zone off. |
-| `maxSize` | `number` |  | Maximum bytes per file. |
-| `multiple` | `boolean` | `true` | Allow several files in file drop zone; enable it when the upload accepts a batch. |
+| `maxSize` | `number` |  | Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both "5 MB". |
+| `multiple` | `boolean` | `true` | Accept several files at once. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -85,7 +85,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [Button](https://kit.revido.co/components/button.md)
-- Progress (not in the Kit yet)
+- [AttachmentChip](https://kit.revido.co/components/attachment-chip.md)
 
 ## Agent readiness
 
@@ -115,11 +115,11 @@ Usage fragment · Supply the application values shown below.
     },
     "maxSize": {
       "type": "number",
-      "description": "Maximum bytes per file."
+      "description": "Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both \"5 MB\"."
     },
     "multiple": {
       "type": "boolean",
-      "description": "Allow several files in file drop zone; enable it when the upload accepts a batch.",
+      "description": "Accept several files at once.",
       "default": true
     },
     "isDisabled": {

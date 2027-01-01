@@ -5,18 +5,30 @@ import { RadioButton, RadioField, type RadioFieldProps } from "react-aria-compon
 import { cn } from "../../lib/cn";
 import { radioCircleClassName, RadioGroup, type RadioGroupProps } from "../radio-group/radio-group";
 
-export interface RadioCardGroupProps extends Omit<RadioGroupProps, "orientation"> {}
+export interface RadioCardGroupProps extends Omit<RadioGroupProps, "orientation"> {
+  /**
+   * `vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row
+   * as fit: on a phone or in a narrow panel they stack. Arrow keys work the same.
+   */
+  orientation?: "vertical" | "horizontal";
+}
 
 /**
- * A RadioGroup whose options are full-width cards (`RadioCard`). Same props as
- * RadioGroup: `label`, `description`, `errorMessage`, `value`, `onChange`.
+ * A RadioGroup whose options are cards (`RadioCard`), stacked or side by side
+ * (`orientation="horizontal"`). Same props as RadioGroup: `label`, `description`, `errorMessage`, `value`, `onChange`.
  * Arrow keys move and select, like any radio group.
  *
  * Use when each option needs a logo, a description or a price (choose a
  * carrier, a plan). For short text-only options use RadioGroup.
  */
-export function RadioCardGroup({ className, ...props }: RadioCardGroupProps) {
-  return <RadioGroup {...props} orientation="vertical" className={cn("[&_[data-slot=radio-card]]:w-full", className)} />;
+export function RadioCardGroup({ className, orientation = "vertical", children, ...props }: RadioCardGroupProps) {
+  return (
+    <RadioGroup {...props} orientation={orientation} className={cn("[&_[data-slot=radio-card]]:w-full", className)}>
+      {orientation === "horizontal"
+        ? <div className="grid w-full min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,var(--size-step-48)),1fr))] gap-2">{children}</div>
+        : children}
+    </RadioGroup>
+  );
 }
 
 export interface RadioCardProps extends Omit<RadioFieldProps, "className" | "children" | "style"> {
@@ -72,7 +84,7 @@ export function RadioCard({ ref, title, description, leading, trailing, classNam
         {(state) => (
           <>
             <span data-slot="radio-card-indicator" className={radioCircleClassName(state)}>
-              {state.isSelected ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary-foreground" /> : null}
+              {state.isSelected ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary-foreground forced-mark" /> : null}
             </span>
             {leading ? (
               <span data-slot="radio-card-leading" className="flex shrink-0 items-center">

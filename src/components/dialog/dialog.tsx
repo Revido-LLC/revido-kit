@@ -11,7 +11,6 @@ import {
   type RefObject,
 } from "react";
 import {
-  Dialog as AriaDialog,
   DialogTrigger as AriaDialogTrigger,
   Heading,
   Modal,
@@ -26,6 +25,8 @@ import { surfaceTier } from "../../lib/surface-styles";
 import { shouldCloseModalOnInteractOutside, stillUntilReady } from "../../lib/overlay";
 import { DialogDescriptionContext, DialogDescriptionProvider, useDescriptionWiring } from "../../lib/dialog-description";
 import { FocusTargets } from "../../lib/focus-targets";
+import { InlineDialog } from "../../lib/inline-dialog";
+import { LayerDialog } from "../../lib/layer-dialog";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { Button, type ButtonProps } from "../button/button";
 
@@ -53,7 +54,7 @@ const SIZES = {
   md: "max-w-(--dialog-width-md)",
   lg: "max-w-(--dialog-width-lg)",
   xl: "max-w-(--dialog-width-xl)",
-  /** Near-fullscreen (padded by the overlay). Used by ERP DetailDrawer expand. */
+  /** Near-fullscreen (padded by the overlay). For a record that is opened in full. */
   full: "max-w-none h-full",
 } as const;
 
@@ -82,6 +83,11 @@ export interface DialogProps {
   initialFocusRef?: RefObject<HTMLElement | null>;
   /** Element to restore focus to when the surface closes (e.g., if the trigger unmounted). */
   finalFocusRef?: RefObject<HTMLElement | null>;
+  /**
+   * Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take
+   * the focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.
+   */
+  inline?: boolean;
   /** Accessible name when the dialog has no `DialogTitle`. */
   "aria-label"?: string;
   /** Classes for the dialog surface. */
@@ -114,10 +120,25 @@ export function Dialog({
   finalFocusRef,
   className,
   overlayClassName,
+  inline = false,
   "aria-label": ariaLabel,
 }: DialogProps) {
   const { describedBy, value } = useDescriptionWiring();
   const [portalHost, setPortalHost] = useState<Element | null>(null);
+  const panelClass = cn(
+    "relative flex min-h-0 w-full min-w-0 self-stretch flex-col justify-between overflow-hidden rounded-dialog border border-border",
+    `pointer-events-auto in-data-exiting:pointer-events-none ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
+  );
+  if (inline) {
+    if (isOpen === false) return null;
+    return (
+      <DialogDescriptionProvider value={value}>
+        <InlineDialog role={role} aria-label={ariaLabel} aria-describedby={describedBy} data-slot="dialog" data-size={size} onClose={() => onOpenChange?.(false)} className={cn(panelClass, SIZES[size], className)}>
+          {children}
+        </InlineDialog>
+      </DialogDescriptionProvider>
+    );
+  }
   return (
     <ModalOverlay
       isOpen={isOpen}
@@ -156,20 +177,16 @@ export function Dialog({
         <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} panel={portalHost} />
         <ModalPortalProvider panel={portalHost}>
         <DialogDescriptionProvider value={value}>
-          <AriaDialog
+          <LayerDialog
             role={role}
             aria-label={ariaLabel}
             aria-describedby={describedBy}
             data-slot="dialog"
             data-size={size}
-            className={cn(
-              "relative flex min-h-0 w-full min-w-0 self-stretch flex-col justify-between overflow-hidden rounded-dialog border border-border",
-              `pointer-events-auto in-data-exiting:pointer-events-none ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
-              className,
-            )}
+            className={cn(panelClass, className)}
           >
             {children}
-          </AriaDialog>
+          </LayerDialog>
         </DialogDescriptionProvider>
         </ModalPortalProvider>
       </Modal>

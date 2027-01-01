@@ -12,7 +12,8 @@ display options. Items support a leading icon, a trailing shortcut,
 danger tone, sections, separators, submenus and single/multiple
 selection (`selectionMode`).
 
-Use inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use
+Use inside `MenuTrigger` (or `SubmenuTrigger`). It brings its own popover; inside a
+`Popover` of yours it is only the list, and that popover owns size and placement. For right-click menus use
 `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
 navigation lists (use links).
 
@@ -43,6 +44,7 @@ navigation lists (use links).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `className` | `string` |  | Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `inline` | `boolean` | `false` | Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`. |
 | `isOpen` | `boolean` |  | Controlled visibility when using a custom trigger instead of MenuTrigger. |
 | `offset` | `number` |  | Distance from the trigger in px. Default 6. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Visibility changes for a custom trigger (Escape, outside press, dismissal). |
@@ -166,6 +168,21 @@ Usage fragment · Supply the application values shown below.
 </ContextMenu>
 ```
 
+### Open in the page
+
+`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Menu inline size="xs" aria-label="Task actions">
+  <MenuItem id="open">Open task</MenuItem>
+  <MenuItem id="copy" shortcut="⌘L">Copy link</MenuItem>
+  <MenuSeparator />
+  <MenuItem id="delete" tone="danger">Delete</MenuItem>
+</Menu>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -249,6 +266,11 @@ Usage fragment · Supply the application values shown below.
       "type": "number",
       "description": "Distance from the trigger in px. Default 6."
     },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -329,6 +351,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `menu/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
+- `menu/open-in-the-page` — `inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ## Unsupported props
 

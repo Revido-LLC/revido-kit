@@ -468,7 +468,7 @@ function FilterChip({
         <span className={cn(segment, "px-1.5 font-normal", isDisabled && "opacity-50")}>{opText}</span>
       ) : (
         <MenuTrigger>
-          <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segmentButton, "font-normal")}>
+          <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segmentButton, "min-w-(--size-step-6) font-normal")}>
             {opText}
           </Button>
           <Menu
@@ -563,7 +563,7 @@ export function FilterButton({
         aria-label={count ? t("{label}, {count} active", { label, count }) : label}
         className={cn(viewControlClass(count > 0), className)}
       >
-        <ListFilter /> <span className="max-sm:sr-only">{label}</span>
+        <ListFilter /> <span className="below-sm:sr-only">{label}</span>
         {count > 0 ? (
           <CountChip count={count} tone="attention" size={size === "lg" ? "md" : "sm"} />
         ) : null}

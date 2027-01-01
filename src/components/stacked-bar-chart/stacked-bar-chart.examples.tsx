@@ -91,7 +91,7 @@ export const { meta, examples } = defineExamples(
           columns={["Chart"] as const}
           renderCell={(orientation) => (
             <StackedBarChart
-              className="w-(--size-step-96)"
+              className="w-(--size-step-96) max-w-full"
               data={months}
               series={series}
               orientation={orientation}

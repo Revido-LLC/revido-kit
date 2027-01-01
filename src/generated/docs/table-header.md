@@ -1,11 +1,13 @@
 # TableHeader
 
-> TableHeader is a part of Table.
+> The header rows of a Table: one TableRow with a TableHead for each column.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableHeader } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-header
+
+The header rows of a Table: one TableRow with a TableHead for each column.
 
 ## When to use
 

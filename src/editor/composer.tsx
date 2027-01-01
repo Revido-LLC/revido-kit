@@ -260,7 +260,7 @@ export function EditorComposer({
           drag.current = null;
         }}
       >
-        <span aria-hidden className="h-(--size-step-1) w-(--size-step-8) rounded-pill bg-border-strong" />
+        <span aria-hidden className="h-(--size-step-1) w-(--size-step-8) rounded-pill bg-border-strong forced-mark" />
       </div> : null}
       {draggingFiles ? <div role="status" aria-live="polite" className="pointer-events-none absolute inset-1 z-raised flex items-center justify-center rounded-[inherit] border-2 border-dashed border-border-strong bg-background-raised/90 text-body text-foreground-secondary">{dropLabel}</div> : null}
       </>}

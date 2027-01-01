@@ -238,6 +238,36 @@ export const { meta, examples } = defineExamples(
       render: () => <PeekExample />,
       code: `<Sheet modal={false} isOpen={open} onOpenChange={setOpen} aria-label="Peek">…</Sheet>`,
     },
+    {
+      name: "Open in the page",
+      description: "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      render: () => (
+        <div className="h-(--size-step-80)">
+          <Sheet inline size="sm">
+            <SheetHeader>
+              <SheetTitle>Website redesign</SheetTitle>
+              <SheetDescription>Deal · Acme Corp</SheetDescription>
+            </SheetHeader>
+            <SheetBody>Stage: Proposal sent</SheetBody>
+            <SheetFooter>
+              <SheetClose />
+              <Button>Save changes</Button>
+            </SheetFooter>
+          </Sheet>
+        </div>
+      ),
+      code: `<Sheet inline size="sm">
+  <SheetHeader>
+    <SheetTitle>Website redesign</SheetTitle>
+    <SheetDescription>Deal · Acme Corp</SheetDescription>
+  </SheetHeader>
+  <SheetBody>Stage: Proposal sent</SheetBody>
+  <SheetFooter>
+    <SheetClose />
+    <Button>Save changes</Button>
+  </SheetFooter>
+</Sheet>`,
+    },
   ],
 );
 

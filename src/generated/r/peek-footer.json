@@ -3,7 +3,7 @@
   "name": "peek-footer",
   "type": "registry:ui",
   "title": "PeekFooter",
-  "description": "PeekFooter is a part of Peek.",
+  "description": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
   "dependencies": [
     "@revido/kit"
   ],

@@ -38,7 +38,7 @@ export const { meta, examples } = defineExamples(
       required: { type: "boolean", default: false },
     },
     playground: ({ label, description, invalid, required }) => (
-      <TextField className={fieldStyles.root + " w-(--size-step-72)"} isInvalid={invalid} isRequired={required}>
+      <TextField className={fieldStyles.root + " w-(--size-step-72) max-w-full"} isInvalid={invalid} isRequired={required}>
         <FieldLabel>{label}</FieldLabel>
         <div className={fieldControlVariants()}>
           <Input className={fieldInputClassName} />

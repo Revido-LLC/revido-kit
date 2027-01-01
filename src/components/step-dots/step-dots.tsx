@@ -155,7 +155,7 @@ export function StepDots({
               data-slot="step-dots-mark"
               className={cn(
                 "block rounded-pill transition-[width,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-                isCurrent ? [sizeTokens.active, "bg-primary"] : [sizeTokens.inactive, "bg-background-active group-enabled:hover:bg-foreground-quaternary"],
+                isCurrent ? [sizeTokens.active, "bg-primary forced-on"] : [sizeTokens.inactive, "bg-background-active forced-track group-enabled:hover:bg-foreground-quaternary"],
               )}
             />
           </button>

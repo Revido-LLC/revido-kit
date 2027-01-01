@@ -20,7 +20,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { toReorderArgs, type ListReorderPosition } from "./reorder";
 import { OptionItemContent } from "../option/option-item-content";
-import type { OptionLeading } from "../option/option";
+import type { LeadingVisual } from "../option/option";
 
 // The package builds without Node types. Consumer bundlers replace `process.env.NODE_ENV`; without a bundler the warning is skipped.
 declare const process: { env: { NODE_ENV?: string } };
@@ -30,6 +30,12 @@ export interface ListViewProps<T extends object>
   className?: string;
   /** The `ListRow`s, or a function that renders one per item. */
   children: GridListProps<T>["children"];
+  /**
+   * Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list
+   * beside the record it opens, where one row is always the open one.
+   * @default false
+   */
+  disallowEmptySelection?: boolean;
   /** Dense 36px rows (default) matching DESIGN.md list density. */
   density?: "default" | "compact";
   /**
@@ -123,7 +129,7 @@ export function ListDropIndicator({ target }: { target: DropTarget }) {
     <DropIndicator
       target={target}
       data-slot="list-drop-indicator"
-      className="h-(--size-step-1) rounded-pill bg-transparent outline-none drop-target:bg-primary"
+      className="h-(--size-step-1) rounded-pill bg-transparent outline-none drop-target:bg-primary drop-target:forced-on"
     />
   );
 }
@@ -189,8 +195,8 @@ export interface ListRowProps extends Omit<GridListItemProps, "className" | "chi
   subtitle?: ReactNode;
   /** Trailing property pickers / badges (status, assignee, priority). */
   trailing?: ReactNode;
-  /** Semantic leading visual (status, priority, avatar, icon). */
-  leading?: OptionLeading;
+  /** Visual before the text: `{ kind: "avatar", name }` and the like in the Kit's size, or an element such as `<Avatar size="md" />`, as in `Chip`. Decorative: the title names the row. */
+  leading?: LeadingVisual;
   /** The row's content. */
   children?: ReactNode;
 }
@@ -275,6 +281,7 @@ export function ListRow({
   children,
   ...props
 }: ListRowProps) {
+  const t = useKitMessages();
   const reorder = useContext(ListReorderContext);
   const label = typeof title === "string" ? title : undefined;
   const [rowElement, setRowElement] = useState<HTMLDivElement | null>(null);
@@ -317,6 +324,8 @@ export function ListRow({
             slot="drag"
             data-slot="list-row-drag-handle"
             isDisabled={reorder.isDisabled}
+            // React Aria names the handle, but not while nothing can be dragged.
+            aria-label={reorder.isDisabled ? label ? t("Drag {label}", { label }) : t("Drag") : undefined}
             className="flex size-(--size-step-6) shrink-0 items-center justify-center enabled:cursor-grab rounded-sm text-foreground-tertiary outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed data-disabled:cursor-not-allowed disabled:opacity-50"
           >
             <GripVertical aria-hidden className="size-(--size-step-4)" />

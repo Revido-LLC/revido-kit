@@ -127,8 +127,8 @@ function messages(code: string, id = "revido-kit/no-kit-restyle") {
 describe("no-kit-restyle messages", () => {
   it("names groups, classes, hints and the rule id", () => {
     const [msg] = messages(`${KIT}<Label className="text-muted-foreground text-body" />`);
-    expect(msg).toContain("`Label` owns color, type: text-muted-foreground, text-body.");
-    expect(msg).toContain('Use tone="muted"; size="md".');
+    expect(msg).toContain("`Label` owns color, type: `text-muted-foreground`, `text-body`.");
+    expect(msg).toContain('Use `tone="muted"`; `size="md"`.');
     expect(msg).toContain("// eslint-disable-next-line revido-kit/no-kit-restyle -- reason");
   });
   it("uses the imported name and its hints for an alias", () => {
@@ -140,26 +140,26 @@ describe("no-kit-restyle messages", () => {
   });
   it("reports an aliased Card with the Card hint", () => {
     const [msg] = messages(`import { Card as Foo } from "@revido/kit";\n<Foo className="p-4" />`);
-    expect(msg).toContain('`Card` owns spacing: p-4. Use padding="md".');
+    expect(msg).toContain('`Card` owns spacing: `p-4`. Use `padding="md"`.');
   });
   it("collects cn() args, object keys and template text", () => {
     const [a] = messages(`${KIT}<Card className={cn("mt-2", on && "p-4", { "bg-card": x })} />`);
-    expect(a).toContain("p-4, bg-card.");
+    expect(a).toContain("`p-4`, `bg-card`.");
     const [b] = messages(`${KIT}<Card className={\`p-4 \${x}\`} />`);
-    expect(b).toContain("owns spacing: p-4.");
+    expect(b).toContain("owns spacing: `p-4`.");
   });
   it("renders prop hints as one sentence and notes as their own sentences", () => {
     const [h8] = messages(`${KIT}<Input className="h-8" />`);
-    expect(h8).toContain("`Input` owns size: h-8. h-8 is already the default height; remove it. Placement classes");
+    expect(h8).toContain("`Input` owns size: `h-8`. `h-8` is already the default height; remove it. Placement classes");
     const [h9] = messages(`${KIT}<Input className="h-9" />`);
-    expect(h9).toContain("`Input` owns size: h-9. Input has no 36px size; remove h-9 for the default 32px. Placement classes");
+    expect(h9).toContain("`Input` owns size: `h-9`. `Input` has no 36px size; remove `h-9` for the default 32px. Placement classes");
     const [button] = messages(`${KIT}<Button className="rounded-full h-7" />`);
     expect(button).toContain(
-      '`Button` owns shape, size: rounded-full, h-7. Use shape="pill"; size="sm" (or "icon-sm"). Placement classes',
+      '`Button` owns shape, size: `rounded-full`, `h-7`. Use `shape="pill"`; `size="sm"` (or `"icon-sm"`). Placement classes',
     );
     const [label] = messages(`${KIT}<Label className="text-muted-foreground text-body" />`);
-    expect(label).toContain('`Label` owns color, type: text-muted-foreground, text-body. Use tone="muted"; size="md". Placement classes');
-    for (const msg of [h8, h9, button, label]) expect(msg).not.toMatch(/Use (?:h-|no |rounded-)/);
+    expect(label).toContain('`Label` owns color, type: `text-muted-foreground`, `text-body`. Use `tone="muted"`; `size="md"`. Placement classes');
+    for (const msg of [h8, h9, button, label]) expect(msg).not.toMatch(/Use `?(?:h-|no |rounded-)/);
   });
   it("names the strict copy by its own id", () => {
     const [msg] = messages(`${KIT}<Card className="p-4" />`, "revido-kit/no-kit-restyle-strict");

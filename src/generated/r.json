@@ -183,7 +183,7 @@
         "name": "card-action",
         "type": "registry:ui",
         "title": "CardAction",
-        "description": "Top-right slot in a CardHeader for a button or menu."
+        "description": "Top-right slot in a CardHeader for a button, menu or status."
       },
       {
         "name": "card-content",
@@ -327,7 +327,7 @@
         "name": "color-picker",
         "type": "registry:ui",
         "title": "ColorPicker",
-        "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors."
+        "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page."
       },
       {
         "name": "combo-box",
@@ -351,7 +351,7 @@
         "name": "command-dialog",
         "type": "registry:ui",
         "title": "CommandDialog",
-        "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh."
+        "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh."
       },
       {
         "name": "command-empty",
@@ -825,7 +825,7 @@
         "name": "kanban-empty-state",
         "type": "registry:ui",
         "title": "KanbanEmptyState",
-        "description": "Empty lane hint or creation action; drop feedback takes precedence over the action."
+        "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane."
       },
       {
         "name": "kbd",
@@ -850,6 +850,12 @@
         "type": "registry:ui",
         "title": "KitThemeScope",
         "description": "Apply one Kit theme to a region and the overlays it opens."
+      },
+      {
+        "name": "kit-viewport-scope",
+        "type": "registry:ui",
+        "title": "KitViewportScope",
+        "description": "Lets an app shown in a part of a page take its layout from the width of that part."
       },
       {
         "name": "label",
@@ -1149,37 +1155,37 @@
         "name": "peek-body",
         "type": "registry:ui",
         "title": "PeekBody",
-        "description": "PeekBody is a part of Peek."
+        "description": "The content of a Peek."
       },
       {
         "name": "peek-close",
         "type": "registry:ui",
         "title": "PeekClose",
-        "description": "PeekClose is a part of Peek."
+        "description": "A button that closes the Peek, for a Cancel or Done in its footer."
       },
       {
         "name": "peek-description",
         "type": "registry:ui",
         "title": "PeekDescription",
-        "description": "PeekDescription is a part of Peek."
+        "description": "One line under the title of a Peek, read out as its description."
       },
       {
         "name": "peek-footer",
         "type": "registry:ui",
         "title": "PeekFooter",
-        "description": "PeekFooter is a part of Peek."
+        "description": "Actions at the bottom of a Peek, under a line: open the full record, or save."
       },
       {
         "name": "peek-header",
         "type": "registry:ui",
         "title": "PeekHeader",
-        "description": "PeekHeader is a part of Peek."
+        "description": "Top row of a Peek: the title, the description and the actions beside them."
       },
       {
         "name": "peek-title",
         "type": "registry:ui",
         "title": "PeekTitle",
-        "description": "PeekTitle is a part of Peek."
+        "description": "Names the record in a Peek, and names the panel for screen readers."
       },
       {
         "name": "person-name",
@@ -1245,7 +1251,7 @@
         "name": "property-grid",
         "type": "registry:ui",
         "title": "PropertyGrid",
-        "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
+        "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
       },
       {
         "name": "property-link",
@@ -1299,7 +1305,7 @@
         "name": "radio-card-group",
         "type": "registry:ui",
         "title": "RadioCardGroup",
-        "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
+        "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`)."
       },
       {
         "name": "radio-group",
@@ -1311,7 +1317,7 @@
         "name": "radio-group-item",
         "type": "registry:ui",
         "title": "RadioGroupItem",
-        "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`)."
+        "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`)."
       },
       {
         "name": "range-calendar",
@@ -1737,37 +1743,37 @@
         "name": "table-body",
         "type": "registry:ui",
         "title": "TableBody",
-        "description": "TableBody is a part of Table."
+        "description": "The data rows of a Table."
       },
       {
         "name": "table-cell",
         "type": "registry:ui",
         "title": "TableCell",
-        "description": "TableCell is a part of Table."
+        "description": "One value in a row of a Table."
       },
       {
         "name": "table-footer",
         "type": "registry:ui",
         "title": "TableFooter",
-        "description": "TableFooter is a part of Table."
+        "description": "The closing rows of a Table, for totals."
       },
       {
         "name": "table-head",
         "type": "registry:ui",
         "title": "TableHead",
-        "description": "TableHead is a part of Table."
+        "description": "The name of a column."
       },
       {
         "name": "table-header",
         "type": "registry:ui",
         "title": "TableHeader",
-        "description": "TableHeader is a part of Table."
+        "description": "The header rows of a Table: one TableRow with a TableHead for each column."
       },
       {
         "name": "table-row",
         "type": "registry:ui",
         "title": "TableRow",
-        "description": "TableRow is a part of Table."
+        "description": "One row of a Table, with the same hover and selected tint as a DataTable row."
       },
       {
         "name": "table-title",
@@ -2082,7 +2088,7 @@
         {
           "path": "components/alert-dialog.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: api, comment\nimport { AlertDialog, useConfirm, toast } from \"@revido/kit\";\n\nexport function example() {\n  const confirm = useConfirm();\n\n  async function removeComment() {\n    const isDeleted = await confirm({\n      danger: true,\n      title: \"Delete this comment?\",\n      description: \"It is removed for everyone. This can't be undone.\",\n      onConfirm: () => api.deleteComment(comment.id),\n    });\n    if (isDeleted) toast.success(\"Comment deleted\");\n  }\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: api, comment, listRef\nimport { AlertDialog, useConfirm, toast } from \"@revido/kit\";\n\nexport function example() {\n  const confirm = useConfirm();\n\n  async function removeComment() {\n    const isDeleted = await confirm({\n      danger: true,\n      title: \"Delete this comment?\",\n      description: \"It is removed for everyone. This can't be undone.\",\n      onConfirm: () => api.deleteComment(comment.id),\n      onError: () => toast.error(\"Couldn't delete the comment. Try again.\"), // optional\n      finalFocusRef: listRef, // optional: where focus goes when the button that asked is gone\n    });\n    if (isDeleted) toast.success(\"Comment deleted\");\n  }\n}\n"
         }
       ],
       "meta": {
@@ -2287,7 +2293,7 @@
         {
           "path": "components/attachment-preview.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-preview\n// Supply your own: file, fileText, setOpen\nimport { AttachmentPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }} onOpenChange={setOpen} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-preview\n// Supply your own: fileText\nimport { AttachmentPreview, type AttachmentItem } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [file, setFile] = useState<AttachmentItem | null>(null);\n\n  return (\n    <AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }}\n      onOpenChange={(open) => { if (!open) setFile(null); }} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2618,7 +2624,7 @@
         {
           "path": "components/button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/button\nimport { Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Button size=\"xs\">Save</Button>\n      <Button size=\"sm\">Save</Button>\n      <Button>Save</Button>\n      <Button size=\"lg\">Save</Button>\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button variant=\"outline\">Export</Button>\n      <Button variant=\"ghost\">More</Button>\n      <Button variant=\"quiet\">Edit</Button>\n      <Button variant=\"danger\">Delete</Button>\n      <Button variant=\"link\">Learn more</Button>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/button\nimport { Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Button size=\"xs\">Save</Button>\n      <Button size=\"sm\">Save</Button>\n      <Button>Save</Button>\n      <Button size=\"lg\">Save</Button>\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button variant=\"outline\">Export</Button>\n      <Button variant=\"primary-outline\">Assign</Button>\n      <Button variant=\"ghost\">More</Button>\n      <Button variant=\"quiet\">Edit</Button>\n      <Button variant=\"danger\">Delete</Button>\n      <Button variant=\"link\">Learn more</Button>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2745,7 +2751,7 @@
       "name": "card-action",
       "type": "registry:ui",
       "title": "CardAction",
-      "description": "Top-right slot in a CardHeader for a button or menu.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3422,7 +3428,7 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "ColorPicker",
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3535,7 +3541,7 @@
       "name": "command-dialog",
       "type": "registry:ui",
       "title": "CommandDialog",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -4999,7 +5005,7 @@
         {
           "path": "components/field-error.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
         }
       ],
       "meta": {
@@ -5048,7 +5054,8 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "button"
+        "button",
+        "attachment-chip"
       ],
       "files": [
         {
@@ -5362,6 +5369,7 @@
       ],
       "registryDependencies": [
         "file-preview",
+        "attachment-list",
         "dialog"
       ],
       "files": [
@@ -5389,6 +5397,7 @@
       ],
       "registryDependencies": [
         "file-preview",
+        "attachment-list",
         "dialog"
       ],
       "files": [
@@ -5416,6 +5425,7 @@
       ],
       "registryDependencies": [
         "file-preview",
+        "attachment-list",
         "dialog"
       ],
       "files": [
@@ -5812,7 +5822,7 @@
       "name": "kanban-empty-state",
       "type": "registry:ui",
       "title": "KanbanEmptyState",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -5943,6 +5953,34 @@
         "status": "beta",
         "docs": "https://kit.revido.co/components/kit-theme-scope",
         "import": "import { KitThemeScope } from \"@revido/kit\";"
+      }
+    },
+    "kit-viewport-scope": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kit-viewport-scope",
+      "type": "registry:ui",
+      "title": "KitViewportScope",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "kit-theme-scope",
+        "page-bar",
+        "filter-button"
+      ],
+      "files": [
+        {
+          "path": "components/kit-viewport-scope.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kit-viewport-scope\n// Supply your own: crumbs, children\nimport { KitViewportScope, PageProvider, PageBar, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitViewportScope>\n      <PageProvider>\n        <PageBar crumbs={crumbs} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n    </KitViewportScope>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/kit-viewport-scope",
+        "import": "import { KitViewportScope } from \"@revido/kit\";"
       }
     },
     "label": {
@@ -6217,7 +6255,7 @@
         {
           "path": "components/map-area-editor.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area-editor\n// Supply your own: mapsKey, mapId\nimport { MapAreaEditor, LatLng, MapProvider } from \"@revido/kit/map\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-128) min-w-0\">\n        <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area-editor\n// Supply your own: mapsKey, mapId\nimport { MapAreaEditor, type LatLng, MapProvider } from \"@revido/kit/map\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-128) min-w-0\">\n        <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7365,7 +7403,7 @@
       "name": "peek-body",
       "type": "registry:ui",
       "title": "PeekBody",
-      "description": "PeekBody is a part of Peek.",
+      "description": "The content of a Peek.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7394,7 +7432,7 @@
       "name": "peek-close",
       "type": "registry:ui",
       "title": "PeekClose",
-      "description": "PeekClose is a part of Peek.",
+      "description": "A button that closes the Peek, for a Cancel or Done in its footer.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7423,7 +7461,7 @@
       "name": "peek-description",
       "type": "registry:ui",
       "title": "PeekDescription",
-      "description": "PeekDescription is a part of Peek.",
+      "description": "One line under the title of a Peek, read out as its description.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7452,7 +7490,7 @@
       "name": "peek-footer",
       "type": "registry:ui",
       "title": "PeekFooter",
-      "description": "PeekFooter is a part of Peek.",
+      "description": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7481,7 +7519,7 @@
       "name": "peek-header",
       "type": "registry:ui",
       "title": "PeekHeader",
-      "description": "PeekHeader is a part of Peek.",
+      "description": "Top row of a Peek: the title, the description and the actions beside them.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7510,7 +7548,7 @@
       "name": "peek-title",
       "type": "registry:ui",
       "title": "PeekTitle",
-      "description": "PeekTitle is a part of Peek.",
+      "description": "Names the record in a Peek, and names the panel for screen readers.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7824,7 +7862,7 @@
       "name": "property-grid",
       "type": "registry:ui",
       "title": "PropertyGrid",
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7922,7 +7960,7 @@
         {
           "path": "components/property-select.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-select\nimport { PropertySelect, PropertyOption, Icon } from \"@revido/kit\";\nimport { CircleDashed } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst options: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"active\");\n  return (\n    <PropertySelect\n      label=\"Status\" icon={<Icon as={CircleDashed} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={false}\n      placeholder=\"Set status\"\n      allowNone={false} noneLabel=\"None\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-select\nimport { PropertySelect, type PropertyOption, Icon } from \"@revido/kit\";\nimport { CircleDashed } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst options: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"active\");\n  return (\n    <PropertySelect\n      label=\"Status\" icon={<Icon as={CircleDashed} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={false}\n      placeholder=\"Set status\"\n      allowNone={false} noneLabel=\"None\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8074,7 +8112,7 @@
       "name": "radio-card-group",
       "type": "registry:ui",
       "title": "RadioCardGroup",
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -8128,7 +8166,7 @@
       "name": "radio-group-item",
       "type": "registry:ui",
       "title": "RadioGroupItem",
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`).",
+      "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -8221,7 +8259,7 @@
         {
           "path": "components/recipient-fields.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/recipient-fields\n// Supply your own: contacts\nimport { RecipientFields, RecipientFieldsValue } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [people, setPeople] = useState<RecipientFieldsValue>({ to: [] });\n\n  return (\n    <RecipientFields variant=\"plain\" isCollapsible value={people} onChange={setPeople} suggestions={contacts} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/recipient-fields\n// Supply your own: contacts\nimport { RecipientFields, type RecipientFieldsValue } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [people, setPeople] = useState<RecipientFieldsValue>({ to: [] });\n\n  return (\n    <RecipientFields variant=\"plain\" isCollapsible value={people} onChange={setPeople} suggestions={contacts} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8272,7 +8310,8 @@
       ],
       "registryDependencies": [
         "record-preview",
-        "hover-card"
+        "hover-card",
+        "editor"
       ],
       "files": [
         {
@@ -8486,7 +8525,7 @@
         {
           "path": "components/record-preview.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-preview\n// Supply your own: properties\nimport { RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-preview\n// Supply your own: properties\nimport { RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8762,7 +8801,7 @@
         {
           "path": "components/review-row.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-row\n// Supply your own: source, preparedContent, explicitAction\nimport { ReviewRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context={source} summary={preparedContent} review={explicitAction} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-row\n// Supply your own: source, preparedContent, explicitAction\nimport { ReviewRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow framed context={source} summary={preparedContent} review={explicitAction} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10113,7 +10152,7 @@
       "name": "table-body",
       "type": "registry:ui",
       "title": "TableBody",
-      "description": "TableBody is a part of Table.",
+      "description": "The data rows of a Table.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10140,7 +10179,7 @@
       "name": "table-cell",
       "type": "registry:ui",
       "title": "TableCell",
-      "description": "TableCell is a part of Table.",
+      "description": "One value in a row of a Table.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10167,7 +10206,7 @@
       "name": "table-footer",
       "type": "registry:ui",
       "title": "TableFooter",
-      "description": "TableFooter is a part of Table.",
+      "description": "The closing rows of a Table, for totals.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10194,7 +10233,7 @@
       "name": "table-head",
       "type": "registry:ui",
       "title": "TableHead",
-      "description": "TableHead is a part of Table.",
+      "description": "The name of a column.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10221,7 +10260,7 @@
       "name": "table-header",
       "type": "registry:ui",
       "title": "TableHeader",
-      "description": "TableHeader is a part of Table.",
+      "description": "The header rows of a Table: one TableRow with a TableHead for each column.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10248,7 +10287,7 @@
       "name": "table-row",
       "type": "registry:ui",
       "title": "TableRow",
-      "description": "TableRow is a part of Table.",
+      "description": "One row of a Table, with the same hover and selected tint as a DataTable row.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10850,7 +10889,7 @@
         {
           "path": "components/weekly-hours-editor.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/weekly-hours-editor\nimport { WeeklyHoursEditor, WeeklyHours, Button, weeklyHoursProblems } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [hours, setHours] = useState<WeeklyHours[]>([{ weekday: 1, start: \"09:00\", end: \"17:00\" }]);\n\n  return (\n    <>\n      <WeeklyHoursEditor label=\"When can people book you?\" value={hours} onChange={setHours} />\n      <Button disabled={weeklyHoursProblems(hours).length > 0}>Save hours</Button>\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/weekly-hours-editor\nimport { WeeklyHoursEditor, type WeeklyHours, Button, weeklyHoursProblems } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [hours, setHours] = useState<WeeklyHours[]>([{ weekday: 1, start: \"09:00\", end: \"17:00\" }]);\n\n  return (\n    <>\n      <WeeklyHoursEditor label=\"When can people book you?\" value={hours} onChange={setHours} />\n      <Button disabled={weeklyHoursProblems(hours).length > 0}>Save hours</Button>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {

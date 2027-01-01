@@ -1,11 +1,13 @@
 # TableBody
 
-> TableBody is a part of Table.
+> The data rows of a Table.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableBody } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-body
+
+The data rows of a Table.
 
 ## When to use
 

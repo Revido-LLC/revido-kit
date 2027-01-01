@@ -8,6 +8,7 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { FieldTouchArea } from "../../lib/field-touch-area";
 import { useCountryName, type CountryNames } from "../../lib/country-names";
 import { controlInputVariants, type ControlVariant } from "../../lib/control-styles";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
@@ -355,18 +356,20 @@ export function PhoneField({
           variant={variant}
           className={cn("shrink-0", PICKER_WIDTH[size])}
         />
-        <AriaInput
-          ref={inputRef}
-          data-slot="input"
-          type="tel"
-          autoComplete="tel"
-          inputMode="tel"
-          placeholder={resolvedPlaceholder}
-          onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
-            pasted.current = event.clipboardData.getData("text").trim().length > 1;
-          }}
-          className={cn(controlInputVariants({ size, variant }), singleLineStyles, "min-w-0 flex-1 tabular-nums")}
-        />
+        <FieldTouchArea className="flex-1">
+          <AriaInput
+            ref={inputRef}
+            data-slot="input"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder={resolvedPlaceholder}
+            onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
+              pasted.current = event.clipboardData.getData("text").trim().length > 1;
+            }}
+            className={cn(controlInputVariants({ size, variant }), singleLineStyles, "tabular-nums")}
+          />
+        </FieldTouchArea>
       </div>
       {name ? <input type="hidden" name={name} value={state.value} disabled={isDisabled} /> : null}
       {description != null ? <FieldDescription>{description}</FieldDescription> : null}

@@ -43,6 +43,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  | The `ListRow`s, or a function that renders one per item. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
+| `disallowEmptySelection` | `boolean` | `false` | Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list beside the record it opens, where one row is always the open one. |
 | `divided` | `boolean` | `false` | Rows run edge to edge with a hairline between them (on the edge of the `CardHeader`, 12px tall padding), for a list that fills a `Card` under its `CardHeader`, such as "Recent shipments". The list has a rule above its first row. Leave it off for a list that stands on the page. |
 | `inset` | `ListInset` |  | Lines the text of the rows up with the title above the list, while the fill of a hovered or selected row is wider. `inside`: the list fills a `Card` without padding, a pane or a drawer, and its rows stay off the line around it. `outside`: the list stands in a padded `Card` or `CardContent`, and the fill reaches 12px past its edge. Ignored when `divided`. |
 | `isReorderDisabled` | `boolean` | `false` | Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users. |
@@ -53,7 +54,6 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
 | `disabledBehavior` | `DisabledBehavior` | `'all'` | Whether `disabledKeys` applies to all interactions, or only selection. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
-| `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
 | `disallowTypeAhead` | `boolean` | `false` | Whether typeahead navigation is disabled. |
 | `dragAndDropHooks` | `DragAndDropHooks<NoInfer<T>>` |  | The drag and drop hooks returned by `useDragAndDrop` used to enable drag and drop behavior for the GridList. |
 | `escapeKeyBehavior` | `"clearSelection" \| "none"` | `'clearSelection'` | Whether pressing the escape key should clear selection in the grid list or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. |
@@ -124,6 +124,19 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
+```
+
+### People beside the open record
+
+`disallowEmptySelection` keeps the open row selected when it is pressed again, for a list beside the record it opens. `leading` takes a semantic visual or an element, such as a larger `Avatar`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<ListView aria-label="People" selectionMode="single" selectionBehavior="replace" disallowEmptySelection
+  selectedKeys={[personId]} onSelectionChange={openPerson}>
+  <ListRow id="ana" title="Ana Costa" subtitle="QA" leading={<Avatar name="Ana Costa" size="lg" />} />
+</ListView>
 ```
 
 ### With property slots
@@ -248,6 +261,11 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "The `ListRow`s, or a function that renders one per item."
+    },
+    "disallowEmptySelection": {
+      "type": "boolean",
+      "description": "Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list\nbeside the record it opens, where one row is always the open one.",
+      "default": false
     },
     "density": {
       "type": "string",

@@ -1,6 +1,7 @@
 /**
- * `revido init`: points an app's global stylesheet at the Kit, and adds the
- * Kit's lint rules, its provider and a script for `revido check` (./setup).
+ * `revido init`: installs the Kit when the app does not list it, points the
+ * app's global stylesheet at it, and adds the Kit's lint rules, its provider
+ * and a script for `revido check` (./setup).
  *
  * Detects Next.js vs Vite and the package manager from lockfiles, prints the
  * file changes, then idempotently adds `@import "@revido/kit/css";` (never a
@@ -184,6 +185,9 @@ export function ensureKitCssImport(css: string): EnsureImportResult {
 interface PackageJson {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
+  workspaces?: unknown;
+  /** Such as `pnpm@9.15.0`. */
+  packageManager?: string;
 }
 
 function readPackageJson(cwd: string): PackageJson | null {
@@ -236,6 +240,9 @@ export function detectPackageManager(cwd: string): PackageManager {
   for (let dir = resolve(cwd); ; dir = dirname(dir)) {
     const found = LOCKFILES.find(([file]) => existsSync(join(dir, file)));
     if (found) return found[1];
+    // A new app may name its package manager before it has a lockfile.
+    const named = LOCKFILES.find(([, manager]) => String(readPackageJson(dir)?.packageManager).startsWith(`${manager}@`));
+    if (named) return named[1];
     // The lockfile of a workspace sits at the repository's root.
     if (existsSync(join(dir, ".git")) || dir === dirname(dir)) return "npm";
   }
@@ -244,6 +251,29 @@ export function detectPackageManager(cwd: string): PackageManager {
 const INSTALL: Record<PackageManager, string> = { pnpm: "pnpm add -D", npm: "npm install -D", yarn: "yarn add -D", bun: "bun add -d" };
 
 export const installCommand = (cwd: string, packages: string[]): string => `${INSTALL[detectPackageManager(cwd)]} ${packages.join(" ")}`;
+
+const KIT_PACKAGE = "@revido/kit";
+
+/** The version of the Kit that this command is part of. */
+export function kitVersion(): string {
+  return (JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }).version;
+}
+
+/** The command that adds the Kit to the app itself, in exactly the version that is running, as the README has it. */
+export function addKitCommand(cwd: string): { command: PackageManager; args: string[] } {
+  const command = detectPackageManager(cwd);
+  const args = {
+    npm: ["install", "--save-exact"],
+    // At the root of a workspace, pnpm and Yarn 1 add a package only when told that the root is meant.
+    pnpm: ["add", "--save-exact", ...(existsSync(join(cwd, "pnpm-workspace.yaml")) ? ["--workspace-root"] : [])],
+    yarn: ["add", "--exact", ...(isYarnOneRoot(cwd) ? ["--ignore-workspace-root-check"] : [])],
+    bun: ["add", "--exact"],
+  }[command];
+  return { command, args: [...args, `${KIT_PACKAGE}@${kitVersion()}`] };
+}
+
+/** Later versions of Yarn do not know the option. */
+const isYarnOneRoot = (cwd: string) => readPackageJson(cwd)?.workspaces !== undefined && readIfPresent(join(cwd, "yarn.lock")).includes("# yarn lockfile v1");
 
 const NEXT_CSS = [
   "app/globals.css",
@@ -305,6 +335,11 @@ export function renderBox(title: string, lines: string[]): string {
 const readIfPresent = (path: string) => existsSync(path) ? readFileSync(path, "utf8") : "";
 
 export async function initProject(options: InitOptions, io: CliIO): Promise<InitResult> {
+  const add = isInstalled(options.cwd, KIT_PACKAGE) ? undefined : addKitCommand(options.cwd);
+  const addText = add && [add.command, ...add.args].join(" ");
+  if (add && !readPackageJson(options.cwd)) {
+    throw new Error(`${options.cwd} has no package.json that can be read, so the Kit cannot be added. Nothing was changed. In the folder of your app, run: ${addText}\nThen run init again.`);
+  }
   const framework = detectFramework(options.cwd);
   const packageManager = detectPackageManager(options.cwd);
   const globalFile = findGlobalCssFile(options.cwd, framework);
@@ -333,13 +368,14 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   const isCssChanged = ensured.changed || tailwind.changed;
   const steps = [lintStep(options.cwd, cssFile), providerStep(options.cwd, framework), scriptStep(options.cwd)].filter((step) => step !== undefined);
   const edits = steps.flatMap(({ edit }) => (edit ? [edit] : []));
-  const changed = isCssChanged || edits.length > 0;
+  const changed = add !== undefined || isCssChanged || edits.length > 0;
 
   const summary = [
     `Framework       ${FRAMEWORK_LABEL[framework]}`,
     `Package manager ${packageManager}`,
     `${exists ? "Update" : "Create"}          ${cssFile}`,
   ];
+  if (add) summary.splice(2, 0, `+ ${addText}`);
   if (tailwind.changed) summary.push(`+ ${TAILWIND_CSS_IMPORT}`);
   if (ensured.changed) summary.push(`+ ${KIT_CSS_IMPORT}`);
   if (ensured.removedDuplicates) summary.push(`- ${ensured.removedDuplicates} duplicate import(s)`);
@@ -382,12 +418,22 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
     return { ...result, skipped: true };
   }
 
+  if (add) {
+    // Before the files: an app never imports a package it does not have.
+    if (!io.run(add.command, add.args, options.cwd) || !isInstalled(options.cwd, KIT_PACKAGE)) {
+      throw new Error(`The Kit was not installed, so init wrote no files. Run: ${addText}\nThen run init again.`);
+    }
+    io.out(`Added ${add.args.at(-1)}.`);
+  }
   if (isCssChanged) {
     mkdirSync(dirname(cssPath), { recursive: true });
     writeFileSync(cssPath, tailwind.content);
     io.out(`Updated ${cssFile}.`);
   }
-  for (const { file, content, isNew } of edits) {
+  // The package manager has just written package.json, so the script goes into the new one.
+  const script = add ? scriptStep(options.cwd)?.edit : undefined;
+  const files = add ? [...edits.filter(({ file }) => file !== "package.json"), ...(script ? [script] : [])] : edits;
+  for (const { file, content, isNew } of files) {
     writeFileSync(join(options.cwd, file), content);
     io.out(`${isNew ? "Created" : "Updated"} ${file}.`);
   }

@@ -5,11 +5,11 @@ import { ChevronDown, X } from "lucide-react";
 import { useContext, useRef, useState, type Ref } from "react";
 import {
   Button as AriaButton, ComboBox as AriaComboBox, ComboBoxStateContext, ComboBoxValue, Group, Input, ListBox,
-  ListBoxItem, Popover, Tag, TagGroup, TagList, Text, type ComboBoxProps as AriaComboBoxProps, type Key,
+  ListBoxItem, Tag, TagGroup, TagList, Text, type ComboBoxProps as AriaComboBoxProps, type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
-import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { ComboBoxPopover } from "../../lib/combobox-popover";
 import { chipSurface, chipText, thingBody, thingFrame, thingSize } from "../../lib/chip-styles";
 import { chipRemoveButton, focusRing } from "../../lib/surface-styles";
 import { Badge, type BadgeTone } from "../badge/badge";
@@ -86,7 +86,6 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
   inputValue, onInputChange, loadOptions, isLoading = false, loadError, onRetry, onCreate, createLabel: createLabelMessageOverride,
   placeholder, size = "md", variant = "default", shape = "control", emptyState: emptyStateMessageOverride, label, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
   const t = useKitMessages();
-  const placementProps = useOverlayPlacement();
   const createLabel = createLabelMessageOverride === undefined ? t("Create") : createLabelMessageOverride;
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const [localKeys, setLocalKeys] = useState(defaultSelectedKeys);
@@ -139,19 +138,20 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
             </Tag>}
           </TagList>
         </TagGroup>}</ComboBoxValue> : null}
-        <Input ref={inputRef} placeholder={placeholder} enterKeyHint="enter" className={cn(fieldInputClassName, "min-w-(--size-step-16) flex-1 text-ellipsis")}
+        {/* A line box of its own: on touch screens the input is taller than it, and the frame keeps its height. */}
+        <span className="flex h-(--size-step-4) pointer-coarse:h-(--size-step-5) min-w-(--size-step-16) flex-1 items-center"><Input ref={inputRef} placeholder={placeholder} enterKeyHint="enter" className={cn(fieldInputClassName, "text-ellipsis")}
           onKeyDown={(event) => {
             if (event.key === "Backspace" && !query && keys.length && !locked) {
               event.preventDefault(); change(keys.slice(0, -1));
             }
-          }} />
+          }} /></span>
       </div>
       {loading ? <Spinner size="sm" label={t("Loading options")} /> : null}
       <AriaButton aria-label={t("Show options")} className={controlAffordanceVariants({ size, shape })}><ChevronDown aria-hidden /></AriaButton>
     </Group>
     <FieldHelp description={description} errorMessage={errorMessage} />
     {failure ? <LoadFailure message={failure} isDisabled={!!locked} onRetry={retry} /> : null}
-    <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+    <ComboBoxPopover offset={4} className={listBoxPopoverClassName}>
       <ListBox className={listBoxClassName} renderEmptyState={() => <span className="p-2 text-body text-foreground-tertiary">{loading ? t("Loading…") : failure ? t("Options unavailable") : emptyState}</span>}>
         {(item: MultiComboBoxOption) => <ListBoxItem id={item.id} textValue={item.label} aria-description={item.disabledReason}
           className="flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-body outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus:bg-background-hover pressed:bg-background-active selected:bg-background-selected disabled:cursor-not-allowed disabled:opacity-50">
@@ -161,7 +161,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
       </ListBox>
       {failure ? <div className="border-t border-border-subtle p-2"><LoadFailure message={failure} isDisabled={!!locked} onRetry={retry} /></div> : null}
       {onCreate && query.trim() ? <CreateAction query={query.trim()} label={createLabel} isDisabled={!!locked || loading} onCreate={onCreate} /> : null}
-    </Popover>
+    </ComboBoxPopover>
   </AriaComboBox>;
 }
 

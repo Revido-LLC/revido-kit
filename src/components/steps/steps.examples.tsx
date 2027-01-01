@@ -51,13 +51,13 @@ export const { meta, examples } = defineExamples(
     {
       name: "Narrow container",
       description: "Below 32rem only the current step keeps its label, with a Step 2 of 4 caption.",
-      render: () => <div className="w-(--size-step-80)"><Steps steps={STEPS} currentStep="parcels" /></div>,
+      render: () => <div className="w-(--size-step-80) max-w-full"><Steps steps={STEPS} currentStep="parcels" /></div>,
       code: `<Steps steps={steps} currentStep="parcels" />`,
     },
     {
       name: "Narrow, long current label",
       description: "The current label shows in full at phone width; the other steps shrink to numbers.",
-      render: () => <div className="w-(--size-step-80)"><Steps steps={STEPS} currentStep="addresses" /></div>,
+      render: () => <div className="w-(--size-step-80) max-w-full"><Steps steps={STEPS} currentStep="addresses" /></div>,
       code: `<Steps steps={steps} currentStep="addresses" />`,
     },
   ],

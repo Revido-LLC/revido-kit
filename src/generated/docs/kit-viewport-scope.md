@@ -1,0 +1,91 @@
+# KitViewportScope
+
+> Lets an app shown in a part of a page take its layout from the width of that part.
+
+- Status: **beta**
+- Category: Layout
+- Import: `import { KitViewportScope } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/kit-viewport-scope
+
+Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that
+part. `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`, `FilterButton` and
+`DisplayOptions` inside it follow the region; without it they follow the window. Layers that open over the page
+still follow the window, because they have all of it. Write `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` for the
+same in your own classes: they follow the region in a scope, and the window elsewhere.
+
+## When to use
+
+- Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window.
+
+## When not to use
+
+- An app that fills the window: it follows the window by itself.
+- A theme for one region — use KitThemeScope.
+
+## Keyboard
+
+- The scope adds no focus stop.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  | The app or screen that takes its layout from the width of this region. |
+| `className` | `string` |  | Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### An app in a narrow column
+
+The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<KitViewportScope>
+  <PageProvider>
+    <PageBar crumbs={crumbs} />
+    <PageContent>{children}</PageContent>
+  </PageProvider>
+</KitViewportScope>
+```
+
+## Related
+
+- [KitThemeScope](https://kit.revido.co/components/kit-theme-scope.md)
+- [PageBar](https://kit.revido.co/components/page-bar.md)
+- [FilterButton](https://kit.revido.co/components/filter-button.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node",
+      "description": "The app or screen that takes its layout from the width of this region."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `kit-viewport-scope/an-app-in-a-narrow-column` — The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title. (documented: Prop crumbs is not a literal or binding.)

@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { touchTarget } from "../../lib/control-styles";
 import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "../popover/popover";
 import { Select, SelectItem, SelectSection, type SelectItems } from "./select";
@@ -235,4 +237,15 @@ describe("Select outside press", () => {
     pressOn(screen.getByRole("button", { name: /Layout/, hidden: true }));
     await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   });
+});
+
+it("has 44px to press on touch screens, without a larger look", () => {
+  render(<Select aria-label="Status" size="compact" items={STATUSES} />);
+  expect(screen.getByRole("button")).toHaveClass("relative", ...touchTarget.split(" "), "h-control-height-sm");
+});
+
+it("documents its key props as the ones to use, not as deprecated", () => {
+  const props = readFileSync("src/generated/docs/select.md", "utf8").split("\n").filter((line) => /^\| `(selectedKey|defaultSelectedKey|onSelectionChange)`/.test(line));
+  expect(props).toHaveLength(3);
+  for (const line of props) expect(line).not.toContain("Deprecated");
 });

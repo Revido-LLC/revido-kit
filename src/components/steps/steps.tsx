@@ -112,7 +112,7 @@ export function Steps({ ref, steps, currentStep, onStepPress, className, "aria-l
                 <span
                   aria-hidden
                   data-slot="steps-connector"
-                  className={cn("h-px min-w-(--size-step-4) flex-1", state === "done" ? "bg-primary" : "bg-border")}
+                  className={cn("h-px min-w-(--size-step-4) flex-1", state === "done" ? "bg-primary forced-on" : "bg-border forced-mark")}
                 />
               ) : null}
             </li>

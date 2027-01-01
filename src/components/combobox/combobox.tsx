@@ -10,7 +10,6 @@ import {
   Group,
   Input,
   ListBox,
-  Popover,
   useFilter,
   type ComboBoxProps as AriaComboBoxProps,
   type Key,
@@ -21,7 +20,7 @@ import { controlAffordanceVariants } from "../../lib/control-styles";
 import { optionMatches, optionRank } from "../../lib/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
-import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { ComboBoxPopover } from "../../lib/combobox-popover";
 import {
   FieldHelp,
   FieldLabel,
@@ -110,6 +109,8 @@ function SelectedLeading() {
 export interface ComboBoxProps
   extends Omit<
       AriaComboBoxProps<Entry, "single">,
+      // React Aria deprecates its key props for `value`; the Kit keeps them, as in Select, so they are declared below without that mark.
+      | "selectedKey" | "defaultSelectedKey" | "onSelectionChange"
       | "className"
       | "children"
       | "style"
@@ -192,7 +193,6 @@ export function ComboBox({
   onOpenChange,
   ...props
 }: ComboBoxProps) {
-  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
@@ -268,7 +268,7 @@ export function ComboBox({
         </AriaButton>
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <ComboBoxPopover offset={4} className={listBoxPopoverClassName}>
         <ListBox<Entry>
           className={listBoxClassName}
           renderEmptyState={() => (
@@ -279,7 +279,7 @@ export function ComboBox({
         >
           {renderSelectItems}
         </ListBox>
-      </Popover>
+      </ComboBoxPopover>
     </AriaComboBox>
   );
 }

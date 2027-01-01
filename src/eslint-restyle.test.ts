@@ -25,7 +25,7 @@ describe("findRestyle", () => {
   it("reports owned classes with hints and ignores placement", () => {
     expect(findRestyle("Label", ["mt-2", "text-muted-foreground", "text-body"])).toEqual({
       classes: ["text-muted-foreground", "text-body"],
-      hints: ['tone="muted"', 'size="md"'],
+      hints: ['`tone="muted"`', '`size="md"`'],
       notes: [],
     });
     expect(findRestyle("Button", ["w-full", "ml-auto"])).toBeNull();
@@ -36,8 +36,8 @@ describe("findRestyle", () => {
     expect(findRestyle("CardHeader", ["border-b", "pb-4"])).toBeNull();
     expect(findRestyle("CardHeader", ["bg-muted"])?.classes).toEqual(["bg-muted"]);
     expect(findRestyle("Card", ["space-y-3"])).toBeNull();
-    expect(findRestyle("Card", ["p-4"])).toEqual({ classes: ["p-4"], hints: ['padding="md"'], notes: [] });
-    expect(findRestyle("Icon", ["size-5", "text-muted-foreground"])?.hints).toEqual(["the size prop", "the tone prop"]);
+    expect(findRestyle("Card", ["p-4"])).toEqual({ classes: ["p-4"], hints: ['`padding="md"`'], notes: [] });
+    expect(findRestyle("Icon", ["size-5", "text-muted-foreground"])?.hints).toEqual(["the `size` prop", "the `tone` prop"]);
   });
   it("lets free-content containers take their layout height", () => {
     for (const component of ["Card", "Popover", "PopoverContent", "TabPanel", "Page", "PageInset", "DialogBody", "SheetBody"]) {
@@ -59,19 +59,19 @@ describe("findRestyle", () => {
     expect(findRestyle("Spinner", ["size-8"])?.classes).toEqual(["size-8"]);
   });
   it("names existing options for restated classes as notes", () => {
-    expect(findRestyle("Input", ["h-8"])).toEqual({ classes: ["h-8"], hints: [], notes: ["h-8 is already the default height; remove it."] });
-    expect(findRestyle("Button", ["rounded-full"])?.hints).toEqual(['shape="pill"']);
-    expect(findRestyle("Button", ["h-8"])?.notes).toEqual(["h-8 is already the default height; remove it."]);
+    expect(findRestyle("Input", ["h-8"])).toEqual({ classes: ["h-8"], hints: [], notes: ["`h-8` is already the default height; remove it."] });
+    expect(findRestyle("Button", ["rounded-full"])?.hints).toEqual(['`shape="pill"`']);
+    expect(findRestyle("Button", ["h-8"])?.notes).toEqual(["`h-8` is already the default height; remove it."]);
   });
   it("names Button sizes for heights and icon squares", () => {
-    expect(findRestyle("Button", ["h-6", "h-7", "h-9"])?.hints).toEqual(['size="xs" (or "icon-xs")', 'size="sm" (or "icon-sm")', 'size="lg"']);
+    expect(findRestyle("Button", ["h-6", "h-7", "h-9"])?.hints).toEqual(['`size="xs"` (or `"icon-xs"`)', '`size="sm"` (or `"icon-sm"`)', '`size="lg"`']);
     expect(findRestyle("Button", ["size-6", "size-7", "size-8", "size-9"])?.hints).toEqual([
-      'size="icon-xs"', 'size="icon-sm"', 'size="icon"', 'size="icon-lg"',
+      '`size="icon-xs"`', '`size="icon-sm"`', '`size="icon"`', '`size="icon-lg"`',
     ]);
   });
   it("names only props each icon component has, and only colour hints for colours", () => {
-    expect(findRestyle("IconTile", ["size-10", "text-primary"])?.hints).toEqual(["the size prop", "the tone prop"]);
-    expect(findRestyle("StatusIcon", ["size-4", "text-primary"])?.hints).toEqual(["size={px}", "the color prop"]);
+    expect(findRestyle("IconTile", ["size-10", "text-primary"])?.hints).toEqual(["the `size` prop", "the `tone` prop"]);
+    expect(findRestyle("StatusIcon", ["size-4", "text-primary"])?.hints).toEqual(["`size={px}`", "the `color` prop"]);
     expect(findRestyle("Icon", ["text-wrap"])).toEqual({ classes: ["text-wrap"], hints: [], notes: [] });
     expect(findRestyle("StatusIcon", ["text-xs"])?.hints).toEqual([]);
   });
@@ -81,7 +81,7 @@ describe("findRestyle", () => {
     expect(findRestyle("Unknown", ["p-4"])).toEqual({ classes: ["p-4"], hints: [], notes: [] });
   });
   it("suggests IconTile ring variant and ProgressRing size/tone props", () => {
-    expect(findRestyle("IconTile", ["ring-4"])?.hints).toEqual(['variant="ring"']);
-    expect(findRestyle("ProgressRing", ["size-12", "stroke-primary"])?.hints).toEqual(["the size prop", "the tone prop"]);
+    expect(findRestyle("IconTile", ["ring-4"])?.hints).toEqual(['`variant="ring"`']);
+    expect(findRestyle("ProgressRing", ["size-12", "stroke-primary"])?.hints).toEqual(["the `size` prop", "the `tone` prop"]);
   });
 });

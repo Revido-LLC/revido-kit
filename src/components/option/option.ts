@@ -1,5 +1,5 @@
 import { createKitMessageFormatter, type KitMessages } from "../../lib/messages";
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import type { IconTone } from "../icon/icon";
 import type { IconName } from "../icon/icon-registry";
 import type { StatusCategory } from "../status-icon/status-icon";
@@ -12,6 +12,14 @@ export type OptionLeading =
   | { kind: "color"; color: string }
   | { kind: "flag"; country: string }
   | { kind: "priority"; level: "none" | "low" | "medium" | "high" | "urgent" };
+
+/** What `leading` of a row or a chip takes: a semantic visual in the Kit's size, or an element of your own, such as an `Avatar`, in its own size. */
+export type LeadingVisual = OptionLeading | ReactNode;
+
+/** Tells a semantic visual from an element of the app. @internal */
+export function isOptionLeading(leading: LeadingVisual): leading is OptionLeading {
+  return typeof leading === "object" && leading !== null && !isValidElement(leading) && "kind" in leading;
+}
 
 /** One choice or action. Its visual meaning is independent of the control. */
 export interface Option {

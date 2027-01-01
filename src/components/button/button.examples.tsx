@@ -152,7 +152,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Variants",
-      description: "Compare all seven variants across the four text-button sizes.",
+      description: "Compare all eight variants across the four text-button sizes.",
       render: () => (
         <ExampleMatrix label="Button variants and sizes" rowHeading="Variant" rows={VARIANTS} columns={SIZES}
           rowLabel={(variant) => variant[0]!.toUpperCase() + variant.slice(1)} columnLabel={(size) => size.toUpperCase()}
@@ -164,6 +164,7 @@ export const { meta, examples } = defineExamples(
 <Button size="lg">Save</Button>
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
+<Button variant="primary-outline">Assign</Button>
 <Button variant="ghost">More</Button>
 <Button variant="quiet">Edit</Button>
 <Button variant="danger">Delete</Button>
@@ -268,7 +269,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Toggle (pressed)",
       description:
-        "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).",
+        "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (for example the assistant button in an app header).",
       render: () => <PressedToggleDemo />,
       code: `const [open, setOpen] = useState(false);
 <Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>

@@ -41,11 +41,11 @@ export const { meta, examples } = defineExamples(
     ],
     whenNotToUse: [
       "A single file of any type — use FilePreview.",
-      "A thumbnail row without a lightbox — use Attachment.",
+      "A thumbnail row without a lightbox — use AttachmentList.",
     ],
     keyboard: ["← / → — previous / next image (wraps)", "Escape or the close button — close the viewer"],
     tokens: ["overlay", "background-dialog", "shadow-dialog", "radius-dialog"],
-    related: ["FilePreview", "Attachment", "Dialog"],
+    related: ["FilePreview", "AttachmentList", "Dialog"],
     preview: () => (
       <ImageViewer items={ITEMS}>
         <ImageViewerTrigger>Open gallery</ImageViewerTrigger>

@@ -8,6 +8,7 @@ import { Popover, PopoverTrigger } from "../popover/popover";
 import { examples, meta } from "./sidebar.examples";
 import {
   Sidebar,
+  SidebarAccount,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -543,9 +544,9 @@ describe("SidebarItem counts and icon", () => {
     </SidebarProvider>
   );
 
-  it("shows a total as quiet text and as a solid chip on the current row; a needs-attention count stays solid everywhere", () => {
+  it("shows a total as quiet text, on the current row too; a needs-attention count is solid everywhere", () => {
     render(<Counts />);
-    expect(chip(/Orders/)).toHaveAttribute("data-tone", "attention");
+    expect(chip(/Orders/)).toHaveAttribute("data-tone", "quiet");
     expect(chip(/Drafts/)).toHaveAttribute("data-tone", "quiet");
     expect(chip(/Issues/)).toHaveAttribute("data-tone", "attention");
     // A total says something the label does not, so it is read with it.
@@ -668,4 +669,27 @@ describe("SidebarItem as a trigger", () => {
     expect(onPress).toHaveBeenCalledOnce();
     expect(document.querySelector("[data-mobile]")).not.toBeInTheDocument();
   });
+
+  it("names the account by both lines that it shows", () => {
+    const menu = <Menu aria-label="Account"><MenuItem id="out">Sign out</MenuItem></Menu>;
+    const { rerender } = render(<KitProvider><SidebarProvider><SidebarAccount name="Ada Lovelace" description="North Studio" menu={menu} /></SidebarProvider></KitProvider>);
+    expect(screen.getByRole("button", { name: "Ada Lovelace North Studio" })).toBeInTheDocument();
+    rerender(<KitProvider><SidebarProvider><SidebarAccount name="Ada Lovelace" description="North Studio" aria-label="Account of Ada Lovelace, North Studio" menu={menu} /></SidebarProvider></KitProvider>);
+    expect(screen.getByRole("button", { name: "Account of Ada Lovelace, North Studio" })).toBeInTheDocument();
+  });
+});
+
+it("takes the heading level of a group from the page", () => {
+  const { rerender } = render(<SidebarProvider><SidebarGroup label="Workspace">x</SidebarGroup></SidebarProvider>);
+  expect(screen.getByRole("heading", { name: "Workspace", level: 2 })).toBeVisible();
+  rerender(<SidebarProvider><SidebarGroup label="Workspace" headingLevel={3}>x</SidebarGroup></SidebarProvider>);
+  expect(screen.getByRole("heading", { name: "Workspace", level: 3 })).toBeVisible();
+  expect(screen.getByRole("region", { name: "Workspace" })).toBeVisible();
+});
+
+it("leaves the capitals of a group label to the theme", () => {
+  render(<SidebarProvider><Sidebar><SidebarContent><SidebarGroup label="Your work">{null}</SidebarGroup></SidebarContent></Sidebar></SidebarProvider>);
+  const label = screen.getByRole("heading", { name: "Your work" });
+  expect(label).toHaveClass("label-case");
+  expect(label).not.toHaveClass("uppercase");
 });

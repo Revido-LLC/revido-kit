@@ -77,6 +77,17 @@ export const { meta, examples } = defineExamples(
 <StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />`,
     },
     {
+      name: "In a narrow place",
+      description: "A number stays whole: it gets smaller where the card has no room for it at full size.",
+      render: () => (
+        <div className="flex max-w-full flex-wrap items-start gap-3">
+          <StatCard className="w-(--size-step-60)" label="Revenue" value="€1.284.500,00" />
+          <StatCard className="w-(--size-step-40)" label="Revenue" value="€1.284.500,00" />
+        </div>
+      ),
+      code: `<StatCard label="Revenue" value="€1.284.500,00" />`,
+    },
+    {
       name: "Aligned footer actions",
       description: "Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       render: () => (

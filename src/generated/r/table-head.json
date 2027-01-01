@@ -3,7 +3,7 @@
   "name": "table-head",
   "type": "registry:ui",
   "title": "TableHead",
-  "description": "TableHead is a part of Table.",
+  "description": "The name of a column.",
   "dependencies": [
     "@revido/kit"
   ],

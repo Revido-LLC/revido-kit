@@ -6,7 +6,7 @@ import { PropertyControlContext, PropertyGridContext, PropertyRailContext } from
 import { railValueSlot } from "../../lib/rail-value";
 
 export interface PropertyGridProps {
-  /** One or two columns; a drawer rail always has one. @default 1 */
+  /** One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one. @default 1 */
   columns?: 1 | 2;
   /** The `PropertyField`s. */
   children: ReactNode;
@@ -17,6 +17,12 @@ export interface PropertyGridProps {
 const NARROW_GRID = "record-phone:grid-cols-[fit-content(45%)_minmax(0,1fr)] record-phone:gap-x-4 record-phone:[&>*]:col-span-full record-phone:[&>[data-slot=property-field][data-layout=row]]:grid record-phone:[&>[data-slot=property-field][data-layout=row]]:grid-cols-subgrid record-phone:[&>[data-slot=property-field][data-layout=row]>label]:w-auto";
 
 /**
+ * As many columns as fit, and no more than two: each is at least half of the grid less the gap. A name in front of its
+ * value takes 8rem, so those columns need more room than stacked ones.
+ */
+const TWO_COLUMNS = "[--property-column:var(--size-step-24)] has-[>[data-slot=property-field][data-layout=row]]:[--property-column:var(--size-step-52)] grid-cols-[repeat(auto-fill,minmax(min(100%,max(var(--property-column),50%-var(--size-step-1))),1fr))] [&>[data-slot=property-field][data-span='2']]:col-span-full";
+
+/**
  * One or two tightly spaced columns of record properties. Use inside a
  * compact Disclosure. RecordDrawer rail placement always uses one shared label track.
  * Use a regular form layout for long data-entry forms.
@@ -24,7 +30,7 @@ const NARROW_GRID = "record-phone:grid-cols-[fit-content(45%)_minmax(0,1fr)] rec
 export function PropertyGrid({ columns = 1, children, className }: PropertyGridProps) {
   const inRail = useContext(PropertyRailContext);
   // App pickers can wrap a select with an error message; carry subgrid through that wrapper.
-  return <PropertyGridContext.Provider value={inRail}><div data-slot="property-grid" style={inRail ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={cn("grid min-w-0 gap-x-2 gap-y-0.5 record-phone:gap-y-0", inRail ? "[&>*]:col-span-full [&>div:has(>[data-slot=property-select])]:grid [&>div:has(>[data-slot=property-select])]:grid-cols-subgrid [&>div>[data-slot=property-select]~p]:col-span-full [&>div>p:has(~[data-slot=property-select])]:col-span-full" : cn(columns === 2 ? "grid-cols-2" : "grid-cols-1", NARROW_GRID), className)}>{children}</div></PropertyGridContext.Provider>;
+  return <PropertyGridContext.Provider value={inRail}><div data-slot="property-grid" style={inRail ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={cn("grid min-w-0 gap-x-2 gap-y-0.5 record-phone:gap-y-0", inRail ? "[&>*]:col-span-full [&>div:has(>[data-slot=property-select])]:grid [&>div:has(>[data-slot=property-select])]:grid-cols-subgrid [&>div>[data-slot=property-select]~p]:col-span-full [&>div>p:has(~[data-slot=property-select])]:col-span-full" : cn(columns === 2 ? TWO_COLUMNS : "grid-cols-1", NARROW_GRID), className)}>{children}</div></PropertyGridContext.Provider>;
 }
 
 export interface PropertyFieldProps {
@@ -81,7 +87,7 @@ export function PropertyField({ label, icon, children, span = 1, layout = "row",
   }, [inRail]);
 
   return (
-    <div data-slot="property-field" data-layout={layout} data-rail={inRail || undefined} data-empty={isEmpty || undefined} style={inRail && !inGrid && layout === "row" ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={cn("min-w-0 gap-1.5", layout === "row" ? cn("items-start gap-2", inRail ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "flex flex-col", span === 2 && !inRail && "col-span-2")}>
+    <div data-slot="property-field" data-layout={layout} data-span={span === 2 ? 2 : undefined} data-rail={inRail || undefined} data-empty={isEmpty || undefined} style={inRail && !inGrid && layout === "row" ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={cn("min-w-0 gap-1.5", layout === "row" ? cn("items-start gap-2", inRail ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "flex flex-col", span === 2 && !inRail && "col-span-2")}>
       <label htmlFor={controlId} title={label} className={cn("flex min-w-0 shrink-0 items-center gap-1 text-xs font-medium leading-4 text-foreground-tertiary record-phone:gap-2.5 record-phone:text-body record-phone:font-normal", layout === "row" && cn("h-control-height-sm record-phone:h-control-height-md", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)"))}>
         {icon ? <span aria-hidden className="flex size-(--size-step-4) shrink-0 items-center justify-center text-foreground-tertiary/80 [&_svg]:size-(--size-step-4)">{icon}</span> : null}
         <span className="truncate">{label}</span>{labelAdornment ? <> <span className="flex shrink-0 items-center font-normal text-foreground-tertiary">{labelAdornment}</span></> : null}

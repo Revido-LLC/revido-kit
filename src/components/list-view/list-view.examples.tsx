@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
+import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
@@ -166,6 +167,20 @@ export const { meta, examples } = defineExamples(
 </Card>`,
     },
     { name: "Icon beside first line", description: "A two-line row keeps its leading icon beside the title.", render: () => <ListView aria-label="Projects" className="max-w-sm"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>, code: '<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>' },
+    {
+      name: "People beside the open record",
+      description: "`disallowEmptySelection` keeps the open row selected when it is pressed again, for a list beside the record it opens. `leading` takes a semantic visual or an element, such as a larger `Avatar`.",
+      render: () => (
+        <ListView aria-label="People" className="w-full max-w-sm" selectionMode="single" selectionBehavior="replace" disallowEmptySelection defaultSelectedKeys={["ana"]}>
+          <ListRow id="ana" title="Ana Costa" subtitle="QA" leading={<Avatar name="Ana Costa" size="lg" />} />
+          <ListRow id="sam" title="Sam Lee" subtitle="Developer" leading={<Avatar name="Sam Lee" size="lg" />} />
+        </ListView>
+      ),
+      code: `<ListView aria-label="People" selectionMode="single" selectionBehavior="replace" disallowEmptySelection
+  selectedKeys={[personId]} onSelectionChange={openPerson}>
+  <ListRow id="ana" title="Ana Costa" subtitle="QA" leading={<Avatar name="Ana Costa" size="lg" />} />
+</ListView>`,
+    },
     {
       name: "With property slots",
       description: "Shows with property slots with ListView. Use it for issue / task / lead lists with inline status and assignee.",

@@ -208,7 +208,7 @@ const columns: DataGridColumn<Project>[] = [
 <EditableTitle aria-label="Project name"${p('mode')} value={name} onChange={setName} />`,
   'empty-state': (_, p) => `<EmptyState icon="folder-open"${p('title', 'description', 'density')} actionLabel="New deal" onAction={createDeal} />`,
   'field-label': (v, p) => `import { TextField } from "react-aria-components";
-import { FieldDescription, FieldError, FieldLabel, Input, fieldStyles } from "@revido/kit";
+import { FieldDescription, FieldError, FieldLabel, Input, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
 
 <TextField className={fieldStyles.root}${p('isRequired=required', 'isInvalid=invalid')}>
   <FieldLabel>${jsxText(v.label)}</FieldLabel>

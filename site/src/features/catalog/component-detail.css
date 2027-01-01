@@ -62,7 +62,7 @@
 
 /* Code. */
 .example-code{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-inline-size:0;border-radius:var(--inner-round);background:var(--background)}
-.example-code-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;min-inline-size:0;padding:6px 6px 0 18px;font-size:14px;color:var(--foreground-secondary)}
+.example-code-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;min-inline-size:0;padding:6px 6px 0 18px;font-size:14px;color:var(--foreground-secondary)}
 .example-code-tools>span:first-child{min-inline-size:0;overflow-wrap:anywhere}
 .component-detail .code-block{max-block-size:26rem;padding:8px 18px 18px;border-radius:var(--inner-round);overflow:auto;font:13.5px/1.7 var(--font-mono);tab-size:2}
 .example-code>.code-block:first-child{padding-block-start:18px}

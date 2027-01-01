@@ -3,7 +3,12 @@ import {expect, test, type Page} from '@playwright/test';
 /** The wall of live components under the hero of the home page. */
 const wall = (page: Page) => page.getByRole('region', {name: 'Choose a few colors. Get everything.'});
 const scope = (page: Page) => wall(page).locator('[data-slot=kit-theme-scope]');
-const value = (page: Page, name: string) => scope(page).evaluate((element, key) => getComputedStyle(element).getPropertyValue(key).trim(), name);
+/** A theme value of the wall. An element that React replaces at that moment has no values at all, so an empty one is asked for again. */
+async function value(page: Page, name: string) {
+  let found = '';
+  await expect.poll(async () => found = await scope(page).evaluate((element, key) => getComputedStyle(element).getPropertyValue(key).trim(), name)).not.toBe('');
+  return found;
+}
 const bar = (page: Page) => page.getByRole('group', {name: 'Theme of the components below'});
 
 async function open(page: Page) {

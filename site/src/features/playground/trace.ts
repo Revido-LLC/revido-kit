@@ -161,7 +161,8 @@ export class Tracer {
 
   /** Looks at the whole page again when `part` was not there, or not to be seen, the last time. */
   catchUp(part: Element) {
-    if (this.todo.length > 0 || this.knows(part)) return;
+    // What is still not to be seen, or stands outside the theme, would not be found the next time either.
+    if (this.todo.length > 0 || this.knows(part) || !isSeen(part) || !scopes().some(scope => scope !== part && scope.contains(part))) return;
     this.todo = [...PATHS];
     this.finish(this.done);
   }

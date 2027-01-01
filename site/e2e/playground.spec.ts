@@ -94,6 +94,39 @@ test.describe('the editor', () => {
     await expect(panel(page).getByRole('group',{name:'Part of'})).toBeVisible({timeout:20_000});
   });
 
+  test('a part chosen while the page is still being measured gets the whole answer, also when it came too late for that', async ({page}) => {
+    // The app is not to be seen when the measuring begins, and the measuring waits half way until the part is chosen.
+    await page.addInitScript(() => {
+      if (self === top) return;
+      const late = document.createElement('style');
+      late.textContent = '[data-slot=stage-page] *{opacity:0!important}';
+      const state = Object.assign(window,{began:false,chosen:false});
+      const set = Element.prototype.setAttribute;
+      Element.prototype.setAttribute = function(name, value) {
+        if (name === 'data-measuring' && !state.began) document.head.append(late);
+        set.call(this,name,value);
+      };
+      const idle = window.requestIdleCallback.bind(window);
+      window.requestIdleCallback = (work, options) => idle(() => {
+        if (state.began && !state.chosen) {
+          window.requestIdleCallback(work,options);
+          return;
+        }
+        work({didTimeout:true,timeRemaining:() => 0} satisfies IdleDeadline);
+        if (document.head.contains(late)) {
+          state.began = true;
+          late.remove();
+        }
+      },{timeout:50});
+    });
+    await open(page);
+    const inside = page.frames().find(frame => frame.url().includes('/playground/stage'))!;
+    await expect.poll(() => inside.evaluate(() => (window as unknown as {began:boolean}).began),{timeout:20_000}).toBe(true);
+    await choose(page,send(page),'Primary button');
+    await inside.evaluate(() => { (window as unknown as {chosen:boolean}).chosen = true; });
+    await expect(panel(page).getByRole('group',{name:'Part of'})).toBeVisible({timeout:20_000});
+  });
+
   test('something the app hides under the pointer can still be chosen, and small parts are a click away', async ({page}) => {
     await open(page);
     const row = stage(page).locator('[data-slot=conversation-row]').nth(2);

@@ -100,8 +100,8 @@ const PEEK_INTERACTIVE_TARGETS =
  *
  * Focus containment: page controls that sit under the Peek are made `inert`, so
  * Tab never lands on something you cannot see. A partial-width Peek leaves the
- * visible rest of the page usable (Tab from its last control returns to the
- * opener). When the Peek is as wide as the viewport it is modal: `aria-modal`,
+ * visible rest of the page usable, also the free part of a page-wide list (Tab
+ * from its last control returns to the opener). When the Peek is as wide as the viewport it is modal: `aria-modal`,
  * the rest of the app is `inert`, and Tab wraps inside it. Escape and the close
  * button return focus to the opener.
  *
@@ -256,6 +256,7 @@ export function Peek({
   // Tab never leaves the peek for BODY or a covered control: wrap, or hand focus to the page.
   useEffect(() => {
     if (!state.isOpen) return;
+    let moving = 0;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Tab" || event.ctrlKey || event.altKey || event.metaKey || event.defaultPrevented) return;
       const panel = panelRef.current;
@@ -269,6 +270,14 @@ export function Peek({
       const lastInPeek = inPeek[inPeek.length - 1]!;
       const go = (element: HTMLElement) => {
         event.preventDefault();
+        // With its choices open, a combobox takes the marked one on Tab. It has to see the key before the focus goes.
+        if (target.matches('[role="combobox"][aria-expanded="true"]')) {
+          // Unless the choice closes the Peek.
+          moving = window.setTimeout(() => element.focus());
+          return;
+        }
+        // A list handles Tab too, and would take the focus back to itself.
+        event.stopPropagation();
         element.focus();
       };
       // A dialog, menu or toast above the peek owns focus: never wrap Tab out of it.
@@ -293,7 +302,10 @@ export function Peek({
       }
     };
     document.addEventListener("keydown", onKeyDown, true);
-    return () => document.removeEventListener("keydown", onKeyDown, true);
+    return () => {
+      window.clearTimeout(moving);
+      document.removeEventListener("keydown", onKeyDown, true);
+    };
   }, [state.isOpen, fullWidth]);
 
   // Enter expands/collapses when focus is inside the peek (not in a field).

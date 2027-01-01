@@ -2,6 +2,7 @@
 
 import { FolderOpen, Inbox, Search } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
+import { Button } from "../button/button";
 import { RecordSection } from "../record-drawer/record-section";
 import { EmptyState } from "./empty-state";
 
@@ -80,6 +81,26 @@ export const { meta, examples } = defineExamples(
   description="Start a project to organise modules, features and tasks."
   actionLabel="New project"
   onAction={createProject}
+/>`,
+    },
+    {
+      name: "Your own action",
+      description: "`action` takes the place of the built-in button. `headingLevel` puts the title one level under the heading above it; the default is 3.",
+      render: () => (
+        <EmptyState
+          icon={FolderOpen}
+          headingLevel={4}
+          title="No projects"
+          description="Start from scratch or bring your projects along."
+          action={<div className="flex flex-wrap justify-center gap-2"><Button size="sm">New project</Button><Button size="sm" variant="outline">Import</Button></div>}
+        />
+      ),
+      code: `<EmptyState
+  icon={FolderOpen}
+  headingLevel={2}
+  title="No projects"
+  description="Start from scratch or bring your projects along."
+  action={<div className="flex flex-wrap justify-center gap-2"><Button size="sm">New project</Button><Button size="sm" variant="outline">Import</Button></div>}
 />`,
     },
     {

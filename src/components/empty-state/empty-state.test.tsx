@@ -82,4 +82,17 @@ describe("EmptyState", () => {
     fireEvent.click(action);
     expect(onAction).not.toHaveBeenCalled();
   });
+
+  it("takes the level of its heading, and is an h3 without one", () => {
+    const { rerender } = render(<EmptyState icon={Inbox} title="No deals" description={null} />);
+    expect(screen.getByRole("heading", { level: 3, name: "No deals" })).toBeInTheDocument();
+    rerender(<EmptyState icon={Inbox} title="No deals" description={null} headingLevel={2} />);
+    expect(screen.getByRole("heading", { level: 2, name: "No deals" })).toBeInTheDocument();
+  });
+
+  it("shows your own action in place of the built-in button", () => {
+    render(<EmptyState icon={Inbox} title="No deals" description={null} actionLabel="New deal" onAction={() => {}} action={<a href="/import">Import deals</a>} />);
+    expect(screen.getByRole("link", { name: "Import deals" })).toBeInTheDocument();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
 });

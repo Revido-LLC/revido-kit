@@ -25,6 +25,8 @@ export interface Tile {
   poster?: PosterColor;
   /** How it stands on a phone, when it is not simply a small tile. */
   onPhone?: OnPhone;
+  /** Height in pixels of its tile on a phone, for a preview that ends with what it is about, such as buttons. */
+  phoneHeight?: number;
 }
 
 type Entry = [slug: string, span: number, line: string, options?: Omit<Tile, 'span' | 'line'>];
@@ -34,16 +36,16 @@ interface Row {/** Height of the preview area in pixels. Known before anything l
 const ROWS: Record<JobId, readonly Row[]> = {
   'take-actions': [
     {height: 220, tiles: [['button', 5, 'The main action, and quieter ones next to it'], ['split-button', 4, 'One action, with more behind it'], ['button-group', 3, 'Actions that belong together']]},
-    {height: 280, tiles: [['bulk-action-bar', 5, 'Act on every selected row at once', {width: 400}], ['toolbar', 4, 'Filter, sort and display above a list', {min: 332}], ['inline-add-row', 3, 'Add records by name', {width: 240}]]},
+    {height: 280, tiles: [['bulk-action-bar', 5, 'Act on every selected row at once', {width: 400, phoneHeight: 168}], ['toolbar', 4, 'Filter, sort and display above a list', {min: 332, phoneHeight: 84}], ['inline-add-row', 3, 'Add records by name', {width: 240}]]},
   ],
   'collect-input': [
-    {height: 360, tiles: [['select', 4, 'Pick one from a list', {width: 260}], ['calendar', 4, 'Pick a day on the page itself', {min: 332}], ['combo-box', 4, 'Search a long list and pick one', {width: 260}]]},
+    {height: 360, tiles: [['select', 4, 'Pick one from a list', {width: 260}], ['calendar', 4, 'Pick a day on the page itself', {min: 332}], ['combo-box', 4, 'Search a long list and pick one', {width: 260, phoneHeight: 204}]]},
     {height: 180, tiles: [['input', 3, 'Text, with label and help built in', {width: 232}], ['number-field', 3, 'Numbers with steps and limits', {width: 200}], ['currency-field', 3, 'Money, typed or pasted', {width: 200}], ['textarea', 3, 'Notes longer than a line', {width: 232}]]},
     {height: 200, tiles: [['checkbox-group', 3, 'Several choices under one label'], ['radio-group', 3, 'One of a few visible choices', {width: 232}], ['switch', 3, 'A setting that saves at once', {width: 232}], ['slider', 3, 'An approximate value', {width: 220}]]},
     {height: 400, tiles: [['radio-card', 4, 'Choices with a description and a price', {width: 300}], ['address-fields', 4, 'An address that fits its country', {width: 300, crop: true}], ['weekly-hours-editor', 4, 'Opening hours for every day', {width: 320, crop: true}]]},
     {height: 380, tiles: [['time-slot-picker', 4, 'Book one of the free times'], ['file-drop-zone', 4, 'Drop files or choose them', {width: 300}], ['color-picker', 4, 'A color, free or from presets']]},
-    {height: 180, tiles: [['date-picker', 4, 'A date with a calendar behind it', {width: 220}], ['date-range-picker', 5, 'From one day to another'], ['time-field', 3, 'A time of day', {width: 180}]]},
-    {height: 180, tiles: [['phone-field', 4, 'A phone number with its country', {width: 300, min: 348}], ['country-select', 4, 'Every country, with its flag', {width: 280, min: 348}], ['one-time-code-field', 4, 'The code from a text message']]},
+    {height: 180, tiles: [['date-picker', 4, 'A date with a calendar behind it', {width: 220}], ['date-range-picker', 5, 'From one day to another', {phoneHeight: 96}], ['time-field', 3, 'A time of day', {width: 180}]]},
+    {height: 180, tiles: [['phone-field', 4, 'A phone number with its country', {width: 300, min: 348, phoneHeight: 96}], ['country-select', 4, 'Every country, with its flag', {width: 280, min: 348}], ['one-time-code-field', 4, 'The code from a text message']]},
     {height: 180, tiles: [['recipient-fields', 5, 'To, Cc and Bcc', {width: 420}], ['multi-combo-box', 4, 'Search and pick several', {width: 320}], ['tag-field', 3, 'Words people type freely', {width: 232}]]},
     {height: 300, tiles: [['editor', 7, 'Rich text with mentions and tasks', {width: 560}], ['editor-read-only', 5, 'The same text, only to read', {width: 400}]]},
     {height: 320, tiles: [['map-pin-picker', 6, 'Set one exact point', {width: FILL}], ['map-area-editor', 6, 'Draw a delivery zone', {width: FILL}]]},
@@ -78,7 +80,7 @@ const ROWS: Record<JobId, readonly Row[]> = {
     {height: 340, tiles: [['chat-thread', 4, 'Messages between people', {width: 340}], ['conversation-row', 4, 'An inbox, one row per chat', {width: 340}], ['conversation-empty', 4, 'The start of a new chat']]},
     {height: 230, tiles: [['message', 5, 'One question or one answer', {width: 420}], ['work-steps', 4, 'What the assistant did'], ['typing-indicator', 3, 'A reply is coming']]},
     {height: 300, tiles: [['email-thread', 6, 'Emails that belong together', {width: 520}], ['email-message', 6, 'One email, ready to read', {width: 480}]]},
-    {height: 220, tiles: [['editor-composer', 5, 'Write a comment and mention people', {width: 420}], ['composer-surface', 4, 'A reply that waits for you', {width: 340}], ['message-preview', 3, 'Look before you send', {width: 230}]]},
+    {height: 220, tiles: [['editor-composer', 5, 'Write a comment and mention people', {width: 420}], ['composer-surface', 4, 'A reply that waits for you', {width: 340, phoneHeight: 196}], ['message-preview', 3, 'Look before you send', {width: 230}]]},
     {height: 190, tiles: [['chat-message-actions', 4, 'React, reply and more', {width: 300}], ['chat-reaction-picker', 4, 'Answer with an emoji'], ['chat-reply-preview', 4, 'What you are replying to', {width: 300}]]},
     {height: 170, tiles: [['audio-player', 4, 'A voice message with its wave', {width: 320}], ['attachment-card', 4, 'A file that was sent'], ['attachment-chip', 4, 'A file while it uploads', {width: 220}]]},
     {height: 320, tiles: [['file-preview', 4, 'See a file without opening it', {width: FILL}], ['file-preview-dialog', 4, 'A file in a dialog', {width: 320}], ['attachment-preview', 4, 'An attachment in full', {width: 320}]]},
@@ -87,9 +89,9 @@ const ROWS: Record<JobId, readonly Row[]> = {
   ],
   navigate: [
     {height: 400, tiles: [['command', 7, 'Find and do anything by typing', {width: 520}], ['sidebar', 5, 'The main navigation of an app', {width: 240}]]},
-    {height: 170, tiles: [['tabs', 5, 'Sections of one page', {width: 360}], ['segmented-control', 4, 'Switch between views'], ['step-dots', 3, 'Where you are in a tour']]},
+    {height: 170, tiles: [['tabs', 5, 'Sections of one page', {width: 360, phoneHeight: 84}], ['segmented-control', 4, 'Switch between views'], ['step-dots', 3, 'Where you are in a tour']]},
     {height: 300, tiles: [['filter-bar', 4, 'Narrow a list by its properties', {width: 320}], ['sort-menu', 4, 'Put a list in order', {width: 230}], ['display-options', 4, 'How a list looks', {width: 280}]]},
-    {height: 170, tiles: [['steps', 7, 'Progress through a long form', {width: 540}], ['pagination', 5, 'Move through pages', {width: 380}]]},
+    {height: 170, tiles: [['steps', 7, 'Progress through a long form', {width: 540, phoneHeight: 84}], ['pagination', 5, 'Move through pages', {width: 380}]]},
     {height: 190, tiles: [['list-row-button', 4, 'A row that opens something', {width: 320}], ['breadcrumbs', 3, 'The way back up'], ['command-trigger', 3, 'The button that opens search', {width: 220}], ['link', 2, 'To another page']]},
   ],
   'structure-a-page': [
@@ -105,15 +107,15 @@ const ROWS: Record<JobId, readonly Row[]> = {
   ],
   'feedback-and-status': [
     {height: 420, tiles: [['callout', 7, 'Something people should know', {width: 520}], ['setup-checklist', 5, 'What is left to set up', {width: 400}]]},
-    {height: 260, tiles: [['empty-state', 4, 'Nothing here yet, and what to do'], ['toaster', 4, 'A short confirmation', {width: 320}], ['skeleton', 4, 'The shape of what is loading', {width: 300}]]},
+    {height: 260, tiles: [['empty-state', 4, 'Nothing here yet, and what to do', {phoneHeight: 188}], ['toaster', 4, 'A short confirmation', {width: 320}], ['skeleton', 4, 'The shape of what is loading', {width: 300}]]},
     {height: 170, tiles: [['notice', 4, 'A short remark that stays', {width: 300}], ['progress-pill', 3, 'How far something is'], ['spinner', 2, 'Busy'], ['draft-status', 3, 'Whether your text is saved']]},
     {height: 180, tiles: [['top-progress-bar', 6, 'The next page is on its way', {width: 500}], ['reveal', 6, 'Content that fades in once', {width: 400}]]},
   ],
   'layer-on-top': [
     {height: 360, tiles: [['dialog', 7, 'One short task in the middle', {width: 440}], ['menu', 5, 'Actions behind a button', {width: 240}]]},
     {height: 400, tiles: [['sheet', 4, 'Edit beside the page', {width: FILL}], ['record-drawer', 4, 'A full record beside its list', {width: FILL}], ['peek', 4, 'A quick look at a row', {width: FILL}]]},
-    {height: 240, tiles: [['alert-dialog', 5, 'Ask before it is too late', {width: 380}], ['hover-card', 4, 'A preview on hover', {width: 300}], ['tooltip', 3, 'The name of an icon']]},
-    {height: 310, tiles: [['popover', 4, 'A small form at its button', {width: 260}], ['image-viewer', 4, 'Photos, large', {width: FILL}], ['overlay-host', 4, 'Menus that stay in their dialog', {width: 300}]]},
+    {height: 240, tiles: [['alert-dialog', 5, 'Ask before it is too late', {width: 380, phoneHeight: 194}], ['hover-card', 4, 'A preview on hover', {width: 300}], ['tooltip', 3, 'The name of an icon']]},
+    {height: 310, tiles: [['popover', 4, 'A small form at its button', {width: 260, phoneHeight: 186}], ['image-viewer', 4, 'Photos, large', {width: FILL}], ['overlay-host', 4, 'Menus that stay in their dialog', {width: 300}]]},
   ],
 };
 
@@ -127,8 +129,8 @@ const PART = {span: 3, height: 0};
 /**
  * How a tile stands on a phone, where every preview keeps its real size. Without an entry it is half as wide as the
  * screen and holds a small component whole. `wide` takes the whole width, `low` too, for what is broad but not tall.
- * `window` is as wide and shows the start of a whole window, which on a tablet needs more room than its tile has.
- * `start` is a small tile that shows the part of a big component where reading starts.
+ * `window` is a whole window, which takes the full row on a tablet too.
+ * `start` is a small tile that shows a big component from where reading starts, as narrow as the component gets.
  */
 export type OnPhone = 'wide' | 'low' | 'window' | 'start';
 const ON_PHONE: Record<OnPhone, readonly string[]> = {
@@ -139,7 +141,7 @@ const ON_PHONE: Record<OnPhone, readonly string[]> = {
     'sidebar', 'filter-bar', 'display-options', 'auth-layout', 'setup-checklist', 'empty-state',
     'menu', 'sheet', 'record-drawer', 'alert-dialog', 'popover',
   ],
-  low: ['tabs', 'color-picker', 'description-list', 'date-range-picker', 'phone-field', 'property-field', 'property-editor', 'work-item-row', 'project-card', 'progress-ring', 'thread-header', 'steps', 'property-grid', 'kit-provider', 'tier-stepper', 'page-header'],
+  low: ['toolbar', 'tabs', 'color-picker', 'description-list', 'date-range-picker', 'phone-field', 'property-field', 'property-editor', 'work-item-row', 'project-card', 'thread-header', 'steps', 'property-grid', 'tier-stepper', 'page-header'],
   window: ['app-frame'],
   start: ['stat-card', 'record-preview', 'card', 'collapsible-card', 'accordion', 'resizable-group', 'page', 'kit-viewport-scope', 'peek', 'hover-card', 'overlay-host', 'email-message', 'toaster'],
 };
@@ -201,10 +203,10 @@ const RESULT = {span: 4, height: 260};
  */
 export function resultRows(ranked: readonly IndexComponent[]): GalleryRow[] {
   const entry = (component: IndexComponent) => {
-    const {line, width, crop, onPhone} = tileOf(component);
+    const {line, width, crop, onPhone, phoneHeight} = tileOf(component);
     return component.isPart
       ? {component, tile: {span: PART.span}, height: PART.height}
-      : {component, tile: {span: RESULT.span, line, width, crop: crop || heightOf(component) > RESULT.height, ...(onPhone ? {onPhone} : {})}, height: RESULT.height};
+      : {component, tile: {span: RESULT.span, line, width, crop: crop || heightOf(component) > RESULT.height, ...(onPhone ? {onPhone} : {}), ...(phoneHeight ? {phoneHeight} : {})}, height: RESULT.height};
   };
   const whole = ranked.filter(component => !component.isPart).map(entry);
   const parts = ranked.filter(component => component.isPart).map(entry);

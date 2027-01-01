@@ -9,6 +9,11 @@ describe('a preview in a small tile',()=>{
  it('gets a little smaller when that is enough to show all of it',()=>{
   expect(fitPreview({width:170,height:60},room)).toEqual({scale:150/170,isTall:false,isBroad:false});
  });
+ it('gets a little smaller when that is enough to show its lower edge',()=>{
+  const tall=fitPreview({width:150,height:120},room);
+  expect(tall).toEqual({scale:100/120,isTall:false,isBroad:false});
+  expect(fitPreview({width:170,height:300},room)).toEqual({scale:150/170,isTall:true,isBroad:false});
+ });
  it('is never a miniature: what is much broader keeps its real size and is cut',()=>{
   expect(fitPreview({width:300,height:100},room)).toEqual({scale:1,isTall:false,isBroad:true});
   for(let width=10;width<900;width+=10)expect(fitPreview({width,height:50},room).scale,`${width}`).toBeGreaterThanOrEqual(.8);

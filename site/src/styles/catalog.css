@@ -12,11 +12,11 @@
 /* Side navigation: on the page's own ground, without a line. */
 .components-rail{position:sticky;inset-block-start:var(--site-nav-height);align-self:flex-start;block-size:calc(100dvh - var(--site-nav-height));border:0}
 .catalog-sidebar{--sidebar:var(--background);--sidebar-accent:color-mix(in srgb,var(--primary-text) 10%,var(--background));--sidebar-accent-foreground:var(--primary-text);display:flex;flex:1;min-block-size:0;flex-direction:column;background:var(--sidebar)}
+/* The Kit's sidebar has no option for these three, so they are set from here: names of 14px as in the rest of the navigation
+   (its own are 13px), a list that fades at both ends, and a list that does not scroll the page behind it. */
 .catalog-sidebar [data-slot=sidebar-content]{overscroll-behavior:contain;padding-block:12px 48px;mask-image:linear-gradient(to bottom,transparent,var(--foreground) 16px calc(100% - 40px),transparent)}
 .catalog-group-name{overflow:hidden;padding-block-end:2px;padding-inline:8px;font-size:14px;font-weight:600;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
 .catalog-sidebar [data-slot=sidebar-item]{font-size:14px}
-/* Names are close together for a mouse; in the sheet and under a finger they are full touch targets. */
-@media(max-width:767px),(pointer:coarse){.catalog-sidebar [data-slot=sidebar-item]{min-block-size:44px;font-size:15px}}
 .catalog-item{display:flex;flex-direction:column;gap:2px;min-inline-size:0}
 .catalog-part-links{display:flex;flex-direction:column;gap:2px;padding-inline-start:16px}
 .catalog-none{padding:12px;color:var(--foreground-secondary);font-size:14px}
@@ -95,7 +95,6 @@
 .gallery-tile:has(.gallery-link:focus-visible) .gallery-stage{box-shadow:0 0 0 2px var(--ring)}
 .gallery-name{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--foreground)}
 .gallery-name strong{font-weight:600}
-.gallery-beta{font-size:12px;color:var(--foreground-tertiary)}
 .gallery-line{overflow:hidden;font-size:14px;color:var(--foreground-secondary);text-overflow:ellipsis;white-space:nowrap}
 @media(hover:hover){
   .gallery-tile:hover .gallery-stage{box-shadow:0 0 0 2px var(--primary)}
@@ -114,39 +113,43 @@
 /* A phone or a small tablet: little tiles, each with its preview at real size (gallery-fit.ts). What is too big for one
    takes the whole width, and the first of a group is large, so every group opens with something to look at. */
 @container catalog (max-width:720px){
-  .gallery-body{gap:56px}
+  .gallery-body{gap:48px}
   .gallery-group{gap:20px}
-  .gallery-rows,.related-tiles{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}
+  .gallery-rows,.related-tiles{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}
   .gallery-row{display:contents}
   .gallery-rest{display:none}
   .gallery-tile{gap:8px}
   :is([data-on-phone=wide],[data-on-phone=low],[data-on-phone=window]){grid-column:span 2}
   .gallery-stage,.gallery-stage[data-poster]{--gallery-fit:1;place-items:center;block-size:108px;padding:12px;border-radius:var(--radius-card)}
-  :is([data-on-phone=wide],[data-on-phone=low],[data-on-phone=window])>.gallery-stage{block-size:148px;padding:16px}
-  [data-on-phone=low]>.gallery-stage{block-size:116px}
+  :is([data-on-phone=wide],[data-on-phone=low],[data-on-phone=window])>.gallery-stage{block-size:var(--phone-height,148px);padding:16px}
+  [data-on-phone=low]>.gallery-stage{block-size:var(--phone-height,116px)}
   /* A few related tiles have the room the long gallery has not: each large one is as high as its own row in the gallery, so a window or a sheet fits with its buttons. */
   .related-tiles>[data-on-phone=wide]>.gallery-stage{block-size:max(248px,var(--own-height))}
   .gallery-stage[data-tall]{align-items:start}
   .gallery-stage .gallery-picture,.gallery-stage[data-crop] .gallery-picture,.gallery-stage[data-poster] .gallery-picture,.gallery-stage[data-poster][data-crop] .gallery-picture{inline-size:min(100%,var(--preview-width,100%));padding:0}
   [data-on-phone=start]>.gallery-stage{justify-items:start;align-items:start}
-  [data-on-phone=start]>.gallery-stage .gallery-picture{inline-size:260px}
+  /* A quarter more room, and then the smallest size that gallery-fit.ts knows: the whole width of the component fits. */
+  [data-on-phone=start]>.gallery-stage .gallery-picture{inline-size:124%}
   .gallery-stage[data-width] .preview-stage{inline-size:100%}
   .gallery-picture>.preview-stage{scale:var(--fit,1);transform-origin:center}
   .gallery-stage[data-tall] .preview-stage{transform-origin:top center}
   .gallery-stage[data-broad] .preview-stage{transform-origin:top left}
   .gallery-stage[data-broad]:dir(rtl) .preview-stage{transform-origin:top right}
+  [data-on-phone=start]>.gallery-stage .preview-stage{transform-origin:top left}
+  [data-on-phone=start]>.gallery-stage:dir(rtl) .preview-stage{transform-origin:top right}
   .gallery-stage[data-fill]{padding:0}
   .gallery-stage[data-fill] .gallery-picture{inline-size:100%;block-size:100%}
   .gallery-words{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;padding:0;font-size:12px}
   /* The name alone. "Beta" moves under a long name, and is never left out. */
-  .gallery-name{flex-wrap:wrap;gap:0 6px;font-size:14px}
+  .gallery-name{flex-wrap:wrap;gap:0 4px;font-size:14px}
   .gallery-tile:not([data-part]) .gallery-line{display:none}
   .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child:not([data-part]){grid-column:1/-1}
   .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child .gallery-stage{block-size:220px;padding:16px;border-radius:var(--site-round)}
 }
-/* The longest names still fit on one line of a 320px screen. */
-@container catalog (max-width:350px){.gallery-link{padding-inline:0}.gallery-tile:not([data-part]) .gallery-name{font-size:13px;letter-spacing:-.02em}}
+/* The name and its "Beta" need the whole width of a little tile, and the longest names still fit on one line of a 320px screen. */
+@container catalog (max-width:500px){.gallery-link{padding-inline:0}.gallery-tile:not([data-part]) .gallery-name{letter-spacing:-.01em}}
+@container catalog (max-width:350px){.gallery-tile:not([data-part]) .gallery-name{font-size:13px;letter-spacing:-.02em}}
 @container catalog (max-width:440px){.gallery-rows,.related-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* From here an app shows its sidebar, so its picture is as wide as an app with one. */
-@media(min-width:768px){@container catalog (max-width:639px){[data-on-phone=window]>.gallery-stage{justify-items:start;align-items:start}[data-on-phone=window]>.gallery-stage .gallery-picture{inline-size:640px}}}
+@media(min-width:768px){@container catalog (max-width:720px){[data-on-phone=window]{grid-column:1/-1}[data-on-phone=window]>.gallery-stage .gallery-picture{inline-size:608px}}}
 @media(prefers-reduced-motion:reduce){.gallery-stage,.gallery-jumps li{transition:none}.gallery-picture{animation:none}}

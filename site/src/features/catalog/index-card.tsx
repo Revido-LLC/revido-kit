@@ -1,5 +1,5 @@
 import type {CSSProperties} from 'react';
-import {Link} from '@revido/kit';
+import {Badge, Link} from '@revido/kit';
 import {ComponentThumbnail} from './component-thumbnail';
 import {tileOf, type Tile} from './gallery-layout';
 import {RegistryText} from './registry-text';
@@ -11,10 +11,10 @@ import type {IndexComponent} from './index-model';
  */
 export function IndexCard({component, tile = tileOf(component)}: {component: IndexComponent; tile?: Tile}) {
   const {slug, job, description, previewPolicy, isPart} = component;
-  return <article className="gallery-tile" data-part={isPart || undefined} data-on-phone={tile.onPhone} style={{'--span': tile.span, ...(tile.min ? {'--min': `${tile.min}px`} : {})} as CSSProperties}>
+  return <article className="gallery-tile" data-part={isPart || undefined} data-on-phone={tile.onPhone} style={{'--span': tile.span, ...(tile.min ? {'--min': `${tile.min}px`} : {}), ...(tile.phoneHeight ? {'--phone-height': `${tile.phoneHeight}px`} : {})} as CSSProperties}>
     {isPart ? null : <ComponentThumbnail slug={slug} job={job} fallback={description} previewPolicy={previewPolicy} width={tile.width} crop={tile.crop} poster={tile.poster} />}
     <Link variant="subtle" href={`/components/${slug}`} className="gallery-link">
-      <span className="gallery-name"><strong>{component.component}</strong>{component.status === 'beta' ? <span className="gallery-beta">Beta</span> : null}</span>
+      <span className="gallery-name"><strong>{component.component}</strong>{component.status === 'beta' ? <Badge size="sm" className="gallery-beta">Beta</Badge> : null}</span>
       <span className="gallery-line">{component.parent ? `Part of ${component.parent.name}` : tile.line ?? <RegistryText links={false}>{component.useWhen}</RegistryText>}</span>
     </Link>
   </article>;

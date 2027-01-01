@@ -49,8 +49,8 @@ export const showcase: Showcase = {
   'kit-viewport-scope': () => <Card><KitViewportScope><PageProvider><PageBar headingLevel={3} crumbs={[{label: 'Routes', href: '#'}, {label: 'Ridge loop'}]} trailing={<Button size="sm">Share</Button>} />
     <PageContent><ListView aria-label="Stages">{['Old mill to the hut', 'Hut to the lake'].map(title => <ListRow key={title} id={title} title={title} leading={{kind: 'status', category: 'done'}} />)}</ListView></PageContent></PageProvider></KitViewportScope></Card>,
   'section-heading': () => <SectionHeading title="Team" count={4} description="People who can open this route." actions={<Button size="sm" variant="outline"><Icon as={Plus} size="sm" />Invite</Button>} />,
-  separator: () => <div className="flex w-44 flex-col gap-3 text-foreground-secondary"><span>Winter</span><Separator /><span>Summer</span></div>,
+  separator: () => <div className="flex w-44 max-w-full flex-col gap-3 text-foreground-secondary"><span>Winter</span><Separator /><span>Summer</span></div>,
   'responsive-panel': () => <Card padding="md"><div className="flex flex-col gap-2"><p className="font-semibold">Order 48213</p><p className="text-foreground-secondary">White tulips for Hanna Vos</p></div></Card>,
-  'kit-provider': () => <div className="flex flex-col items-center gap-3"><div className="flex gap-2"><Badge>English</Badge><Badge>Nederlands</Badge><Badge>Deutsch</Badge></div><div className="flex items-center gap-2"><Button><Icon as={CalendarDays} />Plan</Button><Button variant="outline">Share</Button></div></div>,
-  slot: () => <Button asChild size="lg"><span>Your own element</span></Button>,
+  'kit-provider': () => <div className="flex flex-col items-center gap-3"><div className="flex gap-2"><Badge>English</Badge><Badge>Deutsch</Badge></div><div className="flex items-center gap-2"><Button><Icon as={CalendarDays} />Plan</Button><Button variant="outline">Share</Button></div></div>,
+  slot: () => <Button asChild size="lg"><span>Your element</span></Button>,
 };

@@ -13,10 +13,11 @@ export const showcase: Showcase = {
   'bar-chart': () => <BarChart aria-label="Hikers per day" highlight="Sat" data={[['Mon', 42], ['Tue', 38], ['Wed', 51], ['Thu', 47], ['Fri', 73], ['Sat', 128], ['Sun', 116]].map(([label, value]) => ({label: String(label), value: Number(value)}))} />,
   'grouped-bar-chart': () => <GroupedBarChart aria-label="Money in and out" valueFormat={value => `€${value}k`} data={QUARTER.map(([label, income, spent]) => ({label, values: {in: income, out: spent}}))} series={[{id: 'in', label: 'Money in'}, {id: 'out', label: 'Money out'}]} />,
   'stacked-bar-chart': () => <StackedBarChart aria-label="Visits" highlight="Dec" data={QUARTER.map(([label, income, spent]) => ({label, values: {new: income - spent, back: spent}}))} series={[{id: 'back', label: 'Returning'}, {id: 'new', label: 'New'}]} />,
-  'progress-ring': () => <div className="flex items-center gap-6"><ProgressRing value={18} max={25} size="lg" label="Seats" valueText="18 / 25" caption="Seats" /><ProgressRing value={64} shape="arc" size="lg" tone="success" label="Storage" valueText="64%" caption="Storage" /></div>,
+  // A little tile has room for the first ring only: the second one wraps to a line that is out of sight.
+  'progress-ring': () => <div className="flex h-24 flex-wrap justify-center gap-6 overflow-hidden"><ProgressRing value={18} max={25} size="lg" label="Seats" valueText="18 / 25" caption="Seats" /><ProgressRing value={64} shape="arc" size="lg" tone="success" label="Storage" valueText="64%" caption="Storage" /></div>,
   'stat-card': () => <StatCard label="Money in" value="€158,400" detail="+12% on November" />,
   meter: () => <div className="flex flex-col gap-6"><Meter label="Rooms booked" value={78} /><Meter label="Storage" value={42} details="42 of 100 GB" /></div>,
-  'stat-group': () => <StatGroup items={[{label: 'Distance', value: '14.2 km'}, {label: 'Climb', value: '820 m'}, {label: 'Time', value: '5 h 10'}]} />,
+  'stat-group': () => <StatGroup items={[{label: 'Length', value: '14 km'}, {label: 'Climb', value: '820 m'}, {label: 'Time', value: '5 h'}]} />,
   breakdown: () => <Breakdown aria-label="Invoice" density="compact" lines={[
     {id: 'flowers', label: 'Flowers', value: <Amount value={1240} format={{style: 'currency', currency: 'EUR'}} />},
     {id: 'delivery', label: 'Delivery', operator: 'plus', value: <Amount value={45} format={{style: 'currency', currency: 'EUR'}} />},

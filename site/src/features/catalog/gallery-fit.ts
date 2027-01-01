@@ -1,6 +1,6 @@
 import {useCallback, type RefCallback} from 'react';
 
-/** A preview that is only a little too broad gets smaller, down to this. Anything broader keeps its real size and is cut. */
+/** A preview that is only a little too large gets smaller, down to this. Anything larger keeps its real size and runs off. */
 const SMALLEST = .8;
 
 export interface Size {width: number; height: number}
@@ -8,8 +8,9 @@ export interface Size {width: number; height: number}
 /** How much a preview shrinks for the last bit of room, and where it still runs off its tile. */
 export function fitPreview(preview: Size, room: Size): {scale: number; isTall: boolean; isBroad: boolean} {
   if (!preview.width || !preview.height) return {scale: 1, isTall: false, isBroad: false};
-  const fitting = room.width / preview.width;
-  const scale = fitting >= 1 || fitting < SMALLEST ? 1 : fitting;
+  // Too broad and too tall are separate: a long list that is a little too broad still gets its whole width.
+  const [across, down] = [room.width / preview.width, room.height / preview.height].map(fitting => fitting < SMALLEST ? 1 : Math.min(1, fitting));
+  const scale = Math.min(across!, down!);
   return {scale, isTall: preview.height * scale > room.height + 1, isBroad: preview.width * scale > room.width + 1};
 }
 

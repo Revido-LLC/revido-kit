@@ -24,8 +24,6 @@ const choose=async(page:Page,role:'menuitemradio'|'menuitemcheckbox',name:string
 // A tile loads its preview once it has been near the viewport. On a busy machine a timed scroll can pass a tile before
 // the browser reports it, and that tile then stays pending however long we wait. So keep bringing the first pending card
 // into view until none is left; a preview that really never loads still runs into the timeout.
-/** On a small screen these show their start at real size and run off the far side. Anything else has to fit its tile. */
-const CROPPED=new Set(['stat-card','record-preview','card','collapsible-card','accordion','resizable-group','page','kit-viewport-scope','hover-card','overlay-host','email-message','toaster','app-frame','toolbar','country-select','icon','separator']);
 const loadEveryPreview=async(page:Page)=>{
  await expect(cards(page)).toHaveCount(realComponents);
  await expect.poll(()=>page.evaluate(()=>{
@@ -186,13 +184,14 @@ test.describe('components index',()=>{
   expect(tiles.filter(item=>item.scale!==1)).toEqual([]);
  });
 
- for(const width of [390,820,1440]){
+ for(const width of [320,390,820,1440]){
   test(`no preview is a sliver or cut off at its side at ${width}px`,async({page})=>{
    test.setTimeout(120000);
    await page.setViewportSize({width,height:900});
    await page.goto('/components');
    await loadEveryPreview(page);
-   expect(await page.evaluate(scanStages)).toEqual([]);
+   // A little tile of a 320px screen has 114px inside, which is under the limits this scan has for the stages of a page.
+   if(width>320)expect(await page.evaluate(scanStages)).toEqual([]);
    const wrong=await page.locator('section[data-job] .gallery-tile').evaluateAll(nodes=>nodes.flatMap(node=>{
     const slug=node.querySelector('a')!.getAttribute('href')!.replace('/components/','');
     const frame=node.querySelector('.gallery-stage')!.getBoundingClientRect();
@@ -201,7 +200,7 @@ test.describe('components index',()=>{
     if(box.width<40||box.height<8)return [`${slug}: ${Math.round(box.width)}x${Math.round(box.height)}`];
     return stage.scrollWidth>stage.clientWidth+1&&box.left+stage.scrollWidth*box.width/stage.offsetWidth>frame.right+1?[`${slug}: cut off`]:[];
    }));
-   expect(wrong.filter(item=>width===1440||!CROPPED.has(item.replace(': cut off','')))).toEqual([]);
+   expect(wrong).toEqual([]);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   });
  }
@@ -318,13 +317,36 @@ test.describe('components index',()=>{
     const tiles=await page.locator('section[data-job] .gallery-tile').evaluateAll(nodes=>nodes.map(node=>{
      const box=(selector:string)=>node.querySelector(selector)!.getBoundingClientRect();
      const [stage,preview,name]=[box('.gallery-stage'),box('.preview-stage'),node.querySelector<HTMLElement>('.gallery-name strong')!];
-     return {slug:name.textContent,left:Math.round(stage.left),cut:preview.left<stage.left-1||preview.top<stage.top-1,runsOff:preview.right>stage.right+1,small:Math.round(preview.width/node.querySelector<HTMLElement>('.preview-stage')!.offsetWidth*100)/100<.8,page:node.querySelector('a[href^="/components/"]')!.getAttribute('href')!.replace('/components/',''),blank:preview.width<16||preview.height<4,name:name.offsetWidth>name.parentElement!.clientWidth};
+     return {slug:name.textContent,left:Math.round(stage.left),cut:preview.left<stage.left-1||preview.top<stage.top-1,runsOff:preview.right>stage.right+1,small:Math.round(preview.width/node.querySelector<HTMLElement>('.preview-stage')!.offsetWidth*100)/100<.8,blank:preview.width<16||preview.height<4,name:name.offsetWidth>name.parentElement!.clientWidth};
     }));
     expect(new Set(tiles.map(item=>item.left)).size).toBe(columns);
-    expect(tiles.filter(item=>item.cut||item.small||item.blank||item.name||(item.runsOff&&!CROPPED.has(item.page)))).toEqual([]);
+    expect(tiles.filter(item=>item.cut||item.small||item.blank||item.name||item.runsOff)).toEqual([]);
    });
   }
  });
+
+ for(const width of [320,390,768,820]){
+  test(`tiles that end with their buttons, a list or a text show them whole at ${width}px`,async({page})=>{
+   await page.setViewportSize({width,height:900});
+   await page.goto('/components');
+   await firstPreview(page);
+   for(const slug of ['bulk-action-bar','toolbar','combo-box','textarea','composer-surface','empty-state','alert-dialog','popover']){
+    const card=tile(page,slug);
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator('[data-thumbnail=ready]'),slug).toBeVisible({timeout:20000});
+    // The tile measures its preview once more when the font is there.
+    await expect.poll(()=>card.evaluate(node=>{
+     const frame=node.querySelector('.gallery-stage')!.getBoundingClientRect();
+     const cut=[...node.querySelectorAll<HTMLElement>('button,a[data-slot],[role=option],textarea')].filter(item=>{
+      const box=item.getBoundingClientRect();
+      const isSeen=box.width>1&&box.height>1&&!item.closest('.gallery-link');
+      return isSeen&&(box.left<frame.left||box.right>frame.right||box.bottom>frame.bottom||(item.localName==='textarea'&&item.scrollHeight>item.clientHeight+1));
+     });
+     return cut.map(item=>item.textContent||item.localName);
+    }),slug).toEqual([]);
+   }
+  });
+ }
 
  test('the toolbar sits on the page surface rather than a box of its own',async({page})=>{
   await page.goto('/components');

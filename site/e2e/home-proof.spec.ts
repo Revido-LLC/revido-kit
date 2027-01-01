@@ -1,6 +1,5 @@
 import {test, expect, type Page} from '@playwright/test';
 import {expectCopied} from './clipboard';
-import {RELEASE_TAG} from './release';
 
 // The lower sections of the home page. PROOF_PAGE shows them on another page while they are being built.
 const PAGE = process.env.PROOF_PAGE ?? '/';
@@ -128,7 +127,7 @@ test('the end of the page copies exact commands and fits a phone', async ({page,
   await page.setViewportSize({width: 390, height: 844});
   await page.goto(PAGE);
   const start = page.getByRole('region', {name: 'Start with what you have.'});
-  await expectCopied(page, () => start.locator('button').first().click(), text => expect(text).toBe(`npm install --save-exact @revido/kit${RELEASE_TAG}\nnpx @revido/kit init`));
+  await expectCopied(page, () => start.locator('button').first().click(), text => expect(text).toBe('npx @revido/kit init'));
   await expect(start.getByRole('link', {name: 'Read the quickstart'})).toHaveAttribute('href', '/docs');
   await noSidewaysScroll(page);
 });

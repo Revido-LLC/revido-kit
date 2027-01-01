@@ -34,8 +34,16 @@ export const runKit = (command: string): Commands => ({
  */
 export const RELEASE = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION || undefined;
 
-/** Everything a React app needs, as npm lines: the package first, because the setup adds imports that need it. */
-export const SETUP_LINES = [installKit(RELEASE).npm, runKit('init').npm] as const;
+/**
+ * All a React app needs, before the Kit is in it: from 0.44.0 on, `init` installs the package too. It finds the app's
+ * own package manager. Yarn 1 cannot run a package that is not installed, so Yarn uses npx here.
+ */
+export const SET_UP: Commands = {
+  npm: `npx ${KIT} init`,
+  pnpm: `pnpm dlx ${KIT} init`,
+  yarn: `npx ${KIT} init`,
+  bun: `bunx ${KIT} init`,
+};
 
 export const addDev = (packages: string): Commands => ({
   npm: `npm install -D ${packages}`,

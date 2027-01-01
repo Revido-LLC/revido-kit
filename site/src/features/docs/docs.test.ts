@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {expect, it} from 'vitest';
-import {inOrder, installKit, MANAGERS, runKit} from './commands';
+import {inOrder, installKit, MANAGERS, runKit, SET_UP} from './commands';
 import {asPage} from './first-screen-code';
 
 it('shows the code of the first screen as a page of its own', () => {
@@ -21,4 +21,8 @@ it('pins the same release with every package manager, and runs the setup after i
     expect(install).toMatch(/--(?:save-)?exact/);
     expect(init).toMatch(/(?:revido|@revido\/kit) init$/);
   }
+});
+
+it('sets up an app that does not have the Kit yet with one line, which never needs the installed command', () => {
+  for (const manager of MANAGERS) expect(SET_UP[manager]).toMatch(/^(npx|pnpm dlx|bunx) @revido\/kit init$/);
 });

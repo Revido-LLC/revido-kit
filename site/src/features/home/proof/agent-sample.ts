@@ -83,7 +83,7 @@ export const REPAIRS: {line: number; by: 'upgrade' | 'agent'}[] = [
 
 export const FIRST_PROMPT = `Build an invoices page with Revido Kit (@revido/kit).
 
-If the Kit is not set up here yet, install it and run: npx @revido/kit init --yes
+If the Kit is not set up here yet, run: npx @revido/kit init --yes
 Read https://kit.revido.co/llms.txt first. Before you use a component, read its docs, for example: npx @revido/kit docs DataTable
 
 The page has a search field, a table with customer, due date, status and amount, and a button that downloads the list. Use sample data for now.

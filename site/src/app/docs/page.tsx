@@ -6,7 +6,7 @@ import {BadgeCode} from '../../features/docs/badge-code';
 import {CHECK_RESULT} from '../../features/docs/check-sample';
 import {Code} from '../../features/docs/code';
 import {Command} from '../../features/docs/command';
-import {addDev, inOrder, installKit, KIT, RELEASE, RUN_PROJECT, runKit} from '../../features/docs/commands';
+import {addDev, inOrder, installKit, KIT, RELEASE, RUN_PROJECT, runKit, SET_UP} from '../../features/docs/commands';
 import {asPage} from '../../features/docs/first-screen-code';
 import {OnThisPage, type Part} from '../../features/docs/on-this-page';
 import {ColorStep, DarkPicture, FirstScreenPicture, LanguagePicture, StartPicture} from '../../features/docs/pictures';
@@ -93,8 +93,10 @@ export default function Docs() {
         <section id="start" className={styles.part} aria-labelledby="start-title">
           <h2 id="start-title">Start</h2>
           <p className={styles.text}>Run this in your app. You need React 19 and Tailwind CSS v4.</p>
+          <Command label="setup command" commands={SET_UP} />
+          <p className={styles.text}>It installs the Kit from the <Link href={`https://www.npmjs.com/package/${KIT}`}>public npm registry</Link> and sets up your app. You need no account. It shows every change and asks before it writes.</p>
+          <p className={styles.text}>You can also install the package yourself, and run the setup after it:</p>
           <Command label="install command" commands={inOrder(installKit(RELEASE), runKit('init'))} />
-          <p className={styles.text}>The first line installs the Kit from the <Link href={`https://www.npmjs.com/package/${KIT}`}>public npm registry</Link>; you need no account. The second sets up your app. It shows every change and asks before it writes.</p>
           <p className={styles.text}>{RELEASE ? 'This is the version used by the component demos on this site.' : 'This installs the newest public release. A component on this site can be newer than that release.'} No app yet? The Next.js starter has all of this done.</p>
           <StartPicture />
         </section>

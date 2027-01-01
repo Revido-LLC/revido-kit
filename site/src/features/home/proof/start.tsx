@@ -1,6 +1,6 @@
 import {Icon, Link} from '@revido/kit';
 import {ArrowRight} from 'lucide-react';
-import {SETUP_LINES} from '../../docs/commands';
+import {SET_UP} from '../../docs/commands';
 import {kitStarterUrl} from '../agent-start';
 import {FIRST_PROMPT} from './agent-sample';
 import {CommandBlock} from './command-block';
@@ -15,11 +15,11 @@ export function Start() {
       <div className={styles.app}>
         <div className={styles.words}>
           <h3>A React app</h3>
-          <p>The second command adds the styles, the lint rules, the provider and a check script. It shows every change and asks before it writes.</p>
+          <p>This command installs the Kit and adds the styles, the lint rules, the provider and a check script. It shows every change and asks before it writes.</p>
           <p className={styles.small}>Needs React 19 and Tailwind CSS v4.</p>
           <Link href="/docs">Read the quickstart <Icon as={ArrowRight} size="sm" className="rtl:-scale-x-100" /></Link>
         </div>
-        <CommandBlock size="lg" label="Copy the setup commands" commands={SETUP_LINES} />
+        <CommandBlock size="lg" label="Copy the setup command" commands={[SET_UP.npm]} />
       </div>
       <div className={styles.pair}>
         <div className={styles.way}>

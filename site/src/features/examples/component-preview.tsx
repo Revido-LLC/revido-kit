@@ -16,6 +16,7 @@ import {stageCode, type PropDefaults} from '../catalog/stage-code';
 import {loadStagePicture, stagePicture, type StagePicture} from '../catalog/stage-pictures';
 import {stageRoom} from '../catalog/stage-room';
 import {useLiveModule, type ControlValues} from '../catalog/use-live-module';
+import {reloadIfOutdated} from '../loading/recover';
 import {useStudio} from '../studio/provider';
 
 export interface ComponentPreviewProps {
@@ -56,15 +57,22 @@ function Picture({picture}: {picture: StagePicture}) {
 }
 
 /** What draws the stages this site makes itself (site-stages.ts). */
-function useSiteStage(slug: string): (() => ReactNode) | undefined {
+function useSiteStage(slug: string): {render?: () => ReactNode; hasFailed: boolean; retry: () => void} {
   const [render, setRender] = useState<(() => ReactNode) | undefined>();
+  const [hasFailed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!Object.hasOwn(SITE_STAGES, slug)) return;
     let active = true;
-    import('../catalog/showcase/stages').then(({stages}) => { if (active) setRender(() => stages[slug]); }).catch(() => {});
+    setFailed(false);
+    import('../catalog/showcase/stages').then(({stages}) => { if (active) setRender(() => stages[slug]); }).catch((error: unknown) => {
+      if (!active) return;
+      setFailed(true);
+      void reloadIfOutdated(error);
+    });
     return () => { active = false; };
-  }, [slug]);
-  return render;
+  }, [slug, attempt]);
+  return {render, hasFailed, retry: () => setAttempt(count => count + 1)};
 }
 
 /** Overlays open in the page's own layer, outside this stage, so a right to left stage hosts its own. */
@@ -77,7 +85,7 @@ function Direction({isRtl, children}: {isRtl: boolean; children: ReactNode}) {
  * what the stage shows under it. The stage can be turned dark (or light), right to left and as narrow as a phone.
  */
 export function ComponentPreview({slug, parentSlug, component, controls, propNames, propDefaults, previewPolicy, example, importLine, importPaths}: ComponentPreviewProps) {
-  const live = useLiveModule(slug, parentSlug);
+  const {live, hasFailed, retry} = useLiveModule(slug, parentSlug);
   const {theme, brand} = useStudio();
   const [values, setValues] = useState<ControlValues>(() => defaultValues(controls));
   const [isFlipped, setFlipped] = useState(false);
@@ -88,7 +96,8 @@ export function ComponentPreview({slug, parentSlug, component, controls, propNam
   const update = (patch: ControlValues) => setValues(current => ({...current, ...patch}));
 
   const siteCode = Object.hasOwn(SITE_STAGES, slug) ? SITE_STAGES[slug] : undefined;
-  const siteStage = useSiteStage(slug);
+  const site = useSiteStage(slug);
+  const siteStage = site.render;
   const picture = stagePicture(slug);
   const hasControls = Object.keys(controls).length > 0;
   const shown = live?.examples.find(item => item.name === example?.name);
@@ -97,6 +106,7 @@ export function ComponentPreview({slug, parentSlug, component, controls, propNam
   const code = withImports(wrapLongElements(source), importPaths, importLine);
 
   return <section aria-label={`${component}, live`} className="doc-preview" data-controls={hasControls || undefined} data-live={live ? '' : undefined} style={stageRoom(slug)}>
+    <h2 className="sr-only">Live preview</h2>
     <div className="stage-view">
       <div className="stage-tools" role="group" aria-label="Stage">
         <Toggle icon={theme === 'dark' ? Sun : Moon} label={theme === 'dark' ? 'Light stage' : 'Dark stage'} isOn={isFlipped} onPress={() => setFlipped(value => !value)} />
@@ -109,7 +119,7 @@ export function ComponentPreview({slug, parentSlug, component, controls, propNam
             {picture ? <div className="stage-picture-frame"><Picture picture={picture} /><p className="stage-note">{picture.kind === 'drawing'
               ? <>This map is a drawing. The real one is Google Maps, and it needs your own key: pass it to <Link href="/components/map-provider">MapProvider</Link>.</>
               : 'The picture shows it open. The real one is below: try it.'}</p></div> : null}
-            {picture?.kind === 'drawing' ? null : <LiveExample key={slug} isLarge={!picture} isRtl={isRtl} label={`${component} preview`} loading={siteCode ? !siteStage : !live} render={render} onDemand={previewPolicy?.actsOnMount ?? OPENS_BY_ITSELF.has(slug)} />}
+            {picture?.kind === 'drawing' ? null : <LiveExample key={slug} under={2} isLarge={!picture} isRtl={isRtl} label={`${component} preview`} loading={siteCode ? !siteStage : !live} onRetry={siteCode ? site.hasFailed ? site.retry : undefined : hasFailed ? retry : undefined} render={render} onDemand={previewPolicy?.actsOnMount ?? OPENS_BY_ITSELF.has(slug)} />}
           </div>
         </Direction>
       </KitThemeScope>

@@ -1,5 +1,6 @@
 'use client';
-import {startTransition, useEffect, useState, type ReactNode} from 'react';
+import {startTransition, useCallback, useEffect, useState, type ReactNode} from 'react';
+import {reloadIfOutdated} from '../loading/recover';
 import {loadPreview} from '../examples/load-preview';
 import type {LiveExample} from './pair-examples';
 
@@ -14,12 +15,22 @@ export interface LiveModule {
   playgroundCode?: (values: ControlValues) => string;
 }
 
-/** Null while the component's examples load. A part without live examples of its own borrows its parent's. */
-export function useLiveModule(slug: string, parentSlug?: string): LiveModule | null {
+interface Loading {
+  /** Null while the component's examples load, and when they did not. */
+  live: LiveModule | null;
+  hasFailed: boolean;
+  retry: () => void;
+}
+
+/** A part without live examples of its own borrows its parent's. */
+export function useLiveModule(slug: string, parentSlug?: string): Loading {
   const [live, setLive] = useState<LiveModule | null>(null);
+  const [hasFailed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
     setLive(null);
+    setFailed(false);
     loadPreview(slug)
       .then(module => parentSlug && !module?.examples.length ? loadPreview(parentSlug) : module)
       .then(module => {
@@ -28,8 +39,13 @@ export function useLiveModule(slug: string, parentSlug?: string): LiveModule | n
         // In steps, so the page answers while it draws a stage and every example.
         startTransition(() => setLive({examples: [...(module?.examples ?? [])], preview: meta?.preview, playground: meta?.playground, playgroundCode: meta?.playgroundCode}));
       })
-      .catch(() => { if (active) setLive({examples: []}); });
+      .catch((error: unknown) => {
+        if (!active) return;
+        setFailed(true);
+        void reloadIfOutdated(error);
+      });
     return () => { active = false; };
-  }, [slug, parentSlug]);
-  return live;
+  }, [slug, parentSlug, attempt]);
+  const retry = useCallback(() => setAttempt(count => count + 1), []);
+  return {live, hasFailed, retry};
 }

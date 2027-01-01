@@ -1,22 +1,22 @@
 import {useCallback, type RefCallback} from 'react';
 
-/** Smaller than this nobody can tell what a preview is, so a tall one fills the width and runs off the lower edge. */
-const SMALLEST = .46;
+/** A preview that is only a little too broad gets smaller, down to this. Anything broader keeps its real size and is cut. */
+const SMALLEST = .8;
 
 export interface Size {width: number; height: number}
 
-/** How much a preview shrinks to stand in its tile whole, and whether it still runs off the lower edge. */
-export function fitPreview(preview: Size, room: Size): {scale: number; isCropped: boolean} {
-  if (!preview.width || !preview.height) return {scale: 1, isCropped: false};
-  const wide = Math.min(1, room.width / preview.width);
-  const high = room.height / preview.height;
-  const scale = high < SMALLEST ? wide : Math.min(wide, high);
-  return {scale, isCropped: preview.height * scale > room.height + 1};
+/** How much a preview shrinks for the last bit of room, and where it still runs off its tile. */
+export function fitPreview(preview: Size, room: Size): {scale: number; isTall: boolean; isBroad: boolean} {
+  if (!preview.width || !preview.height) return {scale: 1, isTall: false, isBroad: false};
+  const fitting = room.width / preview.width;
+  const scale = fitting >= 1 || fitting < SMALLEST ? 1 : fitting;
+  return {scale, isTall: preview.height * scale > room.height + 1, isBroad: preview.width * scale > room.width + 1};
 }
 
 /**
- * The small tiles of a phone show the whole preview, drawn at its usual size and then made smaller. The stylesheet says
- * where that happens, with `--gallery-fit: 1` on the stage; everywhere else a preview keeps its real size.
+ * The small tiles of a phone show a preview at its real size: whole where it fits, or else the part where reading
+ * starts, with the rest running off the edges. The stylesheet says where that happens, with `--gallery-fit: 1` on the
+ * stage; everywhere else a preview has the room it needs.
  */
 export function useGalleryFit(): RefCallback<HTMLDivElement> {
   return useCallback(picture => {
@@ -25,19 +25,15 @@ export function useGalleryFit(): RefCallback<HTMLDivElement> {
     if (!stage || !preview || typeof ResizeObserver === 'undefined') return;
     const fit = () => {
       const style = getComputedStyle(stage);
-      if (style.getPropertyValue('--gallery-fit').trim() !== '1') {
-        stage.style.removeProperty('--fit');
-        delete stage.dataset.tall;
-        return;
-      }
-      const room = {
+      const isSmall = style.getPropertyValue('--gallery-fit').trim() === '1';
+      const {scale, isTall, isBroad} = isSmall ? fitPreview({width: Math.max(preview.scrollWidth, preview.offsetWidth), height: preview.offsetHeight}, {
         width: stage.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd),
         height: stage.clientHeight - parseFloat(style.paddingBlockStart) - parseFloat(style.paddingBlockEnd),
-      };
-      const {scale, isCropped} = fitPreview({width: preview.offsetWidth, height: preview.offsetHeight}, room);
-      stage.style.setProperty('--fit', scale.toFixed(3));
-      if (isCropped) stage.dataset.tall = 'true';
-      else delete stage.dataset.tall;
+      }) : {scale: 1, isTall: false, isBroad: false};
+      if (isSmall) stage.style.setProperty('--fit', scale.toFixed(3));
+      else stage.style.removeProperty('--fit');
+      stage.toggleAttribute('data-tall', isTall);
+      stage.toggleAttribute('data-broad', isBroad);
     };
     fit();
     const observer = new ResizeObserver(fit);

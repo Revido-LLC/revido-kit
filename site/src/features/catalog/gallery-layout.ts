@@ -23,6 +23,8 @@ export interface Tile {
   crop?: boolean;
   /** A colored block around the one big live thing of a group. */
   poster?: PosterColor;
+  /** How it stands on a phone, when it is not simply a small tile. */
+  onPhone?: OnPhone;
 }
 
 type Entry = [slug: string, span: number, line: string, options?: Omit<Tile, 'span' | 'line'>];
@@ -121,12 +123,32 @@ const UNPLACED = {span: 4, height: 240};
 /** A part shows no preview, so its tile is only as tall as its words. */
 const PART = {span: 3, height: 0};
 
+/**
+ * How a tile stands on a phone, where every preview keeps its real size. Without an entry it is half as wide as the
+ * screen and holds a small component whole. `wide` takes the whole width, `low` too, for what is broad but not tall.
+ * `start` is a small tile that shows the part of a big component where reading starts.
+ */
+export type OnPhone = 'wide' | 'low' | 'start';
+const ON_PHONE: Record<OnPhone, readonly string[]> = {
+  wide: [
+    'bulk-action-bar', 'calendar', 'combo-box', 'radio-card', 'address-fields', 'weekly-hours-editor', 'time-slot-picker', 'file-drop-zone', 'editor', 'map-pin-picker',
+    'list-view', 'timeline', 'data-grid', 'map-split', 'review-row', 'table', 'record-row', 'bar-chart', 'grouped-bar-chart', 'stacked-bar-chart', 'breakdown',
+    'chat-thread', 'conversation-empty', 'conversation-row', 'email-thread', 'editor-composer', 'composer-surface', 'file-preview',
+    'sidebar', 'filter-bar', 'display-options', 'app-frame', 'auth-layout', 'setup-checklist', 'empty-state',
+    'menu', 'sheet', 'record-drawer', 'alert-dialog', 'popover',
+  ],
+  low: ['date-range-picker', 'phone-field', 'property-field', 'property-editor', 'work-item-row', 'project-card', 'progress-ring', 'thread-header', 'steps', 'breadcrumbs', 'property-grid', 'kit-provider', 'tier-stepper', 'page-header'],
+  start: ['stat-card', 'record-preview', 'card', 'collapsible-card', 'accordion', 'resizable-group', 'page', 'peek', 'hover-card', 'overlay-host', 'email-message', 'toaster'],
+};
+const onPhone = new Map(Object.entries(ON_PHONE).flatMap(([how, slugs]) => slugs.map(slug => [slug, how as OnPhone] as const)));
+export const phoneSlugs = (): string[] => Object.values(ON_PHONE).flat();
+
 export const placedSlugs = (): string[] => [...PLACES.keys()];
 
 export function tileOf(component: Pick<IndexComponent, 'slug' | 'isPart'>): Tile {
   if (component.isPart) return {span: PART.span};
   const entry = PLACES.get(component.slug)?.entry;
-  return entry ? {span: entry[1], line: entry[2], ...entry[3]} : {span: UNPLACED.span};
+  return entry ? {span: entry[1], line: entry[2], ...entry[3], ...(onPhone.has(component.slug) ? {onPhone: onPhone.get(component.slug)!} : {})} : {span: UNPLACED.span};
 }
 
 const heightOf = (component: IndexComponent) => component.isPart ? PART.height : HEIGHTS.get(component.slug) ?? UNPLACED.height;
@@ -177,12 +199,15 @@ const RESULT = {span: 4, height: 260};
  */
 export function resultRows(ranked: readonly IndexComponent[]): GalleryRow[] {
   const entry = (component: IndexComponent) => {
-    const {line, width, crop} = tileOf(component);
+    const {line, width, crop, onPhone} = tileOf(component);
     return component.isPart
       ? {component, tile: {span: PART.span}, height: PART.height}
-      : {component, tile: {span: RESULT.span, line, width, crop: crop || heightOf(component) > RESULT.height}, height: RESULT.height};
+      : {component, tile: {span: RESULT.span, line, width, crop: crop || heightOf(component) > RESULT.height, ...(onPhone ? {onPhone} : {})}, height: RESULT.height};
   };
   const whole = ranked.filter(component => !component.isPart).map(entry);
   const parts = ranked.filter(component => component.isPart).map(entry);
   return (ranked[0]?.isPart ? [parts, whole] : [whole, parts]).flatMap(fill);
 }
+
+/** Tiles that share rows of two beside each other, such as the related components: all as high as the tallest needs, up to a limit. */
+export const sharedHeight = (slugs: readonly string[]): number => Math.min(340, Math.max(200, ...slugs.map(slug => HEIGHTS.get(slug) ?? UNPLACED.height)));

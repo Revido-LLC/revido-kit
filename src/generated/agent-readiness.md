@@ -216,8 +216,8 @@
 - **PropertyValue — composable:** No declared agent action or target adapter.
 - **Prose — documented:** No valid candidate tree: Element h1 is outside the Kit catalog.; Element h2 is outside the Kit catalog.; Prop dangerouslySetInnerHTML is not settable; use component events/actions.; Element p is outside the Kit catalog.
 - **Radio — composable:** No declared agent action or target adapter.
-- **RadioCard — documented:** No valid candidate tree: Prop value is not a literal or binding.
-- **RadioCardGroup — documented:** No valid candidate tree: Prop value is not a literal or binding.
+- **RadioCard — composable:** No declared agent action or target adapter.
+- **RadioCardGroup — composable:** No declared agent action or target adapter.
 - **RadioGroup — composable:** No declared agent action or target adapter.
 - **RadioGroupItem — composable:** No declared agent action or target adapter.
 - **RangeCalendar — composable:** No declared agent action or target adapter.

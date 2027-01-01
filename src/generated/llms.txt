@@ -89,7 +89,8 @@ fill that grows across the button while you hold.
 - [Radio](https://kit.revido.co/components/radio.md): One option of a RadioGroup: a 16px circle that fills cobalt with a white dot
 when selected.
 - [RadioCard](https://kit.revido.co/components/radio-card.md) [beta]: Radio options as cards with a leading logo, a title, a description and a trailing price.
-- [RadioCardGroup](https://kit.revido.co/components/radio-card-group.md) [beta]: A RadioGroup whose options are full-width cards (`RadioCard`).
+- [RadioCardGroup](https://kit.revido.co/components/radio-card-group.md) [beta]: A RadioGroup whose options are cards (`RadioCard`), stacked or side by side
+(`orientation="horizontal"`).
 - [RadioGroup](https://kit.revido.co/components/radio-group.md): Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.
 - [RadioGroupItem](https://kit.revido.co/components/radio-group-item.md): Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
 paired with a sibling `<label htmlFor>`).

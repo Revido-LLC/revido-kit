@@ -29663,6 +29663,11 @@
           "name": "Carrier choice",
           "description": "Each card has the carrier logo, a title, a line of description and the price; the selected card is tinted.",
           "code": "<RadioCardGroup label=\"Carrier\" value={value} onChange={setValue}>\n  <RadioCard value=\"dpd\" title=\"DPD Classic\" description=\"1-2 days\" leading={<Logo />} trailing=\"€6.20\" />\n</RadioCardGroup>"
+        },
+        {
+          "name": "Side by side",
+          "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+          "code": "<RadioCardGroup label=\"Plan\" orientation=\"horizontal\" defaultValue=\"team\">\n  <RadioCard value=\"solo\" title=\"Solo\" description=\"One person\" />\n  <RadioCard value=\"team\" title=\"Team\" description=\"Up to 20 people\" />\n  <RadioCard value=\"company\" title=\"Company\" description=\"No limit\" />\n</RadioCardGroup>"
         }
       ],
       "props": [
@@ -29750,8 +29755,8 @@
       "component": "RadioCardGroup",
       "category": "forms",
       "status": "beta",
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
-      "docs": "A RadioGroup whose options are full-width cards (`RadioCard`). Same props as\nRadioGroup: `label`, `description`, `errorMessage`, `value`, `onChange`.\nArrow keys move and select, like any radio group.\n\nUse when each option needs a logo, a description or a price (choose a\ncarrier, a plan). For short text-only options use RadioGroup.",
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`).",
+      "docs": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`). Same props as RadioGroup: `label`, `description`, `errorMessage`, `value`, `onChange`.\nArrow keys move and select, like any radio group.\n\nUse when each option needs a logo, a description or a price (choose a\ncarrier, a plan). For short text-only options use RadioGroup.",
       "whenToUse": [
         "Use RadioCardGroup when composing RadioCard.",
         "Choosing one option that needs a logo, a description or a price: carrier, plan, delivery method."
@@ -29849,6 +29854,14 @@
           "type": "((value: string) => void)",
           "required": false,
           "description": "Radix compatibility: prefer `onChange`.",
+          "source": "kit"
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "required": false,
+          "default": "\"vertical\"",
+          "description": "`vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row\nas fit: on a phone or in a narrow panel they stack. Arrow keys work the same.",
           "source": "kit"
         },
         {

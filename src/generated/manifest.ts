@@ -21555,13 +21555,20 @@ export const manifest: KitManifest = {
       "state": {"type":"object","properties":{"value":{"type":"string"}},"additionalProperties":false},
       "candidates": [
         {
-          "id": "radio-card/carrier-choice",
-          "description": "Each card has the carrier logo, a title, a line of description and the price; the selected card is tinted.",
-          "element": {"type":"RadioCard","props":{}},
-          "unsupported": "Prop value is not a literal or binding."
+          "id": "radio-card/side-by-side",
+          "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+          "element": {
+            "type": "RadioCardGroup",
+            "props": {"label":"Plan","orientation":"horizontal","defaultValue":"team"},
+            "children": [
+              {"type":"RadioCard","props":{"value":"solo","title":"Solo","description":"One person"}},
+              {"type":"RadioCard","props":{"value":"team","title":"Team","description":"Up to 20 people"}},
+              {"type":"RadioCard","props":{"value":"company","title":"Company","description":"No limit"}}
+            ]
+          }
         }
       ],
-      "readiness": "documented",
+      "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
@@ -21574,7 +21581,7 @@ export const manifest: KitManifest = {
       "status": "beta",
       "category": "forms",
       "import": "@revido/kit",
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`).",
       "whenToUse": ["Use RadioCardGroup in RadioCard."],
       "whenNotToUse": ["Use RadioCard for the full pattern."],
       "props": {
@@ -21585,6 +21592,12 @@ export const manifest: KitManifest = {
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
+          },
+          "orientation": {
+            "type": "string",
+            "enum": ["vertical","horizontal"],
+            "description": "`vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row\nas fit: on a phone or in a narrow panel they stack. Arrow keys work the same.",
+            "default": "vertical"
           },
           "className": {
             "type": "string",
@@ -21621,13 +21634,20 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "radio-card-group/carrier-choice",
-          "description": "Each card has the carrier logo, a title, a line of description and the price; the selected card is tinted.",
-          "element": {"type":"RadioCardGroup","props":{}},
-          "unsupported": "Prop value is not a literal or binding."
+          "id": "radio-card-group/side-by-side",
+          "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+          "element": {
+            "type": "RadioCardGroup",
+            "props": {"label":"Plan","orientation":"horizontal","defaultValue":"team"},
+            "children": [
+              {"type":"RadioCard","props":{"value":"solo","title":"Solo","description":"One person"}},
+              {"type":"RadioCard","props":{"value":"team","title":"Team","description":"Up to 20 people"}},
+              {"type":"RadioCard","props":{"value":"company","title":"Company","description":"No limit"}}
+            ]
+          }
         }
       ],
-      "readiness": "documented",
+      "readiness": "composable",
       "readinessReasons": ["Prop value is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},

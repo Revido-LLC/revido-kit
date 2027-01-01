@@ -22203,6 +22203,15 @@
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
         },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "description": "`vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row\nas fit: on a phone or in a narrow panel they stack. Arrow keys work the same.",
+          "default": "vertical"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -22262,7 +22271,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`)."
     },
     "RadioGroup": {
       "type": "object",

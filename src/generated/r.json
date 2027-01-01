@@ -1299,7 +1299,7 @@
         "name": "radio-card-group",
         "type": "registry:ui",
         "title": "RadioCardGroup",
-        "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
+        "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`)."
       },
       {
         "name": "radio-group",
@@ -8074,7 +8074,7 @@
       "name": "radio-card-group",
       "type": "registry:ui",
       "title": "RadioCardGroup",
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`).",
       "dependencies": [
         "@revido/kit"
       ],

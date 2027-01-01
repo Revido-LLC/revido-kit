@@ -23802,6 +23802,15 @@
             ],
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "vertical",
+              "horizontal"
+            ],
+            "description": "`vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row\nas fit: on a phone or in a narrow panel they stack. Arrow keys work the same.",
+            "default": "vertical"
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -23867,7 +23876,7 @@
         "description",
         "default"
       ],
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`).",
       "events": [
         "onChange",
         "onValueChange"
@@ -46310,6 +46319,102 @@
             "props": {
               "value": "l",
               "children": "Large"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "radio-card/side-by-side",
+      "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RadioCardGroup",
+            "props": {
+              "label": "Plan",
+              "orientation": "horizontal",
+              "defaultValue": "team"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-1": {
+            "type": "RadioCard",
+            "props": {
+              "value": "solo",
+              "title": "Solo",
+              "description": "One person"
+            }
+          },
+          "element-2": {
+            "type": "RadioCard",
+            "props": {
+              "value": "team",
+              "title": "Team",
+              "description": "Up to 20 people"
+            }
+          },
+          "element-3": {
+            "type": "RadioCard",
+            "props": {
+              "value": "company",
+              "title": "Company",
+              "description": "No limit"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "radio-card-group/side-by-side",
+      "description": "Short cards stand side by side, all equally wide, and stack where there is no room for two.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RadioCardGroup",
+            "props": {
+              "label": "Plan",
+              "orientation": "horizontal",
+              "defaultValue": "team"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-1": {
+            "type": "RadioCard",
+            "props": {
+              "value": "solo",
+              "title": "Solo",
+              "description": "One person"
+            }
+          },
+          "element-2": {
+            "type": "RadioCard",
+            "props": {
+              "value": "team",
+              "title": "Team",
+              "description": "Up to 20 people"
+            }
+          },
+          "element-3": {
+            "type": "RadioCard",
+            "props": {
+              "value": "company",
+              "title": "Company",
+              "description": "No limit"
             }
           }
         }

@@ -9737,6 +9737,7 @@ export const runtimeManifest: RuntimeManifest = {
           "label": {"x-kit":"node"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
+          "orientation": {"type":"string","enum":["vertical","horizontal"]},
           "className": {"type":"string"},
           "children": {"x-kit":"node"},
           "value": {"anyOf":[{"type":"string"},{"type":"null"}]},

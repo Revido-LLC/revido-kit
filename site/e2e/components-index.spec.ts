@@ -254,18 +254,60 @@ test.describe('components index',()=>{
   expect(problems).toEqual([]);
  });
 
- test('on a phone the row has the menu, the search and the filter, and the groups stand above it',async({page})=>{
-  await page.setViewportSize({width:390,height:844});
-  await page.goto('/components');
-  await expect(groups(page)).toBeHidden();
-  const above=page.getByRole('navigation',{name:'Groups'});
-  await expect(above.getByRole('link')).toHaveCount(9);
-  for(const link of await above.getByRole('link').all())expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await above.getByRole('link',{name:'Navigate'}).click();
-  await expect(page.getByRole('heading',{level:2,name:'Navigate'})).toBeInViewport();
-  for(const item of [toolbar(page).getByRole('button',{name:'Open components menu'}),search(page),toolbar(page).getByRole('button',{name:'Filter'})])await expect(item).toBeInViewport();
-  expect((await toolbar(page).boundingBox())!.height).toBeLessThanOrEqual(80);
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ test.describe('on a phone',()=>{
+  test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+
+  test('the groups stay under the header while the search row scrolls away',async({page})=>{
+   await page.goto('/components');
+   await firstPreview(page);
+   for(const item of [toolbar(page).getByRole('button',{name:'Open components menu'}),search(page),toolbar(page).getByRole('button',{name:'Filter'})])await expect(item).toBeInViewport();
+   const links=groups(page).getByRole('link');
+   await expect(links).toHaveCount(9);
+   for(const link of await links.all())expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+   await links.filter({hasText:'Records'}).tap();
+   await expect(links.filter({hasText:'Records'})).toHaveAttribute('aria-current','true');
+   await expect(links.filter({hasText:'Records'})).toBeInViewport();
+   const header=(await page.getByRole('banner',{name:'Revido Kit'}).boundingBox())!;
+   const field=(await search(page).boundingBox())!;
+   expect(field.y+field.height).toBeLessThanOrEqual(header.height);
+   const bar=(await toolbar(page).boundingBox())!;
+   const title=(await page.locator('#job-show-records-title').boundingBox())!;
+   expect((await groups(page).boundingBox())!.y).toBeGreaterThanOrEqual(header.height-1);
+   expect(title.y).toBeGreaterThanOrEqual(bar.y+bar.height);
+   // Header and groups together leave most of the screen to the list.
+   expect(bar.y+bar.height).toBeLessThanOrEqual(130);
+   // The others are one more tap away from here.
+   await links.filter({hasText:'Navigate'}).tap();
+   await expect(page.getByRole('heading',{level:2,name:'Navigate'})).toBeInViewport();
+  });
+
+  test('the field stays in sight while somebody searches',async({page})=>{
+   await page.goto('/components');
+   await firstPreview(page);
+   await search(page).fill('a');
+   await expect(page.locator('.gallery-toolbar[data-searching]')).toBeVisible();
+   await page.evaluate(()=>window.scrollTo(0,1500));
+   await expect(search(page)).toBeInViewport();
+  });
+
+  for(const [width,columns,most] of [[320,2,20000],[390,2,20000],[768,3,16000]] as const){
+   test(`the whole gallery is short enough to scan at ${width}px, and every preview fits its tile`,async({page})=>{
+    test.setTimeout(120000);
+    await page.setViewportSize({width,height:844});
+    await page.goto('/components');
+    await loadEveryPreview(page);
+    expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBeLessThanOrEqual(most);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await page.addStyleTag({content:'.gallery-stage{content-visibility:visible!important}'});
+    const tiles=await page.locator('section[data-job] .gallery-tile').evaluateAll(nodes=>nodes.map(node=>{
+     const box=(selector:string)=>node.querySelector(selector)!.getBoundingClientRect();
+     const [stage,preview,name]=[box('.gallery-stage'),box('.preview-stage'),node.querySelector<HTMLElement>('.gallery-name strong')!];
+     return {slug:name.textContent,left:Math.round(stage.left),cut:preview.left<stage.left-1||preview.right>stage.right+1||preview.top<stage.top-1,blank:preview.width<16||preview.height<4,name:name.offsetWidth>name.parentElement!.clientWidth};
+    }));
+    expect(new Set(tiles.map(item=>item.left)).size).toBe(columns);
+    expect(tiles.filter(item=>item.cut||item.blank||item.name)).toEqual([]);
+   });
+  }
  });
 
  test('the toolbar sits on the page surface rather than a box of its own',async({page})=>{

@@ -13,17 +13,19 @@
 [data-rows] .shade:last-child{border-start-end-radius:0}
 [data-rows] .shade:nth-child(10){border-start-end-radius:inherit}
 [data-rows] .shade:nth-child(11){border-end-start-radius:inherit}
-.shade:hover,.shade[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
+.shade[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
+@media(hover:hover){.shade:hover{box-shadow:inset 0 0 0 2px currentColor}}
 .shade:focus-visible{z-index:var(--layer-raised);outline:2px solid var(--ring);outline-offset:2px}
 /* The color itself stands apart: a very light or dark one does not fit in the row from light to dark.
    spacing-exception: one color stands apart in a row that has no gaps */
 .strip [data-yours]{margin-inline:var(--apart,.25rem);border-radius:.375rem}
 .compact [data-yours]{--apart:.125rem;border-radius:.1875rem}
-.step{font-weight:600}
+.step{font-weight:600;white-space:nowrap}
 .hex{overflow:hidden;white-space:nowrap}
 .compact [data-yours]::before{content:"";inline-size:.375rem;block-size:.375rem;border-radius:99px;background:currentColor}
 .strip .hex{display:none}
-@media(max-width:700px){
+/* Two strips stand side by side up to here, and twelve numbers of three digits do not fit in half a page. */
+@media(max-width:1280px){
   .strip [data-yours]{--apart:0}
   .strip{--row:3rem;grid-template-columns:repeat(6,minmax(0,1fr))}
   .strip[data-rows]{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -43,7 +45,8 @@
 .use{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.125rem;font-size:.8125rem;line-height:1.0625rem;font-weight:500}
 .use>span{display:flex;align-items:center;gap:.25rem}
 .large .shade:focus-visible{outline-color:currentColor;outline-offset:-4px}
-.large .shade:hover,.large .shade[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
+.large .shade[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
+@media(hover:hover){.large .shade:hover{box-shadow:inset 0 0 0 2px currentColor}}
 @media(max-width:1180px){
   .large{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:7.5rem}
   .large[data-rows]{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:7rem}

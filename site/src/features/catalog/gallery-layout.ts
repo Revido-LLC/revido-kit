@@ -4,6 +4,9 @@ import type {IndexComponent} from './index-model';
 /** A full row of the gallery holds this many columns. */
 export const COLUMNS = 12;
 
+/** The width of a preview that fills its stage to the edges, such as a map. */
+export const FILL = 9999;
+
 export type PosterColor = 'cobalt' | 'mint' | 'lime' | 'coral';
 
 /** How one component stands in the gallery. */
@@ -41,7 +44,7 @@ const ROWS: Record<JobId, readonly Row[]> = {
     {height: 180, tiles: [['phone-field', 4, 'A phone number with its country', {width: 300, min: 348}], ['country-select', 4, 'Every country, with its flag', {width: 280, min: 348}], ['one-time-code-field', 4, 'The code from a text message']]},
     {height: 180, tiles: [['recipient-fields', 5, 'To, Cc and Bcc', {width: 420}], ['multi-combo-box', 4, 'Search and pick several', {width: 320}], ['tag-field', 3, 'Words people type freely', {width: 232}]]},
     {height: 300, tiles: [['editor', 7, 'Rich text with mentions and tasks', {width: 560}], ['editor-read-only', 5, 'The same text, only to read', {width: 400}]]},
-    {height: 320, tiles: [['map-pin-picker', 6, 'Set one exact point', {width: 9999}], ['map-area-editor', 6, 'Draw a delivery zone', {width: 9999}]]},
+    {height: 320, tiles: [['map-pin-picker', 6, 'Set one exact point', {width: FILL}], ['map-area-editor', 6, 'Draw a delivery zone', {width: FILL}]]},
     {height: 180, tiles: [['search-field', 3, 'Filter a list in place', {width: 232}], ['editable-title', 3, 'Rename a record where it stands'], ['tier-stepper', 3, 'Step between a few sizes'], ['checkbox', 3, 'Yes or no in a form']]},
     {height: 170, tiles: [['property-select', 3, 'One property of a record'], ['property-number', 3, 'Hours or points in a record', {width: 130}], ['property-toggle', 2, 'Switch a property'], ['checkbox-indicator', 2, 'The check mark alone'], ['property-link', 2, 'An address to open', {width: 150}]]},
     {height: 230, tiles: [['property-field', 4, 'A label beside its control', {width: 300}], ['property-editor', 4, 'Short rich text in a record', {width: 300, min: 380}], ['editor-provider', 4, 'What people can mention in an editor', {width: 320}]]},
@@ -53,13 +56,13 @@ const ROWS: Record<JobId, readonly Row[]> = {
     {height: 340, tiles: [['list-view', 7, 'Rows with status, owner and keys', {width: 560}], ['timeline', 5, 'What happened, and when', {width: 380}]]},
     {height: 320, tiles: [['data-grid', 7, 'Edit records like a spreadsheet', {width: 560, crop: true}], ['description-list', 5, 'Facts as terms and values', {width: 380}]]},
     {height: 180, tiles: [['status', 4, 'The state of anything, defined once'], ['status-icon', 3, 'How far a task is'], ['amount', 3, 'Money with the right sign'], ['count-chip', 2, 'How many there are']]},
-    {height: 400, tiles: [['map-split', 8, 'A list beside its places on a map', {width: 9999}], ['map-marker', 4, 'A numbered pin', {width: 9999}]]},
-    {height: 260, tiles: [['map-view', 4, 'Where your records are', {width: 9999}], ['map-route', 4, 'The line between stops', {width: 9999}], ['map-area', 4, 'A zone or a region', {width: 9999}]]},
+    {height: 400, tiles: [['map-split', 8, 'A list beside its places on a map', {width: FILL}], ['map-marker', 4, 'A numbered pin', {width: FILL}]]},
+    {height: 260, tiles: [['map-view', 4, 'Where your records are', {width: FILL}], ['map-route', 4, 'The line between stops', {width: FILL}], ['map-area', 4, 'A zone or a region', {width: FILL}]]},
     {height: 260, tiles: [['project-card', 4, 'A project in a grid', {width: 300}], ['record-preview', 4, 'A record in short', {width: 300}], ['review-row', 4, 'Check before it is sent', {width: 340}]]},
     {height: 270, tiles: [['table', 6, 'A small table without controls', {width: 480}], ['record-row', 6, 'Mixed records in one list', {width: 480}]]},
     {height: 190, tiles: [['work-item-row', 6, 'Tasks inside a record', {width: 500}], ['property-value', 3, 'A fact beside its icon'], ['kbd', 3, 'The keys to press']]},
     {height: 170, tiles: [['icon', 3, 'One icon in every size and tone'], ['date-text', 3, 'A date the way people say it'], ['country-flag', 3, 'A flag beside a country'], ['inline-status', 3, 'A quiet remark on a value']]},
-    {height: 250, tiles: [['prose', 4, 'Headings, lists and quotes', {width: 300}], ['option', 4, 'One look for every choice', {width: 260}], ['map-provider', 4, 'Your map key, set once', {width: 9999}]]},
+    {height: 250, tiles: [['prose', 4, 'Headings, lists and quotes', {width: 300}], ['option', 4, 'One look for every choice', {width: 260}], ['map-provider', 4, 'Your map key, set once', {width: FILL}]]},
     {height: 160, tiles: [['announcement-badge', 4, 'Something new, with a link'], ['inline-rich-text', 4, 'Links and bold inside a line'], ['record-chip', 4, 'A record named in a sentence']]},
   ],
   'chart-and-measure': [
@@ -76,7 +79,7 @@ const ROWS: Record<JobId, readonly Row[]> = {
     {height: 220, tiles: [['editor-composer', 5, 'Write a comment and mention people', {width: 420}], ['composer-surface', 4, 'A reply that waits for you', {width: 340}], ['message-preview', 3, 'Look before you send', {width: 230}]]},
     {height: 190, tiles: [['chat-message-actions', 4, 'React, reply and more', {width: 300}], ['chat-reaction-picker', 4, 'Answer with an emoji'], ['chat-reply-preview', 4, 'What you are replying to', {width: 300}]]},
     {height: 170, tiles: [['audio-player', 4, 'A voice message with its wave', {width: 320}], ['attachment-card', 4, 'A file that was sent'], ['attachment-chip', 4, 'A file while it uploads', {width: 220}]]},
-    {height: 320, tiles: [['file-preview', 4, 'See a file without opening it', {width: 9999}], ['file-preview-dialog', 4, 'A file in a dialog', {width: 320}], ['attachment-preview', 4, 'An attachment in full', {width: 320}]]},
+    {height: 320, tiles: [['file-preview', 4, 'See a file without opening it', {width: FILL}], ['file-preview-dialog', 4, 'A file in a dialog', {width: 320}], ['attachment-preview', 4, 'An attachment in full', {width: 320}]]},
     {height: 260, tiles: [['model-picker', 4, 'Choose the AI model', {width: 280}], ['thread-header', 5, 'Who it is, and what to do', {width: 420}], ['context-meter', 3, 'Room left in the chat']]},
     {height: 170, tiles: [['launcher-button', 6, 'Open the assistant from anywhere'], ['citation-marker', 6, 'The source of a claim']]},
   ],
@@ -89,7 +92,7 @@ const ROWS: Record<JobId, readonly Row[]> = {
   ],
   'structure-a-page': [
     {height: 472, tiles: [['kanban-board', 12, 'Work in columns, one per status', {width: 1008, poster: 'coral', crop: true}]]},
-    {height: 380, tiles: [['app-frame', 7, 'Sidebar, header and page in one', {width: 9999}], ['auth-layout', 5, 'Sign in and set up', {width: 340}]]},
+    {height: 380, tiles: [['app-frame', 7, 'Sidebar, header and page in one', {width: FILL}], ['auth-layout', 5, 'Sign in and set up', {width: 340}]]},
     {height: 270, tiles: [['card', 4, 'A box for one subject', {width: 320}], ['collapsible-card', 4, 'A card that folds away', {width: 320}], ['accordion', 4, 'Details people open when needed', {width: 320}]]},
     {height: 260, tiles: [['resizable-group', 6, 'Panes people can resize', {width: 500}], ['page', 6, 'The frame of every page', {width: 500}]]},
     {height: 160, tiles: [['page-header', 6, 'The title and its actions', {width: 500}], ['view-toolbar', 6, 'Search, filter and display', {width: 500}]]},
@@ -105,9 +108,9 @@ const ROWS: Record<JobId, readonly Row[]> = {
   ],
   'layer-on-top': [
     {height: 360, tiles: [['dialog', 7, 'One short task in the middle', {width: 440}], ['menu', 5, 'Actions behind a button', {width: 240}]]},
-    {height: 400, tiles: [['sheet', 4, 'Edit beside the page', {width: 9999}], ['record-drawer', 4, 'A full record beside its list', {width: 9999}], ['peek', 4, 'A quick look at a row', {width: 9999}]]},
+    {height: 400, tiles: [['sheet', 4, 'Edit beside the page', {width: FILL}], ['record-drawer', 4, 'A full record beside its list', {width: FILL}], ['peek', 4, 'A quick look at a row', {width: FILL}]]},
     {height: 240, tiles: [['alert-dialog', 5, 'Ask before it is too late', {width: 380}], ['hover-card', 4, 'A preview on hover', {width: 300}], ['tooltip', 3, 'The name of an icon']]},
-    {height: 310, tiles: [['popover', 4, 'A small form at its button', {width: 260}], ['image-viewer', 4, 'Photos, large', {width: 9999}], ['overlay-host', 4, 'Menus that stay in their dialog', {width: 300}]]},
+    {height: 310, tiles: [['popover', 4, 'A small form at its button', {width: 260}], ['image-viewer', 4, 'Photos, large', {width: FILL}], ['overlay-host', 4, 'Menus that stay in their dialog', {width: 300}]]},
   ],
 };
 

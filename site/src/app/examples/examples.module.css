@@ -98,7 +98,7 @@
 .code [data-token=comment]{color:var(--foreground-tertiary)}
 .code [data-token=string]{color:var(--success-text,var(--success))}
 .code [data-token=keyword]{color:var(--foreground-tertiary)}
-.code [data-token=tag]{color:var(--primary)}
+.code [data-token=tag]{color:var(--primary-text)}
 @media(min-width:900px){.fileSelect{display:none}.fileTabs{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block-end:16px}}
 
 .arrow{display:inline-flex;align-items:center;gap:8px;padding-block:10px}
@@ -117,6 +117,9 @@
 .nextPicture{display:grid;justify-items:center;inline-size:100%;block-size:280px;overflow:hidden;border-radius:var(--site-round);background:var(--site-stage)}
 .nextPicture[data-phone]{padding-block-start:24px}
 .nextPicture[data-phone]>*{inline-size:240px;border-start-start-radius:24px;border-start-end-radius:24px}
+
+/* A smaller picture keeps to the side where reading starts. */
+:global([dir=rtl]) .pictureApp{transform-origin:100% 0}
 
 /* The app alone in the window */
 .fullApp{--screen-height:100dvh;block-size:100dvh;overflow:hidden}

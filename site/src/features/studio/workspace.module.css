@@ -125,6 +125,7 @@
   .chat { height: clamp(260px, calc(100dvh - 170px), 650px); }
   .layout[data-view='chat'] .preview, .layout[data-view='preview'] .chat { display: none; }
   .mobileViews {
+    --focus-clear: 0px;
     position: sticky;
     z-index: var(--layer-sticky);
     inset-block-start: var(--site-nav-height);

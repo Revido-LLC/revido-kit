@@ -30,9 +30,9 @@ export function ReleaseScreen() {
   const phone = useSyncExternalStore(onPhone, () => window.matchMedia(PHONE).matches, () => false);
   const [published, setPublished] = useState(false);
   return <SidebarProvider><PageProvider>
-    <AppFrame contentAs="div" sidebar={<Sidebar aria-label="Trailhead">
+    <AppFrame contentAs="div" sidebar={<Sidebar role="region" aria-label="Trailhead">
       <SidebarHeader><AppLogo icon={Rocket} name="Trailhead" /></SidebarHeader>
-      <SidebarContent><SidebarGroup>
+      <SidebarContent aria-label="Pages of Trailhead"><SidebarGroup>
         <SidebarItem icon={<Inbox />} count={3}>Inbox</SidebarItem>
         <SidebarItem icon={<Rocket />} aria-current="true">Releases</SidebarItem>
         <SidebarItem icon={<Route />}>Routes</SidebarItem>
@@ -40,7 +40,7 @@ export function ReleaseScreen() {
         <SidebarItem icon={<Users />}>People</SidebarItem>
       </SidebarGroup></SidebarContent>
     </Sidebar>}>
-      <PageBar headingLevel={3} crumbs={[{label: 'Winter release'}]} leading={<SidebarTrigger />} trailing={<Button size="sm" onPress={() => setPublished(now => !now)}>{published ? 'Take offline' : 'Publish'}</Button>} />
+      <PageBar headingLevel={2} crumbs={[{label: 'Winter release'}]} leading={<SidebarTrigger label="Open the menu of Trailhead" />} trailing={<Button size="sm" onPress={() => setPublished(now => !now)}>{published ? 'Take offline' : 'Publish'}</Button>} />
       <PageContent>
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <Card padding="md"><StackedBarChart title="Hikes and rides per week" data={phone ? WEEKS.slice(1) : WEEKS} series={[{id: 'hikes', label: 'Hikes'}, {id: 'rides', label: 'Rides'}]} /></Card>
@@ -50,7 +50,7 @@ export function ReleaseScreen() {
             <Switch defaultSelected>Tell the testers</Switch>
           </div></Card>
           <div className="flex min-w-0 flex-col gap-2 xl:col-span-2">
-            <SectionHeading level={4} title="In this release" count={WORK.length} />
+            <SectionHeading level={3} title="In this release" count={WORK.length} />
             <ListView aria-label="In this release" selectionMode="single" defaultSelectedKeys={['link']}>
               {WORK.map(({id, title, who, state, tone}) => <ListRow key={id} id={id} textValue={title} title={title} trailing={<span className="flex items-center gap-2"><Badge size="sm" tone={tone}>{state}</Badge><Avatar size="sm" name={who} /></span>} />)}
             </ListView>

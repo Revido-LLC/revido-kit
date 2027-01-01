@@ -27,7 +27,7 @@ export const INVOICES: Invoice[] = [
 export const totalOf = (invoice: Invoice) => invoice.lines.reduce((sum, {amount}) => sum + amount, 0);
 
 const EN = {
-  money: 'Money', overview: 'Overview', payments: 'Payments', invoices: 'Invoices', cards: 'Cards', menu: 'Menu', newInvoice: 'New invoice',
+  money: 'Money', overview: 'Overview', payments: 'Payments', invoices: 'Invoices', cards: 'Cards', pages: 'Pages of Tally', newInvoice: 'New invoice',
   search: 'Search invoices', status: 'Status', all: 'All', open: 'Open', late: 'Late', paid: 'Paid', filter: 'Filter',
   customer: 'Customer', number: 'Number', due: 'Due', amount: 'Amount', sent: 'Sent', email: 'Email', items: 'Items',
   remind: 'Send reminder', reminded: 'Reminder sent', markPaid: 'Mark as paid', back: 'Back to invoices', details: 'Invoice',
@@ -35,7 +35,7 @@ const EN = {
 };
 export type InvoiceWords = typeof EN;
 const AR: InvoiceWords = {
-  money: 'المال', overview: 'نظرة عامة', payments: 'المدفوعات', invoices: 'الفواتير', cards: 'البطاقات', menu: 'القائمة', newInvoice: 'فاتورة جديدة',
+  money: 'المال', overview: 'نظرة عامة', payments: 'المدفوعات', invoices: 'الفواتير', cards: 'البطاقات', pages: 'صفحات Tally', newInvoice: 'فاتورة جديدة',
   search: 'ابحث في الفواتير', status: 'الحالة', all: 'الكل', open: 'مفتوحة', late: 'متأخرة', paid: 'مدفوعة', filter: 'تصفية',
   customer: 'العميل', number: 'الرقم', due: 'الاستحقاق', amount: 'المبلغ', sent: 'الإرسال', email: 'البريد', items: 'البنود',
   remind: 'إرسال تذكير', reminded: 'تم إرسال التذكير', markPaid: 'تحديد كمدفوعة', back: 'العودة إلى الفواتير', details: 'فاتورة',

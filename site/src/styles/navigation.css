@@ -30,13 +30,20 @@
 :root:not(.dark) .theme-dots i:nth-child(n+3){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--foreground) 18%,transparent)}
 .appearance-toggle:is([data-hovered],[aria-expanded=true]) .theme-dots i{border-radius:2px}
 .appearance-toggle:is([data-hovered],[aria-expanded=true]) .theme-dots i:is(:nth-child(2),:nth-child(3)){border-radius:50%}
-.nav .site-search-trigger{gap:8px;justify-content:flex-start;inline-size:clamp(180px,17vw,260px);min-block-size:36px;padding-inline:12px 8px;border-color:transparent;background:var(--site-stage);color:var(--foreground-secondary);box-shadow:none}
+.nav .site-search-trigger{gap:8px;justify-content:flex-start;inline-size:clamp(180px,17vw,260px);min-block-size:36px;padding-inline:12px 8px;border-color:transparent;background:var(--site-stage);color:var(--foreground-secondary)}
+.nav .site-search-trigger:not(:focus-visible){box-shadow:none}
 .nav .site-search-trigger>kbd{margin-inline-start:auto} /* spacing-exception: pushes the shortcut to the far end inside a Kit button */
 .nav .mobile-menu-toggle{display:none}
+/* When a device sets its own colors, backgrounds are gone: the dots keep theirs and the current page gets a line. */
+.theme-dots,.theme-picture{forced-color-adjust:none}
+@media(forced-colors:active){.nav-content>nav a[aria-current=page],.mobile-navigation a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}}
 .site-skip{position:fixed;inset-block-start:8px;inset-inline-start:16px;z-index:var(--layer-modal)}
 .site-skip:not(:focus-within){clip-path:inset(50%);pointer-events:none}
 #main-content{scroll-margin-block-start:var(--site-nav-height)}
 #main-content:focus{outline:none}
+/* What the keyboard reaches stops in view, also on the way back up, and not behind the header. A sticky bar on a page
+   raises --focus-clear for its page; inside such a bar it is 0, or using the bar would move the page. */
+:where(#main-content,.site-footer) :where(a,button,input,select,textarea,[tabindex="0"]){scroll-margin-block:var(--focus-clear,calc(var(--site-nav-height) + 16px)) var(--focus-clear-end,16px)}
 /* In the catalog the first link starts exactly where the page's text does. */
 @media(min-width:768px){
   .site[data-catalog] .nav-inner{display:grid;grid-template-columns:calc(var(--sidebar-width) - 10px) minmax(0,1fr);gap:0}

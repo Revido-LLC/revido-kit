@@ -16,7 +16,7 @@ test.describe('pull the edge', () => {
     const handle = section.getByRole('separator', {name: 'Edge of the screen'});
     await expect(section.getByText(/^\d+ px wide$/)).toBeAttached({timeout: 30_000});
     await handle.scrollIntoViewIfNeeded();
-    await expect(section.getByRole('complementary', {name: 'Tally'})).toBeVisible();
+    await expect(section.getByRole('region', {name: 'Tally'})).toBeVisible();
     await expect(section.getByRole('radio', {name: 'Late'})).toBeVisible();
     const box = (await handle.boundingBox())!;
     const y = box.y + box.height / 2;
@@ -26,7 +26,7 @@ test.describe('pull the edge', () => {
     await page.mouse.move(box.x - 900, y, {steps: 5});
     await page.mouse.up();
     await expect.poll(() => windowWidth(page)).toBeLessThan(420);
-    await expect(section.getByRole('complementary', {name: 'Tally'})).toBeHidden();
+    await expect(section.getByRole('region', {name: 'Tally'})).toBeHidden();
     await expect(section.getByRole('radio', {name: 'Late'})).toBeHidden();
     await expect(section.getByRole('button', {name: 'Filter'})).toBeVisible();
     await expect(section.getByText('The table becomes a list', {exact: true})).toBeVisible();
@@ -65,7 +65,7 @@ test.describe('pull the edge', () => {
     await section.getByText('Arabic, right to left').click();
     await expect(section.locator('[dir=rtl][lang=ar]')).toBeVisible();
     await expect(section.getByRole('heading', {name: 'الفواتير'})).toBeVisible();
-    const [menu, table] = [await section.getByRole('complementary', {name: 'Tally'}).boundingBox(), await section.getByRole('grid').boundingBox()];
+    const [menu, table] = [await section.getByRole('region', {name: 'Tally'}).boundingBox(), await section.getByRole('grid').boundingBox()];
     expect(menu!.x).toBeGreaterThan(table!.x);
   });
 
@@ -87,7 +87,7 @@ test.describe('pull the edge', () => {
     await section.getByRole('slider', {name: 'Width'}).focus();
     await page.keyboard.press('End');
     await expect(section.getByText('Navigation, table and details side by side')).toBeVisible();
-    await expect(section.getByRole('complementary', {name: 'Tally'})).toBeVisible();
+    await expect(section.getByRole('region', {name: 'Tally'})).toBeVisible();
     await noSidewaysScroll(page);
   });
 });

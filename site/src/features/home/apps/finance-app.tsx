@@ -50,9 +50,9 @@ export function FinanceApp() {
     <PageProvider>
       <AppFrame
         contentAs="div"
-        sidebar={<Sidebar aria-label="Tally">
+        sidebar={<Sidebar role="region" aria-label="Tally">
           <SidebarHeader><AppLogo icon={Landmark} name="Tally" /></SidebarHeader>
-          <SidebarContent>
+          <SidebarContent aria-label="Pages of Tally">
             <SidebarGroup label="Money">
               <SidebarItem icon={<ChartNoAxesColumn />} aria-current="true">Overview</SidebarItem>
               <SidebarItem icon={<ArrowLeftRight />}>Payments</SidebarItem>
@@ -67,7 +67,7 @@ export function FinanceApp() {
           </SidebarContent>
         </Sidebar>}
       >
-        <PageBar headingLevel={3} crumbs={[{label: 'Overview'}]} leading={<SidebarTrigger />} trailing={<div className="flex items-center gap-2">
+        <PageBar headingLevel={2} crumbs={[{label: 'Overview'}]} leading={<SidebarTrigger label="Open the menu of Tally" />} trailing={<div className="flex items-center gap-2">
           <div className="max-sm:hidden">{periods}</div>
           <Button variant="outline" size="sm"><Icon as={Download} size="sm" />Export</Button>
         </div>} />
@@ -82,7 +82,7 @@ export function FinanceApp() {
               <StatCard label="Late" value={euro(facts.late)} detail="4 invoices" valueClassName={`${AMOUNT} text-destructive`} />
             </div>
             <Card padding="md"><ComboChart title="Money in and out" data={MONTHS.slice(facts.from).map(([label, income, spent]) => ({label, values: {in: income * 1000, out: spent * 1000}}))} series={SERIES} valueFormat={euro} highlight="Dec" /></Card>
-            <SectionHeading level={4} title="Latest payments" />
+            <SectionHeading level={3} title="Latest payments" />
             <DataTable aria-label="Latest payments" density="compact" data={PAYMENTS} columns={COLUMNS} columnAlign={{amount: 'end'}} />
           </div>
         </PageContent>

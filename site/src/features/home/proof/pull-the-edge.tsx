@@ -103,7 +103,7 @@ export function PullTheEdge() {
             onResize={({inPixels}) => setWidth(Math.round(inPixels) - GAP)}>
             <div className={styles.screen}>{screen}</div>
           </ResizablePanel>
-          <ResizableHandle id="pull-handle" aria-label="Edge of the screen" className={styles.edge}><span className={`${styles.grip} z-raised`}><Icon as={ChevronsLeftRight} tone="inherit" /></span></ResizableHandle>
+          <ResizableHandle id="pull-handle" aria-label="Edge of the screen" aria-valuetext={`${shown} pixels wide`} className={styles.edge}><span className={`${styles.grip} z-raised`}><Icon as={ChevronsLeftRight} tone="inherit" /></span></ResizableHandle>
           <ResizablePanel id="rest" minSize={REST}><div className={styles.beside}>{facts}</div></ResizablePanel>
         </ResizableGroup> : <div className={styles.zoom} style={{inlineSize: shown, blockSize: height / zoom, transform: zoom < 1 ? `scale(${zoom})` : undefined}}>{screen}</div>}
       </div>

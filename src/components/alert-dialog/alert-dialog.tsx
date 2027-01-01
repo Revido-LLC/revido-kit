@@ -65,6 +65,8 @@ export interface AlertDialogProps {
   defaultOpen?: boolean;
   /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
+  /** Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row. */
+  finalFocusRef?: RefObject<HTMLElement | null>;
   className?: string;
 }
 
@@ -93,6 +95,7 @@ export function AlertDialog({
   isOpen,
   defaultOpen,
   onOpenChange,
+  finalFocusRef,
   className,
 }: AlertDialogProps) {
   const t = useKitMessages();
@@ -119,6 +122,7 @@ export function AlertDialog({
             }
           : undefined
       }
+      finalFocusRef={finalFocusRef}
       className={className}
     >
       <DialogHeader>

@@ -5,7 +5,7 @@ import { UNSAFE_PortalProvider, useUNSAFE_PortalContext } from "react-aria/Porta
 import { useOverlayOutlet, type OverlayOutlet } from "../../providers/overlay-outlet";
 import { AlertDialog, type AlertDialogProps } from "./alert-dialog";
 
-export interface ConfirmOptions extends Pick<AlertDialogProps, "title" | "description" | "children" | "confirmLabel" | "cancelLabel" | "danger" | "confirmMode" | "holdDurationMs"> {
+export interface ConfirmOptions extends Pick<AlertDialogProps, "title" | "description" | "children" | "confirmLabel" | "cancelLabel" | "danger" | "confirmMode" | "holdDurationMs" | "finalFocusRef"> {
   /**
    * The work itself. The dialog stays open with a loading button until it is done, and closes. When it fails the dialog
    * stays open, so the person can try again: show the error in a toast and throw it again. As with `AlertDialog` the

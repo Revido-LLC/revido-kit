@@ -101,6 +101,7 @@ async function removeComment() {
     title: "Delete this comment?",
     description: "It is removed for everyone. This can't be undone.",
     onConfirm: () => api.deleteComment(comment.id),
+    finalFocusRef: listRef, // optional: where focus goes when the button that asked is gone
   });
   if (isDeleted) toast.success("Comment deleted");
 }`,

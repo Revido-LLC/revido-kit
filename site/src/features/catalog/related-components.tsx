@@ -17,7 +17,7 @@ export function RelatedComponents({components}: {components: readonly RelatedCom
   return <>
     {tiles.length > 0 ? <ul className="related-tiles" style={{'--row-height': `${sharedHeight(tiles.map(item => item.slug))}px`} as CSSProperties}>{tiles.map(item => {
       const {width, crop, onPhone} = tileOf(item);
-      return <li key={item.slug} data-on-phone={onPhone}>
+      return <li key={item.slug} data-on-phone={onPhone} style={{'--own-height': `${sharedHeight([item.slug])}px`} as CSSProperties}>
       <ComponentThumbnail slug={item.slug} job={item.job} fallback={item.summary} previewPolicy={item.previewPolicy} width={width} crop={crop} />
       <div>
         <Link variant="subtle" underline={false} href={`/components/${item.slug}`}>{item.name}</Link>

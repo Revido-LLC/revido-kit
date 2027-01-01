@@ -124,8 +124,8 @@
   .gallery-stage,.gallery-stage[data-poster]{--gallery-fit:1;place-items:center;block-size:108px;padding:12px;border-radius:var(--radius-card)}
   :is([data-on-phone=wide],[data-on-phone=low],[data-on-phone=window])>.gallery-stage{block-size:148px;padding:16px}
   [data-on-phone=low]>.gallery-stage{block-size:116px}
-  /* A few related tiles have the room the long gallery has not: an open window fits with its buttons. */
-  .related-tiles>[data-on-phone=wide]>.gallery-stage{block-size:248px}
+  /* A few related tiles have the room the long gallery has not: each large one is as high as its own row in the gallery, so a window or a sheet fits with its buttons. */
+  .related-tiles>[data-on-phone=wide]>.gallery-stage{block-size:max(248px,var(--own-height))}
   .gallery-stage[data-tall]{align-items:start}
   .gallery-stage .gallery-picture,.gallery-stage[data-crop] .gallery-picture,.gallery-stage[data-poster] .gallery-picture,.gallery-stage[data-poster][data-crop] .gallery-picture{inline-size:min(100%,var(--preview-width,100%));padding:0}
   [data-on-phone=start]>.gallery-stage{justify-items:start;align-items:start}

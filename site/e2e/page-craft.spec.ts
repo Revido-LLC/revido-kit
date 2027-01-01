@@ -52,6 +52,28 @@ for (const width of [320, 390]) {
   });
 }
 
+for (const width of [320, 345, 390]) {
+  test(`the sample apps have 44px to press on a phone of ${width}px`, async ({browser}) => {
+    const context = await browser.newContext({viewport: {width, height: 844}, hasTouch: true, isMobile: true});
+    const page = await context.newPage();
+    await page.goto('/');
+    const apps = page.getByRole('radiogroup', {name: 'Sample app'});
+    for (const name of ['Projects', 'Clinic', 'Finance', 'Support']) {
+      const app = apps.getByRole('radio', {name});
+      const size = await app.evaluate(option => {
+        const {left, top, width, height} = option.getBoundingClientRect();
+        const [x, y] = [left + width / 2, top + height / 2];
+        const reach = (dx: number, dy: number) => {let far = 0; while (far < 60 && option.contains(document.elementFromPoint(x + dx * (far + 1), y + dy * (far + 1)))) far++; return far;};
+        return {across: reach(-1, 0) + reach(1, 0) + 1, down: reach(0, -1) + reach(0, 1) + 1};
+      });
+      expect(size.across, name).toBeGreaterThanOrEqual(44);
+      expect(size.down, name).toBeGreaterThanOrEqual(44);
+    }
+    expect(await apps.evaluate(track => track.scrollWidth - track.clientWidth)).toBeLessThanOrEqual(1);
+    await context.close();
+  });
+}
+
 test('the page heading comes before every other heading on component pages', async ({page}) => {
   for (const path of ['/components', '/components/button', '/components/dialog-title']) {
     await page.goto(path);
@@ -132,11 +154,11 @@ test('the brand color further down /colors is part of the header, and links land
   }
 });
 
-for (const width of [390, 820, 1440]) {
+for (const width of [320, 390, 820, 1440]) {
   test(`related tiles show a small window whole at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height: 900});
     await page.goto('/components/dialog');
-    for (const [slug, last] of [['alert-dialog', 'Delete route'], ['popover', 'Save']] as const) {
+    for (const [slug, last] of [['alert-dialog', 'Delete route'], ['sheet', 'Save'], ['popover', 'Save']] as const) {
       const tile = page.locator('.related-tiles>li').filter({has: page.locator(`a[href="/components/${slug}"]`)});
       await tile.scrollIntoViewIfNeeded();
       await expect(tile.locator('[data-thumbnail=ready]')).toBeVisible();

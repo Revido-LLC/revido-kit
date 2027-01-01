@@ -51,15 +51,15 @@ test('header buttons are large enough for a finger on a phone',async({page})=>{
   }
 });
 
-test('the header gets its edge only while content passes under it',async({page})=>{
-  await page.emulateMedia({reducedMotion:'reduce'});
+test('the header keeps the color of the page while content passes under it',async({page})=>{
   await page.goto('/docs');
-  const edge=()=>page.locator('.nav').evaluate(element=>getComputedStyle(element,'::before').opacity);
-  expect(await edge()).toBe('0');
-  await page.evaluate(()=>scrollTo(0,400));
-  await expect.poll(edge).toBe('1');
-  await page.evaluate(()=>scrollTo(0,0));
-  await expect.poll(edge).toBe('0');
+  const ground=await page.locator('.site').evaluate(element=>getComputedStyle(element).backgroundColor);
+  for(const top of [0,400,0]){
+    await page.evaluate(y=>scrollTo(0,y),top);
+    await expect(page.locator('.nav')).toHaveCSS('background-color',ground);
+    await expect(page.locator('.nav')).toHaveCSS('opacity','1');
+    expect(await page.locator('.nav').evaluate(element=>getComputedStyle(element,'::before').content)).toBe('none');
+  }
 });
 
 test('links to sections that left the home page arrive at their new place',async({page})=>{

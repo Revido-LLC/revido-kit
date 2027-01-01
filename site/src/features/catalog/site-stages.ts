@@ -149,7 +149,8 @@ The snow came early, so @[Nora Lind](user:nora) checks every route **before Frid
 > The bridge at km 6 stays closed until spring.`;
 
 /** The code for the Editor stage, which has the controls of the Kit's own one and a document worth editing. */
-export const editorCode = ({variant, readOnly}: {variant?: unknown; readOnly?: unknown}) => `import { Editor, type ReferenceSource } from '@revido/kit/editor';
+export const editorCode = ({variant, readOnly}: {variant?: unknown; readOnly?: unknown}) => `import { Editor } from '@revido/kit/editor';
+import type { ReferenceSource } from '@revido/kit/editor';
 
 const people: ReferenceSource = {
   id: "user",

@@ -28,7 +28,10 @@ test('related components stand in tiles of one height', async ({page}) => {
   const tiles = page.locator('.related-tiles .gallery-stage');
   await expect(tiles.first()).toBeAttached();
   const heights = await tiles.evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().height)));
-  expect(new Set(heights)).toEqual(new Set([200]));
+  // One height for all of them, as tall as the tallest window among them needs.
+  expect(new Set(heights).size).toBe(1);
+  expect(heights[0]).toBeGreaterThanOrEqual(200);
+  expect(heights[0]).toBeLessThanOrEqual(340);
 });
 
 test('a map page shows a drawing and says what the real map needs', async ({page}) => {

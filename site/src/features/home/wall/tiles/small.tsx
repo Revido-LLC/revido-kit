@@ -7,7 +7,7 @@ import {
 } from '@revido/kit';
 import {Check, Flower2, Play} from 'lucide-react';
 
-const PLAN = [['Wall slides', '3 × 10'], ['Band rows', '3 × 12'], ['Doorway stretch', '2 × 30 s']] as const;
+const PLAN = [['Wall slides', '3 sets of 10'], ['Band rows', '3 sets of 12'], ['Doorway stretch', '2 times, 30 s']] as const;
 /** The one card in the full brand color, so a new color shows at once. */
 export function NextVisit() {
   const [isStarted, setStarted] = useState(false);

@@ -11,7 +11,11 @@ import {WorkflowDemo} from '../examples/workflow-demo';
 import {workflowExamples, type WorkflowSlug} from '../examples/workflow-examples';
 
 export interface Variant {id: string; label: string; theme: KitThemeSnapshot}
-interface Piece {name: string; render: () => ReactNode}
+interface Piece {
+  name: string;
+  /** `onReady` is for a piece that is a `screen`: its code comes after this, so at first it draws nothing. */
+  render: (onReady?: () => void) => ReactNode;
+}
 export type Loaded = {pieces: Piece[]} | {problem: string};
 /** Tells the page which preview of a component is on screen, or that it has none yet. */
 export type Settle = (slug: string, key: string | null) => void;
@@ -34,7 +38,7 @@ async function piecesOf(slug: string, examples: boolean): Promise<Piece[]> {
  */
 export async function loadPieces(slug: string, parent: string | undefined, examples: boolean, alone = false): Promise<Loaded> {
   const screen = screenOf(slug);
-  if (screen) return {pieces: [{name: screen.title, render: () => <WorkflowDemo workflow={slug as WorkflowSlug} />}]};
+  if (screen) return {pieces: [{name: screen.title, render: onReady => <WorkflowDemo workflow={slug as WorkflowSlug} onReady={onReady} />}]};
   if (!alone && (actsOnMountPreview(slug) || (parent && actsOnMountPreview(parent)))) return {problem: 'This one opens a dialog or takes focus by itself. See it on its own page.'};
   const own = await piecesOf(slug, examples);
   if (own.length > 0) return {pieces: own};

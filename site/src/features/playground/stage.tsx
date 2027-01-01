@@ -1,7 +1,7 @@
 'use client';
 
 import './font-files';
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {KitProvider, KitThemeScope, SectionHeading} from '@revido/kit';
 import {createKitThemeSnapshot} from '@revido/kit/tokens';
 import {PreviewBoundary} from '../catalog/preview-boundary';
@@ -18,6 +18,11 @@ const tell = (message: StageMessage) => window.parent.postMessage(message, windo
 const at = (element: Element) => `${Math.round(element.scrollLeft)} ${Math.round(element.scrollTop)}`;
 
 export interface StageEntry {slug: string; name: string; parent?: string; isScreen?: boolean}
+
+function Shown({onShown}: {onShown: () => void}) {
+  useEffect(() => onShown(), [onShown]);
+  return null;
+}
 
 /** The page inside the editor's frame: a screen or some components in one theme, at the frame's own window size. */
 export function Stage({entries}: {entries: readonly StageEntry[]}) {
@@ -87,7 +92,13 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
     // The content follows the key; the rest of the view changes far more often.
   }, [key, names]);
 
-  const drawn = content?.key ?? null;
+  const only = content?.loaded.length === 1 ? content.loaded[0]! : undefined;
+  const wholeScreen = only && screenOf(only.slug) && 'pieces' in only.loaded ? only.loaded.pieces[0] : undefined;
+  const contentDrawn = content?.key ?? null;
+  // A screen brings its code later. Until then the page is an empty box, and the editor keeps its loading sign over it.
+  const [screenDrawn, setScreenDrawn] = useState<string | null>(null);
+  const onScreen = useCallback(() => setScreenDrawn(contentDrawn), [contentDrawn]);
+  const drawn = !wholeScreen || screenDrawn === contentDrawn ? contentDrawn : null;
   useEffect(() => {
     if (!drawn) return;
     tell({kit: 'settled', key: drawn});
@@ -106,12 +117,10 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
   const theme = useMemo(() => look && mode && createKitThemeSnapshot(themeFromLook(look), mode), [look, mode]);
   if (!view || !theme || !content) return <div data-playground="stage" />;
 
-  const only = content.loaded.length === 1 ? content.loaded[0]! : undefined;
-  const wholeScreen = only && screenOf(only.slug) && 'pieces' in only.loaded ? only.loaded.pieces[0] : undefined;
   return <div ref={root} data-playground="stage" data-look={`theme-${view.mode}`} data-editing={view.editing || undefined}>
     <KitThemeScope theme={theme}><div data-slot="stage-page" className="min-h-dvh bg-background text-body text-foreground [--screen-height:100dvh]"><KitProvider>
       {wholeScreen
-        ? <PreviewBoundary fallback={<span data-problem>This screen could not be drawn.</span>}>{wholeScreen.render()}</PreviewBoundary>
+        ? <PreviewBoundary fallback={<><span data-problem>This screen could not be drawn.</span><Shown onShown={onScreen} /></>}>{wholeScreen.render(onScreen)}</PreviewBoundary>
         : <div className="flex min-h-dvh flex-col justify-center gap-10 p-6 sm:p-10">
           {content.loaded.length === 0 && <p className="text-body text-foreground-tertiary">Choose something to see it in this theme.</p>}
           {content.loaded.map(({slug, name, loaded}) => <section key={slug} data-specimen={slug} aria-label={name} className="flex min-w-0 flex-col gap-4">

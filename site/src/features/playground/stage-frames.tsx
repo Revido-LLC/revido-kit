@@ -64,6 +64,7 @@ export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: re
   const [divider, setDivider] = useState(50);
   const [scrolled] = useState(startPlaces);
   const [drawn, setDrawn] = useState<ReadonlySet<string>>(() => new Set());
+  const [attempt, setAttempt] = useState(0);
   const onDrawn = useCallback((side: string) => setDrawn(current => current.has(side) ? current : new Set([...current, side])), []);
   useLayoutEffect(() => {
     const element = area.current!;
@@ -99,9 +100,9 @@ export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: re
 
   return <div ref={area} className={styles.stage}>
     {room.width > 0 && <div className={styles.named}>{split && <div className={styles.names} style={{inlineSize: shown.width, blockSize: NAMES}}><span>{sides[0]!.label}</span><span>{sides[1]!.label}</span></div>}<div data-device className={styles.device} data-narrow={narrow || undefined} style={shown}>
-      <AppWait isDrawn={sides.every(side => drawn.has(side.id))} />
+      <AppWait isDrawn={sides.every(side => drawn.has(side.id))} attempt={attempt} onRetry={() => {setDrawn(new Set()); setAttempt(attempt + 1);}} />
       {/* The right side comes first and stays the same frame when the left one comes and goes. */}
-      {[...sides].reverse().map((side, index) => <Frame key={index === 0 ? 'main' : 'other'} side={side} title={split ? `${app}, ${side.label.toLowerCase()}` : app} size={size} scrolled={scrolled} onDrawn={onDrawn} onMessage={onMessage} clip={index === 1 ? `inset(0 ${100 - divider}% 0 0)` : undefined} />)}
+      {[...sides].reverse().map((side, index) => <Frame key={`${index === 0 ? 'main' : 'other'} ${attempt}`} side={side} title={split ? `${app}, ${side.label.toLowerCase()}` : app} size={size} scrolled={scrolled} onDrawn={onDrawn} onMessage={onMessage} clip={index === 1 ? `inset(0 ${100 - divider}% 0 0)` : undefined} />)}
       {split && <>
         <div role="slider" tabIndex={0} aria-label={`${sides[0]!.label} and ${sides[1]!.label.toLowerCase()}`} aria-valuemin={2} aria-valuemax={98} aria-valuenow={Math.round(divider)} aria-valuetext={`${Math.round(divider)}% ${sides[0]!.label.toLowerCase()}`}
           className={styles.divider} style={{insetInlineStart: `${divider}%`}} onKeyDown={step} onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)} onPointerMove={drag}>

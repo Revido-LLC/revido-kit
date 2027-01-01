@@ -53,7 +53,7 @@ export function ExampleStage({slug, title, dark}: {slug: WorkflowSlug; title: st
       </div>
     </div>
     <div className={styles.demoStage} data-size={size} style={{'--stage': `var(--poster-${poster})`, '--stage-ink': `var(--poster-${poster}-ink)`} as CSSProperties}>
-      <div className={size === 'phone' ? styles.phone : styles.window}><AppWait isDrawn={drawnRun === run} /><iframe key={run} ref={frame} src={appPath(slug)} title={`${title} app`} /></div>
+      <div className={size === 'phone' ? styles.phone : styles.window}><AppWait isDrawn={drawnRun === run} attempt={run} onRetry={() => setRun(run + 1)} /><iframe key={run} ref={frame} src={appPath(slug)} title={`${title} app`} /></div>
       <p>{view.look === 'own' ? facts.join(', ') : view.look === 'kit' ? 'The Kit without a theme' : `The same theme in ${dark ? 'light' : 'dark'}`}</p>
     </div>
   </section>;

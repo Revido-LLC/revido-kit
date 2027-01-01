@@ -11,7 +11,10 @@ export function mirrorSubmenuKeys(list: HTMLElement, language: "ltr" | "rtl"): (
   const sent = new WeakSet<Event>();
   const onKeyDown = (event: KeyboardEvent) => {
     const key = MIRRORED[event.key];
-    if (!key || sent.has(event) || !(event.target instanceof Element) || directionOf(list) === language) return;
+    if (!key || sent.has(event) || !(event.target instanceof Element)) return;
+    // Unknown, as in jsdom, counts as the direction of the language.
+    const direction = directionOf(list);
+    if (!direction || direction === language) return;
     // Only the keys of a submenu: on its own item, and inside it.
     if (!event.target.closest("[aria-haspopup]") && !list.closest("[data-trigger=SubmenuTrigger]")) return;
     event.preventDefault();

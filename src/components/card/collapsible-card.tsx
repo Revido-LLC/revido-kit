@@ -48,6 +48,10 @@ export interface CollapsibleCardProps extends Omit<HTMLAttributes<HTMLDivElement
   children: ReactNode;
 }
 
+/** The arrow is 8px smaller on each side than its button. The header gives that back at its end, so the arrow itself,
+    and not its empty button, stands on the card's edge, above what the body ends with. */
+const ARROW_ON_EDGE = "pe-[calc(var(--card-inset,var(--size-step-6))-var(--size-step-2))]";
+
 /**
  * A Card whose body can be expanded or collapsed from a trailing header chevron.
  * It opens and closes with a smooth height. Once collapsed, the body unmounts, so its state starts fresh next time.
@@ -106,7 +110,7 @@ function CollapsibleCardRegion({
     >
       {/* The summary and the chevron are a 24px row. What the title's line is less high is its own space above it, taken
           from the header's, so they share one center line and the title stays where it is in every Card. */}
-      <CardHeader className={cn("grid-rows-[auto] [--title-inset:calc((var(--size-step-6)-var(--card-title-line))/2)] pt-[calc(var(--card-inset,var(--size-step-6))-var(--title-inset))]", "transition-[padding] duration-(--duration-slow) ease-emphasized motion-reduce:transition-none", titleSize === "large" && "[--card-title-line:var(--size-step-6)]", !expanded && "pb-6")}>
+      <CardHeader className={cn("grid-rows-[auto] [--title-inset:calc((var(--size-step-6)-var(--card-title-line))/2)] pt-[calc(var(--card-inset,var(--size-step-6))-var(--title-inset))]", "transition-[padding] duration-(--duration-slow) ease-emphasized motion-reduce:transition-none", titleSize === "large" && "[--card-title-line:var(--size-step-6)]", ARROW_ON_EDGE, !expanded && "pb-6")}>
         <div className="flex min-h-[calc(var(--size-step-6)+var(--title-inset))] min-w-0 flex-wrap content-start items-start gap-x-2 gap-y-2">
           <div className="flex min-w-0 grow basis-(--size-step-32) flex-col gap-2 pt-(--title-inset)">
             <CardTitle size={titleSize}>{title}</CardTitle>

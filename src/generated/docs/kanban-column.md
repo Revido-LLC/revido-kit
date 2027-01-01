@@ -9,7 +9,7 @@
 
 A status lane with a labelled header and independently scrolling body.
 Width is the --kanban-column-width token, defaulting to 80 spacing units
-(320px in the Kit theme). Override the token for a whole board, not each
+(320px in the Kit theme), and less on a small phone, so the next lane shows at the edge. Override the token for a whole board, not each
 column's width utility. App drag/drop refs and state are optional.
 
 ## When to use

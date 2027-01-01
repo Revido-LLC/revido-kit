@@ -26,7 +26,8 @@ for (const dir of ["ltr", "rtl"]) test(`a collapsible card keeps its count and c
   expect(cards).toHaveLength(6);
   for (const card of cards) {
     expect(Math.abs(card.chevron), JSON.stringify(card)).toBeLessThan(0.6);
-    expect(card.toEnd).toBe(25);
+    // The button reaches 8px past the inset, so its arrow stands on it.
+    expect(card.toEnd).toBe(17);
     // Only a badge that leaves the title no room goes under it.
     if (card.width === 240 && card.slot === "collapsible-card") expect(card.below).toBe(true);
     else expect(Math.abs(card.summary), JSON.stringify(card)).toBeLessThan(0.6);

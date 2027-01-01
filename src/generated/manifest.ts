@@ -29267,7 +29267,7 @@ export const manifest: KitManifest = {
         {
           "id": "stat-card/in-a-narrow-place",
           "description": "A number stays whole: it gets smaller where the card has no room for it at full size.",
-          "element": {"type":"StatCard","props":{"label":"Revenue","value":"€1.284.500,00"}}
+          "element": {"type":"StatCard","props":{"label":"Revenue","value":"€1,284,500.00"}}
         }
       ],
       "readiness": "composable",

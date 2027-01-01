@@ -69,6 +69,9 @@ export interface SetupChecklistProps extends Omit<HTMLAttributes<HTMLDivElement>
   collapseLabel?: string;
 }
 
+/** On a phone the button goes below the text and starts where the title does: the 16px icon and its 8px gap further in. */
+const ACTION_UNDER_TITLE = "max-sm:ps-(--size-step-6)";
+
 /**
  * Reusable onboarding or setup checklist card built on CollapsibleCard and ChecklistProgress.
  * Highlights the first incomplete step with a primary action button and surfaces optional
@@ -130,45 +133,48 @@ export function SetupChecklist({
                 hasAction && "flex-col sm:flex-row",
               )}
             >
-              <div className={cn("flex min-w-0 flex-col gap-1", hasAction ? "w-full sm:flex-1" : "flex-1")}>
-                <div className="flex items-center gap-2 text-sm font-medium">
+              <div className={cn("flex min-w-0 items-start gap-2", hasAction ? "w-full sm:flex-1" : "flex-1")}>
+                {/* As high as the title's first line, so the icon stays on it when the title wraps. */}
+                <span className="flex h-lh shrink-0 items-center text-sm font-medium">
                   <Icon
                     as={step.done ? CircleCheck : Circle}
                     tone={step.done ? "success" : "tertiary"}
                   />
+                </span>
+                <div data-slot="setup-checklist-step-text" className="flex min-w-0 flex-1 flex-col gap-1">
                   <span
                     className={cn(
-                      "min-w-0 break-words",
+                      "text-sm font-medium break-words",
                       step.done ? "text-foreground-secondary" : "text-foreground",
                     )}
                   >
                     {step.title}
                   </span>
+                  {step.description ? (
+                    <p className="m-0 text-body text-foreground-tertiary">{step.description}</p>
+                  ) : null}
+                  {pendingItems.length > 0 ? (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      <span className="text-xs text-foreground-tertiary">
+                        {step.pendingLabel ?? t("Remaining")}
+                      </span>
+                      {visiblePending.map((item) => (
+                        <Badge key={item.id} variant="outline" size="sm">
+                          <Link href={item.href} underline={false} variant="subtle">
+                            {item.name}
+                          </Link>
+                        </Badge>
+                      ))}
+                      {more > 0 ? (
+                        <Badge variant="soft" tone="neutral" size="sm">
+                          +{t("{count} more", { count: more })}
+                        </Badge>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
-                {step.description ? (
-                  <p className="m-0 text-body text-foreground-tertiary">{step.description}</p>
-                ) : null}
-                {pendingItems.length > 0 ? (
-                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="text-xs text-foreground-tertiary">
-                      {step.pendingLabel ?? t("Remaining")}
-                    </span>
-                    {visiblePending.map((item) => (
-                      <Badge key={item.id} variant="outline" size="sm">
-                        <Link href={item.href} underline={false} variant="subtle">
-                          {item.name}
-                        </Link>
-                      </Badge>
-                    ))}
-                    {more > 0 ? (
-                      <Badge variant="soft" tone="neutral" size="sm">
-                        +{t("{count} more", { count: more })}
-                      </Badge>
-                    ) : null}
-                  </div>
-                ) : null}
               </div>
-              <div className="flex max-w-full flex-none items-center">
+              <div className={cn("flex max-w-full flex-none items-center", hasAction && ACTION_UNDER_TITLE)}>
                 {step.done ? (
                   <Badge variant="soft" tone="success" size="sm">
                     {resolvedDoneLabel}

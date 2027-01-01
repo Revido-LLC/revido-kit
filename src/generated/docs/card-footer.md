@@ -61,7 +61,7 @@ Usage fragment · Supply the application values shown below.
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">

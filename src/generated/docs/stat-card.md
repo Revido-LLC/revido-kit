@@ -78,7 +78,7 @@ A number stays whole: it gets smaller where the card has no room for it at full 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<StatCard label="Revenue" value="€1.284.500,00" />
+<StatCard label="Revenue" value="€1,284,500.00" />
 ```
 
 ### Aligned footer actions

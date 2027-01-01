@@ -84,7 +84,7 @@ describe("KanbanColumn", () => {
       <KanbanEmptyState isOver message="No modules" />
     </KanbanColumn>);
     const column = screen.getByRole("region", { name: "Doing" });
-    expect(column).toHaveStyle({ width: "var(--kanban-column-width, calc(var(--spacing) * 80))" });
+    expect(column).toHaveStyle({ width: "var(--kanban-column-width, min(calc(var(--spacing) * 80), calc(100% - var(--spacing) * 8)))" });
     expect(column).toHaveClass("snap-start", "h-full", "min-h-0");
     expect(column.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     expect(screen.getByLabelText("16 features in this column's modules")).toHaveTextContent("(16)");

@@ -24,7 +24,7 @@ export interface ColorPickerProps {
   /** Optional hex colors offered as quick picks under the other controls. */
   presets?: string[];
   /**
-   * Shows the controls in the page itself, without a button and a popover, such as in a settings panel. `size`,
+   * Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,
    * `variant`, `onOpenChange` and `ref` are about the button and do nothing then.
    */
   inline?: boolean;
@@ -116,7 +116,7 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
 
   if (inline) {
     return (
-      <div role="group" aria-label={ariaLabel} data-slot="color-picker" data-disabled={isDisabled || undefined} className={cn("w-full max-w-(--popover-width-xs) data-disabled:opacity-50", className)}>
+      <div role="group" aria-label={ariaLabel} data-slot="color-picker" data-disabled={isDisabled || undefined} className={cn("data-disabled:opacity-50", className)}>
         <AriaColorPicker value={color} onChange={change}>
           <ColorPickerPanel presets={presets} isDisabled={isDisabled} />
         </AriaColorPicker>

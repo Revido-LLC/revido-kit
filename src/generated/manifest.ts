@@ -5086,7 +5086,7 @@ export const manifest: KitManifest = {
           "presets": {"type":"array","items":{"type":"string"},"description":"Optional hex colors offered as quick picks under the other controls."},
           "inline": {
             "type": "boolean",
-            "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
+            "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
             "default": false
           },
           "className": {

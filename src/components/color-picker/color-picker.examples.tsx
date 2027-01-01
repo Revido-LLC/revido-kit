@@ -57,7 +57,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "In the page",
       description: "`inline` shows the controls without a button and a popover, for a settings panel that is about the color.",
-      render: () => <div className="flex flex-wrap gap-6"><InlineColor /><InlineColor isDisabled /></div>,
+      render: () => <div className="grid max-w-xl gap-6 sm:grid-cols-2"><InlineColor /><InlineColor isDisabled /></div>,
       code: `<ColorPicker inline aria-label="Accent color" value={color} onChange={setColor} presets={brandColors} />`,
     },
     {

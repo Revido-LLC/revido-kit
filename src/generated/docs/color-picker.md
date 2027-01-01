@@ -43,7 +43,7 @@ color descriptions and keyboard behavior for each channel.
 | `onChange` (required) | `(hex: string) => void` |  | Called with an uppercase six-digit hex string when a color is picked. |
 | `value` (required) | `string` |  | Current color as a hex string. |
 | `className` | `string` |  | Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
-| `inline` | `boolean` | `false` | Shows the controls in the page itself, without a button and a popover, such as in a settings panel. `size`, `variant`, `onOpenChange` and `ref` are about the button and do nothing then. |
+| `inline` | `boolean` | `false` | Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`, `variant`, `onOpenChange` and `ref` are about the button and do nothing then. |
 | `isDisabled` | `boolean` |  | Disables the swatch trigger, or the controls with `inline`. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the popover opens or closes, for example to return focus to the content being edited. |
 | `presets` | `string[]` |  | Optional hex colors offered as quick picks under the other controls. |
@@ -133,7 +133,7 @@ Usage fragment · Supply the application values shown below.
     },
     "inline": {
       "type": "boolean",
-      "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
+      "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
       "default": false
     },
     "className": {

@@ -42215,19 +42215,6 @@ Usage fragment · Supply the application values shown below.
 </ListView>
 ```
 
-### People beside the open record
-
-`disallowEmptySelection` keeps the open row selected when it is pressed again, for a list beside the record it opens. `leading` takes a semantic visual or an element, such as a larger `Avatar`.
-
-Usage fragment · Supply the application values shown below.
-
-```tsx
-<ListView aria-label="People" selectionMode="single" selectionBehavior="replace" disallowEmptySelection
-  selectedKeys={[personId]} onSelectionChange={openPerson}>
-  <ListRow id="ana" title="Ana Costa" subtitle="QA" leading={<Avatar name="Ana Costa" size="lg" />} />
-</ListView>
-```
-
 ### With property slots
 
 Shows with property slots with ListView. Use it for issue / task / lead lists with inline status and assignee.

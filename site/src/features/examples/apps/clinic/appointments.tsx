@@ -1,8 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {parseDate, type CalendarDate} from '@internationalized/date';
-import {Button, Calendar, Card, EmptyState, Icon, ListRow, ListView, SectionHeading, Select, Status, TextField, TimeSlotPicker, formatDate} from '@revido/kit';
+import {Button, Calendar, Card, EmptyState, Icon, ListRow, ListView, SectionHeading, Select, Status, TextField, TimeSlotPicker, formatDate, parseDate, type CalendarDate} from '@revido/kit';
 import {CalendarX, ChevronLeft, ChevronRight, Coffee} from 'lucide-react';
 import {PATIENTS, TODAY, ZONE, visitStatuses, type Visit} from './data';
 

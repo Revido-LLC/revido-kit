@@ -9,7 +9,7 @@ export const { meta, examples } = defineExamples(
     preview: () => (
       <StatCard
         label="Receivables"
-        value="$73.5k"
+        value="€73.5k"
         detail="12 open"
         action={<StatCardAction onPress={() => undefined}>View outstanding</StatCardAction>}
         className="w-full"
@@ -34,7 +34,7 @@ export const { meta, examples } = defineExamples(
     related: ["Card", "PageSummary", "Badge", "Button", "StatCardAction"],
     controls: {
       label: { type: "text", default: "Pipeline" },
-      value: { type: "text", default: "$128k" },
+      value: { type: "text", default: "€128k" },
       detail: { type: "text", default: "12 open deals" },
     },
     playground: ({ label, value, detail }) => (
@@ -71,13 +71,13 @@ export const { meta, examples } = defineExamples(
       description: "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       render: () => (
         <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
-          <StatCard label="Pipeline" value="$128k" detail="12 open" />
-          <StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />
+          <StatCard label="Pipeline" value="€128k" detail="12 open" />
+          <StatCard label="Won (MTD)" value="€42k" detail="+8%" valueClassName="text-success" />
           <StatCard label="Overdue" value="3" detail="Need follow-up" valueClassName="text-destructive" />
         </div>
       ),
-      code: `<StatCard label="Pipeline" value="$128k" detail="12 open" />
-<StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />`,
+      code: `<StatCard label="Pipeline" value="€128k" detail="12 open" />
+<StatCard label="Won (MTD)" value="€42k" detail="+8%" valueClassName="text-success" />`,
     },
     {
       name: "In a narrow place",
@@ -97,13 +97,13 @@ export const { meta, examples } = defineExamples(
         <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
           <StatCard
             label="Receivables"
-            value="$73.5k"
+            value="€73.5k"
             detail="12 open"
             action={<StatCardAction onPress={() => undefined}>View outstanding</StatCardAction>}
           />
           <StatCard
             label="Paid"
-            value="$42k"
+            value="€42k"
             action={<StatCardAction onPress={() => undefined}>View paid</StatCardAction>}
           />
           <StatCard
@@ -116,7 +116,7 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<StatCard
   label="Receivables"
-  value="$73.5k"
+  value="€73.5k"
   detail="12 open"
   action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}
 />`,

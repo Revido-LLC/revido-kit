@@ -65,7 +65,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <Card>
   <CardHeader>
-    <CardTitle>Xero</CardTitle>
+    <CardTitle>Tally</CardTitle>
     <CardDescription>The accounting organisation invoices are sent to.</CardDescription>
   </CardHeader>
   <CardContent>
@@ -73,7 +73,7 @@ Usage fragment · Supply the application values shown below.
       items={[
         { term: "Organisation", details: "Revido Studio B.V." },
         { term: "Status", details: <Badge tone="success">Connected</Badge> },
-        { term: "Connected by", details: "sam@example.com" },
+        { term: "Connected by", details: "sam@trailhead.example" },
         { term: "Last synced", details: "24 Nov 2026, 09:12" },
       ]}
     />

@@ -1004,7 +1004,7 @@ const [open, setOpen] = useState<RecordSummary | null>(summary);
 
 ## Candidates
 
-- `record-peek/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-peek/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section. (documented: Prop summary is not a literal or binding.)
 
 ## Unsupported props
 

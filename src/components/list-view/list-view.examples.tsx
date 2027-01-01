@@ -13,8 +13,8 @@ import { reorderListItems } from "./reorder";
 
 const ITEMS = [
   { id: "1", title: "Wire peek resize cookie", category: "in-progress" as const, assignee: "Rodrigo" },
-  { id: "2", title: "DataTable pagination", category: "todo" as const, assignee: "Ada" },
-  { id: "3", title: "Shortcut help dialog", category: "done" as const, assignee: "Grace" },
+  { id: "2", title: "DataTable pagination", category: "todo" as const, assignee: "Nora" },
+  { id: "3", title: "Shortcut help dialog", category: "done" as const, assignee: "Priya" },
 ];
 
 function BasicDemo() {
@@ -156,7 +156,7 @@ export const { meta, examples } = defineExamples(
         <Card className="w-full max-w-xl">
           <CardHeader><CardTitle size="large"><h2>Requests</h2></CardTitle></CardHeader>
           <ListView aria-label="Requests" inset="inside" defaultSelectedKeys={["1"]}>
-            <ListRow id="1" title="Login page shows an error" subtitle="Acme · 14:11" trailing={<Badge tone="info">New</Badge>} />
+            <ListRow id="1" title="Login page shows an error" subtitle="Willow · 14:11" trailing={<Badge tone="info">New</Badge>} />
             <ListRow id="2" title="Add an export to the report" subtitle="Harbor Studio · 09:20" />
           </ListView>
         </Card>
@@ -166,7 +166,7 @@ export const { meta, examples } = defineExamples(
   <ListView aria-label="Requests" inset="inside">…</ListView>
 </Card>`,
     },
-    { name: "Icon beside first line", description: "A two-line row keeps its leading icon beside the title.", render: () => <ListView aria-label="Projects" className="max-w-sm"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>, code: '<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>' },
+    { name: "Icon beside first line", description: "A two-line row keeps its leading icon beside the title.", render: () => <ListView aria-label="Projects" className="max-w-sm"><ListRow id="mobile" title="Mobile app" subtitle="Willow · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>, code: '<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Willow · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>' },
     {
       name: "People beside the open record",
       description: "`disallowEmptySelection` keeps the open row selected when it is pressed again, for a list beside the record it opens. `leading` takes a semantic visual or an element, such as a larger `Avatar`.",

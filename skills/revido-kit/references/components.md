@@ -103,7 +103,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **Prose**: An assistant answer, document body or release note has headings, lists and other HTML elements. Not for: Editable text uses the Kit editor (`@revido/kit/editor`).
 - **RecordChip**: Name a known, available record or person inside a message. Not for: Unavailable records: render the saved label as plain text.
 - **RecordPreview**: Give an inline record chip a short, non-interactive preview. Not for: Use RecordPeek for full record detail and actions.
-- **RecordRow**: Show mixed record summaries in a Rev reply or read-only record section. Not for: Use ListRow for selectable work lists and KanbanCard for board lanes.
+- **RecordRow**: Show mixed record summaries in an assistant reply or read-only record section. Not for: Use ListRow for selectable work lists and KanbanCard for board lanes.
 - **ReviewRow**: Review a prepared action alongside its source and values. Not for: A plain record list: use ListRowButton.
 - **StackedBarChart**: Show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining. Not for: Compare two measures that are not parts of one whole — use GroupedBarChart.
 - **StatCard**: PageSummary metrics, dashboard KPI strips, report headlines. Not for: Interactive cards that open a record — use Card variant="interactive". A metric that opens its list is a StatCard with `pressable`.

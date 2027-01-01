@@ -58,7 +58,7 @@ Document scale for headings, links, inline code, lists and quotations.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Prose><h1>Release notes</h1><p>Read the <a href="https://example.com/guide">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>
+<Prose><h1>Release notes</h1><p>Read the <a href="https://trailhead.example/guide">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>
 ```
 
 ### Conversation reply
@@ -68,7 +68,7 @@ A final answer starts with a lead, then a heading, list and framed five-column m
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>
+<Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Nora</td></tr></tbody></table></Prose>
 ```
 
 ### Readable measure

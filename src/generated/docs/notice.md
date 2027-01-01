@@ -76,7 +76,7 @@ Shows strong page-level emphasis with Notice. Use it for one notice per page tha
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Notice emphasis="strong" tone="warning" action={{ label: "Go to Billing", href: "/billing" }}>Not linked to Xero: invoices from Xero cannot show this Client yet.</Notice>
+<Notice emphasis="strong" tone="warning" action={{ label: "Go to Billing", href: "/billing" }}>Not linked to Tally: invoices from Tally cannot show this Client yet.</Notice>
 ```
 
 ## Tokens

@@ -48,7 +48,7 @@ export default function Chat() {
       {isTyping && <TypingIndicator />}
     </ChatThread>
     <ChatComposerShell
-      editor={<Input aria-label="Message" placeholder="Write a message…" value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter') send(draft);}} />}
+      editor={<Input hasTouchArea aria-label="Message" placeholder="Write a message…" value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter') send(draft);}} />}
       trailing={<Button size="icon" aria-label="Send message" disabled={!draft.trim()} onPress={() => send(draft)}><Icon as={ArrowUp} /></Button>}
     />
   </Card>;

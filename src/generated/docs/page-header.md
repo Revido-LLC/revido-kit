@@ -74,7 +74,7 @@ Usage fragment · Supply the application values shown below.
 <PageHeader title={title} accessory={<><Badge>{audience}</Badge><span>{scope}</span></>} overflowActions={actions} />
 ```
 
-### Non-Rev project baseline
+### Non-assistant project baseline
 
 At a 375-wide viewport, the Projects accessory stacks under its title and the ⋯ follows Notifications; other routes keep their own search and account controls.
 
@@ -101,17 +101,17 @@ A combined navigation and header scene for checking keyboard order on the page a
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Assistant navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
 ```
 
-### Rev page focus order
+### Assistant page focus order
 
-A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.
+A composed Kit page with the assistant sidebar, bar, outline, grouped answer and composer for recording keyboard order.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Assistant navigation">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
 ```
 
 ### Inline accessory at 320px

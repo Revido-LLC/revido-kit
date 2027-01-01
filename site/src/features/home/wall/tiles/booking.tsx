@@ -1,8 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {parseDate, type CalendarDate} from '@internationalized/date';
-import {Button, Calendar, Card, CardContent, CardDescription, CardHeader, CardTitle, EmptyState, Notice, TimeSlotPicker, formatDate} from '@revido/kit';
+import {Button, Calendar, Card, CardContent, CardDescription, CardHeader, CardTitle, EmptyState, Notice, TimeSlotPicker, formatDate, parseDate, type CalendarDate} from '@revido/kit';
 import {CalendarX} from 'lucide-react';
 
 const ZONE = 'Europe/Amsterdam';

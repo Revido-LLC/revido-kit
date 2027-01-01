@@ -7,7 +7,7 @@ import { defineExamples } from "../../lib/examples";
 import { CurrencyField } from "./currency-field";
 
 const SIZES = ["sm", "md", "lg"] as const;
-const CURRENCIES = ["EUR", "USD", "GBP", "JPY"] as const;
+const CURRENCIES = ["EUR", "EUR", "GBP", "JPY"] as const;
 
 function ControlledPrice() {
   const [price, setPrice] = useState<number | null>(12500);

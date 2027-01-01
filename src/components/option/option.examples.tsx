@@ -17,7 +17,7 @@ const STATUSES = [
   statusOption("active", "In progress", "in-progress"),
   statusOption("done", "Done", "done"),
 ];
-const PEOPLE = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "Developer" }), personOption({ id: "sam", name: "Sam Lee", email: "sam@revido.co", role: "QA" })];
+const PEOPLE = [personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "Developer" }), personOption({ id: "sam", name: "Sam Lee", email: "sam@trailhead.example", role: "QA" })];
 const PRIORITIES = priorityOptions();
 const MATRIX: { label: string; options: Option[]; initial?: string }[] = [
   { label: "Icon", options: [
@@ -159,7 +159,7 @@ export const { meta, examples } = defineExamples(
       render: () => <PresetsDemo />,
       code: `const statuses = [statusOption("todo", "Not started", "todo"), statusOption("active", "In progress", "in-progress"), statusOption("done", "Done", "done")];
 const priorities = priorityOptions();
-const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "Developer" })];
+const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "Developer" })];
 <PropertySelect label="Status" options={statuses} value={status} onChange={setStatus} />
 <PropertySelect label="Priority" options={priorities} value={priority} onChange={setPriority} />
 <PropertySelect label="Assignee" searchable options={people} value={assignee} onChange={setAssignee} allowNone noneLabel="Unassigned" />`,

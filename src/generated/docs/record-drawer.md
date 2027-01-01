@@ -74,7 +74,7 @@ Property bar, description and content sections, then one chronological comment a
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: "ACME-13", copyValue: "/projects/acme?feature=ACME-13" }} propertyBar={properties} comments={comments} rail={rail}>
+<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: "WIL-13", copyValue: "/projects/willow?feature=WIL-13" }} propertyBar={properties} comments={comments} rail={rail}>
   <RecordSection title="Tasks" count={3}>{tasks}</RecordSection>
 </RecordDrawer>
 ```

@@ -72,12 +72,12 @@ test('the editable title stays centered when editing', async ({page}) => {
   await page.goto('/components/editable-title');
   const preview = page.getByRole('region', {name:'Click to edit',exact:true});
   await preview.getByRole('button',{name:'Show live preview'}).click({timeout:30_000});
-  await preview.getByRole('button',{name:'Edit Acme rollout'}).click();
+  await preview.getByRole('button',{name:'Edit Willow rollout'}).click();
   const field = preview.getByRole('textbox');
   await expect(field).toHaveCSS('text-align','center');
   await field.fill('Draft that should cancel');
   await field.press('Escape');
-  const title = preview.getByRole('button',{name:'Edit Acme rollout'});
+  const title = preview.getByRole('button',{name:'Edit Willow rollout'});
   await expect(title).toBeFocused();
   await title.press('Enter');
   await field.fill('Client rollout');

@@ -66,7 +66,7 @@ import { RecipientFields } from "@revido/kit";
 
 export function Example() {
   return (
-    <RecipientFields defaultValue={{ to: [{ email: "alex@example.com", name: "Alex" }] }} suggestions={[{ email: "sam@example.com", name: "Sam" }]} />
+    <RecipientFields defaultValue={{ to: [{ email: "alex@trailhead.example", name: "Alex" }] }} suggestions={[{ email: "sam@trailhead.example", name: "Sam" }]} />
   );
 }
 ```

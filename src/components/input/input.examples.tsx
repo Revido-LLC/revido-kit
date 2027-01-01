@@ -97,11 +97,11 @@ export const { meta, examples } = defineExamples(
       description: "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
       render: () => (
         <div className="flex w-(--size-step-72) max-w-full flex-col gap-4">
-          <TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />
-          <TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />
+          <TextField label="Workspace URL" prefix="https://" suffix=".trailhead.example" defaultValue="willow" />
+          <TextField label="Webhook URL" prefix="https://" value="hooks.trailhead.example/v1/ingest" isReadOnly copyable />
         </div>
       ),
-      code: `<TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />\n<TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />`,
+      code: `<TextField label="Workspace URL" prefix="https://" suffix=".trailhead.example" defaultValue="willow" />\n<TextField label="Webhook URL" prefix="https://" value="hooks.trailhead.example/v1/ingest" isReadOnly copyable />`,
     },
     {
       name: "Bare input",
@@ -109,7 +109,7 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <div className="flex w-(--size-step-72) max-w-full flex-col gap-1.5">
           <Label htmlFor="example-client">Client</Label>
-          <Input id="example-client" hasTouchArea placeholder="Acme B.V." />
+          <Input id="example-client" hasTouchArea placeholder="Willow B.V." />
         </div>
       ),
       code: `<Label htmlFor="client">Client</Label>

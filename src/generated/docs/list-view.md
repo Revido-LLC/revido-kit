@@ -123,7 +123,7 @@ A two-line row keeps its leading icon beside the title.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
+<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Willow · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
 ```
 
 ### People beside the open record

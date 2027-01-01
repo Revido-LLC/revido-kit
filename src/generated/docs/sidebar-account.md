@@ -53,7 +53,7 @@ export function Example() {
     <SidebarProvider>
       <Sidebar aria-label="Main">
         <SidebarFooter>
-          <SidebarAccount name="Alex" description="alex@example.com" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
+          <SidebarAccount name="Alex" description="alex@trailhead.example" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
         </SidebarFooter>
       </Sidebar>
     </SidebarProvider>
@@ -74,9 +74,9 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <SidebarFooter>
   <SidebarAccount
-    name="Ada Lovelace"
-    description="Acme Logistics"
-    aria-label="Account menu for Ada Lovelace"
+    name="Nora Lind"
+    description="Willow Logistics"
+    aria-label="Account menu for Nora Lind"
     menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
   />
 </SidebarFooter>

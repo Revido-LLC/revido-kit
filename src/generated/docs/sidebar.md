@@ -84,7 +84,7 @@ Usage fragment · Supply the application values shown below.
 <SidebarProvider>
   <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
-    <span>Acme</span>
+    <span>Willow</span>
   </div>
   <SidebarColumn><Sidebar aria-label="Main">
     <Brand />
@@ -155,9 +155,9 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <SidebarFooter>
   <SidebarAccount
-    name="Ada Lovelace"
-    description="Acme Logistics"
-    aria-label="Account menu for Ada Lovelace"
+    name="Nora Lind"
+    description="Willow Logistics"
+    aria-label="Account menu for Nora Lind"
     menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
   />
 </SidebarFooter>
@@ -171,10 +171,10 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label="Assistant"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
-### Rev empty recents
+### Assistant empty recents
 
 The empty state appears only when there are no saved chats.
 

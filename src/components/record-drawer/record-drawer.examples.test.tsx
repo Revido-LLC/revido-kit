@@ -25,9 +25,9 @@ describe("RecordDrawerShowcase", () => {
     const title = within(dialog).getByRole("button", { name: "Edit record title" });
     expect(title).toHaveTextContent("Review client portal permissions and the onboarding experience");
     expect(title).toHaveClass("line-clamp-none", "max-w-xl");
-    expect(within(dialog).getByText("ACME-42")).toBeVisible();
+    expect(within(dialog).getByText("WIL-42")).toBeVisible();
     expect(within(dialog).getByText("1 of 3")).toBeVisible();
-    expect(within(dialog).getByRole("navigation", { name: "Breadcrumbs" })).toHaveTextContent("AcmeClient portalACME-42");
+    expect(within(dialog).getByRole("navigation", { name: "Breadcrumbs" })).toHaveTextContent("WillowClient portalWIL-42");
     expect(within(dialog).getByRole("button", { name: /Status:/ })).toBeVisible();
     expect(within(dialog).getByRole("button", { name: /Assignee:/ }).querySelector('[data-slot="avatar"]')).not.toBeNull();
     expect(within(dialog).getByRole("progressbar", { name: "Progress" })).toHaveAttribute("aria-valuenow", "67");

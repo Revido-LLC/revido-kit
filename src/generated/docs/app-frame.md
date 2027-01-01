@@ -84,7 +84,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The theme sets the look; the app's code stays the same.
-createTheme({ name: "acme", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: "raised" } });
+createTheme({ name: "willow", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: "raised" } });
 ```
 
 ### Beside the icon rail

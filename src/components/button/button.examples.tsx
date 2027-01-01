@@ -26,7 +26,7 @@ function PressedToggleDemo() {
   const [open, setOpen] = useState(true);
   return (
     <ExampleMatrix label="Button pressed variants" rows={["ghost", "outline", "secondary"] as const} columns={["Panel"] as const}
-      renderCell={(variant) => <Button variant={variant} aria-pressed={open} onPress={() => setOpen((v) => !v)}><Sparkles /> Rev</Button>} />
+      renderCell={(variant) => <Button variant={variant} aria-pressed={open} onPress={() => setOpen((v) => !v)}><Sparkles /> Assistant</Button>} />
   );
 }
 
@@ -273,7 +273,7 @@ export const { meta, examples } = defineExamples(
       render: () => <PressedToggleDemo />,
       code: `const [open, setOpen] = useState(false);
 <Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>
-  <Sparkles /> Rev
+  <Sparkles /> Assistant
 </Button>`,
     },
     {
@@ -293,14 +293,14 @@ export const { meta, examples } = defineExamples(
         "`reloadDocument` with `href` renders a plain `<a href>` that the Kit router never intercepts, so the browser makes the request: use it for an API route that sets a cookie and redirects to another site, a file download or a sign-out. Variants and sizes are unchanged; `loading` or `disabled` leave it without an href and out of the tab order. `target=\"_blank\"` adds `rel=\"noopener noreferrer\"` and a screen-reader note.",
       render: () => (
         <div className="flex flex-wrap items-center gap-2">
-          <Button href="/design" reloadDocument>Connect Xero</Button>
+          <Button href="/design" reloadDocument>Connect Tally</Button>
           <Button variant="outline" href="/design" reloadDocument target="_blank">Open in a new tab <ArrowUpRight /></Button>
-          <Button variant="outline" href="/design" reloadDocument disabled>Connect Xero</Button>
+          <Button variant="outline" href="/design" reloadDocument disabled>Connect Tally</Button>
         </div>
       ),
-      code: `<Button href="/api/xero/connect" reloadDocument>Connect Xero</Button>
+      code: `<Button href="/api/tally/connect" reloadDocument>Connect Tally</Button>
 <Button variant="outline" href="/exports/invoices.csv" reloadDocument download>Download CSV</Button>
-<Button variant="outline" href="https://login.xero.com" reloadDocument target="_blank">Open Xero <ArrowUpRight /></Button>`,
+<Button variant="outline" href="https://login.tally.example" reloadDocument target="_blank">Open Tally <ArrowUpRight /></Button>`,
     },
     {
       name: "Link button in a tooltip",

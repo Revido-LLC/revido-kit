@@ -10,7 +10,7 @@ import { DescriptionList } from "./description-list";
 const CONNECTION = [
   { term: "Organisation", details: "Revido Studio B.V." },
   { term: "Status", details: <Badge tone="success">Connected</Badge> },
-  { term: "Connected by", details: "sam@example.com" },
+  { term: "Connected by", details: "sam@trailhead.example" },
   { term: "Last synced", details: "24 Nov 2026, 09:12" },
 ] as const;
 
@@ -70,14 +70,14 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <Card className="w-full max-w-xl">
           <CardHeader>
-            <CardTitle>Xero</CardTitle>
+            <CardTitle>Tally</CardTitle>
             <CardDescription>The accounting organisation invoices are sent to.</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <DescriptionList
               items={[
                 ...CONNECTION,
-                { term: "Dashboard", details: <Link href="https://go.xero.com" external>Open in Xero</Link> },
+                { term: "Dashboard", details: <Link href="https://go.tally.example" external>Open in Tally</Link> },
               ]}
             />
             <div className="flex gap-2"><Button variant="outline">Disconnect</Button></div>
@@ -86,7 +86,7 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<Card>
   <CardHeader>
-    <CardTitle>Xero</CardTitle>
+    <CardTitle>Tally</CardTitle>
     <CardDescription>The accounting organisation invoices are sent to.</CardDescription>
   </CardHeader>
   <CardContent>
@@ -94,7 +94,7 @@ export const { meta, examples } = defineExamples(
       items={[
         { term: "Organisation", details: "Revido Studio B.V." },
         { term: "Status", details: <Badge tone="success">Connected</Badge> },
-        { term: "Connected by", details: "sam@example.com" },
+        { term: "Connected by", details: "sam@trailhead.example" },
         { term: "Last synced", details: "24 Nov 2026, 09:12" },
       ]}
     />
@@ -128,7 +128,7 @@ export const { meta, examples } = defineExamples(
         <div className="w-full max-w-md">
           <DescriptionList
             items={[
-              { term: "Callback URL", details: "https://revido.example/api/integrations/xero/callback?state=b6f1c2de4a574d3f9a0e7c1e5b2f8a90b6f1c2de4a574d3f9a0e7c1e5b2f8a90" },
+              { term: "Callback URL", details: "https://revido.example/api/integrations/tally/callback?state=b6f1c2de4a574d3f9a0e7c1e5b2f8a90b6f1c2de4a574d3f9a0e7c1e5b2f8a90" },
               { term: "Billing contact", details: null },
               { term: "Notes", details: "" },
               { term: "Open invoices", details: 0 },

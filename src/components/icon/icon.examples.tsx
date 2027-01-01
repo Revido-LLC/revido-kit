@@ -129,7 +129,7 @@ export const { meta, examples } = defineExamples(
             </div>
             <div className="flex items-center gap-3">
               <IconTile as={Bell} tone="success" variant="solid" shape="circle" />
-              <div><h3 className="text-foreground">Proposal approved</h3><p className="text-xs text-foreground-tertiary">Acme · Just now</p></div>
+              <div><h3 className="text-foreground">Proposal approved</h3><p className="text-xs text-foreground-tertiary">Willow · Just now</p></div>
             </div>
           </div>
         </div>

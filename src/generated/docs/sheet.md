@@ -130,7 +130,7 @@ Usage fragment · Supply the application values shown below.
   <Sheet size="lg">
     <SheetHeader>
       <SheetTitle>Website redesign</SheetTitle>
-      <SheetDescription>Deal · Acme Corp</SheetDescription>
+      <SheetDescription>Deal · Willow Clinic</SheetDescription>
     </SheetHeader>
     <SheetBody>…</SheetBody>
     <SheetFooter>
@@ -161,7 +161,7 @@ Usage fragment · Supply the application values shown below.
 <Sheet inline size="sm">
   <SheetHeader>
     <SheetTitle>Website redesign</SheetTitle>
-    <SheetDescription>Deal · Acme Corp</SheetDescription>
+    <SheetDescription>Deal · Willow Clinic</SheetDescription>
   </SheetHeader>
   <SheetBody>Stage: Proposal sent</SheetBody>
   <SheetFooter>

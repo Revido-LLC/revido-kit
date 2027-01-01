@@ -150,8 +150,8 @@ export function ProjectWorkspace() {
                   <div><dt className="text-foreground-secondary">Owner</dt><dd>{editing.owner}</dd></div>
                   <div><dt className="text-foreground-secondary">Due</dt><dd>{editing.due}</dd></div>
                 </dl>
-                <TextField name="name" label="Task name" defaultValue={editing.name} isRequired autoFocus />
-                <Select name="status" label="Status" items={statusOptions} defaultSelectedKey={editing.status} isRequired />
+                <TextField name="name" label="Task name" defaultValue={editing.name} isRequired hideRequiredMark autoFocus />
+                <Select name="status" label="Status" items={statusOptions} defaultSelectedKey={editing.status} isRequired hideRequiredMark />
               </SheetBody>
               <SheetFooter>
                 <SheetClose />

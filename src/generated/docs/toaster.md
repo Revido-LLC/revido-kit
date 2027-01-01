@@ -50,7 +50,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 toast("Link copied");
-toast.success("Proposal sent", { description: "Acme will get an email." });
+toast.success("Proposal sent", { description: "Willow will get an email." });
 toast.error("Couldn't save");
 ```
 

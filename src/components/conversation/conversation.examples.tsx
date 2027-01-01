@@ -16,7 +16,7 @@ import { ConversationOutlineButton } from "./conversation-outline";
 
 interface RiskRow { id: string; project: string; health: string; risk: string; owner: string }
 const RISKS: RiskRow[] = [
-  { id: "acme", project: "[ACME-APP](https://portal.example/dash/projects/ACME-APP)", health: "**on track**", risk: "No Product Owner on module M6", owner: "Project owner" },
+  { id: "willow", project: "[WIL-APP](https://portal.example/dash/projects/WIL-APP)", health: "**on track**", risk: "No Product Owner on module M6", owner: "Project owner" },
   { id: "rev", project: "[REV-RPE](https://portal.example/dash/projects/REV-RPE)", health: "not reported", risk: "All 5 modules have no assignee", owner: "Owner to assign modules" },
   { id: "lmn", project: "[LMN-PTL](https://portal.example/dash/projects/LMN-PTL)", health: "not reported", risk: "2 features belong to no module", owner: "Product Owner" },
 ];

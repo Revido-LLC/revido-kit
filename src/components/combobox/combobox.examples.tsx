@@ -6,7 +6,7 @@ import type { SelectOption } from "../select/select";
 import { ComboBox } from "./combobox";
 
 const CLIENTS: SelectOption[] = [
-  { id: "acme", label: "Acme Corp", description: "Amsterdam" },
+  { id: "willow", label: "Willow Clinic", description: "Amsterdam" },
   { id: "globex", label: "Globex", description: "Rotterdam" },
   { id: "initech", label: "Initech", description: "Utrecht" },
   { id: "umbrella", label: "Umbrella", description: "Eindhoven" },

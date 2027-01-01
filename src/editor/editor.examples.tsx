@@ -371,12 +371,12 @@ const editorExamples = defineExamples(
     },
     {
       name: "Composer triggers",
-      description: "A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.",
-      render: () => <EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} placeholder="Ask Rev… @ $ /" sources={[
+      description: "An assistant's composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.",
+      render: () => <EditorComposer aria-label="Message to the assistant" menuPlacement="auto" slashCommands={false} placeholder="Ask anything… @ $ /" sources={[
         { ...usersSource, id: "person" },
         { ...docsSource, id: "doc" },
-        { id: "deal", label: "Deals", search: searchFixture([{ id: "acme", label: "Acme retainer", description: "Proposal sent" }]) },
-        { id: "agent", label: "Agents", trigger: "$", search: searchFixture([{ id: "developer", label: "Developer advocate", description: "Rev agent · Delivery risk and effort" }]) },
+        { id: "deal", label: "Deals", search: searchFixture([{ id: "willow", label: "Willow retainer", description: "Proposal sent" }]) },
+        { id: "agent", label: "Agents", trigger: "$", search: searchFixture([{ id: "developer", label: "Developer advocate", description: "Delivery risk and effort" }]) },
         { id: "skill", label: "Skills", trigger: "/", search: searchFixture([{ id: "fibonacci", label: "Fibonacci sizing", description: "Skill · Size features" }]) },
       ]} triggerMenus={{
         "@": { label: "People and records", filters: [
@@ -392,7 +392,7 @@ const editorExamples = defineExamples(
         "$": { label: "Agents", loadingLabel: "Loading agents…", errorLabel: "Couldn't load agents. Try again." },
         "/": { label: "Skills", loadingLabel: "Loading skills…", errorLabel: "Couldn't load skills. Try again.", footer: <div className="px-2 py-1 text-xs text-foreground-tertiary">To format, select text.</div> },
       }} />,
-      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />',
+      code: 'import { EditorComposer } from "@revido/kit/editor";\n<EditorComposer aria-label="Message to the assistant" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />',
     },
     {
       name: "Per-project setup",

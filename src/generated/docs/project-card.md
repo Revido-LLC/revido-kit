@@ -45,7 +45,7 @@ Shows project metrics with ProjectCard. Use it to show project summaries or metr
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ProjectCard size="compact" title="Client portal" metric={{ label: "Labour cost", value: "$6,043" }} />
+<ProjectCard size="compact" title="Client portal" metric={{ label: "Labour cost", value: "€6,043" }} />
 ```
 
 ### Project context

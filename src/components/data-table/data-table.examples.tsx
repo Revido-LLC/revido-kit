@@ -17,11 +17,11 @@ const PERSON_STATUSES = defineStatuses({ active: { label: "Active", tone: "succe
 const INVOICE_STATUSES = defineStatuses({ paid: { label: "Paid", tone: "success" }, open: { label: "Open", tone: "warning" } });
 
 const PEOPLE: Person[] = [
-  { id: "1", name: "Ada Lovelace — client portal engineering", role: "Engineer", status: "active", email: "ada@example.com", project: "Client portal", location: "London" },
-  { id: "2", name: "Grace Hopper", role: "Lead", status: "active", email: "grace@example.com", project: "Reporting", location: "New York" },
-  { id: "3", name: "Alan Turing", role: "Research", status: "invited", email: "alan@example.com", project: "Automation", location: "Manchester" },
-  { id: "4", name: "Katherine Johnson", role: "Analyst", status: "active", email: "katherine@example.com", project: "Client portal", location: "Hampton" },
-  { id: "5", name: "Claude Shannon", role: "Engineer", status: "invited", email: "claude@example.com", project: "Reporting", location: "Boston" },
+  { id: "1", name: "Nora Lind — client portal engineering", role: "Engineer", status: "active", email: "nora@trailhead.example", project: "Client portal", location: "London" },
+  { id: "2", name: "Priya Nair", role: "Lead", status: "active", email: "priya@trailhead.example", project: "Reporting", location: "New York" },
+  { id: "3", name: "Tomas Reyes", role: "Research", status: "invited", email: "tomas@trailhead.example", project: "Automation", location: "Manchester" },
+  { id: "4", name: "Jonas Wolf", role: "Analyst", status: "active", email: "jonas@trailhead.example", project: "Client portal", location: "Hampton" },
+  { id: "5", name: "Milan Kos", role: "Engineer", status: "invited", email: "milan@trailhead.example", project: "Reporting", location: "Boston" },
 ];
 
 const helper = createDataTableColumnHelper<Person>();
@@ -39,9 +39,9 @@ const columns = helper.columns([
 
 type PreviewPerson = Pick<Person, "id" | "name" | "role" | "status">;
 const PREVIEW_PEOPLE: PreviewPerson[] = [
-  { id: "ada", name: "Ada", role: "Dev", status: "active" },
-  { id: "grace", name: "Grace", role: "Lead", status: "active" },
-  { id: "alan", name: "Alan", role: "QA", status: "invited" },
+  { id: "nora", name: "Nora", role: "Dev", status: "active" },
+  { id: "priya", name: "Priya", role: "Lead", status: "active" },
+  { id: "tomas", name: "Tomas", role: "QA", status: "invited" },
 ];
 const previewHelper = createDataTableColumnHelper<PreviewPerson>();
 const previewColumns = previewHelper.columns([

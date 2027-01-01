@@ -36,16 +36,16 @@ export const { meta, examples } = defineExamples(
       code: `<TypingIndicator label="Assistent antwoordt" />`,
     },
     {
-      name: "Rev working and reduced motion",
-      description: "The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.",
-      render: () => <div className="flex flex-col gap-4"><TypingIndicator busy label="Rev is responding" /><div className="[&_[data-slot=message-mark-ring]]:animate-none"><TypingIndicator busy label="Rev is responding, reduced motion" /></div></div>,
-      code: `<TypingIndicator busy label="Rev is responding" />`,
+      name: "Assistant working and reduced motion",
+      description: "The brand ring breathes while the assistant waits; the same ring is static when the visitor prefers reduced motion.",
+      render: () => <div className="flex flex-col gap-4"><TypingIndicator busy label="The assistant is responding" /><div className="[&_[data-slot=message-mark-ring]]:animate-none"><TypingIndicator busy label="The assistant is responding, reduced motion" /></div></div>,
+      code: `<TypingIndicator busy label="The assistant is responding" />`,
     },
     {
       name: "Inline reply in a comment",
-      description: "A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
-      render: () => <TypingIndicator variant="inline" busy label="Rev is replying…" />,
-      code: `<TypingIndicator variant="inline" busy label="Rev is replying…" />`,
+      description: "A compact status keeps the assistant's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
+      render: () => <TypingIndicator variant="inline" busy label="The assistant is replying…" />,
+      code: `<TypingIndicator variant="inline" busy label="The assistant is replying…" />`,
     },
   ],
 );

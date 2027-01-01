@@ -11,7 +11,7 @@ Two-line record opener for lists of mixed records. Use a plain ListRow for selec
 
 ## When to use
 
-- Show mixed record summaries in a Rev reply or read-only record section.
+- Show mixed record summaries in an assistant reply or read-only record section.
 - Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider.
 
 ## When not to use
@@ -51,7 +51,7 @@ export function Example() {
 
 ### Compact rows and card
 
-Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -61,7 +61,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Preview body
 
-Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows preview body with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -81,7 +81,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Long meeting title and metric
 
-Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -91,7 +91,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Loaded list
 
-Shows loaded list with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows loaded list with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -101,7 +101,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Unavailable contact
 
-Shows unavailable contact with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows unavailable contact with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 

@@ -67,8 +67,8 @@ Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI s
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<StatCard label="Pipeline" value="$128k" detail="12 open" />
-<StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />
+<StatCard label="Pipeline" value="€128k" detail="12 open" />
+<StatCard label="Won (MTD)" value="€42k" detail="+8%" valueClassName="text-success" />
 ```
 
 ### In a narrow place
@@ -90,7 +90,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <StatCard
   label="Receivables"
-  value="$73.5k"
+  value="€73.5k"
   detail="12 open"
   action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}
 />

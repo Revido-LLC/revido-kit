@@ -68,6 +68,7 @@ export const InvoicesApp = memo(function InvoicesApp({language, dense}: {languag
           </SidebarGroup></SidebarContent>
         </Sidebar>}>
           <PageBar headingLevel={3} crumbs={[{label: words.invoices}]}
+            /* The Kit's sidebar folds at 768px. Beside it the table would then be a list, and below it a table again: this one folds earlier. */
             leading={<div className="@4xl/app:hidden"><MenuTrigger>
               <Button variant="ghost" size="icon-sm" aria-label={words.pages}><Icon as={MenuIcon} tone="inherit" /></Button>
               <Menu>{PAGES.map(([id, icon]) => <MenuItem key={id} id={id} textValue={words[id]}><Icon as={icon} tone="inherit" />{words[id]}</MenuItem>)}</Menu>

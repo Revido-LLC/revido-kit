@@ -14,7 +14,7 @@ function Mark() {
 
 export const { meta, examples } = defineExamples(
   {
-    preview: () => <LauncherButton className="w-(--size-step-80) max-w-full" leading={<Mark />} title="Ask Rev anything…" description="Projects · clients · meetings · docs" shortcut="mod+j" />,
+    preview: () => <LauncherButton className="w-(--size-step-80) max-w-full" leading={<Mark />} title="Ask anything…" description="Projects · clients · meetings · docs" shortcut="mod+j" />,
     component: "LauncherButton", category: "actions", status: "stable",
     description: "Floating pill that opens an assistant or composer: leading mark, prompt with a hint line, and its shortcut.",
     whenToUse: ["A persistent entry point to an assistant or composer floating over page content."],
@@ -23,7 +23,7 @@ export const { meta, examples } = defineExamples(
     tokens: ["popover", "border", "background-hover", "background-active", "shadow-popover", "radius-pill", "ring", "foreground-tertiary"],
     related: ["Button", "CommandTrigger", "KbdGroup"],
     controls: {
-      title: { type: "text", default: "Ask Rev anything…" },
+      title: { type: "text", default: "Ask anything…" },
       description: { type: "text", default: "Projects · clients · meetings · docs" },
       shortcut: { type: "text", default: "mod+j" },
     },
@@ -33,10 +33,10 @@ export const { meta, examples } = defineExamples(
     {
       name: "Assistant launcher",
       description: "Mark, prompt, hint line and shortcut, evenly inset. Use it as the floating entry point to an assistant.",
-      render: () => <LauncherButton className="w-(--size-step-120) max-w-full" leading={<Mark />} title="Ask Rev anything…" description="Projects · clients · meetings · docs" shortcut="mod+j" />,
+      render: () => <LauncherButton className="w-(--size-step-120) max-w-full" leading={<Mark />} title="Ask anything…" description="Projects · clients · meetings · docs" shortcut="mod+j" />,
       code: `<LauncherButton
   leading={<RevMarkCircle />}
-  title="Ask Rev anything…"
+  title="Ask anything…"
   description="Projects · clients · meetings · docs"
   shortcut="mod+j"
   onPress={openRev}

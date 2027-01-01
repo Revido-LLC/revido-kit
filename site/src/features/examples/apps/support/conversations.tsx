@@ -73,7 +73,7 @@ function Conversation({talk, isOpen, onBack, onSend, onClose}: {talk: Talk; isOp
     </ChatThread>
     <ChatComposerShell
       leading={<MenuTrigger><Button variant="ghost" size="icon" aria-label="Saved replies"><Icon as={MessageSquareText} /></Button><Menu aria-label="Saved replies" onAction={key => setText(SAVED[Number(key)]!)}>{SAVED.map((reply, index) => <MenuItem key={reply} id={String(index)}>{reply}</MenuItem>)}</Menu></MenuTrigger>}
-      editor={<Input aria-label="Message" placeholder="Write a message…" value={text} onChange={event => setText(event.target.value)} onKeyDown={event => {if (event.key === 'Enter') send(text);}} />}
+      editor={<Input hasTouchArea aria-label="Message" placeholder="Write a message…" value={text} onChange={event => setText(event.target.value)} onKeyDown={event => {if (event.key === 'Enter') send(text);}} />}
       trailing={<Button size="icon" aria-label="Send message" disabled={!text.trim()} onPress={() => send(text)}><Icon as={ArrowUp} /></Button>} />
   </section>;
 }

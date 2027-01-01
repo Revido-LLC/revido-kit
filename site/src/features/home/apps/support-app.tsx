@@ -67,7 +67,7 @@ export function SupportApp() {
           footer={<><Button variant="outline" size="sm" onPress={() => {setDraft(talk.draft); setUsed(all => [...all, openId]);}}>Edit</Button><Button size="sm" onPress={() => send(talk.draft)}>Send</Button></>} />}
       </ChatThread>
       <ChatComposerShell
-        editor={<Input aria-label="Message" placeholder="Write a message…" value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter') send(draft);}} />}
+        editor={<Input hasTouchArea aria-label="Message" placeholder="Write a message…" value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter') send(draft);}} />}
         trailing={<Button size="icon" aria-label="Send message" disabled={!draft.trim()} onPress={() => send(draft)}><Icon as={ArrowUp} /></Button>}
       />
     </div>

@@ -51,7 +51,7 @@ export const { meta, examples } = defineExamples(
         <Button variant="outline" size="sm">Open sheet</Button>
         <Sheet size="sm">
           <SheetHeader><SheetTitle>Client details</SheetTitle></SheetHeader>
-          <SheetBody>Acme Corp</SheetBody>
+          <SheetBody>Willow Clinic</SheetBody>
           <SheetFooter><SheetClose>Close</SheetClose></SheetFooter>
         </Sheet>
       </DialogTrigger>
@@ -84,7 +84,7 @@ export const { meta, examples } = defineExamples(
         <Sheet side={side as (typeof SIDES)[number]} size={size as (typeof SIZES)[number]} modal={modal}>
           <SheetHeader>
             <SheetTitle>Lead details</SheetTitle>
-            <SheetDescription>Acme Corp · added 3 days ago</SheetDescription>
+            <SheetDescription>Willow Clinic · added 3 days ago</SheetDescription>
           </SheetHeader>
           <SheetBody>Owner, stage, value and activity go here.</SheetBody>
           <SheetFooter>
@@ -204,7 +204,7 @@ export const { meta, examples } = defineExamples(
           <Sheet size="lg">
             <SheetHeader>
               <SheetTitle>Website redesign</SheetTitle>
-              <SheetDescription>Deal · Acme Corp</SheetDescription>
+              <SheetDescription>Deal · Willow Clinic</SheetDescription>
             </SheetHeader>
             <SheetBody className="flex flex-col gap-3">
               <p className="text-foreground-secondary">Stage: Proposal sent</p>
@@ -222,7 +222,7 @@ export const { meta, examples } = defineExamples(
   <Sheet size="lg">
     <SheetHeader>
       <SheetTitle>Website redesign</SheetTitle>
-      <SheetDescription>Deal · Acme Corp</SheetDescription>
+      <SheetDescription>Deal · Willow Clinic</SheetDescription>
     </SheetHeader>
     <SheetBody>…</SheetBody>
     <SheetFooter>
@@ -246,7 +246,7 @@ export const { meta, examples } = defineExamples(
           <Sheet inline size="sm">
             <SheetHeader>
               <SheetTitle>Website redesign</SheetTitle>
-              <SheetDescription>Deal · Acme Corp</SheetDescription>
+              <SheetDescription>Deal · Willow Clinic</SheetDescription>
             </SheetHeader>
             <SheetBody>Stage: Proposal sent</SheetBody>
             <SheetFooter>
@@ -259,7 +259,7 @@ export const { meta, examples } = defineExamples(
       code: `<Sheet inline size="sm">
   <SheetHeader>
     <SheetTitle>Website redesign</SheetTitle>
-    <SheetDescription>Deal · Acme Corp</SheetDescription>
+    <SheetDescription>Deal · Willow Clinic</SheetDescription>
   </SheetHeader>
   <SheetBody>Stage: Proposal sent</SheetBody>
   <SheetFooter>

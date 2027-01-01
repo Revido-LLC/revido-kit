@@ -1,10 +1,9 @@
 'use client';
 
 import {useState} from 'react';
-import {parseDate, type CalendarDate} from '@internationalized/date';
 import {
   AppFrame, Button, Calendar, Card, EmptyState, ListRow, ListView, Notice, PageBar, PageContent, PageProvider, SectionHeading, Select, Sidebar,
-  SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, Status, TimeSlotPicker, defineStatuses, formatDate,
+  SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, Status, TimeSlotPicker, defineStatuses, formatDate, parseDate, type CalendarDate,
 } from '@revido/kit';
 import {CalendarDays, CalendarX, HeartPulse, MessageCircle, Settings2, Users} from 'lucide-react';
 import {AppLogo} from './app-logo';

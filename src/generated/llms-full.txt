@@ -2250,7 +2250,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AlertDialog
-  title="Send proposal to Acme?"
+  title="Send proposal to Willow?"
   description="The client gets an email with a link to review and sign."
   confirmLabel="Send"
   onConfirm={() => sendProposal(id)}
@@ -2513,7 +2513,7 @@ Shows money, percent and units with Amount. Use it for money and quantities in t
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Amount value={48250} minorUnits format={{ style: "currency", currency: "USD" }} />  // $482.50
+<Amount value={48250} minorUnits format={{ style: "currency", currency: "EUR" }} />  // €482.50
 ```
 
 ### In a stat and a table cell
@@ -2523,7 +2523,7 @@ Shows in a stat and a table cell with Amount. Use it for money and quantities in
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} />
+<StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "EUR" }} />} />
 <DataTable aria-label="Payments" data={rows} columns={columns} columnAlign={{ value: "end" }} />
 ```
 
@@ -3011,7 +3011,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The theme sets the look; the app's code stays the same.
-createTheme({ name: "acme", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: "raised" } });
+createTheme({ name: "willow", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: "raised" } });
 ```
 
 ### Beside the icon rail
@@ -5081,8 +5081,8 @@ People are circles, companies rounded squares.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Avatar name="Ada Lovelace" size="md" />
-<Avatar name="Acme Corp" shape="company" size="lg" />
+<Avatar name="Nora Lind" size="md" />
+<Avatar name="Willow Clinic" shape="company" size="lg" />
 ```
 
 ### Image with fallback
@@ -6183,9 +6183,9 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Breadcrumbs items={[
-  { label: "Acme", href: "/projects/acme" },
+  { label: "Willow", href: "/projects/willow" },
   { label: "Messaging", onAction: () => openFeature(featureId) },
-  { label: "ACME-8" },
+  { label: "WIL-8" },
 ]} />
 ```
 
@@ -6936,7 +6936,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 const [open, setOpen] = useState(false);
 <Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>
-  <Sparkles /> Rev
+  <Sparkles /> Assistant
 </Button>
 ```
 
@@ -6959,9 +6959,9 @@ Usage fragment · Supply the application values shown below.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Button href="/api/xero/connect" reloadDocument>Connect Xero</Button>
+<Button href="/api/tally/connect" reloadDocument>Connect Tally</Button>
 <Button variant="outline" href="/exports/invoices.csv" reloadDocument download>Download CSV</Button>
-<Button variant="outline" href="https://login.xero.com" reloadDocument target="_blank">Open Xero <ArrowUpRight /></Button>
+<Button variant="outline" href="https://login.tally.example" reloadDocument target="_blank">Open Tally <ArrowUpRight /></Button>
 ```
 
 ### Link button in a tooltip
@@ -12478,7 +12478,7 @@ An avatar at the start, a remove button at the end. `leading` takes an element o
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Chip leading={<Avatar name="Ada Lovelace" size="sm" />} onRemove={remove}>Ada Lovelace</Chip>
+<Chip leading={<Avatar name="Nora Lind" size="sm" />} onRemove={remove}>Nora Lind</Chip>
 ```
 
 ### States
@@ -12488,7 +12488,7 @@ With an icon, selected, invalid and disabled.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Chip isInvalid onRemove={remove}>ada@example</Chip>
+<Chip isInvalid onRemove={remove}>nora@example</Chip>
 <Chip isSelected={on} onPress={toggle}>Weekdays</Chip>
 ```
 
@@ -12839,7 +12839,7 @@ Shows cited reason with CitationMarker. Use it to show a numbered source beside 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<CitationMarker number={1} title="ACME-APP-7" passage="This feature took eight story points." onOpen={openSource} />
+<CitationMarker number={1} title="WIL-APP-7" passage="This feature took eight story points." onOpen={openSource} />
 ```
 
 ## Tokens
@@ -17297,14 +17297,14 @@ Usage fragment · Supply the application values shown below.
 <ConversationEmpty title="Start a conversation" description="Ask about the work on your desk." />
 ```
 
-### New Rev chat with composer
+### New assistant chat with composer
 
 The empty greeting occupies the same readable Conversation column as its footer composer in a new chat.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Conversation footer={<EditorComposer aria-label="Ask Rev" sendAction={{ label: "Send", onPress: send }} />}><ConversationEmpty title="What can I help you move forward?" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>
+<Conversation footer={<EditorComposer aria-label="Ask the assistant" sendAction={{ label: "Send", onPress: send }} />}><ConversationEmpty title="What can I help you move forward?" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>
 ```
 
 ## Tokens
@@ -22202,7 +22202,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <Card>
   <CardHeader>
-    <CardTitle>Xero</CardTitle>
+    <CardTitle>Tally</CardTitle>
     <CardDescription>The accounting organisation invoices are sent to.</CardDescription>
   </CardHeader>
   <CardContent>
@@ -22210,7 +22210,7 @@ Usage fragment · Supply the application values shown below.
       items={[
         { term: "Organisation", details: "Revido Studio B.V." },
         { term: "Status", details: <Badge tone="success">Connected</Badge> },
-        { term: "Connected by", details: "sam@example.com" },
+        { term: "Connected by", details: "sam@trailhead.example" },
         { term: "Last synced", details: "24 Nov 2026, 09:12" },
       ]}
     />
@@ -24946,7 +24946,7 @@ import { useState } from "react";
 import { EditableTitle } from "@revido/kit";
 
 export default function PreviewTitle() {
-  const [value, setValue] = useState("Acme rollout");
+  const [value, setValue] = useState("Willow rollout");
   return <div className="grid w-full max-w-(--size-step-80) justify-items-center">
     <EditableTitle size="sm" commitMode="blur" align="center" value={value} onChange={setValue} placeholder="Project name" className="w-full" />
   </div>;
@@ -25293,13 +25293,13 @@ const usersSource: ReferenceSource = {
 
 ### Composer triggers
 
-A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.
+An assistant's composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { EditorComposer } from "@revido/kit/editor";
-<EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />
+<EditorComposer aria-label="Message to the assistant" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />
 ```
 
 ### Per-project setup
@@ -32169,9 +32169,9 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <EmailThread subject="Delivery is late" time="Today, 09:12">
-  <EmailMessage sender="Anna Visser" senderLabel="Team" email="anna@example.com" time="Yesterday" text="The new delivery is confirmed for Friday." />
-  <EmailMessage isUnread sender="Mark de Boer" email="mark@example.com"
-    to={[{ email: "support@example.com", isMe: true }]} cc={[{ email: "tom@example.com", name: "Tom" }]}
+  <EmailMessage sender="Anna Visser" senderLabel="Team" email="anna@trailhead.example" time="Yesterday" text="The new delivery is confirmed for Friday." />
+  <EmailMessage isUnread sender="Mark de Boer" email="mark@trailhead.example"
+    to={[{ email: "support@trailhead.example", isMe: true }]} cc={[{ email: "tom@trailhead.example", name: "Tom" }]}
     time="Today, 09:12" text="Friday works, but only before noon." />
 </EmailThread>
 ```
@@ -32226,7 +32226,7 @@ Usage fragment · Supply the application values shown below.
 <ChatMessageGroup direction="in" sender="Mark de Boer">
   <ChatBubble messageId="1" sender="Mark de Boer" time="08:58" direction="in" text="Did you see my email?" />
 </ChatMessageGroup>
-<EmailMessage subject="Friday, before noon please" sender="Mark de Boer" email="mark@example.com" time="09:12" text="Friday works, but only before noon." />
+<EmailMessage subject="Friday, before noon please" sender="Mark de Boer" email="mark@trailhead.example" time="09:12" text="Friday works, but only before noon." />
 ```
 
 ## Tokens
@@ -38152,8 +38152,8 @@ Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JS
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />
-<TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />
+<TextField label="Workspace URL" prefix="https://" suffix=".trailhead.example" defaultValue="willow" />
+<TextField label="Webhook URL" prefix="https://" value="hooks.trailhead.example/v1/ingest" isReadOnly copyable />
 ```
 
 ### Bare input
@@ -40757,7 +40757,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <LauncherButton
   leading={<RevMarkCircle />}
-  title="Ask Rev anything…"
+  title="Ask anything…"
   description="Projects · clients · meetings · docs"
   shortcut="mod+j"
   onPress={openRev}
@@ -42157,7 +42157,7 @@ A two-line row keeps its leading icon beside the title.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
+<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Willow · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
 ```
 
 ### People beside the open record
@@ -45480,7 +45480,7 @@ A reply without its visible identity reveals time, copy and retry together benea
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Message from="assistant" identity="hidden" author="Rev" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
+<Message from="assistant" identity="hidden" author="Assistant" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
 ```
 
 ### User message being edited
@@ -45520,7 +45520,7 @@ Copy answer joins the three messages in reading order; hover, focus, or tap a me
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
+<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Assistant" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
 ```
 
 ### Inherited inline identity and raised question
@@ -46272,7 +46272,7 @@ Shows MessageGroup in the Message pattern. Use it when composing that part of Me
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
+<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Assistant" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
 ```
 
 ## Tokens
@@ -48075,7 +48075,7 @@ Shows strong page-level emphasis with Notice. Use it for one notice per page tha
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Notice emphasis="strong" tone="warning" action={{ label: "Go to Billing", href: "/billing" }}>Not linked to Xero: invoices from Xero cannot show this Client yet.</Notice>
+<Notice emphasis="strong" tone="warning" action={{ label: "Go to Billing", href: "/billing" }}>Not linked to Tally: invoices from Tally cannot show this Client yet.</Notice>
 ```
 
 ## Tokens
@@ -48834,7 +48834,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 const statuses = [statusOption("todo", "Not started", "todo"), statusOption("active", "In progress", "in-progress"), statusOption("done", "Done", "done")];
 const priorities = priorityOptions();
-const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "Developer" })];
+const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "Developer" })];
 <PropertySelect label="Status" options={statuses} value={status} onChange={setStatus} />
 <PropertySelect label="Priority" options={priorities} value={priority} onChange={setPriority} />
 <PropertySelect label="Assignee" searchable options={people} value={assignee} onChange={setAssignee} allowNone noneLabel="Unassigned" />
@@ -50760,7 +50760,7 @@ Usage fragment · Supply the application values shown below.
 <PageHeader title={title} accessory={<><Badge>{audience}</Badge><span>{scope}</span></>} overflowActions={actions} />
 ```
 
-### Non-Rev project baseline
+### Non-assistant project baseline
 
 At a 375-wide viewport, the Projects accessory stacks under its title and the ⋯ follows Notifications; other routes keep their own search and account controls.
 
@@ -50787,17 +50787,17 @@ A combined navigation and header scene for checking keyboard order on the page a
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Assistant navigation">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: "Portal access" }]} leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
 ```
 
-### Rev page focus order
+### Assistant page focus order
 
-A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.
+A composed Kit page with the assistant sidebar, bar, outline, grouped answer and composer for recording keyboard order.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Rev navigation">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
+<SidebarProvider><div className="w-(--sidebar-width) shrink-0 max-md:hidden"><Sidebar aria-label="Assistant navigation">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
 ```
 
 ### Inline accessory at 320px
@@ -54273,7 +54273,7 @@ Shows project metrics with ProjectCard. Use it to show project summaries or metr
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ProjectCard size="compact" title="Client portal" metric={{ label: "Labour cost", value: "$6,043" }} />
+<ProjectCard size="compact" title="Client portal" metric={{ label: "Labour cost", value: "€6,043" }} />
 ```
 
 ### Project context
@@ -55626,8 +55626,8 @@ import { UserPlus } from "lucide-react";
 import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 
@@ -55734,7 +55734,7 @@ import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "revido", label: "Revido", leading: {"kind":"avatar","name":"Revido","shape":"company"} },
-  { id: "acme", label: "Acme Studio", leading: {"kind":"avatar","name":"Acme Studio","shape":"company"} },
+  { id: "willow", label: "Willow Studio", leading: {"kind":"avatar","name":"Willow Studio","shape":"company"} },
 ];
 
 export default function Example() {
@@ -55802,8 +55802,8 @@ import { UserPlus } from "lucide-react";
 import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 
@@ -55944,8 +55944,8 @@ const priorityOptions: PropertyOption[] = [
   { id: "urgent", label: "Urgent", leading: {"kind":"priority","level":"urgent"} },
 ];
 const assigneeOptions: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 const labelsOptions: PropertyOption[] = [
@@ -56064,8 +56064,8 @@ const priorityOptions: PropertyOption[] = [
   { id: "urgent", label: "Urgent", leading: {"kind":"priority","level":"urgent"} },
 ];
 const assigneeOptions: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 const labelsOptions: PropertyOption[] = [
@@ -56149,8 +56149,8 @@ Usage fragment · Supply the application values shown below.
 import { useState } from "react";
 import { PropertySelect, personOption, type OptionSection } from "@revido/kit";
 const options: OptionSection[] = [
-  { id: "project", label: "In this project", options: [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "QA" })] },
-  { id: "other", label: "Other people", options: [personOption({ id: "sam", name: "Sam Lee", email: "sam@revido.co", role: "Developer" })] },
+  { id: "project", label: "In this project", options: [personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "QA" })] },
+  { id: "other", label: "Other people", options: [personOption({ id: "sam", name: "Sam Lee", email: "sam@trailhead.example", role: "Developer" })] },
 ];
 export default function Example() {
   const [value, setValue] = useState<string | null>("ana");
@@ -56188,8 +56188,8 @@ const priorityOptions: PropertyOption[] = [
   { id: "urgent", label: "Urgent", leading: {"kind":"priority","level":"urgent"} },
 ];
 const assigneeOptions: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 
@@ -57512,7 +57512,7 @@ Document scale for headings, links, inline code, lists and quotations.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Prose><h1>Release notes</h1><p>Read the <a href="https://example.com/guide">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>
+<Prose><h1>Release notes</h1><p>Read the <a href="https://trailhead.example/guide">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>
 ```
 
 ### Conversation reply
@@ -57522,7 +57522,7 @@ A final answer starts with a lead, then a heading, list and framed five-column m
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>
+<Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Nora</td></tr></tbody></table></Prose>
 ```
 
 ### Readable measure
@@ -58882,7 +58882,7 @@ import { RecipientField } from "@revido/kit";
 
 export function Example() {
   return (
-    <RecipientField label="To" defaultValue={[{ email: "alex@example.com", name: "Alex" }]} suggestions={[{ email: "sam@example.com", name: "Sam" }]} />
+    <RecipientField label="To" defaultValue={[{ email: "alex@trailhead.example", name: "Alex" }]} suggestions={[{ email: "sam@trailhead.example", name: "Sam" }]} />
   );
 }
 ```
@@ -59170,7 +59170,7 @@ import { RecipientFields } from "@revido/kit";
 
 export function Example() {
   return (
-    <RecipientFields defaultValue={{ to: [{ email: "alex@example.com", name: "Alex" }] }} suggestions={[{ email: "sam@example.com", name: "Sam" }]} />
+    <RecipientFields defaultValue={{ to: [{ email: "alex@trailhead.example", name: "Alex" }] }} suggestions={[{ email: "sam@trailhead.example", name: "Sam" }]} />
   );
 }
 ```
@@ -60051,7 +60051,7 @@ Shows long label in prose with RecordChip. Use it for name a known, available re
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<p>Please review <RecordChip type="proposal" displayId="ACME-P2" label={proposal.title} /> before Friday.</p>
+<p>Please review <RecordChip type="proposal" displayId="WIL-P2" label={proposal.title} /> before Friday.</p>
 ```
 
 ### Compact anatomy
@@ -60061,7 +60061,7 @@ One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinte
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordChip type="deal" displayId="ACME-D2" label="Renewal" href="/deals/2" />
+<RecordChip type="deal" displayId="WIL-D2" label="Renewal" href="/deals/2" />
 ```
 
 ### Light and dark
@@ -60902,7 +60902,7 @@ Property bar, description and content sections, then one chronological comment a
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: "ACME-13", copyValue: "/projects/acme?feature=ACME-13" }} propertyBar={properties} comments={comments} rail={rail}>
+<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: "WIL-13", copyValue: "/projects/willow?feature=WIL-13" }} propertyBar={properties} comments={comments} rail={rail}>
   <RecordSection title="Tasks" count={3}>{tasks}</RecordSection>
 </RecordDrawer>
 ```
@@ -63070,7 +63070,7 @@ const [open, setOpen] = useState<RecordSummary | null>(summary);
 
 ## Candidates
 
-- `record-peek/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-peek/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section. (documented: Prop summary is not a literal or binding.)
 
 ## Unsupported props
 
@@ -64430,7 +64430,7 @@ const recordTypes = {
 
 ## Candidates
 
-- `record-provider/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-provider/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section. (documented: Prop summary is not a literal or binding.)
 
 ## Unsupported props
 
@@ -64464,7 +64464,7 @@ Two-line record opener for lists of mixed records. Use a plain ListRow for selec
 
 ## When to use
 
-- Show mixed record summaries in a Rev reply or read-only record section.
+- Show mixed record summaries in an assistant reply or read-only record section.
 - Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider.
 
 ## When not to use
@@ -64504,7 +64504,7 @@ export function Example() {
 
 ### Compact rows and card
 
-Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -64514,7 +64514,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Preview body
 
-Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows preview body with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -64534,7 +64534,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Long meeting title and metric
 
-Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -64544,7 +64544,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Loaded list
 
-Shows loaded list with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows loaded list with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -64554,7 +64554,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Unavailable contact
 
-Shows unavailable contact with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows unavailable contact with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -69048,7 +69048,7 @@ Usage fragment · Supply the application values shown below.
       href: "/clients",
       pendingLabel: "Still to link",
       pending: [
-        { id: "acme", name: "Acme Corp", href: "/clients/acme" },
+        { id: "willow", name: "Willow Clinic", href: "/clients/willow" },
         { id: "northwind", name: "Northwind", href: "/clients/northwind" },
         { id: "solstice", name: "Solstice", href: "/clients/solstice" },
         { id: "harbor", name: "Harbor Labs", href: "/clients/harbor" },
@@ -69412,7 +69412,7 @@ Usage fragment · Supply the application values shown below.
   <Sheet size="lg">
     <SheetHeader>
       <SheetTitle>Website redesign</SheetTitle>
-      <SheetDescription>Deal · Acme Corp</SheetDescription>
+      <SheetDescription>Deal · Willow Clinic</SheetDescription>
     </SheetHeader>
     <SheetBody>…</SheetBody>
     <SheetFooter>
@@ -69443,7 +69443,7 @@ Usage fragment · Supply the application values shown below.
 <Sheet inline size="sm">
   <SheetHeader>
     <SheetTitle>Website redesign</SheetTitle>
-    <SheetDescription>Deal · Acme Corp</SheetDescription>
+    <SheetDescription>Deal · Willow Clinic</SheetDescription>
   </SheetHeader>
   <SheetBody>Stage: Proposal sent</SheetBody>
   <SheetFooter>
@@ -70568,7 +70568,7 @@ Usage fragment · Supply the application values shown below.
 <SidebarProvider>
   <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
-    <span>Acme</span>
+    <span>Willow</span>
   </div>
   <SidebarColumn><Sidebar aria-label="Main">
     <Brand />
@@ -70639,9 +70639,9 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <SidebarFooter>
   <SidebarAccount
-    name="Ada Lovelace"
-    description="Acme Logistics"
-    aria-label="Account menu for Ada Lovelace"
+    name="Nora Lind"
+    description="Willow Logistics"
+    aria-label="Account menu for Nora Lind"
     menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
   />
 </SidebarFooter>
@@ -70655,10 +70655,10 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label="Assistant"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
-### Rev empty recents
+### Assistant empty recents
 
 The empty state appears only when there are no saved chats.
 
@@ -70791,7 +70791,7 @@ export function Example() {
     <SidebarProvider>
       <Sidebar aria-label="Main">
         <SidebarFooter>
-          <SidebarAccount name="Alex" description="alex@example.com" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
+          <SidebarAccount name="Alex" description="alex@trailhead.example" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
         </SidebarFooter>
       </Sidebar>
     </SidebarProvider>
@@ -70812,9 +70812,9 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <SidebarFooter>
   <SidebarAccount
-    name="Ada Lovelace"
-    description="Acme Logistics"
-    aria-label="Account menu for Ada Lovelace"
+    name="Nora Lind"
+    description="Willow Logistics"
+    aria-label="Account menu for Nora Lind"
     menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
   />
 </SidebarFooter>
@@ -71108,7 +71108,7 @@ Usage fragment · Supply the application values shown below.
 <SidebarProvider>
   <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
-    <span>Acme</span>
+    <span>Willow</span>
   </div>
   <SidebarColumn><Sidebar aria-label="Main">
     <Brand />
@@ -71220,9 +71220,9 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <SidebarFooter>
   <SidebarAccount
-    name="Ada Lovelace"
-    description="Acme Logistics"
-    aria-label="Account menu for Ada Lovelace"
+    name="Nora Lind"
+    description="Willow Logistics"
+    aria-label="Account menu for Nora Lind"
     menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
   />
 </SidebarFooter>
@@ -71458,7 +71458,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label="Assistant"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ## Tokens
@@ -71923,7 +71923,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label="Assistant"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ## Tokens
@@ -72062,7 +72062,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label="Assistant"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ## Tokens
@@ -72156,7 +72156,7 @@ Usage fragment · Supply the application values shown below.
 <SidebarProvider>
   <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
-    <span>Acme</span>
+    <span>Willow</span>
   </div>
   <SidebarColumn><Sidebar aria-label="Main">
     <Brand />
@@ -73300,7 +73300,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <span className="inline-flex items-center gap-1.5">
-  <Spinner size="sm" label="" /> Syncing with Xero…
+  <Spinner size="sm" label="" /> Syncing with Tally…
 </span>
 ```
 
@@ -74025,8 +74025,8 @@ Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI s
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<StatCard label="Pipeline" value="$128k" detail="12 open" />
-<StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />
+<StatCard label="Pipeline" value="€128k" detail="12 open" />
+<StatCard label="Won (MTD)" value="€42k" detail="+8%" valueClassName="text-success" />
 ```
 
 ### In a narrow place
@@ -74048,7 +74048,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <StatCard
   label="Receivables"
-  value="$73.5k"
+  value="€73.5k"
   detail="12 open"
   action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}
 />
@@ -74455,8 +74455,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatGroup items={[
-  { label: "Fee so far", value: "$1,417.50" },
-  { label: "If they finish their list", value: "$1,890.00" },
+  { label: "Fee so far", value: "€1,417.50" },
+  { label: "If they finish their list", value: "€1,890.00" },
   { label: "Funding", value: "100%" },
   { label: "Carried in", value: "0" },
 ]} />
@@ -76271,7 +76271,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>
@@ -76405,7 +76405,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>
@@ -76519,7 +76519,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>
@@ -76763,7 +76763,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>
@@ -76887,7 +76887,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>
@@ -77000,7 +77000,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>
@@ -77133,7 +77133,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>
@@ -80541,7 +80541,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 toast("Link copied");
-toast.success("Proposal sent", { description: "Acme will get an email." });
+toast.success("Proposal sent", { description: "Willow will get an email." });
 toast.error("Couldn't save");
 ```
 
@@ -81334,24 +81334,24 @@ Usage fragment · Supply the application values shown below.
 <TypingIndicator label="Assistent antwoordt" />
 ```
 
-### Rev working and reduced motion
+### Assistant working and reduced motion
 
-The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.
+The brand ring breathes while the assistant waits; the same ring is static when the visitor prefers reduced motion.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TypingIndicator busy label="Rev is responding" />
+<TypingIndicator busy label="The assistant is responding" />
 ```
 
 ### Inline reply in a comment
 
-A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
+A compact status keeps the assistant's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TypingIndicator variant="inline" busy label="Rev is replying…" />
+<TypingIndicator variant="inline" busy label="The assistant is replying…" />
 ```
 
 ## Tokens
@@ -81427,8 +81427,8 @@ Usage fragment · Supply the application values shown below.
 - `typing-indicator/waiting-for-a-reply` — The default mark lines up with assistant messages in the transcript.
 - `typing-indicator/without-the-mark` — Omit the leading mark when the surrounding layout already identifies the assistant.
 - `typing-indicator/custom-label` — Translate the status text for the UI locale.
-- `typing-indicator/rev-working-and-reduced-motion` — The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.
-- `typing-indicator/inline-reply-in-a-comment` — A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
+- `typing-indicator/assistant-working-and-reduced-motion` — The brand ring breathes while the assistant waits; the same ring is static when the visitor prefers reduced motion.
+- `typing-indicator/inline-reply-in-a-comment` — A compact status keeps the assistant's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
 
 ## Unsupported props
 

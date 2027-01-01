@@ -21,7 +21,7 @@ const transitionItems: ChecklistItem[] = [
 
 function DismissibleMessage() {
   const [visible, setVisible] = useState(true);
-  return visible ? <Callout tone="info" title="A new preview is available" onDismiss={() => setVisible(false)} actions={<><Button variant="outline" size="sm" onPress={() => setVisible(false)}>Later</Button><Button size="sm" href="https://example.com">Open preview</Button></>}>Review the latest changes before starting QA.</Callout> : <Button variant="outline" size="sm" onPress={() => setVisible(true)}>Show message</Button>;
+  return visible ? <Callout tone="info" title="A new preview is available" onDismiss={() => setVisible(false)} actions={<><Button variant="outline" size="sm" onPress={() => setVisible(false)}>Later</Button><Button size="sm" href="https://trailhead.example">Open preview</Button></>}>Review the latest changes before starting QA.</Callout> : <Button variant="outline" size="sm" onPress={() => setVisible(true)}>Show message</Button>;
 }
 
 export const { meta, examples } = defineExamples({

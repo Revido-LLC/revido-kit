@@ -269,6 +269,8 @@ export function Peek({
       const lastInPeek = inPeek[inPeek.length - 1]!;
       const go = (element: HTMLElement) => {
         event.preventDefault();
+        // A list handles Tab too, and would take the focus back to itself.
+        event.stopPropagation();
         element.focus();
       };
       // A dialog, menu or toast above the peek owns focus: never wrap Tab out of it.

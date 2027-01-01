@@ -4,7 +4,8 @@
 
 ### Patch Changes
 
-- A page-wide list or field stays usable beside a `Peek` or `RecordDrawer`. Before, a `ListView` could not be clicked at all when the page opened with the drawer already open, such as after a reload or from a shared link. The same goes for a control cut by the edge of the drawer: what people can see and hit, works.
+- A page-wide list or field stays usable beside a `Peek` or `RecordDrawer`. Before, a `ListView` with its middle under the drawer could not be clicked at all when the page opened with the drawer already open, such as after a reload or from a shared link. The same goes for a control cut by the edge of the drawer.
+- Tab goes from a list at the end of the page into an open `Peek` or `RecordDrawer`. Before, it stayed on the row.
 
 ## 0.43.0
 

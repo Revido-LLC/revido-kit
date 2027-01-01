@@ -60,6 +60,24 @@ function panelRect(panel: HTMLElement) {
   return { left: panel.offsetLeft, top: panel.offsetTop, right: panel.offsetLeft + panel.offsetWidth, bottom: panel.offsetTop + panel.offsetHeight };
 }
 
+/** How much of a box is on the screen beside the panel, in px: on its wider free side, and not cut off by what it scrolls in. */
+function widthBeside(element: Element, box: DOMRect, rect: ReturnType<typeof panelRect>) {
+  const beside = (left: number, right: number) => Math.max(Math.min(right, rect.left) - left, right - Math.max(left, rect.right));
+  let left = Math.max(box.left, 0);
+  let right = Math.min(box.right, window.innerWidth);
+  for (let at: Element | null = element; at && at !== document.body && beside(left, right) >= USABLE_BESIDE_PX; at = at.parentElement) {
+    const style = getComputedStyle(at);
+    if (at !== element && style.overflowX !== "visible") {
+      const clip = at.getBoundingClientRect();
+      left = Math.max(left, clip.left);
+      right = Math.min(right, clip.right);
+    }
+    // Nothing around a fixed element cuts it off.
+    if (style.position === "fixed") break;
+  }
+  return beside(left, right);
+}
+
 /** Makes `element` inert. Where a message layer sits deeper in it, what stands around that layer instead. */
 function inertAroundMessages(element: Element, made: Set<Element>) {
   if (element.matches(MESSAGE_LAYER) || element.tagName === "SCRIPT" || element.tagName === "STYLE") return;
@@ -91,8 +109,7 @@ export function inertCoveredControls(panel: HTMLElement, made: Set<Element>, pag
     const x = box.left + box.width / 2;
     const y = box.top + box.height / 2;
     // A page-wide list or field has its middle under the Peek, and is still there to use beside it.
-    const beside = Math.max(rect.left - Math.max(box.left, 0), Math.min(box.right, window.innerWidth) - rect.right);
-    const inPeekColumn = x >= rect.left && x <= rect.right && beside < USABLE_BESIDE_PX;
+    const inPeekColumn = x >= rect.left && x <= rect.right && widthBeside(element, box, rect) < USABLE_BESIDE_PX;
     if (!inPeekColumn) continue;
     const behindPeek = y >= rect.top && y <= rect.bottom;
     // Native Tab can scroll an offscreen control into the Peek before the

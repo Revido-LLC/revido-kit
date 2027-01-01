@@ -16,18 +16,18 @@ async function openPeek(page: Page, viewport: { width: number; height: number },
   await expect.poll(() => page.evaluate(() => document.activeElement?.closest('[data-slot="peek"]') !== null)).toBe(true);
 }
 
-/** Where focus is, and whether the Peek covers that element: its centre, and all but a sliver beside the Peek. */
+/** Where focus is, and whether that element sits under the Peek, from its start to its centre. */
 async function focusReport(page: Page) {
   return page.evaluate(() => {
     const active = document.activeElement as HTMLElement | null;
-    const peek = document.querySelector<HTMLElement>('[data-slot="peek"]');
+    const peek = document.querySelector('[data-slot="peek"]');
     const box = active?.getBoundingClientRect();
-    const hit = active && box ? document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) : null;
+    const isUnder = (x: number) => !!box && !!peek?.contains(document.elementFromPoint(x, box.top + box.height / 2));
     return {
       tag: active?.tagName ?? "none",
       label: active?.getAttribute("aria-label") ?? active?.textContent?.trim() ?? "",
       inPeek: !!active && !!peek?.contains(active),
-      covered: !!active && !peek?.contains(active) && !!hit && !!peek?.contains(hit) && peek.offsetLeft - box!.left < 24,
+      covered: !!active && !peek?.contains(active) && !!box && isUnder(box.left + 1) && isUnder(box.left + box.width / 2),
     };
   });
 }
@@ -84,14 +84,14 @@ test("a partial-width Peek sends Tab from its last control to the opener and lea
   await focusPeekEdge(page, "last");
   await page.keyboard.press("Tab");
   expect(await page.evaluate(() => document.activeElement === document.querySelector('[data-testid="opener"]'))).toBe(true);
-  // Controls under the Peek are inert; controls beside it are not.
+  // Controls under the Peek are inert; controls beside it are not. One cut by its edge has a test of its own.
   const inert = await page.evaluate(() => {
     const panel = document.querySelector<HTMLElement>('[data-slot="peek"]')!;
     const peek = { left: panel.offsetLeft, bottom: panel.offsetTop + panel.offsetHeight };
     const controls = Array.from(document.querySelectorAll<HTMLElement>("main a, main button, header button, header input"));
-    return controls.map((el) => {
+    return controls.filter((el) => el.getBoundingClientRect().left >= peek.left || el.getBoundingClientRect().right <= peek.left).map((el) => {
       const box = el.getBoundingClientRect();
-      const under = box.left + box.width / 2 >= peek.left && peek.left - box.left < 24 && box.top + box.height / 2 <= peek.bottom;
+      const under = box.left >= peek.left && box.top + box.height / 2 <= peek.bottom;
       return { under, inert: el.hasAttribute("inert") };
     });
   });
@@ -150,6 +150,22 @@ test("a page-wide list stays usable beside a Peek that is open from the start", 
   await expect(page.getByRole("textbox", { name: "Filter" })).toHaveValue("ada");
   await page.keyboard.press("Tab");
   await expect(list.getByRole("row", { name: "Record one" })).toBeFocused();
+});
+
+test("Tab goes from a list at the end of the page into the Peek, and back to its row", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/peek-focus.html?list=last");
+  const row = page.getByRole("grid", { name: "Records" }).getByRole("row", { name: "Record one" });
+  await expect(page.locator("[data-peek-inert]")).not.toHaveCount(0);
+  await row.getByText("Record one").click();
+  await expect(row).toBeFocused();
+  for (let round = 0; round < 2; round += 1) {
+    await page.keyboard.press("Tab");
+    expect((await focusReport(page)).inPeek, `round ${round + 1}`).toBe(true);
+    await row.focus();
+  }
+  await page.keyboard.press("Shift+Tab");
+  await expect(row).not.toBeFocused();
 });
 
 test("resize handle: separator semantics, next to the Peek in tab order, arrows change width", async ({ page }) => {

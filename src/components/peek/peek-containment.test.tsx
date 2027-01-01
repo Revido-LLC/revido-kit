@@ -95,34 +95,35 @@ describe("partial Peek containment", () => {
     expect(reachablePageControls(panel, pageRoots)).toEqual([above, covered, belowCovered, aboveCovered, clipped, belowClear]);
   });
 
-  it("leaves what reaches out beside the Peek usable, as far as a finger can hit it", () => {
+  it("leaves what is in sight beside the Peek usable, from the smallest size a finger can hit", () => {
+    const names = ["Page-wide", "24px beside", "23px beside", "From far left", "Cut off by its scroller", "Scroller beside", "Fixed in a cut-off box"];
     const { container } = render(<>
-      <div role="grid" aria-label="Page-wide list" tabIndex={0} />
-      <div role="grid" aria-label="Sliver of a list" tabIndex={0} />
-      <button type="button">Small, half beside</button>
-      <button type="button">Small, mostly beside</button>
-      <div role="grid" aria-label="Scrolled to the left" tabIndex={0} />
+      {names.slice(0, 4).map((name) => <button type="button" key={name}>{name}</button>)}
+      <div data-testid="covered scroller" style={{ overflowX: "auto" }}>
+        <button type="button">{names[4]}</button>
+        <button type="button" style={{ position: "fixed" }}>{names[6]}</button>
+      </div>
+      <div data-testid="wide scroller" style={{ overflowX: "auto" }}><button type="button">{names[5]}</button></div>
       <aside data-testid="peek" />
     </>);
     const panel = screen.getByTestId("peek");
     Object.defineProperties(panel, panelGeometry);
-    Object.defineProperty(document, "elementFromPoint", { configurable: true, value: () => null });
-    const place = (name: string, ...[x, y, width, height]: [number, number, number, number]) => {
-      const element = name.startsWith("Small") ? screen.getByRole("button", { name }) : screen.getByRole("grid", { name });
-      vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(x, y, width, height));
-      return element;
-    };
-    const wide = place("Page-wide list", 20, 50, 980, 600);
-    const sliver = place("Sliver of a list", 480, 50, 500, 600);
-    const half = place("Small, half beside", 492, 50, 20, 20);
-    const mostly = place("Small, mostly beside", 485, 50, 20, 20);
-    // All of the free side shows it, however far it reaches.
-    const scrolled = place("Scrolled to the left", -900, 50, 2400, 600);
+    const place = (element: Element, left: number, right: number) => vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(left, 50, right - left, 300));
+    const button = (name: string) => screen.getByRole("button", { name, hidden: true });
+    // The Peek stands from 500 to 1000, and every middle is under it.
+    place(button("Page-wide"), 20, 1000);
+    place(button("24px beside"), 476, 980);
+    place(button("23px beside"), 477, 980);
+    place(button("From far left"), -400, 1600);
+    place(button("Cut off by its scroller"), 200, 1400);
+    place(button("Fixed in a cut-off box"), 200, 980);
+    place(screen.getByTestId("covered scroller"), 600, 900);
+    place(button("Scroller beside"), 100, 1400);
+    place(screen.getByTestId("wide scroller"), 300, 1000);
     const made = new Set<Element>();
 
     inertCoveredControls(panel, made, new Set([container]));
 
-    expect(made).toEqual(new Set([sliver, half]));
-    expect([wide, mostly, scrolled].some((element) => element.closest("[inert]"))).toBe(false);
+    expect(names.filter((name) => made.has(button(name)))).toEqual(["23px beside", "Cut off by its scroller"]);
   });
 });

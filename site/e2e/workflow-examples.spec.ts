@@ -79,24 +79,24 @@ test('settings points at what is wrong, keeps the rest, and saves once it is rig
   await expect(name).toBeFocused();
   await expect(page.getByText('Write the name customers know.')).toBeVisible();
   await expect(page.getByText('2 fields need your attention')).toBeVisible();
-  await name.fill('Ash Glaze');
+  await name.fill('Petal Studio');
   await expect(page.getByText('One field needs your attention')).toBeVisible();
-  await page.getByRole('textbox', {name: 'Website'}).fill('ashglaze.example');
+  await page.getByRole('textbox', {name: 'Website'}).fill('petalstudio.example');
   await page.getByRole('button', {name: 'Save changes'}).click();
   await expect(page.getByText('Studio saved')).toBeVisible();
   await expect(page.getByRole('button', {name: 'Save changes'})).toHaveCount(0);
   await name.fill('Something else');
   await page.getByRole('button', {name: 'Discard'}).click();
-  await expect(name).toHaveValue('Ash Glaze');
+  await expect(name).toHaveValue('Petal Studio');
 });
 
 test('a driver hands a parcel to a neighbor on a phone, and can undo it', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await openApp(page, 'delivery');
   await page.getByRole('button', {name: 'I am here'}).click();
-  await page.getByText('Roll of paper, 2 m').click();
+  await page.getByText('Crate of tulips, 9 kg').click();
   await expect(page.getByRole('button', {name: '1 parcel to mark'})).toBeDisabled();
-  await page.getByText('Small box').click();
+  await page.getByText('Winter bouquet').click();
   await page.getByRole('button', {name: 'Hand over'}).click();
   const sheet = page.getByRole('dialog', {name: 'Who has it now?'});
   await sheet.getByText('A neighbor').click();

@@ -21,7 +21,7 @@ const CONTROLS = createKitThemeSnapshot(createTheme({name: 'tally-controls', fon
 const DEVICES = [
   {value: 'phone', label: 'Phone', leading: {kind: 'icon', icon: <Icon as={Smartphone} tone="inherit" />}},
   {value: 'tablet', label: 'Tablet', leading: {kind: 'icon', icon: <Icon as={Tablet} tone="inherit" />}},
-  {value: 'computer', label: 'Computer', leading: {kind: 'icon', icon: <Icon as={Monitor} tone="inherit" />}},
+  {value: 'desktop', label: 'Desktop', leading: {kind: 'icon', icon: <Icon as={Monitor} tone="inherit" />}},
 ] as const;
 type PanelRef = NonNullable<Extract<ComponentProps<typeof ResizablePanel>['panelRef'], {current: unknown}>['current']>;
 
@@ -56,7 +56,7 @@ export function PullTheEdge() {
   function glide(device: Device) {
     cancelAnimationFrame(frame.current);
     const from = shown;
-    const to = device === 'computer' ? (hasHandle ? room - GAP - REST : SLIDER_MAX) : WIDTHS[device];
+    const to = device === 'desktop' ? (hasHandle ? room - GAP - REST : SLIDER_MAX) : WIDTHS[device];
     const put = (next: number) => hasHandle ? panel.current?.resize(Math.round(next) + GAP) : setWidth(Math.round(next));
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void put(to);
     const start = performance.now();
@@ -70,7 +70,7 @@ export function PullTheEdge() {
 
   const shown = width ?? (hasHandle ? Math.max(MIN_WIDTH, room - GAP - REST) : room);
   const zoom = hasHandle || !room ? 1 : Math.min(1, room / shown);
-  // Zoomed out, the window keeps the shape of a computer screen instead of a tall strip.
+  // Zoomed out, the window keeps the shape of a desktop screen instead of a tall strip.
   const height = Math.min(600, 820 * zoom);
   const app = useMemo(() => <InvoicesApp language={arabic ? 'ar' : 'en'} dense={dense} />, [arabic, dense]);
   const screen = <KitThemeScope theme={dark ? DARK : LIGHT} className={styles.scope}>

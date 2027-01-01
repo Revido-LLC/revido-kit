@@ -59,7 +59,7 @@ export function ExamplesIndex() {
   const start = (seed: StudioSeed) => {startFresh(seed); router.push('/build');};
   return <main id="main-content" tabIndex={-1} className={styles.page}>
     <header className={styles.intro}>
-      <h1>Whole apps, ready to take apart</h1>
+      <h1>Whole apps, with all their code</h1>
       <p>Every screen here is a small working app. Use it, switch its theme, then copy the files into your project.</p>
     </header>
     <section className={styles.gallery} aria-labelledby="apps-title">

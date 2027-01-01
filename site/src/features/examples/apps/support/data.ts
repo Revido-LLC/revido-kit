@@ -21,13 +21,13 @@ export interface Message {id: string; out?: boolean; time: string; text: string}
 export interface Talk {id: string; name: string; time: string; messages: Message[]; draft: string; order: string; since: string; orders: number; spent: string; unread?: boolean; label?: string; closed?: boolean}
 export const TALKS: Talk[] = [
   {id: 'maya', name: 'Maya Fontaine', time: '10:42', order: '20418', orders: 7, spent: '€412', since: '2024', unread: true, label: 'Delivery',
-    draft: 'Of course! I changed it to Rue des Lilas 12. Your peonies arrive tomorrow between 09:00 and 11:00.',
-    messages: [{id: 'm1', time: '10:38', text: 'Hi! I ordered the peonies for my mother this morning.'}, {id: 'm2', out: true, time: '10:40', text: 'Hi Maya, what a lovely choice. How can I help?'}, {id: 'm3', time: '10:42', text: 'She is at my sister’s place this week. Can I still change the address? It’s Rue des Lilas 12.'}]},
+    draft: 'Of course. I changed it to Rue des Lilas 12. Your peonies arrive tomorrow between 09:00 and 11:00.',
+    messages: [{id: 'm1', time: '10:38', text: 'Hi, I ordered the peonies for my mother this morning.'}, {id: 'm2', out: true, time: '10:40', text: 'Hi Maya, what a lovely choice. How can I help?'}, {id: 'm3', time: '10:42', text: 'She is at my sister’s place this week. Can I still change the address? It’s Rue des Lilas 12.'}]},
   {id: 'jonas', name: 'Jonas Berg', time: '10:15', order: '20411', orders: 2, spent: '€138', since: '2026', unread: true, label: 'Damaged',
     draft: 'I’m sorry about that, Jonas. A new vase leaves our studio today. You can keep the other one.',
-    messages: [{id: 'j1', time: '10:12', text: 'Good morning. The flowers are beautiful, thank you!'}, {id: 'j2', time: '10:15', text: 'But the vase arrived with a crack near the bottom.'}]},
+    messages: [{id: 'j1', time: '10:12', text: 'Good morning. The flowers are beautiful, thank you.'}, {id: 'j2', time: '10:15', text: 'But the vase arrived with a crack near the bottom.'}]},
   {id: 'aiko', name: 'Aiko Tan', time: '09:50', order: '20409', orders: 12, spent: '€1,036', since: '2023', draft: '',
-    messages: [{id: 'a1', time: '09:41', text: 'Is the workshop on Saturday still on?'}, {id: 'a2', out: true, time: '09:50', text: 'Yes, it starts at 14:00. Bring an apron if you have one. See you on Saturday!'}]},
+    messages: [{id: 'a1', time: '09:41', text: 'Is the workshop on Saturday still on?'}, {id: 'a2', out: true, time: '09:50', text: 'Yes, it starts at 14:00. Bring an apron if you have one. See you on Saturday.'}]},
   {id: 'theo', name: 'Theo Marsh', time: '09:02', order: '20402', orders: 1, spent: '€2,480', since: '2026', label: 'Wedding',
     draft: 'Here is the offer for 40 tables, with two kinds of roses. Shall we call on Thursday?',
     messages: [{id: 't1', time: '09:02', text: 'We’re getting married in June and need flowers for 40 tables. What would you suggest?'}]},

@@ -37,7 +37,7 @@ export function MonitorSettingsApp({status = 'ready', onRetry}: AppProps) {
   const trouble = active.filter(monitor => monitor.health !== 'up');
 
   return <Screen><PageProvider><div className="flex min-w-0 flex-1 flex-col">
-    <PageBar crumbs={[{label: 'Monitors'}]} leading={<div className="flex items-center border-e border-border-subtle pe-4"><AppLogo icon={RadioTower} name="Beacon" /></div>} trailing={<Button size="sm" onPress={() => setOpenId('new')}><Icon as={Plus} size="sm" />Add monitor</Button>} />
+    <PageBar crumbs={[{label: 'Monitors'}]} leading={<div className="flex items-center border-e border-border-subtle pe-4"><AppLogo icon={RadioTower} name="Trailhead" /></div>} trailing={<Button size="sm" onPress={() => setOpenId('new')}><Icon as={Plus} size="sm" />Add monitor</Button>} />
     <PageContent>
       {status === 'error' ? <LoadError what="Your monitors" onRetry={onRetry} />
         : own.length === 0 ? <div className="grid flex-1 place-items-center"><EmptyState icon={BellRing} title="Know it before your customers do" description="Add the address of your site. We check it every minute." actionLabel="Add monitor" onAction={() => setOpenId('new')} /></div>

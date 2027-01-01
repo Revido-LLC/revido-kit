@@ -24,11 +24,11 @@ export function MoneyChart() {
 
 interface Payment {id: string; who: string; date: string; amount: number; status: 'paid' | 'pending' | 'late'}
 const PAYMENTS: Payment[] = [
-  {id: '1', who: 'Lumen Energy', date: '28 Dec 2026', amount: -2_148.6, status: 'paid'},
+  {id: '1', who: 'Fern Hill Energy', date: '28 Dec 2026', amount: -2_148.6, status: 'paid'},
   {id: '2', who: 'Kestrel Coffee', date: '27 Dec 2026', amount: 18_900, status: 'paid'},
   {id: '3', who: 'Port & Pine Hotel', date: '23 Dec 2026', amount: 7_320.5, status: 'late'},
   {id: '4', who: 'Payroll December', date: '22 Dec 2026', amount: -41_250, status: 'paid'},
-  {id: '5', who: 'Ostrava Steel', date: '21 Dec 2026', amount: 26_480, status: 'pending'},
+  {id: '5', who: 'Nine Oaks Steel', date: '21 Dec 2026', amount: 26_480, status: 'pending'},
   {id: '6', who: 'Studio rent', date: '18 Dec 2026', amount: -3_900, status: 'paid'},
   {id: '7', who: 'Harbor Bikes', date: '16 Dec 2026', amount: 4_215, status: 'paid'},
   {id: '8', who: 'Mill Lane Bakery', date: '15 Dec 2026', amount: 1_180.75, status: 'paid'},

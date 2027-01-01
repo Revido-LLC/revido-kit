@@ -24,16 +24,16 @@ export const showcase: Showcase = {
   'chat-thread': () => <div className="overflow-hidden rounded-card bg-background"><ChatThread messageIds={['1', '2', '3']}>
     <ChatBubble messageId="1" sender="Hanna Vos" direction="in" time="17:55" text="Is my bouquet on its way?" />
     <ChatBubble messageId="2" sender="You" direction="out" time="17:57" text="Yes, it arrives today before 19:00." status="read" />
-    <ChatBubble messageId="3" sender="Hanna Vos" direction="in" time="17:58" text="Lovely, thank you!" />
+    <ChatBubble messageId="3" sender="Hanna Vos" direction="in" time="17:58" text="Lovely, thank you." />
   </ChatThread></div>,
   'conversation-row': () => <Card><ListView aria-label="Conversations" divided>
-    <ConversationRow id="1" textValue="Hanna Vos" leading={<Avatar size="xl" name="Hanna Vos" />} title="Hanna Vos" time="17:58" preview="Lovely, thank you!" isUnread />
+    <ConversationRow id="1" textValue="Hanna Vos" leading={<Avatar size="xl" name="Hanna Vos" />} title="Hanna Vos" time="17:58" preview="Lovely, thank you." isUnread />
     <ConversationRow id="2" textValue="Port & Pine Hotel" leading={<Avatar size="xl" name="Port Pine" shape="company" />} title="Port & Pine Hotel" time="16:20" preview="Can we move the delivery to Friday?" labels={<Badge size="sm" tone="warning">Waiting</Badge>} />
     <ConversationRow id="3" textValue="Leo Brandt" leading={<Avatar size="xl" name="Leo Brandt" />} title="Leo Brandt" time="Yesterday" preview="The invoice is paid." />
   </ListView></Card>,
   message: () => <div className="flex flex-col gap-5"><Message from="user">How many orders are late?</Message><Message from="assistant" author="Assistant">Two: 48213 and 48220. Both wait for the courier.</Message></div>,
   'typing-indicator': () => <TypingIndicator />,
-  'composer-surface': () => <ComposerSurface elevation="raised" header={<span className="flex items-center gap-2 font-medium"><Icon as={Sparkles} tone="primary" />Reply ready</span>} footer={{right: <><Button variant="ghost">Edit</Button><Button>Send<Icon as={ArrowUp} /></Button></>}}>Your bike is ready. You can pick it up from 14:00.</ComposerSurface>,
+  'composer-surface': () => <ComposerSurface elevation="raised" header={<span className="flex items-center gap-2 font-medium"><Icon as={Sparkles} tone="primary" />Reply ready</span>} footer={{right: <><Button variant="ghost">Edit</Button><Button>Send<Icon as={ArrowUp} /></Button></>}}>Your bouquet is ready. You can pick it up from 14:00.</ComposerSurface>,
   'message-preview': () => <MessagePreview heading="Not sent" text="Your bouquet arrives on Friday." actions={<Button size="sm">Send</Button>} />,
   'chat-message-actions': () => <div className="flex flex-col items-center gap-2"><div className="rounded-dialog bg-background-active px-4 py-2.5">See you tomorrow at nine.</div><div><Layer><div className="flex p-1"><ChatMessageActions onReact={nothing} onReply={nothing} items={[{id: 'copy', label: 'Copy', onPress: nothing}]} /></div></Layer></div></div>,
   'chat-reaction-picker': () => <div className="flex flex-col items-center gap-2"><Layer><div className="flex gap-1 p-1.5 text-xl">{['👍', '❤️', '😂', '🎉', '🙏', '👀'].map((emoji, index) => <span key={emoji} className={`flex size-9 items-center justify-center rounded-control ${index === 1 ? 'bg-background-selected' : ''}`}>{emoji}</span>)}</div></Layer></div>,

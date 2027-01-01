@@ -13,7 +13,7 @@ export const INVOICES: Invoice[] = [
   {id: 'INV-1043', client: 'Northline Press', city: 'Aarhus', reference: 'PO-101', due: '2027-01-08', status: 'review', lines: [line('Cover for the spring list', 7, 95), line('Files for the printer', 2.5, 84)]},
   {id: 'INV-1044', client: 'Glasshouse Studio', city: 'Porto', reference: 'Retainer', due: '2027-01-01', status: 'ready', lines: [line('December retainer', 12.5, 100)]},
   {id: 'INV-1045', client: 'Harbor Bakery', city: 'Ostend', reference: '', due: '2027-01-20', status: 'draft', question: 'This client always asks for a reference. It is missing.', lines: [line('Menu and price cards', 9, 80), line('Photos', 4, 110)]},
-  {id: 'INV-1046', client: 'Lumen Energy', city: 'Lund', reference: 'PO-778', due: '2027-01-12', status: 'review', lines: [line('Yearly report, layout', 26, 92), line('Charts', 11, 92)]},
+  {id: 'INV-1046', client: 'Fern Hill Energy', city: 'Lund', reference: 'PO-778', due: '2027-01-12', status: 'review', lines: [line('Yearly report, layout', 26, 92), line('Charts', 11, 92)]},
   {id: 'INV-1047', client: 'Moss & Ember', city: 'Graz', reference: 'PO-031', due: '2027-01-18', status: 'review', question: 'The travel costs are higher than in the quote.', lines: [line('Shop sign', 16, 88), line('Travel', 5, 60)]},
   {id: 'INV-1048', client: 'Atlas Bikes', city: 'Utrecht', reference: 'PO-552', due: '2027-01-22', status: 'ready', lines: [line('Icons for the app', 14, 96)]},
   {id: 'INV-1049', client: 'Kestrel Coffee', city: 'Dublin', reference: 'Winter 26', due: '2027-01-25', status: 'draft', lines: [line('Labels for three blends', 12, 84), line('Proof from the printer', 1.5, 84)]},

@@ -94,7 +94,7 @@ const [item, setItem] = useState<AttachmentItem | null>(file);
  ${p('orientation', 'highlight')}
 />`,
   breadcrumbs: v => {
-    const trail = ['{ label: "Clients", href: "/clients" }', '{ label: "Acme Corp", href: "/clients/acme" }', '{ label: "Projects", href: "/projects" }', '{ label: "Website redesign", href: "/projects/42" }', '{ label: "Tasks", href: "/projects/42/tasks" }'];
+    const trail = ['{ label: "Clients", href: "/clients" }', '{ label: "Petal & Stem", href: "/clients/petal-stem" }', '{ label: "Projects", href: "/projects" }', '{ label: "Website redesign", href: "/projects/42" }', '{ label: "Tasks", href: "/projects/42/tasks" }'];
     return `<Breadcrumbs
   items={[
 ${[...trail.slice(0, Math.max(1, Number(v.depth)) - 1), '{ label: "REV-128" }'].map(item => `    ${item},`).join('\n')}
@@ -130,7 +130,7 @@ ${[...trail.slice(0, Math.max(1, Number(v.depth)) - 1), '{ label: "REV-128" }'].
   label="Client"
   placeholder="Find a client"
   items={[
-    { id: "acme", label: "Acme Corp" },
+    { id: "petal-stem", label: "Petal & Stem" },
     { id: "trailhead", label: "Trailhead" },
     { id: "willow", label: "Willow" },
   ]}
@@ -164,7 +164,7 @@ ${[...trail.slice(0, Math.max(1, Number(v.depth)) - 1), '{ label: "REV-128" }'].
   'context-meter': (v, p) => `<ContextMeter${p('value', 'label')} accessibleLabel="Context used" tooltipText="${text(v.value)}% used" />`,
   conversation: (v, p) => `<Conversation${p('width', 'density', 'isBusy')}>
   <Message from="user">Can you summarize the project?</Message>
-  <Message from="assistant" author="Rev">
+  <Message from="assistant" author="Assistant">
     The team completed the review and is preparing the next milestone.
   </Message>${v.isBusy ? '\n  <TypingIndicator />' : ''}
 </Conversation>`,
@@ -338,7 +338,7 @@ ${SERIES}
   <Sheet${p('side', 'size', 'modal')}>
     <SheetHeader>
       <SheetTitle>Lead details</SheetTitle>
-      <SheetDescription>Acme Corp · added 3 days ago</SheetDescription>
+      <SheetDescription>Petal & Stem · added 3 days ago</SheetDescription>
     </SheetHeader>
     <SheetBody>Owner, stage, value and activity go here.</SheetBody>
     <SheetFooter>

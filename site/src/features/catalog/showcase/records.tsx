@@ -17,8 +17,8 @@ interface Invoice {id: string; number: string; client: string; owner: string; du
 const INVOICES: Invoice[] = [
   {id: '1', number: '2026-118', client: 'Kestrel Coffee', owner: 'Nora Lind', due: '2026-12-30', status: 'sent', total: 18900},
   {id: '2', number: '2026-117', client: 'Port & Pine Hotel', owner: 'Ben Achterberg', due: '2026-12-23', status: 'late', total: 7320.5},
-  {id: '3', number: '2026-116', client: 'Ostrava Steel', owner: 'Priya Nair', due: '2026-12-21', status: 'paid', total: 26480},
-  {id: '4', number: '2026-115', client: 'Lumen Energy', owner: 'Nora Lind', due: '2026-12-18', status: 'paid', total: 2148.6},
+  {id: '3', number: '2026-116', client: 'Nine Oaks Steel', owner: 'Priya Nair', due: '2026-12-21', status: 'paid', total: 26480},
+  {id: '4', number: '2026-115', client: 'Fern Hill Energy', owner: 'Nora Lind', due: '2026-12-18', status: 'paid', total: 2148.6},
   {id: '5', number: '2026-114', client: 'Willow Clinic', owner: 'Tomas Reyes', due: '2026-12-15', status: 'paid', total: 11250},
   {id: '6', number: '2026-113', client: 'Petal & Stem', owner: 'Priya Nair', due: '2026-12-12', status: 'draft', total: 960},
   {id: '7', number: '2026-112', client: 'Harbor Studio', owner: 'Ben Achterberg', due: '2026-12-09', status: 'paid', total: 5400},
@@ -88,7 +88,7 @@ export const showcase: Showcase = {
   'count-chip': () => <div className="flex items-center gap-3"><CountChip count={12} /><CountChip count={3} tone="attention" /><CountChip count={120} tone="attention" /></div>,
   'map-split': () => <div className="flex h-full w-full overflow-hidden">
     <div className="flex w-2/5 min-w-44 flex-col border-e border-border bg-background-raised p-2"><ListView aria-label="Stops">
-      {['Harbour Lane 12', 'Mill Street 4', 'Garden Row 31', 'Bridge Road 8', 'Orchard Way 77'].map((stop, index) => <ListRow key={stop} id={stop} title={stop} leading={{kind: 'icon', icon: <span className="text-xs font-semibold tabular-nums">{index + 1}</span>}} />)}
+      {['Harbor Lane 12', 'Mill Street 4', 'Garden Row 31', 'Bridge Road 8', 'Orchard Way 77'].map((stop, index) => <ListRow key={stop} id={stop} title={stop} leading={{kind: 'icon', icon: <span className="text-xs font-semibold tabular-nums">{index + 1}</span>}} />)}
     </ListView></div>
     <div className="min-w-0 flex-1"><DrawnMap route /></div>
   </div>,
@@ -99,7 +99,7 @@ export const showcase: Showcase = {
   'map-provider': () => <DrawnMap />,
   'project-card': () => <ProjectCard title="Ridge loop" subtitle="Trailhead" status={<Badge tone="success">On track</Badge>}><div className="flex items-center justify-between gap-3"><AvatarGroup max={3}><Avatar size="sm" name="Nora Lind" /><Avatar size="sm" name="Ben Achterberg" /><Avatar size="sm" name="Priya Nair" /></AvatarGroup><ProgressPill value={64} /></div></ProjectCard>,
   'record-preview': () => <Layer><div className="p-3"><RecordPreview type="feature" displayId="TRL-39" title="Offline maps" status={{label: 'In progress', tone: 'info'}} properties={[{label: 'Project', value: 'Map'}, {label: 'Owner', value: 'Tomas Reyes'}]} /></div></Layer>,
-  'review-row': () => <div className="overflow-hidden rounded-card shadow-card"><ReviewRow context={<p>Hanna asks if her bike is ready.</p>} summary={<p>“Yes, you can pick it up from 14:00.”</p>} review={<Button>Send reply</Button>} /></div>,
+  'review-row': () => <div className="overflow-hidden rounded-card shadow-card"><ReviewRow context={<p>Hanna asks if her bouquet is ready.</p>} summary={<p>“Yes, you can pick it up from 14:00.”</p>} review={<Button>Send reply</Button>} /></div>,
   table: () => <Card><Table>
     <TableHeader><TableRow><TableHead>Flower</TableHead><TableHead>Supplier</TableHead><TableHead align="end">Stems</TableHead></TableRow></TableHeader>
     <TableBody>{([['White tulips', 'De Vries', '480'], ['Winter roses', 'Rosenhof', '160'], ['Lavender', 'Mas Provence', '620']] as const).map(([name, from, count]) => <TableRow key={name}><TableCell>{name}</TableCell><TableCell>{from}</TableCell><TableCell align="end">{count}</TableCell></TableRow>)}</TableBody>

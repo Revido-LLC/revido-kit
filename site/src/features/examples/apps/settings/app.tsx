@@ -5,7 +5,7 @@ import {
   AppFrame, Button, Card, EmptyState, PageBar, PageContent, PageProvider, SectionHeading, Sidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider,
   SidebarTrigger, Skeleton, Switch, Toaster, toast, Menu, MenuItem,
 } from '@revido/kit';
-import {Bell, Flame, ReceiptText, ShieldCheck, Store, Users} from 'lucide-react';
+import {Bell, Flower2, ReceiptText, ShieldCheck, Store, Users} from 'lucide-react';
 import {AppLogo, LoadError, Screen, type AppProps} from '../shared';
 import {MEMBERS, NOTICES, PLANS, STUDIO, type PlanId} from './data';
 import {Plan} from './plan';
@@ -21,16 +21,16 @@ export function SettingsApp({status = 'ready', onRetry}: AppProps) {
   const [studio, setStudio] = useState(STUDIO);
   const [members, setMembers] = useState(MEMBERS);
   const [plan, setPlan] = useState<PlanId>('studio');
-  const [notices, setNotices] = useState<Record<string, boolean>>({done: true, hot: true, class: true, week: false});
+  const [notices, setNotices] = useState<Record<string, boolean>>({done: true, warm: true, class: true, week: false});
   const [deleted, setDeleted] = useState(false);
 
   return <Screen><SidebarProvider><PageProvider>
     <AppFrame contentAs="div" sidebar={<Sidebar aria-label="Settings">
-      <SidebarHeader><AppLogo icon={Flame} name="Kiln" /></SidebarHeader>
+      <SidebarHeader><AppLogo icon={Flower2} name="Petal & Stem" /></SidebarHeader>
       <SidebarContent><SidebarGroup label="Settings">
         {PLACES.map(({name, icon: Glyph}) => <SidebarItem key={name} icon={<Glyph />} isActive={place === name} onPress={() => setPlace(name)} {...(name === 'Team' ? {count: members.length, countTone: 'quiet' as const} : {})}>{name}</SidebarItem>)}
       </SidebarGroup></SidebarContent>
-      <SidebarFooter><SidebarAccount name="Vera Lindholm" description={studio.name} aria-label="Account menu for Vera Lindholm" menu={<Menu><MenuItem id="out">Log out</MenuItem></Menu>} /></SidebarFooter>
+      <SidebarFooter><SidebarAccount name="Vera Lindholm" description="Owner" aria-label="Account menu for Vera Lindholm" menu={<Menu><MenuItem id="out">Log out</MenuItem></Menu>} /></SidebarFooter>
     </Sidebar>}>
       <PageBar crumbs={[{label: place}]} titleSize="large" leading={<SidebarTrigger />} />
       <PageContent><div className="grid flex-1 grid-cols-[minmax(0,56rem)] content-start justify-center gap-4">

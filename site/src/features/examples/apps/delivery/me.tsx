@@ -12,7 +12,7 @@ export function Me({stops}: {stops: readonly Stop[]}) {
   const [van, setVan] = useState<readonly string[]>(VAN.slice(0, 3));
   const delivered = stops.filter(stop => stop.outcome?.kind === 'delivered');
   return <div className="flex flex-col gap-5 p-4">
-    <PersonName name="Sam Okoye" size="lg" description="Van 12, since 07:30" />
+    <PersonName name="Sam Okoye" size="lg" description="Petal & Stem, van 12, since 07:30" />
     <div className="grid grid-cols-2 gap-3"><StatCard label="Delivered" value={delivered.reduce((sum, stop) => sum + stop.parcels.length, 0)} detail="parcels" /><StatCard label="Did not work" value={stops.filter(stop => stop.outcome?.kind === 'missed').length} detail="stops" /></div>
     <Card padding="lg"><div className="flex flex-col gap-4">
       <SectionHeading title="Break" description="30 minutes, whenever you like." />

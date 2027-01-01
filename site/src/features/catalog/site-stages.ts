@@ -11,7 +11,7 @@ export const SITE_STAGES: Readonly<Record<string, string>> = {
   'chat-unread-divider': `<ChatThread messageIds={["1", "2"]}>
   <ChatBubble messageId="1" sender="You" direction="out" time="17:57" text="It arrives today." status="read" />
   <ChatUnreadDivider count={1}>1 new message</ChatUnreadDivider>
-  <ChatBubble messageId="2" sender="Hanna Vos" direction="in" time="17:58" text="Lovely, thank you!" />
+  <ChatBubble messageId="2" sender="Hanna Vos" direction="in" time="17:58" text="Lovely, thank you." />
 </ChatThread>`,
   'message-copy-button': `<div className="flex items-center gap-2">
   <p>{answer}</p>
@@ -89,7 +89,7 @@ const questions = [
   <Reveal><Card padding="md">Invite the group</Card></Reveal>
 </div>`,
   'review-summary-button': `<ReviewRow
-  context={<p>Hanna asks if her bike is ready.</p>}
+  context={<p>Hanna asks if her bouquet is ready.</p>}
   summary={<ReviewSummaryButton onPress={openReply}>“Yes, you can pick it up from 14:00.”</ReviewSummaryButton>}
   review={<Button>Send reply</Button>}
 />`,
@@ -126,7 +126,7 @@ const questions = [
 />`,
   'kit-provider': `<KitProvider locale="en-US">
   <DateText value="2026-12-30" format="date" />
-  <Amount value={1895.5} format={{ style: "currency", currency: "USD" }} />
+  <Amount value={1895.5} format={{ style: "currency", currency: "EUR" }} />
 </KitProvider>
 
 <KitProvider locale="nl-NL">

@@ -24,7 +24,7 @@ export function Security({studio, onDelete}: {studio: string; onDelete: () => vo
     </form></Card>
     <Card padding="lg"><SectionHeading title={<span className="flex items-center gap-2">Sign in with two steps{twoSteps && <Badge size="sm" tone="success">On</Badge>}</span>} description="A code from your phone, next to your password."
       actions={twoSteps ? <Button variant="outline" onPress={() => {setTwoSteps(false); toast('Two steps turned off', TOASTS);}}>Turn off</Button> : <Button variant="outline" onPress={() => setDialog('code')}>Turn on</Button>} /></Card>
-    <Callout tone="danger" title="Delete this studio" description="All firings, classes and invoices are deleted. Nobody can bring them back." actions={<Button variant="danger" onPress={() => setDialog('delete')}>Delete studio</Button>} />
+    <Callout tone="danger" title="Delete this studio" description="All orders, classes and invoices are deleted. Nobody can bring them back." actions={<Button variant="danger" onPress={() => setDialog('delete')}>Delete studio</Button>} />
     {dialog === 'code' && <CodeDialog onClose={() => setDialog(null)} onDone={() => {setTwoSteps(true); setDialog(null); toast.success('Two steps turned on', TOASTS);}} />}
     {dialog === 'delete' && <DeleteDialog studio={studio} onClose={() => setDialog(null)} onDelete={() => {setDialog(null); onDelete();}} />}
   </div>;

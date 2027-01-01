@@ -5,7 +5,7 @@ import {
   AppFrame, Avatar, Badge, Button, Conversation, ConversationRow, DescriptionList, EmptyState, ListView, Menu, MenuItem, MenuTrigger, SearchField, SectionHeading, Sidebar, SidebarAccount,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, Skeleton, ThreadHeader, Toaster, toast,
 } from '@revido/kit';
-import {Archive, Bike, ChevronDown, Clock, Ellipsis, Inbox, PencilLine, Tag} from 'lucide-react';
+import {Archive, ChevronDown, Clock, Ellipsis, Inbox, PencilLine, Rocket, Tag} from 'lucide-react';
 import {AppLogo, LoadError, Screen, type AppProps} from '../shared';
 import {ITEMS, PEOPLE, type Folder, type Item} from './data';
 import {Messages} from './messages';
@@ -13,7 +13,7 @@ import {channelName, Person} from './person';
 import {ReplyArea} from './reply-area';
 
 const FOLDERS = [{id: 'inbox', name: 'Inbox', icon: Inbox}, {id: 'snoozed', name: 'Snoozed', icon: Clock}, {id: 'archive', name: 'Archive', icon: Archive}] as const;
-const LABELS = ['Repair', 'Quote', 'Billing', 'Rental'] as const;
+const LABELS = ['Hike', 'Quote', 'Billing', 'Rental'] as const;
 const TOASTS = {toasterId: 'inbox'};
 
 export function InboxApp({status = 'ready', onRetry}: AppProps) {
@@ -41,13 +41,13 @@ export function InboxApp({status = 'ready', onRetry}: AppProps) {
 
   return <Screen><SidebarProvider>
     <AppFrame contentAs="div" sidebar={<Sidebar aria-label="Main">
-      <SidebarHeader><AppLogo icon={Bike} name="Spoke Workshop" /></SidebarHeader>
+      <SidebarHeader><AppLogo icon={Rocket} name="Trailhead" /></SidebarHeader>
       <SidebarContent>
         <SidebarGroup>{FOLDERS.map(({id, name, icon: Glyph}) => <SidebarItem key={id} icon={<Glyph />} isActive={!label && folder === id} onPress={() => go(id)}
           count={(id === 'inbox' ? own.filter(entry => entry.folder === id && entry.unread).length : own.filter(entry => entry.folder === id).length) || undefined} countTone={id === 'inbox' ? 'attention' : 'quiet'}>{name}</SidebarItem>)}</SidebarGroup>
         <SidebarGroup label="Labels">{LABELS.map(name => <SidebarItem key={name} icon={<Tag />} isActive={label === name} onPress={() => go('inbox', name)}>{name}</SidebarItem>)}</SidebarGroup>
       </SidebarContent>
-      <SidebarFooter><SidebarAccount name="Milan Peters" description="Spoke Workshop" aria-label="Account menu for Milan Peters" menu={<Menu><MenuItem id="settings">Settings</MenuItem><MenuItem id="out">Log out</MenuItem></Menu>} /></SidebarFooter>
+      <SidebarFooter><SidebarAccount name="Milan Peters" description="Trailhead" aria-label="Account menu for Milan Peters" menu={<Menu><MenuItem id="settings">Settings</MenuItem><MenuItem id="out">Log out</MenuItem></Menu>} /></SidebarFooter>
     </Sidebar>}>
       <div className="@container/inbox flex min-h-0 min-w-0 flex-1">
         <section aria-label={place} className={`min-h-0 w-full shrink-0 flex-col border-border-subtle @min-[44rem]/inbox:flex @min-[44rem]/inbox:w-(--size-step-80) @min-[44rem]/inbox:border-e @min-[64rem]/inbox:w-(--size-step-96) ${showsThread ? 'hidden' : 'flex'}`}>
@@ -85,7 +85,7 @@ export function InboxApp({status = 'ready', onRetry}: AppProps) {
           </section>
           <aside aria-label="Customer" className="hidden w-(--size-step-72) shrink-0 flex-col gap-6 overflow-y-auto border-s border-border-subtle p-6 @min-[80rem]/inbox:flex">
             <div className="flex flex-col items-center gap-3 text-center"><Person item={item} size="2xl" /><SectionHeading title={item.name} level={3} description="Customer since 2024" className="items-center" /></div>
-            <DescriptionList items={[{term: channelName[item.channel], details: item.address}, {term: 'Last repair', details: '12 January'}, {term: 'Bikes', details: item.company ? '12' : '1'}]} />
+            <DescriptionList items={[{term: channelName[item.channel], details: item.address}, {term: 'Last hike', details: '12 January'}, {term: 'People in the group', details: item.company ? '12' : '1'}]} />
           </aside>
         </> : <div className="hidden flex-1 @min-[44rem]/inbox:flex">{status === 'loading' ? <div className="flex-1 p-6"><Skeleton className="h-full w-full" /></div> : null}</div>}
       </div>

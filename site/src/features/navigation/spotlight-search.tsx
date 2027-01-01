@@ -3,19 +3,13 @@
 import {useEffect, useState} from 'react';
 import {CommandTrigger, formatShortcut, useShortcut} from '@revido/kit';
 import {laterPart} from '../loading/later-part';
-import type {SearchComponent} from '../catalog/search';
+import {loadSearchComponents} from '../catalog/search-components';
 import type {SpotlightDialogProps} from './spotlight-dialog';
 
 const shortcutKey = 'mod+k';
 
 const useDialog = laterPart<SpotlightDialogProps>(async () => {
-  const [{SpotlightDialog}, components] = await Promise.all([
-    import('./spotlight-dialog'),
-    fetch('/search-components.json').then(response => {
-      if (!response.ok) throw new Error('The list of components did not load');
-      return response.json() as Promise<readonly SearchComponent[]>;
-    }),
-  ]);
+  const [{SpotlightDialog}, components] = await Promise.all([import('./spotlight-dialog'), loadSearchComponents()]);
   return props => <SpotlightDialog components={components} {...props} />;
 });
 

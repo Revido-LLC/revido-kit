@@ -155,5 +155,3 @@ export function startGroups(components: readonly SearchEntry[], recent: readonly
     {id: 'popular', heading: 'Popular components', entries: take(POPULAR.map(slug => `/components/${slug}`), POPULAR.length)},
   ].filter(group => group.entries.length > 0);
 }
-
-export const docsSections = DOCS.map(({href, title}) => ({href, title}));

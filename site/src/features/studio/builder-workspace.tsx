@@ -74,7 +74,7 @@ function IdeaWorkspace() {
           {ideas.map(idea => <Button key={idea.label} variant="outline" size="sm" onPress={() => {setPrompt(idea.prompt); field.current?.focus();}}>{idea.label}</Button>)}
         </div>
         <CopyPrompt text={text} />
-        <p className={styles.note}>{error || 'This page writes the text. Your coding agent builds the page in your own project.'}</p>
+        <p role="status" className={styles.note}>{error || 'This page writes the text. Your coding agent builds the page in your own project.'}</p>
       </form>
       <section className={styles.prompt} aria-labelledby="prompt-title">
         <h2 id="prompt-title">What your agent gets</h2>
@@ -171,7 +171,7 @@ function ChatWorkspace() {
                       rows={2}
                     />
                   </>}
-                  trailing={<Button type="submit" aria-label="Send" title="Send" size="icon" shape="control" className={styles.send} disabled={!submitting && !prompt.trim()} pending={submitting}>
+                  trailing={<Button type="submit" aria-label="Send" title="Send" size="icon-lg" shape="control" disabled={!submitting && !prompt.trim()} pending={submitting}>
                     <Icon as={ArrowUp} size="md" tone="inherit" />
                   </Button>}
                 />
@@ -195,10 +195,10 @@ function ChatWorkspace() {
                   : undefined}
               >{turn.reply.text}</Message>}
             </Fragment>)}
-            {lastReply && !lastReply.failed && !submitting && <Button variant="secondary" shape="control" className={styles.viewUpdate} onPress={() => {
+            {lastReply && !lastReply.failed && !submitting && <div className={styles.viewUpdate}><Button variant="secondary" shape="control" onPress={() => {
               setView('preview');
               requestAnimationFrame(() => previewHeading.current?.focus());
-            }}>View updated preview</Button>}
+            }}>View updated preview</Button></div>}
             {submitting && <TypingIndicator avatar={<AssistantMark size="lg" />} label="Updating your preview" />}
           </Conversation>
         </Card>

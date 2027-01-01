@@ -2,6 +2,15 @@
 
 import {createElement, lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType} from 'react';
 import {atRest} from './at-rest';
+import {clearNotLoaded, tellNotLoaded} from './load-notice';
+import {reloadIfOutdated} from './recover';
+
+export interface LaterPart<Props> {
+  /** Runs `then` once the code is there. Without it the page says so, or does `otherwise`. */
+  open: (then: () => void, otherwise?: () => void) => void;
+  prepare: () => void;
+  render: (props: Props) => React.ReactNode;
+}
 
 /**
  * A dialog, sheet or panel whose code is not in the page: it arrives when the page is at rest, or at the press when
@@ -17,7 +26,7 @@ export function laterPart<Props extends object>(load: () => Promise<ComponentTyp
 
   const prepare = () => void get().catch(() => undefined);
 
-  return function useLaterPart(): {open: (then: () => void) => void; prepare: () => void; render: (props: Props) => React.ReactNode} {
+  return function useLaterPart(): LaterPart<Props> {
     const [isHere, setHere] = useState(false);
     const isMounted = useRef(true);
     useEffect(() => {
@@ -25,12 +34,18 @@ export function laterPart<Props extends object>(load: () => Promise<ComponentTyp
       const stop = isRare ? undefined : atRest(prepare);
       return () => {isMounted.current = false; stop?.();};
     }, []);
-    const open = useCallback((then: () => void) => {
-      get().then(() => {
+    const open = useCallback((then: () => void, otherwise?: () => void) => {
+      const attempt = () => void get().then(() => {
         if (!isMounted.current) return;
+        clearNotLoaded();
         setHere(true);
         then();
-      }, () => undefined);
+      }, async error => {
+        if (!isMounted.current || await reloadIfOutdated(error) || !isMounted.current) return;
+        if (otherwise) otherwise();
+        else tellNotLoaded(attempt);
+      });
+      attempt();
     }, []);
     return {open, prepare, render: props => isHere ? <Suspense fallback={null}>{createElement(Part, props)}</Suspense> : null};
   };

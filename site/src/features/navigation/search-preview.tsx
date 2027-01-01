@@ -1,21 +1,23 @@
 'use client';
 
-import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
+import {Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {Icon, KitProvider, KitThemeScope} from '@revido/kit';
 import {BadgeCheck, Blocks, BookOpen, Bot, LayoutGrid, Palette, SlidersHorizontal, Sparkles, SquareCheckBig, type LucideIcon} from 'lucide-react';
 import {PreviewBoundary} from '../catalog/preview-boundary';
 import {actsOnMountPreview} from '../catalog/preview-policy';
 import {PreviewStage} from '../catalog/preview-stage';
 import {RegistryText} from '../catalog/registry-text';
+import {lazyPart} from '../loading/lazy-part';
+import {LoadBoundary} from '../loading/load-boundary';
 import {loadPreview} from '../examples/load-preview';
 import {POSTERS} from '../seo/share-card/posters';
 import type {PosterIcon, SearchEntry, SearchPicture} from './search-model';
 
-const WorkflowDemo = lazy(() => import('../examples/workflow-demo').then(({WorkflowDemo}) => ({default: WorkflowDemo})));
-const SampleApp = lazy(async () => {
+const WorkflowDemo = lazyPart(() => import('../examples/workflow-demo').then(part => part.WorkflowDemo));
+const SampleApp = lazyPart(async () => {
   const [{ClinicApp}, {APPS}] = await Promise.all([import('../home/apps/clinic-app'), import('../home/apps/looks')]);
   const {theme} = APPS.find(app => app.id === 'clinic')!;
-  return {default: () => <KitThemeScope theme={theme}><div className="search-picture-app"><ClinicApp /></div></KitThemeScope>};
+  return () => <KitThemeScope theme={theme}><div className="search-picture-app"><ClinicApp /></div></KitThemeScope>;
 });
 const ICONS: Record<PosterIcon, LucideIcon> = {book: BookOpen, blocks: Blocks, palette: Palette, sliders: SlidersHorizontal, sparkles: Sparkles, bot: Bot, check: SquareCheckBig, badge: BadgeCheck, apps: LayoutGrid};
 
@@ -75,7 +77,7 @@ export function SearchPreview({entry}: {entry: SearchEntry}) {
   }, [entry]);
   const poster = shown.picture.type === 'poster' ? POSTERS[shown.picture.poster] : undefined;
   return <div className="search-preview" aria-hidden="true" inert>
-    <div key={shown.href} className="search-picture" data-picture={shown.picture.type} style={poster && {'--picture-ground': poster.ground, '--picture-ink': poster.ink} as CSSProperties}><Picture picture={shown.picture} /></div>
+    <div key={shown.href} className="search-picture" data-picture={shown.picture.type} style={poster && {'--picture-ground': poster.ground, '--picture-ink': poster.ink} as CSSProperties}><LoadBoundary fallback={null}><Picture picture={shown.picture} /></LoadBoundary></div>
     <div className="search-about">
       <p className="search-about-title">{shown.title}</p>
       <p className="search-about-text"><RegistryText links={false}>{shown.description}</RegistryText></p>

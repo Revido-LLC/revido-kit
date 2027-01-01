@@ -4,13 +4,12 @@ import {Button, Icon, Link, SegmentedControl, Sheet, SheetBody, SheetFooter, She
 import {Moon, Sun, X} from 'lucide-react';
 import {usePathname} from 'next/navigation';
 import {GitHubMark} from '../brand/github-mark';
-import {GITHUB_URL, isCurrent, SITE_LINKS} from './site-links';
+import {GITHUB_URL, isCurrent, MENU_LINKS} from './site-links';
 
 const MODES = [
   {value: 'light' as const, label: 'Light', leading: {kind: 'icon' as const, icon: <Sun />}},
   {value: 'dark' as const, label: 'Dark', leading: {kind: 'icon' as const, icon: <Moon />}},
 ];
-const MENU_LINKS = [...SITE_LINKS, {href: '/build', label: 'Page builder'}] as const;
 
 export interface MobileMenuSheetProps {open: boolean; setOpen: (open: boolean) => void; theme: 'light' | 'dark'; toggleTheme: () => void}
 

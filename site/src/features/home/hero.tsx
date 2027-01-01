@@ -1,12 +1,14 @@
 'use client';
 
-import {lazy, startTransition, useEffect, useState, type ComponentType, type CSSProperties} from 'react';
+import {startTransition, useEffect, useState, type ComponentType, type CSSProperties} from 'react';
 import {Button, Icon, KitThemeScope, SegmentedControl} from '@revido/kit';
 import {ArrowRight, CalendarDays, Flower2, Landmark, Rocket, type LucideIcon} from 'lucide-react';
 import '../playground/font-files';
 import {APPS, type AppId} from './apps/looks';
 import type {ProjectsApp as ProjectsAppType} from './apps/projects-app';
 import {atRest} from '../loading/at-rest';
+import {lazyPart} from '../loading/lazy-part';
+import {LoadBoundary} from '../loading/load-boundary';
 import {nearPart} from '../loading/near-part';
 import {InstallCommand} from './install-command';
 import styles from './hero.module.css';
@@ -18,11 +20,11 @@ const ProjectsApp = nearPart(
   {isFirst: true},
 );
 // The others load once the page is at rest, or when somebody reaches for the switch.
-const loadClinic = () => import('./apps/clinic-app').then(({ClinicApp}) => ({default: ClinicApp}));
-const loadFinance = () => import('./apps/finance-app').then(({FinanceApp}) => ({default: FinanceApp}));
-const loadSupport = () => import('./apps/support-app').then(({SupportApp}) => ({default: SupportApp}));
+const loadClinic = () => import('./apps/clinic-app').then(part => part.ClinicApp);
+const loadFinance = () => import('./apps/finance-app').then(part => part.FinanceApp);
+const loadSupport = () => import('./apps/support-app').then(part => part.SupportApp);
 const loadAll = () => {for (const load of [loadClinic, loadFinance, loadSupport]) load().catch(() => undefined);};
-const SCREENS: Record<AppId, ComponentType> = {projects: () => <ProjectsApp className={styles.first} />, clinic: lazy(loadClinic), finance: lazy(loadFinance), support: lazy(loadSupport)};
+const SCREENS: Record<AppId, ComponentType> = {projects: () => <ProjectsApp className={styles.first} />, clinic: lazyPart(loadClinic), finance: lazyPart(loadFinance), support: lazyPart(loadSupport)};
 const ICONS: Record<AppId, LucideIcon> = {projects: Rocket, clinic: CalendarDays, finance: Landmark, support: Flower2};
 const NAMES = APPS.map(({id, label}) => ({value: id, label}));
 const OPTIONS = APPS.map(({id, label}) => ({value: id, label, leading: {kind: 'icon' as const, icon: <Icon as={ICONS[id]} tone="inherit" />}}));
@@ -55,7 +57,7 @@ export function Hero({components}: {components: number}) {
           <div className={styles.narrow}><SegmentedControl aria-label="Sample app" size="lg" value={chosen} onChange={show} options={NAMES} /></div>
           <div className={styles.tiny}><SegmentedControl aria-label="Sample app" size="sm" value={chosen} onChange={show} options={NAMES} /></div>
         </div>
-        <div key={id} className={styles.window} role="group" aria-label={`${app.label}, a sample app you can use`}><Screen /></div>
+        <div key={id} className={styles.window} role="group" aria-label={`${app.label}, a sample app you can use`}><LoadBoundary><Screen /></LoadBoundary></div>
       </KitThemeScope>
       <div className={styles.recipe}>
         <p>Same components, another theme: <strong>{app.facts.join(', ')}</strong></p>

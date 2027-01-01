@@ -1,9 +1,11 @@
 'use client';
 
 import {useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
-import {Icon, Spinner} from '@revido/kit';
+import {Icon} from '@revido/kit';
 import {ChevronsLeftRight} from 'lucide-react';
-import {type EditorMessage, type ScrollMessage, type StageMessage, type StageView} from './stage-protocol';
+import {AppWait} from '../loading/app-wait';
+import {settle, scroll, startPlaces, type Scrolled} from './scroll-places';
+import {type EditorMessage, type StageMessage, type StageView} from './stage-protocol';
 import styles from './editor.module.css';
 
 /** An app needs about this much room to look like it does on a computer; a smaller stage shows it smaller. */
@@ -17,9 +19,7 @@ const NAMES = 32;
 
 export interface Side {id: string; label: string; view: StageView}
 
-interface Scrolled {/** The content these places are in. */ key: string | null; places: Map<string | null, {message: ScrollMessage; /** The side it was scrolled on. */ from: string}>}
-
-function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** How far each place on the page has scrolled, for a side that comes later. */ scrolled: Scrolled; title: string; size: {width: number; height: number; scale: number}; clip?: string; onMessage: (side: string, message: StageMessage) => void}) {
+function Frame({side, title, size, clip, scrolled, onDrawn, onMessage}: {side: Side; /** How far each place on the page has scrolled, for a side that comes later. */ scrolled: Scrolled; title: string; size: {width: number; height: number; scale: number}; clip?: string; onDrawn: (side: string) => void; onMessage: (side: string, message: StageMessage) => void}) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [isDrawn, setDrawn] = useState(false);
   const {view, id} = side;
@@ -39,18 +39,12 @@ function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** 
       if (data.kit === 'loaded') send();
       if (data.kit === 'settled' && data.key !== null) {
         setDrawn(true);
-        // Places belong to one content; a side that only now shows the same content goes to where the other one is.
-        if (data.key !== scrolled.key) {
-          scrolled.key = data.key;
-          scrolled.places.clear();
-        } else for (const {message} of scrolled.places.values()) frame.current.contentWindow?.postMessage(message, window.location.origin);
+        onDrawn(id);
+        for (const message of settle(scrolled, data.key)) frame.current.contentWindow?.postMessage(message, window.location.origin);
       }
       if (data.kit === 'scroll') {
-        // A side that comes later goes to where a person left the first one, not the other way round. The first one itself
-        // may go anywhere: find in page and screen readers scroll it without a press or a key that it could see.
-        const known = scrolled.places.get(data.place);
-        if (data.initial && known && known.from !== id) return void frame.current.contentWindow?.postMessage(known.message, window.location.origin);
-        scrolled.places.set(data.place, {message: data, from: id});
+        const answer = scroll(scrolled, frame, data);
+        if (answer) return void frame.current.contentWindow?.postMessage(answer, window.location.origin);
         for (const other of frame.current.closest('[data-device]')!.querySelectorAll('iframe')) if (other !== frame.current) other.contentWindow?.postMessage(data, window.location.origin);
         return;
       }
@@ -59,7 +53,7 @@ function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** 
     window.addEventListener('message', receive);
     send();
     return () => window.removeEventListener('message', receive);
-  }, [id, onMessage, scrolled, send]);
+  }, [id, onDrawn, onMessage, scrolled, send]);
   return <iframe ref={frame} title={title} src="/playground/stage" data-side={id} data-drawn={isDrawn || undefined} className={styles.frame} style={{width: size.width, height: size.height, transform: `scale(${size.scale})`, clipPath: clip}} />;
 }
 
@@ -68,7 +62,9 @@ export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: re
   const area = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState({width: 0, height: 0});
   const [divider, setDivider] = useState(50);
-  const [scrolled] = useState((): Scrolled => ({key: null, places: new Map()}));
+  const [scrolled] = useState(startPlaces);
+  const [drawn, setDrawn] = useState<ReadonlySet<string>>(() => new Set());
+  const onDrawn = useCallback((side: string) => setDrawn(current => current.has(side) ? current : new Set([...current, side])), []);
   useLayoutEffect(() => {
     const element = area.current!;
     const measure = () => {
@@ -103,10 +99,9 @@ export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: re
 
   return <div ref={area} className={styles.stage}>
     {room.width > 0 && <div className={styles.named}>{split && <div className={styles.names} style={{inlineSize: shown.width, blockSize: NAMES}}><span>{sides[0]!.label}</span><span>{sides[1]!.label}</span></div>}<div data-device className={styles.device} data-narrow={narrow || undefined} style={shown}>
-      {/* Behind the app, until the app is there. */}
-      <Spinner size="lg" label="" />
+      <AppWait isDrawn={sides.every(side => drawn.has(side.id))} />
       {/* The right side comes first and stays the same frame when the left one comes and goes. */}
-      {[...sides].reverse().map((side, index) => <Frame key={index === 0 ? 'main' : 'other'} side={side} title={split ? `${app}, ${side.label.toLowerCase()}` : app} size={size} scrolled={scrolled} onMessage={onMessage} clip={index === 1 ? `inset(0 ${100 - divider}% 0 0)` : undefined} />)}
+      {[...sides].reverse().map((side, index) => <Frame key={index === 0 ? 'main' : 'other'} side={side} title={split ? `${app}, ${side.label.toLowerCase()}` : app} size={size} scrolled={scrolled} onDrawn={onDrawn} onMessage={onMessage} clip={index === 1 ? `inset(0 ${100 - divider}% 0 0)` : undefined} />)}
       {split && <>
         <div role="slider" tabIndex={0} aria-label={`${sides[0]!.label} and ${sides[1]!.label.toLowerCase()}`} aria-valuemin={2} aria-valuemax={98} aria-valuenow={Math.round(divider)} aria-valuetext={`${Math.round(divider)}% ${sides[0]!.label.toLowerCase()}`}
           className={styles.divider} style={{insetInlineStart: `${divider}%`}} onKeyDown={step} onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)} onPointerMove={drag}>

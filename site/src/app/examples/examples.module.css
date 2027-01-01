@@ -47,8 +47,6 @@
 /* The real app, drawn at its own width and then made smaller */
 .window,.phone{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .window>*,.phone>*{grid-area:1/1;min-inline-size:0}
-/* Behind the app's own frame: seen only while the app is on its way. */
-.wait{display:grid;place-items:center;color:var(--foreground-secondary)}
 .over{isolation:isolate;cursor:pointer}
 .picture{inline-size:100%;block-size:100%;overflow:hidden}
 .pictureApp{--screen-height:var(--h);inline-size:var(--w);block-size:var(--h);transform:scale(var(--scale));transform-origin:0 0;font-family:var(--font-sans),sans-serif;animation:arrive 240ms cubic-bezier(.23,1,.32,1)}

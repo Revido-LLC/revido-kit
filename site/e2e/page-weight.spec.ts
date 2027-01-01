@@ -24,6 +24,13 @@ for (const [path, most] of Object.entries({'/': 1100, '/components': 1250, '/com
   });
 }
 
+// Before compression, with the styles and the data in the page. The home page once grew to 994 kB without anybody noticing.
+for (const [path, most] of Object.entries({'/': 900, '/docs': 500, '/components': 930})) {
+  test(`the HTML of ${path} stays small`, async ({page}) => {
+    expect((await (await page.request.get(path)).body()).length / KB).toBeLessThan(most);
+  });
+}
+
 test('no page loads the builder or a font it does not show', async ({page}) => {
   const asked: string[] = [];
   page.on('request', request => asked.push(new URL(request.url()).pathname));

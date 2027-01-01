@@ -47,6 +47,8 @@ describe('movedSection', () => {
   it('sends links to sections that left the home page to their new place', () => {
     expect(movedSection('/', '#revos')).toBe('/examples');
     expect(movedSection('/', '#builder')).toBe('/build');
+    expect(movedSection('/', '#get-started')).toBe('/docs');
+    expect(movedSection('/', '#coding-agent-walkthrough')).toBe('/docs#coding-agents');
     expect(movedSection('/', '#home-title')).toBeUndefined();
     expect(movedSection('/docs', '#builder')).toBeUndefined();
   });

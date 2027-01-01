@@ -21,8 +21,8 @@ test('explains a persistent connection failure quietly, and the prompt still wor
  await page.route('**/api/compose',route=>{compose++;return route.abort()});
  await page.goto('/build');
  await page.getByRole('textbox',{name:'What page do you want to build?'}).fill('A project dashboard');
- await expect(page.getByText('The builder could not connect.',{exact:false})).toBeVisible({timeout:8000});
- await expect(page.locator('main').getByRole('alert')).toHaveCount(0);
+ // Said without interrupting: the prompt does not need the builder.
+ await expect(page.getByRole('status').filter({hasText:'The builder could not connect.'})).toBeVisible({timeout:8000});
  await expect(page.getByRole('button',{name:'Copy the prompt'})).toBeEnabled();
  expect(compose).toBe(0);
 });

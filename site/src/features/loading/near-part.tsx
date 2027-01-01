@@ -1,48 +1,79 @@
 'use client';
 
-import {createContext, createElement, lazy, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject} from 'react';
+import {createContext, createElement, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject} from 'react';
 import {atRest} from './at-rest';
+import {lazyPart} from './lazy-part';
+import {LoadProblem} from './load-boundary';
+import {clearNotLoaded, tellNotLoaded} from './load-notice';
+import {reloadIfOutdated} from './recover';
 
 const never = () => () => undefined;
 
 const CONTROL = 'button,input,select,textarea,a[href],label,[role],[tabindex]';
+const nameOf = (element: Element) => element.getAttribute('aria-label') ?? ((element as HTMLInputElement).labels?.[0] ?? element).textContent;
 /** The same kind of element with the same name. The live part can have an element more or less around it. */
-const alike = (root: Element, tag: string, name: string) => [...root.querySelectorAll<HTMLElement>(tag)].filter(element => nameOf(element) === name);
-const nameOf = (element: Element) => element.getAttribute('aria-label') ?? element.textContent;
+const alike = (root: Element, tag: string, name: string | null) => [...root.querySelectorAll<HTMLElement>(tag)].filter(element => nameOf(element) === name);
 
-/** A control, in a way that finds it again in another drawing of the same part. */
-interface Place {tag: string; name: string; index: number; /** The same by its number among all elements, for a control whose name has changed meanwhile. */ order: number}
+/** A control, in a way that finds it again in another drawing of the same part. `of` is how many are alike. */
+interface Place {tag: string; name: string | null; index: number; of: number}
 function placeOf(target: Element, root: Element): Place {
   const control = target.closest(CONTROL);
   const element = control && root.contains(control) ? control : target;
   const [tag, name] = [element.localName, nameOf(element)];
-  return {tag, name, index: alike(root, tag, name).indexOf(element as HTMLElement), order: [...root.querySelectorAll(tag)].indexOf(element)};
+  const same = alike(root, tag, name);
+  return {tag, name, index: same.indexOf(element as HTMLElement), of: same.length};
 }
-const exactlyAt = (root: Element, {tag, name, index}: Place): HTMLElement | undefined => alike(root, tag, name)[index];
-const elementAt = (root: Element, place: Place): HTMLElement | undefined => exactlyAt(root, place) ?? root.querySelectorAll<HTMLElement>(place.tag)[place.order];
+/** Nothing, when it is not certain that it is the same one: a press on another control is worse than a press lost. */
+function elementAt(root: Element, {tag, name, index, of}: Place): HTMLElement | undefined {
+  const same = alike(root, tag, name);
+  return same.length === of ? same[index] : undefined;
+}
 
 /** A table measures its room first and draws its rows after that, so a control can arrive later than the part it is in. */
 const PATIENCE = 1000;
-function whenThere(root: Element, place: Place, then: (element: HTMLElement | undefined) => void) {
+/** Gives the controls once all of them are there, or after a while those that are. */
+function whenThere(root: Element, places: Place[], then: (elements: (HTMLElement | undefined)[]) => void) {
   const since = performance.now();
   const look = () => {
-    const element = exactlyAt(root, place);
-    if (element) then(element);
-    else if (!root.isConnected) then(undefined);
-    else if (performance.now() - since > PATIENCE) then(elementAt(root, place));
-    else requestAnimationFrame(look);
+    const elements = places.map(place => elementAt(root, place));
+    if (elements.every(Boolean) || performance.now() - since > PATIENCE) then(elements);
+    else if (root.isConnected) requestAnimationFrame(look);
   };
   look();
 }
 
 /** A press, or with `value` what somebody typed. */
-interface Act {place: Place; value?: string}
+interface Act {place: Place; at: number; value?: string}
+/** Later than this nobody expects their press to do something any more, and more presses than this are not meant one by one. */
+const MAX_AGE = 10_000;
+const MAX_ACTS = 10;
 
 /** As if a person typed it: React hears of a value only when it is set behind its back and then told. */
 function type(field: HTMLInputElement | HTMLTextAreaElement, value: string) {
   const kind = field instanceof HTMLInputElement ? HTMLInputElement : HTMLTextAreaElement;
   Object.getOwnPropertyDescriptor(kind.prototype, 'value')!.set!.call(field, value);
   field.dispatchEvent(new Event('input', {bubbles: true}));
+}
+
+/** Does the acts again, one after the other. */
+function replay(acts: {target: HTMLElement | undefined; value?: string}[]) {
+  const act = ({target, value}: typeof acts[number]) => {
+    if (!target?.isConnected) return;
+    if (value === undefined) target.click();
+    else if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) type(target, value);
+  };
+  // A piece that is not live yet notes them itself. It is replaced after the first one, so it gets all of them at once.
+  const isWaiting = ({target}: typeof acts[number]) => Boolean(target?.closest('[data-waiting]'));
+  const live = acts.filter(each => !isWaiting(each));
+  acts.filter(isWaiting).forEach(act);
+  const next = () => {
+    const each = live.shift();
+    if (!each) return;
+    act(each);
+    // What one act changed is on the page before the next one.
+    if (live.length > 0) setTimeout(next);
+  };
+  next();
 }
 
 /**
@@ -58,21 +89,22 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
   const listen = useCallback((bring: () => void) => {
     const element = box.current;
     if (!element) return () => undefined;
+    const note = (act: Act) => {if (acts.current.length < MAX_ACTS) acts.current.push(act);};
     const press = ({target}: Event) => {
       // A link works without any script.
       if (!(target instanceof Element) || target.closest('a[href]')) return;
       // The browser presses the field of a label itself, which comes here too.
       const field = target.closest('label')?.control;
       if (field && !field.contains(target)) return;
-      acts.current.push({place: placeOf(target, element)});
+      note({place: placeOf(target, element), at: performance.now()});
       bring();
     };
     const write = ({target}: Event) => {
       if (!(target instanceof HTMLTextAreaElement) && !(target instanceof HTMLInputElement && !/^(checkbox|radio|file)$/.test(target.type))) return;
       const place = placeOf(target, element);
       const last = acts.current.at(-1);
-      if (last?.value !== undefined && last.place.order === place.order && last.place.tag === place.tag) last.value = target.value;
-      else acts.current.push({place, value: target.value});
+      if (last?.value !== undefined && last.place.index === place.index && last.place.name === place.name && last.place.tag === place.tag) Object.assign(last, {value: target.value, at: performance.now()});
+      else note({place, at: performance.now(), value: target.value});
       bring();
     };
     const focus = ({target}: Event) => {
@@ -106,7 +138,7 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
     const place = focused.current;
     focused.current = null;
     if (!element || !place) return;
-    whenThere(element, place, target => {
+    whenThere(element, [place], ([target]) => {
       // Somebody who went on meanwhile is not called back.
       if (!document.activeElement || document.activeElement === document.body) target?.focus({preventScroll: true});
     });
@@ -114,32 +146,28 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
   const handOver = useCallback(() => {
     const element = box.current;
     if (!element) return;
-    const act = ({value}: Act, target: HTMLElement | undefined) => {
-      if (value === undefined) target?.click();
-      else if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) type(target, value);
-      // What one act changed is on the page before the next one. It can have changed the name of the control too.
-      if (acts.current.length > 0) setTimeout(() => {
-        const next = acts.current.shift();
-        if (next) act(next, elementAt(element, next.place));
-      });
-    };
-    const first = acts.current.shift();
-    if (first) whenThere(element, first.place, target => act(first, target));
+    const now = performance.now();
+    const todo = acts.current.filter(({at}) => now - at < MAX_AGE);
+    acts.current = [];
+    // Found before the first one is done: each act changes the part, and a press on a removed row must not hit the next row.
+    if (todo.length > 0) whenThere(element, todo.map(({place}) => place), targets => replay(targets.map((target, index) => ({target, value: todo[index]!.value}))));
     // The browser makes no click of a press that began on an element that is gone by now.
-    const begun = held.current;
+    const begun = held.current && elementAt(element, held.current);
     held.current = null;
     if (!begun) return;
     const end = ({type: how, clientX, clientY}: PointerEvent) => {
       window.removeEventListener('pointerup', end);
       window.removeEventListener('pointercancel', end);
-      const target = elementAt(element, begun);
-      if (how === 'pointerup' && target?.contains(document.elementFromPoint(clientX, clientY))) target.click();
+      if (how === 'pointerup' && begun.isConnected && begun.contains(document.elementFromPoint(clientX, clientY))) begun.click();
     };
     window.addEventListener('pointerup', end);
     window.addEventListener('pointercancel', end);
   }, [box]);
   return {listen, handOverFocus, handOver};
 }
+
+/** After a load that failed, in milliseconds. */
+const TRY_AGAIN = [3000, 12_000];
 
 /** What the server drew for each `Turn` inside a near part, so it can stay on screen until the turn comes. */
 const Drawings = createContext<ReadonlyMap<string, string> | null>(null);
@@ -183,7 +211,7 @@ export function Turn({name, className, children}: {/** Unique inside the near pa
   }, [isLive, handOverFocus, handOver]);
   return isLive
     ? <div key="live" ref={box} className={className} data-turn={name}>{children}</div>
-    : <div key="drawn" ref={box} className={className} data-turn={name} dangerouslySetInnerHTML={{__html: drawing!}} />;
+    : <div key="drawn" ref={box} className={className} data-turn={name} data-waiting="" dangerouslySetInnerHTML={{__html: drawing!}} />;
 }
 
 /**
@@ -194,13 +222,15 @@ export function Turn({name, className, children}: {/** Unique inside the near pa
  * `onServer` gives the component itself, behind `typeof window === 'undefined'`, which keeps it out of the page's script.
  * The page has to import the part's stylesheets, because the browser does not know about the part yet.
  *
+ * When the code does not come it tries again by itself. Somebody who pressed something meanwhile is told.
+ *
  * After a click on a link nothing is drawn. Then the part leaves a room and fills it, or with `isFirst`, for a part on the
  * first screen, the click keeps the old page until the part is there.
  */
 export function nearPart<Props extends object>(load: () => Promise<ComponentType<Props>>, onServer: () => ComponentType<Props> | null, {isFirst = false}: {isFirst?: boolean} = {}) {
   let loading: Promise<ComponentType<Props>> | undefined;
   const get = () => loading ??= load().catch(error => {loading = undefined; throw error;});
-  const Awaited = lazy(() => get().then(part => ({default: part}))) as unknown as ComponentType<Props>;
+  const Awaited = lazyPart(get);
   const Drawn = onServer();
 
   return function NearPart({className, ...given}: Props & {/** Of the box around the part. */ className?: string}) {
@@ -212,25 +242,39 @@ export function nearPart<Props extends object>(load: () => Promise<ComponentType
     const [part, setPart] = useState<{Part: ComponentType<Props>; drawings: ReadonlyMap<string, string>} | null>(null);
     const {listen, handOverFocus, handOver} = useHandOver(box);
     const isLive = part !== null;
+    const [hasFailed, setFailed] = useState(false);
+    const again = useRef(() => undefined as void);
 
     useEffect(() => {
       const element = box.current;
       if (isLive || !element || (isFirst && !isDrawn)) return;
       let isOn = true;
-      const bring = () => void get().then(Part => {
+      let tries = 0;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      /** `isAsked`: somebody waits for it, and hears when it does not come. */
+      const bring = (isAsked = false) => void get().then(Part => {
         if (!isOn) return;
         isOn = false;
+        if (isAsked) clearNotLoaded();
         const drawings = new Map([...element.querySelectorAll<HTMLElement>('[data-turn]')].map(turn => [turn.dataset.turn!, turn.innerHTML]));
         // In steps, so a large part never holds up the scrolling that asked for it.
         startTransition(() => setPart({Part, drawings}));
-      }, () => undefined);
-      const stopListening = listen(bring);
+      }, async error => {
+        if (!isOn) return;
+        clearTimeout(timer);
+        if (tries < TRY_AGAIN.length) timer = setTimeout(bring, TRY_AGAIN[tries++]);
+        if (!isDrawn) setFailed(true);
+        if (isAsked && !await reloadIfOutdated(error) && isOn) tellNotLoaded(() => bring(true));
+      });
+      again.current = () => {setFailed(false); bring(true);};
+      const stopListening = listen(() => bring(true));
       const watch = new IntersectionObserver(entries => {if (entries.some(entry => entry.isIntersecting)) bring();}, {rootMargin: '800px 0px'});
       if (isDrawn) watch.observe(element);
       else bring();
-      const stop = atRest(bring);
+      const stop = atRest(() => bring());
       return () => {
         isOn = false;
+        clearTimeout(timer);
         stop();
         watch.disconnect();
         stopListening();
@@ -245,6 +289,6 @@ export function nearPart<Props extends object>(load: () => Promise<ComponentType
     if (part) return <div key="live" ref={box} className={className}><Drawings value={part.drawings}><part.Part {...props} /></Drawings></div>;
     return isDrawn
       ? <div key="drawn" ref={box} className={className} suppressHydrationWarning dangerouslySetInnerHTML={{__html: ''}} />
-      : <div key="empty" ref={box} className={className} style={{minBlockSize: '100vh'}} />;
+      : <div key="empty" ref={box} className={className} style={{minBlockSize: '100vh'}}>{hasFailed && <LoadProblem onRetry={() => again.current()} />}</div>;
   };
 }

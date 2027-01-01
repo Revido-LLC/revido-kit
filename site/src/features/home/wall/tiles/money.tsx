@@ -30,8 +30,6 @@ const PAYMENTS: Payment[] = [
   {id: '4', who: 'Payroll December', date: '22 Dec 2026', amount: -41_250, status: 'paid'},
   {id: '5', who: 'Ostrava Steel', date: '21 Dec 2026', amount: 26_480, status: 'pending'},
   {id: '6', who: 'Studio rent', date: '18 Dec 2026', amount: -3_900, status: 'paid'},
-  {id: '7', who: 'Harbor Bikes', date: '16 Dec 2026', amount: 4_215, status: 'paid'},
-  {id: '8', who: 'Mill Lane Bakery', date: '15 Dec 2026', amount: 1_180.75, status: 'paid'},
 ];
 const STATUSES = defineStatuses({paid: {label: 'Paid', tone: 'success'}, pending: {label: 'Pending'}, late: {label: 'Late', tone: 'danger'}});
 const column = createDataTableColumnHelper<Payment>();

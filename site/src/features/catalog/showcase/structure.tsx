@@ -1,7 +1,7 @@
 'use client';
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger, AppFrame, Avatar, Badge, Button, Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle, CollapsibleCard, Disclosure, Icon,
-  KanbanBoard, KanbanCardTag, KanbanColumn, KitThemeScope, ListRow, ListView, PageBar, PageContent, PageProvider, PageHeader, PropertyField, PropertyGrid, PropertyNumber, PropertySelect, PropertyToggle, RecordSection,
+  KanbanBoard, KanbanCardTag, KanbanColumn, KitThemeScope, KitViewportScope, ListRow, ListView, PageBar, PageContent, PageProvider, PageHeader, PropertyField, PropertyGrid, PropertyNumber, PropertySelect, PropertyToggle, RecordSection,
   ResizableGroup, ResizableHandle, ResizablePanel, SearchField, SectionHeading, SegmentedControl, Separator, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, StatCard, StatusLabel, TextField, ViewToolbar,
   WorkItemKanbanCard, DisplayOptions,
 } from '@revido/kit';
@@ -22,7 +22,7 @@ const theme = (id: string) => APPS.find(app => app.id === id)!.theme;
 
 export const showcase: Showcase = {
   'kanban-board': () => <div className="flex h-110 w-full flex-col overflow-hidden rounded-card bg-background p-3 shadow-popover"><KanbanBoard aria-label="Tasks">{LANES.map(lane => <KanbanColumn key={lane.name} name={lane.name} count={lane.cards.length} statusIcon={lane.icon} addAction={{label: `Add to ${lane.name}`, onPress: nothing}}>
-    <div className="flex flex-col gap-2">{lane.cards.map(([id, title, project, who, tag]) => <WorkItemKanbanCard key={id} displayId={id} title={title} client={project} tags={tag ? <KanbanCardTag>{tag}</KanbanCardTag> : undefined} assignee={<Avatar size="sm" name={who} />} />)}</div>
+    {lane.cards.map(([id, title, project, who, tag]) => <WorkItemKanbanCard key={id} displayId={id} title={title} client={project} tags={tag ? <KanbanCardTag>{tag}</KanbanCardTag> : undefined} assignee={<Avatar size="sm" name={who} />} />)}
   </KanbanColumn>)}</KanbanBoard></div>,
   'app-frame': () => <div className="flex h-full w-full overflow-hidden bg-background"><SidebarProvider><PageProvider><AppFrame contentAs="div" sidebar={<Sidebar aria-label="Petal & Stem"><SidebarHeader><AppLogo icon={Flower2} name="Petal & Stem" /></SidebarHeader><SidebarContent><SidebarGroup label="Shop">
       <SidebarItem icon={<Inbox />} count={4}>Messages</SidebarItem><SidebarItem icon={<Flower2 />} aria-current="true">Orders</SidebarItem><SidebarItem icon={<Truck />}>Deliveries</SidebarItem><SidebarItem icon={<Users />}>Customers</SidebarItem>
@@ -46,6 +46,8 @@ export const showcase: Showcase = {
   disclosure: () => <Disclosure title="What to bring" count={4} defaultExpanded>Water, a headlamp, warm gloves and something to eat.</Disclosure>,
   'property-grid': () => <PropertyGrid columns={1}><PropertyField label="Status"><PropertySelect label="Status" options={STATUSES} value="doing" onChange={nothing} /></PropertyField><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={8} onChange={nothing} suffix="pts" /></PropertyField><PropertyField label="Billable"><PropertyToggle label="Billable" isSelected onChange={nothing} /></PropertyField><PropertyField label="Spent"><PropertyNumber label="Spent" value={5} onChange={nothing} suffix="pts" /></PropertyField></PropertyGrid>,
   'kit-theme-scope': () => <div className="flex flex-wrap justify-center gap-3">{(['clinic', 'finance', 'support'] as const).map(id => <KitThemeScope key={id} theme={theme(id)}><div className="flex flex-col items-start gap-3 rounded-card border border-border bg-background-raised p-4"><Badge tone="primary">{APPS.find(app => app.id === id)!.label}</Badge><Button>Save</Button></div></KitThemeScope>)}</div>,
+  'kit-viewport-scope': () => <Card><KitViewportScope><PageProvider><PageBar headingLevel={3} crumbs={[{label: 'Routes', href: '#'}, {label: 'Ridge loop'}]} trailing={<Button size="sm">Share</Button>} />
+    <PageContent><ListView aria-label="Stages">{['Old mill to the hut', 'Hut to the lake'].map(title => <ListRow key={title} id={title} title={title} leading={{kind: 'status', category: 'done'}} />)}</ListView></PageContent></PageProvider></KitViewportScope></Card>,
   'section-heading': () => <SectionHeading title="Team" count={4} description="People who can open this route." actions={<Button size="sm" variant="outline"><Icon as={Plus} size="sm" />Invite</Button>} />,
   separator: () => <div className="flex w-44 flex-col gap-3 text-foreground-secondary"><span>Winter</span><Separator /><span>Summer</span></div>,
   'responsive-panel': () => <Card padding="md"><div className="flex flex-col gap-2"><p className="font-semibold">Order 48213</p><p className="text-foreground-secondary">White tulips for Hanna Vos</p></div></Card>,

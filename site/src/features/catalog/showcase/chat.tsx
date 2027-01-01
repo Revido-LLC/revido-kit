@@ -1,7 +1,7 @@
 'use client';
 import {
   AttachmentCard, AttachmentChip, Avatar, Badge, Button, Card, ChatBubble, ChatMessageActions, ChatReplyPreview, ChatThread, CitationMarker, ComposerSurface, ContextMeter, Conversation,
-  ConversationRow, DialogHeader, DialogTitle, Icon, LauncherButton, ListView, Message, MessagePreview, Prose, ThreadHeader, TypingIndicator, WorkSteps,
+  ConversationRow, Dialog, DialogHeader, DialogTitle, Icon, LauncherButton, ListView, Message, MessagePreview, Prose, ThreadHeader, TypingIndicator, WorkSteps,
 } from '@revido/kit';
 import {ArrowUp, Ellipsis, Sparkles} from 'lucide-react';
 import {Layer, LayerLabel, LayerRow, LayerRows} from './parts';
@@ -41,8 +41,8 @@ export const showcase: Showcase = {
   'attachment-card': () => <AttachmentCard item={{id: 'map', name: 'ridge-loop.pdf', type: 'application/pdf', size: 1228800}} />,
   'attachment-chip': () => <div className="flex flex-col gap-2"><AttachmentChip item={{id: 'a', name: 'price-list.pdf', type: 'application/pdf', size: 245760}} onRemove={nothing} /><AttachmentChip item={{id: 'b', name: 'flowers.png', type: 'image/png', size: 912000, status: 'uploading', progress: 62}} onRemove={nothing} /></div>,
   'file-preview': () => <div className="h-full w-full"><Scenery /></div>,
-  'file-preview-dialog': () => <Layer kind="dialog"><DialogHeader><DialogTitle>ridge-loop.jpg</DialogTitle></DialogHeader><div className="h-44"><Scenery /></div></Layer>,
-  'attachment-preview': () => <Layer kind="dialog"><div className="h-44"><Scenery tone="dusk" /></div><div className="flex items-center justify-between gap-3 px-4 py-3"><span className="font-medium">sunset-at-the-hut.jpg</span><Button size="sm" variant="outline">Download</Button></div></Layer>,
+  'file-preview-dialog': () => <Dialog inline><DialogHeader><DialogTitle>ridge-loop.jpg</DialogTitle></DialogHeader><div className="h-44"><Scenery /></div></Dialog>,
+  'attachment-preview': () => <Dialog inline aria-label="sunset-at-the-hut.jpg"><div className="h-44"><Scenery tone="dusk" /></div><div className="flex items-center justify-between gap-3 px-4 py-3"><span className="font-medium">sunset-at-the-hut.jpg</span><Button size="sm" variant="outline">Download</Button></div></Dialog>,
   'model-picker': () => <Layer><LayerRows><LayerLabel>Model</LayerLabel>
     <LayerRow label="Fast" description="Short questions" /><LayerRow label="Balanced" description="Most work" selectionMode="single" isSelected isActive /><LayerRow label="Deep" description="Long reports" />
   </LayerRows></Layer>,

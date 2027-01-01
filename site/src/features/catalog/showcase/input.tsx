@@ -33,10 +33,7 @@ export const showcase: Showcase = {
     <Switch defaultSelected>Weather alerts</Switch><Switch defaultSelected>New routes near you</Switch><Switch>Weekly summary</Switch>
   </div>,
   slider: () => <Slider label="Distance" defaultValue={62} min={0} max={100} />,
-  'color-picker': () => <div className="flex flex-col items-center gap-4">
-    <ColorPicker aria-label="Brand color" value="#3448d8" onChange={nothing} presets={PRESETS} />
-    <svg viewBox="0 0 244 28" aria-hidden="true" className="h-7">{PRESETS.map((color, index) => <circle key={color} cx={14 + index * 36} cy={14} r={14} fill={color} />)}</svg>
-  </div>,
+  'color-picker': () => <ColorPicker inline aria-label="Brand color" value="#3448d8" onChange={nothing} presets={PRESETS} />,
   'date-picker': () => <DatePicker label="First day" defaultValue={parseDate('2026-12-30')} />,
   'date-range-picker': () => <DateRangePicker label="Trip" defaultValue={{start: parseDate('2026-12-26'), end: parseDate('2026-12-30')}} displayFormat="day-month" />,
   'time-field': () => <TimeField label="Leaves at" defaultValue={parseDateTime('2026-12-30T08:30')} hourCycle={24} />,

@@ -1,6 +1,6 @@
 'use client';
 import {
-  Breadcrumbs, Card, Command, CommandGroup, CommandInput, CommandItem, CommandList, CommandTrigger, FilterChips, Icon, Link, ListRowButton, ListRows, Pagination,
+  Breadcrumbs, Card, Command, CommandGroup, CommandInput, CommandItem, CommandList, CommandTrigger, Dialog, FilterChips, Icon, Link, ListRowButton, ListRows, Pagination,
   SegmentedControl, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SortMenu, DisplayOptions, StepDots, Steps, Tab, TabList, Tabs, type FilterField,
 } from '@revido/kit';
 import {BookOpen, CalendarDays, CircleDot, Columns3, Inbox, LayoutList, ListFilter, Plus, Route, UserRound, Users} from 'lucide-react';
@@ -17,7 +17,7 @@ const FIELDS: FilterField[] = [
 ];
 
 export const showcase: Showcase = {
-  command: () => <Layer kind="dialog"><Command label="Commands" shouldFilter={false}>
+  command: () => <Dialog inline aria-label="Commands"><Command label="Commands" shouldFilter={false}>
     <CommandInput placeholder="Type a command or search" />
     <CommandList>
       <CommandGroup heading="Go to">
@@ -30,7 +30,7 @@ export const showcase: Showcase = {
         <CommandItem leading={{kind: 'icon', icon: <CalendarDays />}}>Plan a hike</CommandItem>
       </CommandGroup>
     </CommandList>
-  </Command></Layer>,
+  </Command></Dialog>,
   sidebar: () => <div className="flex h-84 overflow-hidden rounded-card border border-border bg-sidebar p-2"><SidebarProvider><div className="flex w-full flex-col"><SidebarContent>
     <SidebarGroup><SidebarItem icon={<Inbox />} count={3}>Inbox</SidebarItem><SidebarItem icon={<CalendarDays />}>Calendar</SidebarItem></SidebarGroup>
     <SidebarGroup label="Projects"><SidebarItem icon={<CircleDot />} aria-current="true" count={9} countTone="quiet">All work</SidebarItem><SidebarItem icon={<Route />} count={3} countTone="quiet">Routes</SidebarItem><SidebarItem icon={<BookOpen />} count={1} countTone="quiet">Journal</SidebarItem></SidebarGroup>

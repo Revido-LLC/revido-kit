@@ -25,23 +25,21 @@ export function Board({tasks, openId, onOpen, onMove, onAdd}: BoardProps) {
         addAction={{label: `Add to ${lane.name}`, onPress: () => onAdd(lane.id)}}
         onDragOver={event => {event.preventDefault(); setOver(lane.id);}}
         onDrop={event => {event.preventDefault(); if (dragged) onMove(dragged, lane.id); setDragged(null); setOver(null);}}>
-        <div className="flex flex-col gap-2">
-          {inLane.length === 0 && <KanbanEmptyState message="Nothing here" />}
-          {inLane.map(task => <WorkItemKanbanCard key={task.id} variant="interactive" isSelected={task.id === openId} isDragging={task.id === dragged}
-            draggable onDragStart={() => setDragged(task.id)} onDragEnd={() => {setDragged(null); setOver(null);}} onClick={event => {if (isOnCard(event)) onOpen(task.id);}}
-            displayId={task.id} title={task.title} client={task.project} points={[progress(task), `${task.points} pts`].filter(Boolean).join(' · ')}
-            priority={task.priority === 'urgent' || task.priority === 'high' ? <Status of={priorityStatuses} value={task.priority} variant="badge" size="sm" /> : undefined}
-            tags={task.tag ? <KanbanCardTag>{task.tag}</KanbanCardTag> : undefined}
-            assignee={<Avatar size="sm" name={task.who} />}
-            menu={<MenuTrigger>
-              <KanbanCardMenuButton label={`Actions for ${task.title}`} />
-              <Menu aria-label={`Actions for ${task.title}`} onAction={key => key === 'open' ? onOpen(task.id) : onMove(task.id, key as Lane)}>
-                <MenuItem id="open">Open</MenuItem>
-                {LANES.filter(({id}) => id !== task.lane).map(({id, name}) => <MenuItem key={id} id={id}>Move to {name}</MenuItem>)}
-              </Menu>
-            </MenuTrigger>}
-          />)}
-        </div>
+        {inLane.length === 0 && <KanbanEmptyState message="Nothing here" />}
+        {inLane.map(task => <WorkItemKanbanCard key={task.id} variant="interactive" isSelected={task.id === openId} isDragging={task.id === dragged}
+          draggable onDragStart={() => setDragged(task.id)} onDragEnd={() => {setDragged(null); setOver(null);}} onClick={event => {if (isOnCard(event)) onOpen(task.id);}}
+          displayId={task.id} title={task.title} client={task.project} points={[progress(task), `${task.points} pts`].filter(Boolean).join(' · ')}
+          priority={task.priority === 'urgent' || task.priority === 'high' ? <Status of={priorityStatuses} value={task.priority} variant="badge" size="sm" /> : undefined}
+          tags={task.tag ? <KanbanCardTag>{task.tag}</KanbanCardTag> : undefined}
+          assignee={<Avatar size="sm" name={task.who} />}
+          menu={<MenuTrigger>
+            <KanbanCardMenuButton label={`Actions for ${task.title}`} />
+            <Menu aria-label={`Actions for ${task.title}`} onAction={key => key === 'open' ? onOpen(task.id) : onMove(task.id, key as Lane)}>
+              <MenuItem id="open">Open</MenuItem>
+              {LANES.filter(({id}) => id !== task.lane).map(({id, name}) => <MenuItem key={id} id={id}>Move to {name}</MenuItem>)}
+            </Menu>
+          </MenuTrigger>}
+        />)}
       </KanbanColumn>;
     })}
   </KanbanBoard>;

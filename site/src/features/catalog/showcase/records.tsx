@@ -99,7 +99,7 @@ export const showcase: Showcase = {
   'map-provider': () => <DrawnMap />,
   'project-card': () => <ProjectCard title="Ridge loop" subtitle="Trailhead" status={<Badge tone="success">On track</Badge>}><div className="flex items-center justify-between gap-3"><AvatarGroup max={3}><Avatar size="sm" name="Nora Lind" /><Avatar size="sm" name="Ben Achterberg" /><Avatar size="sm" name="Priya Nair" /></AvatarGroup><ProgressPill value={64} /></div></ProjectCard>,
   'record-preview': () => <Layer><div className="p-3"><RecordPreview type="feature" displayId="TRL-39" title="Offline maps" status={{label: 'In progress', tone: 'info'}} properties={[{label: 'Project', value: 'Map'}, {label: 'Owner', value: 'Tomas Reyes'}]} /></div></Layer>,
-  'review-row': () => <div className="overflow-hidden rounded-card shadow-card"><ReviewRow context={<p>Hanna asks if her bouquet is ready.</p>} summary={<p>“Yes, you can pick it up from 14:00.”</p>} review={<Button>Send reply</Button>} /></div>,
+  'review-row': () => <ReviewRow framed context={<p>Hanna asks if her bouquet is ready.</p>} summary={<p>“Yes, you can pick it up from 14:00.”</p>} review={<Button>Send reply</Button>} />,
   table: () => <Card><Table>
     <TableHeader><TableRow><TableHead>Flower</TableHead><TableHead>Supplier</TableHead><TableHead align="end">Stems</TableHead></TableRow></TableHeader>
     <TableBody>{([['White tulips', 'De Vries', '480'], ['Winter roses', 'Rosenhof', '160'], ['Lavender', 'Mas Provence', '620']] as const).map(([name, from, count]) => <TableRow key={name}><TableCell>{name}</TableCell><TableCell>{from}</TableCell><TableCell align="end">{count}</TableCell></TableRow>)}</TableBody>

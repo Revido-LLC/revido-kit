@@ -1,6 +1,6 @@
 'use client';
 
-import {useState, useSyncExternalStore} from 'react';
+import {useState} from 'react';
 import {
   AppFrame, Avatar, Badge, Button, Card, ListRow, ListView, PageBar, PageContent, PageProvider, ProgressRing, SectionHeading, Sidebar, SidebarContent, SidebarGroup,
   SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, StackedBarChart, Switch,
@@ -17,17 +17,8 @@ const WORK = [
   {id: 'search', title: 'Faster search for huts', who: 'Priya Nair', state: 'To do', tone: 'neutral'},
 ] as const;
 
-/** The chart keeps its bars at one width, so a phone has room for one fewer. */
-const PHONE = '(max-width: 480px)';
-const onPhone = (changed: () => void) => {
-  const query = window.matchMedia(PHONE);
-  query.addEventListener('change', changed);
-  return () => query.removeEventListener('change', changed);
-};
-
 /** One page of a hiking app's team: fills, tints, text, lines, charts and statuses, all from one theme. */
 export function ReleaseScreen() {
-  const phone = useSyncExternalStore(onPhone, () => window.matchMedia(PHONE).matches, () => false);
   const [published, setPublished] = useState(false);
   return <SidebarProvider><PageProvider>
     <AppFrame contentAs="div" sidebar={<Sidebar role="region" aria-label="Trailhead">
@@ -43,7 +34,7 @@ export function ReleaseScreen() {
       <PageBar headingLevel={2} crumbs={[{label: 'Winter release'}]} leading={<SidebarTrigger label="Open the menu of Trailhead" />} trailing={<Button size="sm" onPress={() => setPublished(now => !now)}>{published ? 'Take offline' : 'Publish'}</Button>} />
       <PageContent>
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <Card padding="md"><StackedBarChart title="Hikes and rides per week" data={phone ? WEEKS.slice(1) : WEEKS} series={[{id: 'hikes', label: 'Hikes'}, {id: 'rides', label: 'Rides'}]} /></Card>
+          <Card padding="md"><StackedBarChart title="Hikes and rides per week" data={WEEKS} series={[{id: 'hikes', label: 'Hikes'}, {id: 'rides', label: 'Rides'}]} /></Card>
           <Card padding="md"><div className="flex h-full flex-col items-center justify-center gap-4">
             <ProgressRing size="lg" value={published ? 100 : 72} label="Ready" caption="Ready" />
             <Badge tone={published ? 'success' : 'primary'}>{published ? 'Published' : 'Planned for 8 Jan'}</Badge>

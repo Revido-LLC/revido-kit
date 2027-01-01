@@ -5,8 +5,6 @@ import {Amount, Button, Card, CardAction, CardContent, CardHeader, CardTitle, Co
 import {Landmark} from 'lucide-react';
 import {EUR, MONTHS, euro, paymentStatuses, type Payment} from './data';
 
-/** An amount stays on one line, also in a narrow card. */
-const AMOUNT = 'whitespace-nowrap max-sm:text-lg';
 const SERIES: ComboChartSeries[] = [{id: 'in', label: 'Money in', mark: 'bar', tone: 1}, {id: 'out', label: 'Money out', mark: 'line', tone: 3}];
 const PERIODS = [{value: 'half', label: '6 months'}, {value: 'year', label: 'Year'}] as const;
 const column = createDataTableColumnHelper<Payment>();
@@ -24,10 +22,10 @@ export function Overview({payments, late, onPayment, onAll}: {payments: readonly
   const costs = ['People', 'Rent', 'Software', 'Energy', 'Travel'].map(name => ({name, value: -payments.filter(({category, date}) => category === name && date.startsWith('2026-12')).reduce((total, {amount}) => total + amount, 0)}));
   return <div className="flex flex-col gap-3">
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      <StatCard label="Balance" value={euro(412_880)} detail="3 accounts" valueClassName={AMOUNT} />
-      <StatCard label="Money in" value={euro(sum(1))} detail={period === 'year' ? 'This year' : 'Last 6 months'} valueClassName={AMOUNT} />
-      <StatCard label="Money out" value={euro(sum(2))} detail={period === 'year' ? 'This year' : 'Last 6 months'} valueClassName={AMOUNT} />
-      <StatCard label="Late" value={euro(late.total)} detail={`${late.count} invoices`} valueClassName={late.count ? `${AMOUNT} text-destructive` : AMOUNT} />
+      <StatCard label="Balance" value={euro(412_880)} detail="3 accounts" />
+      <StatCard label="Money in" value={euro(sum(1))} detail={period === 'year' ? 'This year' : 'Last 6 months'} />
+      <StatCard label="Money out" value={euro(sum(2))} detail={period === 'year' ? 'This year' : 'Last 6 months'} />
+      <StatCard label="Late" value={euro(late.total)} detail={`${late.count} invoices`} valueClassName={late.count ? 'text-destructive' : undefined} />
     </div>
     <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,5fr)_minmax(0,2fr)]">
       <Card>

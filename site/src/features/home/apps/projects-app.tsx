@@ -77,7 +77,7 @@ export function ProjectsApp() {
               {LANES.map(lane => {
                 const inLane = shown.filter(task => task.lane === lane.id);
                 return <KanbanColumn key={lane.id} name={lane.name} count={inLane.length} statusIcon={lane.icon} addAction={{label: `Add to ${lane.name}`, onPress: () => add(lane.id)}}>
-                  <div className="flex flex-col gap-2">{inLane.map(task => <WorkItemKanbanCard
+                  {inLane.map(task => <WorkItemKanbanCard
                     key={task.id}
                     displayId={task.id}
                     title={task.title}
@@ -90,7 +90,7 @@ export function ProjectsApp() {
                       <KanbanCardMenuButton label={`Move ${task.title}`} />
                       <Menu aria-label="Move to" onAction={key => move(task.id, key as Lane)}>{LANES.filter(({id}) => id !== task.lane).map(({id, name}) => <MenuItem key={id} id={id}>Move to {name}</MenuItem>)}</Menu>
                     </MenuTrigger>}
-                  />)}</div>
+                  />)}
                 </KanbanColumn>;
               })}
             </KanbanBoard> : <ListView aria-label="Tasks">

@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import {
   Avatar, Badge, Button, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, Card, KanbanCardMenuButton, KanbanColumn, Menu, MenuItem, MenuTrigger,
   WorkItemKanbanCard,
@@ -20,13 +20,11 @@ export function Tasks() {
   const tasks = [...MORE.slice(0, added).map((title, index) => ({id: `TRL-${65 + index}`, title, project: 'Map', who: 'Priya Nair', points: 3, priority: 'Low', tone: 'neutral' as const})).reverse(), ...TASKS];
   const doing = tasks.filter(({id}) => lanes[id] !== 'done');
   const done = tasks.length - doing.length;
-  return <KanbanColumn className="w-full" name="In progress" aria-label="In progress, all projects" statusIcon="in-progress" count={doing.length} addAction={{label: 'Add a task', onPress: () => setAdded(count => Math.min(count + 1, MORE.length))}}>
-    <div className="flex flex-col gap-2">
-      {doing.map(task => <WorkItemKanbanCard key={task.id} displayId={task.id} title={task.title} client={task.project} points={`${task.points} pts`}
-        priority={<Badge size="sm" tone={task.tone}>{task.priority}</Badge>} assignee={<Avatar size="sm" name={task.who} />}
-        menu={<MenuTrigger><KanbanCardMenuButton label={`Move ${task.title}`} /><Menu aria-label="Move to" onAction={() => setLanes(all => ({...all, [task.id]: 'done'}))}><MenuItem id="done">Move to done</MenuItem></Menu></MenuTrigger>} />)}
-      {done > 0 && <div className="flex items-center justify-between gap-2 px-2"><p role="status" className="text-body text-foreground-secondary">{done === 1 ? '1 task is done' : `${done} tasks are done`}</p><Button variant="ghost" size="sm" onPress={() => setLanes({})}>Bring back</Button></div>}
-    </div>
+  return <KanbanColumn name="In progress" aria-label="In progress, all projects" statusIcon="in-progress" count={doing.length} addAction={{label: 'Add a task', onPress: () => setAdded(count => Math.min(count + 1, MORE.length))}}>
+    {doing.map(task => <WorkItemKanbanCard key={task.id} displayId={task.id} title={task.title} client={task.project} points={`${task.points} pts`}
+      priority={<Badge size="sm" tone={task.tone}>{task.priority}</Badge>} assignee={<Avatar size="sm" name={task.who} />}
+      menu={<MenuTrigger><KanbanCardMenuButton label={`Move ${task.title}`} /><Menu aria-label="Move to" onAction={() => setLanes(all => ({...all, [task.id]: 'done'}))}><MenuItem id="done">Move to done</MenuItem></Menu></MenuTrigger>} />)}
+    {done > 0 && <div className="flex items-center justify-between gap-2 px-2"><p role="status" className="text-body text-foreground-secondary">{done === 1 ? '1 task is done' : `${done} tasks are done`}</p><Button variant="ghost" size="sm" onPress={() => setLanes({})}>Bring back</Button></div>}
   </KanbanColumn>;
 }
 
@@ -37,15 +35,12 @@ const GROUPS = [
 
 export function Commands() {
   const [last, setLast] = useState<string | null>(null);
-  // Before it runs, the list cannot tell that it has results, and would say that it has none.
-  const [isLive, setLive] = useState(false);
-  useEffect(() => setLive(true), []);
   return <Card className="overflow-hidden">
     <h3 className="sr-only">Find anything in Trailhead</h3>
     <Command label="Commands" className="flex-1">
       <CommandInput placeholder="Type a command or search…" />
       <CommandList>
-        {isLive && <CommandEmpty>Nothing found.</CommandEmpty>}
+        <CommandEmpty>Nothing found.</CommandEmpty>
         {GROUPS.map(({heading, items}) => <CommandGroup key={heading} heading={heading}>
           {items.map(({label, icon: Glyph, keys}) => <CommandItem key={label} leading={{kind: 'icon', icon: <Glyph />}} shortcut={keys} onSelect={() => setLast(label)}>{label}</CommandItem>)}
         </CommandGroup>)}

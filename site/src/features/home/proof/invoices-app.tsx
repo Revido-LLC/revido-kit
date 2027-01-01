@@ -2,7 +2,7 @@
 
 import {memo, useMemo, useRef, useState} from 'react';
 import {
-  Amount, AppFrame, Button, DataTable, DateText, DescriptionList, EmptyState, FilterButton, FilterChips, Icon, KitProvider, Menu, MenuItem, MenuTrigger,
+  Amount, AppFrame, Button, DataTable, DateText, DescriptionList, EmptyState, FilterButton, FilterChips, Icon, KitProvider, KitViewportScope, Menu, MenuItem, MenuTrigger,
   PageBar, PageContent, PageProvider, SearchField, SectionHeading, SegmentedControl, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, Status, createDataTableColumnHelper, defineStatuses, type FilterValue, type KitMessages,
 } from '@revido/kit';
@@ -17,7 +17,7 @@ const STATUSES = ['open', 'late', 'paid'] as const;
 type Choice = 'all' | InvoiceStatus;
 const column = createDataTableColumnHelper<Invoice>();
 
-/** Tally's invoices. The layout follows the width of its own window (`@container/app`), so the page around it does not matter. */
+/** Tally's invoices. The layout follows the width of its own window, for the Kit's parts and its own (`@container/app`), so the page around it does not matter. */
 export const InvoicesApp = memo(function InvoicesApp({language, dense}: {language: Language; dense: boolean}) {
   const [invoices, setInvoices] = useState(INVOICES);
   const [query, setQuery] = useState('');
@@ -60,7 +60,7 @@ export const InvoicesApp = memo(function InvoicesApp({language, dense}: {languag
 
   return <KitProvider motion={false} locale={LOCALES[language]} messages={language === 'ar' ? AR_MESSAGES : undefined}>
     <SidebarProvider><PageProvider>
-      <div className="@container/app flex min-h-0 min-w-0 flex-1" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
+      <KitViewportScope className="flex min-h-0 flex-1"><div className="@container/app flex min-h-0 min-w-0 flex-1" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
         <AppFrame contentAs="div" sidebar={<Sidebar role="region" aria-label="Tally" className="hidden @4xl/app:block">
           <SidebarHeader><AppLogo icon={Landmark} name="Tally" /></SidebarHeader>
           <SidebarContent aria-label={words.pages}><SidebarGroup label={words.money}>
@@ -87,7 +87,7 @@ export const InvoicesApp = memo(function InvoicesApp({language, dense}: {languag
                   {chosen.length ? <div className="@2xl/app:hidden"><FilterChips fields={fields} value={filters} onChange={onFilters} /></div> : null}
                   <DataTable aria-label={words.invoices} data={found} columns={columns} density={dense ? 'compact' : 'comfortable'} onRowAction={read}
                     columnAlign={{amount: 'end'}} narrowColumns={{amount: 'end', due: 'labelled'}}
-                    emptyState={<EmptyState density="compact" icon={SearchX} title={words.none} description={words.noneHint} actionLabel={words.clear} actionVariant="secondary" onAction={() => {setQuery(''); setChosen([]);}} />} />
+                    emptyState={<EmptyState headingLevel={4} density="compact" icon={SearchX} title={words.none} description={words.noneHint} actionLabel={words.clear} actionVariant="secondary" onAction={() => {setQuery(''); setChosen([]);}} />} />
                 </div>
               </PageContent>
             </div>
@@ -116,7 +116,7 @@ export const InvoicesApp = memo(function InvoicesApp({language, dense}: {languag
             </section>
           </div>
         </AppFrame>
-      </div>
+      </div></KitViewportScope>
     </PageProvider></SidebarProvider>
   </KitProvider>;
 });

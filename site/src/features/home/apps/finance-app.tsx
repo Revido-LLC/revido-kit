@@ -12,8 +12,6 @@ const MONTHS = [
   ['Jan', 82, 61], ['Feb', 74, 58], ['Mar', 96, 66], ['Apr', 88, 71], ['May', 109, 69], ['Jun', 121, 78],
   ['Jul', 104, 83], ['Aug', 117, 76], ['Sep', 138, 84], ['Oct', 146, 88], ['Nov', 133, 91], ['Dec', 158, 94],
 ] as const;
-/** An amount stays on one line, also in a narrow card. */
-const AMOUNT = 'whitespace-nowrap max-sm:text-lg';
 const SERIES: ComboChartSeries[] = [
   {id: 'in', label: 'Money in', mark: 'bar', tone: 1},
   {id: 'out', label: 'Money out', mark: 'line', tone: 2},
@@ -76,10 +74,10 @@ export function FinanceApp() {
             {/* The bar of a phone has no room for it beside the title and the action. */}
             <div className="sm:hidden">{periods}</div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <StatCard label="Balance" value={euro(facts.balance)} detail="3 accounts" valueClassName={AMOUNT} />
-              <StatCard label="Money in" value={euro(facts.in)} detail="+12%" valueClassName={AMOUNT} />
-              <StatCard label="Money out" value={euro(facts.out)} detail="+4%" valueClassName={AMOUNT} />
-              <StatCard label="Late" value={euro(facts.late)} detail="4 invoices" valueClassName={`${AMOUNT} text-destructive`} />
+              <StatCard label="Balance" value={euro(facts.balance)} detail="3 accounts" />
+              <StatCard label="Money in" value={euro(facts.in)} detail="+12%" />
+              <StatCard label="Money out" value={euro(facts.out)} detail="+4%" />
+              <StatCard label="Late" value={euro(facts.late)} detail="4 invoices" valueClassName="text-destructive" />
             </div>
             <Card padding="md"><ComboChart title="Money in and out" data={MONTHS.slice(facts.from).map(([label, income, spent]) => ({label, values: {in: income * 1000, out: spent * 1000}}))} series={SERIES} valueFormat={euro} highlight="Dec" /></Card>
             <SectionHeading level={3} title="Latest payments" />

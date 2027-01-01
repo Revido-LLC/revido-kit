@@ -1,8 +1,7 @@
 /* Header, search, theme panel, phone menu and footer. */
 
-/* Header. Logo and icons stand on the same edges as the page below; the catalog has the Kit's page gutter instead. */
+/* Header. Logo and icons stand on the same edges as the page below, so they stay in place from page to page. */
 .site{--nav-edge:var(--site-edge);--nav-icon-inset:7px}
-.site[data-catalog]{--nav-edge:24px}
 .nav{grid-template-rows:minmax(0,1fr);position:sticky;inset-block-start:0;z-index:var(--layer-sticky-header);block-size:var(--site-nav-height)}
 /* The soft edge: it exists only while content passes under the header, and ends in a fade, not a line. */
 .nav::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;opacity:0;background:color-mix(in srgb,var(--background) 94%,transparent);backdrop-filter:blur(14px) saturate(1.5);mask-image:linear-gradient(var(--foreground) calc(100% - 28px),transparent);transition:opacity 200ms var(--ease-standard)}
@@ -39,7 +38,7 @@
 #main-content:focus{outline:none}
 /* In the catalog the first link starts exactly where the page's text does. */
 @media(min-width:768px){
-  .site[data-catalog] .nav-inner{display:grid;grid-template-columns:calc(var(--sidebar-width) - 10px) minmax(0,1fr);gap:0}
+  .site[data-catalog] .nav-inner{display:grid;grid-template-columns:calc(var(--sidebar-width) - var(--rail-inset) + 24px - 10px) minmax(0,1fr);gap:0}
 }
 /* First the search gives up its words, then the links move into the menu. */
 @media(max-width:1039px){
@@ -55,7 +54,6 @@
 }
 @media(max-width:767px){
   .site{--site-nav-height:60px}
-  .site[data-catalog]{--nav-edge:16px}
   .nav-inner{gap:10px}
   .nav .brand{font-size:18px;gap:8px}
 }

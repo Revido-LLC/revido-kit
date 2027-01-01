@@ -26,7 +26,8 @@
 }
 .site {
   --site-nav-height: 64px;
-  --site-frame-width: 1480px;
+  /* On a very wide screen the page grows with it, up to where a line of tiles is still one look. */
+  --site-frame-width: clamp(1480px, 68vw, 1760px);
   --site-ink: var(--foreground);
   --site-muted: var(--foreground-secondary);
   --site-surface: var(--background);
@@ -55,7 +56,8 @@
   min-block-size: 100dvh;
 }
 .dark .site {
-  --site-stage: var(--background-raised);
+  /* Between the page and a card, so a Kit card on the stage still stands out. */
+  --site-stage: color-mix(in srgb, var(--background) 50%, var(--background-raised));
 }
 .site-grid {
   background-image: linear-gradient(var(--site-grid-ink) 1px, transparent 1px), linear-gradient(90deg, var(--site-grid-ink) 1px, transparent 1px);

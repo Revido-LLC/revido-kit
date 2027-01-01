@@ -1,6 +1,9 @@
 /* Component list, its side navigation and the frame of the component pages. */
-/* The catalog uses the same outer frame and sidebar width as the header. PageContent owns the body gutter. */
-.components-shell{display:flex;align-items:flex-start;max-inline-size:var(--site-frame-width)}
+/* The catalog stands on the site's edges. The Kit gives the page a gutter and the names in the rail an inset of their own,
+   so the shell adds only what is missing: the names start under the logo, and the page ends under the header's icons. */
+.site{--catalog-gutter:24px;--rail-inset:16px}
+.components-shell{display:flex;align-items:flex-start;max-inline-size:var(--site-frame-width);padding-inline:max(0px,var(--site-edge) - var(--rail-inset)) max(0px,var(--site-edge) - var(--catalog-gutter))}
+@media(max-width:767px){.site{--catalog-gutter:16px}.components-shell{padding-inline:max(0px,var(--site-edge) - var(--catalog-gutter))}}
 .components-main{flex:1;min-inline-size:0;container:catalog / inline-size}
 .catalog-content{gap:16px;overflow:visible;padding-block:clamp(20px,3vw,36px) 96px}
 .components-mobilebar{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}

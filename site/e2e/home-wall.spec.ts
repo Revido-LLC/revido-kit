@@ -26,7 +26,7 @@ test('each control changes the whole wall', async ({page}) => {
   const height = (await button.boundingBox())!.height;
   await bar(page).getByRole('button', {name: /Density/}).click();
   await page.getByRole('option', {name: 'Roomy'}).click();
-  await expect.poll(async () => (await button.boundingBox())!.height).toBeGreaterThan(height);
+  await expect.poll(async () => (await button.boundingBox())?.height ?? height).toBeGreaterThan(height);
   const canvas = await value(page, '--background-canvas');
   await bar(page).getByRole('button', {name: /Gray tone/}).click();
   await page.getByRole('option', {name: 'Cool'}).click();

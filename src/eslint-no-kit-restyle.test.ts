@@ -51,6 +51,7 @@ tester.run("no-kit-restyle", noKitRestyle as never, {
     },
     {
       code: `${KIT}<Label className="text-muted-foreground text-body" />`,
+      output: `${KIT}<Label size="md" tone="muted" />`,
       errors: [{ messageId: "restyle" }],
     },
     {
@@ -102,6 +103,7 @@ tester.run("no-kit-restyle", noKitRestyle as never, {
     },
     {
       code: `${KIT}<><Card className="p-4" /><Label className="text-body" /></>`,
+      output: `${KIT}<><Card className="p-4" /><Label size="md" /></>`,
       errors: [{ messageId: "restyle" }, { messageId: "restyle" }],
     },
   ],
@@ -162,5 +164,28 @@ describe("no-kit-restyle messages", () => {
   it("names the strict copy by its own id", () => {
     const [msg] = messages(`${KIT}<Card className="p-4" />`, "revido-kit/no-kit-restyle-strict");
     expect(msg).toContain("eslint-disable-next-line revido-kit/no-kit-restyle-strict -- reason");
+  });
+});
+
+describe("no-kit-restyle repairs", () => {
+  const run = (code: string, settings = {}) => new Linter().verifyAndFix(code, { plugins: { kit: { rules: { restyle: noKitRestyle as never } } }, rules: { "kit/restyle": "error" }, settings, languageOptions: { ecmaVersion: "latest", sourceType: "module", parserOptions: { ecmaFeatures: { jsx: true } } } }).output;
+  const from = 'import { Button, Card, CardContent, Icon } from "@revido/kit";\n';
+
+  it.each([
+    ['<Button className="rounded-full order-1">Save</Button>', '<Button shape="pill" className="order-1">Save</Button>'],
+    ['<Card className="p-4 w-full"><p>One</p></Card>', '<Card padding="md" className="w-full"><p>One</p></Card>'],
+    ['<Card className="p-3 gap-3"><p>One</p><p>Two</p></Card>', '<Card padding="sm"><p>One</p><p>Two</p></Card>'],
+    ['<Icon className="text-success" />', '<Icon tone="success" />'],
+  ])("writes %s as a prop", (code, output) => expect(run(from + code)).toBe(from + output));
+
+  it.each([
+    '<Button className="rounded-full" shape="control">Save</Button>', '<Button variant="link" className="rounded-full">Save</Button>', '<Button className="md:rounded-full">Save</Button>',
+    // The prop brings a gap, and takes the padding of the parts away.
+    '<Card className="p-4"><p>One</p><p>Two</p></Card>', '<Card className="p-4 gap-2"><p>One</p><p>Two</p></Card>', '<Card className="p-4"><CardContent /></Card>', '<Card className="p-4">{children}</Card>', '<Card className="p-4 pt-3"><p>One</p></Card>',
+    '<Card className="p-6"><p>One</p></Card>', '<Icon className="size-5" />', '<Icon className="text-success text-warning" />',
+  ])("leaves %s to a person", (code) => expect(run(from + code)).toBe(from + code));
+
+  it("gives the size of an icon as a prop during an upgrade, with its line weight", () => {
+    expect(run(`${from}<Icon className="size-5" />`, { "revido-kit/upgrade": true })).toBe(`${from}<Icon size="lg" />`);
   });
 });

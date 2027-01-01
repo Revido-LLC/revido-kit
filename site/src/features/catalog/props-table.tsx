@@ -1,6 +1,6 @@
 'use client';
 
-import {DataTable, createDataTableColumnHelper} from '@revido/kit';
+import {DataTable, EmptyState, createDataTableColumnHelper} from '@revido/kit';
 import {RegistryText} from './registry-text';
 
 export type ComponentPropRow = {id:string; name:string; type:string; defaultValue:string; description:string};
@@ -16,5 +16,5 @@ const columns = helper.columns([
 ]);
 
 export function PropsTable({rows}:{rows:ComponentPropRow[]}) {
-  return <DataTable aria-label="Component props" data={rows} columns={columns} hidePagination />;
+  return <DataTable aria-label="Component props" data={rows} columns={columns} hidePagination emptyState={<EmptyState density="inline" icon="inbox" title="This component has no props of its own" />} />;
 }

@@ -563,7 +563,7 @@ describe("in an app that has only the Kit", () => {
       for (const specifier of loads(file)) {
         // `check` loads the lint preset late, and says what to install when its plugin is missing.
         if (specifier === "../../../eslint/index.js") continue;
-        if (specifier.startsWith(".")) pending.push(`${join(file, "..", specifier)}.ts`);
+        if (specifier.startsWith(".")) pending.push(`${join(file, "..", specifier)}${specifier.endsWith(".js") ? "" : ".ts"}`);
         else if (!specifier.startsWith("node:")) packages.push(`${relative(import.meta.dirname, file)} loads ${specifier}`);
       }
     }

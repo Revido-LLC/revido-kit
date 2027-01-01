@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
+import { EmptyState } from "../empty-state/empty-state";
 import { DataGrid, type DataGridColumn, type DataGridLinkedRecord } from "./data-grid";
 
 interface RecordRow { id: string; name: string; notes: string; hours: number; budget: number; rate: number; due: string; approved: boolean; status: string; tags: string[]; links: DataGridLinkedRecord[] }
@@ -30,6 +31,7 @@ function Records({ loading = false, readonly = false, large = false, failure = f
   const [open, setOpen] = useState("");
   const [rejected, setRejected] = useState(false);
   return <div className="w-full flex flex-col gap-2"><DataGrid aria-label="Projects" data={data} columns={columns} frozenColumns={1} selectable loading={loading}
+    emptyState={<EmptyState density="compact" icon="inbox" title="No projects yet" description="Create one to plan its hours and budget." />}
     isReadOnly={readonly} readOnlyReason="This view is locked" height={280} onRowOpen={(row) => setOpen(row.name)}
     onCellCommit={async ({ rowId, columnId, value }) => {
       if (failure && !rejected) { setRejected(true); throw new Error("Connection interrupted. Retry this change."); }

@@ -1,6 +1,8 @@
 "use client";
 
+import { MapPin } from "lucide-react";
 import { useState } from "react";
+import { EmptyState } from "../components/empty-state/empty-state";
 import { ListRow, ListView } from "../components/list-view/list-view";
 import { reorderListItems } from "../components/list-view/reorder";
 import { defineExamples } from "../lib/examples";
@@ -22,7 +24,7 @@ function ReorderStops({ count }: { count?: number }) {
           listLabel="Stops"
           mapLabel="Map"
           list={
-            <ListView aria-label="Stops in driving order" items={numbered} selectionMode="none" onReorder={(keys, target, position) => setStops((current) => reorderListItems(current, keys, target, position))}>
+            <ListView aria-label="Stops in driving order" items={numbered} selectionMode="none" renderEmptyState={() => <EmptyState density="compact" icon={MapPin} title="No stops yet" description="Add an address to plan the route." />} onReorder={(keys, target, position) => setStops((current) => reorderListItems(current, keys, target, position))}>
               {(stop) => <ListRow id={stop.id} title={stop.name} subtitle={stop.area} leading={{ kind: "icon", icon: <span className="text-xs font-semibold tabular-nums">{stop.number}</span> }} />}
             </ListView>
           }
@@ -55,6 +57,7 @@ function OpenOnMap() {
               aria-label="Addresses"
               items={stops}
               selectionMode="none"
+              renderEmptyState={() => <EmptyState density="compact" icon={MapPin} title="No addresses yet" description="Add one to see it on the map." />}
               onAction={(key) => {
                 setSelected(String(key));
                 setView("map");

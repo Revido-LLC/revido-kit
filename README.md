@@ -257,6 +257,17 @@ Run it in CI next to your tests; it exits with 1 when something new came in:
 
 `npx @revido/kit check src/billing` checks one folder or file, `--all` lists every finding and `--json` prints the result as data.
 
+### Upgrade
+
+After an update of the Kit, `npx @revido/kit upgrade` does the work that has one answer. It rewrites old import paths, and
+repairs what the [lint rules](#lint) find and can repair without a choice: a size on a Lucide icon becomes `Icon`, a class
+with an equal prop becomes that prop, an icon button gets the words of its tooltip as its name, and `w-[320px]` becomes
+`w-80`. It needs a clean git tree (`--force` skips that), `--dry-run` only shows what it would do, and it respects rules
+your app turned off. What needs words or a decision is counted, and `check --all` lists it.
+
+Read the changes before you commit them. Three kinds can be seen: an `Icon` has the line weight of the Kit, a little thinner than
+Lucide's own, an `errorMessage` that never showed now shows when there is an error, and a `Button` with `target="_blank"` really opens a new tab.
+
 ## Lint
 
 `npx @revido/kit init` sets this up. By hand: install the optional ESLint peers in your app. The preset works on ESLint 9 and 10:
@@ -292,6 +303,7 @@ Options:
   line high, so one that holds a column, a line break or blocks under each other needs `height="content"`.
 - `ownParts`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-own-part`, below.
 - `allowOwnParts`: parts this app may write itself: `"heading"`, `"date"`, `"status"`, `"confirm"`, `"person"`, `"icon-size"`.
+- `misuse`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-misuse`, below.
 - `kitImportSources`: extra import paths (re-export shims) whose components count as
   Kit components; an entry ending in `*` is a prefix match.
 
@@ -321,6 +333,19 @@ and names the part of the Kit for it:
 | `window.confirm()`, `alert()`, `prompt()` | `const confirm = useConfirm()`, then `if (await confirm({ title: "Delete the task?", danger: true }))`; `toast` to tell something |
 | An `Avatar` with the same name beside it | `<PersonName name={…} src={…} />` |
 | A size on a Lucide icon: `<Check className="size-4" />` | `<Icon as={Check} size="md" />`: xs 12, sm 14, md 16, lg 20, xl 24px |
+
+`revido-kit/no-misuse` reports a Kit part that is there but cannot do its work. It says so only when the code shows it for
+sure: an element with `{...props}`, or a part of your own around it, is left alone.
+
+| Found | What it needs |
+| --- | --- |
+| A field, a group of choices, an icon button or a dialog without a name | `label`, `aria-label` or a title inside. A placeholder and a tooltip are no names |
+| `DataTable`, `DataGrid` or `ListView` without an empty state | `emptyState`, or `renderEmptyState` on `ListView`: say what belongs there and how to add it |
+| `value`, `isSelected`, `selectedKey`, `isOpen` or `isExpanded` without its handler | The handler, or the `default…` prop when the app does not need the value |
+| A prop that does nothing where it stands: `errorMessage` without `isInvalid`, `disabledReason` without `disabled`, `target` without `reloadDocument`, `value` beside `defaultValue` | The prop it waits for |
+
+`eslint --fix` makes the repairs that change nothing people see. The others are suggestions in your editor, and
+[`revido upgrade`](#upgrade) makes them all at once.
 
 ## For coding agents
 

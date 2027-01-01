@@ -28,6 +28,11 @@ export interface KitEslintOptions {
   /** Parts this app may write itself, for example `["date"]` with a calendar of its own. */
   allowOwnParts?: ("heading" | "date" | "status" | "confirm" | "person" | "icon-size")[];
   /**
+   * Severity of `revido-kit/no-misuse` (default "warn"): a field without a name, a list without an empty state, a
+   * control without the handler that changes it, and a prop that does nothing where it stands.
+   */
+  misuse?: "warn" | "error" | "off";
+  /**
    * Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when
    * restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to
    * `revido-kit/no-kit-restyle-strict`.

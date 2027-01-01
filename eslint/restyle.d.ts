@@ -26,6 +26,8 @@ export declare function classifyClass(token: string): RestyleGroup | "placement"
 export declare function restyleGroup(component: string, token: string, classes?: readonly string[]): RestyleGroup | "placement" | null;
 export declare const COMPONENT_ALLOWANCES: Record<string, ComponentAllowance>;
 export declare const RESTYLE_HINTS: RestyleHint[];
+/** Classes with a prop that looks exactly the same; `isVisible` when the prop brings a little more. */
+export declare const EXACT_PROPS: { component: string; class: string; prop: string; gap?: string; isVisible?: boolean }[];
 export declare function findRestyle(
   component: string,
   classes: string[],

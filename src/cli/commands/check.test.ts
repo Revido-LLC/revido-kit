@@ -202,3 +202,66 @@ export default [
     expect(readFileSync(join(dir, BASELINE_FILE), "utf8")).toBe("{");
   });
 });
+
+describe("upgrade", { timeout: 60_000 }, () => {
+  async function upgrade(dir: string, ...args: string[]): Promise<{ code: number; out: string; err: string }> {
+    const out: string[] = [];
+    const err: string[] = [];
+    const code = await runCli(["upgrade", "--cwd", dir, ...args], { out: (text) => out.push(text), err: (text) => err.push(text) });
+    return { code, out: out.join("\n"), err: err.join("\n") };
+  }
+  const OLD = `import { Button, Card, Tooltip } from "@revido-llc/kit";
+import { Trash2 } from "lucide-react";
+export const Old = ({ rows }: { rows: string[] }) => (
+  <Card className="p-4">
+    <div className="w-[320px] pt-[13px]">
+      <Tooltip content="Delete"><Button className="rounded-full order-1"><Trash2 className="size-4" /></Button></Tooltip>
+      <h2 className="text-lg text-primary">{rows.length}</h2>
+    </div>
+  </Card>
+);
+`;
+  const NEW = `import { Button, Card, Tooltip, Icon } from "@revido/kit";
+import { Trash2 } from "lucide-react";
+export const Old = ({ rows }: { rows: string[] }) => (
+  <Card padding="md">
+    <div className="w-80 pt-[13px]">
+      <Tooltip content="Delete"><Button shape="pill" className="order-1" aria-label="Delete"><Icon as={Trash2} size="md" tone="inherit" /></Button></Tooltip>
+      <h2 className="text-lg text-primary-text">{rows.length}</h2>
+    </div>
+  </Card>
+);
+`;
+
+  it("repairs what has one answer, and counts the rest for a person", async () => {
+    const dir = app({ "src/main.tsx": MAIN, "src/old.tsx": OLD });
+    const preview = await upgrade(dir, "--dry-run");
+    expect(preview.out).toContain("Would repair 6 places in 1 file(s):");
+    expect(readFileSync(join(dir, "src/old.tsx"), "utf8")).toBe(OLD);
+
+    const { code, out, err } = await upgrade(dir);
+    expect(err).toBe("");
+    expect(code).toBe(0);
+    expect(readFileSync(join(dir, "src/old.tsx"), "utf8")).toBe(NEW);
+    expect(out).toContain("Repaired 6 places in 1 file(s):");
+    expect(out).toContain("Left for you: 2 places that need words or a choice: arbitrary-size 1, own-heading 1.");
+    expect((await upgrade(dir)).out).toContain("Nothing the Kit's rules can repair by themselves.");
+  });
+
+  it("leaves alone what the app turned off or allows with a comment", async () => {
+    const config = 'import parser from "@typescript-eslint/parser";\nimport { kitEslint } from "@revido/kit/eslint";\nexport default [{ files: ["**/*.tsx"], languageOptions: { parser } }, ...kitEslint({ ownParts: "off", restyle: "off" })];\n';
+    const file = 'import { Button, Tooltip } from "@revido/kit";\nimport { Trash2 } from "lucide-react";\nexport const A = () => (\n  <div className="w-[320px]">\n    {/* eslint-disable-next-line revido-kit/no-misuse -- named elsewhere */}\n    <Tooltip content="Delete"><Button className="rounded-full"><Trash2 className="size-4" /></Button></Tooltip>\n  </div>\n);\n';
+    const dir = app({ "eslint.config.mjs": config, "src/main.tsx": MAIN, "src/a.tsx": file });
+    await upgrade(dir);
+    expect(readFileSync(join(dir, "src/a.tsx"), "utf8")).toBe(file);
+  });
+
+  it("still rewrites import paths without ESLint, and says what it skipped", async () => {
+    const dir = app({ "src/old.tsx": OLD }, []);
+    const { code, out, err } = await upgrade(dir);
+    expect(code).toBe(0);
+    expect(out).toContain("Rewrote 1 file(s):");
+    expect(err).toContain("Only the import paths were looked at. The check uses ESLint. Install it:");
+    expect(readFileSync(join(dir, "src/old.tsx"), "utf8")).toContain('from "@revido/kit"');
+  });
+});

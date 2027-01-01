@@ -3,9 +3,10 @@
 // browser's confirm, a name beside an avatar and an icon with its own size each
 // have a Kit part, so they look and read the same on every screen.
 
-import { classStrings, classTokens } from "./class-strings.js";
+import { attribute, classes, findVariable, hasSpread, importSource, plainClasses, shown, valueOf } from "./jsx.js";
 import { kitComponent } from "./kit-import.js";
-import { DEFAULT_KIT_SOURCES } from "./restyle.js";
+import { remedy } from "./remedy.js";
+import { classifyClass, DEFAULT_KIT_SOURCES, EXACT_PROPS } from "./restyle.js";
 
 /** The parts the rule knows, for its `except` option. */
 export const OWN_PARTS = ["heading", "date", "status", "confirm", "person", "icon-size"];
@@ -30,25 +31,9 @@ const KIND = /(?:kind|type|category|tag|label|group|index|role)s?$/i;
 const STATE = /(?:status|state|stage|phase|priority)$/i;
 const TONED = new Set(["Badge", "InlineStatus"]);
 
-const attribute = (opening, name) => opening.attributes.find((attr) => attr.type === "JSXAttribute" && attr.name.name === name);
-const classes = (opening) => classStrings(attribute(opening, "className")?.value).flatMap(classTokens);
 /** `md:hover:text-lg!` is `text-lg`. */
 const bare = (name) => name.split(":").at(-1).replace(/^!|!$/g, "");
 const isText = (node) => node.type === "JSXText" ? node.value.trim() !== "" : node.type === "Literal";
-
-function findVariable(sourceCode, node, name) {
-  for (let scope = sourceCode.getScope(node); scope; scope = scope.upper) {
-    const variable = scope.set.get(name);
-    if (variable) return variable;
-  }
-  return null;
-}
-
-/** The module a name was imported from, or undefined. */
-function importSource(sourceCode, node, name) {
-  const def = findVariable(sourceCode, node, name)?.defs[0];
-  return def?.type === "ImportBinding" ? { source: def.parent.source.value, imported: def.node.imported?.name ?? def.node.imported?.value ?? "default" } : undefined;
-}
 
 /** The last name of `task.status`, `status` or `row.original.status!`. */
 function lastName(node) {
@@ -107,8 +92,52 @@ function iconSize(opening) {
   return ICON_SIZES.reduce((best, size) => (Math.abs(size[1] - pixels) < Math.abs(best[1] - pixels) ? size : best))[0];
 }
 
-/** The expression of `{…}`, without spaces between elements. */
-const shown = (children) => children.filter((child) => !(child.type === "JSXText" && child.value.trim() === "") && !(child.type === "JSXExpressionContainer" && child.expression.type === "JSXEmptyExpression"));
+/** Attributes a Lucide icon and `Icon` read the same way. */
+const SHARED = /^(?:className|size|key|ref|id|aria-hidden|data-.+)$/;
+/** In the Kit's Icon already. */
+const ICON_CLASSES = new Set(["shrink-0", "inline-block"]);
+
+/** `<Inbox className="size-4 text-success" />` as Icon, when it says everything the icon says now. */
+function asIcon(opening, name) {
+  const own = attribute(opening, "className") ? plainClasses(opening) : [];
+  if (!own || hasSpread(opening) || !opening.selfClosing || !opening.attributes.every((attr) => SHARED.test(attr.name.name))) return undefined;
+  const sizes = own.filter((each) => ICON_SIZE.test(bare(each)));
+  const steps = sizes.map((each) => /^(?:size|w|h)-(\d+(?:\.\d+)?)$/.exec(each)?.[1]);
+  const written = attribute(opening, "size")?.value;
+  const pixels = written?.type === "JSXExpressionContainer" ? written.expression.value : written?.value;
+  const isSquare = new Set(steps).size === 1 && (sizes.length === 1 ? sizes[0].startsWith("size-") : sizes.length === 2 && !sizes.some((each) => each.startsWith("size-")));
+  const exact = ICON_SIZES.find(([, each]) => each === (sizes.length ? isSquare && Number(steps[0]) * 4 : Number(pixels)));
+  if (!exact) return undefined;
+  const rest = own.filter((each) => !sizes.includes(each) && !ICON_CLASSES.has(each));
+  const color = rest.filter((each) => classifyClass(each) === "color");
+  const tone = color.length === 1 ? EXACT_PROPS.find((each) => each.component === "Icon" && each.class === color[0])?.prop : 'tone="inherit"';
+  if (!tone || rest.some((each) => !color.includes(each) && ![null, "placement"].includes(classifyClass(each)))) return undefined;
+  const others = opening.attributes.filter((attr) => !/^(?:className|size|aria-hidden)$/.test(attr.name.name));
+  return { props: [`as={${name}}`, `size="${exact[0]}"`, tone], others, rest: rest.filter((each) => !color.includes(each)) };
+}
+
+/** Parts that give an icon their own size unless it has a size class: for `size={14}` they do not look. */
+const SIZES_ICONS = /Button$|Close$|Trigger$|^Tab$|^SegmentedControl$/;
+
+/** What `size={…}` of an icon does at this place: "kept", "ignored" by the Button around it, or "unknown". */
+function sizeFate(node, kit) {
+  for (let child = node.parent, parent = child.parent; parent; child = parent, parent = parent.parent) {
+    // Handed to a part, which may size it; the leading icon of a row or an option has one size anyway.
+    if (parent.type === "JSXAttribute") return "unknown";
+    if (parent.type === "Property") return parent.parent.properties.some((each) => each.key?.name === "kind") ? "kept" : "unknown";
+    if (/Function/.test(parent.type) && parent.parent.type !== "CallExpression") return "kept";
+    if (parent.type !== "JSXElement") continue;
+    const opening = parent.openingElement;
+    const component = kit(opening);
+    if (component === "Button") {
+      const size = attribute(opening, "size") ? valueOf(attribute(opening, "size"))?.value : "md";
+      if (hasSpread(opening) || typeof size !== "string") return "unknown";
+      return /^(?:sm|md|lg)$/.test(size) ? "ignored" : "kept";
+    }
+    if (component ? SIZES_ICONS.test(component) : !/^[a-z]/.test(opening.name.name ?? "")) return "unknown";
+  }
+  return "kept";
+}
 
 /** `person.name` as text, to compare what the avatar and the text beside it say. */
 function sourceOf(sourceCode, node) {
@@ -131,6 +160,8 @@ function onlyText(sourceCode, node) {
 const noOwnPart = {
   meta: {
     type: "suggestion",
+    fixable: "code",
+    hasSuggestions: true,
     schema: [{
       type: "object",
       properties: { importSources: { type: "array", items: { type: "string" } }, except: { type: "array", items: { enum: OWN_PARTS } } },
@@ -143,12 +174,40 @@ const noOwnPart = {
       confirm: "Browser dialog: '{{name}}()' stops the page and follows no theme. Use `useConfirm()` to ask, `toast` to tell, and a `Dialog` with a `TextField` for an answer in words.",
       person: "Own person: an `Avatar` with the same name beside it. Use `<PersonName name={…} src={…} />`.",
       iconSize: "Own icon size: '{{name}}' gives a Lucide icon a size. Use `<Icon as={{{icon}}} size=\"{{size}}\" />` (xs 12, sm 14, md 16, lg 20, xl 24px); in a Kit component leave the size out.",
+      useIcon: "Use `Icon`, with its own line weight",
     },
   },
   create(context) {
     const { importSources = DEFAULT_KIT_SOURCES, except = [] } = context.options[0] ?? {};
     const sourceCode = context.sourceCode ?? context.getSourceCode();
     const isOn = (part) => !except.includes(part);
+    /** The name of the Kit's Icon here, and how to import it when it is not yet; undefined when the name is taken. */
+    function kitIcon(node) {
+      const imports = sourceCode.ast.body.filter((each) => each.type === "ImportDeclaration" && each.importKind !== "type");
+      const fromKit = imports.filter(({ source }) => DEFAULT_KIT_SOURCES.includes(source.value) && !/\/next$/.test(source.value));
+      const isIcon = (each) => each.type === "ImportSpecifier" && each.importKind !== "type" && (each.imported.name ?? each.imported.value) === "Icon";
+      const known = fromKit.flatMap((each) => each.specifiers).find(isIcon);
+      if (known) return findVariable(sourceCode, node, known.local.name)?.defs[0]?.node === known ? { name: known.local.name } : undefined;
+      if (findVariable(sourceCode, node, "Icon")) return undefined;
+      const last = fromKit.flatMap((each) => each.specifiers).findLast((each) => each.type === "ImportSpecifier");
+      const write = (fixer) => (last ? fixer.insertTextAfter(last, ", Icon") : fixer.insertTextAfter(imports.at(-1), '\nimport { Icon } from "@revido/kit";'));
+      return { name: "Icon", write };
+    }
+
+    function iconFix(node, name) {
+      // A comment in the tag would be lost.
+      const icon = sourceCode.getCommentsInside(node).length ? undefined : asIcon(node, name);
+      if (!icon) return {};
+      const size = attribute(node, "size");
+      const fate = size && !classes(node).some((each) => ICON_SIZE.test(bare(each))) ? sizeFate(node, (opening) => kitComponent(sourceCode, opening, importSources)) : "kept";
+      // The Button sizes it already, so the prop can go and nothing moves.
+      if (fate === "ignored") return { fix: (fixer) => fixer.removeRange([sourceCode.getTokenBefore(size).range[1], size.range[1]]) };
+      const part = fate === "kept" ? kitIcon(node) : undefined;
+      if (!part) return {};
+      const text = [part.name, ...icon.props, ...icon.others.map((attr) => sourceCode.getText(attr)), ...(icon.rest.length ? [`className="${icon.rest.join(" ")}"`] : [])].join(" ");
+      return remedy(context, "useIcon", {}, (fixer) => [...(part.write ? [part.write(fixer)] : []), fixer.replaceText(node, `<${text} />`)]);
+    }
+
     let hasScreen = false;
     /** Dates are reported at the end: only a file with a screen in it has to use the Kit for them. */
     const dates = [];
@@ -175,7 +234,7 @@ const noOwnPart = {
         }
         if (isOn("icon-size") && name && importSource(sourceCode, node, name)?.source === "lucide-react") {
           const size = attribute(node, "size") ? "size" : classes(node).find((each) => ICON_SIZE.test(bare(each)));
-          if (size) context.report({ node, messageId: "iconSize", data: { name: size, icon: name, size: iconSize(node) } });
+          if (size) context.report({ node, messageId: "iconSize", data: { name: size, icon: name, size: iconSize(node) }, ...iconFix(node, name) });
         }
       },
       JSXElement(node) {

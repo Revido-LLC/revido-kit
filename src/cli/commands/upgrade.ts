@@ -1,5 +1,7 @@
 /**
- * `revido upgrade`: rewrites legacy Kit import paths to the current ones.
+ * `revido upgrade`: rewrites legacy Kit import paths to the current ones, then repairs what the Kit's lint rules find
+ * and can repair without a choice: an icon size, a prop for a class, a name from a tooltip. What needs words or a
+ * decision is counted, for `revido check` to list.
  *
  * Refuses to touch a dirty git tree (pass --force to override), then collects
  * every replacement per file and applies them with `applyReplacements`, so
@@ -9,6 +11,8 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { applyReplacements, type TextReplacement } from "../../lib/ast-patch";
+import { lintApp, type Finding } from "../check/lint";
+import type { CheckRuleId } from "../check/rules";
 import type { CliIO } from "../io";
 
 export interface UpgradeOptions {
@@ -21,6 +25,9 @@ export interface UpgradeResult {
   dirty: boolean;
   changedFiles: string[];
   scanned: number;
+  /** Findings of the Kit's rules that were repaired, and the ones left for a person, per rule. Undefined when the rules could not run. */
+  repaired?: Partial<Record<CheckRuleId, number>>;
+  left?: Partial<Record<CheckRuleId, number>>;
 }
 
 export interface GitStatus {
@@ -108,7 +115,35 @@ export function readGitStatus(cwd: string): GitStatus {
   return { isRepo: true, dirty: status.length > 0, status };
 }
 
-export function upgradeProject(options: UpgradeOptions, io: CliIO): UpgradeResult {
+const perRule = (findings: readonly Finding[]) => {
+  const counts: Partial<Record<CheckRuleId, number>> = {};
+  for (const { rule } of findings) counts[rule] = (counts[rule] ?? 0) + 1;
+  return counts;
+};
+const total = (counts: Partial<Record<CheckRuleId, number>>) => Object.values(counts).reduce((sum, count) => sum + count, 0);
+const inWords = (counts: Partial<Record<CheckRuleId, number>>) => Object.entries(counts).sort(([, a], [, b]) => b - a).map(([rule, count]) => `${rule} ${count}`).join(", ");
+const places = (count: number) => `${count} ${count === 1 ? "place" : "places"}`;
+
+/** Repairs what the Kit's rules can, and says what stays for a person. */
+async function repair(options: UpgradeOptions, io: CliIO): Promise<Pick<UpgradeResult, "changedFiles" | "repaired" | "left">> {
+  const before = await lintApp(options.cwd, []);
+  const after = before.findings.length ? await lintApp(options.cwd, [...new Set(before.findings.map(({ file }) => file))], { sizes: !before.inactive.includes("arbitrary-size") }) : before;
+  const left = perRule(after.findings);
+  const repaired = Object.fromEntries(Object.entries(perRule(before.findings)).map(([rule, count]) => [rule, count - (left[rule as CheckRuleId] ?? 0)]).filter(([, count]) => Number(count) > 0)) as Partial<Record<CheckRuleId, number>>;
+  const changedFiles = after.repaired.map(({ file }) => file).sort();
+  if (!options.dryRun) for (const { file, text } of after.repaired) writeFileSync(join(options.cwd, file), text);
+
+  if (changedFiles.length) {
+    io.out(`${options.dryRun ? "Would repair" : "Repaired"} ${places(total(repaired))} in ${changedFiles.length} file(s): ${inWords(repaired)}.`);
+    for (const file of changedFiles) io.out(`  ${file}`);
+  } else io.out("Nothing the Kit's rules can repair by themselves.");
+  if (total(left)) io.out(`Left for you: ${places(total(left))} that need words or a choice: ${inWords(left)}. \`revido check --all\` lists them.`);
+  if (changedFiles.length && !options.dryRun) io.out("Read the changes and run your type check and tests. With a kit-baseline.json, `revido check --save` then lowers it.");
+  for (const { file, line, message } of after.unreadable) io.err(`${file}:${line} was left alone, ESLint cannot read it: ${message}`);
+  return { changedFiles, repaired, left };
+}
+
+export async function upgradeProject(options: UpgradeOptions, io: CliIO): Promise<UpgradeResult> {
   const git = readGitStatus(options.cwd);
   if (git.dirty && !options.force && !options.dryRun) {
     throw new Error(
@@ -141,5 +176,13 @@ export function upgradeProject(options: UpgradeOptions, io: CliIO): UpgradeResul
     io.out(`${options.dryRun ? "Would rewrite" : "Rewrote"} ${changedFiles.length} file(s):`);
     for (const file of changedFiles) io.out(`  ${file}`);
   }
-  return { dirty: git.dirty, changedFiles, scanned: files.length };
+  const result: UpgradeResult = { dirty: git.dirty, changedFiles, scanned: files.length };
+  try {
+    const { changedFiles: repairedFiles, repaired, left } = await repair(options, io);
+    return { ...result, changedFiles: [...new Set([...changedFiles, ...repairedFiles])], repaired, left };
+  } catch (error) {
+    // The import paths are done; the rest needs the app's ESLint.
+    io.err(`Only the import paths were looked at. ${error instanceof Error ? error.message : String(error)}`);
+    return result;
+  }
 }

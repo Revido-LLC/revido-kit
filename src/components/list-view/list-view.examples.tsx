@@ -5,6 +5,7 @@ import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
+import { EmptyState } from "../empty-state/empty-state";
 import { StatusLabel } from "../status-icon/status-icon";
 import { ListRow, ListRowGroup, ListView } from "./list-view";
 import { reorderListItems } from "./reorder";
@@ -56,6 +57,7 @@ function SortableDemo({ locked = false }: { locked?: boolean }) {
       selectionMode="none"
       onReorder={(keys, target, position) => setItems((current) => reorderListItems(current, keys, target, position))}
       isReorderDisabled={locked}
+      renderEmptyState={() => <EmptyState density="compact" icon="inbox" title="No services yet" description="Add the first one to put it on the website." />}
       reorderDisabledReason={locked ? "Saving the new order…" : undefined}
       className="w-full max-w-lg"
     >
@@ -184,7 +186,7 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <div className="flex w-full max-w-lg flex-col gap-3">
           <ListRowGroup label="In progress" count={1} />
-          <ListView aria-label="In progress" items={ITEMS.filter((i) => i.category === "in-progress")}>
+          <ListView aria-label="In progress" items={ITEMS.filter((i) => i.category === "in-progress")} renderEmptyState={() => <EmptyState density="inline" icon="inbox" title="Nothing in progress" />}>
             {(item) => (
               <ListRow
                 id={item.id}
@@ -194,7 +196,7 @@ export const { meta, examples } = defineExamples(
             )}
           </ListView>
           <ListRowGroup label="Todo" count={1} />
-          <ListView aria-label="Todo" items={ITEMS.filter((i) => i.category === "todo")}>
+          <ListView aria-label="Todo" items={ITEMS.filter((i) => i.category === "todo")} renderEmptyState={() => <EmptyState density="inline" icon="inbox" title="Nothing to do" />}>
             {(item) => (
               <ListRow
                 id={item.id}

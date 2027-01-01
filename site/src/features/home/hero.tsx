@@ -1,6 +1,6 @@
 'use client';
 
-import {lazy, startTransition, Suspense, useEffect, useState, type ComponentType, type CSSProperties} from 'react';
+import {lazy, startTransition, useEffect, useState, type ComponentType, type CSSProperties} from 'react';
 import {Button, Icon, KitThemeScope, PageInset, SegmentedControl} from '@revido/kit';
 import {ArrowRight, CalendarDays, Flower2, Landmark, Rocket, type LucideIcon} from 'lucide-react';
 import '../playground/font-files';
@@ -18,7 +18,8 @@ const ICONS: Record<AppId, LucideIcon> = {projects: Rocket, clinic: CalendarDays
 const OPTIONS = APPS.map(({id, label}) => ({value: id, label, leading: {kind: 'icon' as const, icon: <Icon as={ICONS[id]} tone="inherit" />}}));
 
 export function Hero({components}: {components: number}) {
-  // The switch answers at once; the stage and the app follow together as soon as the app is there.
+  // The switch answers at once; the stage and the app follow together as soon as the app is there. A transition keeps the
+  // old app on screen until then, so there is no Suspense boundary: it would also hide the first app from people without scripts.
   const [chosen, setChosen] = useState<AppId>('projects');
   const [id, setId] = useState<AppId>('projects');
   const show = (next: AppId) => {setChosen(next); startTransition(() => setId(next));};
@@ -42,9 +43,7 @@ export function Hero({components}: {components: number}) {
     <div className={styles.bleed}><div className={styles.stage} style={{'--stage': app.stage, '--stage-ink': app.ink} as CSSProperties}>
       <KitThemeScope theme={app.theme} className={styles.scope}>
         <div className={styles.switch}><SegmentedControl aria-label="Sample app" size="lg" value={chosen} onChange={show} options={OPTIONS} /></div>
-        <Suspense fallback={null}>
-          <div key={id} className={styles.window} role="group" aria-label={`${app.label}, a sample app you can use`}><Screen /></div>
-        </Suspense>
+        <div key={id} className={styles.window} role="group" aria-label={`${app.label}, a sample app you can use`}><Screen /></div>
       </KitThemeScope>
       <div className={styles.recipe}>
         <p>Same components, another theme: <strong>{app.facts.join(', ')}</strong></p>

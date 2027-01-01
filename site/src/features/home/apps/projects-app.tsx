@@ -3,7 +3,7 @@
 import {useState} from 'react';
 import {
   AppFrame, Avatar, KanbanBoard, KanbanCardMenuButton, KanbanCardTag, KanbanColumn, Menu, MenuItem, MenuTrigger, PageBar, PageContent,
-  PageProvider, Popover, SearchField, SegmentedControl, Sidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarGroup,
+  PageProvider, SearchField, SegmentedControl, Sidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarGroup,
   SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, WorkItemKanbanCard, Button, Icon, ListRow, ListView, Status, defineStatuses,
 } from '@revido/kit';
 import {BookOpen, CircleDot, Columns3, Inbox, LayoutList, Plus, Rocket, Route, Target} from 'lucide-react';
@@ -88,7 +88,7 @@ export function ProjectsApp() {
                     assignee={<Avatar size="sm" name={task.who} />}
                     menu={<MenuTrigger>
                       <KanbanCardMenuButton label={`Move ${task.title}`} />
-                      <Popover><Menu aria-label="Move to" onAction={key => move(task.id, key as Lane)}>{LANES.filter(({id}) => id !== task.lane).map(({id, name}) => <MenuItem key={id} id={id}>Move to {name}</MenuItem>)}</Menu></Popover>
+                      <Menu aria-label="Move to" onAction={key => move(task.id, key as Lane)}>{LANES.filter(({id}) => id !== task.lane).map(({id, name}) => <MenuItem key={id} id={id}>Move to {name}</MenuItem>)}</Menu>
                     </MenuTrigger>}
                   />)}</div>
                 </KanbanColumn>;

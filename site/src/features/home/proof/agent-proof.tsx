@@ -40,7 +40,7 @@ export function AgentProof() {
   }
   const next = STEPS[STEPS.findIndex(({id}) => id === step) + 1];
   const onward = next
-    ? <Button variant="outline" onPress={() => go(next.id)}>{`Next: ${next.label.toLowerCase()}`}<Icon as={ArrowRight} tone="inherit" /></Button>
+    ? <Button variant="outline" onPress={() => go(next.id)}>{`Next: ${next.label.toLowerCase()}`}<Icon as={ArrowRight} tone="inherit" className="rtl:-scale-x-100" /></Button>
     : <Button variant="outline" onPress={() => go('ask')}><Icon as={RotateCcw} tone="inherit" />Start again</Button>;
 
   return <section className={styles.section} aria-labelledby="agent-title">

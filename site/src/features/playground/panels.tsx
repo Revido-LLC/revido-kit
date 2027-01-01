@@ -59,7 +59,7 @@ export function ThemePanel({onPaste, onAll, ...props}: PanelProps & {onPaste: ()
         {FONTS.map(({id, label, family, ...rest}) => <SelectItem key={id} id={id} textValue={label} meta={'note' in rest ? rest.note : undefined}><span style={family ? {fontFamily: `"${family}"`} : undefined}>{label}</span></SelectItem>)}
       </Select>
       <ValueControl path="density" look={look} scope={scope} onChange={onChange} />
-      <Button variant="ghost" className={styles.flushRow} onPress={onAll}><span>All settings{changed > 0 && <span className={styles.hint}> {changed} changed</span>}</span><Icon as={ChevronRight} size="sm" /></Button>
+      <Button variant="ghost" className={styles.flushRow} onPress={onAll}><span>All settings{changed > 0 && <span className={styles.hint}> {changed} changed</span>}</span><Icon as={ChevronRight} size="sm" className="rtl:-scale-x-100" /></Button>
     </div>
   </>;
 }
@@ -151,7 +151,7 @@ const withoutColor = (look: Look, path: string): Look => path === CATEGORIES ? w
 
 function PanelHead({title, text, back, onBack}: {title: string; text?: ReactNode; back?: string; onBack?: () => void}) {
   return <header className={styles.panelHead}>
-    {back && <Button size="sm" variant="ghost" className={styles.flush} onPress={onBack}><Icon as={ChevronLeft} size="sm" />{back}</Button>}
+    {back && <Button size="sm" variant="ghost" className={styles.flush} onPress={onBack}><Icon as={ChevronLeft} size="sm" className="rtl:-scale-x-100" />{back}</Button>}
     <h2 tabIndex={-1} data-panel-title>{title}</h2>
     {text && <p>{text}</p>}
   </header>;

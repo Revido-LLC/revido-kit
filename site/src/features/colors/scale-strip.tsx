@@ -34,7 +34,9 @@ export function ScaleStrip({scale, compact = false, large = false}: {scale: Scal
     }
     const row = getComputedStyle(strip.current!).gridTemplateColumns.split(' ').length;
     const last = scale.shades.length - 1;
-    const next = {ArrowRight: index + 1, ArrowLeft: index - 1, ArrowDown: index + row, ArrowUp: index - row, Home: 0, End: last}[event.key];
+    // The row starts at the right on a right-to-left page, so the arrows turn around with it.
+    const forward = getComputedStyle(strip.current!).direction === 'rtl' ? -1 : 1;
+    const next = {ArrowRight: index + forward, ArrowLeft: index - forward, ArrowDown: index + row, ArrowUp: index - row, Home: 0, End: last}[event.key];
     if (next === undefined) return;
     event.preventDefault();
     if (next >= 0 && next <= last) strip.current!.querySelectorAll<HTMLElement>('[data-shade]')[next]!.focus();
@@ -45,7 +47,7 @@ export function ScaleStrip({scale, compact = false, large = false}: {scale: Scal
       {scale.shades.map((each, index) => <div key={each.name} role="button" tabIndex={index === current ? 0 : -1} aria-label={nameOf(each, scale.chosen)} aria-haspopup="dialog" aria-expanded={each.name === open}
         data-shade={each.name} data-ink={hexToOklch(each.hex).l > 0.57 ? 'dark' : 'light'} data-yours={each.yours || undefined} className={styles.shade} style={{'--shade': each.hex} as CSSProperties}
         onClick={event => show(each.name, event.currentTarget)} onFocus={() => setCurrent(index)} onKeyDown={event => walk(event, index)}>
-        {!compact && <><span className={styles.step}>{each.step}</span><span className={styles.hex}>{each.yours && scale.chosen ? 'Yours' : each.hex}</span></>}
+        {!compact && <><span className={styles.step}>{each.step}</span><span className={styles.hex}>{each.yours && scale.chosen ? 'Yours' : <bdi>{each.hex}</bdi>}</span></>}
         {large && <ShadeUse shade={each} />}
       </div>)}
     </div>

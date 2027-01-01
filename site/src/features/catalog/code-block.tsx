@@ -8,7 +8,7 @@ import {useScrollRegion} from './scroll-region';
 /** A code sample in color that a keyboard can scroll when it is wider than its panel. */
 export function CodeBlock({children, label = 'Code sample'}: {children: string; label?: string}) {
   const region = useScrollRegion<HTMLPreElement>(label, children);
-  return <pre {...region} className="code-block"><code>{highlight(children).map((token, index) => token.kind === 'plain' ? token.text : <span key={index} data-token={token.kind}>{token.text}</span>)}</code></pre>;
+  return <pre {...region} className="code-block" dir="ltr"><code>{highlight(children).map((token, index) => token.kind === 'plain' ? token.text : <span key={index} data-token={token.kind}>{token.text}</span>)}</code></pre>;
 }
 
 /** Copies a code sample, and says so on the button for a moment. */

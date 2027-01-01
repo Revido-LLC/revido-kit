@@ -78,7 +78,7 @@ function IdeaWorkspace() {
       </form>
       <section className={styles.prompt} aria-labelledby="prompt-title">
         <h2 id="prompt-title">What your agent gets</h2>
-        <pre tabIndex={0} aria-labelledby="prompt-title">{text}</pre>
+        <pre dir="ltr" tabIndex={0} aria-labelledby="prompt-title">{text}</pre>
       </section>
     </div></div>
 

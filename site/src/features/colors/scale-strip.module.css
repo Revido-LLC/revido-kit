@@ -19,6 +19,8 @@
    spacing-exception: one color stands apart in a row that has no gaps */
 .strip [data-yours]{margin-inline:var(--apart,.25rem);border-radius:.375rem}
 .compact [data-yours]{--apart:.125rem;border-radius:.1875rem}
+/* The color is the content here, so it stays when a device sets its own colors. */
+:is(.shade,.sample){forced-color-adjust:none}
 .step{font-weight:600}
 .hex{overflow:hidden;white-space:nowrap}
 .compact [data-yours]::before{content:"";inline-size:.375rem;block-size:.375rem;border-radius:99px;background:currentColor}
@@ -39,7 +41,9 @@
 .large[data-rows]{grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:8.5rem;border-radius:var(--site-round);box-shadow:0 0 0 1px var(--border)}
 .large .shade{block-size:100%;justify-content:flex-start;gap:.125rem;padding:.875rem .375rem .75rem .75rem;font-size:.75rem;line-height:1rem}
 .large .shade:nth-child(n){border-radius:0}
-.large .step{font-size:1rem;line-height:1.375rem}
+.large /* The color is the content here, so it stays when a device sets its own colors. */
+:is(.shade,.sample){forced-color-adjust:none}
+.step{font-size:1rem;line-height:1.375rem}
 .use{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.125rem;font-size:.8125rem;line-height:1.0625rem;font-weight:500}
 .use>span{display:flex;align-items:center;gap:.25rem}
 .large .shade:focus-visible{outline-color:currentColor;outline-offset:-4px}

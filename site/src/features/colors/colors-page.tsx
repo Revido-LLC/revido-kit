@@ -196,7 +196,7 @@ export function ColorsPage() {
           <p>Run the script once, and again when a color changes. Then import its stylesheet after the Kit&apos;s own. New to the Kit? Start with the <Link href="/docs">quickstart</Link>.</p>
           <h3>Corners, font and depth too</h3>
           <p>The theme editor opens with these colors, on a whole app.</p>
-          <Button size="lg" variant="outline" href={`/playground${search}`}>Open in the theme editor <Icon as={ArrowRight} size="sm" /></Button>
+          <Button size="lg" variant="outline" href={`/playground${search}`}>Open in the theme editor <Icon as={ArrowRight} size="sm" className="rtl:-scale-x-100" /></Button>
         </div>
         <div className={styles.codes}>
           <Code label="Theme script" text={scriptText(written)} />

@@ -186,12 +186,12 @@ export function ConversationOutline({
       }}
       {...props}
     >
-      <ol className="m-0 flex flex-col items-end gap-1">
-        {items.map((item, index) => <li key={item.targetId}>
+      <ol className="m-0 flex min-h-0 flex-col items-end">
+        {items.map((item, index) => <li key={item.targetId} className="flex h-(--size-step-6) min-h-(--size-step-3-5)">
           <OutlineAction
             aria-label={item.label}
             aria-current={current === index ? "location" : undefined}
-            className="flex h-(--size-step-2-5) w-(--size-step-6) items-center justify-end outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex h-full w-(--size-step-6) items-center justify-end outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onPointerEnter={() => setHovered(index)}
             onPointerLeave={() => setHovered(null)}
             onPress={() => navigate(item)}

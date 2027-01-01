@@ -148,6 +148,7 @@ const PRIVATE_IMPORTS = [
   "search-field > filter-bar/view-controls.demo: DEMO_FIELDS",
   "select > field/field: FieldHelp",
   "sort-menu > filter-bar/view-controls.demo: ViewControlsDemo",
+  "time-field > date-picker/date-segment: KitDateInput",
   "time-field > date-picker/date-segment: KitDateSegment",
   "time-field > field/field: FieldHelp",
   "toolbar > filter-bar/view-controls.demo: ViewControlsDemo",

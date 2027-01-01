@@ -8287,7 +8287,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
-            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
             "default": "md"
           },
           "variant": {
@@ -8407,7 +8407,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["sm","md","lg","compact"],
-            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+            "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
             "default": "md"
           },
           "variant": {

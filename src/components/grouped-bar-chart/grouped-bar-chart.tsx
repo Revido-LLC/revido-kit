@@ -1,7 +1,8 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import type { HTMLAttributes, Ref } from "react";
+import { useMemo, useRef, type HTMLAttributes, type Ref } from "react";
+import { mergeRefs } from "react-aria/mergeRefs";
 import { Button as AriaButton } from "react-aria-components";
 import { ChartColumnLabel, ChartFrame, ChartLegend, ChartRowLabel, HorizontalPlot, seriesSummary, useChartFormat, useSeriesTable, VerticalPlot } from "../../lib/chart-frame";
 import {
@@ -13,6 +14,8 @@ import {
   type ChartTone,
 } from "../../lib/chart-scale";
 import { cn } from "../../lib/cn";
+import { pressSpanTarget } from "../../lib/control-styles";
+import { usePressSpans } from "../../lib/press-spans";
 import { Tooltip } from "../tooltip/tooltip";
 
 export type GroupedBarChartTone = ChartTone;
@@ -71,6 +74,10 @@ export function GroupedBarChart({
   ...props
 }: GroupedBarChartProps) {
   const t = useKitMessages();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(ref, frameRef), [ref]);
+  // Across, each bar stands on a row of its own.
+  usePressSpans(frameRef, '[data-slot="grouped-bar-chart-target"][data-column]', "x");
   const format = useChartFormat(valueFormat);
   const table = useSeriesTable(data, series, format);
   const name = ariaLabel ?? title ?? t("Grouped bar chart");
@@ -96,11 +103,12 @@ export function GroupedBarChart({
         <AriaButton
           aria-label={description}
           data-slot="grouped-bar-chart-target"
+          data-column={vertical ? "" : undefined}
           onPress={onCategoryPress ? () => onCategoryPress(category.label) : undefined}
           className={cn(
-            "relative block outline-none hover:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring",
+            "block outline-none hover:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring",
             // Fixed bar width so the cluster stays tight and centered under the category label.
-            vertical ? "h-full w-(--size-step-5) shrink-0 rounded-sm" : "h-control w-full rounded-sm",
+            vertical ? ["h-full w-(--size-step-5) shrink-0 rounded-sm", pressSpanTarget.x] : "relative h-control w-full rounded-sm",
           )}
         >
           <span
@@ -165,7 +173,7 @@ export function GroupedBarChart({
 
   return (
     <ChartFrame
-      ref={ref}
+      ref={mergedRef}
       slot="grouped-bar-chart"
       orientation={orientation}
       name={name}

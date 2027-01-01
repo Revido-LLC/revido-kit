@@ -468,7 +468,7 @@ function FilterChip({
         <span className={cn(segment, "px-1.5 font-normal", isDisabled && "opacity-50")}>{opText}</span>
       ) : (
         <MenuTrigger>
-          <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segmentButton, "font-normal")}>
+          <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segmentButton, "min-w-(--size-step-6) font-normal")}>
             {opText}
           </Button>
           <Menu

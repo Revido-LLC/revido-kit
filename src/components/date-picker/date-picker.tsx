@@ -7,7 +7,6 @@ import {
   Button as AriaButton,
   DateField,
   DateFieldStateContext,
-  DateInput,
   DatePicker as AriaDatePicker,
   DateRangePicker as AriaDateRangePicker,
   Dialog,
@@ -38,7 +37,7 @@ import {
   type FieldSize,
 } from "../field/field";
 import { displayField, displayLayout, formatDisplayDate, type DisplayFormat } from "./format-display-date";
-import { KitDateSegment } from "./date-segment";
+import { KitDateInput, KitDateSegment } from "./date-segment";
 
 /**
  * The editable segments of a formatted field, laid out like the display text.
@@ -90,14 +89,14 @@ function Segments({ slot, className, format }: { slot?: "start" | "end"; classNa
   const formatted = format && format !== "numeric" ? format : null;
   return (
     // Not flex: the parts are one piece of text, so that right to left "9.1.2026" keeps its order.
-    <DateInput slot={slot} className={cn("min-w-0 whitespace-nowrap", className)}>
+    <KitDateInput slot={slot} className={cn("min-w-0 whitespace-nowrap", className)}>
       {(segment) => formatted
         // px-0: the separators carry the spacing, so the text reads as one date ("4 Jan 2027") not as spaced chips.
         // inline-block: React Aria writes each part from left to right; as a box, a date with a month name still follows the page.
         ? <FormattedSegments segment={segment} layout={displayLayout(formatted)} text={(field, value) => displayField(field, value, formatted, locale, dateText)} className="inline-block px-0 py-0" />
         : dateText.numericPattern ? <FormattedSegments segment={segment} layout={dateText.numericPattern} />
         : <KitDateSegment segment={segment} />}
-    </DateInput>
+    </KitDateInput>
   );
 }
 
@@ -191,7 +190,7 @@ export interface DatePickerProps<T extends DateValue>
   className?: string;
   /** Classes for the bordered field. */
   controlClassName?: string;
-  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. */
+  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is. */
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";
@@ -296,7 +295,7 @@ export interface DateRangePickerProps<T extends DateValue>
   className?: string;
   /** Placement classes for the control, such as a width. */
   controlClassName?: string;
-  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. */
+  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is. */
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";

@@ -151,6 +151,18 @@ export const touchTargetBlock = [
 ].join(" ");
 
 /**
+ * The area to press of small controls in a row, along the axis they stand on: `usePressSpans` measures it. Across that
+ * axis it is at least 24px. Only this area takes the pointer, so a control gives its small neighbour the room it needs.
+ */
+export const pressSpanTarget = {
+  // position-exception: invisible area to press, measured around its own control
+  // direction-exception: measured physical coordinates
+  x: "relative pointer-events-none after:pointer-events-auto after:absolute after:left-[calc(var(--press-before,0px)*-1)] after:right-[calc(var(--press-after,0px)*-1)] after:inset-y-[min(0px,calc((100%_-_var(--size-step-6))/2))]",
+  // position-exception: see above
+  y: "relative pointer-events-none after:pointer-events-auto after:absolute after:top-[calc(var(--press-before,0px)*-1)] after:bottom-[calc(var(--press-after,0px)*-1)] after:inset-x-[min(0px,calc((100%_-_var(--size-step-6))/2))]",
+} as const;
+
+/**
  * The same for a small button inside a field frame: 44px high and 4px wider at each side, so it leaves the text and the
  * button beside it alone.
  */

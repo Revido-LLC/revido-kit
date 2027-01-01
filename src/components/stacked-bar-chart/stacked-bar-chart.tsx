@@ -1,7 +1,8 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import type { HTMLAttributes, Ref } from "react";
+import { useMemo, useRef, type HTMLAttributes, type Ref } from "react";
+import { mergeRefs } from "react-aria/mergeRefs";
 import { Button as AriaButton } from "react-aria-components";
 import { ChartColumnLabel, ChartFrame, ChartLegend, ChartRowLabel, HorizontalPlot, seriesSummary, useChartFormat, useSeriesTable, VerticalPlot } from "../../lib/chart-frame";
 import {
@@ -13,6 +14,8 @@ import {
   type ChartTone,
 } from "../../lib/chart-scale";
 import { cn } from "../../lib/cn";
+import { pressSpanTarget } from "../../lib/control-styles";
+import { usePressSpans } from "../../lib/press-spans";
 import { Tooltip } from "../tooltip/tooltip";
 
 export type StackedBarChartTone = ChartTone;
@@ -73,6 +76,9 @@ export function StackedBarChart({
   ...props
 }: StackedBarChartProps) {
   const t = useKitMessages();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(ref, frameRef), [ref]);
+  usePressSpans(frameRef, '[data-slot="stacked-bar-chart-target"]', orientation === "vertical" ? "y" : "x");
   const format = useChartFormat(valueFormat);
   const name = ariaLabel ?? title ?? t("Stacked bar chart");
   const vertical = orientation === "vertical";
@@ -98,7 +104,8 @@ export function StackedBarChart({
             data-slot="stacked-bar-chart-target"
             onPress={onCategoryPress ? () => onCategoryPress(category.label) : undefined}
             className={cn(
-              "relative block shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "block shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              pressSpanTarget[vertical ? "y" : "x"],
               vertical ? "w-full" : "h-control",
             )}
             style={vertical ? { height: size } : { width: size }}
@@ -171,7 +178,7 @@ export function StackedBarChart({
                     // direction-exception: chart x axis uses physical coordinates
 
                     // position-exception: chart marks and gridlines overlay the numeric plot
-                    "absolute left-1/2 -translate-x-1/2"
+                    "pointer-events-none absolute left-1/2 -translate-x-1/2"
                   }
                   style={{ bottom: `calc(${(totalOf(category) / axisMaximum) * 100}% + 0.25rem)` }}
                 >
@@ -200,7 +207,7 @@ export function StackedBarChart({
 
   return (
     <ChartFrame
-      ref={ref}
+      ref={mergedRef}
       slot="stacked-bar-chart"
       orientation={orientation}
       name={name}

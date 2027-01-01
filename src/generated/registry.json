@@ -36493,7 +36493,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.",
-      "docs": "Pick a number (or a range with two thumbs) by dragging along a track:\n6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,\nPage Up/Down jump, Home/End go to the ends.\n\nUse for approximate values where the position matters more than the exact\nnumber (zoom, thresholds, budgets in a filter). For exact amounts use\nNumberField.\n\nAccepts the Radix props the ERP used (`value: number[]`, `defaultValue`,\n`onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so\n`components/ui/slider` can re-export it.",
+      "docs": "Pick a number (or a range with two thumbs) by dragging along a track:\n6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,\nPage Up/Down jump, Home/End go to the ends.\n\nUse for approximate values where the position matters more than the exact\nnumber (zoom, thresholds, budgets in a filter). For exact amounts use\nNumberField.\n\n`formatOptions` writes the value as money, a percentage or a unit that `Intl.NumberFormat` knows; `valueFormat`\nwrites it in any other way.\n\nAccepts the Radix props the ERP used (`value: number[]`, `defaultValue`,\n`onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so\n`components/ui/slider` can re-export it.",
       "whenToUse": [
         "Approximate values where position matters more than the exact number (zoom, thresholds, filter ranges)."
       ],
@@ -36551,6 +36551,11 @@
           "name": "Range",
           "description": "Pass an array for one thumb per entry.",
           "code": "<Slider label=\"Budget\" defaultValue={[2000, 8000]} max={10000} step={500}\n  formatOptions={{ style: \"currency\", currency: \"EUR\" }} showValue />"
+        },
+        {
+          "name": "Pixels",
+          "description": "Write the value yourself with valueFormat when Intl.NumberFormat has no such unit, such as pixels.",
+          "code": "<Slider label=\"Column width\" showValue defaultValue={320} min={160} max={640} step={10}\n  valueFormat={(value) => `${value} px`} />"
         },
         {
           "name": "Disabled",
@@ -36644,6 +36649,13 @@
           "type": "SliderValue",
           "required": false,
           "description": "A number for one thumb, an array for one thumb per entry (a range).",
+          "source": "kit"
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "Writes a value as text, next to the label and for screen readers, such as `(value) => value + \" px\"`. For what\n`formatOptions` cannot write: `Intl.NumberFormat` has no pixels, for example. It wins over `formatOptions`.",
           "source": "kit"
         },
         {

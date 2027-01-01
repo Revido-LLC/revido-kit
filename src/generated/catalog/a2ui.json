@@ -27621,6 +27621,10 @@
           "description": "Show the formatted value next to the label.",
           "default": false
         },
+        "valueFormat": {
+          "x-kit-unsupported": "Function or render prop; needs app code.",
+          "description": "Writes a value as text, next to the label and for screen readers, such as `(value) => value + \" px\"`. For what\n`formatOptions` cannot write: `Intl.NumberFormat` has no pixels, for example. It wins over `formatOptions`."
+        },
         "value": {
           "anyOf": [
             {

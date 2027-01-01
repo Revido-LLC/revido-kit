@@ -27732,6 +27732,10 @@ export const manifest: KitManifest = {
           },
           "label": {"x-kit":"node","description":"Visible label above the track."},
           "showValue": {"type":"boolean","description":"Show the formatted value next to the label.","default":false},
+          "valueFormat": {
+            "x-kit-unsupported": "Function or render prop; needs app code.",
+            "description": "Writes a value as text, next to the label and for screen readers, such as `(value) => value + \" px\"`. For what\n`formatOptions` cannot write: `Intl.NumberFormat` has no pixels, for example. It wins over `formatOptions`."
+          },
           "value": {
             "anyOf": [{"type":"number"},{"type":"array","items":{"type":"number"}}],
             "description": "A number for one thumb, an array for one thumb per entry (a range)."
@@ -27784,10 +27788,15 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop value is not a literal or binding.","Element props require an app binding or do not satisfy the exported props schema."],
+      "readinessReasons": [
+        "Prop value is not a literal or binding.",
+        "Element props require an app binding or do not satisfy the exported props schema.",
+        "Prop valueFormat is not a literal or binding."
+      ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"valueFormat","reason":"Function or render prop; needs app code."},
         {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onChangeEnd","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onValueChange","reason":"Event handler; use component events/actions with an app binding."},

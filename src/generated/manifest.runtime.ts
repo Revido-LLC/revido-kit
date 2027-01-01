@@ -12212,6 +12212,7 @@ export const runtimeManifest: RuntimeManifest = {
           "className": {"type":"string"},
           "label": {"x-kit":"node"},
           "showValue": {"type":"boolean"},
+          "valueFormat": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "value": {"anyOf":[{"type":"number"},{"type":"array","items":{"type":"number"}}]},
           "defaultValue": {"anyOf":[{"type":"number"},{"type":"array","items":{"type":"number"}}]},
           "min": {"type":"number"},

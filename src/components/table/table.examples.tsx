@@ -7,8 +7,19 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableTit
 
 const sample = () => <Table><TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Status</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell><TableCell>Open</TableCell></TableRow></TableBody></Table>;
 
+/** One tree that shows all of them. */
+const TABLE_FOOTER_SAMPLE = `<Table aria-label="Hours">
+  <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>
+  <TableBody><TableRow><TableCell><TableTitle detail="Website redesign">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>
+  <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>
+</Table>`;
+
 export const { meta, examples } = defineExamples({
   component: "Table",
+  samples: {
+    TableFooter: TABLE_FOOTER_SAMPLE,
+    TableTitle: TABLE_FOOTER_SAMPLE,
+  },
   keyboard: ["The table uses normal reading order; Tab reaches any links or controls inside its cells."],
   subcomponents: ["TableHeader", "TableBody", "TableFooter", "TableRow", "TableHead", "TableCell", "TableTitle"],
   category: "data-display",

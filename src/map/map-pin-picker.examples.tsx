@@ -25,6 +25,13 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <Demo />,
     component: "MapPinPicker",
+    samples: {
+      MapPinPicker: `const [place, setPlace] = useState({ lat: 52.37, lng: 4.9 });
+
+<MapProvider apiKey="your-maps-key" mapId="your-map-id">
+  <MapPinPicker label="Entrance" value={place} onChange={setPlace} defaultCenter={{ lat: 52.37, lng: 4.9 }} />
+</MapProvider>`,
+    },
     category: "forms",
     status: "beta",
     description: "A map on which someone chooses one exact point, by tap, arrow keys, device location or map center. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",

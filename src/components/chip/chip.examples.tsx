@@ -28,6 +28,9 @@ function Choice() {
 export const { meta, examples } = defineExamples(
   {
     component: "Chip",
+    samples: {
+      Chip: `<Chip leading={<Avatar name="Alex" size="xs" />} onRemove={() => toast("Alex removed")}>Alex</Chip>`,
+    },
     category: "data-display",
     status: "beta",
     description: "A person, tag or picked value that can be pressed or removed.",

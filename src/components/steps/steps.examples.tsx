@@ -21,6 +21,9 @@ function BackNavigation() {
 export const { meta, examples } = defineExamples(
   {
     component: "Steps",
+    samples: {
+      Steps: `<Steps aria-label="Order" steps={[{ id: "address", label: "Address" }, { id: "payment", label: "Payment" }]} currentStep="payment" />`,
+    },
     category: "navigation",
     status: "beta",
     description: "Horizontal wizard progress: done, current and next steps; collapses to the current step in narrow containers.",

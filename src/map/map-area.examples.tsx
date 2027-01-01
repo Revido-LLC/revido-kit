@@ -49,6 +49,13 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <DeliveryZones />,
     component: "MapArea",
+    samples: {
+      MapArea: `<MapProvider apiKey="your-maps-key" mapId="your-map-id">
+  <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+    <MapArea label="Centre" points={[{ lat: 52.38, lng: 4.88 }, { lat: 52.38, lng: 4.92 }, { lat: 52.36, lng: 4.9 }]} />
+  </MapView>
+</MapProvider>`,
+    },
     category: "data-display",
     status: "beta",
     description: "A filled shape with an outline and a name on a MapView, such as a delivery zone. It needs your own Google Maps key; without one the map shows a “not set up” state, as the live examples here do.",

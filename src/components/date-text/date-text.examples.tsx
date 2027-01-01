@@ -16,6 +16,9 @@ const MOMENTS = [
 export const { meta, examples } = defineExamples(
   {
     component: "DateText",
+    samples: {
+      DateText: `<DateText value="2026-10-12T09:30:00Z" format="dateTime" timeZone="Europe/Amsterdam" />`,
+    },
     category: "data-display",
     status: "stable",
     description: "A date or time as text: \"3 hours ago\" within the last week, then \"30 Dec 2026\". formatDate gives the same words outside a component.",

@@ -8,6 +8,12 @@ import { AuthLayout } from "./auth-layout";
 export const { meta, examples } = defineExamples(
   {
     component: "AuthLayout",
+    samples: {
+      AuthLayout: `<AuthLayout title="Sign in" description="Use your work email." layout="centered">
+  <TextField label="Email" type="email" />
+  <Button type="submit">Continue</Button>
+</AuthLayout>`,
+    },
     keyboard: ["The layout adds no focus stop; Tab moves through the supplied form controls and links."],
     category: "layout",
     status: "beta",

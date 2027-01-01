@@ -52,6 +52,14 @@ function EditableQuestion() {
 export const { meta, examples } = defineExamples(
   {
     component: "Message",
+    samples: {
+      MessageCopyButton: `<MessageCopyButton text="Orders leave the same day." />`,
+      MessageEditButton: `<MessageEditButton onPress={() => toast("Edit")} />`,
+      MessageGroup: `<MessageGroup copyText="Orders leave the same day." model="Assistant" sentAt="2026-10-12T09:30:00Z" timeZone="UTC">
+  <Message from="assistant" author="Assistant">Orders leave the same day.</Message>
+</MessageGroup>`,
+      MessageMark: `<MessageMark tone="brand" />`,
+    },
     category: "data-display",
     status: "beta",
     description: "A conversation turn with text, sent file cards, and time and actions floating at its bottom edge.",

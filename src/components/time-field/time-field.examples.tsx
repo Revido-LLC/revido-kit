@@ -12,6 +12,9 @@ const SIZES = ["sm", "md", "lg"] as const;
 export const { meta, examples } = defineExamples(
   {
     component: "TimeField",
+    samples: {
+      TimeField: `<TimeField label="Start time" description="In your own time zone" />`,
+    },
     category: "forms",
     status: "beta",
     description: "A labelled time-of-day field with editable hour, minute and second segments.",

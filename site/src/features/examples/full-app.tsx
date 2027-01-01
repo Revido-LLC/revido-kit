@@ -3,6 +3,7 @@
 import '../playground/font-files';
 import {useCallback, useEffect, useState, useSyncExternalStore} from 'react';
 import {KitProvider, KitThemeScope} from '@revido/kit';
+import {LoadBoundary} from '../loading/load-boundary';
 import {readView, type AppView, type FromApp, type ToApp} from './app-view';
 import {themeOf} from './looks';
 import {WorkflowDemo} from './workflow-demo';
@@ -29,6 +30,9 @@ export function FullApp({slug, title}: {slug: WorkflowSlug; title: string}) {
     return () => window.removeEventListener('message', receive);
   }, []);
 
+  // The page around the frame may have started to listen later than this was ready.
+  useEffect(() => {if (ready) tell({example: 'drawn'});}, [ready, told]);
+
   // Trying again always works in a sample: first it loads, then the data is there.
   function retry() {
     const show = (next: AppView['status']) => {tell({example: 'status', status: next}); setTold(view => ({look: view?.look ?? look, status: next}));};
@@ -37,6 +41,6 @@ export function FullApp({slug, title}: {slug: WorkflowSlug; title: string}) {
   }
 
   return <main aria-label={title} id="main-content" tabIndex={-1} className={styles.fullApp} data-example-app={slug} data-look={look} data-state={status} data-ready={ready}>
-    <KitThemeScope theme={themeOf(slug, look)}><KitProvider><WorkflowDemo workflow={slug} status={status} onRetry={retry} onReady={onReady} /></KitProvider></KitThemeScope>
+    <KitThemeScope theme={themeOf(slug, look)}><KitProvider><LoadBoundary><WorkflowDemo workflow={slug} status={status} onRetry={retry} onReady={onReady} /></LoadBoundary></KitProvider></KitThemeScope>
   </main>;
 }

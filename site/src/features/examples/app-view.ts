@@ -19,4 +19,5 @@ export function appPath(slug: string, {look, status}: AppView = {look: 'own', st
 }
 
 export type ToApp = {example: 'view'; view: AppView};
-export type FromApp = {example: 'loaded'} | {example: 'status'; status: ScreenStatus};
+/** `drawn`: the app is on the page and reacts. It says so again after every view it gets. */
+export type FromApp = {example: 'loaded'} | {example: 'drawn'} | {example: 'status'; status: ScreenStatus};

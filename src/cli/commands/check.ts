@@ -6,14 +6,14 @@
  * `kit-baseline.json`. More findings than the baseline allows fail the check,
  * and the baseline can only get smaller.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { BASELINE_FILE, overBaseline, readBaseline, total, writeBaseline, type Baseline, type Excess } from "../check/baseline";
 import { lintApp, type Finding, type LintReport } from "../check/lint";
 import { CHECK_FAMILIES, CHECK_RULES, familyOf, type CheckFamilyId } from "../check/rules";
 import { scoreOf } from "../check/score";
 import type { CliIO } from "../io";
-import { hasKitStyles } from "./init";
+import { hasKitStyles, kitVersion } from "./init";
 
 export interface CheckOptions {
   cwd: string;
@@ -43,10 +43,6 @@ export interface CheckResult {
   unreadable: LintReport["unreadable"];
   /** Setup steps that are missing. They do not fail the check. */
   setup: string[];
-}
-
-function kitVersion(): string {
-  return (JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }).version;
 }
 
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;

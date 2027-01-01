@@ -8,7 +8,7 @@ import { registryCandidates } from "./commands/add-recipe";
 import { isEntry, runCli } from "./index";
 import { countKitCssImports, ensureKitCssImport, ensureTailwindImport } from "./commands/init";
 import { rewriteSpecifier } from "./commands/upgrade";
-import type { CliIO } from "./io";
+import { createIO, type CliIO } from "./io";
 
 const temps: string[] = [];
 
@@ -38,6 +38,7 @@ function capture(confirm: boolean | (() => boolean) = true): Captured {
       out: (text) => out.push(text),
       err: (text) => err.push(text),
       confirm: async () => (typeof confirm === "boolean" ? confirm : confirm()),
+      run: (command, args) => { throw new Error(`Unexpected command: ${command} ${args.join(" ")}`); },
     },
   };
 }
@@ -59,7 +60,7 @@ function nextProject(): string {
   const dir = tempDir("revido-next-");
   writeFileSync(
     join(dir, "package.json"),
-    `${JSON.stringify({ name: "fixture", private: true, dependencies: { next: "16.0.0", react: "19.0.0" } }, null, 2)}\n`,
+    `${JSON.stringify({ name: "fixture", private: true, dependencies: { "@revido/kit": "0.0.0", next: "16.0.0", react: "19.0.0" } }, null, 2)}\n`,
   );
   writeFileSync(join(dir, "pnpm-lock.yaml"), "");
   mkdirSync(join(dir, "app"), { recursive: true });
@@ -326,7 +327,7 @@ describe("init", () => {
     ["vite", "@tailwindcss/vite"],
   ])("warns when Tailwind is not installed in a %s app", async (framework, plugin) => {
     const dir = tempDir();
-    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { [framework]: "1.0.0" } }));
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { "@revido/kit": "0.0.0", [framework]: "1.0.0" } }));
     const captured = capture();
     expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
     expect(captured.err.join("\n")).toContain("Tailwind CSS is not in package.json");
@@ -343,7 +344,7 @@ describe("init", () => {
     const app = join(root, "apps", "web");
     mkdirSync(app, { recursive: true });
     writeFileSync(join(root, "package.json"), JSON.stringify({ devDependencies: { tailwindcss: "^4.1.0" } }));
-    writeFileSync(join(app, "package.json"), JSON.stringify({ dependencies: { next: "16.0.0" } }));
+    writeFileSync(join(app, "package.json"), JSON.stringify({ dependencies: { "@revido/kit": "0.0.0", next: "16.0.0" } }));
     const captured = capture();
     expect(await runCli(["init", "--yes", "--cwd", app], captured.overrides)).toBe(0);
     expect(captured.err).toEqual([]);
@@ -367,6 +368,128 @@ describe("init", () => {
     expect(await runCli(["init", "--yes", "--dry-run", "--cwd", dir], dry.overrides)).toBe(0);
     expect(snapshotTree(dir)).toEqual(before);
     expect(dry.out.join("\n")).toMatch(/Dry run/);
+  });
+});
+
+describe("init in an app without the Kit", () => {
+  const VERSION = (JSON.parse(readFileSync("package.json", "utf8")) as { version: string }).version;
+  const KIT = `@revido/kit@${VERSION}`;
+
+  function appWithout(files: Record<string, string> = {}): string {
+    const dir = tempDir();
+    const all = { ".git/HEAD": "", "package.json": '{\n  "name": "fixture",\n  "dependencies": {\n    "next": "16.0.0"\n  }\n}\n', "app/globals.css": '@import "tailwindcss";\n', ...files };
+    for (const [file, content] of Object.entries(all)) {
+      mkdirSync(join(dir, file, ".."), { recursive: true });
+      writeFileSync(join(dir, file), content);
+    }
+    return dir;
+  }
+
+  /** A package manager that adds the package it is given, as the real ones do, unless it fails. */
+  function manager(dir: string, { fails = false, confirm = true } = {}) {
+    const commands: string[] = [];
+    const captured = capture(confirm);
+    captured.overrides.run = (command, args, cwd) => {
+      commands.push([command, ...args].join(" "));
+      expect(cwd).toBe(dir);
+      // The app is still as it was: nothing imports the Kit before it is there.
+      expect(countKitCssImports(readFileSync(join(dir, "app/globals.css"), "utf8"))).toBe(0);
+      if (fails) return false;
+      const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as { dependencies?: Record<string, string> };
+      writeFileSync(join(dir, "package.json"), `${JSON.stringify({ ...pkg, dependencies: { "@revido/kit": VERSION, ...pkg.dependencies } }, null, 2)}\n`);
+      return true;
+    };
+    return { ...captured, commands };
+  }
+
+  it.each<[string, Record<string, string>, string]>([
+    ["npm, without a lockfile", {}, `npm install --save-exact ${KIT}`],
+    ["npm", { "package-lock.json": "{}" }, `npm install --save-exact ${KIT}`],
+    ["pnpm", { "pnpm-lock.yaml": "" }, `pnpm add --save-exact ${KIT}`],
+    ["pnpm at the root of a workspace", { "pnpm-lock.yaml": "", "pnpm-workspace.yaml": "packages: [apps/*]\n" }, `pnpm add --save-exact --workspace-root ${KIT}`],
+    ["pnpm, named in package.json", { "package.json": '{ "packageManager": "pnpm@9.15.0" }' }, `pnpm add --save-exact ${KIT}`],
+    ["Yarn", { "yarn.lock": "# yarn lockfile v1\n" }, `yarn add --exact ${KIT}`],
+    ["Yarn 1 at the root of a workspace", { "yarn.lock": "# yarn lockfile v1\n", "package.json": '{ "workspaces": ["apps/*"] }' }, `yarn add --exact --ignore-workspace-root-check ${KIT}`],
+    ["a later Yarn at the root of a workspace", { "yarn.lock": "__metadata:\n", "package.json": '{ "workspaces": ["apps/*"] }' }, `yarn add --exact ${KIT}`],
+    ["Bun", { "bun.lock": "" }, `bun add --exact ${KIT}`],
+  ])("adds this version with %s, and shows the command first", async (_name, files, command) => {
+    const dir = appWithout(files);
+    const run = manager(dir);
+    expect(await runCli(["init", "--yes", "--cwd", dir], run.overrides)).toBe(0);
+    expect(run.commands).toEqual([command]);
+    expect(run.out[0]).toContain(`+ ${command} `);
+  });
+
+  it("keeps the package when it adds the script, and does not add it again", async () => {
+    const dir = appWithout();
+    expect(await runCli(["init", "--yes", "--cwd", dir], manager(dir).overrides)).toBe(0);
+    expect(JSON.parse(readFileSync(join(dir, "package.json"), "utf8"))).toEqual({
+      name: "fixture", dependencies: { "@revido/kit": VERSION, next: "16.0.0" }, scripts: { "kit:check": "revido check" },
+    });
+    expect(countKitCssImports(readFileSync(join(dir, "app/globals.css"), "utf8"))).toBe(1);
+    const again = manager(dir);
+    expect(await runCli(["init", "--yes", "--cwd", dir], again.overrides)).toBe(0);
+    expect(again.commands).toEqual([]);
+    expect(again.out.join("\n")).toContain("Nothing to do.");
+  });
+
+  it("adds the package when everything else is in place", async () => {
+    const dir = appWithout();
+    const before = readFileSync(join(dir, "package.json"), "utf8");
+    expect(await runCli(["init", "--yes", "--cwd", dir], manager(dir).overrides)).toBe(0);
+    writeFileSync(join(dir, "package.json"), before.replace('"name"', '"scripts": { "kit:check": "revido check" },\n  "name"'));
+    const run = capture();
+    const commands: string[] = [];
+    run.overrides.run = (command) => { commands.push(command); return false; };
+    expect(await runCli(["init", "--yes", "--cwd", dir], run.overrides)).toBe(1);
+    expect(commands).toEqual(["npm"]);
+  });
+
+  it.each([["the answer is no", [], false], ["it is a dry run", ["--dry-run"], true]])("runs and writes nothing when %s", async (_name, args, confirm) => {
+    const dir = appWithout();
+    const before = snapshotTree(dir);
+    const run = manager(dir, { confirm });
+    expect(await runCli(["init", ...args, "--cwd", dir], run.overrides)).toBe(0);
+    expect(run.commands).toEqual([]);
+    expect(run.out[0]).toContain(`npm install --save-exact ${KIT}`);
+    expect(snapshotTree(dir)).toEqual(before);
+  });
+
+  it("writes no files when the package cannot be added, and gives the command", async () => {
+    const dir = appWithout();
+    const before = snapshotTree(dir);
+    const run = manager(dir, { fails: true });
+    expect(await runCli(["init", "--yes", "--cwd", dir], run.overrides)).toBe(1);
+    expect(run.err.join("\n")).toContain(`init wrote no files. Run: npm install --save-exact ${KIT}`);
+    expect(snapshotTree(dir)).toEqual(before);
+  });
+
+  it("stops in a folder without a package.json", async () => {
+    const dir = appWithout();
+    rmSync(join(dir, "package.json"));
+    const before = snapshotTree(dir);
+    const run = manager(dir);
+    expect(await runCli(["init", "--yes", "--cwd", dir], run.overrides)).toBe(1);
+    expect(run.commands).toEqual([]);
+    expect(run.err.join("\n")).toContain(`In the folder of your app, run: npm install --save-exact ${KIT}`);
+    expect(snapshotTree(dir)).toEqual(before);
+  });
+
+  it("leaves the Kit of a workspace root, at any version, alone", async () => {
+    const dir = appWithout({ "package.json": '{ "dependencies": { "@revido/kit": "workspace:*" } }', "apps/web/package.json": '{ "dependencies": { "next": "16.0.0" } }' });
+    expect(await runCli(["init", "--yes", "--cwd", join(dir, "apps/web")], capture().overrides)).toBe(0);
+    expect(readFileSync(join(dir, "apps/web/package.json"), "utf8")).not.toContain("@revido/kit");
+  });
+});
+
+describe("createIO", () => {
+  it("runs a command in its folder, and says when it fails or does not exist", () => {
+    const dir = tempDir();
+    const { run } = createIO();
+    expect(run(process.execPath, ["-e", "require('fs').writeFileSync('here', '')"], dir)).toBe(true);
+    expect(existsSync(join(dir, "here"))).toBe(true);
+    expect(run(process.execPath, ["-e", "process.exit(3)"], dir)).toBe(false);
+    expect(run("revido-no-such-command", [], dir)).toBe(false);
   });
 });
 
@@ -511,7 +634,7 @@ describe("command parsing", () => {
 
   it("places fallback globals.css under src/app for src-based Next projects", async () => {
     const dir = tempDir();
-    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { next: "16.0.0" } }));
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { "@revido/kit": "0.0.0", next: "16.0.0" } }));
     mkdirSync(join(dir, "src", "app"), { recursive: true });
     const captured = capture();
     expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
@@ -521,7 +644,7 @@ describe("command parsing", () => {
 
   it("does not prefix Vite closing guidance with Next:", async () => {
     const dir = tempDir();
-    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { vite: "6.0.0" } }));
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies: { "@revido/kit": "0.0.0", vite: "6.0.0" } }));
     const captured = capture();
     expect(await runCli(["init", "--yes", "--cwd", dir], captured.overrides)).toBe(0);
     expect(captured.out.join("\n")).not.toMatch(/^Next:/m);

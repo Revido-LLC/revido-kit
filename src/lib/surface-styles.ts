@@ -114,6 +114,7 @@ export const tableStyle = {
   /** A light band, so the names of the columns read as a part of the frame and not as the first row. */
   header: `${surfaceTier.quietControl} text-xs font-medium text-foreground-tertiary`,
   row: surfaceTier.raised,
-  groupHeader: `${surfaceTier.inset} text-2xs font-medium text-foreground-secondary`,
+  /** The neutral fill that is a step above a card in dark: the sunken one is darker than the page there, and nearly black. */
+  groupHeader: "bg-muted text-2xs font-medium text-foreground-secondary",
   footer: `${surfaceTier.raised} text-xs font-medium text-foreground-secondary`,
 } as const;

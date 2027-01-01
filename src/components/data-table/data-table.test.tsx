@@ -730,4 +730,11 @@ describe("DataTable", () => {
       expect(onRowSelectionChange).toHaveBeenLastCalledWith({ a: true, b: true });
     });
   });
+
+  it("starts group headings where the cells start", () => {
+    const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} renderGroupHeader={(row) => row.role} />);
+    const heading = container.querySelector('[data-slot="data-table-group"] td')!;
+    expect(heading).toHaveClass("px-4", "card-flush:px-(--card-inset)", "bg-muted");
+    expect(screen.getByRole("rowheader", { name: "Ada" })).toHaveClass("px-4", "card-flush:ps-(--card-inset)");
+  });
 });

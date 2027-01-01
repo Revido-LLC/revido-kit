@@ -695,7 +695,7 @@ export function DataTable<TData extends { id: string }>({
               const stickyBottom = row.original.id === stickyBottomRowId;
               return [
               groupHeader != null && groupHeader !== false ? <Row key={`${auxiliaryRowPrefix}-group-${row.id}`} id={`${auxiliaryRowPrefix}-group-${row.id}`} data-slot="data-table-group" className="stacked:block" isDisabled>
-                <Cell colSpan={columnCount} className={cn("border-b border-border px-3 py-2 stacked:block stacked:px-4", tableStyle.groupHeader)}>{groupHeader}</Cell>
+                <Cell colSpan={columnCount} className={cn("border-b border-border px-4 py-2 card-flush:px-(--card-inset) stacked:block stacked:px-4", tableStyle.groupHeader)}>{groupHeader}</Cell>
               </Row> : null,
               <Row
                 {...rowDataAttributes?.(row.original)}

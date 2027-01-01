@@ -3586,8 +3586,8 @@
       "examples": [
         {
           "name": "Variants",
-          "description": "Compare all seven variants across the four text-button sizes.",
-          "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"quiet\">Edit</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
+          "description": "Compare all eight variants across the four text-button sizes.",
+          "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"primary-outline\">Assign</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"quiet\">Edit</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
         },
         {
           "name": "Text over more lines",
@@ -4574,7 +4574,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Top-right slot in a CardHeader for a button, menu or status.",
-      "docs": "Top-right slot in a CardHeader for a button, menu or status. A Badge or Status is centered on the title. Two or more buttons move below the text in a narrow card and share its width.",
+      "docs": "Top-right slot in a CardHeader for a button, menu or status. Everything is centered on the first line of the title. Two or more buttons move below the text in a narrow card and share its width.",
       "whenToUse": [
         "Use CardAction when composing Card.",
         "Dashboard widgets, settings sections and summary panels.",
@@ -7094,7 +7094,7 @@
       "examples": [
         {
           "name": "People",
-          "description": "An avatar at the start, a remove button at the end.",
+          "description": "An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`.",
           "code": "<Chip leading={<Avatar name=\"Ada Lovelace\" size=\"sm\" />} onRemove={remove}>Ada Lovelace</Chip>"
         },
         {
@@ -7132,9 +7132,9 @@
         },
         {
           "name": "leading",
-          "type": "ReactNode",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Avatar, tiny picture or icon at the start. Decorative: the text names the chip.",
+          "description": "Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`. Decorative: the text names the chip.",
           "source": "kit"
         },
         {
@@ -8507,9 +8507,9 @@
         },
         {
           "name": "leading",
-          "type": "OptionLeading",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Icon, avatar, status or other visual before the text.",
+          "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size.",
           "source": "kit"
         },
         {
@@ -11499,13 +11499,18 @@
         },
         {
           "name": "As a list on a phone",
-          "description": "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
+          "description": "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. A column of row actions, with an id such as `actions` or `menu`, stands beside the title. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
           "code": "<DataTable aria-label=\"Invoices\" data={invoices} columns={columns} columnAlign={{ amount: \"end\" }}\n  narrowColumns={{ amount: \"end\", status: \"end\", due: \"labelled\" }} />"
         },
         {
           "name": "Rows named by another column",
           "description": "The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: \"title\" }}`.",
           "code": "<DataTable aria-label=\"Sessions\" data={sessions} columns={columns} narrowColumns={{ client: \"title\", status: \"end\" }} />"
+        },
+        {
+          "name": "Cells with several lines",
+          "description": "`verticalAlign=\"top\"` starts every cell on the first line, for rows with a note or an address of several lines. Rows of one line look the same either way.",
+          "code": "<DataTable aria-label=\"Visits\" data={visits} columns={columns} selectable verticalAlign=\"top\" />"
         },
         {
           "name": "In a card",
@@ -11699,7 +11704,7 @@
           "name": "narrowColumns",
           "type": "Readonly<Partial<Record<string, DataTableNarrowPlace>>>",
           "required": false,
-          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`.",
+          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it. Row actions (a last column without a header, or any display column with an\nid such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or\nwhen a value is at the `end`.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`.",
           "source": "kit"
         },
         {
@@ -11859,6 +11864,14 @@
           "type": "number",
           "required": false,
           "description": "Total rows across all pages when manualPagination is enabled.",
+          "source": "kit"
+        },
+        {
+          "name": "verticalAlign",
+          "type": "\"middle\" | \"top\"",
+          "required": false,
+          "default": "\"middle\"",
+          "description": "Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the\ncheckbox, on one line; a row of one line looks the same as with `middle`.",
           "source": "kit"
         }
       ]
@@ -13880,6 +13893,11 @@
           "code": "<EditableTitle mode=\"input\" value={name} onChange={setName} autoFocus />"
         },
         {
+          "name": "In centered text",
+          "description": "The title takes the alignment of the text around it, resting and while you edit. Set `align` to give it one of its own.",
+          "code": "<div className=\"text-center\"><EditableTitle value={name} onChange={setName} className=\"w-full\" /></div>"
+        },
+        {
           "name": "Long name in a one-row header",
           "description": "The resting title uses one ellipsized line; focus reveals the full name and grows to two lines before scrolling.",
           "code": "<EditableTitle mode=\"input\" size=\"compact\" maxRows={2} truncate value={name} onChange={setName} />"
@@ -13904,8 +13922,7 @@
           "name": "align",
           "type": "\"center\" | \"end\" | \"start\"",
           "required": false,
-          "default": "\"start\"",
-          "description": "Keep this alignment in both the displayed title and the editable field.",
+          "description": "Alignment of both the displayed title and the editable field. Without it the title follows the text around it.",
           "source": "kit"
         },
         {
@@ -20134,9 +20151,9 @@
         },
         {
           "name": "leading",
-          "type": "OptionLeading",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Semantic leading visual (status, priority, avatar, icon).",
+          "description": "Visual before the text: `{ kind: \"avatar\", name }` and the like in the Kit's size, or an element such as `<Avatar size=\"md\" />`, as in `Chip`. Decorative: the title names the row.",
           "source": "kit"
         },
         {
@@ -20703,6 +20720,11 @@
           "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
         },
         {
+          "name": "People beside the open record",
+          "description": "`disallowEmptySelection` keeps the open row selected when it is pressed again, for a list beside the record it opens. `leading` takes a semantic visual or an element, such as a larger `Avatar`.",
+          "code": "<ListView aria-label=\"People\" selectionMode=\"single\" selectionBehavior=\"replace\" disallowEmptySelection\n  selectedKeys={[personId]} onSelectionChange={openPerson}>\n  <ListRow id=\"ana\" title=\"Ana Costa\" subtitle=\"QA\" leading={<Avatar name=\"Ana Costa\" size=\"lg\" />} />\n</ListView>"
+        },
+        {
           "name": "With property slots",
           "description": "Shows with property slots with ListView. Use it for issue / task / lead lists with inline status and assignee.",
           "code": "<ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n  {(item) => (\n    <ListRow\n      id={item.id}\n      title={item.title}\n      trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n    />\n  )}\n</ListView>"
@@ -20749,6 +20771,14 @@
           "required": false,
           "default": "\"default\"",
           "description": "Dense 36px rows (default) matching DESIGN.md list density.",
+          "source": "kit"
+        },
+        {
+          "name": "disallowEmptySelection",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list\nbeside the record it opens, where one row is always the open one.",
           "source": "kit"
         },
         {
@@ -20822,13 +20852,6 @@
           "type": "Iterable<Key>",
           "required": false,
           "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise\ninteracted with.",
-          "source": "react-aria"
-        },
-        {
-          "name": "disallowEmptySelection",
-          "type": "boolean",
-          "required": false,
-          "description": "Whether the collection allows empty selection.",
           "source": "react-aria"
         },
         {
@@ -25223,9 +25246,9 @@
         },
         {
           "name": "leading",
-          "type": "OptionLeading",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Icon, avatar, status or other visual before the text.",
+          "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size.",
           "source": "kit"
         },
         {
@@ -25346,9 +25369,9 @@
         },
         {
           "name": "leading",
-          "type": "OptionLeading",
+          "type": "LeadingVisual",
           "required": false,
-          "description": "Icon, avatar, status or other visual.",
+          "description": "Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size.",
           "source": "kit"
         }
       ],
@@ -28569,7 +28592,7 @@
       "component": "PropertyGrid",
       "category": "layout",
       "status": "stable",
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
       "docs": "One or two tightly spaced columns of record properties. Use inside a\ncompact Disclosure. RecordDrawer rail placement always uses one shared label track.\nUse a regular form layout for long data-entry forms.",
       "whenToUse": [
         "RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects.",
@@ -28640,7 +28663,7 @@
           "type": "1 | 2",
           "required": false,
           "default": "1",
-          "description": "One or two columns; a drawer rail always has one.",
+          "description": "One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one.",
           "source": "kit"
         }
       ]

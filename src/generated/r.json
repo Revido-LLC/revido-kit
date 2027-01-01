@@ -1251,7 +1251,7 @@
         "name": "property-grid",
         "type": "registry:ui",
         "title": "PropertyGrid",
-        "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
+        "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
       },
       {
         "name": "property-link",
@@ -2624,7 +2624,7 @@
         {
           "path": "components/button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/button\nimport { Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Button size=\"xs\">Save</Button>\n      <Button size=\"sm\">Save</Button>\n      <Button>Save</Button>\n      <Button size=\"lg\">Save</Button>\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button variant=\"outline\">Export</Button>\n      <Button variant=\"ghost\">More</Button>\n      <Button variant=\"quiet\">Edit</Button>\n      <Button variant=\"danger\">Delete</Button>\n      <Button variant=\"link\">Learn more</Button>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/button\nimport { Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Button size=\"xs\">Save</Button>\n      <Button size=\"sm\">Save</Button>\n      <Button>Save</Button>\n      <Button size=\"lg\">Save</Button>\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button variant=\"outline\">Export</Button>\n      <Button variant=\"primary-outline\">Assign</Button>\n      <Button variant=\"ghost\">More</Button>\n      <Button variant=\"quiet\">Edit</Button>\n      <Button variant=\"danger\">Delete</Button>\n      <Button variant=\"link\">Learn more</Button>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7862,7 +7862,7 @@
       "name": "property-grid",
       "type": "registry:ui",
       "title": "PropertyGrid",
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
       "dependencies": [
         "@revido/kit"
       ],

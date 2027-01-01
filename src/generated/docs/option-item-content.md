@@ -36,7 +36,7 @@ Custom lists can use textSlots for React Aria or ordinary spans otherwise.
 | `inheritIconColor` | `boolean` |  | Match a selected control's foreground instead of the icon's default muted tone. |
 | `isSelected` | `boolean` | `false` | Shows the option as selected. |
 | `labelClassName` | `string` |  | Placement classes for the label. |
-| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual before the text. |
+| `leading` | `LeadingVisual` |  | Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size. |
 | `meta` | `string` |  | Neutral role/category chip, shown beside the name in lists only. |
 | `presentation` | `"list" \| "value"` | `"list"` | Closed controls omit description, shortcut and selection chrome. |
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"none"` | Selection mark that matches the owning picker. |
@@ -84,7 +84,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `label`, `description`, `trailing`
+- Slots: `label`, `description`, `leading`, `trailing`
 
 ### Props schema
 
@@ -105,7 +105,10 @@ Usage fragment · Supply the application values shown below.
       "description": "Neutral role/category chip, shown beside the name in lists only."
     },
     "leading": {
-      "oneOf": [
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
         {
           "type": "object",
           "properties": {
@@ -284,7 +287,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Icon, avatar, status or other visual before the text."
+      "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
     },
     "shortcut": {
       "type": "string",

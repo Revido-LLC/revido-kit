@@ -1734,7 +1734,93 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "leading": {"x-kit":"node"},
+          "leading": {
+            "anyOf": [
+              {"x-kit":"node"},
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {"type":"string","const":"icon"},
+                  "icon": {
+                    "type": "string",
+                    "enum": [
+                      "bell",
+                      "check",
+                      "chevron-down",
+                      "chevron-left",
+                      "chevron-right",
+                      "chevron-up",
+                      "circle-help",
+                      "clipboard",
+                      "file-text",
+                      "flag",
+                      "folder-kanban",
+                      "folder-open",
+                      "inbox",
+                      "info",
+                      "mail",
+                      "message-square",
+                      "minus",
+                      "octagon-alert",
+                      "pencil",
+                      "plus",
+                      "search",
+                      "settings",
+                      "sparkles",
+                      "trash-2",
+                      "user",
+                      "users",
+                      "x",
+                      "revido-assistant"
+                    ]
+                  },
+                  "tone": {"type":"string","enum":["danger","default","info","primary","secondary","success","tertiary","warning"]}
+                },
+                "required": ["kind","icon"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {"type":"string","const":"status"},
+                  "category": {"type":"string","enum":["backlog","blocked","cancelled","done","in-progress","in-review","todo"]},
+                  "color": {"type":"string"},
+                  "progress": {"type":"number"}
+                },
+                "required": ["kind","category"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {"type":"string","const":"avatar"},
+                  "name": {"type":"string"},
+                  "src": {"type":"string"},
+                  "shape": {"type":"string","enum":["person","company"]}
+                },
+                "required": ["kind","name"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"kind":{"type":"string","const":"color"},"color":{"type":"string"}},
+                "required": ["kind","color"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"kind":{"type":"string","const":"flag"},"country":{"type":"string"}},
+                "required": ["kind","country"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"kind":{"type":"string","const":"priority"},"level":{"type":"string","enum":["none","low","medium","high","urgent"]}},
+                "required": ["kind","level"],
+                "additionalProperties": false
+              }
+            ]
+          },
           "removeLabel": {"type":"string"},
           "isInvalid": {"type":"boolean"},
           "isDisabled": {"type":"boolean"},
@@ -2170,7 +2256,8 @@ export const runtimeManifest: RuntimeManifest = {
           "closeOnSelect": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -2271,7 +2358,7 @@ export const runtimeManifest: RuntimeManifest = {
       },
       "aria": true,
       "inherits": {"from":"Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes"},
-      "slots": ["description","trailing","children"],
+      "slots": ["description","leading","trailing","children"],
       "events": [],
       "actions": []
     },
@@ -3075,6 +3162,7 @@ export const runtimeManifest: RuntimeManifest = {
           "hidePagination": {"type":"boolean"},
           "itemLabel": {"type":"string"},
           "density": {"type":"string","enum":["compact","comfortable"]},
+          "verticalAlign": {"type":"string","enum":["middle","top"]},
           "striped": {"type":"boolean"},
           "narrowLayout": {"type":"string","enum":["stack","scroll"]},
           "narrowColumns": {"type":"object","properties":{},"additionalProperties":{"type":"string","enum":["title","meta","labelled","end","hidden"]}},
@@ -7191,7 +7279,8 @@ export const runtimeManifest: RuntimeManifest = {
           "subtitle": {"x-kit":"node"},
           "trailing": {"x-kit":"node"},
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -7288,7 +7377,7 @@ export const runtimeManifest: RuntimeManifest = {
         "required": ["title"]
       },
       "inherits": {"from":"LinkDOMProps | GlobalDOMAttributes | GlobalDOMEvents | HoverEvents | PressEvents | GridListItemProps | StyleRenderProps | DOMRenderProps"},
-      "slots": ["title","subtitle","trailing","children"],
+      "slots": ["title","subtitle","trailing","leading","children"],
       "events": [],
       "actions": []
     },
@@ -7383,6 +7472,7 @@ export const runtimeManifest: RuntimeManifest = {
         "properties": {
           "className": {"type":"string"},
           "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
+          "disallowEmptySelection": {"type":"boolean"},
           "density": {"type":"string","enum":["default","compact"]},
           "divided": {"type":"boolean"},
           "inset": {"type":"string","enum":["inside","outside"]},
@@ -7400,7 +7490,7 @@ export const runtimeManifest: RuntimeManifest = {
       },
       "aria": true,
       "inherits": {
-        "from": "CollectionBase | GlobalDOMAttributes | GlobalDOMEvents | MultipleSelection | CollectionProps | GridListProps | StyleRenderProps | SlotProps | DOMRenderProps | AriaGridListProps"
+        "from": "CollectionBase | GlobalDOMAttributes | GlobalDOMEvents | CollectionProps | GridListProps | StyleRenderProps | SlotProps | DOMRenderProps | AriaGridListProps"
       },
       "slots": ["children"],
       "events": [{"name":"onReorder"},{"name":"onSelectionChange"}],
@@ -8468,7 +8558,8 @@ export const runtimeManifest: RuntimeManifest = {
           "description": {"x-kit":"node"},
           "meta": {"type":"string"},
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -8570,7 +8661,7 @@ export const runtimeManifest: RuntimeManifest = {
         "additionalProperties": false,
         "required": ["label"]
       },
-      "slots": ["label","description","trailing"],
+      "slots": ["label","description","leading","trailing"],
       "events": [],
       "actions": []
     },
@@ -8581,7 +8672,8 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -8670,7 +8762,7 @@ export const runtimeManifest: RuntimeManifest = {
         },
         "additionalProperties": false
       },
-      "slots": [],
+      "slots": ["leading"],
       "events": [],
       "actions": []
     },

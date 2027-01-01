@@ -4102,8 +4102,189 @@
       "type": "object",
       "properties": {
         "leading": {
-          "x-kit": "node",
-          "description": "Avatar, tiny picture or icon at the start. Decorative: the text names the chip."
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "icon"
+                },
+                "icon": {
+                  "type": "string",
+                  "enum": [
+                    "bell",
+                    "check",
+                    "chevron-down",
+                    "chevron-left",
+                    "chevron-right",
+                    "chevron-up",
+                    "circle-help",
+                    "clipboard",
+                    "file-text",
+                    "flag",
+                    "folder-kanban",
+                    "folder-open",
+                    "inbox",
+                    "info",
+                    "mail",
+                    "message-square",
+                    "minus",
+                    "octagon-alert",
+                    "pencil",
+                    "plus",
+                    "search",
+                    "settings",
+                    "sparkles",
+                    "trash-2",
+                    "user",
+                    "users",
+                    "x",
+                    "revido-assistant"
+                  ]
+                },
+                "tone": {
+                  "type": "string",
+                  "enum": [
+                    "danger",
+                    "default",
+                    "info",
+                    "primary",
+                    "secondary",
+                    "success",
+                    "tertiary",
+                    "warning"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "icon"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "status"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "backlog",
+                    "blocked",
+                    "cancelled",
+                    "done",
+                    "in-progress",
+                    "in-review",
+                    "todo"
+                  ]
+                },
+                "color": {
+                  "type": "string"
+                },
+                "progress": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "avatar"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "src": {
+                  "type": "string"
+                },
+                "shape": {
+                  "type": "string",
+                  "enum": [
+                    "person",
+                    "company"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "color"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "color"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "priority"
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "urgent"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "level"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`. Decorative: the text names the chip."
         },
         "removeLabel": {
           "type": "string",
@@ -5140,7 +5321,10 @@
           "description": "Supporting line below the text."
         },
         "leading": {
-          "oneOf": [
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
             {
               "type": "object",
               "properties": {
@@ -5319,7 +5503,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Icon, avatar, status or other visual before the text."
+          "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
         },
         "disabledReason": {
           "type": "string",
@@ -7504,6 +7688,15 @@
           "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
           "default": "comfortable"
         },
+        "verticalAlign": {
+          "type": "string",
+          "enum": [
+            "middle",
+            "top"
+          ],
+          "description": "Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the\ncheckbox, on one line; a row of one line looks the same as with `middle`.",
+          "default": "middle"
+        },
         "striped": {
           "type": "boolean",
           "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
@@ -7530,7 +7723,7 @@
               "hidden"
             ]
           },
-          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
+          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it. Row actions (a last column without a header, or any display column with an\nid such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or\nwhen a value is at the `end`.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
         },
         "stickyFirstColumn": {
           "type": "boolean",
@@ -9182,8 +9375,7 @@
             "end",
             "start"
           ],
-          "description": "Keep this alignment in both the displayed title and the editable field.",
-          "default": "start"
+          "description": "Alignment of both the displayed title and the editable field. Without it the title follows the text around it."
         },
         "size": {
           "type": "string",
@@ -16143,7 +16335,10 @@
           "description": "Trailing property pickers / badges (status, assignee, priority)."
         },
         "leading": {
-          "oneOf": [
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
             {
               "type": "object",
               "properties": {
@@ -16322,7 +16517,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Semantic leading visual (status, priority, avatar, icon)."
+          "description": "Visual before the text: `{ kind: \"avatar\", name }` and the like in the Kit's size, or an element such as `<Avatar size=\"md\" />`, as in `Chip`. Decorative: the title names the row."
         },
         "children": {
           "x-kit": "node",
@@ -16630,6 +16825,11 @@
             }
           ],
           "description": "The `ListRow`s, or a function that renders one per item."
+        },
+        "disallowEmptySelection": {
+          "type": "boolean",
+          "description": "Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list\nbeside the record it opens, where one row is always the open one.",
+          "default": false
         },
         "density": {
           "type": "string",
@@ -19326,7 +19526,10 @@
           "description": "Neutral role/category chip, shown beside the name in lists only."
         },
         "leading": {
-          "oneOf": [
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
             {
               "type": "object",
               "properties": {
@@ -19505,7 +19708,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Icon, avatar, status or other visual before the text."
+          "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
         },
         "shortcut": {
           "type": "string",
@@ -19589,7 +19792,10 @@
       "type": "object",
       "properties": {
         "leading": {
-          "oneOf": [
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
             {
               "type": "object",
               "properties": {
@@ -19768,7 +19974,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Icon, avatar, status or other visual."
+          "description": "Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size."
         },
         "inheritColor": {
           "type": "boolean",
@@ -21250,7 +21456,7 @@
             1,
             2
           ],
-          "description": "One or two columns; a drawer rail always has one.",
+          "description": "One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one.",
           "default": 1
         },
         "children": {
@@ -21266,7 +21472,7 @@
       "required": [
         "children"
       ],
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
     },
     "PropertyLink": {
       "type": "object",

@@ -393,7 +393,7 @@ one (a layout's header under a page's header).
 - [PageTitle](https://kit.revido.co/components/page-title.md): Names the page in the `PageBar` (title, count, accessory, ancestors) and
 renders nothing — for record pages whose body shows its own record heading
 (an editable title, a hero).
-- [PropertyGrid](https://kit.revido.co/components/property-grid.md): One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
+- [PropertyGrid](https://kit.revido.co/components/property-grid.md): One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
 - [RecordSection](https://kit.revido.co/components/record-section.md): Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.
 - [ResizableGroup](https://kit.revido.co/components/resizable-group.md) [beta]: Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.
 - [ResizableHandle](https://kit.revido.co/components/resizable-handle.md) [beta]: The divider between panels: a 1px line with a grip, a 12px-wide hit area and

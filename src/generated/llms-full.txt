@@ -393,7 +393,7 @@ one (a layout's header under a page's header).
 - [PageTitle](https://kit.revido.co/components/page-title.md): Names the page in the `PageBar` (title, count, accessory, ancestors) and
 renders nothing — for record pages whose body shows its own record heading
 (an editable title, a hero).
-- [PropertyGrid](https://kit.revido.co/components/property-grid.md): One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
+- [PropertyGrid](https://kit.revido.co/components/property-grid.md): One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
 - [RecordSection](https://kit.revido.co/components/record-section.md): Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.
 - [ResizableGroup](https://kit.revido.co/components/resizable-group.md) [beta]: Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.
 - [ResizableHandle](https://kit.revido.co/components/resizable-handle.md) [beta]: The divider between panels: a 1px line with a grip, a 12px-wide hit area and
@@ -6601,7 +6601,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 
 ### Variants
 
-Compare all seven variants across the four text-button sizes.
+Compare all eight variants across the four text-button sizes.
 
 Usage fragment · Supply the application values shown below.
 
@@ -6612,6 +6612,7 @@ Usage fragment · Supply the application values shown below.
 <Button size="lg">Save</Button>
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
+<Button variant="primary-outline">Assign</Button>
 <Button variant="ghost">More</Button>
 <Button variant="quiet">Edit</Button>
 <Button variant="danger">Delete</Button>
@@ -6996,16 +6997,17 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `button/variants#xs` — Compare all seven variants across the four text-button sizes.
-- `button/variants#sm` — Compare all seven variants across the four text-button sizes.
-- `button/variants#primary` — Compare all seven variants across the four text-button sizes.
-- `button/variants#lg` — Compare all seven variants across the four text-button sizes.
-- `button/variants#secondary` — Compare all seven variants across the four text-button sizes.
-- `button/variants#outline` — Compare all seven variants across the four text-button sizes.
-- `button/variants#ghost` — Compare all seven variants across the four text-button sizes.
-- `button/variants#quiet` — Compare all seven variants across the four text-button sizes.
-- `button/variants#danger` — Compare all seven variants across the four text-button sizes.
-- `button/variants#link` — Compare all seven variants across the four text-button sizes.
+- `button/variants#xs` — Compare all eight variants across the four text-button sizes.
+- `button/variants#sm` — Compare all eight variants across the four text-button sizes.
+- `button/variants#primary` — Compare all eight variants across the four text-button sizes.
+- `button/variants#lg` — Compare all eight variants across the four text-button sizes.
+- `button/variants#secondary` — Compare all eight variants across the four text-button sizes.
+- `button/variants#outline` — Compare all eight variants across the four text-button sizes.
+- `button/variants#primary-outline` — Compare all eight variants across the four text-button sizes.
+- `button/variants#ghost` — Compare all eight variants across the four text-button sizes.
+- `button/variants#quiet` — Compare all eight variants across the four text-button sizes.
+- `button/variants#danger` — Compare all eight variants across the four text-button sizes.
+- `button/variants#link` — Compare all eight variants across the four text-button sizes.
 - `button/sizes#sm` — Use MD by default and SM for toolbars and dense tables.
 - `button/sizes#primary` — Use MD by default and SM for toolbars and dense tables.
 - `button/sizes#lg` — Use MD by default and SM for toolbars and dense tables.
@@ -8197,7 +8199,7 @@ Usage fragment · Supply the application values shown below.
 - Import: `import { CardAction } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/card-action
 
-Top-right slot in a CardHeader for a button, menu or status. A Badge or Status is centered on the title. Two or more buttons move below the text in a narrow card and share its width.
+Top-right slot in a CardHeader for a button, menu or status. Everything is centered on the first line of the title. Two or more buttons move below the text in a narrow card and share its width.
 
 ## When to use
 
@@ -12120,7 +12122,7 @@ FilterBar. To let people type or pick the values use TagField or MultiComboBox.
 | `isDisabled` | `boolean` |  | Dims the chip and stops its actions. |
 | `isInvalid` | `boolean` |  | Danger ring and icon, e.g. for a wrong address. |
 | `isSelected` | `boolean` |  | Brand fill. With `onPress` the chip is a toggle. |
-| `leading` | `ReactNode` |  | Avatar, tiny picture or icon at the start. Decorative: the text names the chip. |
+| `leading` | `LeadingVisual` |  | Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: "avatar", name }`, as in `ListRow`. Decorative: the text names the chip. |
 | `onPress` | `(() => void)` |  | Makes the chip a button, e.g. to open the person. |
 | `onRemove` | `(() => void)` |  | Shows a remove button. Delete and Backspace on the chip do the same. |
 | `removeLabel` | `string` |  | Name of the remove button. Default "Remove" and the text. |
@@ -12131,7 +12133,7 @@ FilterBar. To let people type or pick the values use TagField or MultiComboBox.
 
 ### People
 
-An avatar at the start, a remove button at the end.
+An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: "avatar", name }`, as in `ListRow`.
 
 Usage fragment · Supply the application values shown below.
 
@@ -12184,8 +12186,189 @@ Usage fragment · Supply the application values shown below.
   "type": "object",
   "properties": {
     "leading": {
-      "x-kit": "node",
-      "description": "Avatar, tiny picture or icon at the start. Decorative: the text names the chip."
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "icon"
+            },
+            "icon": {
+              "type": "string",
+              "enum": [
+                "bell",
+                "check",
+                "chevron-down",
+                "chevron-left",
+                "chevron-right",
+                "chevron-up",
+                "circle-help",
+                "clipboard",
+                "file-text",
+                "flag",
+                "folder-kanban",
+                "folder-open",
+                "inbox",
+                "info",
+                "mail",
+                "message-square",
+                "minus",
+                "octagon-alert",
+                "pencil",
+                "plus",
+                "search",
+                "settings",
+                "sparkles",
+                "trash-2",
+                "user",
+                "users",
+                "x",
+                "revido-assistant"
+              ]
+            },
+            "tone": {
+              "type": "string",
+              "enum": [
+                "danger",
+                "default",
+                "info",
+                "primary",
+                "secondary",
+                "success",
+                "tertiary",
+                "warning"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "icon"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "status"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "backlog",
+                "blocked",
+                "cancelled",
+                "done",
+                "in-progress",
+                "in-review",
+                "todo"
+              ]
+            },
+            "color": {
+              "type": "string"
+            },
+            "progress": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "category"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "avatar"
+            },
+            "name": {
+              "type": "string"
+            },
+            "src": {
+              "type": "string"
+            },
+            "shape": {
+              "type": "string",
+              "enum": [
+                "person",
+                "company"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "color"
+            },
+            "color": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "flag"
+            },
+            "country": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "priority"
+            },
+            "level": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "level"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`. Decorative: the text names the chip."
     },
     "removeLabel": {
       "type": "string",
@@ -12244,7 +12427,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chip/people` — An avatar at the start, a remove button at the end. (documented: Prop leading is not a literal or binding.)
+- `chip/people` — An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: "avatar", name }`, as in `ListRow`. (documented: Prop leading is not a literal or binding.)
 
 ## Unsupported props
 
@@ -14723,7 +14906,7 @@ One result. `onSelect` runs on click or Enter; `keywords` widen matching.
 | `description` | `ReactNode` |  | Supporting line below the text. |
 | `disabledReason` | `string` |  | Why the option cannot be chosen; shown below the text. |
 | `isSelected` | `boolean` |  | Shows the option as selected. |
-| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual before the text. |
+| `leading` | `LeadingVisual` |  | Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size. |
 | `selectionMode` | `"none" \| "single" \| "multiple"` |  | Selection mark that matches the owning picker. |
 | `shortcut` | `string` |  | Trailing shortcut hint, e.g. "G P" or `formatShortcut("mod+n")`. Display only — bind the key yourself. |
 | `tone` | `"default" \| "danger"` |  | Colour by intent: `danger` for a destructive action. |
@@ -14780,7 +14963,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `description`, `trailing`, `children`
+- Slots: `description`, `leading`, `trailing`, `children`
 
 ### Props schema
 
@@ -14802,7 +14985,10 @@ Usage fragment · Supply the application values shown below.
       "description": "Supporting line below the text."
     },
     "leading": {
-      "oneOf": [
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
         {
           "type": "object",
           "properties": {
@@ -14981,7 +15167,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Icon, avatar, status or other visual before the text."
+      "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
     },
     "disabledReason": {
       "type": "string",
@@ -19739,7 +19925,7 @@ Usage fragment · Supply the application values shown below.
 | `manualPagination` | `boolean` | `false` | Data already contains the current page; do not slice it again. |
 | `manualSorting` | `boolean` | `false` | Preserve application/server row order while reporting header sort changes. |
 | `maxHeight` | `DataTableMaxHeight` |  | Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside. Turns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly. Accepts rem, vh, dvh, a CSS variable or calc(), for example "32rem" or "calc(100dvh - 12rem)". |
-| `narrowColumns` | `Readonly<Partial<Record<string, DataTableNarrowPlace>>>` |  | Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned number has the name of its column before it, and a last column with row actions stands beside the title. Use `end` for the one value people look for, such as an amount. The `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the first column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: "title" }}`. |
+| `narrowColumns` | `Readonly<Partial<Record<string, DataTableNarrowPlace>>>` |  | Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned number has the name of its column before it. Row actions (a last column without a header, or any display column with an id such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or when a value is at the `end`. Use `end` for the one value people look for, such as an amount. The `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the first column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: "title" }}`. |
 | `narrowLayout` | `"stack" \| "scroll"` | `` "stack", or "scroll" with `stickyFirstColumn` `` | What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the rows into a list without a frame: the first column is the title, the other values follow in one line, and a menu above sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for tables that are read across columns. |
 | `onPaginationChange` | `((pagination: PaginationState) => void)` |  | Atomic page/size change; adapt pageIndex + 1 to a one-based URL page. |
 | `onRowAction` | `((row: TData) => void)` |  | Activate a record through React Aria pointer/keyboard row actions. |
@@ -19762,6 +19948,7 @@ Usage fragment · Supply the application values shown below.
 | `stickyHeader` | `boolean` |  | Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName. |
 | `striped` | `boolean` | `false` | Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
+| `verticalAlign` | `"middle" \| "top"` | `"middle"` | Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the checkbox, on one line; a row of one line looks the same as with `middle`. |
 
 ## Examples
 
@@ -19803,7 +19990,7 @@ const columns = helper.columns([
 
 ### As a list on a phone
 
-Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout="scroll"`.
+Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. A column of row actions, with an id such as `actions` or `menu`, stands beside the title. Tables that people compare by column keep their columns with `narrowLayout="scroll"`.
 
 Usage fragment · Supply the application values shown below.
 
@@ -19820,6 +20007,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DataTable aria-label="Sessions" data={sessions} columns={columns} narrowColumns={{ client: "title", status: "end" }} />
+```
+
+### Cells with several lines
+
+`verticalAlign="top"` starts every cell on the first line, for rows with a note or an address of several lines. Rows of one line look the same either way.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Visits" data={visits} columns={columns} selectable verticalAlign="top" />
 ```
 
 ### In a card
@@ -20110,6 +20307,15 @@ const columns = helper.columns([
       "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
       "default": "comfortable"
     },
+    "verticalAlign": {
+      "type": "string",
+      "enum": [
+        "middle",
+        "top"
+      ],
+      "description": "Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the\ncheckbox, on one line; a row of one line looks the same as with `middle`.",
+      "default": "middle"
+    },
     "striped": {
       "type": "boolean",
       "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
@@ -20136,7 +20342,7 @@ const columns = helper.columns([
           "hidden"
         ]
       },
-      "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
+      "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it. Row actions (a last column without a header, or any display column with an\nid such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or\nwhen a value is at the `end`.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
     },
     "stickyFirstColumn": {
       "type": "boolean",
@@ -24232,7 +24438,7 @@ committed. The default reports each change, including an Escape rollback.
 |---|---|---|---|
 | `onChange` (required) | `(value: string) => void` |  | Called with the title as the person types. |
 | `value` (required) | `string` |  | The title. |
-| `align` | `"center" \| "end" \| "start"` | `"start"` | Keep this alignment in both the displayed title and the editable field. |
+| `align` | `"center" \| "end" \| "start"` |  | Alignment of both the displayed title and the editable field. Without it the title follows the text around it. |
 | `aria-label` | `string` |  | Accessible name when the visible value is empty. |
 | `autoFocus` | `boolean` |  | Focuses the title when it appears. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
@@ -24278,6 +24484,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <EditableTitle mode="input" value={name} onChange={setName} autoFocus />
+```
+
+### In centered text
+
+The title takes the alignment of the text around it, resting and while you edit. Set `align` to give it one of its own.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<div className="text-center"><EditableTitle value={name} onChange={setName} className="w-full" /></div>
 ```
 
 ### Long name in a one-row header
@@ -24330,8 +24546,7 @@ Usage fragment · Supply the application values shown below.
         "end",
         "start"
       ],
-      "description": "Keep this alignment in both the displayed title and the editable field.",
-      "default": "start"
+      "description": "Alignment of both the displayed title and the editable field. Without it the title follows the text around it."
     },
     "size": {
       "type": "string",
@@ -40242,7 +40457,7 @@ on mouse and on touch (long press); controls inside the row never start a drag.
 | `title` (required) | `ReactNode` |  | Primary label (title). |
 | `children` | `ReactNode` |  | The row's content. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
-| `leading` | `OptionLeading` |  | Semantic leading visual (status, priority, avatar, icon). |
+| `leading` | `LeadingVisual` |  | Visual before the text: `{ kind: "avatar", name }` and the like in the Kit's size, or an element such as `<Avatar size="md" />`, as in `Chip`. Decorative: the title names the row. |
 | `subtitle` | `ReactNode` |  | Secondary meta under the title (id, client, due…). |
 | `trailing` | `ReactNode` |  | Trailing property pickers / badges (status, assignee, priority). |
 | `allowsArrowNavigation` | `boolean` |  | Whether the row should support arrow key navigation even when the containing collection uses tab keyboard navigation. Allows users to navigate between rows with arrow keys while focus is on an interactive child element within the row. |
@@ -40307,7 +40522,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `title`, `subtitle`, `trailing`, `children`
+- Slots: `title`, `subtitle`, `trailing`, `leading`, `children`
 
 ### Props schema
 
@@ -40332,7 +40547,10 @@ Usage fragment · Supply the application values shown below.
       "description": "Trailing property pickers / badges (status, assignee, priority)."
     },
     "leading": {
-      "oneOf": [
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
         {
           "type": "object",
           "properties": {
@@ -40511,7 +40729,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Semantic leading visual (status, priority, avatar, icon)."
+      "description": "Visual before the text: `{ kind: \"avatar\", name }` and the like in the Kit's size, or an element such as `<Avatar size=\"md\" />`, as in `Chip`. Decorative: the title names the row."
     },
     "children": {
       "x-kit": "node",
@@ -41187,6 +41405,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  | The `ListRow`s, or a function that renders one per item. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
+| `disallowEmptySelection` | `boolean` | `false` | Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list beside the record it opens, where one row is always the open one. |
 | `divided` | `boolean` | `false` | Rows run edge to edge with a hairline between them (on the edge of the `CardHeader`, 12px tall padding), for a list that fills a `Card` under its `CardHeader`, such as "Recent shipments". The list has a rule above its first row. Leave it off for a list that stands on the page. |
 | `inset` | `ListInset` |  | Lines the text of the rows up with the title above the list, while the fill of a hovered or selected row is wider. `inside`: the list fills a `Card` without padding, a pane or a drawer, and its rows stay off the line around it. `outside`: the list stands in a padded `Card` or `CardContent`, and the fill reaches 12px past its edge. Ignored when `divided`. |
 | `isReorderDisabled` | `boolean` | `false` | Keeps the handles and move buttons visible but disabled, e.g. while a save is running or for view-only users. |
@@ -41197,7 +41416,6 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
 | `disabledBehavior` | `DisabledBehavior` | `'all'` | Whether `disabledKeys` applies to all interactions, or only selection. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
-| `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
 | `disallowTypeAhead` | `boolean` | `false` | Whether typeahead navigation is disabled. |
 | `dragAndDropHooks` | `DragAndDropHooks<NoInfer<T>>` |  | The drag and drop hooks returned by `useDragAndDrop` used to enable drag and drop behavior for the GridList. |
 | `escapeKeyBehavior` | `"clearSelection" \| "none"` | `'clearSelection'` | Whether pressing the escape key should clear selection in the grid list or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. |
@@ -41268,6 +41486,19 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
+```
+
+### People beside the open record
+
+`disallowEmptySelection` keeps the open row selected when it is pressed again, for a list beside the record it opens. `leading` takes a semantic visual or an element, such as a larger `Avatar`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<ListView aria-label="People" selectionMode="single" selectionBehavior="replace" disallowEmptySelection
+  selectedKeys={[personId]} onSelectionChange={openPerson}>
+  <ListRow id="ana" title="Ana Costa" subtitle="QA" leading={<Avatar name="Ana Costa" size="lg" />} />
+</ListView>
 ```
 
 ### With property slots
@@ -41392,6 +41623,11 @@ Usage fragment · Supply the application values shown below.
         }
       ],
       "description": "The `ListRow`s, or a function that renders one per item."
+    },
+    "disallowEmptySelection": {
+      "type": "boolean",
+      "description": "Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list\nbeside the record it opens, where one row is always the open one.",
+      "default": false
     },
     "density": {
       "type": "string",
@@ -48016,7 +48252,7 @@ Custom lists can use textSlots for React Aria or ordinary spans otherwise.
 | `inheritIconColor` | `boolean` |  | Match a selected control's foreground instead of the icon's default muted tone. |
 | `isSelected` | `boolean` | `false` | Shows the option as selected. |
 | `labelClassName` | `string` |  | Placement classes for the label. |
-| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual before the text. |
+| `leading` | `LeadingVisual` |  | Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size. |
 | `meta` | `string` |  | Neutral role/category chip, shown beside the name in lists only. |
 | `presentation` | `"list" \| "value"` | `"list"` | Closed controls omit description, shortcut and selection chrome. |
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"none"` | Selection mark that matches the owning picker. |
@@ -48064,7 +48300,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `label`, `description`, `trailing`
+- Slots: `label`, `description`, `leading`, `trailing`
 
 ### Props schema
 
@@ -48085,7 +48321,10 @@ Usage fragment · Supply the application values shown below.
       "description": "Neutral role/category chip, shown beside the name in lists only."
     },
     "leading": {
-      "oneOf": [
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
         {
           "type": "object",
           "properties": {
@@ -48264,7 +48503,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Icon, avatar, status or other visual before the text."
+      "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
     },
     "shortcut": {
       "type": "string",
@@ -48380,7 +48619,7 @@ The same decorative 16px leading box in lists, selected values and chips.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `inheritColor` | `boolean` | `false` | Use the surrounding text colour. |
-| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual. |
+| `leading` | `LeadingVisual` |  | Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size. |
 
 See [Option](https://kit.revido.co/components/option.md) for the complete composition.
 
@@ -48425,6 +48664,8 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
+- Slots: `leading`
+
 ### Props schema
 
 ```json
@@ -48432,7 +48673,10 @@ Usage fragment · Supply the application values shown below.
   "type": "object",
   "properties": {
     "leading": {
-      "oneOf": [
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
         {
           "type": "object",
           "properties": {
@@ -48611,7 +48855,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Icon, avatar, status or other visual."
+      "description": "Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size."
     },
     "inheritColor": {
       "type": "boolean",
@@ -53557,7 +53801,7 @@ export default function BillingContact() {
 
 # PropertyGrid
 
-> One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
+> One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
 
 - Status: **stable**
 - Category: Layout
@@ -53588,7 +53832,7 @@ Use a regular form layout for long data-entry forms.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The `PropertyField`s. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
-| `columns` | `1 \| 2` | `1` | One or two columns; a drawer rail always has one. |
+| `columns` | `1 \| 2` | `1` | One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one. |
 
 ## Examples
 
@@ -53685,7 +53929,7 @@ export default function TaskEstimate() {
         1,
         2
       ],
-      "description": "One or two columns; a drawer rail always has one.",
+      "description": "One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one.",
       "default": 1
     },
     "children": {

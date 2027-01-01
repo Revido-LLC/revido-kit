@@ -369,6 +369,8 @@ export const kitMessageKeys = [
   "Search {label}",
   "Search {label}…",
   "Search…",
+  "Actions",
+  "Selection",
   "Select all rows",
   "Select row {row}",
   "Select {row}",

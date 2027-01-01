@@ -93,6 +93,8 @@ const stackedSelection =
 
 /** The id of a column that holds the actions of its row, such as `actions` or `rowMenu`. */
 const ACTIONS_ID = /(?:actions?|menu|options)$/i;
+/** The id of a column with a checkbox an app draws itself. */
+const SELECTION_ID = /^(?:select|selection|checkbox)$/i;
 
 /** Reads the name a header shows when it is a component, for the places that repeat it: a stacked row and the sort menu. */
 function HeaderName({ name, onName, children }: { name: string | undefined; onName: (name: string) => void; children: ReactNode }) {
@@ -604,7 +606,7 @@ export function DataTable<TData extends { id: string }>({
           }
           className="w-full border-separate border-spacing-0 bg-background-raised text-body stacked:block"
         >
-          <TableHeader className={cn(tableStyle.header, "stacked:block stacked:[&>tr]:flex stacked:[&>tr]:items-center stacked:[&>tr]:px-3.5 stacked:[&>tr]:gap-4 stacked:[&>tr]:overflow-x-auto stacked:[&>tr]:border-b stacked:[&>tr]:border-border stacked:[&>tr]:scrollbar-none", // Stacked, the bar above sorts and selects. The header stays for its column names, and shows while the keyboard is in it.
+          <TableHeader className={cn(tableStyle.header, "stacked:block stacked:[&>tr]:flex stacked:[&>tr]:items-center stacked:[&>tr]:px-3.5 stacked:[&>tr]:gap-4 stacked:focus-within:[&>tr]:overflow-x-auto stacked:[&>tr]:border-b stacked:[&>tr]:border-border stacked:[&>tr]:scrollbar-none", // Stacked, the bar above sorts and selects. The header stays for its column names, and shows while the keyboard is in it.
             "stacked:not-focus-within:sr-only")}>
             {selectable ? (
               <Column
@@ -637,6 +639,9 @@ export function DataTable<TData extends { id: string }>({
               const end = columnAlign?.[header.column.id] === "end";
               const headerText = typeof header.column.columnDef.header === "string" ? header.column.columnDef.header : undefined;
               const shownHeader = headerText === undefined ? <HeaderName name={headerNames[header.column.id]} onName={(name) => setHeaderNames((names) => ({ ...names, [header.column.id]: name }))}><table.FlexRender header={header} /></HeaderName> : <table.FlexRender header={header} />;
+              // A header that shows nothing still says what the column holds.
+              const unnamed = !header.isPlaceholder && nameOf(index) === "" && (holdsActions(index) || ACTIONS_ID.test(header.column.id) ? t("Actions") : SELECTION_ID.test(header.column.id) ? t("Selection") : undefined);
+              const hiddenName = unnamed ? <span className="sr-only">{unnamed}</span> : null;
               return (
                 <Column
                   key={header.id}
@@ -664,7 +669,7 @@ export function DataTable<TData extends { id: string }>({
                       className={cn(touchTarget, "group/sort relative inline-flex max-w-full align-middle cursor-pointer items-center gap-1 outline-none transition-colors duration-(--duration-fast) ease-standard hover:text-foreground pressed:opacity-75 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none", end && "flex-row-reverse")}
                       onPress={(event) => header.column.toggleSorting(undefined, event.shiftKey)}
                     >
-                      <span className="min-w-0 truncate" title={headerText}>{shownHeader}</span>
+                      <span className="min-w-0 truncate" title={headerText}>{shownHeader}{hiddenName}</span>
                       {sorted === "asc" ? (
                         <ChevronUp className="size-(--size-step-3-5) shrink-0" aria-hidden />
                       ) : sorted === "desc" ? (
@@ -673,7 +678,7 @@ export function DataTable<TData extends { id: string }>({
                         <ChevronsUpDown className="size-(--size-step-3-5) shrink-0 text-foreground-quaternary transition-colors duration-(--duration-fast) group-hover/sort:text-foreground-secondary" aria-hidden />
                       )}
                     </AriaButton>
-                  ) : headerText ? <div className="truncate" title={headerText}>{headerText}</div> : shownHeader}
+                  ) : headerText ? <div className="truncate" title={headerText}>{headerText}</div> : <>{shownHeader}{hiddenName}</>}
                 </Column>
               );
             })}
@@ -684,7 +689,7 @@ export function DataTable<TData extends { id: string }>({
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
                 const place = narrowPlace(cellIndex).place;
-                return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-4", edge(cellIndex), end && "text-end", stackedCell, stacks && (place === "title" ? stackedTitle : place === "lead" ? stackedLead : cn("stacked:order-4 stacked:py-0.5", place === "hidden" && "stacked:hidden")), cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3", place === "title" && "stacked:w-2/3", place === "lead" && "stacked:min-w-(--size-step-6)")} /></Cell>;
+                return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-4", edge(cellIndex), end && "text-end", stackedCell, stacks && (place === "title" ? stackedTitle : place === "lead" ? stackedLead : cn("stacked:order-4 stacked:py-0.5", place === "hidden" && "stacked:hidden")), cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3", place === "title" && "stacked:w-2/3", place === "lead" && "stacked:min-w-(--size-step-6)")} />{place === "title" ? <span className="sr-only">{t("Loading")}</span> : null}</Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);

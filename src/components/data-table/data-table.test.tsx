@@ -731,3 +731,33 @@ describe("DataTable", () => {
     });
   });
 });
+
+describe("column headers that show nothing", () => {
+  const name = helper.accessor("name", { header: "Name" });
+  const named = (columns: Parameters<typeof helper.columns>[0]) => {
+    render(<DataTable aria-label="People" data={DATA} columns={helper.columns(columns)} />);
+    return screen.getAllByRole("columnheader");
+  };
+  it("name the actions of a row", () => {
+    const headers = named([name, helper.display({ id: "actions", cell: () => <Button>Edit</Button> })]);
+    expect(headers[1]).toHaveAccessibleName("Actions");
+    expect(within(headers[1]!).getByText("Actions")).toHaveClass("sr-only");
+  });
+  it("name an empty text or a component that renders nothing", () => {
+    const headers = named([helper.display({ id: "select", header: () => null, cell: () => <input type="checkbox" aria-label="Pick" /> }), name, helper.display({ id: "open", header: "", cell: () => <Button>Open</Button> })]);
+    expect(headers[0]).toHaveAccessibleName("Selection");
+    expect(headers[2]).toHaveAccessibleName("Actions");
+  });
+  it("leave a header of the app alone", () => {
+    const headers = named([name, helper.display({ id: "actions", header: () => <span className="sr-only">Row tools</span>, cell: () => null })]);
+    expect(headers[1]).toHaveAccessibleName("Row tools");
+  });
+});
+
+it("has no hidden scroll area in the header of a stacked table", () => {
+  render(<DataTable aria-label="People" data={DATA} columns={helper.columns([...columns, helper.accessor("id", { header: "Id" })])} />);
+  const header = screen.getByRole("columnheader", { name: "Name" }).closest("thead")!;
+  // Out of sight the header holds nothing to focus, so it may not scroll either.
+  expect(header).not.toHaveClass("stacked:[&>tr]:overflow-x-auto");
+  expect(header).toHaveClass("stacked:focus-within:[&>tr]:overflow-x-auto");
+});

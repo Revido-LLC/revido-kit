@@ -7,12 +7,11 @@ const real=items.filter(item=>!item.isPart);
 const avatar=items.find(item=>item.slug==='avatar')!;
 const rail=(page:Page)=>page.locator('aside[data-slot="sidebar"]');
 const header=(page:Page)=>page.locator('[data-component-header]');
-const sectionButtons=(page:Page)=>rail(page).locator('[data-slot="sidebar-section"] > button');
 
 test.describe('components rail by job',()=>{
  test('offers no search on the index but one on every detail page',async({page})=>{
   await page.goto('/components');
-  await expect(rail(page).getByRole('button',{name:'Take actions',exact:true})).toBeVisible();
+  await expect(rail(page).getByRole('heading',{name:'Take actions',exact:true})).toBeVisible();
   await expect(rail(page).getByRole('searchbox')).toHaveCount(0);
   for(const slug of ['button','avatar','avatar-fallback']){
    await page.goto(`/components/${slug}`);
@@ -22,12 +21,7 @@ test.describe('components rail by job',()=>{
 
  test('lists the real components only, parts being disclosed on their own pages',async({page})=>{
   await page.goto('/components');
-  const buttons=sectionButtons(page);
-  await expect(buttons).toHaveCount(9);
-  for(let i=0;i<9;i++){
-   const button=buttons.nth(i);
-   if(await button.getAttribute('aria-expanded')!=='true')await button.click();
-  }
+  await expect(rail(page).getByRole('heading')).toHaveCount(9);
   await expect(rail(page).locator('a[data-slot="sidebar-item"]')).toHaveCount(real.length);
   await expect(rail(page).locator('a[href="/components/avatar-fallback"]')).toHaveCount(0);
   // A parent with parts says how many.
@@ -126,12 +120,18 @@ test.describe('components rail by job',()=>{
   expect(problems).toEqual([]);
  });
 
- test('the keyboard reaches the job sections right after the rail search',async({page})=>{
+ test('the keyboard goes from the rail search to the first names, and Enter opens one',async({page})=>{
   await page.goto('/components/button');
-  await rail(page).getByRole('searchbox',{name:'Search components'}).focus();
-  await page.keyboard.press('Tab');
-  const label=await page.evaluate(()=>document.activeElement?.textContent?.trim()??'');
-  expect(label.length).toBeGreaterThan(0);
-  expect(['Take actions','Collect input','Show records','Chart and measure','Chat and assistants','Navigate','Structure a page','Give feedback and status','Layer on top','Clear search']).toContain(label);
+  const field=rail(page).getByRole('searchbox',{name:'Search components'});
+  await expect(async()=>{
+   await field.fill('calendar');
+   await expect(rail(page).locator('a[href="/components/button"]')).toHaveCount(0,{timeout:1500});
+  }).toPass({timeout:20000});
+  await field.press('Tab');
+  // The scroll area itself may be a stop on the way.
+  for(let i=0;i<3&&!await page.evaluate(()=>document.activeElement?.matches('a[href^="/components/"]'));i++)await page.keyboard.press('Tab');
+  await expect(rail(page).locator('a[href="/components/calendar"]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/components\/calendar$/);
  });
 });

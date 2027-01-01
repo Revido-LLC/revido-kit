@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import registry from '@revido/kit/registry.json';
-import {DEFAULT_STATE,filterComponents,jobCounts,jobNeighbors,parseIndexState,railOrder,serializeIndexState,toIndexComponents,type IndexState} from './index-model';
+import {DEFAULT_STATE,filterComponents,jobNeighbors,namesMatching,parseIndexState,railOrder,requestedJob,serializeIndexState,toIndexComponents,type IndexState} from './index-model';
 import {JOBS} from './component-jobs';
 
 const all=toIndexComponents(registry.components as never);
@@ -40,20 +40,20 @@ describe('parseIndexState and serializeIndexState',()=>{
   expect(serializeIndexState(DEFAULT_STATE)).toBe('');
  });
  it('round-trips a full state',()=>{
-  const full=state({query:'date',job:'collect-input',status:'stable',showParts:true});
+  const full=state({query:'date',status:'stable',showParts:true});
   const search=serializeIndexState(full);
   expect(search.startsWith('?')).toBe(true);
   expect(parseIndexState(search)).toEqual(full);
  });
  it('omits default fields',()=>{
-  expect(serializeIndexState(state({job:'navigate'}))).toBe('?job=navigate');
+  expect(serializeIndexState(state({status:'beta'}))).toBe('?status=beta');
  });
  it.each([
   ['?job=__proto__'],['?job=toString'],['?job=constructor'],['?job=nope'],['?status=x'],['?parts=maybe'],['?q=%E0%A4%A'],['?%00=%00'],
  ])('falls back to defaults and does not throw for %s',search=>{
   expect(()=>parseIndexState(search)).not.toThrow();
   const parsed=parseIndexState(search);
-  expect(parsed.job).toBe('all');
+  expect(requestedJob(search)).toBeNull();
   expect(parsed.status).toBe('all');
   expect(parsed.showParts).toBe(false);
  });
@@ -61,7 +61,12 @@ describe('parseIndexState and serializeIndexState',()=>{
   expect(parseIndexState(`?q=${'a'.repeat(10000)}`).query).toHaveLength(80);
  });
  it('takes the first value when a key repeats',()=>{
-  expect(parseIndexState('?job=navigate&job=collect-input').job).toBe('navigate');
+  expect(parseIndexState('?q=date&q=table').query).toBe('date');
+  expect(requestedJob('?job=navigate&job=collect-input')).toBe('navigate');
+ });
+ it('reads the group of every breadcrumb link, and leaves it out of the address it writes',()=>{
+  for(const job of JOBS)expect(requestedJob(`?job=${job.id}`)).toBe(job.id);
+  expect(serializeIndexState(parseIndexState('?job=navigate&q=tab'))).toBe('?q=tab');
  });
  it('treats only 1 as showing parts',()=>{
   expect(parseIndexState('?parts=1').showParts).toBe(true);
@@ -81,16 +86,10 @@ describe('filterComponents',()=>{
   const result=filterComponents(all,state({showParts:true}));
   expect(result.total).toBe(registry.components.length);
  });
- it('narrows to one job',()=>{
-  const result=filterComponents(all,state({job:'collect-input'}));
+ it('keeps a part in the group of its parent',()=>{
+  const result=filterComponents(all,state({showParts:true}));
   if(result.mode!=='grouped')throw new Error('expected grouped');
-  expect(result.groups.map(group=>group.job.id)).toEqual(['collect-input']);
-  expect(result.total).toBe(result.groups[0]!.items.length);
- });
- it('keeps a part in its parent job when that job is chosen with parts shown',()=>{
-  const result=filterComponents(all,state({job:all.find(item=>item.slug==='avatar')!.job,showParts:true}));
-  if(result.mode!=='grouped')throw new Error('expected grouped');
-  expect(slugs(result.groups[0]!.items)).toContain('avatar-fallback');
+  for(const part of all.filter(item=>item.parent))expect(result.groups.find(group=>group.job.id===all.find(item=>item.slug===part.parent!.slug)!.job)!.items,part.slug).toContain(part);
  });
  it('filters by status',()=>{
   const result=filterComponents(all,state({status:'beta'}));
@@ -114,29 +113,35 @@ describe('filterComponents',()=>{
   const result=filterComponents(all,state({query:'zzzz nothing here'}));
   expect(result).toEqual({mode:'ranked',items:[],total:0});
  });
- it('applies job and status together with a query',()=>{
-  const result=filterComponents(all,state({query:'date',job:'collect-input',status:'stable'}));
+ it('applies the status together with a query',()=>{
+  const result=filterComponents(all,state({query:'date',status:'stable'}));
   if(result.mode!=='ranked')throw new Error('expected ranked');
-  for(const item of result.items){expect(item.job).toBe('collect-input');expect(item.status).toBe('stable')}
+  expect(result.items.length).toBeGreaterThan(0);
+  for(const item of result.items)expect(item.status).toBe('stable');
  });
 });
 
-describe('jobCounts',()=>{
- it('sums to the total for the default state',()=>{
-  const counts=jobCounts(all,DEFAULT_STATE);
-  expect(counts.all).toBe(COUNT);
-  expect(JOBS.reduce((sum,job)=>sum+counts[job.id],0)).toBe(COUNT);
+describe('namesMatching',()=>{
+ it('leaves the list alone without a query',()=>{
+  expect(namesMatching(all,'')).toBeNull();
+  expect(namesMatching(all,'   ')).toBeNull();
  });
- it('ignores the chosen job but respects the query',()=>{
-  const base=jobCounts(all,DEFAULT_STATE);
-  const withJob=jobCounts(all,state({job:'navigate'}));
-  expect(withJob).toEqual(base);
-  const narrowed=jobCounts(all,state({query:'date'}));
-  expect(narrowed.all).toBeLessThan(base.all);
-  for(const job of JOBS)expect(narrowed[job.id]).toBeLessThanOrEqual(base[job.id]);
+ it.each(['datep','DatePicker','date picker','date-picker'])('finds DatePicker by its letters: %s',query=>{
+  expect(namesMatching(all,query)!.has('date-picker')).toBe(true);
  });
- it('counts parts when they are shown',()=>{
-  expect(jobCounts(all,state({showParts:true})).all).toBe(registry.components.length);
+ it('keeps only names that hold the letters when there are any, parts included',()=>{
+  const found=all.filter(item=>namesMatching(all,'avatar')!.has(item.slug));
+  expect(found.length).toBeGreaterThan(1);
+  for(const item of found)expect(item.component.toLowerCase()).toContain('avatar');
+  expect(found.some(item=>item.isPart)).toBe(true);
+ });
+ it('finds by what a component does when no name holds the words',()=>{
+  const query='emoji';
+  expect(all.some(item=>item.component.toLowerCase().includes(query))).toBe(false);
+  expect(namesMatching(all,query)!.has('chat-reaction-picker')).toBe(true);
+ });
+ it.each(['zzzz nothing','(*[\\','x'.repeat(300)])('finds nothing and does not throw for %s',query=>{
+  expect(namesMatching(all,query)!.size).toBe(0);
  });
 });
 

@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import registry from '@revido/kit/registry.json';
-import {categoryLabel,exampleLabel,toBrowseComponents} from './browse';
+import {categoryLabel,toBrowseComponents} from './browse';
 
 const all=toBrowseComponents(registry.components);
 
@@ -18,13 +18,5 @@ describe('toBrowseComponents',()=>{
   expect(button).toMatchObject({component:'Button',category:'actions'});
   expect(button.exampleCount).toBe(registry.components.find(item=>item.slug==='button')!.examples.length);
   expect(all).toHaveLength(registry.components.length);
- });
-});
-
-describe('exampleLabel',()=>{
- it('pluralises the example count',()=>{
-  expect(exampleLabel(0)).toBe('No examples');
-  expect(exampleLabel(1)).toBe('1 example');
-  expect(exampleLabel(3)).toBe('3 examples');
  });
 });

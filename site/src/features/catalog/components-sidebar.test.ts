@@ -15,7 +15,8 @@ const real=all.filter(item=>!item.isPart);
 const avatar=all.find(item=>item.slug==='avatar')!;
 const shell=()=>render(createElement(ComponentsShell,{components:all,children:createElement('p',null,'page')}));
 const rail=()=>document.querySelector<HTMLElement>('aside[aria-label="Components"]')!;
-const section=(name:string)=>within(rail()).getByRole('button',{name});
+const headings=()=>within(rail()).queryAllByRole('heading').map(heading=>heading.textContent!.trim());
+const search=()=>screen.getByRole('searchbox',{name:'Search components'}) as HTMLInputElement;
 const links=(container:HTMLElement)=>[...container.querySelectorAll<HTMLAnchorElement>('a[href^="/components/"]')];
 
 beforeEach(()=>{
@@ -30,10 +31,10 @@ afterEach(async()=>{
 });
 
 describe('ComponentsShell rail',()=>{
- it('has one section per job, named by the long job label, in order, and no search on the index',()=>{
+ it('has one plain heading per group, in order, nothing to open, and no second search next to the gallery\'s',()=>{
   shell();
-  const names=within(rail()).getAllByRole('button').map(button=>button.textContent!.trim()).filter(text=>JOBS.some(job=>job.label===text));
-  expect(names).toEqual(JOBS.map(job=>job.label));
+  expect(headings()).toEqual(JOBS.map(job=>job.label));
+  expect(rail().querySelector('[aria-expanded]')).toBeNull();
   expect(screen.queryByRole('searchbox')).toBeNull();
  });
  it('keeps a search field on every detail page',()=>{
@@ -41,22 +42,22 @@ describe('ComponentsShell rail',()=>{
   shell();
   expect(screen.getByRole('searchbox',{name:'Search components'})).toBeTruthy();
  });
- it('lists only real components at the top level, with a count badge on those that have parts',()=>{
-  route.pathname='/components/button';
-  const {container}=shell();
-  for(const job of JOBS)if(section(job.label).getAttribute('aria-expanded')!=='true')fireEvent.click(section(job.label));
-  const hrefs=new Set(links(container).map(link=>link.getAttribute('href')));
-  const missing=real.filter(item=>!hrefs.has(`/components/${item.slug}`)).map(item=>item.slug);
-  expect(missing).toEqual([]);
-  expect(hrefs.has('/components/avatar-fallback')).toBe(false);
-  const avatarLink=links(container).find(link=>link.getAttribute('href')==='/components/avatar')!;
-  expect(avatarLink.textContent).toContain(String(avatar.parts.length));
+ it('shows the name of every real component at once, on every page, and folds the parts away',()=>{
+  for(const pathname of ['/components','/components/button']){
+   route.pathname=pathname;
+   const {container}=shell();
+   const hrefs=new Set(links(container).map(link=>link.getAttribute('href')));
+   expect(real.filter(item=>!hrefs.has(`/components/${item.slug}`)).map(item=>item.slug)).toEqual([]);
+   expect(hrefs.has('/components/avatar-fallback')).toBe(false);
+   cleanup();
+  }
  });
- it('opens the section of the current page and leaves the others closed',()=>{
-  route.pathname='/components/calendar';
-  shell();
-  const job=all.find(item=>item.slug==='calendar')!.job;
-  for(const entry of JOBS)expect(section(entry.label).getAttribute('aria-expanded'),entry.id).toBe(String(entry.id===job));
+ it('stands each name under the heading of its group',()=>{
+  const {container}=shell();
+  for(const job of JOBS){
+   const group=[...container.querySelectorAll('[data-slot="sidebar-group"]')].find(node=>within(node as HTMLElement).queryByRole('heading',{name:job.label}))!;
+   expect(group.querySelectorAll('a')).toHaveLength(real.filter(item=>item.job===job.id).length);
+  }
  });
  it('nests the parts under a parent when the parent is current',()=>{
   route.pathname='/components/avatar';
@@ -80,14 +81,30 @@ describe('ComponentsShell rail',()=>{
   expect(screen.queryByRole('group',{name:/^Parts of/})?.getAttribute('aria-label')).toBe('Parts of Button');
   expect(screen.queryByRole('group',{name:'Parts of Avatar'})).toBeNull();
  });
- it('searches all 267 components, parts included, and replaces the sections with the results',()=>{
+ it('filters the names where they stand as someone types, parts included, and brings them back',()=>{
   route.pathname='/components/button';
   const {container}=shell();
-  fireEvent.change(screen.getByRole('searchbox',{name:'Search components'}),{target:{value:'avatar fallback'}});
-  expect(links(container).some(link=>link.getAttribute('href')==='/components/avatar-fallback')).toBe(true);
-  expect(screen.queryByRole('button',{name:JOBS[0]!.label})).toBeNull();
-  fireEvent.change(screen.getByRole('searchbox',{name:'Search components'}),{target:{value:'zzzz nothing'}});
+  const before=links(container).length;
+  fireEvent.change(search(),{target:{value:'avatar'}});
+  expect(links(container).map(link=>link.getAttribute('href'))).toContain('/components/avatar-fallback');
+  for(const link of links(container))expect(link.textContent!.toLowerCase()).toContain('avatar');
+  expect(headings()).toEqual([JOBS.find(job=>job.id===avatar.job)!.label]);
+  fireEvent.change(search(),{target:{value:'zzzz nothing'}});
   expect(screen.getByText('No components found.')).toBeTruthy();
+  expect(headings()).toEqual([]);
+  fireEvent.change(search(),{target:{value:''}});
+  expect(links(container)).toHaveLength(before);
+ });
+ it('keeps the typed text and the same list from one page to the next',()=>{
+  route.pathname='/components/button';
+  const view=shell();
+  fireEvent.change(search(),{target:{value:'date'}});
+  const list=rail();
+  route.pathname='/components/date-picker';
+  view.rerender(createElement(ComponentsShell,{components:all,children:createElement('p',null,'page')}));
+  expect(rail()).toBe(list);
+  expect(search().value).toBe('date');
+  expect(rail().querySelector('[aria-current="page"]')!.getAttribute('href')).toBe('/components/date-picker');
  });
  it('survives an unknown route and awkward search text',()=>{
   route.pathname='/components/not-a-real-page';
@@ -95,21 +112,20 @@ describe('ComponentsShell rail',()=>{
   for(const text of ['x'.repeat(300),'(*[\\','<script>alert(1)</script>'])fireEvent.change(screen.getByRole('searchbox',{name:'Search components'}),{target:{value:text}});
   expect(rail()).toBeTruthy();
  });
- it('announces the number of parts to assistive technology and shows it as a quiet count, not a notification pill',()=>{
+ it('tells assistive technology how many parts a component has, with the right plural',()=>{
   route.pathname='/components/avatar';
-  const {container}=shell();
-  expect(within(rail()).getByRole('link',{name:`Avatar, ${avatar.parts.length} parts`})).toBeTruthy();
-  expect(container.querySelector('[data-slot="count-chip"]')).toBeNull();
-  const visible=container.querySelector('.catalog-part-count');
-  expect(visible?.textContent).toBe(String(avatar.parts.length));
-  expect(visible?.getAttribute('aria-hidden')).toBe('true');
- });
- it('says "1 part" for a component with a single part',()=>{
-  route.pathname='/components/button';
   shell();
   const single=real.find(item=>item.parts.length===1)!;
-  const job=single.job;
-  for(const entry of JOBS)if(entry.id===job&&section(entry.label).getAttribute('aria-expanded')!=='true')fireEvent.click(section(entry.label));
+  expect(within(rail()).getByRole('link',{name:`Avatar, ${avatar.parts.length} parts`})).toBeTruthy();
   expect(within(rail()).getByRole('link',{name:`${single.component}, 1 part`})).toBeTruthy();
+ });
+ it('has the menu button on a detail page, where the gallery\'s toolbar does not offer it',()=>{
+  route.pathname='/components/avatar';
+  shell();
+  expect(within(screen.getByRole('navigation',{name:'Browse components'})).getByRole('button',{name:'Open components menu'})).toBeTruthy();
+  cleanup();
+  route.pathname='/components';
+  shell();
+  expect(screen.queryByRole('navigation',{name:'Browse components'})).toBeNull();
  });
 });

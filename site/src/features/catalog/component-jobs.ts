@@ -1,10 +1,10 @@
 /**
  * What a visitor wants to do, as the components index groups it. The registry's seven categories describe how the Kit
- * is organised; jobs describe why someone opens the page. Categories stay in the registry and in the rail until the
- * rail moves to jobs too.
+ * is organised; jobs describe why someone opens the page. Categories stay in the registry; the
+ * gallery and the side navigation both follow the jobs.
  */
 export type JobId = 'take-actions' | 'collect-input' | 'show-records' | 'chart-and-measure' | 'chat-and-assistants' | 'navigate' | 'structure-a-page' | 'feedback-and-status' | 'layer-on-top';
-export interface Job {id: JobId; label: string; /** A shorter name for filter chips, where a row of ten has to fit. */ short: string; blurb: string}
+export interface Job {id: JobId; label: string; /** A shorter name for the jump links, where nine have to fit in one row. */ short: string; blurb: string}
 
 /** In the order people look for them. */
 export const JOBS: readonly Job[] = [

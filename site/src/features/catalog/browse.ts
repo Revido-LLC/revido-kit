@@ -11,7 +11,3 @@ export function categoryLabel(category: string): string {
 export function toBrowseComponents(entries: readonly {slug: string; component: string; category: string; description: string; status: string; examples: readonly unknown[]}[]): BrowseComponent[] {
   return entries.map(({slug, component, category, description, status, examples}) => ({slug, component, category, description, status, exampleCount: examples.length}));
 }
-
-export function exampleLabel(count: number): string {
-  return count === 0 ? 'No examples' : count === 1 ? '1 example' : `${count} examples`;
-}

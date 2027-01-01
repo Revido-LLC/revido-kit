@@ -1,15 +1,14 @@
 import type {ReactNode} from 'react';
 import {Breadcrumbs, Icon, Link, Status, defineStatuses} from '@revido/kit';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
-import {leadSentence} from './component-doc-helpers';
 import {JOBS} from './component-jobs';
 import {RegistryText} from './registry-text';
 import type {IndexComponent} from './index-model';
 
 const componentStatuses = defineStatuses({stable: {label: 'Stable', tone: 'success'}, beta: {label: 'Beta', tone: 'warning'}});
 
-/** Breadcrumb through the component's job (and its parent, for a part), the name with its status, and one short sentence. */
-export function ComponentHeader({component, actions}: {component: IndexComponent; actions?: ReactNode}) {
+/** Breadcrumb through the component's job (and its parent, for a part), the name with its status, and one short sentence on what it is for. */
+export function ComponentHeader({component, line, actions}: {component: IndexComponent; line: string; actions?: ReactNode}) {
   const job = JOBS.find(candidate => candidate.id === component.job);
   return <header data-component-header className="component-header">
     <Breadcrumbs items={[
@@ -21,7 +20,7 @@ export function ComponentHeader({component, actions}: {component: IndexComponent
     <div className="component-header-main">
       <div className="component-header-words">
         <div className="component-header-title"><h1>{component.component}</h1><Status of={componentStatuses} value={component.status} /></div>
-        <p><RegistryText>{leadSentence(component.description)}</RegistryText></p>
+        <p><RegistryText>{line}</RegistryText></p>
       </div>
       {actions}
     </div>

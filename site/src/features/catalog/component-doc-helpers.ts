@@ -76,8 +76,7 @@ export function leadSentence(description: string): string {
 }
 
 /** Everything the registry says about a component that the lead does not, as paragraphs. Nothing is said twice. */
-export function goodToKnow(description: string, docs?: string): string[] {
-  const lead = leadSentence(description);
+export function goodToKnow(description: string, docs?: string, lead = leadSentence(description)): string[] {
   const paragraphs = (docs ?? '').split(/\n\s*\n/).map(oneLine).filter(Boolean);
   const said = oneLine(description);
   if (!paragraphs.join(' ').includes(said)) paragraphs.unshift(said);
@@ -111,13 +110,19 @@ export function keyboardRows(notes: readonly string[]): KeyboardRow[] {
 /** Where an exported name comes from, for the import line of a sample. */
 export type ImportPaths = Readonly<Record<string, string>>;
 
-/** The sample with the Kit imports it needs in front. A sample that already has imports stays as it is. */
+/** The icons the samples use. They come from the icon package the Kit itself is built on. */
+const SAMPLE_ICONS: ReadonlySet<string> = new Set(['AlertTriangle', 'Archive', 'Check', 'Clock', 'Info', 'LayoutGrid', 'List', 'Sparkles', 'XCircle']);
+
+/** The sample with the imports it needs in front. A sample that already has imports stays as it is. */
 export function withImports(code: string, paths: ImportPaths, fallback: string): string {
   if (/^import /m.test(code)) return code;
-  const used = [...new Set([...code.matchAll(/(?<![\w$.])(?:<([A-Z]\w*)|(create[A-Z]\w*|use[A-Z]\w*)(?=[<(]))/g)].map(match => match[1] ?? match[2]!))].filter(name => Object.hasOwn(paths, name));
-  if (used.length === 0) return `${fallback}\n\n${code}`;
+  const named = [...new Set([...code.matchAll(/(?<![\w$.])(?:<([A-Z]\w*)|(create[A-Z]\w*|use[A-Z]\w*)(?=[<(]))/g)].map(match => match[1] ?? match[2]!))];
+  const used = named.filter(name => Object.hasOwn(paths, name));
+  const icons = named.filter(name => !Object.hasOwn(paths, name) && SAMPLE_ICONS.has(name));
+  if (used.length + icons.length === 0) return `${fallback}\n\n${code}`;
   const byPath = new Map<string, string[]>();
   for (const name of used) byPath.set(paths[name]!, [...(byPath.get(paths[name]!) ?? []), name]);
+  if (icons.length > 0) byPath.set('lucide-react', icons);
   return `${[...byPath].map(([path, names]) => importStatement(names, path)).join('\n')}\n\n${code}`;
 }
 

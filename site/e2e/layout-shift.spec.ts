@@ -1,6 +1,7 @@
 import {test, expect, type Page} from '@playwright/test';
 import {existsSync} from 'node:fs';
 import registry from '@revido/kit/registry.json' with {type:'json'};
+import {plainLine} from '../src/features/catalog/plain-words';
 
 /** What moved by itself while the page loaded, on an empty cache with fonts that arrive late. 0 is still, 0.1 is annoying. */
 test.use({baseURL:'http://localhost:3188'});
@@ -48,7 +49,7 @@ for(const width of [1440,390])test(`descriptions keep their lines when the web f
   const result=copies.map(copy=>copy.offsetHeight);
   for(const copy of copies)copy.remove();
   return result;
- },registry.components.map(item=>item.description));
+ },registry.components.map(item=>plainLine({slug:item.slug,description:item.description,isPart:'composedWith' in item})));
  const before=await heights();
  release();
  await page.waitForFunction(()=>[...document.fonts].some(font=>font.family.includes('revidoFont')&&font.status==='loaded'));

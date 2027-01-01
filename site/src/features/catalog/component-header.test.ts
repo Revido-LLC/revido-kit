@@ -4,13 +4,14 @@ import {cleanup,render,screen,within} from '@testing-library/react';
 import {afterEach,describe,expect,it,vi} from 'vitest';
 import registry from '@revido/kit/registry.json';
 import {ComponentHeader, ComponentPager} from './component-header';
+import {plainLine} from './plain-words';
 import {jobNeighbors,toIndexComponents} from './index-model';
 
 const all=toIndexComponents(registry.components as never);
 const find=(slug:string)=>all.find(item=>item.slug===slug)!;
 const draw=(slug:string)=>{
  const around=jobNeighbors(all,slug)!;
- return render(createElement(Fragment,null,createElement(ComponentHeader,{component:find(slug)}),createElement(ComponentPager,{prev:around.prev,next:around.next})));
+ return render(createElement(Fragment,null,createElement(ComponentHeader,{component:find(slug),line:plainLine(find(slug))}),createElement(ComponentPager,{prev:around.prev,next:around.next})));
 };
 const crumbs=()=>screen.getByRole('navigation',{name:'Breadcrumbs'});
 
@@ -56,7 +57,7 @@ describe('ComponentHeader',()=>{
  });
  it('says one short sentence about a component with a long description',()=>{
   draw('button');
-  expect(screen.getByText('Action or styled navigation.')).toBeTruthy();
+  expect(screen.getByText('The main action, and quieter ones next to it.')).toBeTruthy();
   expect(screen.queryByText(/invisible hit area/)).toBeNull();
  });
 });

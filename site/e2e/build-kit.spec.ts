@@ -4,35 +4,37 @@ import {readFileSync} from 'node:fs';
 
 const kit = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {version: string};
 
-test('composer uses a labelled field, keeps its draft, and explains unavailable generation',async({page})=>{
+test('the idea field is labelled, keeps its draft, and works while the builder cannot be reached',async({page})=>{
   await page.route('**/api/health',route=>route.fulfill({status:503,body:''}));
   await page.route('**/api/studio-manifest',route=>route.fulfill({status:503,body:''}));
   await page.goto('/build');
-  const prompt=page.getByRole('textbox',{name:'What page do you want to build?'});
-  await prompt.fill('A client directory');
-  await expect(page.getByRole('button',{name:'Send'})).toBeDisabled();
-  await expect(page.getByText('Connecting to the builder…')).toBeVisible();
+  const idea=page.getByRole('textbox',{name:'What page do you want to build?'});
+  await idea.fill('A client directory');
+  await expect(page.getByRole('region',{name:'What your agent gets'})).toContainText('A client directory');
+  await expect(page.getByRole('button',{name:'Copy the prompt'})).toBeEnabled();
   await page.reload();
-  await expect(prompt).toHaveValue('A client directory');
+  await expect(idea).toHaveValue('A client directory');
 });
 
-test('workspace examples populate the prompt and stay usable on mobile',async({page})=>{
+test('ideas fill the field and the sample page works on a phone',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.route('**/api/health',route=>route.fulfill({status:503,body:''}));
   await page.route('**/api/studio-manifest',route=>route.fulfill({status:503,body:''}));
   await page.goto('/build');
-  await page.getByRole('button',{name:/Client portal/}).click();
-  const draft=page.getByRole('textbox',{name:'What page do you want to build?'});
-  await expect(draft).toHaveValue(/client portal/i);
-  const views=page.getByRole('radiogroup',{name:'Workspace view'});
-  await views.getByRole('radio',{name:'Preview'}).click();
-  await expect(page.getByRole('region',{name:'Page preview'})).toBeVisible();
-  await views.getByRole('radio',{name:'Chat'}).click();
-  await expect(draft).toHaveValue(/client portal/i);
+  await page.getByRole('group',{name:'Ideas'}).getByRole('button',{name:'Client portal'}).click();
+  const idea=page.getByRole('textbox',{name:'What page do you want to build?'});
+  await expect(idea).toHaveValue(/client portal/i);
+  await expect(idea).toBeFocused();
+  const sample=page.getByRole('region',{name:'Page preview'});
+  await sample.getByText('Build the homepage sections').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(idea).toHaveValue(/client portal/i);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
 
-test('edits the homepage starter in place, preserves it on failure, and opens a fresh example', async ({page}) => {
+test('edits the starter in place, preserves it on failure, and opens a fresh example', async ({page}) => {
   const code = `customElements.define('revido-studio', class extends HTMLElement {
     async mount() {
       const preview = this;
@@ -82,7 +84,7 @@ test('edits the homepage starter in place, preserves it on failure, and opens a 
     return route.fulfill({json: {title, version: String(requests.length)}});
   });
 
-  await page.goto('/');
+  await page.goto('/build');
   const input = page.getByRole('textbox', {name: 'What page do you want to build?'});
   const log = page.getByRole('log', {name: 'Builder conversation'});
   const preview = page.getByRole('region', {name: 'Page preview'});
@@ -98,7 +100,7 @@ test('edits the homepage starter in place, preserves it on failure, and opens a 
   expect(requests).toHaveLength(0);
   await button.click();
   await expect(log.getByText('I updated the preview.', {exact: false})).toBeVisible();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/build$/);
   await expect(preview.getByText('Launch board', {exact: true})).toBeVisible();
   await expect(input).toHaveValue('');
 

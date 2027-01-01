@@ -1,33 +1,23 @@
 import registry from '@revido/kit/registry.json';
-import {JOBS} from '../../catalog/component-jobs';
+import type {JobId} from '../../catalog/component-jobs';
 import {toIndexComponents} from '../../catalog/index-model';
 import {workflowExamples} from '../../examples/workflow-examples';
 import {trimDescription} from '../metadata-text';
+import type {PosterName} from './posters';
 
 /** One social share card: the 1200 by 630 image a link preview shows for a page. */
 export interface ShareCard {
   /** File name under /og, without the extension. */
   id: string;
-  /** Small label above the title, naming what kind of page this is. */
-  eyebrow: string;
+  /** The color of the whole card. */
+  poster: PosterName;
+  /** What the page is about, as large as the card allows: a component's name, or a short headline. */
   title: string;
-  /** A second title line in the accent colour, such as "React component". */
-  kicker?: string;
+  /** Where the title breaks, when it matters. Otherwise it wraps by itself. */
+  lines?: readonly string[];
+  /** One line under the title, such as "React component". */
+  kicker: string;
   description: string;
-  /** The code the panel shows: the import for a component, otherwise the install command. */
-  code: CodeLine[];
-}
-
-/** One line of panel code, split into coloured tokens. */
-export type CodeLine = {text: string; tone: 'keyword' | 'name' | 'string' | 'plain'}[];
-
-const INSTALL: CodeLine[] = [[{text: 'npm i ', tone: 'keyword'}, {text: '@revido/kit', tone: 'name'}]];
-
-/** The import as Prettier prints it: one line for short names, the name on its own line for long ones. */
-export function importLines(name: string): CodeLine[] {
-  const from: CodeLine = [{text: 'from ', tone: 'keyword'}, {text: '"@revido/kit"', tone: 'string'}];
-  if (name.length <= 14) return [[{text: 'import ', tone: 'keyword'}, {text: '{ ', tone: 'plain'}, {text: name, tone: 'name'}, {text: ' }', tone: 'plain'}], from];
-  return [[{text: 'import ', tone: 'keyword'}, {text: '{', tone: 'plain'}], [{text: '  ' + name, tone: 'name'}], [{text: '} ', tone: 'plain'}, ...from]];
 }
 
 export const SHARE_CARD_SIZE = {width: 1200, height: 630} as const;
@@ -39,7 +29,7 @@ export function shareCardPath(id: string): string {
 
 /** What a reader of the card hears from a screen reader, and what a crawler indexes as the image text. */
 export function shareCardAlt(card: ShareCard): string {
-  return `${card.title}${card.kicker ? ` — ${card.kicker}` : ''}. ${card.description} Revido Kit, kit.revido.co`;
+  return `${card.title} — ${card.kicker}. ${card.description} Revido Kit, kit.revido.co`;
 }
 
 // Glyphs the card fonts lack, swapped for look-alikes they have (fonts/coverage.json lists what they cover).
@@ -50,40 +40,52 @@ export function cardText(text: string): string {
   return trimDescription(text.replace(/[\u22ef]/g, glyph => GLYPH_SWAPS[glyph] ?? glyph), 150);
 }
 
-const jobLabel = new Map(JOBS.map(job => [job.id, job.label]));
+// One color per job, so components that belong together are recognised in a list of links.
+const JOB_POSTERS: Record<JobId, PosterName> = {
+  'take-actions': 'cobalt', 'collect-input': 'mint', 'show-records': 'coral', 'chart-and-measure': 'lime', 'chat-and-assistants': 'cobalt',
+  navigate: 'lime', 'structure-a-page': 'mint', 'feedback-and-status': 'coral', 'layer-on-top': 'cobalt',
+};
 
 function componentCards(): ShareCard[] {
   return toIndexComponents(registry.components).map(component => ({
     id: `components-${component.slug}`,
-    eyebrow: component.isPart && component.parent ? `Part of ${component.parent.name}` : jobLabel.get(component.job) ?? 'Component',
+    poster: JOB_POSTERS[component.job],
     title: component.component,
-    kicker: component.isPart ? 'React component part' : 'React component',
+    kicker: component.isPart && component.parent ? `React component, part of ${component.parent.name}` : 'React component',
     description: cardText(component.description),
-    code: importLines(component.component),
   }));
 }
 
 function exampleCards(): ShareCard[] {
   return workflowExamples.map(example => ({
     id: `examples-${example.slug}`,
-    eyebrow: 'Working example',
+    poster: 'coral',
     title: example.title,
-    kicker: 'Built with Revido Kit',
+    kicker: 'Working React example',
     description: cardText(example.description),
-    code: INSTALL,
   }));
 }
 
-/** Every page with its own card. The home page keeps the brand card in src/app. */
+/**
+ * The home page's card. Next only attaches picture files to the home page, so this one is also saved as
+ * src/app/opengraph-image.png and twitter-image.png: after a change, run the site and save /og/home.png over both.
+ */
+const HOME_CARD: ShareCard = {
+  id: 'home', poster: 'cobalt', title: 'One kit. Any kind of app.', lines: ['One kit.', 'Any kind of app.'], kicker: 'React components that fit together',
+  description: 'Choose your colors, corners and font once, and every screen follows.',
+};
+
+/** Every page with its own card. */
 export function shareCards(): ShareCard[] {
   const components = toIndexComponents(registry.components);
   const standalone = components.filter(component => !component.isPart).length;
   return [
-    {id: 'components', eyebrow: 'Components', title: `${standalone} React components`, kicker: 'Themable and accessible', description: 'Live previews, props and copyable examples for Revido ERP and client apps. WCAG 2.2 AA in light and dark.', code: INSTALL},
-    {id: 'examples', eyebrow: 'Examples', title: 'Working React workflows', kicker: 'Run them, then copy them', description: 'Invoice review, event explorer, monitor settings and more, built from Revido Kit components with sample data.', code: INSTALL},
-    {id: 'docs', eyebrow: 'Quickstart', title: 'Install Revido Kit', kicker: 'React 19 and Tailwind CSS v4', description: 'Add the package, load the font and theme, or start from the Next.js starter. Includes a guide for coding agents.', code: INSTALL},
-    {id: 'colors', eyebrow: 'Colors', title: 'Choose a few colors', kicker: 'Get every shade', description: 'Your brand color is enough. Revido Kit makes every shade, hover, border and text color from it, readable in light and dark.', code: INSTALL},
-    {id: 'build', eyebrow: 'Builder', title: 'Make a page by chatting', kicker: 'Then copy the React code', description: 'Describe a page and the builder composes it from Revido Kit components. Adjust it in conversation or share a link.', code: INSTALL},
+    HOME_CARD,
+    {id: 'components', poster: 'mint', title: `${standalone} components`, kicker: 'For React, free and open source', description: 'Each with a live preview, its props and examples to copy. In light and dark.'},
+    {id: 'examples', poster: 'coral', title: 'Working examples', kicker: 'Try them, then copy them', description: 'An inbox, an invoice review, an event explorer and more, built with Revido Kit and sample data.'},
+    {id: 'docs', poster: 'cobalt', title: 'Quickstart', kicker: 'React 19 and Tailwind CSS v4', description: 'Add the package, load the font and theme, or start from the Next.js starter. Includes a guide for coding agents.'},
+    {id: 'colors', poster: 'lime', title: 'Choose a few colors', kicker: 'Get every shade', description: 'Your brand color is enough. Revido Kit makes every shade, hover, border and text color from it, for light and dark.'},
+    {id: 'build', poster: 'mint', title: 'Start with an idea', kicker: 'Your coding agent builds the page', description: 'Describe a page, copy it as a prompt for your own coding agent, or open a working starter.'},
     ...componentCards(),
     ...exampleCards(),
   ];

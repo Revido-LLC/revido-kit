@@ -73,8 +73,6 @@ test('a tab from before a release loads the page again, once', async ({page}) =>
   let loads = 0;
   page.on('request', request => {if (request.isNavigationRequest()) loads += 1;});
   await page.route(CODE, route => route.fulfill({status: 404, body: 'Not found'}));
-  // The reload itself finds everything.
-  page.once('request', () => undefined);
   const reloaded = page.waitForEvent('domcontentloaded');
   await page.getByRole('button', {name: 'Search site'}).click();
   await reloaded;
@@ -103,10 +101,14 @@ test('a component page says that an example did not load, and draws it after ano
   await expect(stage.locator('[data-slot=badge]').first()).toBeVisible();
 });
 
-test('a page whose code breaks says so in the look of the site', async ({page}) => {
+test('a page whose code does not load says so in the look of the site', async ({page}) => {
   await open(page, '/docs');
-  await page.route(CODE, route => route.fulfill({contentType: 'text/javascript', body: 'throw new Error("broken")'}));
+  await block(page);
   await page.getByRole('navigation', {name: 'Main navigation'}).getByRole('link', {name: 'Colors'}).click();
-  await expect(page.getByText('Application error', {exact: false})).toHaveCount(0);
+  await expect(page.getByRole('heading', {level: 1, name: 'This page could not be shown'})).toBeVisible({timeout: 15_000});
   await expect(page.getByRole('banner')).toBeVisible();
+  await page.unroute(CODE);
+  await page.getByRole('button', {name: 'Load again'}).click();
+  await expect(page).toHaveURL(/\/colors/);
+  await expect(page.getByRole('heading', {level: 1})).not.toHaveText('This page could not be shown');
 });

@@ -823,7 +823,7 @@
       "name": "kanban-empty-state",
       "type": "registry:ui",
       "title": "KanbanEmptyState",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action."
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane."
     },
     {
       "name": "kbd",

@@ -14519,7 +14519,7 @@ export const manifest: KitManifest = {
       "whenToUse": [
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": ["Tables or grouped task lists.","Drag/drop sensors or business mutations — the consuming app owns those."],
       "props": {
@@ -15166,14 +15166,14 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "layout",
       "import": "@revido/kit",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "whenToUse": ["Use KanbanEmptyState in KanbanBoard."],
       "whenNotToUse": ["Use KanbanBoard for the full pattern."],
       "props": {
         "type": "object",
         "properties": {
-          "isOver": {"type":"boolean","description":"A card is dragged over the column: shows \"Drop here\" instead of the message.","default":false},
-          "message": {"type":"string","description":"Text for a column without cards."},
+          "isOver": {"type":"boolean","description":"A card is dragged over the column: shows \"Drop here\" instead of the message and the button.","default":false},
+          "message": {"type":"string","description":"Text for a column without cards. With `onAction`, an empty text leaves only the button."},
           "actionLabel": {"type":"string","description":"Text of the add button.","default":"Add item"}
         },
         "additionalProperties": false,

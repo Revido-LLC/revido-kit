@@ -18197,7 +18197,7 @@
       "whenToUse": [
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Tables or grouped task lists.",
@@ -18305,7 +18305,7 @@
         "Use KanbanCard when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCard alone.",
@@ -18427,7 +18427,7 @@
         "Use KanbanCardFooter when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardFooter alone.",
@@ -18493,7 +18493,7 @@
         "Use KanbanCardHeader when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardHeader alone.",
@@ -18574,7 +18574,7 @@
         "Use KanbanCardMenuButton when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardMenuButton alone.",
@@ -18724,7 +18724,7 @@
         "Use KanbanCardTag when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardTag alone.",
@@ -18804,7 +18804,7 @@
         "Use KanbanCardTags when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardTags alone.",
@@ -18870,7 +18870,7 @@
         "Use KanbanCardTitle when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanCardTitle alone.",
@@ -18936,7 +18936,7 @@
         "Use KanbanColumn when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanColumn alone.",
@@ -19076,13 +19076,13 @@
       "component": "KanbanEmptyState",
       "category": "layout",
       "status": "stable",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
-      "docs": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
+      "docs": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "whenToUse": [
         "Use KanbanEmptyState when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than KanbanEmptyState alone.",
@@ -19125,7 +19125,7 @@
           "name": "message",
           "type": "string",
           "required": true,
-          "description": "Text for a column without cards.",
+          "description": "Text for a column without cards. With `onAction`, an empty text leaves only the button.",
           "source": "kit"
         },
         {
@@ -19141,14 +19141,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message.",
+          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message and the button.",
           "source": "kit"
         },
         {
           "name": "onAction",
           "type": "(() => void)",
           "required": false,
-          "description": "Shows an add button instead of the message.",
+          "description": "Shows an add button under the message.",
           "source": "kit"
         }
       ],
@@ -42058,7 +42058,7 @@
         "Use WorkItemKanbanCard when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
         "Put the cards straight in KanbanColumn: it keeps them 8px apart.",
-        "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
+        "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."
       ],
       "whenNotToUse": [
         "Use KanbanBoard for the complete pattern rather than WorkItemKanbanCard alone.",

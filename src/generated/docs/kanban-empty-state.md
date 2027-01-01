@@ -1,13 +1,13 @@
 # KanbanEmptyState
 
-> Empty lane hint or creation action; drop feedback takes precedence over the action.
+> Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.
 
 - Status: **stable**
 - Category: Layout
 - Import: `import { KanbanEmptyState } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/kanban-empty-state
 
-Empty lane hint or creation action; drop feedback takes precedence over the action.
+Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.
 
 ## When to use
 
@@ -27,10 +27,10 @@ Empty lane hint or creation action; drop feedback takes precedence over the acti
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `message` (required) | `string` |  | Text for a column without cards. |
+| `message` (required) | `string` |  | Text for a column without cards. With `onAction`, an empty text leaves only the button. |
 | `actionLabel` | `string` | `"Add item"` | Text of the add button. |
-| `isOver` | `boolean` | `false` | A card is dragged over the column: shows "Drop here" instead of the message. |
-| `onAction` | `(() => void)` |  | Shows an add button instead of the message. |
+| `isOver` | `boolean` | `false` | A card is dragged over the column: shows "Drop here" instead of the message and the button. |
+| `onAction` | `(() => void)` |  | Shows an add button under the message. |
 
 See [KanbanBoard](https://kit.revido.co/components/kanban-board.md) for the complete composition.
 
@@ -78,12 +78,12 @@ Usage fragment · Supply the application values shown below.
   "properties": {
     "isOver": {
       "type": "boolean",
-      "description": "A card is dragged over the column: shows \"Drop here\" instead of the message.",
+      "description": "A card is dragged over the column: shows \"Drop here\" instead of the message and the button.",
       "default": false
     },
     "message": {
       "type": "string",
-      "description": "Text for a column without cards."
+      "description": "Text for a column without cards. With `onAction`, an empty text leaves only the button."
     },
     "actionLabel": {
       "type": "string",

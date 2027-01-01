@@ -18,7 +18,7 @@ scrolling; drag/drop sensors and mutations belong to the consuming app.
 
 - Workflow boards with a status lane per column, inside Page bleed fill.
 - Put the cards straight in KanbanColumn: it keeps them 8px apart.
-- Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state.
+- Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state.
 
 ## When not to use
 

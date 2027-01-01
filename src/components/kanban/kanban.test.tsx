@@ -125,3 +125,18 @@ describe("KanbanColumn secondary count", () => {
     expect(screen.getByRole("button", { name })).toBeVisible();
   });
 });
+
+describe("KanbanEmptyState message and action", () => {
+  it("shows both, only the drop hint during a drag, and only the button without words", () => {
+    const empty = (props: object) => <KanbanEmptyState message="No items yet" actionLabel="Add item" onAction={() => {}} {...props} />;
+    const { rerender } = render(empty({}));
+    expect(screen.getByText("No items yet")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add item" })).toBeInTheDocument();
+    rerender(empty({ isOver: true }));
+    expect(screen.getByRole("status")).toHaveTextContent(/^Drop here$/);
+    expect(screen.queryByRole("button")).toBeNull();
+    rerender(empty({ message: "" }));
+    expect(document.querySelector('[data-slot="kanban-empty-state"]')).toBeNull();
+    expect(screen.getByRole("button", { name: "Add item" })).toBeInTheDocument();
+  });
+});

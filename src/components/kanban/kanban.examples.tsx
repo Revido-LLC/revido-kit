@@ -35,7 +35,7 @@ export const { meta, examples } = defineExamples(
     category: "layout",
     status: "stable",
     description: "Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.",
-    whenToUse: ["Workflow boards with a status lane per column, inside Page bleed fill.", "Put the cards straight in KanbanColumn: it keeps them 8px apart.", "Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state."],
+    whenToUse: ["Workflow boards with a status lane per column, inside Page bleed fill.", "Put the cards straight in KanbanColumn: it keeps them 8px apart.", "Use KanbanEmptyState for empty lanes, with `onAction` for an add button under the message, and isOver/isDragging/isSelected to reflect app-owned drag and selection state."],
     whenNotToUse: ["Tables or grouped task lists.", "Drag/drop sensors or business mutations — the consuming app owns those."],
     keyboard: ["Tab focuses the board or its card controls.", "ArrowLeft/ArrowRight scroll one column when the board is focused; Home/End reach the ends.", "Card and drag controls retain their own keyboard events."],
     tokens: ["kanban-column-width", "spacing", "background-sunken", "border-border-subtle", "radius-card", "ring"],

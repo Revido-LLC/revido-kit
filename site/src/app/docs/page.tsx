@@ -190,7 +190,7 @@ export default function Docs() {
           <p className={styles.text}>Both read the version that is installed in the project.</p>
           <Command label="search commands" commands={inOrder(runKit('find date range'), runKit('docs DateRangePicker'))} />
           <h3>Or start from an idea</h3>
-          <p className={styles.text}>Describe a page in the page builder, and it writes a prompt for your coding agent. Or open one of its working pages, try it, and download it as a React project: a Vite app with Kit components and sample data. Run this in the folder you get:</p>
+          <p className={styles.text}>Describe a page in the page builder, and it writes a prompt for your coding agent. Or open one of its working pages, try it, and download it as a React project: a Vite app with Kit components and synthetic sample data. Run this in the folder you get:</p>
           <Command label="project commands" commands={RUN_PROJECT} />
           <div className={styles.actions}><Button variant="outline" href="/build">Open the page builder</Button></div>
         </section>

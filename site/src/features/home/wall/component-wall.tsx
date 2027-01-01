@@ -1,7 +1,7 @@
 'use client';
 
 import {lazy, memo, useDeferredValue, useMemo, useState} from 'react';
-import {KitThemeScope} from '@revido/kit';
+import {KitThemeScope, PageInset} from '@revido/kit';
 import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
 import '../../playground/font-files';
 import {DEFAULT_STATE, serializePlayground, themeFromLook} from '../../playground/model';
@@ -83,12 +83,12 @@ export function ComponentWall({components}: {components: number}) {
   const values = useMemo(() => themeValuesOf(shown), [shown]);
   const theme = useMemo(() => createKitThemeSnapshot(themeFromLook(values, 'wall'), mode), [values, mode]);
   return <section className={styles.section} aria-labelledby="home-wall-title">
-    <header className={styles.head}>
+    <PageInset className={styles.head}>
       <h2 id="home-wall-title">Choose a few colors. Get everything.</h2>
       <p>One theme drives all {components} components. Change it here, then use what you see: every part below is live.</p>
-    </header>
+    </PageInset>
     <ThemeBar look={look} onLook={setLook} mode={mode} onMode={setMode} onCode={() => setCodeOpen(true)} />
-    <KitThemeScope theme={theme}><Tiles /></KitThemeScope>
+    <KitThemeScope theme={theme} className={styles.scope}><Tiles /></KitThemeScope>
     <UseThemeDialog isOpen={isCodeOpen} onOpenChange={setCodeOpen} look={values} name="" link={() => `${location.origin}/playground${serializePlayground({...DEFAULT_STATE, look: values, mode})}`} />
   </section>;
 }

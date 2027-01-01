@@ -133,7 +133,7 @@ export function Delivery() {
     <CardHeader><CardTitle><h3>Order 20418</h3></CardTitle></CardHeader>
     <CardContent className="@container"><div className="grid gap-x-10 gap-y-4 @lg:grid-cols-2">
       <Meter label="Flowers packed" value={18} max={24} valueText="18 of 24" showLegend={false} />
-      <Timeline now={NOW} timeZone="Europe/Amsterdam" timeFormat="time" items={[
+      <Timeline now={NOW} timeZone="Europe/Amsterdam" items={[
         {id: 'pack', createdAt: '2026-12-30T10:20:00+01:00', actor: 'Jonas Berg', action: 'started packing'},
         {id: 'pick', createdAt: '2026-12-30T09:30:00+01:00', actor: 'Aiko Tan', action: 'picked the peonies'},
         {id: 'order', createdAt: '2026-12-30T08:12:00+01:00', actor: 'Maya Fontaine', action: 'placed the order'},

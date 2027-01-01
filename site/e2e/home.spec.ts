@@ -40,6 +40,12 @@ test('people can use the sample apps: move a task, book a visit, send a reply', 
   await done.click();
   await expect(projects.locator('section').filter({hasText: 'Sign in with a passkey'})).toContainText('Trail conditions on the map');
 
+  await choose(page, 'Clinic');
+  const clinic = app(page, 'Clinic');
+  await clinic.getByRole('radio', {name: /\d\d:\d\d/}).first().click({timeout: 30_000, force: true});
+  await clinic.getByRole('button', {name: 'Book Hana'}).click();
+  await expect(clinic.getByText(/^Hana Mori is booked for 14 Oct 2026/)).toBeVisible();
+
   await choose(page, 'Support');
   const support = app(page, 'Support');
   await support.getByRole('button', {name: 'Send', exact: true}).click({timeout: 30_000});

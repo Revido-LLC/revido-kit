@@ -358,6 +358,18 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     const chroma = 0.15 * Math.min(own.c / kit.c, 1);
     return (lightness: number, alpha?: number) => hued(lightness, chroma, turned, alpha);
   };
+  /**
+   * The tint lets the surface below it through, so the status text has to read on it over the page, the canvas and a
+   * sunken area. It is as strong as its percent at most, and lighter where the text needs it. A color that is too pale
+   * for a sunken area gets the tint it needs on the other two, and one too pale for any tint keeps the full one.
+   */
+  const tintPercent = (text: string, soft: (lightness: number, alpha?: number) => string, { lightness, percent }: { lightness: number; percent: number }) => {
+    const reads = (share: number, surface: string) => contrastRatio(rgbOf(text), compositeOver(rgbOf(soft(lightness, share / 100)), rgbOf(surface))) >= 4.52;
+    for (const on of [[page, canvas, surfaces.sunken.light], [page, canvas]]) {
+      for (let share = percent; share >= 3; share--) if (on.every((surface) => reads(share, surface))) return share;
+    }
+    return percent;
+  };
   for (const [role, spec] of Object.entries(FEEDBACK)) {
     const scaleName = spec.scale as ScaleName;
     const soft = softened(spec);
@@ -366,17 +378,18 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       const closestLightness = Number(/^oklch\(([\d.]+)/.exec(scale(theme, scaleName, closest))![1]);
       return Math.abs(lightness - spec.darkLightness) < Math.abs(closestLightness - spec.darkLightness) ? step : closest;
     });
+    const percent = tintPercent(scale(theme, scaleName, 500), soft, spec.tint);
     tokens.push(
       color(role, `color.${role}.default`, scale(theme, scaleName, 500), scale(theme, scaleName, darkStep),
         `${role} text, icons and solid fills (AA on surfaces).`),
-      color(`${role}-subtle`, `color.${role}.subtle`, soft(spec.tint.lightness, spec.tint.percent / 100), soft(0.65, 0.18),
+      color(`${role}-subtle`, `color.${role}.subtle`, soft(spec.tint.lightness, percent / 100), soft(0.65, 0.18),
         `Soft ${role} tint for badges, callouts and the soft-tint ${role === "destructive" ? "danger button" : "chip"}.`),
       // Dark-mode feedback colours are light enough to read as text on dark
       // surfaces, so text ON a solid fill flips to near-black there.
       color(`${role}-foreground`, `color.${role}.foreground`, n(0), n(1000),
         `Text on a solid ${role} fill.`),
       color(`badge-${role === "destructive" ? "danger" : role}`, `color.badge.${role === "destructive" ? "danger" : role}`,
-        `color-mix(in srgb, ${soft(spec.tint.lightness)} ${spec.tint.percent * 0.75}%, ${page})`,
+        `color-mix(in srgb, ${soft(spec.tint.lightness)} ${Math.min(spec.tint.percent * 0.75, percent)}%, ${page})`,
         `color-mix(in srgb, ${soft(0.65)} 18%, ${darkPage})`,
         `Opaque ${role} soft badge surface, including overlaid counts.`),
     );

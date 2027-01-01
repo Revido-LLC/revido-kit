@@ -70,3 +70,8 @@ describe("Notice emphasis", () => {
     expect(screen.getByRole("status")).toHaveClass("rounded-control", "text-xs");
   });
 });
+
+it("turns the text of a pressable notice to the default color on hover, where its tone is too faint", () => {
+  render(<Notice tone="info" action={{ label: "Open", onPress: () => {} }}>New version</Notice>);
+  expect(screen.getByRole("button", { name: "Open" })).toHaveClass("hover:text-foreground");
+});

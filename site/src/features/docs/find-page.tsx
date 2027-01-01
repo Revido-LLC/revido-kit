@@ -1,9 +1,10 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {Link, SearchField} from '@revido/kit';
 import {RegistryText} from '../catalog/registry-text';
 import {searchComponents, type SearchComponent} from '../catalog/search';
+import {loadSearchComponents} from '../catalog/search-components';
 import {closeNames} from './close-names';
 import styles from './find-page.module.css';
 
@@ -31,12 +32,19 @@ function Targets({title, items}: {title: string; items: readonly Target[]}) {
 }
 
 /** The way back from a wrong address: what it may have meant, a search, and the main pages. */
-export function FindPage({components}: {components: readonly SearchComponent[]}) {
+export function FindPage() {
   const [query, setQuery] = useState('');
   const [close, setClose] = useState<readonly Target[]>([]);
-  const all: readonly (SearchComponent & {href?: string})[] = [...PAGES, ...components];
+  // Next puts this page in the data of every page, so the list of components comes on its own. Without it the pages are there.
+  const [components, setComponents] = useState<readonly SearchComponent[]>([]);
+  useEffect(() => {
+    let isOn = true;
+    loadSearchComponents().then(list => {if (isOn) setComponents(list);}, () => undefined);
+    return () => {isOn = false;};
+  }, []);
+  const all = useMemo((): readonly (SearchComponent & {href?: string})[] => [...PAGES, ...components], [components]);
   // The address is only known in the browser: one file answers every wrong one.
-  useEffect(() => setClose(closeNames(location.pathname, [...PAGES, ...components]).map(target)), [components]);
+  useEffect(() => setClose(closeNames(location.pathname, all).map(target)), [all]);
   const found = query.trim() ? searchComponents(query, all) : undefined;
   return <div className={styles.find}>
     <SearchField size="lg" aria-label="Search pages and components" placeholder="Search pages and components" value={query} onChange={setQuery} />

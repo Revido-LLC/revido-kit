@@ -5016,7 +5016,10 @@ export const manifest: KitManifest = {
         "properties": {
           "title": {"x-kit":"node","description":"Visible heading rendered in the card header."},
           "description": {"x-kit":"node","description":"Optional supporting line rendered below the title."},
-          "summary": {"x-kit":"node","description":"Concise status or progress content placed in `CardAction` beside the trailing chevron."},
+          "summary": {
+            "x-kit": "node",
+            "description": "Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it."
+          },
           "defaultExpanded": {"type":"boolean","description":"Initial uncontrolled expanded state.","default":true},
           "isExpanded": {"type":"boolean","description":"Controlled expanded state; provide when the application owns disclosure state."},
           "persistenceKey": {"type":"string","description":"Optional key for persisting expanded state in `localStorage` under `kit:card:<key>`."},

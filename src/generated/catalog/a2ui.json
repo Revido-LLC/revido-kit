@@ -4164,7 +4164,7 @@
         },
         "summary": {
           "x-kit": "node",
-          "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron."
+          "description": "Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it."
         },
         "defaultExpanded": {
           "type": "boolean",

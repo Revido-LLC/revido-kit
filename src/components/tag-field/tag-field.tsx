@@ -6,9 +6,9 @@ import { cn } from "../../lib/cn";
 import { controlMultilineVariants } from "../../lib/control-styles";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Chip } from "../chip/chip";
-import { fieldStyles, type FieldSize } from "../field/field";
+import { fieldStyles, type FieldSize, type FieldChromeProps } from "../field/field";
 
-export interface TagFieldProps {
+export interface TagFieldProps extends Pick<FieldChromeProps, "hideRequiredMark"> {
   /** Ref to the text input. */
   ref?: Ref<HTMLInputElement>;
   /** The tags, in order. */
@@ -69,6 +69,7 @@ export function TagField({
   value,
   onChange,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   size = "md",
@@ -126,7 +127,7 @@ export function TagField({
   return (
     <div data-slot="tag-field" data-invalid={error ? "" : undefined} className={cn(fieldStyles.root, className)}>
       {label ? (
-        <label htmlFor={inputId} className={cn(fieldStyles.label, isRequired && "after:ps-0.5 after:text-destructive after:content-['*']")}>
+        <label htmlFor={inputId} className={cn(fieldStyles.label, isRequired && !hideRequiredMark && "after:ps-0.5 after:text-destructive after:content-['*']")}>
           {label}
         </label>
       ) : null}

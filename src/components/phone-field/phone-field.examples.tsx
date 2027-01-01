@@ -12,7 +12,7 @@ function ControlledPhone() {
   const [phone, setPhone] = useState("+31612345678");
   const [valid, setValid] = useState(true);
   return (
-    <div className="flex w-(--size-step-80) flex-col gap-2">
+    <div className="flex w-(--size-step-80) max-w-full flex-col gap-2">
       <PhoneField
         label="Mobile"
         value={phone}
@@ -30,7 +30,7 @@ function ControlledPhone() {
 
 export const { meta, examples } = defineExamples(
   {
-    preview: () => <PhoneField className="w-(--size-step-72)" label="Phone" defaultValue="+31612345678" />,
+    preview: () => <PhoneField className="w-(--size-step-72) max-w-full" label="Phone" defaultValue="+31612345678" />,
     component: "PhoneField",
     category: "forms",
     status: "beta",
@@ -61,7 +61,7 @@ export const { meta, examples } = defineExamples(
     },
     playground: ({ size, defaultCountry, required, disabled, readOnly, invalid }) => (
       <PhoneField
-        className="w-(--size-step-80)"
+        className="w-(--size-step-80) max-w-full"
         label="Phone"
         description="We only call about this order."
         defaultCountry={defaultCountry as (typeof COUNTRIES)[number]}
@@ -84,7 +84,7 @@ export const { meta, examples } = defineExamples(
         "NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958` switches the picker to GB. Neighbours are pinned on top.",
       render: () => (
         <PhoneField
-          className="w-(--size-step-80)"
+          className="w-(--size-step-80) max-w-full"
           label="Telefoonnummer"
           defaultCountry="NL"
           preferredCountries={["NL", "BE", "DE"]}
@@ -111,11 +111,11 @@ export const { meta, examples } = defineExamples(
           columns={["Field"] as const}
           renderCell={(row) =>
             row === "Invalid" ? (
-              <PhoneField className="w-(--size-step-72)" label="Phone" defaultValue="+3169123" isInvalid errorMessage={({ reason }) => (reason === "required" ? "Vul een telefoonnummer in." : "Vul een geldig telefoonnummer in.")} />
+              <PhoneField className="w-(--size-step-72) max-w-full" label="Phone" defaultValue="+3169123" isInvalid errorMessage={({ reason }) => (reason === "required" ? "Vul een telefoonnummer in." : "Vul een geldig telefoonnummer in.")} />
             ) : row === "Disabled" ? (
-              <PhoneField className="w-(--size-step-72)" label="Phone" defaultValue="+31201234567" isDisabled />
+              <PhoneField className="w-(--size-step-72) max-w-full" label="Phone" defaultValue="+31201234567" isDisabled />
             ) : (
-              <PhoneField className="w-(--size-step-72)" label="Phone" defaultValue="+442079460958" isReadOnly />
+              <PhoneField className="w-(--size-step-72) max-w-full" label="Phone" defaultValue="+442079460958" isReadOnly />
             )
           }
         />
@@ -129,7 +129,7 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <div className="flex flex-col gap-3">
           {SIZES.map((size) => (
-            <PhoneField key={size} className="w-(--size-step-80)" aria-label={`Phone ${size}`} size={size} countries={["NL", "BE", "LU"]} defaultValue="+3225551234" />
+            <PhoneField key={size} className="w-(--size-step-80) max-w-full" aria-label={`Phone ${size}`} size={size} countries={["NL", "BE", "LU"]} defaultValue="+3225551234" />
           ))}
         </div>
       ),

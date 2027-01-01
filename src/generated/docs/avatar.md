@@ -56,8 +56,8 @@ People are circles, companies rounded squares.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Avatar name="Ada Lovelace" size="md" />
-<Avatar name="Acme Corp" shape="company" size="lg" />
+<Avatar name="Nora Lind" size="md" />
+<Avatar name="Willow Clinic" shape="company" size="lg" />
 ```
 
 ### Image with fallback

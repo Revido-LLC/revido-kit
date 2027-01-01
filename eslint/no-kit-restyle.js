@@ -84,7 +84,7 @@ const noKitRestyle = {
             data: {
               component,
               groups: groups.join(", "),
-              classes: found.classes.join(", "),
+              classes: found.classes.map((each) => `\`${each}\``).join(", "),
               hint: hintText(found),
               rule,
             },

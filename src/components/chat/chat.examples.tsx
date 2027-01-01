@@ -120,7 +120,7 @@ function ChannelsExample() {
     { id: "phone", icon: Smartphone, name: "Sarah de Vries", channel: "Text message", ask: "Is my order on its way?", answer: "Yes, it arrives today before 16:00." },
     { id: "web", icon: Globe, name: "Tom Bakker", channel: "Web chat", ask: "Do you have this lamp in green?", answer: "We do. I've put one aside for you 🙂" },
   ];
-  return <div className="flex flex-wrap gap-4">{channels.map(({ id, icon, name, channel, ask, answer }) => <div key={id} className="flex min-w-(--size-step-72) flex-1 flex-col overflow-hidden rounded-dialog border border-border bg-background">
+  return <div className="flex flex-wrap gap-4">{channels.map(({ id, icon, name, channel, ask, answer }) => <div key={id} className="flex min-w-0 grow basis-(--size-step-72) flex-col overflow-hidden rounded-dialog border border-border bg-background">
     <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3"><IconTile as={icon} /><div className="min-w-0"><div className="truncate text-body font-medium text-foreground">{name}</div><div className="text-xs text-foreground-secondary">{channel}</div></div></div>
     <ChatThread variant="direct" messageIds={[`${id}-1`, `${id}-2`]} aria-label={`${channel} with ${name}`}>
       <ChatMessageGroup direction="in" sender={name}><ChatBubble messageId={`${id}-1`} sender={name} direction="in" time="11:02" text={ask} /></ChatMessageGroup>
@@ -130,7 +130,13 @@ function ChannelsExample() {
 }
 
 export const { meta, examples } = defineExamples({
-  component: "ChatThread", category: "data-display", status: "beta",
+  component: "ChatThread",
+  samples: {
+    ChatComposerShell: `<ChatComposerShell editor={<Textarea aria-label="Message" />} trailing={<Button size="sm">Send</Button>} />`,
+    ChatDaySeparator: `<ChatDaySeparator>Today</ChatDaySeparator>`,
+    ChatSystemNotice: `<ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>`,
+    ChatUnreadDivider: `<ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>`,
+  }, category: "data-display", status: "beta",
   description: "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
   subcomponents: ["ChatBubble", "ChatMessageGroup", "ChatDaySeparator", "ChatUnreadDivider", "ChatSystemNotice", "ChatComposerShell"],
   whenToUse: ["Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.", "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.", "Look: theme.chat; outgoing \"brand\" is a soft tint.", "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.", "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.", "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.", "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.", "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.", "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.", "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."],

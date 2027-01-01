@@ -29,6 +29,22 @@ Consumer-formatted values. No arithmetic, parsing, currencies or approval logic 
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ReviewValues, ReviewRow, ReviewSummaryButton } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+      <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+    </ReviewRow>
+  );
+}
+```
+
 See [ReviewRow](https://kit.revido.co/components/review-row.md) for the complete composition.
 
 ## Examples
@@ -40,7 +56,9 @@ Shows ReviewValues in the ReviewRow pattern. Use it when composing that part of 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ReviewValues items={[{ label: "Status", value: "Ready" }]} />
+<ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+  <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+</ReviewRow>
 ```
 
 ## Tokens
@@ -56,7 +74,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -112,7 +130,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `review-values/wide-and-narrow` — Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values. (documented: Prop context is not a literal or binding.)
+- `review-values/sample` — A short, complete ReviewValues.
 
 ## Unsupported props
 

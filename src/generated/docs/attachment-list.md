@@ -39,6 +39,25 @@ A wrapping row of draft chips or sent file cards. Use chips beneath a composer a
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AttachmentList } from "@revido/kit";
+
+export function Example() {
+  return (
+    <AttachmentList
+      items={[
+        { id: "report", name: "report.pdf", type: "application/pdf", size: 248000 },
+        { id: "notes", name: "notes.txt", type: "text/plain", size: 1200 },
+      ]}
+    />
+  );
+}
+```
+
 See [AttachmentChip](https://kit.revido.co/components/attachment-chip.md) for the complete composition.
 
 ## Examples
@@ -71,7 +90,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -266,7 +285,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `attachment-list/ready-draft` — A queued document with a remove action. (documented: Prop item is not a literal or binding.)
+- `attachment-list/sample` — A short, complete AttachmentList.
 
 ## Unsupported props
 

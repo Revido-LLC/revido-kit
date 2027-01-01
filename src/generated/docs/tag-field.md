@@ -43,6 +43,7 @@ RecipientField, for choices from a fixed list MultiComboBox, for one value TextF
 | `className` | `string` |  | Classes for the field root. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | One short sentence of help under the field. |
 | `errorMessage` | `string` |  | Error from the form. Shown instead of the description, and wins over a `validate` message. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `id` | `string` |  | Id of the text input; the label points at it. |
 | `isDisabled` | `boolean` |  | Disables typing and hides the remove buttons. |
 | `isRequired` | `boolean` |  | Marks the label as required with the Kit asterisk. |
@@ -52,6 +53,25 @@ RecipientField, for choices from a fixed list MultiComboBox, for one value TextF
 | `placeholder` | `string` |  | Hint shown in the empty input while there are no tags. |
 | `size` | `ControlSize` | `"md"` | Control size, like TextField. |
 | `validate` | `((tag: string) => string)` |  | Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { TagField } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [tags, setTags] = useState(["Urgent", "Website"]);
+
+  return (
+    <TagField label="Tags" value={tags} onChange={setTags} />
+  );
+}
+```
 
 ## Examples
 
@@ -91,7 +111,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -103,6 +123,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "value": {
       "type": "array",
       "items": {
@@ -197,7 +222,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `tag-field/keywords` — Type a keyword and press Enter or a comma; paste a list to add several; Backspace removes the last one. (documented: Prop value is not a literal or binding.)
+- `tag-field/sample` — A short, complete TagField.
 
 ## Unsupported props
 

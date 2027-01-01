@@ -96,6 +96,8 @@ export interface RegistryComponent {
   playgroundLayout?: "center" | "fill";
   /** Examples file, relative to the repository root. */
   source: string;
+  /** A complete file with its imports that runs as it is, where the component has a short sample. */
+  sample?: string;
   examples: RegistryExample[];
   props: PropDoc[];
 }
@@ -119,20 +121,10 @@ export interface SearchIndexEntry {
   content: string;
 }
 
-/** Parts absent from a parent's snippets still get a real copyable usage shape. */
+/** Parts absent from a parent's snippets and samples still get a real copyable usage shape. */
 const PART_EXAMPLES: Record<string, string> = {
-  ChatSystemNotice: `<ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>`,
-  ChatUnreadDivider: `<ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>`,
   ConversationOutline: `<ConversationOutline items={questions} scrollContainer={scrollRef} />`,
   ConversationOutlineButton: `<ConversationOutlineButton items={questions} scrollContainer={scrollRef} />`,
-  MessageCopyButton: `<MessageCopyButton text="The assistant answer" />`,
-  MessageMark: `<MessageMark tone="brand" />`,
-  RecordCard: `<RecordCard summary={recordSummary} />`,
-  RecordPeek: `<RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />`,
-  RecordProvider: `<RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>`,
-  ReviewSummaryButton: `<ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>`,
-  ReviewValues: `<ReviewValues items={[{ label: "Status", value: "Ready" }]} />`,
-  TableFooter: `<Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>`,
 };
 
 interface LoadedExamples {
@@ -554,6 +546,7 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
     }
     lines.push("");
   }
+  if (c.sample) lines.push("## Sample", "", "Short and complete, with made-up data.", "", "```tsx", c.sample.trim(), "```", "");
   if (c.composedWith) lines.push(`See [${c.composedWith}](${HUB}/components/${toSlug(c.composedWith)}.md) for the complete composition.`, "");
   if (c.examples.length) {
     lines.push("## Examples", "");
@@ -616,7 +609,7 @@ function renderLlms(components: RegistryComponent[]): string {
     "## Find a component",
     "",
     "- `npx @revido/kit find <words>` searches the installed Kit; `npx @revido/kit docs <Component>` prints its page. Both read the version in node_modules.",
-    "- `npx @revido/kit init` sets up an app: stylesheet, lint rules, provider and check script. `npx @revido/kit check` scores how far the app uses the Kit, lists each place that does not with its fix, and fails on new ones.",
+    "- `npx @revido/kit init` sets up an app: the package, stylesheet, lint rules, provider and check script. `npx @revido/kit check` scores how far the app uses the Kit, lists each place that does not with its fix, and fails on new ones.",
     "- `@revido/kit/skill/references/components.md` lists when to use, and when not to use, every component.",
     "",
     "## Tokens",
@@ -818,6 +811,8 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
       }),
     ) as RegistryComponent;
   });
+  /** Bare sample code by component and part name. */
+  const samples = new Map(loaded.flatMap(({ meta }) => Object.entries(meta.samples ?? {})));
   const byName = new Map(roots.map((entry) => [entry.component, entry]));
   const childPreviews = new Map(loaded.map(({ meta }) => [meta.component, meta.subcomponentPreviews]));
   const childEntries: RegistryComponent[] = roots.flatMap((parent) => parent.subcomponents
@@ -848,13 +843,26 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         examples: [{
           name: chosen?.name ?? `${name} part`,
           description: namedPreview && chosen?.description ? chosen.description : `Shows ${name} in the ${parent.component} pattern. Use it when composing that part of ${parent.component}.`,
-          code: chosen?.code ?? PART_EXAMPLES[name] ?? `<${name} />`,
+          code: chosen?.code ?? samples.get(name) ?? PART_EXAMPLES[name] ?? `<${name} />`,
           recipe: namedPreview ? chosen?.recipe : undefined,
         }],
         props: info?.props ?? [],
       };
     }));
   const components = [...roots, ...childEntries].sort((a, b) => a.component.localeCompare(b.component));
+  const exampleSources = new Map(roots.map(({ source }) => [source, importSources(readFileSync(resolve(root, source), "utf8"), (name) => publicPaths.get(name))] as const));
+  // What other example files import, for code that names a hook or an icon its own file does not use.
+  const sharedSources = commonSources([...exampleSources.values()]);
+  // The example file knows its packages (React, icons, dates); every other Kit name has one public entry.
+  const componentFile = (c: RegistryComponent, code: string, header: string) => exampleComponent(code, {
+    header,
+    own: { name: c.component, path: c.importPath ?? "@revido/kit", isTypeOnly: c.isTypeOnly },
+    sources: new Map([...sharedSources, ...publicPaths, ...(exampleSources.get(c.source) ?? [])]),
+  });
+  for (const c of components) {
+    const code = samples.get(c.component);
+    if (code) c.sample = componentFile(c, code, "");
+  }
 
   const registry: Registry = {
     $description: "Revido Kit component registry. Generated by scripts/build-docs.ts from *.examples.tsx + TypeScript; do not edit.",
@@ -863,7 +871,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   };
 
   const version = (JSON.parse(readFileSync(resolve(root, "package.json"), "utf8")) as { version: string }).version;
-  const manifest = buildManifest(roots, types, version, await loadActionDeclarations(SRC));
+  const manifest = buildManifest(roots, types, version, await loadActionDeclarations(SRC), samples);
   const readinessReport = [
     "# Agent readiness by component",
     "",
@@ -902,14 +910,9 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   ];
 
   /** shadcn-compatible private registry items (`@revido/kit/r.json`). */
-  const exampleSources = new Map(roots.map(({ source }) => [source, importSources(readFileSync(resolve(root, source), "utf8"), (name) => publicPaths.get(name))] as const));
-  // What other example files import, for code that names a hook or an icon its own file does not use.
-  const sharedSources = commonSources([...exampleSources.values()]);
   const shadcnItems = Object.fromEntries(
     components.map((c) => {
       const example = c.examples[0]?.code ?? `<${c.component} />`;
-      // The example file knows its packages (React, icons, dates); every other Kit name has one public entry.
-      const sources = new Map([...sharedSources, ...publicPaths, ...(exampleSources.get(c.source) ?? [])]);
       const item = {
         $schema: "https://ui.shadcn.com/schema/registry-item.json",
         name: c.slug,
@@ -924,11 +927,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           {
             path: `components/${c.slug}.tsx`,
             type: "registry:ui",
-            content: c.examples.find(item => item.recipe)?.recipe ?? exampleComponent(example, {
-              header: `// Install: pnpm add @revido/kit\n// Docs: ${HUB}/components/${c.slug}\n`,
-              own: { name: c.component, path: c.importPath ?? "@revido/kit", isTypeOnly: c.isTypeOnly },
-              sources,
-            }),
+            content: c.examples.find(item => item.recipe)?.recipe ?? componentFile(c, example, `// Install: pnpm add @revido/kit\n// Docs: ${HUB}/components/${c.slug}\n`),
           },
         ],
         meta: {

@@ -2,6 +2,7 @@
 import { act, cleanup, createEvent, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { touchTarget, touchTargetBlock } from "../../lib/control-styles";
 import { Switch, switchTrackClassName } from "./switch";
 import { PropertyField } from "../property/property-field";
 import { PropertyRailContext } from "../../lib/property-context";
@@ -126,4 +127,44 @@ describe("Switch", () => {
     expect(container.querySelector('[data-slot="switch"]')).toHaveClass("h-control-height-lg");
     expect(container.querySelector('[data-slot="switch-track"]')).toHaveClass("h-(--size-step-4-5)");
   });
+});
+
+describe("Switch thumb", () => {
+  it.each(["sm", "md"] as const)("moves to the other end in right-to-left text at size %s", (size) => {
+    const { container } = render(<Switch size={size} aria-label="Active" defaultSelected />);
+    const thumb = container.querySelector('[data-slot="switch-thumb"]')!;
+    const step = size === "sm" ? "translate-x-3" : "translate-x-3.5";
+    expect(thumb).toHaveClass(step, `rtl:-${step}`);
+  });
+
+  it("takes the text color of the brand only on the brand fill", () => {
+    const { container } = render(<Switch aria-label="Active" />);
+    const thumb = container.querySelector('[data-slot="switch-thumb"]')!;
+    expect(thumb).not.toHaveClass("bg-primary-foreground");
+    fireEvent.click(screen.getByRole("switch"));
+    expect(thumb).toHaveClass("bg-primary-foreground");
+  });
+});
+
+it("starts on the line of the fields above it, with its help under its label", () => {
+  const { container, rerender } = render(<Switch description="Help">Active</Switch>);
+  const root = () => container.querySelector('[data-slot="switch"]')!;
+  expect(root()).not.toHaveClass("px-1");
+  expect(root().className).not.toMatch(/(^| )ps-/);
+  // Track and gap: 32 + 8, and 28 + 8 for the small track.
+  expect(screen.getByText("Help")).toHaveClass("ps-10");
+  for (const size of ["sm", "compact"] as const) {
+    rerender(<Switch size={size} description="Help">Active</Switch>);
+    expect(screen.getByText("Help")).toHaveClass("ps-9");
+  }
+});
+
+it("has 44px to press on touch screens with a label, and keeps the links in its description above that", () => {
+  const { container } = render(<Switch description={<a href="#more">More</a>}>Active</Switch>);
+  expect(container.querySelector('[data-slot="switch"]')).toHaveClass("relative", ...touchTargetBlock.split(" "));
+  expect(container.querySelector('[slot="description"]')).toHaveClass("pointer-coarse:[&_:is(a,button)]:relative");
+});
+it("has 44px to press on touch screens without a label", () => {
+  const { container } = render(<Switch aria-label="Active" size="sm" />);
+  expect(container.querySelector('[data-slot="switch"]')).toHaveClass("relative", ...touchTarget.split(" "));
 });

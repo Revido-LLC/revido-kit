@@ -11,6 +11,7 @@ import {
 } from "react-aria-components";
 import { BreadcrumbCurrentActionContext, BreadcrumbParentContext } from "../../lib/breadcrumb-context";
 import { cn } from "../../lib/cn";
+import { touchTargetBlock } from "../../lib/control-styles";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
 import { useFittedTail } from "./use-fitted-tail";
 
@@ -74,7 +75,9 @@ function textOf(item: BreadcrumbItem) {
  */
 /** Ghost-button crumb: hover and press backgrounds like a ghost button; the current page stays plain. */
 const CRUMB = cn(
-  "inline-flex min-w-0 cursor-pointer items-center truncate rounded-button text-foreground-tertiary outline-none",
+  // The label cuts its own text; the crumb cuts only sideways, or it would cut the area to press above and below it too.
+  "relative inline-flex min-w-0 cursor-pointer items-center overflow-x-clip whitespace-nowrap rounded-button text-foreground-tertiary outline-none",
+  touchTargetBlock,
   "transition-[background-color,color] duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active pressed:text-foreground",
   "focus-visible:ring-2 focus-visible:ring-ring",
@@ -83,9 +86,18 @@ const CRUMB = cn(
 
 const SEPARATOR = "shrink-0 text-foreground-quaternary";
 
-/** Everything that changes with `size`, in one place. */
-const SIZES: Record<BreadcrumbsSize, { list: string; crumb: string; separator: string; overflow: string; ellipsis: string }> = {
+/**
+ * Everything that changes with `size`, in one place. `breakout` keeps the text of the first crumb on the edge of the page,
+ * so only its fill for hover, press and focus sticks out; `overflowBreakout` does it for a trail that starts with "…".
+ */
+const SIZES: Record<BreadcrumbsSize, { breakout: string; overflowBreakout: string; list: string; crumb: string; separator: string; overflow: string; ellipsis: string }> = {
   default: {
+    breakout:
+      // position-exception: the fill of the first crumb sticks out of the page edge
+      "-start-1.5",
+    overflowBreakout:
+      // position-exception: the fill of the first crumb sticks out of the page edge
+      "-start-1",
     list: "text-body",
     crumb: "h-(--size-step-6) px-1.5",
     separator: "size-(--size-step-3-5)",
@@ -93,6 +105,12 @@ const SIZES: Record<BreadcrumbsSize, { list: string; crumb: string; separator: s
     ellipsis: "size-(--size-step-4)",
   },
   medium: {
+    breakout:
+      // position-exception: the fill of the first crumb sticks out of the page edge
+      "-start-1.5",
+    overflowBreakout:
+      // position-exception: the fill of the first crumb sticks out of the page edge
+      "-start-1.5",
     list: "text-base font-semibold",
     crumb: "h-(--size-step-7) px-1.5",
     separator: "size-(--size-step-4)",
@@ -100,6 +118,12 @@ const SIZES: Record<BreadcrumbsSize, { list: string; crumb: string; separator: s
     ellipsis: "size-(--size-step-4)",
   },
   large: {
+    breakout:
+      // position-exception: the fill of the first crumb sticks out of the page edge
+      "-start-2",
+    overflowBreakout:
+      // position-exception: the fill of the first crumb sticks out of the page edge
+      "-start-1.5",
     list: "text-xl font-semibold",
     crumb: "h-(--size-step-8) px-2",
     separator: "size-(--size-step-5)",
@@ -180,7 +204,7 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
   }
 
   return (
-    <nav ref={navRef} aria-label={ariaLabel} data-slot="breadcrumbs" data-size={size} className={cn("min-w-0", className)}>
+    <nav ref={navRef} aria-label={ariaLabel} data-slot="breadcrumbs" data-size={size} className={cn("relative min-w-0", entries[0]?.kind === "overflow" ? sizes.overflowBreakout : sizes.breakout, className)}>
       {endsAtCurrent ? (
         <AriaBreadcrumbs items={entries} className={cn("flex min-w-0 items-center gap-0.5", sizes.list)}>
           {(entry) => (

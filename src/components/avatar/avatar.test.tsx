@@ -176,6 +176,15 @@ describe("AvatarGroup", () => {
   });
 });
 
+describe("covered avatars in a group", () => {
+  it("moves the initial of a covered avatar into the part that shows, and not of the last one", () => {
+    const { container } = render(<AvatarGroup size="xs"><Avatar name="Ada" /><Avatar name="Ben" /></AvatarGroup>);
+    const [covered, last] = container.querySelectorAll('[data-slot="avatar-group"] > span');
+    expect(covered).toHaveClass("w-(--size-step-3-5)", "[&_[data-slot=avatar-fallback]]:pe-(--size-step-0-5)");
+    expect(last!.className).not.toContain("avatar-fallback");
+  });
+});
+
 describe("Avatar badge", () => {
   const badge = <svg data-testid="mark" />;
 

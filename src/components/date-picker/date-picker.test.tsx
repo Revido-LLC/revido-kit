@@ -188,7 +188,7 @@ describe("DatePicker", () => {
     const onChange = vi.fn();
     render(<DatePicker label="Due date" defaultValue={parseDate("2026-10-09")} onChange={onChange} />);
     fireEvent.click(screen.getByRole("button", { name: /Calendar/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Choose year, 2026" }));
     fireEvent.click(screen.getByRole("button", { name: "2030" }));
     fireEvent.click(screen.getByRole("button", { name: "Jan" }));

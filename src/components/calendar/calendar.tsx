@@ -14,8 +14,9 @@ import {
   type CalendarDate,
 } from "@internationalized/date";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { m, useAnimationControls, useReducedMotion } from "motion/react";
-import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from "react";
+import { useAnimationControls, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from "react";
 import {
   Button as AriaButton,
   Calendar as AriaCalendar,
@@ -58,10 +59,25 @@ function useCalendarState(): { state: AnyCalendarState | RangeState; range: Rang
 
 // ── Header ──────────────────────────────────────────────────────────────────
 
-/** `size="lg"`: every target is at least 44px on touch screens. */
-const LargeContext = createContext(false);
 const touchHeight = "pointer-coarse:h-(--size-step-11)";
 const touchSquare = "pointer-coarse:size-(--size-step-11)";
+/**
+ * How large a day is on touch screens. The days of one month take 44px where seven of them fit the screen, and never less
+ * than they have with a mouse (`fit`). Several months side by side only take the room with `size="lg"`, where the app
+ * counts on it.
+ */
+const dayTouchSize = ({ isLarge, multiMonth }: Pick<CellContext, "isLarge" | "multiMonth">) => isLarge ? "large" : multiMonth ? "same" : "fit";
+const touchDay = {
+  large: touchSquare,
+  fit: "pointer-coarse:size-[clamp(var(--size-step-9),calc((100vw_-_var(--size-step-16))/7),var(--size-step-11))]",
+  same: undefined,
+};
+/** The cell around the day is as wide as its column, so this is its least width. */
+const touchCell = {
+  large: "pointer-coarse:h-(--size-step-11) pointer-coarse:min-w-(--size-step-11)",
+  fit: "pointer-coarse:h-[clamp(var(--size-step-9),calc((100vw_-_var(--size-step-16))/7),var(--size-step-11))] pointer-coarse:min-w-[clamp(var(--size-step-9),calc((100vw_-_var(--size-step-16))/7),var(--size-step-11))]",
+  same: undefined,
+};
 
 const iconButtonBase = cn(
   "inline-flex size-(--size-step-7) cursor-pointer items-center justify-center rounded-button text-foreground-tertiary outline-none",
@@ -88,9 +104,8 @@ function Caption({
   expanded: boolean;
   onPress: () => void;
 }) {
-  const isLarge = useContext(LargeContext);
   return (
-    <AriaButton slot={null} aria-label={label} aria-expanded={expanded} onPress={onPress} className={cn(captionBase, isLarge && touchHeight)}>
+    <AriaButton slot={null} aria-label={label} aria-expanded={expanded} onPress={onPress} className={cn(captionBase, touchHeight)}>
       {children}
       <ChevronDown
         aria-hidden
@@ -117,9 +132,8 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
   const { state } = useCalendarState();
   const translate = useKitTranslation();
   const dateText = useDateText();
-  const iconButtonClassName = cn(iconButtonBase, useContext(LargeContext) && touchSquare);
+  const iconButtonClassName = cn(iconButtonBase, touchSquare);
   const { start, end } = state.visibleRange;
-  const month = dateText.month(start, "long");
   const title = rangeTitle(dateText, start, end);
   const titleParts = dateText.monthYearParts(start);
   // React Aria names these buttons itself, in its own languages.
@@ -145,7 +159,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
           </AriaButton>
         ) : null}
         {view === "day" ? (
-          <Caption label={t("Choose month, {month}", { month })} expanded={false} onPress={() => setView("month")}>
+          <Caption label={t("Choose month, {month}", { month: dateText.monthYear(start) })} expanded={false} onPress={() => setView("month")}>
             <span className="whitespace-nowrap capitalize">
               {titleParts.map((part, index) => (
                 <span key={index} className={part.type === "year" ? "font-normal tabular-nums text-foreground-tertiary" : undefined}>
@@ -156,7 +170,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
           </Caption>
         ) : (
           <Caption
-            label={view === "month" ? t("Choose year, {year}", { year: start.year }) : t("Back to days")}
+            label={view === "month" ? t("Choose year, {year}", { year: start.year }) : t("Back to days, {year}", { year: start.year })}
             expanded={view === "year"}
             onPress={() => setView(view === "month" ? "year" : "day")}
           >
@@ -207,14 +221,14 @@ const currentSelectionClassName =
   // position-exception: date markers and pickers overlay their calendar cells
   "before:absolute before:inset-0.5 before:rounded-pill before:ring-1 before:ring-inset before:ring-primary-foreground/60 before:content-['']";
 
-function pickerItemClassName(isSelected: boolean, isCurrent: boolean, isLarge: boolean) {
+function pickerItemClassName(isSelected: boolean, isCurrent: boolean) {
   return cn(
     "relative inline-flex h-(--size-step-9) cursor-pointer items-center justify-center rounded-pill text-body outline-none",
     "transition-colors duration-(--duration-fast) ease-standard",
     "focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
-    isLarge && touchHeight,
+    touchHeight,
     isSelected
-      ? "bg-primary font-medium text-primary-foreground hover:bg-primary-hover"
+      ? "bg-primary font-medium text-primary-foreground hover:bg-primary-hover forced-chosen"
       : "text-foreground hover:bg-background-hover pressed:bg-background-active",
     isCurrent && !isSelected && "font-semibold text-primary-text",
     isCurrent && isSelected && currentSelectionClassName,
@@ -236,7 +250,6 @@ function outOfBounds(state: AnyCalendarState | RangeState, first: CalendarDate, 
 function MonthPicker({ onDone }: { onDone: () => void }) {
   const { state } = useCalendarState();
   const dateText = useDateText();
-  const isLarge = useContext(LargeContext);
   const label = useKitTranslation()("Month");
   const now = today(state.timeZone);
   return (
@@ -253,7 +266,7 @@ function MonthPicker({ onDone }: { onDone: () => void }) {
                 onChange(item.id);
                 onDone();
               }}
-              className={pickerItemClassName(item.id === value, isSameMonth(item.date, now), isLarge)}
+              className={pickerItemClassName(item.id === value, isSameMonth(item.date, now))}
             >
               {/* copy-exception: en-GB abbreviates September as "Sept"; keep every month at three letters. */}
               <span className="capitalize">{dateText.customMonth(item.date.month, "short", item.date.calendar.identifier) ?? (item.formatted === "Sept" ? "Sep" : item.formatted)}</span>
@@ -267,7 +280,6 @@ function MonthPicker({ onDone }: { onDone: () => void }) {
 
 function YearPicker({ onDone }: { onDone: () => void }) {
   const { state } = useCalendarState();
-  const isLarge = useContext(LargeContext);
   const label = useKitTranslation()("Year");
   const now = today(state.timeZone);
   return (
@@ -284,7 +296,7 @@ function YearPicker({ onDone }: { onDone: () => void }) {
                 onChange(item.id);
                 onDone();
               }}
-              className={cn(pickerItemClassName(item.id === value, item.date.year === now.year, isLarge), "tabular-nums")}
+              className={cn(pickerItemClassName(item.id === value, item.date.year === now.year), "tabular-nums")}
             >
               {item.formatted}
             </AriaButton>
@@ -312,12 +324,13 @@ function cellClassName(state: CalendarCellRenderProps, date: CalendarDate, { ran
   const rowStart = weekday === 0 || date.day === 1;
   const rowEnd = weekday === 6 || date.day === date.calendar.getDaysInMonth(date);
   return cn(
-    "group/cell relative flex size-(--size-step-9) cursor-pointer items-center justify-center outline-none",
-    isLarge && touchSquare,
+    "group/cell relative flex h-(--size-step-9) w-full min-w-(--size-step-9) cursor-pointer items-center justify-center outline-none",
+    touchCell[dayTouchSize({ isLarge, multiMonth })],
     inBand && !isSelectionStart && !isSelectionEnd && "bg-primary-subtle",
     // Range ends: the band starts/stops at the middle of the cell, behind the cobalt cap.
     inBand && isSelectionStart && "bg-linear-to-r rtl:bg-linear-to-l from-transparent from-50% to-primary-subtle to-50%",
     inBand && isSelectionEnd && "bg-linear-to-l rtl:bg-linear-to-r from-transparent from-50% to-primary-subtle to-50%",
+    inBand && "forced-track",
     inBand && rowStart && "rounded-s-pill",
     inBand && rowEnd && "rounded-e-pill",
     isOutsideMonth && (multiMonth ? "invisible" : "pointer-events-none"),
@@ -326,7 +339,7 @@ function cellClassName(state: CalendarCellRenderProps, date: CalendarDate, { ran
 }
 
 /** The number inside the cell: hover, today and the selected cap. */
-function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { range, isLarge, locale }: CellContext) {
+function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { range, multiMonth, isLarge, locale }: CellContext) {
   const {
     isSelected,
     isSelectionStart,
@@ -344,12 +357,12 @@ function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { rang
   const muted = isDisabled || isUnavailable || isOutsideMonth;
   return cn(
     "relative flex size-(--size-step-9) items-center justify-center rounded-pill text-body tabular-nums",
-    isLarge && touchSquare,
+    touchDay[dayTouchSize({ isLarge, multiMonth })],
     "transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard",
     !isCap && (isWeekend(date, locale) ? "text-foreground-secondary" : "text-foreground"),
     !isCap && !muted && isHovered && (isSelected ? "bg-background-selected" : "bg-background-hover"),
     !isCap && !muted && isPressed && "bg-background-active",
-    isCap && "bg-primary font-semibold text-primary-foreground",
+    isCap && "bg-primary font-semibold text-primary-foreground forced-chosen",
     isCap && isHovered && "bg-primary-hover",
     isCap && isInvalid && "bg-destructive text-destructive-foreground",
     // A selected today uses inner contrast instead of placing a dot on the fill.
@@ -393,7 +406,7 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
   const month = state.visibleRange.start.add({ months: offset });
   const monthLabel = dateText.monthYear(month);
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 max-sm:flex-1">
       {label ? (
         <div aria-hidden className="text-center text-xs font-medium capitalize text-foreground-secondary">
           {monthLabel}
@@ -402,7 +415,8 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
       <CalendarGrid
         offset={{ months: offset }}
         weekdayStyle="short"
-        className="border-collapse [&_td]:p-0 [&_td]:py-0.5"
+        // On a phone the calendar is as wide as its place, and the days spread over it.
+        className="border-collapse max-sm:w-full [&_td]:p-0 [&_td]:py-0.5"
         // React Aria's own label wins over a prop, so its month is replaced on the element.
         {...(dateText.isTranslated ? { render: (props) => <table {...props} aria-label={props["aria-label"]?.replace(dateText.nativeMonthYear(month), () => monthLabel)} /> } : {})}
       >
@@ -443,7 +457,6 @@ function CalendarFooter({ hidden }: { hidden: boolean }) {
   const t = useKitMessages();
   const { state, range } = useCalendarState();
   const dateText = useDateText();
-  const isLarge = useContext(LargeContext);
   const now = today(state.timeZone);
   const todayUnavailable = state.isCellUnavailable(now) || state.isInvalid(now);
 
@@ -475,7 +488,7 @@ function CalendarFooter({ hidden }: { hidden: boolean }) {
           state.setFocusedDate(now);
           if (!range) (state as AnyCalendarState).selectDate(now);
         }}
-        className={cn(footerButtonBase, isLarge && touchHeight)}
+        className={cn(footerButtonBase, touchHeight)}
       >
         {t("Today")}
       </AriaButton>
@@ -515,7 +528,6 @@ export const defaultRangePresets: RangePreset[] = [
 function Presets({ presets }: { presets: RangePreset[] }) {
   const t = useKitMessages();
   const { state, range } = useCalendarState();
-  const isLarge = useContext(LargeContext);
   if (!range) return null;
   const now = today(state.timeZone);
   const value = range.value;
@@ -538,7 +550,7 @@ function Presets({ presets }: { presets: RangePreset[] }) {
               "inline-flex h-control-compact w-full cursor-pointer items-center rounded-control px-2 text-start text-body outline-none",
               "transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-2 focus-visible:ring-ring",
               "disabled:cursor-not-allowed disabled:opacity-50",
-              isLarge && touchHeight,
+              touchHeight,
               active
                 ? "bg-background-selected font-medium text-foreground"
                 : "text-foreground-secondary hover:bg-background-hover hover:text-foreground",
@@ -637,13 +649,12 @@ function CalendarBody({
   };
 
   return (
-    <LargeContext value={size === "lg"}>
       <div ref={bodyRef} className="flex flex-col gap-3 sm:flex-row" onKeyDown={onKeyDown}>
         {presets?.length ? <Presets presets={presets} /> : null}
         <div className="flex min-w-0 flex-col gap-3">
           <CalendarHeader view={view} setView={setView} />
           <div className="min-w-(--size-step-64)">
-            <m.div animate={controls} initial={false} className={cn("gap-4", view === "day" ? "flex" : "hidden")}>
+            <m.div animate={controls} initial={false} className={cn("gap-4", view === "day" ? "flex flex-wrap" : "hidden")}>
               {Array.from({ length: visibleMonths }, (_, offset) => (
                 <MonthGrid key={offset} offset={offset} ctx={ctx} label={visibleMonths > 1} />
               ))}
@@ -667,7 +678,6 @@ function CalendarBody({
           {showFooter ? <CalendarFooter hidden={view !== "day"} /> : null}
         </div>
       </div>
-    </LargeContext>
   );
 }
 
@@ -682,13 +692,13 @@ export type CalendarSize = "md" | "lg";
 interface CalendarExtras {
   /** IANA zone that decides which day is today, for example the one of the shop being booked. @default the zone of the value, else of the browser */
   timeZone?: string;
-  /** `md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens. */
+  /** On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too. */
   size?: CalendarSize;
   ref?: Ref<HTMLDivElement>;
   className?: string;
   /** Shown under the grid while the value is invalid. */
   errorMessage?: string;
-  /** Months shown side by side (1–3). Default 1. */
+  /** Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1. */
   visibleMonths?: 1 | 2 | 3;
   /** The "Today" button and selection summary under the grid. Default true. */
   showFooter?: boolean;
@@ -781,7 +791,7 @@ export function RangeCalendar<T extends DateValue>({
       ref={ref}
       visibleDuration={{ months: visibleMonths }}
       data-slot="range-calendar"
-      className={cn("w-fit", className)}
+      className={cn("w-fit max-w-full max-sm:w-full", className)}
     >
       <CalendarBody
         name={props["aria-label"]}

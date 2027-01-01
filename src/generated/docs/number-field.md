@@ -19,12 +19,11 @@ allow are rounded when the field loses focus.
 Use for any numeric value a person types: `{ style: "currency", currency: "EUR" }`
 for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
 codes (use a text input) and not for rough values (use Slider).
-Replaces the ERP's FormattedNumberInput.
 
 ## When to use
 
 - Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
-- ERP rates, capacity, estimates, billing and time entry.
+- Rates, capacity, estimates, billing and time entry.
 
 ## When not to use
 
@@ -47,12 +46,13 @@ Replaces the ERP's FormattedNumberInput.
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `inputMode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
 | `separators` | `NumberSeparators` |  | The characters numbers are written with, such as `{ decimal: ",", group: "." }`. Default: the locale's. Set them for a language the browser has no number data for (Chromium then quietly uses English), such as Albanian. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
-| `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's languages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other. |
+| `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. On touch screens they stand further apart where the field has room, so each has 44px to press. Their names follow React Aria's languages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px for tables and toolbars, or `lg` 40px for touch, with 44px − / + buttons at the sides. |
 | `startAdornment` | `ReactNode` |  | Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the number field; choose the variant that matches its context and emphasis. |
@@ -162,6 +162,11 @@ Usage fragment · Supply the application values shown below.
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
     },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "description": {
       "x-kit": "node",
       "description": "One short sentence of help under the control."
@@ -247,7 +252,7 @@ Usage fragment · Supply the application values shown below.
     },
     "showStepper": {
       "type": "boolean",
-      "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
+      "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. On touch screens they stand further apart\nwhere the field has room, so each has 44px to press. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
       "default": false
     },
     "placeholder": {

@@ -67,7 +67,7 @@ Usage fragment · Supply the application values shown below.
       href: "/clients",
       pendingLabel: "Still to link",
       pending: [
-        { id: "acme", name: "Acme Corp", href: "/clients/acme" },
+        { id: "willow", name: "Willow Clinic", href: "/clients/willow" },
         { id: "northwind", name: "Northwind", href: "/clients/northwind" },
         { id: "solstice", name: "Solstice", href: "/clients/solstice" },
         { id: "harbor", name: "Harbor Labs", href: "/clients/harbor" },

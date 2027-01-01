@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ComponentProps } from "react";
 import { useFocusManager, FocusScope } from "react-aria";
-import { useMediaQuery } from "../../lib/use-media-query";
+import { useIsBelow } from "../../lib/viewport-scope";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { cn } from "../../lib/cn";
 
@@ -17,9 +17,9 @@ export interface ResponsivePanelProps extends Omit<ComponentProps<"div">, "role"
   onDismiss?: () => void;
 }
 
-/** Responsive presentation and focus containment, without owning data or save policy. */
+/** Responsive presentation and focus containment, without owning data or save policy. In a `KitViewportScope` it follows that region, and covers it while it is a modal. */
 export function ResponsivePanel({ label, active = true, modalBelow = "sm", onDismiss, onKeyDown, className, children, ref, ...props }: ResponsivePanelProps) {
-  const narrow = useMediaQuery(modalBelow === "md" ? "(max-width: 767px)" : "(max-width: 639px)");
+  const narrow = useIsBelow(modalBelow === "md" ? 48 : 40);
   const modal = active && Boolean(modalBelow) && narrow;
   return <FocusScope contain={modal}><PanelContent {...props} ref={ref} label={label} modal={modal} onDismiss={onDismiss} onKeyDown={onKeyDown} className={className}>{children}</PanelContent></FocusScope>;
 }

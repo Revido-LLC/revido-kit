@@ -1,11 +1,13 @@
 # PeekTitle
 
-> PeekTitle is a part of Peek.
+> Names the record in a Peek, and names the panel for screen readers.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekTitle } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-title
+
+Names the record in a Peek, and names the panel for screen readers.
 
 ## When to use
 

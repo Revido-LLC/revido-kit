@@ -41,7 +41,7 @@ function violations(file: string, source: string): string[] {
         const breakout = breakoutFiles.has(file)
           && knownSite
           && (line > 0 && lines[line - 1]?.includes("spacing-exception: breakout — padding cannot widen a child"))
-          && /^-mx-4$|^md:-mx-6$/.test(token);
+          && /^-mx-4$|^(?:at-)?md:-mx-6$/.test(token);
         if (!breakout) results.push(`${file}:${line + 1}: ${token}`);
       }
     }

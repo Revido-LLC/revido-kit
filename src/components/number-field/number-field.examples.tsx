@@ -32,7 +32,7 @@ export const { meta, examples } = defineExamples(
       "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
     whenToUse: [
       'Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.',
-      "ERP rates, capacity, estimates, billing and time entry.",
+      "Rates, capacity, estimates, billing and time entry.",
     ],
     whenNotToUse: [
       "IDs, phone numbers, postcodes — use a text input.",

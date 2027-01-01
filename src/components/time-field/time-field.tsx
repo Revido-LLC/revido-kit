@@ -3,13 +3,12 @@
 import type { Ref } from "react";
 import {
   TimeField as AriaTimeField,
-  DateInput,
   Group,
   type TimeFieldProps as AriaTimeFieldProps,
   type TimeValue,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { KitDateSegment } from "../date-picker/date-segment";
+import { KitDateInput, KitDateSegment } from "../date-picker/date-segment";
 import {
   FieldHelp,
   FieldLabel,
@@ -60,18 +59,19 @@ export function TimeField<T extends TimeValue = TimeValue>({
   controlClassName,
   size = "md",
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   ...props
 }: TimeFieldProps<T>) {
   return (
     <AriaTimeField {...props} ref={ref} data-slot="time-field" className={cn(fieldStyles.root, className)}>
-      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       <Group data-slot="time-field-control" className={cn(fieldControlVariants({ size }), controlClassName)}>
         {/* Not flex: the parts are one piece of text, so that right to left the hour still comes before the minutes. */}
-        <DateInput data-slot="time-field-input" className="min-w-0 flex-1 whitespace-nowrap">
+        <KitDateInput data-slot="time-field-input" className="min-w-0 flex-1 whitespace-nowrap">
           {(segment) => <KitDateSegment segment={segment} className={size === "lg" ? touchSegment : undefined} />}
-        </DateInput>
+        </KitDateInput>
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
     </AriaTimeField>

@@ -53,6 +53,25 @@ PDFs use the browser's own viewer until the app calls `setPdfLoader`; see `FileP
 | `type` | `string` |  | Media type; extension in `name` is used when absent. |
 | `typeLabel` | `string` |  | Optional explicit type badge label (e.g. `"Signed PDF"`). Defaults to `filePreviewTypeLabel(type, name)`. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { FilePreviewDialog } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [isOpen, setIsOpen] = useState(true);
+
+  return (
+    <FilePreviewDialog isOpen={isOpen} onOpenChange={setIsOpen} title="Report" name="report.pdf" src="/files/report.pdf" type="application/pdf" />
+  );
+}
+```
+
 ## Examples
 
 ### Image spotlight
@@ -113,7 +132,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -267,7 +286,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `file-preview-dialog/image-spotlight` — Shows an image inside the spotlight dialog with type badge and metadata. (documented: Prop isOpen is not a literal or binding.)
+- `file-preview-dialog/sample` — A short, complete FilePreviewDialog.
 
 ## Unsupported props
 

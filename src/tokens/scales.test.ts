@@ -49,7 +49,8 @@ describe("frozen semantic baseline", () => {
   // border-strong separated from input, and hover/active/selected steps widened.
   // primary-hover now moves away from its label colour, so the label keeps AA for any brand.
   // Deliberate look of 0.39.0: larger corners of one family (8/12/16) and brighter soft fills behind icons in light mode.
-  const LOOK_CHANGES = /^(radius|radius-(control|card|dialog)|(destructive|success|warning|info)-subtle)$/;
+  // `info` is a little darker: its text has to read on its own tint over every surface.
+  const LOOK_CHANGES = /^(radius|radius-(control|card|dialog)|info|(destructive|success|warning|info)-subtle)$/;
   const INTERACTIVE_STATE_CHANGES = /^(primary-hover|background-hover|background-active|background-selected|accent|border-strong|sidebar-accent)$/;
 
   it("preserves every resolved value except the deliberate dark-mode, interactive-state and look changes", () => {

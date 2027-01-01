@@ -8,12 +8,14 @@ import { controlInputVariants } from "../../lib/control-styles";
 import type { ControlVariant } from "../../lib/control-styles";
 
 export type EditableTitleMode = "input" | "clickToEdit";
+/** Written out, because a browser gives a button and a text field an alignment of their own. */
+const inheritedAlignment = "[text-align:inherit]";
 const alignment = { start: "text-start", center: "text-center", end: "text-end" } as const;
 
 export interface EditableTitleProps {
   /** Always-visible input, or click-to-edit (shows a button until activated). */
   mode?: EditableTitleMode;
-  /** Keep this alignment in both the displayed title and the editable field. @default "start" */
+  /** Alignment of both the displayed title and the editable field. Without it the title follows the text around it. */
   align?: keyof typeof alignment;
   /** \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. @default "default" */
   size?: "sm" | "md" | "lg" | "default" | "compact";
@@ -57,7 +59,7 @@ export interface EditableTitleProps {
  */
 export function EditableTitle({
   mode = "clickToEdit",
-  align = "start",
+  align,
   size = "md",
   variant = "ghost",
   maxRows = 1,
@@ -75,6 +77,7 @@ export function EditableTitle({
   "aria-label": ariaLabel,
 }: EditableTitleProps) {
   const t = useKitMessages();
+  const aligned = align ? alignment[align] : inheritedAlignment;
   const placeholder = placeholderMessageOverride === undefined ? t("Name…") : placeholderMessageOverride;
   const [editing, setEditing] = useState(mode === "input");
   const [focused, setFocused] = useState(false);
@@ -194,7 +197,7 @@ export function EditableTitle({
           controlInputVariants({ size: null, variant }),
           "min-h-0 resize-none px-0 py-0 font-semibold leading-tight shadow-none",
           "hover:border-border-subtle hover:bg-background-hover/60",
-          alignment[align],
+          aligned,
           size === "compact" || size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl",
           showEllipsis && "text-transparent whitespace-nowrap overflow-hidden",
           !truncate && className,
@@ -214,7 +217,7 @@ export function EditableTitle({
 
               // position-exception: truncated display text overlays the editable input
               "pointer-events-none absolute inset-x-0 top-0 block truncate font-semibold leading-tight text-foreground",
-              alignment[align],
+              aligned,
               size === "compact" || size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl",
               disabled && "opacity-50",
             )}
@@ -244,7 +247,7 @@ export function EditableTitle({
       }}
       className={cn(
         "min-w-0 cursor-text rounded-control border border-transparent font-semibold leading-tight text-foreground outline-none",
-        alignment[align],
+        aligned,
         size === "compact" || size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl",
         truncate ? "truncate" : "line-clamp-2 break-words",
         "transition-colors duration-(--duration-fast) ease-standard",

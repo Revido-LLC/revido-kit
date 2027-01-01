@@ -13,10 +13,13 @@ Use when every option should be visible at once (rule types, destinations).
 For more options or tight space use Select; for on/off use Switch or
 Checkbox; for switching views use segmented Tabs.
 
-Accepts the Radix props the ERP used (`value`, `defaultValue`,
+Accepts the Radix props of the older wrapper (`value`, `defaultValue`,
 `onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.
 Without a `label`/`description` the root is a plain `grid gap-2` around the
 children, exactly like the old Radix wrapper.
+
+On touch screens the options of a group with a label or description stand further apart, and each is 44px high to
+press. In a plain group they stay where the app puts them and reach 4px above and below themselves.
 
 ## When to use
 
@@ -43,6 +46,7 @@ children, exactly like the old Radix wrapper.
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onChange` | `((value: string) => void)` |  | Called with the newly selected value. |
 | `onValueChange` | `((value: string) => void)` |  | Radix compatibility: prefer `onChange`. |
@@ -151,6 +155,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "description": {
       "x-kit": "node",

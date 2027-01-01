@@ -1,11 +1,13 @@
 # TableHead
 
-> TableHead is a part of Table.
+> The name of a column.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableHead } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-head
+
+The name of a column. Align it like the cells under it.
 
 ## When to use
 
@@ -48,7 +50,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>

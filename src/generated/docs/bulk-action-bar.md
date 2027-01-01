@@ -43,6 +43,25 @@ or for page-level primary actions (use PageHeader actions).
 | `isOpen` | `boolean` |  | Controlled visibility. Defaults to `count > 0`. |
 | `overflowActions` | `ReactNode` |  | `MenuItem`s for the ⋯ menu. The menu button only shows when this is set. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { BulkActionBar, Button } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [count, setCount] = useState(3);
+
+  return (
+    <BulkActionBar count={count} onClear={() => setCount(0)} actions={<Button size="sm">Archive</Button>} />
+  );
+}
+```
+
 ## Examples
 
 ### With a selection
@@ -71,7 +90,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -134,7 +153,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `bulk-action-bar/with-a-selection#rows` — Visible actions plus an overflow menu. Pass `useBulkActionBarInset()` as the scroll container's style so the last row stays visible. (documented: Element div is outside the Kit catalog.)
+- `bulk-action-bar/sample` — A short, complete BulkActionBar.
 
 ## Unsupported props
 

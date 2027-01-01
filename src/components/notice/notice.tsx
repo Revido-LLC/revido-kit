@@ -59,6 +59,6 @@ export function Notice({ tone = "neutral", action, actionLayout = "surface", sho
   </>;
   return <div {...props} ref={ref} role={role} data-slot="notice" data-tone={tone} data-emphasis="quiet" className={cn("min-w-0 rounded-control text-xs", treatment.classes, (!actionable || actionLayout === "separate") && "flex flex-wrap items-center gap-2 px-3 py-2", className)}>
     {actionable && actionLayout === "separate" ? <>{showIcon ? <Icon as={treatment.icon} size="sm" tone={treatment.iconTone} /> : null}<span className="min-w-0 flex-1 text-body">{children}</span><Button size="sm" variant={action!.variant ?? "outline"} autoFocus={action!.autoFocus} onPress={action!.onPress} href={action!.href}>{action!.label}</Button></> : actionable ? <Button variant="ghost" size="xs" height="content" aria-label={action!.label} href={action!.href} onPress={action!.onPress}
-      className={cn("w-full gap-2 px-2 py-1.5 text-current", interactiveMotion, "hover:bg-background-hover active:bg-background-active")}>{content}</Button> : content}
+      className={cn("w-full gap-2 px-2 py-1.5 text-current", interactiveMotion, "hover:bg-background-hover hover:text-foreground active:bg-background-active")}>{content}</Button> : content}
   </div>;
 }

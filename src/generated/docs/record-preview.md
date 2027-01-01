@@ -37,6 +37,20 @@ Read-only record preview body; its parent chooses the width.
 | `title` | `string` | `summary?.title` | Record title; defaults to the summary's. |
 | `type` | `RecordType` | `summary?.type` | Record or file type used by record preview; provide it so the correct preview and label can be chosen. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordPreview } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecordPreview type="Project" displayId="WEB-1" title="Website redesign" status={{ label: "In progress", tone: "info" }} properties={[{ label: "Owner", value: "Alex" }]} />
+  );
+}
+```
+
 ## Examples
 
 ### Loaded
@@ -46,7 +60,7 @@ Shows RecordPreview after its data has loaded. Use it to give an inline record c
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div className="w-(--popover-width-md)"><RecordPreview type="feature" displayId="HBR-WEB-1" title="Navigation" status={{ label: "In review", tone: "info" }} properties={properties} /></div>
+<div className="w-(--popover-width-md) max-w-full"><RecordPreview type="feature" displayId="HBR-WEB-1" title="Navigation" status={{ label: "In review", tone: "info" }} properties={properties} /></div>
 ```
 
 ### Loading and error
@@ -56,7 +70,7 @@ Shows loading and error with RecordPreview. Use it to give an inline record chip
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div className="w-(--popover-width-md)"><RecordPreview loading /></div>
+<div className="w-(--popover-width-md) max-w-full"><RecordPreview loading /></div>
 ```
 
 ## Tokens
@@ -74,7 +88,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -347,7 +361,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-preview/loaded` — Shows RecordPreview after its data has loaded. Use it to give an inline record chip a short, non-interactive preview. (documented: Element div is outside the Kit catalog.)
+- `record-preview/sample` — A short, complete RecordPreview.
 
 ## Unsupported props
 

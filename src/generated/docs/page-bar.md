@@ -17,6 +17,8 @@ The title keeps its full text on hover and keyboard focus when truncated.
 The breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and
 to the edge, so more of the title fits.
 
+In an app shown in a part of a page, put a `KitViewportScope` around it: `md` is then the width of that part.
+
 Needs a `PageProvider` above both the bar and the pages. The root carries
 `group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact
 themselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).
@@ -42,7 +44,7 @@ small change on it.
 |---|---|---|---|
 | `crumbs` (required) | `BreadcrumbItem[]` |  | Where the page sits: ancestors first, the current page last. Usually built from the route. The last item is the fallback title; a `PageHeader` title replaces it (e.g. a record's name instead of "Details"). |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
-| `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. |
+| `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`. |
 | `leading` | `ReactNode` |  | Before the title, e.g. `<SidebarTrigger />` (shown below md). |
 | `titleSize` | `PageBarTitleSize` | `"default"` | Type of the page title and of the ancestor trail before it, as one line. `default` is the compact 13px bar title; `large` is the 20px page-title size (as PageHeader's h1) for apps whose bar is the page's only visible title; `medium` is 16px, for such a bar where the title shares its row with other controls. |
 | `trailing` | `ReactNode` |  | After the page actions: app-wide controls (search, notifications, account). |
@@ -155,7 +157,7 @@ Usage fragment · Supply the application values shown below.
         5,
         6
       ],
-      "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+      "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`.",
       "default": 1
     },
     "titleSize": {

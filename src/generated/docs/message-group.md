@@ -41,6 +41,22 @@ after a user turn or model notice. Do not wrap a user message in it.
 | `timeZone` | `string` |  | IANA time zone for the displayed time. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MessageGroup, Message } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessageGroup copyText="Orders leave the same day." model="Assistant" sentAt="2026-10-12T09:30:00Z" timeZone="UTC">
+      <Message from="assistant" author="Assistant">Orders leave the same day.</Message>
+    </MessageGroup>
+  );
+}
+```
+
 See [Message](https://kit.revido.co/components/message.md) for the complete composition.
 
 ## Examples
@@ -52,7 +68,7 @@ Shows MessageGroup in the Message pattern. Use it when composing that part of Me
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
+<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Assistant" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
 ```
 
 ## Tokens
@@ -81,7 +97,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -175,7 +191,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-group/text-with-two-files` — The user text stays in its bubble; sent file cards follow below it. (documented: Prop attachments is not a literal or binding.)
+- `message-group/sample` — A short, complete MessageGroup.
 
 ## Unsupported props
 

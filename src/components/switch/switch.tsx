@@ -3,7 +3,7 @@
 import { useContext, useState, type ReactNode, type Ref } from "react";
 import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlHeight, type ControlSize } from "../../lib/control-styles";
+import { controlHeight, touchTarget, touchTargetBlock, type ControlSize } from "../../lib/control-styles";
 import { railValueInset } from "../../lib/rail-value";
 import { FieldDescription } from "../field/field";
 import { splitDataAttributes } from "../../lib/split-data-attributes";
@@ -26,7 +26,8 @@ export function switchTrackClassName({
   isPressed = false,
 }: Pick<SwitchRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isDisabled"> & Partial<Pick<SwitchRenderProps, "isPressed">>, size: "sm" | "md" = "md") {
   return cn(
-    "inline-flex shrink-0 items-center rounded-pill p-0.5",
+    "inline-flex shrink-0 items-center rounded-pill p-0.5 forced-track",
+    isSelected && "forced-on",
     size === "sm" ? "h-(--size-step-4) w-(--size-step-7)" : "h-(--size-step-4-5) w-(--size-step-8)",
     "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard",
     isSelected ? (isPressed && !isDisabled ? "bg-primary-hover brightness-90" : isHovered && !isDisabled ? "bg-primary-hover" : "bg-primary") : isPressed && !isDisabled ? "bg-foreground-tertiary" : isHovered && !isDisabled ? "bg-foreground-quaternary" : "bg-border-strong",
@@ -42,10 +43,12 @@ function SwitchThumb({ isSelected, size }: Pick<SwitchRenderProps, "isSelected">
       data-slot="switch-thumb"
       data-state={isSelected ? "checked" : "unchecked"}
       className={cn(
-        "pointer-events-none block rounded-pill bg-primary-foreground",
+        "pointer-events-none block rounded-pill",
+        // The text color of the brand belongs on the brand fill only: on a light brand it is nearly black.
+        isSelected ? "bg-primary-foreground forced-on-mark" : "bg-(--gray-0) forced-mark",
         size === "sm" ? "size-(--size-step-3)" : "size-(--size-step-3-5)",
-        "transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-        isSelected ? (size === "sm" ? "translate-x-3" : "translate-x-3.5") : "translate-x-0",
+        "transition-[translate,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+        isSelected ? (size === "sm" ? "translate-x-3 rtl:-translate-x-3" : "translate-x-3.5 rtl:-translate-x-3.5") : "translate-x-0",
       )}
     />
   );
@@ -87,7 +90,9 @@ export interface SwitchProps
  * fields that are submitted later (use Checkbox) or for choosing between
  * views (use segmented Tabs).
  *
- * Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
+ * On touch screens it is 44px high to press, without growing.
+ *
+ * Accepts the Radix props of the older wrapper (`checked`, `defaultChecked`,
  * `onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,
  * and exposes `data-state="checked|unchecked"` on the root.
  */
@@ -140,12 +145,12 @@ export function Switch({
         className={(state) =>
           hasLabel
             ? cn(
-                "relative inline-flex cursor-pointer items-center gap-2 rounded-control px-1 wrap-anywhere text-foreground outline-none",
-                labelledHeight[size], size === "sm" || size === "compact" ? "text-xs" : "text-body",
+                "relative inline-flex cursor-pointer items-center gap-2 rounded-control pe-1 wrap-anywhere text-foreground outline-none",
+                touchTargetBlock, labelledHeight[size], size === "sm" || size === "compact" ? "text-xs" : "text-body",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn("relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control outline-none", controlHeight[size], size === "sm" || size === "compact" ? "min-w-(--size-step-7)" : size === "lg" ? "min-w-(--size-step-10)" : "min-w-(--size-step-8)", state.isDisabled && "cursor-not-allowed", inRailValue && railValueInset, className)
+            : cn("relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control outline-none", touchTarget, controlHeight[size], size === "sm" || size === "compact" ? "min-w-(--size-step-7)" : size === "lg" ? "min-w-(--size-step-10)" : "min-w-(--size-step-8)", state.isDisabled && "cursor-not-allowed", inRailValue && railValueInset, className)
         }
       >
         {(state) =>
@@ -163,7 +168,9 @@ export function Switch({
           )
         }
       </SwitchButton>
-      {description && hasLabel ? <FieldDescription className={size === "sm" ? "ps-8" : "ps-10"}>{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className={cn(
+      // A link in the description stays above the area to press of the switch.
+      "pointer-coarse:[&_:is(a,button)]:relative", size === "sm" || size === "compact" ? "ps-9" : "ps-10")}>{description}</FieldDescription> : null}
     </SwitchField>
   );
 }

@@ -15,6 +15,9 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <div className="w-(--size-step-72) max-w-full"><Pagination total={30} compact itemLabel="tasks" /></div>,
     component: "Pagination",
+    samples: {
+      CursorPagination: `<CursorPagination hasPrevious hasNext summary="21–40 of 96" onPrevious={() => toast("Previous page")} onNext={() => toast("Next page")} />`,
+    },
     category: "navigation",
     status: "stable",
     description: "A shared table and list footer with a range, page numbers and container-aware compact navigation.",

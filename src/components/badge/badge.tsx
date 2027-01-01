@@ -84,6 +84,7 @@ export function Badge({ className, variant: variantProp, tone: toneProp, size, i
       data-slot="badge"
       data-variant={variant}
       data-tone={tone}
+      data-size={size ?? "md"}
       className={cn(badgeVariants({ variant, tone, size }), onlyText && !hasIcon && !quiet && labelTextOnly[size ?? "md"], className)}
       {...props}
     >

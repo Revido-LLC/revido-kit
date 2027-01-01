@@ -44,6 +44,9 @@ function Booking() {
 export const { meta, examples } = defineExamples(
   {
     component: "TimeSlotPicker",
+    samples: {
+      TimeSlotPicker: `<TimeSlotPicker label="Choose a time" slots={[{ start: "2026-10-12T09:00:00Z" }, { start: "2026-10-12T14:30:00Z" }]} timeZone="Europe/Amsterdam" />`,
+    },
     category: "forms",
     status: "beta",
     description: "Choose one free time of a day from a grid of times.",

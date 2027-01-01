@@ -64,6 +64,11 @@ function Inbox() {
 export const { meta, examples } = defineExamples(
   {
     component: "ConversationRow",
+    samples: {
+      ConversationRow: `<ListView aria-label="Inbox">
+  <ConversationRow id="alex" title="Alex" preview="Can we meet on Monday?" time="10:24" leading={<Avatar name="Alex" />} isUnread />
+</ListView>`,
+    },
     category: "data-display",
     status: "beta",
     description: "Inbox row for a ListView: who, when, about what, and the reply that waits.",

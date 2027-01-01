@@ -50,7 +50,7 @@ export interface RecipientFieldsProps extends RecipientFieldBaseProps {
  * Use `variant="plain"` in the header of a composer. For a single list use RecipientField.
  */
 export function RecipientFields({
-  ref, value: controlled, defaultValue = EMPTY, onChange, variant = "field", isCollapsible, maxRecipients, name, placeholder, isDisabled, isReadOnly, isRequired,
+  ref, value: controlled, defaultValue = EMPTY, onChange, variant = "field", isCollapsible, maxRecipients, name, placeholder, isDisabled, isReadOnly, isRequired, hideRequiredMark,
   description, errorMessage, suggestions, onSearch, className, "aria-label": ariaLabel,
 }: RecipientFieldsProps) {
   const t = useKitMessages();
@@ -154,6 +154,7 @@ export function RecipientFields({
             isDisabled={isDisabled}
             isReadOnly={isReadOnly}
             isRequired={line === "to" && isRequired}
+            hideRequiredMark={hideRequiredMark}
             max={maxRecipients}
             room={maxRecipients === undefined ? undefined : maxRecipients - total}
             name={name && `${name}.${line}`}

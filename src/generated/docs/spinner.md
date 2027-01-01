@@ -65,7 +65,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <span className="inline-flex items-center gap-1.5">
-  <Spinner size="sm" label="" /> Syncing with Xero…
+  <Spinner size="sm" label="" /> Syncing with Tally…
 </span>
 ```
 

@@ -3,6 +3,9 @@ import { Reveal } from "./reveal";
 
 export const { meta, examples } = defineExamples({
   component: "Reveal",
+  samples: {
+    Reveal: `<Reveal><Callout title="Your report is ready" /></Reveal>`,
+  },
   keyboard: ["Reveal adds no focus stop; interactive children retain their own keyboard behavior."],
   category: "feedback",
   status: "stable",

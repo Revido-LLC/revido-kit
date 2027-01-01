@@ -7,6 +7,7 @@ import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
 import { mergeProps, useFocusRing, useObjectRef, usePress } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { touchTargetCell } from "../../lib/control-styles";
 import { isDayOnly, toDate } from "../../lib/format-date";
 import { tableFrame, rowState, tableStyle, surfaceTier } from "../../lib/surface-styles";
 import { Amount } from "../amount/amount";
@@ -395,7 +396,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
   return <div {...props} ref={rootRef} data-slot="data-grid" className={cn("flex min-w-0 flex-col gap-2 text-foreground", className)}>
     <p id={`${id}-instructions`} className="m-0 sr-only">{t("Arrow keys move cells. Enter or F2 edits. Escape cancels. Enter saves and moves down. Tab saves and moves across. Control Enter opens a record.")}</p>
     <span role="status" aria-live="polite" className="sr-only">{loading ? t("Loading {label}", { label }) : announcement}</span>
-    {showColumnControls ? <div role="group" aria-label={t("{label} columns", { label })} className="flex flex-wrap gap-3">{columns.map((column) =>
+    {showColumnControls ? <div role="group" aria-label={t("{label} columns", { label })} className="flex flex-wrap gap-3 pointer-coarse:gap-y-6">{columns.map((column) =>
       <Checkbox key={column.id} isDisabled={!!editing || isDisabled || (visible.length === 1 && currentVisibility[column.id] !== false)} isSelected={currentVisibility[column.id] !== false}
         onChange={(checked) => { const next = { ...currentVisibility, [column.id]: checked }; if (columnVisibility === undefined) setVisibility(next); onColumnVisibilityChange?.(next); }}>{column.header}</Checkbox>)}</div> : null}
     <div ref={scrollRef} data-slot="data-grid-scroll" style={{ height: safeHeight }} onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)} className={cn(tableFrame, "relative isolate overflow-auto scrollbar-subtle")}>
@@ -403,7 +404,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
         aria-readonly={isReadOnly || undefined} aria-disabled={isDisabled || undefined} aria-busy={loading || undefined} aria-multiselectable={selectable || undefined} style={{ minWidth: totalWidth }}>
         <div role="row" aria-rowindex={1} className={cn("sticky top-0 z-sticky-header grid", tableStyle.header)} style={{ ...layout, height: safeRowHeight }}>
           {selectable ? <div role="columnheader" aria-colindex={1} className={cn("sticky start-0 z-sticky-corner flex items-center justify-center border-b border-border", tableStyle.header)}>
-            <Checkbox aria-label={t("Select all rows")} isDisabled={isDisabled || loading || !rows.length} isSelected={!!rows.length && rows.every((row) => selected.includes(row.id))}
+            <Checkbox className={touchTargetCell} aria-label={t("Select all rows")} isDisabled={isDisabled || loading || !rows.length} isSelected={!!rows.length && rows.every((row) => selected.includes(row.id))}
               isIndeterminate={rows.some((row) => selected.includes(row.id)) && !rows.every((row) => selected.includes(row.id))}
               onChange={(checked) => changeSelection(checked ? [...new Set([...selected, ...rows.map((row) => row.id)])] : selected.filter((id) => !rows.some((row) => row.id === id)))} />
           </div> : null}
@@ -421,7 +422,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
               {row.index > (offset ? windowRows[offset - 1]!.index + 1 : 0) ? <div aria-hidden style={{ height: (row.index - (offset ? windowRows[offset - 1]!.index + 1 : 0)) * safeRowHeight }} /> : null}
               <div role="row" aria-rowindex={row.index + 2} aria-selected={selectable ? selected.includes(row.id) : undefined} className={cn("grid", tableStyle.row)} style={{ ...layout, ...(virtualize ? { height: safeRowHeight } : { minHeight: safeRowHeight }) }}>
               {selectable ? <div role="gridcell" aria-colindex={1} className="sticky start-0 z-sticky flex items-center justify-center border-b border-border-subtle bg-background-raised">
-                <Checkbox aria-label={t("Select row {row}", { row: row.id })} isDisabled={isDisabled} isSelected={selected.includes(row.id)} onChange={(checked) => changeSelection(checked ? [...selected, row.id] : selected.filter((id) => id !== row.id))} />
+                <Checkbox className={touchTargetCell} aria-label={t("Select row {row}", { row: row.id })} isDisabled={isDisabled} isSelected={selected.includes(row.id)} onChange={(checked) => changeSelection(checked ? [...selected, row.id] : selected.filter((id) => id !== row.id))} />
               </div> : null}
               {visible.map((column, index) => {
                 const key = keyFor(row.id, column.id);

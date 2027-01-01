@@ -29,7 +29,7 @@ export interface KitProviderProps {
    * `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and Disclosure
    * animate with motion's `m` components, which only move inside LazyMotion;
    * without it a Sheet stays off-screen. Default `true`. Pass `false` only when
-   * the app already wraps the Kit in its own LazyMotion (the Revido ERP does).
+   * the app already wraps the Kit in its own LazyMotion.
    */
   motion?: boolean;
 }

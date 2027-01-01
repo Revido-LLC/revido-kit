@@ -4,6 +4,8 @@ import type { CSSProperties } from "react";
 import { Toaster as Sonner, toast, type ToasterProps as SonnerProps } from "sonner";
 import { cn } from "../../lib/cn";
 import { touchTarget } from "../../lib/control-styles";
+import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { allowToastStyles } from "./toast-style-nonce";
 
 export { toast };
 
@@ -34,8 +36,12 @@ const toastButtonState = `${touchTarget} outline-none transition-[background-col
  * ideally with an Undo action instead of a confirm dialog. Not for errors
  * that need action (inline error or `AlertDialog`) or persistent state
  * (banner / empty state).
+ *
+ * With a Content-Security-Policy without `unsafe-inline` its styles take the nonce of the page, from
+ * `<meta property="csp-nonce" content="…">` or from a script that has one.
  */
 export function Toaster({ className, style, toastOptions, position = "bottom-center", ...props }: ToasterProps) {
+  useIsomorphicLayoutEffect(allowToastStyles, []);
   return (
     <Sonner
       position={position}

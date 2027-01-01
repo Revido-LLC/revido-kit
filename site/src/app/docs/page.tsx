@@ -43,7 +43,7 @@ export default function Docs() {
       <p>Revido Kit is available on the <Link href={`https://www.npmjs.com/package/${installPackage}`}>public npm registry</Link> without registry credentials. {verifiedVersion ? 'This guide installs the version used by the component demos.' : 'This guide installs the public release. The local catalog may show upcoming APIs.'}</p>
       <p>The Kit uses React 19, Tailwind CSS v4, <code>lucide-react</code> and <code>motion</code>. Next.js is optional and is needed for the Next.js adapter. The editor is a separate optional entry point.</p>
       <h2>Set up in one step</h2>
-      <p>After installing, run this in your app. It adds the styles, the Kit&apos;s lint rules, the provider and a check script, and shows every change before it writes. The steps below explain each part, for when you prefer to do it by hand.</p>
+      <p>Run this in your app. It installs the Kit if the app does not have it, adds the styles, the Kit&apos;s lint rules, the provider and a check script, and shows every change before it writes. The steps below explain each part, for when you prefer to do it by hand.</p>
       <CodeBlock label="Setup command code">{'npx @revido/kit init'}</CodeBlock>
       <h2>1. Add styles</h2>
       <p>Import Tailwind and the Kit styles once in your global stylesheet:</p>

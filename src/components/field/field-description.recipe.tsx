@@ -1,14 +1,15 @@
 "use client";
 
-import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
+import { useId } from "react";
+import { FieldDescription, FieldLabel, fieldStyles, Input } from "@revido/kit";
 
 export default function InvoiceReference() {
+  const id = useId();
   return (
-  <TextField className={fieldStyles.root + " w-full max-w-(--size-step-72)"} defaultValue="INV-26">
-    <FieldLabel>Invoice reference</FieldLabel>
-    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
-    <FieldDescription>Shown on the PDF.</FieldDescription>
-  </TextField>
+  <div className={fieldStyles.root + " w-full max-w-(--size-step-72)"}>
+    <FieldLabel htmlFor={id}>Invoice reference</FieldLabel>
+    <Input id={id} aria-describedby={id + "-help"} defaultValue="INV-26" />
+    <FieldDescription id={id + "-help"}>Shown on the PDF.</FieldDescription>
+  </div>
   );
 }

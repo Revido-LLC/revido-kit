@@ -39,6 +39,32 @@ An ordered, labelled tier control with a single keyboard stop.
 | `isDisabled` | `boolean` | `false` | Turns the control off. |
 | `size` | `"lg"` | `"lg"` | The decision-page control size. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { TierStepper } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [seats, setSeats] = useState(10);
+
+  return (
+    <TierStepper
+      label="Seats"
+      value={seats}
+      onChange={setSeats}
+      options={[{ value: 5, label: "5 seats" }, { value: 10, label: "10 seats" }, { value: 25, label: "25 seats" }]}
+      minReason="5 seats is the smallest plan"
+      maxReason="Contact us for more than 25 seats"
+    />
+  );
+}
+```
+
 ## Examples
 
 ### Estimate size
@@ -77,7 +103,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -190,7 +216,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `tier-stepper/estimate-size` — Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate; the caption underneath reports the previous tier after a change. (documented: Prop options is not a literal or binding.)
+- `tier-stepper/sample` — A short, complete TierStepper.
 
 ## Unsupported props
 

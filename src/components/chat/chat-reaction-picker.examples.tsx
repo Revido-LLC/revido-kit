@@ -9,7 +9,12 @@ function PickerExample({ custom = false }: { custom?: boolean }) {
   return <PopoverTrigger><Button variant="outline">Choose reaction</Button><ChatReactionPicker value={value} onChange={setValue} emojis={custom ? ["🎉", "🙌", "🚀", "✅", "👀", "❤️"] : undefined} /></PopoverTrigger>;
 }
 export const { meta, examples } = defineExamples({
-  component: "ChatReactionPicker", category: "overlays", status: "beta",
+  component: "ChatReactionPicker",
+  samples: {
+    ChatReactionPicker: `const [emoji, setEmoji] = useState("👍");
+
+<ChatReactionPicker value={emoji} onChange={(next) => setEmoji(next ?? "")} inline />`,
+  }, category: "overlays", status: "beta",
   preview: () => <PickerExample />,
   description: "Anchored quick emoji reactions and a searchable compact English/Dutch emoji collection.",
   whenToUse: ["Pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.", "value is the current reader's reaction. onChange(null) removes the same selected emoji.", "Defaults to six quick emoji and 36 common emoji; emojiList replaces the small offline dataset.", "Names follow the provider locale (English/Dutch); search matches both languages. Other locales can provide emojiList."],

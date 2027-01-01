@@ -36,6 +36,24 @@ Enter and Space; Tab reaches the markers and arrow keys move between them, the w
 | `onPress` | `(() => void)` |  | Makes the marker a button. Without it the marker is only a picture. |
 | `tone` | `MapMarkerTone` | `"primary"` | Colour of the pin. Say the meaning in `label` too: colour alone is not enough. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapMarker, MapProvider, MapView } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapMarker position={{ lat: 52.37, lng: 4.9 }} label="Warehouse" number={1} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
+
 ## Examples
 
 ### One address
@@ -71,7 +89,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -155,7 +173,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-marker/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+- `map-marker/sample` — A short, complete MapMarker.
 
 ## Unsupported props
 

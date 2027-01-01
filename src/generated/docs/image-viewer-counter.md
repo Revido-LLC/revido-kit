@@ -31,6 +31,23 @@ elsewhere too.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ImageViewerCounter, ImageViewer, ImageViewerTrigger } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+      <ImageViewerTrigger>View photos</ImageViewerTrigger>
+      <ImageViewerCounter />
+    </ImageViewer>
+  );
+}
+```
+
 See [ImageViewer](https://kit.revido.co/components/image-viewer.md) for the complete composition.
 
 ## Examples
@@ -42,7 +59,10 @@ Shows ImageViewerCounter in the ImageViewer pattern. Use it when composing that 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ImageViewerCounter />
+<ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+  <ImageViewerTrigger>View photos</ImageViewerTrigger>
+  <ImageViewerCounter />
+</ImageViewer>
 ```
 
 ## Tokens
@@ -55,12 +75,12 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -90,7 +110,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `image-viewer-counter/gallery-with-captions` — Trigger buttons open the lightbox; the counter and caption follow the current image. (documented: Example requires local variables, functions or state.)
+- `image-viewer-counter/sample` — A short, complete ImageViewerCounter.
 
 ## Unsupported props
 

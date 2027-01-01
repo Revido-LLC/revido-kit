@@ -38,7 +38,7 @@ Also works as the button of a `PopoverTrigger` or `MenuTrigger`: it opens that a
 | `children` | `ReactNode` |  | The label; with `asChild`, the child element's own children. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as "8 ready". |
-| `countTone` | `"attention" \| "quiet"` |  | `quiet` is a plain total: text, solid on the current row, not in the rail. |
+| `countTone` | `"attention" \| "quiet"` |  | `quiet` is a plain total: text, on the current row too, and not in the rail. |
 | `disabledReason` | `string` |  | With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip. |
 | `href` | `string` |  | Destination (routed through KitProvider's navigate). |
 | `icon` | `ReactNode` |  | Leading 16px icon (required for a readable rail). |
@@ -150,7 +150,7 @@ const [active, setActive] = useState("home");
         "attention",
         "quiet"
       ],
-      "description": "`quiet` is a plain total: text, solid on the current row, not in the rail."
+      "description": "`quiet` is a plain total: text, on the current row too, and not in the rail."
     },
     "tooltip": {
       "type": "string",

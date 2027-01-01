@@ -38,7 +38,7 @@ export const { meta, examples } = defineExamples(
     },
     playground: ({ label, placeholder, description, required, disabled }) => (
       <TextField
-        className="w-(--size-step-72)"
+        className="w-(--size-step-72) max-w-full"
         label={label}
         placeholder={placeholder}
         description={description || undefined}
@@ -52,7 +52,7 @@ export const { meta, examples } = defineExamples(
       name: "TextField",
       description: "Label, description and validation in one component — the default for new forms.",
       render: () => (
-        <div className="flex w-(--size-step-72) flex-col gap-4">
+        <div className="flex w-(--size-step-72) max-w-full flex-col gap-4">
           <TextField label="Project name" placeholder="e.g. Website redesign" description="Visible to the client." />
           <TextField label="Email" type="email" defaultValue="not-an-email" isInvalid errorMessage="Enter a valid email." />
         </div>
@@ -65,7 +65,7 @@ export const { meta, examples } = defineExamples(
       description: "`labelAction` sits at the end of the label row, for a secondary action such as a password reset link.",
       render: () => (
         <TextField
-          className="w-(--size-step-72)"
+          className="w-(--size-step-72) max-w-full"
           label="Password"
           type="password"
           labelAction={
@@ -85,7 +85,7 @@ export const { meta, examples } = defineExamples(
       name: "Units inside the field",
       description: "`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName=\"text-end\"`. Single-line only. For parsed money use NumberField.",
       render: () => (
-        <div className="flex w-(--size-step-72) flex-col gap-4">
+        <div className="flex w-(--size-step-72) max-w-full flex-col gap-4">
           <TextField label="Unit price" startAdornment="€" endAdornment="EUR" defaultValue="1200.00" inputClassName="text-end" />
           <TextField label="Discount" endAdornment="%" defaultValue="10" inputClassName="text-end" />
         </div>
@@ -96,30 +96,30 @@ export const { meta, examples } = defineExamples(
       name: "Joined addons and copy",
       description: "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
       render: () => (
-        <div className="flex w-(--size-step-72) flex-col gap-4">
-          <TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />
-          <TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />
+        <div className="flex w-(--size-step-72) max-w-full flex-col gap-4">
+          <TextField label="Workspace URL" prefix="https://" suffix=".trailhead.example" defaultValue="willow" />
+          <TextField label="Webhook URL" prefix="https://" value="hooks.trailhead.example/v1/ingest" isReadOnly copyable />
         </div>
       ),
-      code: `<TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />\n<TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />`,
+      code: `<TextField label="Workspace URL" prefix="https://" suffix=".trailhead.example" defaultValue="willow" />\n<TextField label="Webhook URL" prefix="https://" value="hooks.trailhead.example/v1/ingest" isReadOnly copyable />`,
     },
     {
       name: "Bare input",
-      description: "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.",
+      description: "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border. With `hasTouchArea` it is 44px high to press on touch screens, as TextField is; then set a width on the element around it.",
       render: () => (
-        <div className="flex w-(--size-step-72) flex-col gap-1.5">
+        <div className="flex w-(--size-step-72) max-w-full flex-col gap-1.5">
           <Label htmlFor="example-client">Client</Label>
-          <Input id="example-client" placeholder="Acme B.V." />
+          <Input id="example-client" hasTouchArea placeholder="Willow B.V." />
         </div>
       ),
       code: `<Label htmlFor="client">Client</Label>
-<Input id="client" {...register("client")} />`,
+<Input id="client" hasTouchArea {...register("client")} />`,
     },
     {
       name: "Compact",
       description: "`size=\"compact\"` is 28px for dense toolbars and filter rows; prefer it over `className=\"h-(--size-step-7)\"`.",
       render: () => (
-        <div className="flex w-(--size-step-72) flex-col gap-2">
+        <div className="flex w-(--size-step-72) max-w-full flex-col gap-2">
           <Input aria-label="Default" placeholder="Default (32px)" />
           <Input size="compact" aria-label="Compact" placeholder="Compact (28px)" />
         </div>
@@ -131,7 +131,7 @@ export const { meta, examples } = defineExamples(
       description: "Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).",
       render: () => (
         <ExampleMatrix label="Input states" rows={["Placeholder", "Invalid", "Disabled"] as const} columns={["Input"] as const}
-          renderCell={(state) => <Input className="w-(--size-step-72)" aria-label={state} placeholder={state === "Placeholder" ? "Placeholder" : undefined}
+          renderCell={(state) => <Input className="w-(--size-step-72) max-w-full" aria-label={state} placeholder={state === "Placeholder" ? "Placeholder" : undefined}
             defaultValue={state === "Invalid" ? "Invalid value" : state === "Disabled" ? "Disabled" : undefined}
             aria-invalid={state === "Invalid" || undefined} disabled={state === "Disabled"} />} />
       ),
@@ -141,7 +141,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Search",
       description: "A search box wants SearchField: it brings the leading magnifier and the clear button. Don't position an icon over an Input.",
-      render: () => <SearchField className="w-(--size-step-72)" aria-label="Filter tasks" placeholder="Filter tasks" />,
+      render: () => <SearchField className="w-(--size-step-72) max-w-full" aria-label="Filter tasks" placeholder="Filter tasks" />,
       code: `<SearchField aria-label="Filter tasks" placeholder="Filter tasks" />`,
     },
   ],

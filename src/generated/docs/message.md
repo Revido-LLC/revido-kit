@@ -85,7 +85,7 @@ A reply without its visible identity reveals time, copy and retry together benea
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Message from="assistant" identity="hidden" author="Rev" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
+<Message from="assistant" identity="hidden" author="Assistant" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
 ```
 
 ### User message being edited
@@ -125,7 +125,7 @@ Copy answer joins the three messages in reading order; hover, focus, or tap a me
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
+<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Assistant" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
 ```
 
 ### Inherited inline identity and raised question

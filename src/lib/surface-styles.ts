@@ -8,6 +8,8 @@ export const surfaceTier = {
   quietControl: "bg-background-input-subtle",
   popover: "bg-popover",
   overlay: "bg-background-dialog",
+  /** Halfway between the page and the sunken fill, and opaque, so nothing behind a lane shows through it. */
+  lane: "bg-[color-mix(in_srgb,var(--background-sunken),var(--background))]",
 } as const;
 
 /** The surface of a Card: radius, line, fill and shadow. `Card` itself, and a frame that cannot be a Card (a scroll area, an editor), take it from here; never write it by hand. */
@@ -55,7 +57,7 @@ export const rowPadding = {
  * A selected row keeps its colour under the pointer, so it is always clear which one is open.
  */
 export const rowState =
-  "hover:bg-background-hover [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled]):not([data-selected])]:bg-background-hover focus-visible:bg-background-hover pressed:bg-background-active active:bg-background-active [&:active:not(:disabled):not([data-disabled])]:bg-background-active selected:bg-background-selected data-selected:bg-background-selected";
+  "hover:bg-background-hover [@media(hover:hover)]:[&:hover:not(:disabled):not([data-disabled]):not([data-selected])]:bg-background-hover focus-visible:bg-background-hover pressed:bg-background-active active:bg-background-active [&:active:not(:disabled):not([data-disabled])]:bg-background-active selected:bg-background-selected data-selected:bg-background-selected selected:forced-chosen data-selected:forced-chosen";
 
 /** Complete interactive row primitive: motion + hover/active/selected + focus ring + disabled suppression. */
 export const interactiveRow = [
@@ -114,6 +116,7 @@ export const tableStyle = {
   /** A light band, so the names of the columns read as a part of the frame and not as the first row. */
   header: `${surfaceTier.quietControl} text-xs font-medium text-foreground-tertiary`,
   row: surfaceTier.raised,
-  groupHeader: `${surfaceTier.inset} text-2xs font-medium text-foreground-secondary`,
+  /** The neutral fill that is a step above a card in dark: the sunken one is darker than the page there, and nearly black. */
+  groupHeader: "bg-muted text-2xs font-medium text-foreground-secondary",
   footer: `${surfaceTier.raised} text-xs font-medium text-foreground-secondary`,
 } as const;

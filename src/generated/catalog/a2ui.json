@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.43.1:manifest:1",
+  "catalogId": "urn:revido-kit:0.44.0:manifest:1",
   "components": {
     "Accordion": {
       "type": "object",
@@ -600,6 +600,10 @@
         "defaultOpen": {
           "type": "boolean",
           "description": "Starts open, when uncontrolled."
+        },
+        "finalFocusRef": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row."
         },
         "className": {
           "type": "string",
@@ -1588,9 +1592,18 @@
           "x-kit": "node",
           "description": "Product identity and utilities, such as a theme switch."
         },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "split",
+            "centered"
+          ],
+          "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
+          "default": "split"
+        },
         "aside": {
           "x-kit": "node",
-          "description": "Optional supporting content, visible beside the form on wide screens."
+          "description": "Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."
         },
         "footer": {
           "x-kit": "node",
@@ -2453,7 +2466,7 @@
             "md",
             "lg"
           ],
-          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+          "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
           "default": "md"
         },
         "className": {
@@ -2471,7 +2484,7 @@
             2,
             3
           ],
-          "description": "Months shown side by side (1–3). Default 1.",
+          "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
           "default": 1
         },
         "showFooter": {
@@ -2734,7 +2747,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Top-right slot in a CardHeader for a button or menu."
+      "description": "Top-right slot in a CardHeader for a button, menu or status."
     },
     "CardContent": {
       "type": "object",
@@ -3636,6 +3649,10 @@
           "type": "boolean",
           "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
         },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
+        },
         "className": {
           "type": "string",
           "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -3908,6 +3925,11 @@
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
         },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "description": {
           "x-kit": "node",
           "description": "One short sentence of help under the control."
@@ -4085,8 +4107,189 @@
       "type": "object",
       "properties": {
         "leading": {
-          "x-kit": "node",
-          "description": "Avatar, tiny picture or icon at the start. Decorative: the text names the chip."
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "icon"
+                },
+                "icon": {
+                  "type": "string",
+                  "enum": [
+                    "bell",
+                    "check",
+                    "chevron-down",
+                    "chevron-left",
+                    "chevron-right",
+                    "chevron-up",
+                    "circle-help",
+                    "clipboard",
+                    "file-text",
+                    "flag",
+                    "folder-kanban",
+                    "folder-open",
+                    "inbox",
+                    "info",
+                    "mail",
+                    "message-square",
+                    "minus",
+                    "octagon-alert",
+                    "pencil",
+                    "plus",
+                    "search",
+                    "settings",
+                    "sparkles",
+                    "trash-2",
+                    "user",
+                    "users",
+                    "x",
+                    "revido-assistant"
+                  ]
+                },
+                "tone": {
+                  "type": "string",
+                  "enum": [
+                    "danger",
+                    "default",
+                    "info",
+                    "primary",
+                    "secondary",
+                    "success",
+                    "tertiary",
+                    "warning"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "icon"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "status"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "backlog",
+                    "blocked",
+                    "cancelled",
+                    "done",
+                    "in-progress",
+                    "in-review",
+                    "todo"
+                  ]
+                },
+                "color": {
+                  "type": "string"
+                },
+                "progress": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "avatar"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "src": {
+                  "type": "string"
+                },
+                "shape": {
+                  "type": "string",
+                  "enum": [
+                    "person",
+                    "company"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "color"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "color"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "flag"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "priority"
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "urgent"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "level"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`. Decorative: the text names the chip."
         },
         "removeLabel": {
           "type": "string",
@@ -4164,7 +4367,7 @@
         },
         "summary": {
           "x-kit": "node",
-          "description": "Concise status or progress content placed in `CardAction` beside the trailing chevron."
+          "description": "Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it."
         },
         "defaultExpanded": {
           "type": "boolean",
@@ -4235,15 +4438,20 @@
           "items": {
             "type": "string"
           },
-          "description": "Optional hex colors offered as quick picks inside the popover."
+          "description": "Optional hex colors offered as quick picks under the other controls."
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
+          "default": false
         },
         "className": {
           "type": "string",
-          "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disables the swatch trigger."
+          "description": "Disables the swatch trigger, or the controls with `inline`."
         },
         "size": {
           "type": "string",
@@ -4278,7 +4486,7 @@
         "value",
         "aria-label"
       ],
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors."
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page."
     },
     "ComboBox": {
       "type": "object",
@@ -4479,6 +4687,11 @@
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         },
         "description": {
           "x-kit": "node",
@@ -4973,6 +5186,19 @@
           "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
           "default": "md"
         },
+        "width": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg",
+            "xl"
+          ],
+          "description": "Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800."
+        },
+        "preview": {
+          "x-kit": "node",
+          "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone."
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -4986,7 +5212,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh."
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh."
     },
     "CommandEmpty": {
       "type": "object",
@@ -5105,7 +5331,10 @@
           "description": "Supporting line below the text."
         },
         "leading": {
-          "oneOf": [
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
             {
               "type": "object",
               "properties": {
@@ -5284,7 +5513,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Icon, avatar, status or other visual before the text."
+          "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
         },
         "disabledReason": {
           "type": "string",
@@ -5662,6 +5891,14 @@
                 },
                 "y": {
                   "type": "number"
+                },
+                "dir": {
+                  "type": "string",
+                  "enum": [
+                    "ltr",
+                    "rtl"
+                  ],
+                  "description": "Reading direction of what was right-clicked; the menu follows it. Without it the menu follows the page."
                 }
               },
               "required": [
@@ -6474,6 +6711,11 @@
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
         },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "description": {
           "x-kit": "node",
           "description": "One short sentence of help under the control."
@@ -6687,6 +6929,11 @@
           ],
           "description": "Aligns the amount; `end` for columns of amounts.",
           "default": "start"
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         }
       },
       "additionalProperties": false,
@@ -7461,6 +7708,15 @@
           "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
           "default": "comfortable"
         },
+        "verticalAlign": {
+          "type": "string",
+          "enum": [
+            "middle",
+            "top"
+          ],
+          "description": "Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the\ncheckbox, on one line; a row of one line looks the same as with `middle`.",
+          "default": "middle"
+        },
         "striped": {
           "type": "boolean",
           "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
@@ -7487,7 +7743,7 @@
               "hidden"
             ]
           },
-          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount."
+          "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it. Row actions (a last column without a header, or any display column with an\nid such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or\nwhen a value is at the `end`.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
         },
         "stickyFirstColumn": {
           "type": "boolean",
@@ -7606,7 +7862,7 @@
         },
         "getRowLabel": {
           "x-kit-unsupported": "Function or render prop; needs app code.",
-          "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
+          "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`."
         },
         "isRowDisabled": {
           "x-kit-unsupported": "Function or render prop; needs app code.",
@@ -7713,7 +7969,7 @@
             "lg",
             "compact"
           ],
-          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
           "default": "md"
         },
         "variant": {
@@ -7758,6 +8014,11 @@
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         },
         "description": {
           "x-kit": "node",
@@ -7840,7 +8101,7 @@
             "lg",
             "compact"
           ],
-          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px.",
+          "description": "`sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is.",
           "default": "md"
         },
         "variant": {
@@ -7881,6 +8142,11 @@
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         },
         "description": {
           "x-kit": "node",
@@ -8170,6 +8436,11 @@
         "finalFocusRef": {
           "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
           "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+          "default": false
         },
         "className": {
           "type": "string",
@@ -9134,8 +9405,7 @@
             "end",
             "start"
           ],
-          "description": "Keep this alignment in both the displayed title and the editable field.",
-          "default": "start"
+          "description": "Alignment of both the displayed title and the editable field. Without it the title follows the text around it."
         },
         "size": {
           "type": "string",
@@ -12884,6 +13154,19 @@
           "x-kit": "node",
           "description": "Short headline (one line)."
         },
+        "headingLevel": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "description": "Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading.",
+          "default": 3
+        },
         "description": {
           "x-kit": "node",
           "description": "One supporting sentence."
@@ -12891,6 +13174,10 @@
         "actionLabel": {
           "type": "string",
           "description": "Label for the optional primary action. Requires `onAction`."
+        },
+        "action": {
+          "x-kit": "node",
+          "description": "Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size=\"sm\"` as the built-in one does."
         },
         "actionVariant": {
           "anyOf": [
@@ -13005,6 +13292,11 @@
     "FieldLabel": {
       "type": "object",
       "properties": {
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` that the label shows in a required field.",
+          "default": false
+        },
         "children": {
           "x-kit": "node"
         },
@@ -13040,11 +13332,11 @@
         },
         "maxSize": {
           "type": "number",
-          "description": "Maximum bytes per file."
+          "description": "Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both \"5 MB\"."
         },
         "multiple": {
           "type": "boolean",
-          "description": "Allow several files in file drop zone; enable it when the upload accepts a batch.",
+          "description": "Accept several files at once.",
           "default": true
         },
         "isDisabled": {
@@ -15174,6 +15466,11 @@
           "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
           "default": "control"
         },
+        "hasTouchArea": {
+          "type": "boolean",
+          "description": "Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around\nthe input, which then fills that element: set a width on the parent, not with `className`.",
+          "default": false
+        },
         "children": {
           "x-kit": "node"
         },
@@ -15710,7 +16007,7 @@
         },
         "children": {
           "x-kit": "node",
-          "description": "The cards, or a `KanbanEmptyState`."
+          "description": "The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper."
         },
         "className": {
           "type": "string",
@@ -15733,12 +16030,12 @@
       "properties": {
         "isOver": {
           "type": "boolean",
-          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message.",
+          "description": "A card is dragged over the column: shows \"Drop here\" instead of the message and the button.",
           "default": false
         },
         "message": {
           "type": "string",
-          "description": "Text for a column without cards."
+          "description": "Text for a column without cards. With `onAction`, an empty text leaves only the button."
         },
         "actionLabel": {
           "type": "string",
@@ -15750,7 +16047,7 @@
       "required": [
         "message"
       ],
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action."
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane."
     },
     "Kbd": {
       "type": "object",
@@ -15820,7 +16117,7 @@
         },
         "motion": {
           "type": "boolean",
-          "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion (the Revido ERP does).",
+          "description": "Sets up motion: `LazyMotion` with lazily loaded features, and\n`MotionConfig reducedMotion=\"user\"`. Sheet, Peek, Calendar and Disclosure\nanimate with motion's `m` components, which only move inside LazyMotion;\nwithout it a Sheet stays off-screen. Default `true`. Pass `false` only when\nthe app already wraps the Kit in its own LazyMotion.",
           "default": true
         }
       },
@@ -15874,6 +16171,24 @@
         "children"
       ],
       "description": "Apply one Kit theme to a region and the overlays it opens."
+    },
+    "KitViewportScope": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node",
+          "description": "The app or screen that takes its layout from the width of this region."
+        },
+        "className": {
+          "type": "string",
+          "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "children"
+      ],
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part."
     },
     "Label": {
       "type": "object",
@@ -16060,7 +16375,10 @@
           "description": "Trailing property pickers / badges (status, assignee, priority)."
         },
         "leading": {
-          "oneOf": [
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
             {
               "type": "object",
               "properties": {
@@ -16239,7 +16557,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Semantic leading visual (status, priority, avatar, icon)."
+          "description": "Visual before the text: `{ kind: \"avatar\", name }` and the like in the Kit's size, or an element such as `<Avatar size=\"md\" />`, as in `Chip`. Decorative: the title names the row."
         },
         "children": {
           "x-kit": "node",
@@ -16547,6 +16865,11 @@
             }
           ],
           "description": "The `ListRow`s, or a function that renders one per item."
+        },
+        "disallowEmptySelection": {
+          "type": "boolean",
+          "description": "Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list\nbeside the record it opens, where one row is always the open one.",
+          "default": false
         },
         "density": {
           "type": "string",
@@ -17201,6 +17524,11 @@
         "offset": {
           "type": "number",
           "description": "Distance from the trigger in px. Default 6."
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+          "default": false
         },
         "className": {
           "type": "string",
@@ -18459,6 +18787,11 @@
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
         },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "description": {
           "x-kit": "node",
           "description": "One short sentence of help under the control."
@@ -18759,6 +19092,11 @@
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
         },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "description": {
           "x-kit": "node",
           "description": "One short sentence of help under the control."
@@ -18844,7 +19182,7 @@
         },
         "showStepper": {
           "type": "boolean",
-          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
+          "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step. On touch screens they stand further apart\nwhere the field has room, so each has 44px to press. Their names follow React Aria's\nlanguages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.",
           "default": false
         },
         "placeholder": {
@@ -18900,6 +19238,11 @@
     "OneTimeCodeField": {
       "type": "object",
       "properties": {
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "length": {
           "type": "number",
           "description": "Number of boxes. Default 6.",
@@ -19238,7 +19581,10 @@
           "description": "Neutral role/category chip, shown beside the name in lists only."
         },
         "leading": {
-          "oneOf": [
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
             {
               "type": "object",
               "properties": {
@@ -19417,7 +19763,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Icon, avatar, status or other visual before the text."
+          "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
         },
         "shortcut": {
           "type": "string",
@@ -19501,7 +19847,10 @@
       "type": "object",
       "properties": {
         "leading": {
-          "oneOf": [
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
             {
               "type": "object",
               "properties": {
@@ -19680,7 +20029,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Icon, avatar, status or other visual."
+          "description": "Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size."
         },
         "inheritColor": {
           "type": "boolean",
@@ -19796,7 +20145,7 @@
             5,
             6
           ],
-          "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+          "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`.",
           "default": 1
         },
         "titleSize": {
@@ -20248,7 +20597,7 @@
             "record",
             "sm"
           ],
-          "description": "Initial width from Kit layout tokens, before optional user resizing.",
+          "description": "Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone.",
           "default": "default"
         },
         "expanded": {
@@ -20290,7 +20639,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "PeekBody is a part of Peek."
+      "description": "The content of a Peek."
     },
     "PeekClose": {
       "type": "object",
@@ -20442,7 +20791,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "PeekClose is a part of Peek."
+      "description": "A button that closes the Peek, for a Cancel or Done in its footer."
     },
     "PeekDescription": {
       "type": "object",
@@ -20460,7 +20809,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "PeekDescription is a part of Peek."
+      "description": "One line under the title of a Peek, read out as its description."
     },
     "PeekFooter": {
       "type": "object",
@@ -20478,7 +20827,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "PeekFooter is a part of Peek."
+      "description": "Actions at the bottom of a Peek, under a line: open the full record, or save."
     },
     "PeekHeader": {
       "type": "object",
@@ -20496,7 +20845,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "PeekHeader is a part of Peek."
+      "description": "Top row of a Peek: the title, the description and the actions beside them."
     },
     "PeekTitle": {
       "type": "object",
@@ -20515,7 +20864,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "PeekTitle is a part of Peek."
+      "description": "Names the record in a Peek, and names the panel for screen readers."
     },
     "PersonName": {
       "type": "object",
@@ -20604,6 +20953,11 @@
     "PhoneField": {
       "type": "object",
       "properties": {
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "className": {
           "type": "string",
           "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -20762,6 +21116,11 @@
         "preview": {
           "type": "boolean",
           "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+          "default": false
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "default": false
         },
         "className": {
@@ -21157,7 +21516,7 @@
             1,
             2
           ],
-          "description": "One or two columns; a drawer rail always has one.",
+          "description": "One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one.",
           "default": 1
         },
         "children": {
@@ -21173,7 +21532,7 @@
       "required": [
         "children"
       ],
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
     },
     "PropertyLink": {
       "type": "object",
@@ -22188,6 +22547,11 @@
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
         },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "description": {
           "x-kit": "node",
           "description": "One short sentence of help under the control."
@@ -22202,6 +22566,15 @@
             }
           ],
           "description": "Error text shown while the field is invalid (or a function of the validation result)."
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "description": "`vertical` (default) stacks the cards. `horizontal` puts them side by side, all equally wide, with as many in a row\nas fit: on a phone or in a narrow panel they stack. Arrow keys work the same.",
+          "default": "vertical"
         },
         "className": {
           "type": "string",
@@ -22262,7 +22635,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`)."
     },
     "RadioGroup": {
       "type": "object",
@@ -22270,6 +22643,11 @@
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         },
         "description": {
           "x-kit": "node",
@@ -22390,7 +22768,7 @@
       "required": [
         "value"
       ],
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`)."
+      "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`)."
     },
     "RangeCalendar": {
       "type": "object",
@@ -22405,7 +22783,7 @@
             "md",
             "lg"
           ],
-          "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+          "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
           "default": "md"
         },
         "className": {
@@ -22423,7 +22801,7 @@
             2,
             3
           ],
-          "description": "Months shown side by side (1–3). Default 1.",
+          "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
           "default": 1
         },
         "showFooter": {
@@ -22525,6 +22903,11 @@
     "RecipientField": {
       "type": "object",
       "properties": {
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "suggestions": {
           "type": "array",
           "items": {
@@ -22630,6 +23013,11 @@
     "RecipientFields": {
       "type": "object",
       "properties": {
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "suggestions": {
           "type": "array",
           "items": {
@@ -24870,6 +25258,15 @@
     "ResizableHandle": {
       "type": "object",
       "properties": {
+        "variant": {
+          "type": "string",
+          "enum": [
+            "line",
+            "grip"
+          ],
+          "description": "`line` is a 1px line with a small grip on it, for panels that touch. `grip` is a large grip without a line, in a 16px\ngutter of its own: for panels that are cards, and for touch screens, where 44px around it can be grabbed.",
+          "default": "line"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -25225,6 +25622,10 @@
           "type": "boolean",
           "description": "Marks the current row."
         },
+        "framed": {
+          "type": "boolean",
+          "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame."
+        },
         "children": {
           "x-kit": "node"
         },
@@ -25444,6 +25845,11 @@
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         },
         "description": {
           "x-kit": "node",
@@ -25889,6 +26295,15 @@
           ],
           "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs a `leading` visual."
         },
+        "keyboardActivation": {
+          "type": "string",
+          "enum": [
+            "automatic",
+            "manual"
+          ],
+          "description": "What the arrow keys do. `automatic` chooses each option they reach, as in every radio group. `manual` only moves\nthe focus until Space or Enter: for choices that start slow work, such as loading a large report.",
+          "default": "automatic"
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -25914,6 +26329,11 @@
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         },
         "description": {
           "x-kit": "node",
@@ -26947,6 +27367,11 @@
           "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
           "default": "95dvh"
         },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+          "default": false
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -27348,7 +27773,20 @@
       "properties": {
         "label": {
           "x-kit": "node",
-          "description": "Small group heading; a hairline in the rail."
+          "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`."
+        },
+        "headingLevel": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "description": "Outline level of the heading, to fit the headings around the sidebar. It does not change the look.",
+          "default": 2
         },
         "children": {
           "x-kit": "node"
@@ -27437,7 +27875,7 @@
             "attention",
             "quiet"
           ],
-          "description": "`quiet` is a plain total: text, solid on the current row, not in the rail."
+          "description": "`quiet` is a plain total: text, on the current row too, and not in the rail."
         },
         "tooltip": {
           "type": "string",
@@ -27620,6 +28058,10 @@
           "type": "boolean",
           "description": "Show the formatted value next to the label.",
           "default": false
+        },
+        "valueFormat": {
+          "x-kit-unsupported": "Function or render prop; needs app code.",
+          "description": "Writes a value as text, next to the label and for screen readers, such as `(value) => value + \" px\"`. For what\n`formatOptions` cannot write: `Intl.NumberFormat` has no pixels, for example. It wins over `formatOptions`."
         },
         "value": {
           "anyOf": [
@@ -28259,7 +28701,7 @@
         },
         "value": {
           "x-kit": "node",
-          "description": "The number or short value — use tabular numerals via the default styles."
+          "description": "The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole."
         },
         "detail": {
           "x-kit": "node",
@@ -28497,8 +28939,7 @@
             "md",
             "sm"
           ],
-          "description": "Height of the badge.",
-          "default": "md"
+          "description": "Height of the badge."
         },
         "className": {
           "type": "string",
@@ -29092,7 +29533,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "TableBody is a part of Table."
+      "description": "The data rows of a Table."
     },
     "TableCell": {
       "type": "object",
@@ -29120,7 +29561,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "TableCell is a part of Table."
+      "description": "One value in a row of a Table."
     },
     "TableFooter": {
       "type": "object",
@@ -29138,7 +29579,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "TableFooter is a part of Table."
+      "description": "The closing rows of a Table, for totals."
     },
     "TableHead": {
       "type": "object",
@@ -29166,7 +29607,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "TableHead is a part of Table."
+      "description": "The name of a column."
     },
     "TableHeader": {
       "type": "object",
@@ -29184,7 +29625,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "TableHeader is a part of Table."
+      "description": "The header rows of a Table: one TableRow with a TableHead for each column."
     },
     "TableRow": {
       "type": "object",
@@ -29202,7 +29643,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "TableRow is a part of Table."
+      "description": "One row of a Table, with the same hover and selected tint as a DataTable row."
     },
     "TableTitle": {
       "type": "object",
@@ -29595,6 +30036,11 @@
     "TagField": {
       "type": "object",
       "properties": {
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "value": {
           "type": "array",
           "items": {
@@ -29769,13 +30215,18 @@
     "TextField": {
       "type": "object",
       "properties": {
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "label": {
           "x-kit": "node",
           "description": "Visible label. Without one, pass `aria-label`."
         },
         "labelAction": {
           "x-kit": "node",
-          "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
+          "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\"), or `Optional` in a form that marks its optional fields and has `hideRequiredMark` on the others."
         },
         "description": {
           "x-kit": "node",
@@ -30068,6 +30519,11 @@
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
         },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "description": {
           "x-kit": "node",
           "description": "One short sentence of help under the control."
@@ -30343,6 +30799,14 @@
           "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact) or \"dateTime\" (date and time of day on each item, for logs where an item is read on its own).",
           "default": "relative"
         },
+        "hourCycle": {
+          "type": "number",
+          "enum": [
+            12,
+            24
+          ],
+          "description": "12 or 24 hours, for every time of day, also the one in the tooltip."
+        },
         "earlierLabel": {
           "type": "string",
           "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
@@ -30361,6 +30825,19 @@
           "type": "string",
           "description": "Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item.",
           "default": "Time unavailable"
+        },
+        "headingLevel": {
+          "type": "number",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "description": "Outline level of the day headings: one below the heading of the section the timeline is in. It does not change the look.",
+          "default": 4
         },
         "className": {
           "type": "string",
@@ -30567,6 +31044,14 @@
           "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
           "default": "relative"
         },
+        "hourCycle": {
+          "type": "number",
+          "enum": [
+            12,
+            24
+          ],
+          "description": "12 or 24 hours, for every time of day, also the one in the tooltip."
+        },
         "timeUnavailableLabel": {
           "type": "string",
           "description": "Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs.",
@@ -30585,6 +31070,11 @@
         "label": {
           "x-kit": "node",
           "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         },
         "description": {
           "x-kit": "node",

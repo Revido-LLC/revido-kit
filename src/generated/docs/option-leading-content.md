@@ -26,7 +26,7 @@ The same decorative 16px leading box in lists, selected values and chips.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `inheritColor` | `boolean` | `false` | Use the surrounding text colour. |
-| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual. |
+| `leading` | `LeadingVisual` |  | Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size. |
 
 See [Option](https://kit.revido.co/components/option.md) for the complete composition.
 
@@ -71,6 +71,8 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
+- Slots: `leading`
+
 ### Props schema
 
 ```json
@@ -78,7 +80,10 @@ Usage fragment · Supply the application values shown below.
   "type": "object",
   "properties": {
     "leading": {
-      "oneOf": [
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
         {
           "type": "object",
           "properties": {
@@ -257,7 +262,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Icon, avatar, status or other visual."
+      "description": "Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size."
     },
     "inheritColor": {
       "type": "boolean",

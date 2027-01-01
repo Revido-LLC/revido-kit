@@ -39,6 +39,27 @@ Supplies Kit record surfaces with app-owned loading and actions, and hosts one r
 | `recordTypes` | `Readonly<Record<string, RecordTypeDefinition>>` |  | Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Used when a workspace's editable drawer hands its place to a read-only record. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordProvider, type RecordSummary, RecordList } from "@revido/kit";
+
+export function Example() {
+  const summary: RecordSummary = { type: "project", id: "p1", title: "Website redesign", leading: { kind: "status", category: "todo" }, fields: [] };
+
+  return (
+    <RecordProvider
+      loadSummaries={async (refs) => refs.map(() => ({ status: "ok", summary }))}
+      loadDetail={async () => ({ status: "ok", detail: { sections: [] } })}
+    >
+      <RecordList refs={[{ type: "project", id: "p1" }]} />
+    </RecordProvider>
+  );
+}
+```
+
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
@@ -844,7 +865,7 @@ const recordTypes = {
 
 ## Candidates
 
-- `record-provider/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-provider/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section. (documented: Prop summary is not a literal or binding.)
 
 ## Unsupported props
 

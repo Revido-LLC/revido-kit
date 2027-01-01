@@ -268,7 +268,9 @@ describe("PropertyGrid", () => {
     const { container, rerender } = render(<PropertyGrid>One column</PropertyGrid>);
     expect(container.firstElementChild).toHaveClass("grid-cols-1", "gap-x-2", "gap-y-0.5");
     rerender(<PropertyGrid columns={2}>Two columns</PropertyGrid>);
-    expect(container.firstElementChild).toHaveClass("grid-cols-2");
+    // As many as fit, each at least half of the grid: two, or one in a narrow container.
+    expect(container.firstElementChild!.className).toContain("grid-cols-[repeat(auto-fill,");
+    expect(container.firstElementChild).not.toHaveClass("grid-cols-1");
   });
 });
 

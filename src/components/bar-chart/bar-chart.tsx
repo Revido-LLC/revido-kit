@@ -3,7 +3,7 @@
 import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, Ref } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import { ChartFrame, HorizontalPlot, useChartFormat, VerticalPlot } from "../../lib/chart-frame";
+import { ChartFrame, figureRoom, HorizontalPlot, useChartFormat, VerticalPlot } from "../../lib/chart-frame";
 import { chartAxis, drawnValue } from "../../lib/chart-scale";
 import { cn } from "../../lib/cn";
 import { Tooltip } from "../tooltip/tooltip";
@@ -72,9 +72,9 @@ export function BarChart({
               vertical ?
               // direction-exception: chart x axis uses physical coordinates
               "bottom-0 left-1/2 w-full max-w-(--size-step-8) -translate-x-1/2 rounded-t-sm" :
-              // direction-exception: chart x axis uses physical coordinates
-              "top-1/2 left-0 h-(--size-step-3) -translate-y-1/2 rounded-r-sm",
+              "top-1/2 start-0 h-(--size-step-3) -translate-y-1/2 rounded-e-sm",
               emphasized ? "bg-chart-1" : "bg-chart-1/45",
+              "forced-data",
             )}
             style={vertical ? { height: percentage } : { width: percentage }}
           />
@@ -91,8 +91,7 @@ export function BarChart({
 
                 // position-exception: chart marks and gridlines overlay the numeric plot
                 "left-1/2 -translate-x-1/2 -translate-y-1" :
-                // direction-exception: chart x axis uses physical coordinates
-                "top-1/2 left-[calc(100%+0.5rem)] -translate-y-1/2",
+                "top-1/2 start-[calc(100%+0.5rem)] -translate-y-1/2",
               )}
               style={vertical ? { bottom: percentage } : undefined}
             >
@@ -132,11 +131,8 @@ export function BarChart({
           <div aria-hidden className="flex w-(--size-step-28) shrink-0 flex-col gap-0.5">
             {data.map(({ label }, index) => <div key={`${label}-${index}`} title={label} className="flex h-control items-center text-xs text-foreground-tertiary"><span className="truncate">{label}</span></div>)}
           </div>
-          <div className={
-            // direction-exception: chart x axis uses physical coordinates
-            "flex min-w-0 flex-1 flex-col gap-2 pr-10"
-          }>
-            <HorizontalPlot slot="bar-chart" ticks={ticks} format={format} gridInset="inset-0">
+          <div className="flex min-w-0 flex-1 flex-col gap-2" style={{ paddingInlineEnd: figureRoom(data.map(({ value }) => format(value)), 2.5) }}>
+            <HorizontalPlot slot="bar-chart" ticks={ticks} format={format}>
               <div className="relative flex flex-col gap-0.5">
                 {data.map((item, index) => <div key={`${item.label}-${index}`}>{bar(item, index)}</div>)}
               </div>

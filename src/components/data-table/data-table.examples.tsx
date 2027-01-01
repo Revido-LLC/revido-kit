@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Users } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
+import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
 import { EmptyState } from "../empty-state/empty-state";
@@ -16,11 +17,11 @@ const PERSON_STATUSES = defineStatuses({ active: { label: "Active", tone: "succe
 const INVOICE_STATUSES = defineStatuses({ paid: { label: "Paid", tone: "success" }, open: { label: "Open", tone: "warning" } });
 
 const PEOPLE: Person[] = [
-  { id: "1", name: "Ada Lovelace — client portal engineering", role: "Engineer", status: "active", email: "ada@example.com", project: "Client portal", location: "London" },
-  { id: "2", name: "Grace Hopper", role: "Lead", status: "active", email: "grace@example.com", project: "Reporting", location: "New York" },
-  { id: "3", name: "Alan Turing", role: "Research", status: "invited", email: "alan@example.com", project: "Automation", location: "Manchester" },
-  { id: "4", name: "Katherine Johnson", role: "Analyst", status: "active", email: "katherine@example.com", project: "Client portal", location: "Hampton" },
-  { id: "5", name: "Claude Shannon", role: "Engineer", status: "invited", email: "claude@example.com", project: "Reporting", location: "Boston" },
+  { id: "1", name: "Nora Lind — client portal engineering", role: "Engineer", status: "active", email: "nora@trailhead.example", project: "Client portal", location: "London" },
+  { id: "2", name: "Priya Nair", role: "Lead", status: "active", email: "priya@trailhead.example", project: "Reporting", location: "New York" },
+  { id: "3", name: "Tomas Reyes", role: "Research", status: "invited", email: "tomas@trailhead.example", project: "Automation", location: "Manchester" },
+  { id: "4", name: "Jonas Wolf", role: "Analyst", status: "active", email: "jonas@trailhead.example", project: "Client portal", location: "Hampton" },
+  { id: "5", name: "Milan Kos", role: "Engineer", status: "invited", email: "milan@trailhead.example", project: "Reporting", location: "Boston" },
 ];
 
 const helper = createDataTableColumnHelper<Person>();
@@ -38,9 +39,9 @@ const columns = helper.columns([
 
 type PreviewPerson = Pick<Person, "id" | "name" | "role" | "status">;
 const PREVIEW_PEOPLE: PreviewPerson[] = [
-  { id: "ada", name: "Ada", role: "Dev", status: "active" },
-  { id: "grace", name: "Grace", role: "Lead", status: "active" },
-  { id: "alan", name: "Alan", role: "QA", status: "invited" },
+  { id: "nora", name: "Nora", role: "Dev", status: "active" },
+  { id: "priya", name: "Priya", role: "Lead", status: "active" },
+  { id: "tomas", name: "Tomas", role: "QA", status: "invited" },
 ];
 const previewHelper = createDataTableColumnHelper<PreviewPerson>();
 const previewColumns = previewHelper.columns([
@@ -221,7 +222,7 @@ const columns = helper.columns([
     },
     {
       name: "As a list on a phone",
-      description: "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
+      description: "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. A column of row actions, with an id such as `actions` or `menu`, stands beside the title. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
       render: () => (
         <div className="w-full max-w-sm">
           <DataTable aria-label="Invoices on a phone" data={INVOICES} columns={invoiceColumns} columnAlign={{ amount: "end" }} hidePagination
@@ -230,6 +231,30 @@ const columns = helper.columns([
       ),
       code: `<DataTable aria-label="Invoices" data={invoices} columns={columns} columnAlign={{ amount: "end" }}
   narrowColumns={{ amount: "end", status: "end", due: "labelled" }} />`,
+    },
+    {
+      name: "Rows named by another column",
+      description: "The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: \"title\" }}`.",
+      render: () => (
+        <DataTable aria-label="Sessions" className="w-full max-w-2xl" hidePagination
+          data={[{ id: "1", time: "09:00", client: "Harbor Studio", status: "Booked" }, { id: "2", time: "10:30", client: "North Studio", status: "Open" }]}
+          columns={[{ accessorKey: "time", header: "Time" }, { accessorKey: "client", header: "Client" }, { accessorKey: "status", header: "Status" }]}
+          narrowColumns={{ client: "title", status: "end" }} />
+      ),
+      code: `<DataTable aria-label="Sessions" data={sessions} columns={columns} narrowColumns={{ client: "title", status: "end" }} />`,
+    },
+    {
+      name: "Cells with several lines",
+      description: "`verticalAlign=\"top\"` starts every cell on the first line, for rows with a note or an address of several lines. Rows of one line look the same either way.",
+      render: () => (
+        <DataTable aria-label="Visits" className="w-full max-w-2xl" hidePagination selectable verticalAlign="top" getRowLabel={(visit) => visit.client}
+          data={[
+            { id: "1", client: "Harbor Studio", address: "Quay 12, second floor\nRing at the side door\nRotterdam", kind: "Delivery" },
+            { id: "2", client: "North Studio", address: "Mill Street 4", kind: "Repair" },
+          ]}
+          columns={[{ accessorKey: "client", header: "Client" }, { accessorKey: "address", header: "Address", cell: ({ row }) => <span className="whitespace-pre-line">{row.original.address}</span> }, { accessorKey: "kind", header: "Kind", cell: ({ row }) => <Badge>{row.original.kind}</Badge> }]} />
+      ),
+      code: `<DataTable aria-label="Visits" data={visits} columns={columns} selectable verticalAlign="top" />`,
     },
     {
       name: "In a card",

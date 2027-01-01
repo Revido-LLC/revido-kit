@@ -81,3 +81,25 @@ describe("RadioCard", () => {
     expect(screen.getByRole("radio", { name: /DPD Classic/ })).toBeDisabled();
   });
 });
+
+describe("RadioCardGroup orientation", () => {
+  const cards = [<RadioCard key="a" value="a" title="Solo" />, <RadioCard key="b" value="b" title="Team" />];
+
+  it.each([["with a label", { label: "Plan" }], ["without one", { "aria-label": "Plan" }]])("puts cards side by side in columns that wrap, %s", (_, name) => {
+    const onChange = vi.fn();
+    render(<RadioCardGroup {...name} orientation="horizontal" defaultValue="a" onChange={onChange}>{cards}</RadioCardGroup>);
+    expect(screen.getByRole("radiogroup", { name: "Plan" })).toHaveAttribute("aria-orientation", "horizontal");
+    const columns = document.querySelector('[class*="auto-fit"]')!;
+    expect(columns.querySelectorAll('[data-slot="radio-card"]')).toHaveLength(2);
+    const first = screen.getByRole("radio", { name: "Solo" });
+    first.focus();
+    fireEvent.keyDown(first, { key: "ArrowRight" });
+    expect(onChange).toHaveBeenCalledWith("b");
+  });
+
+  it("stacks them by default", () => {
+    render(<RadioCardGroup label="Plan">{cards}</RadioCardGroup>);
+    expect(screen.getByRole("radiogroup")).toHaveAttribute("aria-orientation", "vertical");
+    expect(document.querySelector('[class*="auto-fit"]')).toBeNull();
+  });
+});

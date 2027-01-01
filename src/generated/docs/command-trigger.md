@@ -44,6 +44,22 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
 | `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { CommandTrigger, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <CommandTrigger label="Search" shortcut="⌘ K" onPress={() => toast("Search opened")} />
+  );
+}
+```
+
 ## Examples
 
 ### Shell search
@@ -68,7 +84,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -270,7 +286,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-trigger/shell-search` — Shows shell search with CommandTrigger. Use it for global navigation or command search. (documented: Prop onPress is not settable; use component events/actions.)
+- `command-trigger/sample` — A short, complete CommandTrigger.
 
 ## Unsupported props
 

@@ -16,7 +16,7 @@
     {
       "path": "components/weekly-hours-editor.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/weekly-hours-editor\nimport { WeeklyHoursEditor, WeeklyHours, Button, weeklyHoursProblems } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [hours, setHours] = useState<WeeklyHours[]>([{ weekday: 1, start: \"09:00\", end: \"17:00\" }]);\n\n  return (\n    <>\n      <WeeklyHoursEditor label=\"When can people book you?\" value={hours} onChange={setHours} />\n      <Button disabled={weeklyHoursProblems(hours).length > 0}>Save hours</Button>\n    </>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/weekly-hours-editor\nimport { WeeklyHoursEditor, type WeeklyHours, Button, weeklyHoursProblems } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [hours, setHours] = useState<WeeklyHours[]>([{ weekday: 1, start: \"09:00\", end: \"17:00\" }]);\n\n  return (\n    <>\n      <WeeklyHoursEditor label=\"When can people book you?\" value={hours} onChange={setHours} />\n      <Button disabled={weeklyHoursProblems(hours).length > 0}>Save hours</Button>\n    </>\n  );\n}\n"
     }
   ],
   "meta": {

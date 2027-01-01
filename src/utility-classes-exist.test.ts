@@ -34,6 +34,8 @@ function candidates(source: string): Set<string> {
   for (const m of stripComments(source).matchAll(/(["'`])((?:\\.|(?!\1)[^\\])*)\1/g)) {
     // A literal given to a non-class attribute or parameter (data-slot="text-field", position = "bottom-center") is a name.
     const before = source.slice(0, m.index).slice(-40);
+    // The CSS property of a `next/font` declaration is a name as well.
+    if (/\bprop:\s*$/.test(before)) continue;
     // An object key ("font-size": [...] in the tailwind-merge config) is a name, not a class.
     if (/^\s*:/.test(source.slice(m.index! + m[0].length, m.index! + m[0].length + 3))) continue;
     if (/(?:data-[\w-]+|\b(?!className)\w+)\s*=\s*\{?\s*$/.test(before) && !/\bclassName\s*=\s*\{?\s*$/.test(before)) continue;

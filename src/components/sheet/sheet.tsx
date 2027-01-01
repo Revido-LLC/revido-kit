@@ -1,7 +1,9 @@
 "use client";
 
-import { AnimatePresence, m, useIsPresent, useReducedMotion } from "motion/react";
+import { AnimatePresence, useIsPresent, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import {
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -14,7 +16,6 @@ import {
 import { createPortal } from "react-dom";
 import { useUNSAFE_PortalContext } from "react-aria/PortalProvider";
 import {
-  Dialog as AriaDialog,
   Modal,
   ModalOverlay,
   OverlayTriggerStateContext,
@@ -24,6 +25,7 @@ import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { ModalPortalProvider } from "../../lib/modal-portal";
+import { ViewportScopeContext } from "../../lib/viewport-scope";
 import { currentOpeners, focusOpener, giveFocus } from "../../lib/openers";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
@@ -38,6 +40,8 @@ import {
 } from "../dialog/dialog";
 import { DialogDescriptionProvider, useDescriptionWiring } from "../../lib/dialog-description";
 import { FocusTargets } from "../../lib/focus-targets";
+import { InlineDialog } from "../../lib/inline-dialog";
+import { LayerDialog } from "../../lib/layer-dialog";
 
 const MotionModalOverlay = m.create(ModalOverlay);
 const MotionModal = m.create(Modal);
@@ -116,6 +120,11 @@ export interface SheetProps {
   maxHeight?: CSSProperties["maxHeight"];
   /** Called when a bottom sheet is dragged or flicked down by its grabber. Return `false` to keep it open; it then slides back. */
   onRequestClose?: () => boolean | void;
+  /**
+   * Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take
+   * the focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.
+   */
+  inline?: boolean;
   /** Accessible name when the sheet has no `SheetTitle`. */
   "aria-label"?: string;
   className?: string;
@@ -123,7 +132,7 @@ export interface SheetProps {
 
 /**
  * Side panel that slides in from an edge with the `panel` spring: record
- * details, long forms, filters. Composes with `SheetHeader`, `SheetTitle`,
+ * details, long forms, filters. Inside a `KitViewportScope` it covers that region, not the window. Composes with `SheetHeader`, `SheetTitle`,
  * `SheetDescription`, `SheetBody`, `SheetFooter` and `SheetClose`.
  *
  * Animates with `m` from motion/react under the `LazyMotion` that `KitProvider`
@@ -147,11 +156,15 @@ export function Sheet({
   finalFocusRef,
   maxHeight = "95dvh",
   onRequestClose,
+  inline = false,
   className,
   "aria-label": ariaLabel,
 }: SheetProps) {
   const state = useOverlayState({ isOpen, defaultOpen, onOpenChange });
   const reduceMotion = useReducedMotion();
+  const viewport = useContext(ViewportScopeContext);
+  // In a region the sheet waits for the place it opens in, or it would start over the window and mount twice.
+  const isHostReady = !viewport || Boolean(viewport.host);
   const { describedBy, value } = useDescriptionWiring();
   const [portalHost, setPortalHost] = useState<Element | null>(null);
   const { draggedOut, grabberProps } = useSheetDrag({ isOpen: state.isOpen, reduceMotion: Boolean(reduceMotion), onRequestClose, close: state.close });
@@ -167,10 +180,33 @@ export function Sheet({
     side !== "bottom" && WIDTHS[size],
     className,
   );
-  const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top)))` } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
+  const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top))${viewport ? ", 100% - 1rem" : ""})` } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
+  if (inline) {
+    if (isOpen === false) return null;
+    return (
+      <div
+        data-slot="sheet-panel"
+        className={cn(
+          `flex h-full max-w-full flex-col overflow-clip border-border ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog`,
+          side === "bottom" ? "rounded-t-dialog border-t" : cn("rounded-dialog border", WIDTHS[size]),
+          className,
+        )}
+        style={side === "bottom" ? { maxHeight } : undefined}
+      >
+        <DialogDescriptionProvider value={value}>
+          <InlineDialog aria-label={ariaLabel} aria-describedby={describedBy} data-slot="sheet" data-side={side} onClose={() => onOpenChange?.(false)} className="flex min-h-0 flex-1 flex-col justify-between outline-none">
+            {(opts) => <>
+              {side === "bottom" ? <SheetGrabber /> : null}
+              {typeof children === "function" ? children(opts) : children}
+            </>}
+          </InlineDialog>
+        </DialogDescriptionProvider>
+      </div>
+    );
+  }
   const content = (
     <DialogDescriptionProvider value={value}>
-      <AriaDialog
+      <LayerDialog
         aria-label={ariaLabel}
         aria-describedby={describedBy}
         // A modal sheet says so to assistive tech (React Aria hides the page behind it but
@@ -185,7 +221,7 @@ export function Sheet({
           {side === "bottom" ? <SheetGrabber {...grabberProps} /> : null}
           {typeof children === "function" ? children(opts) : children}
         </>}
-      </AriaDialog>
+      </LayerDialog>
     </DialogDescriptionProvider>
   );
 
@@ -196,6 +232,8 @@ export function Sheet({
         isDismissable={isDismissable ?? false}
         isKeyboardDismissDisabled={isKeyboardDismissDisabled}
         finalFocusRef={finalFocusRef}
+        isHostReady={isHostReady}
+        host={viewport?.host}
       >
         {(ref) => (
           <AnimatePresence>
@@ -222,9 +260,10 @@ export function Sheet({
 
   return (
     <AnimatePresence>
-      {state.isOpen ? (
+      {isHostReady && state.isOpen ? (
         <PresentOverlay
           key="sheet"
+          UNSTABLE_portalContainer={viewport?.host ?? undefined}
           onOpenChange={state.setOpen}
           isDismissable={isDismissable ?? true}
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
@@ -249,7 +288,7 @@ export function Sheet({
             exit={OFFSCREEN[side]}
             transition={transition}
           >
-            <ModalPortalProvider panel={portalHost}>{content}</ModalPortalProvider>
+            <ModalPortalProvider panel={portalHost} viewport={viewport}>{content}</ModalPortalProvider>
           </MotionModal>
         </PresentOverlay>
       ) : null}
@@ -282,12 +321,17 @@ function NonModalSheet({
   isDismissable,
   isKeyboardDismissDisabled,
   finalFocusRef,
+  isHostReady,
+  host,
   children,
 }: {
   state: OverlayState;
   isDismissable: boolean;
   isKeyboardDismissDisabled: boolean;
   finalFocusRef?: RefObject<HTMLElement | null>;
+  isHostReady: boolean;
+  /** Of the `KitViewportScope` around it, when there is one. */
+  host?: HTMLElement | null;
   children: (ref: RefObject<HTMLDivElement | null>) => ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -341,10 +385,10 @@ function NonModalSheet({
     };
   }, [isOpen, close, isDismissable, isKeyboardDismissDisabled]);
 
-  if (!mounted) return null;
+  if (!mounted || !isHostReady) return null;
   return createPortal(
     <OverlayTriggerStateContext.Provider value={state}>{children(ref)}</OverlayTriggerStateContext.Provider>,
-    getContainer?.() ?? document.body,
+    host ?? getContainer?.() ?? document.body,
   );
 }
 

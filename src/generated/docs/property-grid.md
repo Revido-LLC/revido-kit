@@ -1,6 +1,6 @@
 # PropertyGrid
 
-> One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
+> One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
 
 - Status: **stable**
 - Category: Layout
@@ -31,7 +31,7 @@ Use a regular form layout for long data-entry forms.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The `PropertyField`s. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
-| `columns` | `1 \| 2` | `1` | One or two columns; a drawer rail always has one. |
+| `columns` | `1 \| 2` | `1` | One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one. |
 
 ## Examples
 
@@ -128,7 +128,7 @@ export default function TaskEstimate() {
         1,
         2
       ],
-      "description": "One or two columns; a drawer rail always has one.",
+      "description": "One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one.",
       "default": 1
     },
     "children": {

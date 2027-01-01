@@ -66,3 +66,26 @@ describe("StatCard", () => {
     expect(action.className).toContain("hover:text-primary-text");
   });
 });
+
+describe("a value in a narrow card", () => {
+  const narrow = (widthAt: (fit: string | undefined) => number) => {
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(100);
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockImplementation(function (this: HTMLElement) { return widthAt(this.dataset.fit); });
+    const { container } = render(<StatCard label="Revenue" value="€1.284.500,00" />);
+    return container.querySelector("[data-slot=stat-card-value]")!;
+  };
+  afterEach(() => vi.restoreAllMocks());
+  it("keeps its size while it fits", () => {
+    const value = narrow(() => 100);
+    expect(value).not.toHaveAttribute("data-fit");
+    expect(value).toHaveClass("wrap-normal");
+  });
+  it("gets smaller until it is whole", () => {
+    expect(narrow((fit) => fit === undefined ? 140 : fit === "1" ? 118 : 99)).toHaveAttribute("data-fit", "2");
+  });
+  it("breaks only at the smallest size", () => {
+    const value = narrow(() => 400);
+    expect(value).toHaveAttribute("data-fit", "4");
+    expect(value).toHaveClass("data-[fit=4]:wrap-anywhere");
+  });
+});

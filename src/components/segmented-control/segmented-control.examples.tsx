@@ -60,7 +60,7 @@ export const { meta, examples } = defineExamples(
     description: "An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.",
     whenToUse: ["Switching Board and List views of one collection.", "Switching a calendar period or chart type."],
     whenNotToUse: ["Switching sections that own their own content (tabpanels) — use Tabs.", "Turning a setting on or off — use Switch.", "More than about five choices — use Select."],
-    keyboard: ["ArrowLeft / ArrowRight — move focus", "Space / Enter — select focused option"],
+    keyboard: ["Tab — reach the chosen option", "Arrow keys — choose the next or previous option, and wrap around; with keyboardActivation=\"manual\" and inside a Toolbar they only move the focus", "Space / Enter — choose the focused option"],
     tokens: ["background-sunken", "background-raised", "shadow-card", "foreground-secondary", "radius-button"],
     related: ["Tabs", "Switch", "Select"],
     controls: { size: { type: "select", options: ["sm", "md"] as const, default: "md" }, iconOnly: { type: "boolean", default: false } },

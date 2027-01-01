@@ -4,11 +4,21 @@ import { defineExamples } from "../../lib/examples";
 import { Amount } from "../amount/amount";
 import { Breakdown } from "./breakdown";
 
-const usd = { style: "currency", currency: "USD" } as const;
+const usd = { style: "currency", currency: "EUR" } as const;
 
 /** Live examples and documentation metadata for Breakdown. */
 export const { meta, examples } = defineExamples({
   component: "Breakdown",
+  samples: {
+    Breakdown: `<Breakdown
+  aria-label="Order total"
+  lines={[
+    { id: "price", label: "Price", value: "€ 100.00" },
+    { id: "vat", label: "VAT", value: "€ 21.00", operator: "plus" },
+  ]}
+  result={{ id: "total", label: "Total", value: "€ 121.00" }}
+/>`,
+  },
   keyboard: ["The calculation is read in document order and adds no focus stop; embedded controls retain their own keyboard behavior."],
   category: "data-display",
   status: "beta",

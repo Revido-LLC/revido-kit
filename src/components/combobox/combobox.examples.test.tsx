@@ -13,6 +13,6 @@ describe("ComboBox examples", () => {
     expect(input.closest('[data-slot="combobox"]')).toHaveClass("w-full");
     fireEvent.change(input, { target: { value: "zzzz" } });
     fireEvent.keyDown(input, { key: "ArrowDown" });
-    expect(screen.queryByRole("option", { name: "Acme Corp Amsterdam" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Willow Clinic Amsterdam" })).not.toBeInTheDocument();
   });
 });

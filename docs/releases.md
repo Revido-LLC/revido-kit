@@ -156,12 +156,14 @@ they use. Moving npm's `latest` tag requires no site or builder deploy.
 Install the verified public version without credentials:
 
 ```sh
-npm install --save-exact @revido/kit@0.15.1
-pnpm add -E @revido/kit@0.15.1
+npm install --save-exact @revido/kit
+pnpm add -E @revido/kit
 ```
 
 The [public Next.js starter](https://github.com/Revido-LLC/revido-kit-starter-public)
-has its own exact Kit pin and runs `pnpm check` in CI. It is a reviewed source snapshot
+has its own exact Kit pin and runs `pnpm check` in CI. Move the pin after every release: the site
+monitor opens an issue while it is behind npm's `latest`. With the starter in `KIT_CONSUMER_REPOS` the weekly
+upgrade workflow opens that pull request. It is a reviewed source snapshot
 of the private starter, with its own Git history.
 
 Existing consumers using GitHub Packages should keep their current pins until a

@@ -41,3 +41,9 @@ describe("SearchField shape", () => {
     expect(screen.getByRole("button", { name: /clear/i })).toHaveClass("rounded-pill");
   });
 });
+
+it("makes room for the clear button on touch screens only while there is something to clear", () => {
+  render(<SearchField aria-label="Search" defaultValue="acme" />);
+  const room = screen.getByRole("button", { name: /clear/i }).parentElement!.parentElement!;
+  expect(room).toHaveClass("pointer-coarse:grow-[999]", "pointer-coarse:group-data-[empty]/search:grow-0");
+});

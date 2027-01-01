@@ -19,7 +19,7 @@ export const chipSurface = {
   /** The page color of a card, with a soft ring: categories, people, files, tags. */
   ring: "border-border bg-background-raised text-foreground",
   /** A choice that is on. */
-  selected: "border-primary/30 bg-badge-primary text-primary-text",
+  selected: "border-primary/30 bg-badge-primary text-primary-text forced-chosen",
   /** Something wrong with the value. Always beside an icon. */
   invalid: "border-destructive bg-background-raised text-foreground",
 } as const;
@@ -66,7 +66,7 @@ export const choice = {
 } as const;
 
 /** Color dot of a label. */
-export const chipDot = "size-(--size-step-2) shrink-0 rounded-pill";
+export const chipDot = "size-(--size-step-2) shrink-0 rounded-pill forced-data";
 
 /** Text of a chip: one line that ends in an ellipsis when the parent is too narrow. */
 export const chipText = "min-w-0 truncate";

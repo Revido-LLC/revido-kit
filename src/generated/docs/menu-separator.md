@@ -96,3 +96,4 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `menu-separator/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
+- `menu-separator/open-in-the-page` — `inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.

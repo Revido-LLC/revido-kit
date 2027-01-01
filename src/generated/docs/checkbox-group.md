@@ -32,6 +32,7 @@ For a single yes/no use one Checkbox; for "pick one" use RadioGroup.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Lay the boxes out in a column (default) or a wrapping row. |
 | `defaultValue` | `string[]` |  | The default value (uncontrolled). |
@@ -127,6 +128,11 @@ export default function NotificationChannels() {
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "description": {
       "x-kit": "node",

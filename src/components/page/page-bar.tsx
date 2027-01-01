@@ -31,7 +31,7 @@ export interface PageBarProps {
   leading?: ReactNode;
   /** After the page actions: app-wide controls (search, notifications, account). */
   trailing?: ReactNode;
-  /** Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. */
+  /** Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`. */
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /**
    * Type of the page title and of the ancestor trail before it, as one line.
@@ -51,6 +51,8 @@ export interface PageBarProps {
  * The title keeps its full text on hover and keyboard focus when truncated.
  * The breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and
  * to the edge, so more of the title fits.
+ *
+ * In an app shown in a part of a page, put a `KitViewportScope` around it: `md` is then the width of that part.
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
  * `group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact
@@ -88,37 +90,38 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
   const Heading = `h${headingLevel}` as const;
 
   return (
-    // Explicit banner: app shells nest the bar inside <main>, where a <header>
-    // would otherwise lose its landmark role.
+    // No role of its own: above <main> a <header> is the page's banner, and inside <main> it is not, as a banner may not
+    // be part of another landmark.
     <header
       ref={barRef}
-      role={headingLevel === 1 ? "banner" : "none"}
+      role={headingLevel === 1 ? undefined : "none"}
       data-slot="page-bar"
       data-title-size={titleSize}
       className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}
     >
-      <div className="flex min-h-(--header-height) items-center justify-between gap-1 ps-4 pe-2 py-1 md:gap-3 md:px-6">
-        {/* The title keeps at least min-w-(--size-step-32); only the page actions shrink (they scroll). */}
+      <div className="flex min-h-(--header-height) flex-wrap items-center justify-end gap-1 ps-4 pe-2 py-1 at-md:gap-x-3 at-md:px-6">
+        {/* The title gives way first, down to min-w-(--size-step-32). Then the controls take a row of their own. */}
         <div className="flex min-w-(--size-step-32) flex-1 items-center gap-2">
           {leading}
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {parent?.href ? (
               // Phones hide the trail; one back link to the parent replaces it (no ad-hoc "← Back to …" links in pages).
-              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={t("Back to {label}", { label: parentLabel ?? t("previous page") })} className="md:hidden">
+              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={t("Back to {label}", { label: parentLabel ?? t("previous page") })} className="at-md:hidden">
                 <ChevronLeft aria-hidden className="rtl:rotate-180" />
               </Button>
             ) : null}
             {ancestors.length > 0 ? (
               <>
-                <Breadcrumbs items={ancestors} endsAtCurrent={false} size={titleSize} className="hidden md:block" aria-label={t("Breadcrumb")} />
+                <Breadcrumbs items={ancestors} endsAtCurrent={false} size={titleSize} className="hidden at-md:block" aria-label={t("Breadcrumb")} />
               </>
             ) : null}
             {title ? (
-              <div data-slot="page-bar-title-block" className="flex min-w-0 flex-1 flex-nowrap items-center gap-1 md:gap-2">
+              <div data-slot="page-bar-title-block" className="flex min-w-0 flex-1 flex-nowrap items-center gap-1 at-md:gap-2">
                 <Tooltip content={title}><Heading aria-current="page" title={title} className={cn("m-0 min-w-0 shrink max-w-full truncate text-foreground", PAGE_BAR_TITLE_TYPE[titleSize])}>
                   {title}
                 </Heading></Tooltip>
-                {active?.count !== undefined || active?.accessory ? <div data-slot="page-bar-accessory" className="flex shrink-0 flex-nowrap items-center gap-2 whitespace-nowrap">
+                {/* The title gives way first. What is still too long is cut off at the buttons, never over them. */}
+                {active?.count !== undefined || active?.accessory ? <div data-slot="page-bar-accessory" className="flex max-w-[calc(100%_-_var(--size-step-2))] min-w-0 shrink-0 flex-nowrap overflow-x-clip [overflow-clip-margin:0.25rem] items-center gap-2 whitespace-nowrap">
                   {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
                   {active?.accessory}
                 </div> : null}
@@ -126,15 +129,15 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
             ) : null}
           </div>
         </div>
-        <div className="flex min-w-0 items-center gap-1 md:gap-2">
+        <div className="flex min-w-0 items-center gap-1 at-md:gap-2">
           <div
             ref={slotRef}
             data-slot="page-bar-actions"
-            className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden md:flex md:border-e md:border-border-subtle md:pe-3 [&::-webkit-scrollbar]:hidden"
+            className="hidden min-w-0 flex-wrap items-center justify-end gap-2 empty:hidden at-md:flex at-md:border-e at-md:border-border-subtle at-md:pe-3"
           />
           {trailing}
           {/* Compact page actions follow app controls, so the one ⋯ is at the far end on phones. */}
-          <div ref={titleSlotRef} data-slot="page-bar-title-actions" className="flex shrink-0 items-center gap-0.5 empty:hidden md:hidden" />
+          <div ref={titleSlotRef} data-slot="page-bar-title-actions" className="flex shrink-0 items-center gap-0.5 empty:hidden at-md:hidden" />
         </div>
       </div>
     </header>

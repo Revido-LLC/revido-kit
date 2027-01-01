@@ -58,11 +58,11 @@ export const { meta, examples } = defineExamples(
       description: 'When visible text explains the wait, pass `label=""` so screen readers do not hear it twice.',
       render: () => (
         <span className="inline-flex items-center gap-1.5 text-body text-foreground-tertiary">
-          <Spinner size="sm" label="" /> Syncing with Xero…
+          <Spinner size="sm" label="" /> Syncing with Tally…
         </span>
       ),
       code: `<span className="inline-flex items-center gap-1.5">
-  <Spinner size="sm" label="" /> Syncing with Xero…
+  <Spinner size="sm" label="" /> Syncing with Tally…
 </span>`,
     },
   ],

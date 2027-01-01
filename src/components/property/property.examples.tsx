@@ -20,7 +20,7 @@ const STATUSES: PropertyOption[] = [
   statusOption("canceled", "Canceled", "cancelled"),
   statusOption("blocked", "Blocked", "blocked"),
 ];
-const PEOPLE = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "QA" }), personOption({ id: "sam", name: "Sam Lee", email: "sam@revido.co", role: "Developer" }), personOption({ id: "maya", name: "Maya Patel", role: "PO" })];
+const PEOPLE = [personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "QA" }), personOption({ id: "sam", name: "Sam Lee", email: "sam@trailhead.example", role: "Developer" }), personOption({ id: "maya", name: "Maya Patel", role: "PO" })];
 const LABELS: PropertyOption[] = [
   { id: "design", label: "Design", leading: { kind: "color", color: "var(--primary)" } },
   { id: "frontend", label: "Frontend", leading: { kind: "color", color: "var(--success)" } },
@@ -35,7 +35,7 @@ const TYPES: PropertyOption[] = [
 ];
 const COMPANIES: PropertyOption[] = [
   { id: "revido", label: "Revido", leading: { kind: "avatar", name: "Revido", shape: "company" } },
-  { id: "acme", label: "Acme Studio", leading: { kind: "avatar", name: "Acme Studio", shape: "company" } },
+  { id: "willow", label: "Willow Studio", leading: { kind: "avatar", name: "Willow Studio", shape: "company" } },
 ];
 const DATES: PropertyOption[] = [{ id: "today", label: "Today" }, { id: "tomorrow", label: "Tomorrow" }, { id: "next-week", label: "Next week" }];
 const PROPERTY_ICONS = { CircleDashed, Flag, UserPlus, Tags, Sparkles, FolderKanban, Calendar };
@@ -110,7 +110,7 @@ function SelectDemo({ config, settings = DEFAULTS, initial }: { config: DemoConf
 
 function PlaygroundDemo({ settings }: { settings: PlaygroundValues }) {
   const config = demoConfig(settings);
-  return <div className={settings.layout === "field" ? "w-(--size-step-80)" : "inline-flex"}><SelectDemo key={`${settings.kind}-${settings.empty}-${settings.searchable}-${settings.optionCount}-${settings.selectionMode}`} config={config} settings={settings} /></div>;
+  return <div className={settings.layout === "field" ? "w-(--size-step-80) max-w-full" : "inline-flex"}><SelectDemo key={`${settings.kind}-${settings.empty}-${settings.searchable}-${settings.optionCount}-${settings.selectionMode}`} config={config} settings={settings} /></div>;
 }
 
 // Snippets include real option data, including JSX icons, rather than unresolved fixture names.
@@ -177,7 +177,7 @@ const RAIL_KINDS: Kind[] = ["Status", "Priority", "Assignee", "Labels (colour)",
 const BAR_KINDS: Kind[] = ["Status", "Priority", "Assignee", "Labels (colour)", "Plain text"];
 function RecordProperties({ rail = false }: { rail?: boolean }) {
   const children = (rail ? RAIL_KINDS : BAR_KINDS).map((kind) => <SelectDemo key={kind} config={CONFIGS[kind]} settings={{ ...DEFAULTS, layout: rail ? "field" : "chip", selectionMode: kind === "Labels (colour)" ? "multiple" : "single", allowNone: kind === "Assignee", noneLabel: "Unassigned" }} />);
-  return rail ? <div className="w-(--size-step-80)"><PropertyGrid>{children}</PropertyGrid></div> : <div aria-label="Record properties" className="flex flex-wrap items-center gap-2">{children}</div>;
+  return rail ? <div className="w-(--size-step-80) max-w-full"><PropertyGrid>{children}</PropertyGrid></div> : <div aria-label="Record properties" className="flex flex-wrap items-center gap-2">{children}</div>;
 }
 
 function recordSnippet(rail: boolean): string {
@@ -235,8 +235,8 @@ export const { meta, examples } = defineExamples(
     { name: "Record property bar", description: "Status, priority, assignee, multiple labels and due date compose the property bar used in RecordDrawer.", render: () => <RecordProperties />, code: recordSnippet(false) },
     { name: "Grouped people with roles", description: "Unassigned stays above section headers. Search names, email addresses or roles; role chips appear in the list only.", render: () => <GroupedPeopleDemo />, code: `"use client";\nimport { useState } from "react";\nimport { PropertySelect, personOption, type OptionSection } from "@revido/kit";
 const options: OptionSection[] = [
-  { id: "project", label: "In this project", options: [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "QA" })] },
-  { id: "other", label: "Other people", options: [personOption({ id: "sam", name: "Sam Lee", email: "sam@revido.co", role: "Developer" })] },
+  { id: "project", label: "In this project", options: [personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "QA" })] },
+  { id: "other", label: "Other people", options: [personOption({ id: "sam", name: "Sam Lee", email: "sam@trailhead.example", role: "Developer" })] },
 ];
 export default function Example() {
   const [value, setValue] = useState<string | null>("ana");

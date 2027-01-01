@@ -54,7 +54,7 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 | `onExitComplete` | `(() => void)` |  | Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when the panel expands or shrinks. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
-| `size` | `"default" \| "md" \| "record" \| "sm"` | `"default"` | Initial width from Kit layout tokens, before optional user resizing. |
+| `size` | `"default" \| "md" \| "record" \| "sm"` | `"default"` | Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone. |
 | `widthCookie` | `string` |  | Cookie name used to remember the peek width across sessions (e.g. `"revido-peek-width"`). Omit to skip persistence. |
 
 ## Examples
@@ -160,7 +160,7 @@ Usage fragment · Supply the application values shown below.
         "record",
         "sm"
       ],
-      "description": "Initial width from Kit layout tokens, before optional user resizing.",
+      "description": "Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone.",
       "default": "default"
     },
     "expanded": {

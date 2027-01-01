@@ -44,6 +44,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `granularity` | `"hour" \| "minute" \| "second"` |  | Which segments show: hour only, hour and minute (default), or hour, minute and second. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `shouldForceLeadingZeros` | `boolean` |  | Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high. |
@@ -61,15 +62,31 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 | `value` | `T` |  | The current value (controlled). |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { TimeField } from "@revido/kit";
+
+export function Example() {
+  return (
+    <TimeField label="Start time" description="In your own time zone" />
+  );
+}
+```
+
 ## Examples
 
 ### Labelled time
 
-A visible label, an optional description and the editable segments.
+A visible label, an optional description and the editable segments. `parseTime`, also from `@revido/kit`, makes the value from a text such as `09:30`.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
+const [time, setTime] = useState<Time | null>(parseTime("09:30"));
+
 <TimeField label="Starts at" description="Local time" value={time} onChange={setTime} />
 ```
 
@@ -121,7 +138,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -136,6 +153,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "description": {
       "x-kit": "node",
@@ -228,7 +250,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `time-field/labelled-time` — A visible label, an optional description and the editable segments. (documented: Prop value is not a literal or binding.)
+- `time-field/sample` — A short, complete TimeField.
 
 ## Unsupported props
 

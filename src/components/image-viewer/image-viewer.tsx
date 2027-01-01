@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
@@ -18,6 +19,7 @@ import {
 import { useControllableState } from "../../hooks/use-controllable-state";
 import { cn } from "../../lib/cn";
 import { createKitContext } from "../../lib/create-kit-context";
+import { directionOf, useLocalDirection } from "../../lib/local-direction";
 import { stillUntilReady } from "../../lib/overlay";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { useKitMessages } from "../../providers/kit-messages";
@@ -65,11 +67,12 @@ export interface ImageViewerProps {
 
 /**
  * Full-screen image lightbox for a set of images. Trigger buttons open it at a
- * chosen image; ← and → move between images with wrap-around, Escape or the
- * close button dismisses it, and focus returns to the trigger.
+ * chosen image; ← and → move between images with wrap-around (in right-to-left
+ * text ← is the next one, as on the buttons), Escape or the close button
+ * dismisses it, and focus returns to the trigger.
  *
  * Use for photo galleries, attachment previews and evidence in a review. For a
- * single file of any type use FilePreview; for a thumbnail row use Attachment.
+ * single file of any type use FilePreview; for a thumbnail row use AttachmentList.
  */
 export function ImageViewer({
   items,
@@ -93,6 +96,8 @@ export function ImageViewer({
     onChange: onOpenChange,
   });
   const [portalHost, setPortalHost] = useState<Element | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const { dir } = useLocalDirection(rootRef, isOpen);
   const count = items.length;
   // A controlled index can point past a shorter list: display and navigate from the valid range.
   const currentIndex = count ? Math.min(Math.max(index, 0), count - 1) : 0;
@@ -125,13 +130,11 @@ export function ImageViewer({
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented) return;
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        next();
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        previous();
-      }
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      // The next image is where the text goes, as the buttons show.
+      if ((event.key === "ArrowRight") === (directionOf(rootRef.current) !== "rtl")) next();
+      else previous();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -139,7 +142,7 @@ export function ImageViewer({
 
   return (
     <ImageViewerProvider value={value}>
-      <div data-slot="image-viewer" className={cn("contents", className)}>
+      <div ref={rootRef} data-slot="image-viewer" className={cn("contents", className)}>
         {children}
         <ModalOverlay
           isOpen={isOpen}
@@ -168,6 +171,7 @@ export function ImageViewer({
             <ModalPortalProvider panel={portalHost}>
               <AriaDialog
                 aria-label={t("Image")}
+                dir={dir}
                 // React Aria filters an `aria-modal` prop, so set it on the element (same as Sheet).
                 ref={(element) => element?.setAttribute("aria-modal", "true")}
                 data-slot="image-viewer-dialog"
@@ -187,7 +191,7 @@ export function ImageViewer({
                     onPress={previous}
                     disabled={count < 2}
                   >
-                    <ChevronLeft aria-hidden className="rtl:rotate-180" />
+                    <ChevronLeft aria-hidden className="rtl:rotate-180 [&:dir(ltr)]:rotate-0" />
                   </Button>
                   <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden">
                     {current ? (
@@ -206,7 +210,7 @@ export function ImageViewer({
                     onPress={next}
                     disabled={count < 2}
                   >
-                    <ChevronRight aria-hidden className="rtl:rotate-180" />
+                    <ChevronRight aria-hidden className="rtl:rotate-180 [&:dir(ltr)]:rotate-0" />
                   </Button>
                 </div>
                 {current?.caption ? (

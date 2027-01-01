@@ -146,9 +146,9 @@ export const { meta, examples } = defineExamples(
       name: "Interactive",
       description: "Hover strengthens the border; put the link or button inside.",
       render: () => (
-        <Card variant="interactive" className="w-(--size-step-72)">
+        <Card variant="interactive" className="w-(--size-step-72) max-w-full">
           <CardHeader className="pb-6">
-            <CardTitle>Acme B.V.</CardTitle>
+            <CardTitle>Willow B.V.</CardTitle>
             <CardDescription>3 active projects</CardDescription>
           </CardHeader>
         </Card>

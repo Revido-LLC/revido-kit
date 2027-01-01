@@ -56,4 +56,29 @@ describe("Toaster", () => {
     expect(success.className).toContain("[&_[data-icon]]:text-success");
     expect(error.className).toContain("[&_[data-icon]]:text-destructive");
   });
+
+  it("gives styles the browser refused the nonce of the page, and leaves accepted ones alone", () => {
+    const addStyle = (sheet: object | null) => {
+      const style = document.createElement("style");
+      style.textContent = "[data-sonner-toaster]{position:fixed}";
+      document.head.append(style);
+      Object.defineProperty(style, "sheet", { value: sheet });
+      return style;
+    };
+    const script = document.createElement("script");
+    script.nonce = "abc";
+    const refused = addStyle(null), accepted = addStyle({});
+    try {
+      render(<Toaster />);
+      expect(refused.nonce).toBe("");
+      cleanup();
+      document.head.append(script);
+      render(<Toaster />);
+      expect(refused.nonce).toBe("abc");
+      expect(refused.nextSibling).toBe(accepted);
+      expect(accepted.nonce).toBe("");
+    } finally {
+      for (const element of [script, refused, accepted]) element.remove();
+    }
+  });
 });

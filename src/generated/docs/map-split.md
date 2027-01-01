@@ -40,6 +40,26 @@ Use it for the stops of a day or the addresses of a team. For a map alone, use M
 | `onViewChange` | `((view: "list" \| "map") => void)` |  | Called when someone switches sides. |
 | `view` | `"list" \| "map"` |  | Which side small screens show. Leave it out to let the component remember it. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapSplit, MapProvider, MapView } from "@revido/kit/map";
+import { ListRows, ListRowButton } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MapSplit
+      listLabel="Stops"
+      mapLabel="Map"
+      list={<ListRows><ListRowButton title="Warehouse" description="Station Road 12" /></ListRows>}
+      map={<MapProvider apiKey="your-maps-key" mapId="your-map-id"><MapView label="Stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} /></MapProvider>}
+    />
+  );
+}
+```
+
 ## Examples
 
 ### Reorder a delivery day
@@ -142,7 +162,7 @@ const [view, setView] = useState<"list" | "map">("list");
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -208,7 +228,7 @@ const [view, setView] = useState<"list" | "map">("list");
 
 ## Candidates
 
-- `map-split/reorder-a-delivery-day` — Eighteen stops. `onReorder` on the ListView changes the order, and the markers and the route follow because both sides read the same array. The live map needs a key; the list works without one. (documented: Example requires local variables, functions or state.)
+- `map-split/sample` — A short, complete MapSplit.
 
 ## Unsupported props
 

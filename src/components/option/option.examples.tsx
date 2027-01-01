@@ -17,7 +17,7 @@ const STATUSES = [
   statusOption("active", "In progress", "in-progress"),
   statusOption("done", "Done", "done"),
 ];
-const PEOPLE = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "Developer" }), personOption({ id: "sam", name: "Sam Lee", email: "sam@revido.co", role: "QA" })];
+const PEOPLE = [personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "Developer" }), personOption({ id: "sam", name: "Sam Lee", email: "sam@trailhead.example", role: "QA" })];
 const PRIORITIES = priorityOptions();
 const MATRIX: { label: string; options: Option[]; initial?: string }[] = [
   { label: "Icon", options: [
@@ -130,7 +130,7 @@ export const { meta, examples } = defineExamples(
       selected: { type: "boolean", default: true },
       presentation: { type: "select", options: ["list", "value"], default: "list" },
     },
-    playground: ({ kind, label, description, shortcut, selected, presentation }) => <div className="w-(--size-step-72) text-body">
+    playground: ({ kind, label, description, shortcut, selected, presentation }) => <div className="w-(--size-step-72) max-w-full text-body">
       <OptionItemContent label={label} description={description} leading={LEADING[kind as (typeof KINDS)[number]]} shortcut={shortcut} selectionMode="single" isSelected={selected} presentation={presentation as "list" | "value"} />
     </div>,
     playgroundCode: ({ kind, label, description, shortcut, selected, presentation }) => `<OptionItemContent
@@ -159,7 +159,7 @@ export const { meta, examples } = defineExamples(
       render: () => <PresetsDemo />,
       code: `const statuses = [statusOption("todo", "Not started", "todo"), statusOption("active", "In progress", "in-progress"), statusOption("done", "Done", "done")];
 const priorities = priorityOptions();
-const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "Developer" })];
+const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "Developer" })];
 <PropertySelect label="Status" options={statuses} value={status} onChange={setStatus} />
 <PropertySelect label="Priority" options={priorities} value={priority} onChange={setPriority} />
 <PropertySelect label="Assignee" searchable options={people} value={assignee} onChange={setAssignee} allowNone noneLabel="Unassigned" />`,
@@ -167,7 +167,7 @@ const people = [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.
     {
       name: "Row anatomy and states",
       description: "The renderer owns layout; the parent control owns focus and disabled behavior. Single selection reserves a trailing check; multiple selection uses a leading checkbox.",
-      render: () => <ul className="w-(--size-step-80) flex flex-col gap-3 text-body">
+      render: () => <ul className="w-(--size-step-80) max-w-full flex flex-col gap-3 text-body">
         <li><OptionItemContent label="Edit feature" leading={{ kind: "icon", icon: <Pencil /> }} description="Update the title and properties" shortcut="E" /></li>
         <li><OptionItemContent label="In progress" leading={statusOption("active", "In progress", "in-progress").leading} selectionMode="single" isSelected /></li>
         <li><OptionItemContent label="Ana Costa" leading={PEOPLE[0]!.leading} meta="Developer" selectionMode="multiple" isSelected /></li>

@@ -172,7 +172,7 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <div className="grid h-row grid-cols-[auto_1fr_auto] items-center gap-3 text-body">
           <span className="font-medium text-foreground">Website redesign</span>
-          <span className="text-foreground-tertiary">Acme B.V.</span>
+          <span className="text-foreground-tertiary">Willow B.V.</span>
           <Badge size="sm" tone="info">
             Sent
           </Badge>

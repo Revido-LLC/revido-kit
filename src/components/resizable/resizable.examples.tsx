@@ -6,6 +6,7 @@ import { ListRow, ListView } from "../list-view/list-view";
 import { ResizableGroup, ResizableHandle, ResizablePanel } from "./resizable";
 
 const ORIENTATIONS = ["horizontal", "vertical"] as const;
+const VARIANTS = ["line", "grip"] as const;
 
 function Pane({ label }: { label: string }) {
   return <div className="flex h-full items-center justify-center text-foreground-tertiary">{label}</div>;
@@ -29,17 +30,17 @@ export const { meta, examples } = defineExamples(
     whenToUse: ["List + peek, sidebar + content, editor + preview."],
     whenNotToUse: ["Fixed layouts — use CSS grid.", "Showing/hiding a panel — use Sheet or a toggle."],
     keyboard: ["Tab — focus the handle", "Arrow keys — resize", "Home / End — min / max", "Enter — collapse (collapsible panels)"],
-    tokens: ["border", "border-strong", "primary", "ring"],
+    tokens: ["border", "border-strong", "foreground-quaternary", "primary", "ring"],
     subcomponents: ["ResizablePanel", "ResizableHandle"],
     related: ["Sheet"],
-    controls: { orientation: { type: "select", options: ORIENTATIONS, default: "horizontal" } },
-    playground: ({ orientation }) => (
-      <div className="h-(--size-step-48) w-(--size-step-120) rounded-card border border-border">
+    controls: { orientation: { type: "select", options: ORIENTATIONS, default: "horizontal" }, variant: { type: "select", options: VARIANTS, default: "line" } },
+    playground: ({ orientation, variant }) => (
+      <div className="h-(--size-step-48) w-(--size-step-120) max-w-full rounded-card border border-border">
         <ResizableGroup orientation={orientation as (typeof ORIENTATIONS)[number]}>
           <ResizablePanel id="a" defaultSize="40%" minSize="20%">
             <Pane label="Left panel" />
           </ResizablePanel>
-          <ResizableHandle />
+          <ResizableHandle variant={variant as (typeof VARIANTS)[number]} />
           <ResizablePanel id="b" minSize="20%">
             <Pane label="Right panel" />
           </ResizablePanel>
@@ -53,7 +54,7 @@ export const { meta, examples } = defineExamples(
       description: "Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayout.",
       render: () => (
         <div className="flex flex-col gap-2">
-          <div className="h-(--size-step-56) w-(--size-step-120) rounded-card border border-border">
+          <div className="h-(--size-step-56) w-(--size-step-120) max-w-full rounded-card border border-border">
             <ResizableGroup id="example-peek">
               <ResizablePanel id="list" defaultSize="60%" minSize="200px">
                 <div className="flex h-full flex-col gap-0.5 p-2">
@@ -128,6 +129,24 @@ export const { meta, examples } = defineExamples(
       <CardContent>Launches in November.</CardContent>
     </Card>
   </ResizablePanel>
+</ResizableGroup>`,
+    },
+    {
+      name: "Large grip",
+      description: "Two cards with a grip and no line between them. On a touch screen 44px around the grip can be grabbed.",
+      render: () => (
+        <div className="h-(--size-step-40) w-full">
+          <ResizableGroup>
+            <ResizablePanel id="board" minSize="25%"><Card className="h-full"><Pane label="Board" /></Card></ResizablePanel>
+            <ResizableHandle variant="grip" />
+            <ResizablePanel id="notes" minSize="25%"><Card className="h-full"><Pane label="Notes" /></Card></ResizablePanel>
+          </ResizableGroup>
+        </div>
+      ),
+      code: `<ResizableGroup>
+  <ResizablePanel id="board" minSize="25%"><Card className="h-full">…</Card></ResizablePanel>
+  <ResizableHandle variant="grip" />
+  <ResizablePanel id="notes" minSize="25%"><Card className="h-full">…</Card></ResizablePanel>
 </ResizableGroup>`,
     },
   ],

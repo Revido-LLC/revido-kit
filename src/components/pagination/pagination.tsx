@@ -96,7 +96,7 @@ export function Pagination({
         <div data-slot="pagination-summary" className="flex min-w-0 items-center gap-1 text-foreground-tertiary">
           {selectedCount > 0 ? (
             <>
-              <span className="truncate" title={t("{count} selected", { count: selectedCount })}>{t("{count} selected", { count: selectedCount })}</span>
+              <span dir="auto" className="truncate" title={t("{count} selected", { count: selectedCount })}>{t("{count} selected", { count: selectedCount })}</span>
               {onClearSelection ? (
                 <>
                   <span aria-hidden>·</span>
@@ -105,7 +105,7 @@ export function Pagination({
               ) : null}
             </>
           ) : (
-            <span className="truncate whitespace-nowrap" title={t("{start}–{end} of {total} {itemLabel}", { start, end, total, itemLabel })}>{t("{start}–{end} of {total} {itemLabel}", { start, end, total, itemLabel })}</span>
+            <span dir="auto" className="truncate whitespace-nowrap" title={t("{start}–{end} of {total} {itemLabel}", { start, end, total, itemLabel })}>{t("{start}–{end} of {total} {itemLabel}", { start, end, total, itemLabel })}</span>
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">

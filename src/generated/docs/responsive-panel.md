@@ -7,7 +7,7 @@
 - Import: `import { ResponsivePanel } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/responsive-panel
 
-Responsive presentation and focus containment, without owning data or save policy.
+Responsive presentation and focus containment, without owning data or save policy. In a `KitViewportScope` it follows that region, and covers it while it is a modal.
 
 ## When to use
 
@@ -34,6 +34,27 @@ Responsive presentation and focus containment, without owning data or save polic
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { ResponsivePanel, DescriptionList } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [active, setActive] = useState(true);
+
+  return (
+    <ResponsivePanel label="Details" active={active} onDismiss={() => setActive(false)}>
+      <DescriptionList items={[{ term: "Status", details: "Paid" }]} />
+    </ResponsivePanel>
+  );
+}
+```
+
 ## Examples
 
 ### Inline content
@@ -58,7 +79,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -132,7 +153,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `responsive-panel/inline-content` — Shows inline content with ResponsivePanel. Use it to keep the same editor or detail content on desktop and phone. (documented: Prop active is not a literal or binding.)
+- `responsive-panel/sample` — A short, complete ResponsivePanel.
 
 ## Unsupported props
 

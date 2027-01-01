@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
@@ -715,6 +715,72 @@ describe("DataTable", () => {
       expect(root()).toHaveAttribute("data-stacked");
     });
 
+    it("gives an actions column its place by its id, wherever it stands", () => {
+      const more = { cell: () => <Button aria-label="More">…</Button> };
+      const first = work.columns([work.display({ id: "actions", header: "Actions", ...more }), work.accessor("title", { header: "Title" }), work.accessor("kind", { header: "Type" })]);
+      render(<DataTable aria-label="Work" data={WORK} columns={first} />);
+      expect(places()).toEqual([["end", null], ["title", null], ["meta", null]]);
+      expect(screen.getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Audit", "Docs"]);
+      cleanup();
+      const middle = work.columns([work.accessor("title", { header: "Title" }), work.display({ id: "menu", ...more }), work.accessor("kind", { header: "Type" })]);
+      render(<DataTable aria-label="Work" data={WORK} columns={middle} />);
+      expect(places()).toEqual([["title", null], ["end", null], ["meta", null]]);
+    });
+
+    it.each([
+      ["transactions", false], ["reactions", false], ["shippingOptions", false], ["submenu", false],
+      ["actions", true], ["action", true], ["Options", true], ["rowMenu", true], ["row_actions", true], ["row-menu", true], ["rowOptions", true], ["more options", true], ["CRMActions", true],
+    ])("reads the id %s by its whole words", (id, isActions) => {
+      const more = work.columns([work.accessor("title", { header: "Title" }), work.display({ id, header: "Shown", cell: () => <Button aria-label="More">…</Button> }), work.accessor("kind", { header: "Type" })]);
+      render(<DataTable aria-label="Work" data={WORK} columns={more} />);
+      expect(places()[1]![0]).toBe(isActions ? "end" : "meta");
+    });
+
+    it("measures its cells only while it is narrow, and reads all of them before it marks one", async () => {
+      const log: string[] = [];
+      let width = 1000;
+      let resize: () => void = () => {};
+      vi.stubGlobal("ResizeObserver", class { constructor(report: ResizeObserverCallback) { resize = () => report([], this as never); } observe() {} unobserve() {} disconnect() {} });
+      const spies = [
+        vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(() => width),
+        vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList),
+        vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) { if (this.closest("tbody [data-slot=data-table-value]")) log.push("read"); return { width: 0, height: 0 } as DOMRect; }),
+        vi.spyOn(Element.prototype, "toggleAttribute").mockImplementation(function (this: Element, name: string) { log.push("write"); this.setAttribute(name, ""); return true; }),
+      ];
+      const columns = work.columns([work.accessor("title", { header: "Title" }), work.display({ id: "a", header: "A", cell: () => <span><i /></span> }), work.display({ id: "b", header: "B", cell: () => <span><i /></span> })]);
+      const { rerender } = render(<DataTable aria-label="Work" data={WORK} columns={columns} />);
+      rerender(<DataTable aria-label="Work" data={WORK} columns={columns} />);
+      await act(async () => {});
+      expect(log).toEqual([]);
+      width = 400;
+      await act(async () => resize());
+      expect(log.filter((entry) => entry === "write")).toHaveLength(WORK.length * 2);
+      expect(log.lastIndexOf("read")).toBeLessThan(log.indexOf("write"));
+      expect(document.querySelectorAll("tbody [data-empty]")).toHaveLength(WORK.length * 2);
+      for (const spy of spies) spy.mockRestore();
+      vi.unstubAllGlobals();
+    });
+
+    it("marks a value that shows nothing, so no dot stands for it, and not one that shows something without text", async () => {
+      const onScreen = vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
+      const size = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) { return { width: this.classList.contains("dot") ? 8 : 0, height: 8 } as DOMRect; });
+      const width = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(400);
+      const columns = work.columns([
+        work.accessor("title", { header: "Title" }), work.display({ id: "none", header: "None", cell: () => <span><i /></span> }),
+        work.display({ id: "icon", header: "Icon", cell: () => <span><svg /></span> }), work.display({ id: "dot", header: "Dot", cell: () => <span className="dot" /> }),
+      ]);
+      const { rerender } = render(<DataTable aria-label="Work" data={WORK.slice(0, 1)} columns={columns} />);
+      const marked = () => [...document.querySelectorAll("tbody [data-slot=data-table-value]")].map((value) => value.hasAttribute("data-empty"));
+      await act(async () => {});
+      expect(marked()).toEqual([false, true, false, false]);
+      rerender(<DataTable aria-label="Work" data={WORK.slice(0, 1)} columns={columns.map((column, index) => index === 1 ? { ...column, cell: () => <span>Now a value</span> } : column) as typeof columns} />);
+      await act(async () => {});
+      expect(marked()).toEqual([false, false, false, false]);
+      onScreen.mockRestore();
+      width.mockRestore();
+      size.mockRestore();
+    });
+
     it("sorts and selects from the bar above the rows", () => {
       const onRowSelectionChange = vi.fn();
       render(<DataTable aria-label="Work" data={WORK} columns={all} selectable onRowSelectionChange={onRowSelectionChange} />);
@@ -730,4 +796,57 @@ describe("DataTable", () => {
       expect(onRowSelectionChange).toHaveBeenLastCalledWith({ a: true, b: true });
     });
   });
+
+  it("starts every cell at the top with verticalAlign, the checkbox too", () => {
+    const { rerender } = render(<DataTable aria-label="People" data={DATA} columns={columns} selectable />);
+    const cells = () => [...screen.getAllByRole("row")[1]!.children];
+    for (const cell of cells()) expect(cell).not.toHaveClass("align-top");
+    rerender(<DataTable aria-label="People" data={DATA} columns={columns} selectable verticalAlign="top" />);
+    for (const cell of cells()) expect(cell).toHaveClass("align-top");
+  });
+
+  it("starts group headings where the cells start", () => {
+    const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} renderGroupHeader={(row) => row.role} />);
+    const heading = container.querySelector('[data-slot="data-table-group"] td')!;
+    expect(heading).toHaveClass("px-4", "card-flush:px-(--card-inset)", "bg-muted");
+    expect(screen.getByRole("rowheader", { name: "Ada" })).toHaveClass("px-4", "card-flush:ps-(--card-inset)");
+  });
+
+  it("names the rows by the title column, and by what is going on while loading", () => {
+    const { rerender } = render(<DataTable aria-label="People" data={DATA} columns={columns} narrowColumns={{ role: "title" }} />);
+    expect(screen.getByRole("rowheader", { name: "Engineer" })).toBeInTheDocument();
+    expect(screen.queryByRole("rowheader", { name: "Ada" })).toBeNull();
+    rerender(<DataTable aria-label="People" data={DATA} columns={columns} loading loadingRows={2} />);
+    expect(screen.getAllByRole("rowheader", { name: "Loading" })).toHaveLength(2);
+  });
+});
+
+describe("column headers that show nothing", () => {
+  const name = helper.accessor("name", { header: "Name" });
+  const named = (columns: Parameters<typeof helper.columns>[0]) => {
+    render(<DataTable aria-label="People" data={DATA} columns={helper.columns(columns)} />);
+    return screen.getAllByRole("columnheader");
+  };
+  it("name the actions of a row", () => {
+    const headers = named([name, helper.display({ id: "actions", cell: () => <Button>Edit</Button> })]);
+    expect(headers[1]).toHaveAccessibleName("Actions");
+    expect(within(headers[1]!).getByText("Actions")).toHaveClass("sr-only");
+  });
+  it("name an empty text or a component that renders nothing", () => {
+    const headers = named([helper.display({ id: "select", header: () => null, cell: () => <input type="checkbox" aria-label="Pick" /> }), name, helper.display({ id: "open", header: "", cell: () => <Button>Open</Button> })]);
+    expect(headers[0]).toHaveAccessibleName("Selection");
+    expect(headers[2]).toHaveAccessibleName("Actions");
+  });
+  it("leave a header of the app alone", () => {
+    const headers = named([name, helper.display({ id: "actions", header: () => <span className="sr-only">Row tools</span>, cell: () => null })]);
+    expect(headers[1]).toHaveAccessibleName("Row tools");
+  });
+});
+
+it("has no hidden scroll area in the header of a stacked table", () => {
+  render(<DataTable aria-label="People" data={DATA} columns={helper.columns([...columns, helper.accessor("id", { header: "Id" })])} />);
+  const header = screen.getByRole("columnheader", { name: "Name" }).closest("thead")!;
+  // Out of sight the header holds nothing to focus, so it may not scroll either.
+  expect(header).not.toHaveClass("stacked:[&>tr]:overflow-x-auto");
+  expect(header).toHaveClass("stacked:focus-within:[&>tr]:overflow-x-auto");
 });

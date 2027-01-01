@@ -89,7 +89,7 @@ export function shortDate(date: Date, { locale, timeZone, names, withYear = true
 }
 
 /** @internal */
-export const timeOfDay = (date: Date, locale: string, timeZone?: string): string => clock(locale, { timeZone }).format(date);
+export const timeOfDay = (date: Date, locale: string, timeZone?: string, hourCycle?: 12 | 24): string => clock(locale, { timeZone, hourCycle }).format(date);
 
 /** How a clock reads in a language ("09:00", "9:00 AM"), or with the hours the app wants. @internal */
 export const clock = (locale: string, { timeZone, hourCycle }: { timeZone?: string; hourCycle?: 12 | 24 }): Intl.DateTimeFormat =>
@@ -97,10 +97,10 @@ export const clock = (locale: string, { timeZone, hourCycle }: { timeZone?: stri
   cachedDateTimeFormat(locale, hourCycle === 12 ? { timeZone, hour: "numeric", minute: "2-digit", hourCycle: "h12" } : { timeZone, timeStyle: "short", ...(hourCycle ? { hourCycle: "h23" } : {}) });
 
 /** "30 Dec 2026, 14:05"; another language joins the two its own way. @internal */
-export function shortDateTime(date: Date, options: Parameters<typeof shortDate>[1]): string {
-  const { locale, timeZone, names, withYear = true } = options;
-  if (isEnglish(locale) || names?.customMonth(1, "short")) return `${shortDate(date, options)}, ${timeOfDay(date, locale, timeZone)}`;
-  return cachedDateTimeFormat(locale, { timeZone, day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}), hour: "numeric", minute: "2-digit" }).format(date);
+export function shortDateTime(date: Date, options: Parameters<typeof shortDate>[1] & { hourCycle?: 12 | 24 }): string {
+  const { locale, timeZone, names, withYear = true, hourCycle } = options;
+  if (isEnglish(locale) || names?.customMonth(1, "short")) return `${shortDate(date, options)}, ${timeOfDay(date, locale, timeZone, hourCycle)}`;
+  return cachedDateTimeFormat(locale, { timeZone, day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}), hour: "numeric", minute: "2-digit", ...(hourCycle ? { hourCycle: hourCycle === 12 ? "h12" : "h23" } : {}) }).format(date);
 }
 
 /** When a message was sent: the time today, otherwise "2 Oct, 14:05", with the year when it is another one. @internal */

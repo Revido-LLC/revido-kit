@@ -14,7 +14,7 @@ All four package managers install the current public release from npm without re
 | --- | --- |
 | npm | `npm install --save-exact @revido/kit` |
 | pnpm | `pnpm add --save-exact @revido/kit` |
-| Yarn | `yarn add --exact @revido/kit` |
+| Yarn | `yarn add --exact @revido/kit lucide-react motion` |
 | Bun | `bun add --exact @revido/kit` |
 
 For a working Next.js project, use the [public starter template](https://github.com/Revido-LLC/revido-kit-starter-public).
@@ -50,8 +50,8 @@ uses `/examples/record-drawer`. Server tools use
 ## Setup
 
 `npx @revido/kit init` does the steps below in one go: the stylesheet, the [lint rules](#lint), the provider
-and a script for [`revido check`](#check). It shows every change before it writes, leaves what is there alone,
-and tells you what to do by hand when a file is too unusual to change. Run it again after an update.
+and a script for [`revido check`](#check). In an app without the Kit it first adds the package, with the app's own
+package manager. It shows every change before it writes, leaves what is there alone, and tells you what to do by hand when a file is too unusual to change. Run it again after an update.
 
 **1. CSS** — once, in your global stylesheet:
 
@@ -695,6 +695,25 @@ const theme = createKitThemeSnapshot(
 Serialize the snapshot with the project and load it into the same scope in the
 downloaded app.
 
+### Show an app in a part of a page
+
+Responsive parts follow the window. In a preview, a split view or a docs page an
+app has less room than that, so put `KitViewportScope` around it:
+
+```tsx
+import { KitViewportScope } from "@revido/kit";
+
+<KitViewportScope className="h-full"><Workspace /></KitViewportScope>
+```
+
+`AppFrame`, `Sidebar`, `PageProvider`, `PageBar`, `PageHeader`, `PageContent`,
+`PageInset`, `PageEdge`, `ResponsivePanel`, `FilterButton` and `DisplayOptions`
+then take their layout from the width of that region, and a `Sheet` opens inside
+it. Dialogs, popovers and menus still have the whole window. For your own parts
+use `at-sm:`, `at-md:`, `at-lg:`, `below-sm:` and `below-md:` in place of `sm:`,
+`md:`, `lg:`, `max-sm:` and `max-md:`; without a scope they mean the same. What is
+`fixed` inside the region stays in it.
+
 ## Utilities
 
 `@revido/kit/css` adds two Tailwind classes:
@@ -702,7 +721,7 @@ downloaded app.
 | Class | Use for |
 |---|---|
 | `scrollbar-subtle` | Thin, token-coloured scrollbar on large scroll areas (boards, columns, long panels). |
-| `scroll-fade-x` | Fades the edge of a horizontally scrolling row (tab bars, chip rows) where more content is hidden; no fade when it fits. Pair it with a hidden scrollbar. Pure CSS (scroll-driven animation); browsers without scroll timelines show no fade. |
+| `scroll-fade-x` | Fades the edge of a horizontally scrolling row (tab bars, chip rows) where more content is hidden; no fade when it fits. Pair it with a hidden scrollbar. A scroll-driven animation in CSS. In a browser without scroll timelines the Kit's own components keep their fades with a small script; an element of yours shows none there, unless you set `--kit-fade-start` and `--kit-fade-end` to a width. |
 | `scroll-fade-y` | The same for a region that scrolls up and down, such as a list with a maximum height. |
 
 ## Developing the Kit

@@ -1,11 +1,13 @@
 # PeekBody
 
-> PeekBody is a part of Peek.
+> The content of a Peek.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { PeekBody } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/peek-body
+
+The content of a Peek. It scrolls, while the header and the footer stay in view.
 
 ## When to use
 

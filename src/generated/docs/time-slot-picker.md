@@ -42,6 +42,7 @@ use TimeField; for a date with a time in a form use DatePicker.
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `emptyState` | `ReactNode` | `"No times available"` | Shown when there are no times, for example an EmptyState with a button to the next free day. |
 | `errorMessage` | `string` |  | What is wrong, while `isInvalid`. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `hourCycle` | `12 \| 24` | `what the locale uses` | 12 or 24 hours. |
 | `isDisabled` | `boolean` |  | Makes every slot unavailable, while saving for example. |
 | `isGrouped` | `boolean` | `from 9 times on` | Puts Morning, Afternoon and Evening above the times. |
@@ -53,6 +54,20 @@ use TimeField; for a date with a time in a form use DatePicker.
 | `onChange` | `((value: string, slot: TimeSlot) => void)` |  | Called with the `id` of the chosen slot, and the slot itself. |
 | `timeZone` | `string` | `the zone of the browser` | IANA zone the times are written in. Say in `description` which one it is when it can differ from the reader's. |
 | `value` | `string` |  | The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { TimeSlotPicker } from "@revido/kit";
+
+export function Example() {
+  return (
+    <TimeSlotPicker label="Choose a time" slots={[{ start: "2026-10-12T09:00:00Z" }, { start: "2026-10-12T14:30:00Z" }]} timeZone="Europe/Amsterdam" />
+  );
+}
+```
 
 ## Examples
 
@@ -118,7 +133,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -133,6 +148,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "description": {
       "x-kit": "node",
@@ -324,7 +344,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `time-slot-picker/beside-a-calendar#day` — The app gives the free times of the chosen day. From nine times on they are split in morning, afternoon and evening. A day without times says so and leads to the next one. (documented: Prop value is not a literal or binding.)
+- `time-slot-picker/sample` — A short, complete TimeSlotPicker.
 
 ## Unsupported props
 

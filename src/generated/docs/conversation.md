@@ -55,7 +55,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <Conversation>
   <Message from="user" sentAt={sentAt}>Prepare a cited owner brief.</Message>
-  <Message from="assistant" author="Rev" sentAt={repliedAt} actions={<Button variant="ghost" size="icon-sm" aria-label="Copy"><Copy aria-hidden /></Button>}>
+  <Message from="assistant" author="Assistant" sentAt={repliedAt} actions={<Button variant="ghost" size="icon-sm" aria-label="Copy"><Copy aria-hidden /></Button>}>
     <WorkSteps state="finished" durationMs={224000} steps={steps} />
     <Prose density="compact"><p>One of ten projects reports a health status.</p></Prose>
     <DataTable aria-label="Delivery risk and next owner" data={rows} columns={columns} />
@@ -72,7 +72,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <Conversation isBusy>
   <Message from="user">Which deals need me this week?</Message>
-  <Message from="assistant" author="Rev" status="streaming">
+  <Message from="assistant" author="Assistant" status="streaming">
     <WorkSteps state="running" startedAt={startedAt} steps={steps} />
   </Message>
 </Conversation>
@@ -101,7 +101,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <Conversation width="full" density="compact">
   <Message from="user">Any blockers?</Message>
-  <Message from="assistant" author="Rev" avatar={null}>Waiting on one document from the client.</Message>
+  <Message from="assistant" author="Assistant" avatar={null}>Waiting on one document from the client.</Message>
 </Conversation>
 ```
 

@@ -30,9 +30,28 @@ screen never picks a color by itself. For a kind instead of a state (a tag, a ty
 |---|---|---|---|
 | `of` (required) | `StatusSet<string>` |  | The statuses, from `defineStatuses`. |
 | `value` (required) | `string` |  | The value to show. One the definition does not have reads as its own words, in gray. |
-| `size` | `"md" \| "sm"` | `"md"` | Height of the badge. |
+| `size` | `"md" \| "sm"` | `"md", and for a label "sm", the height of a line of text` | Height of the badge. |
 | `variant` | `"badge" \| "label"` | `` "label" for a workflow (a status with a `category`), otherwise "badge" `` | `badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Status, defineStatuses } from "@revido/kit";
+
+export function Example() {
+  const invoiceStatuses = defineStatuses({
+    draft: { label: "Draft", tone: "neutral" },
+    paid: { label: "Paid", tone: "success" },
+  });
+
+  return (
+    <Status of={invoiceStatuses} value="paid" />
+  );
+}
+```
 
 ## Examples
 
@@ -164,8 +183,7 @@ Usage fragment · Supply the application values shown below.
         "md",
         "sm"
       ],
-      "description": "Height of the badge.",
-      "default": "md"
+      "description": "Height of the badge."
     },
     "className": {
       "type": "string",

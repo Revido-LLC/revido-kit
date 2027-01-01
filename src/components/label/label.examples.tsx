@@ -37,7 +37,7 @@ export const { meta, examples } = defineExamples(
             <Label htmlFor="example-required-email" isRequired>
               Email
             </Label>
-            <Input id="example-required-email" type="email" required placeholder="name@company.com" />
+            <Input id="example-required-email" type="email" required placeholder="name@company.example" />
           </div>
           <TextField label="Company" isRequired placeholder="Revido" />
         </div>
@@ -69,7 +69,7 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <div className="flex w-(--size-step-64) flex-col gap-1.5">
           <Label htmlFor="example-email">Email</Label>
-          <Input id="example-email" type="email" placeholder="name@company.com" />
+          <Input id="example-email" type="email" placeholder="name@company.example" />
         </div>
       ),
       code: `<Label htmlFor="email">Email</Label>

@@ -110,7 +110,7 @@ export function EmailThread({ subject, meta, count, sender, avatarSrc, avatarSha
       avatar={expanded ? undefined : { name: sender ?? subject, src: avatarSrc, shape: avatarShape }}
       className={cn("rounded-card px-4 outline-none", expanded ? "py-3" : "py-2.5", collapsible && "cursor-pointer transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none", collapsible && !expanded && "hover:bg-background-hover [@media(hover:hover)]:[&:hover]:bg-background-hover")}
       toggle={collapsible ? { expanded, onPress: expansion.toggle, controls: expansion.mounted ? `${id}-emails` : undefined } : undefined}
-      before={unread && !expanded ? <span className="flex shrink-0"><span aria-hidden className="size-(--size-step-2) rounded-pill bg-primary" /><span className="sr-only">{t("Unread")}</span></span> : null}
+      before={unread && !expanded ? <span className="flex shrink-0"><span aria-hidden className="size-(--size-step-2) rounded-pill bg-primary forced-on" /><span className="sr-only">{t("Unread")}</span></span> : null}
       after={!expanded && total > 0 ? <Badge size="sm" className="tabular-nums"><span aria-hidden>{total}</span><span className="sr-only">{totalLabel}</span></Badge> : null}
       status={meta}
       time={!expanded && time ? <time dateTime={dateTime} className={unread ? "font-medium text-foreground" : undefined}>{time}</time> : null}

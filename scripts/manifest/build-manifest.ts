@@ -55,13 +55,20 @@ function literalPreviews(source: string): Map<string, string> {
   return result;
 }
 
-/** A literal prop value; `{ label: "Save", onPress: save }` counts without its handlers, which a spec cannot hold. */
-function literalProp(node: ts.Expression): ReturnType<typeof literalValue> {
+/**
+ * A literal prop value; `{ label: "Save", onPress: save }` counts without its handlers, which a spec cannot hold. In a
+ * sample a handler may also be written out, and the object may stand in a list.
+ */
+function literalProp(node: ts.Expression, isSample = false): ReturnType<typeof literalValue> {
+  if (isSample && ts.isArrayLiteralExpression(node)) {
+    const entries = node.elements.map((entry) => literalProp(entry, true));
+    return entries.every((entry) => entry.ok) ? { ok: true, value: entries.map((entry) => entry.value) } : { ok: false };
+  }
   if (!ts.isObjectLiteralExpression(node)) return literalValue(node);
   const value: Record<string, unknown> = {};
   for (const property of node.properties) {
     if (!ts.isPropertyAssignment(property) || !(ts.isIdentifier(property.name) || ts.isStringLiteral(property.name))) return literalValue(node);
-    if (/^on[A-Z]/.test(property.name.text) && ts.isIdentifier(property.initializer)) continue;
+    if (/^on[A-Z]/.test(property.name.text) && (ts.isIdentifier(property.initializer) || (isSample && ts.isArrowFunction(property.initializer)))) continue;
     const literal = literalValue(property.initializer);
     if (!literal.ok) return literal;
     value[property.name.text] = literal.value;
@@ -69,18 +76,44 @@ function literalProp(node: ts.Expression): ReturnType<typeof literalValue> {
   return { ok: true, value };
 }
 
-/** Parse copyable examples; never run demo hooks, callbacks or app imports. */
-export function candidatesFromExample(componentSlug: string, example: Pick<RegistryExample, "name" | "description" | "code">, name: string, defaults: Record<string, unknown>, known: Set<string>): Candidate[] {
+/** What `const [value, setValue] = useState(literal)` starts with, by name. Undefined when the code declares anything else. */
+function literalState(file: ts.SourceFile): Map<string, unknown> | undefined {
+  const state = new Map<string, unknown>();
+  for (const statement of file.statements) {
+    if (ts.isFunctionDeclaration(statement)) return undefined;
+    if (!ts.isVariableStatement(statement)) continue;
+    for (const { name, initializer } of statement.declarationList.declarations) {
+      const [first] = ts.isArrayBindingPattern(name) ? name.elements : [];
+      const start = initializer && ts.isCallExpression(initializer) && initializer.expression.getText(file) === "useState" ? initializer.arguments[0] : undefined;
+      const literal = start && literalValue(start);
+      if (!first || !ts.isBindingElement(first) || !ts.isIdentifier(first.name) || !literal?.ok) return undefined;
+      state.set(first.name.text, literal.value);
+    }
+  }
+  return state;
+}
+
+type ElementTree = Candidate["element"];
+/** The elements directly inside one: its children and the content of its slots. */
+const inside = (element: ElementTree): ElementTree[] => [...(element.children ?? []), ...Object.values(element.slots ?? {}).flat()];
+const contains = (element: ElementTree, name: string): boolean => element.type === name || inside(element).some((child) => contains(child, name));
+
+/**
+ * Parse copyable examples; never run demo hooks, callbacks or app imports. A `sample` is written for this, so its
+ * state counts as the value it starts with, and its handlers are left out: a spec binds both itself.
+ */
+export function candidatesFromExample(componentSlug: string, example: Pick<RegistryExample, "name" | "description" | "code">, name: string, defaults: Record<string, unknown>, known: Set<string>, isSample = false): Candidate[] {
   const id = `${componentSlug}/${slug(example.name).replace(/[^a-z0-9-]+/g, "-")}`;
   const base = { id, description: example.description ?? example.name };
   const fallback = (reason: string): Candidate => ({ ...base, element: { type: name, props: Object.fromEntries(Object.entries(defaults).filter(([key]) => !blockedPropReason(key))) }, unsupported: reason });
   const file = ts.createSourceFile("example.tsx", example.code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const roots: (ts.JsxElement | ts.JsxSelfClosingElement)[] = [];
+  const state = isSample ? literalState(file) : undefined;
   let dynamic = false;
   const collect = (node: ts.Node) => {
     if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) { roots.push(node); return; }
     if (ts.isImportDeclaration(node)) return;
-    if (ts.isVariableStatement(node) || ts.isFunctionDeclaration(node)) dynamic = true;
+    if (ts.isVariableStatement(node) || ts.isFunctionDeclaration(node)) dynamic ||= !state;
     ts.forEachChild(node, collect);
   };
   collect(file);
@@ -92,16 +125,20 @@ export function candidatesFromExample(componentSlug: string, example: Pick<Regis
     const type = opening.tagName.getText(file);
     if (!known.has(type)) reason ||= `Element ${type} is outside the Kit catalog.`;
     const props: Record<string, unknown> = Object.create(null);
+    const slots: Record<string, ElementTree> = Object.create(null);
     for (const attr of opening.attributes.properties) {
       if (ts.isJsxSpreadAttribute(attr)) { reason ||= "Spread props require application code."; continue; }
       const key = attr.name.getText(file);
       // Controlled examples show where the new value goes; a spec binds the value itself, so the setter is not part of it.
       if (/^on(Open)?Change$/.test(key) && attr.initializer && ts.isJsxExpression(attr.initializer) && attr.initializer.expression && ts.isIdentifier(attr.initializer.expression)) continue;
+      if (isSample && /^on[A-Z]/.test(key)) continue;
       if (blockedPropReason(key)) { reason ||= `Prop ${key} is not settable; use component events/actions.`; continue; }
       if (!attr.initializer) props[key] = true;
       else if (ts.isStringLiteral(attr.initializer)) props[key] = attr.initializer.text;
       else if (ts.isJsxExpression(attr.initializer) && attr.initializer.expression) {
-        const literal = literalProp(attr.initializer.expression);
+        const value = attr.initializer.expression;
+        if (ts.isJsxElement(value) || ts.isJsxSelfClosingElement(value)) { slots[key] = parse(value); continue; }
+        const literal = ts.isIdentifier(value) && state?.has(value.text) ? { ok: true as const, value: state.get(value.text) } : literalProp(value, isSample);
         if (literal.ok) props[key] = literal.value;
         else reason ||= `Prop ${key} is not a literal or binding.`;
       }
@@ -131,7 +168,7 @@ export function candidatesFromExample(componentSlug: string, example: Pick<Regis
     }
     if (literals.length) props.children = literals.length === 1 ? literals[0] : literals;
     if (literals.length && children.length) reason ||= "Mixed text and element children need explicit slots.";
-    return { type, props, ...(children.length ? { children } : {}) };
+    return { type, props, ...(children.length ? { children } : {}), ...(Object.keys(slots).length ? { slots } : {}) };
   };
   const labels = new Map<string, number>();
   return roots.map((root) => {
@@ -184,7 +221,7 @@ function literalMatches(schema: JSONSchema7, value: unknown, root = schema): boo
   return typeof value === schema.type;
 }
 
-export function buildManifest(components: RegistryComponent[], types: Map<string, ComponentTypeInfo>, kitVersion: string, declarations: ActionDeclaration[] = []): KitManifest {
+export function buildManifest(components: RegistryComponent[], types: Map<string, ComponentTypeInfo>, kitVersion: string, declarations: ActionDeclaration[] = [], samples: ReadonlyMap<string, string> = new Map()): KitManifest {
   const ownPages = new Set(components.map((entry) => entry.component));
   const known = new Set(components.flatMap((entry) => [entry.component, ...entry.subcomponents.filter((name) => /^[A-Z]/.test(name))]));
   const typeOnly = new Set(components.filter((entry) => entry.isTypeOnly).map((entry) => entry.component));
@@ -205,8 +242,11 @@ export function buildManifest(components: RegistryComponent[], types: Map<string
   const checkTree = (element: Candidate["element"]): boolean => {
     const schema = schemas.get(element.type);
     if (!schema || typeOnly.has(element.type)) return false;
-    const props = { ...element.props, ...(element.children?.length ? { children: schema.properties?.children?.type === "array" ? element.children.map(() => null) : null } : {}) };
-    return literalMatches(schema, props) && (element.children ?? []).every(checkTree);
+    const slots = Object.keys(element.slots ?? {});
+    // Only a prop that takes content is a slot; the schema alone would accept an empty one in its place.
+    if (slots.some((name) => !contracts.get(element.type)?.slots.includes(name))) return false;
+    const props = { ...element.props, ...Object.fromEntries(slots.map((name) => [name, null])), ...(element.children?.length ? { children: schema.properties?.children?.type === "array" ? element.children.map(() => null) : null } : {}) };
+    return literalMatches(schema, props) && inside(element).every(checkTree);
   };
   const entries: ManifestComponent[] = [];
   for (const entry of components) {
@@ -218,8 +258,7 @@ export function buildManifest(components: RegistryComponent[], types: Map<string
       const examples = entry.examples.flatMap((example) => candidatesFromExample(slug(name), example, name, defaults, known)).map((candidate) => {
         if (!candidate.unsupported && !checkTree(candidate.element)) candidate.unsupported = "Element props require an app binding or do not satisfy the exported props schema.";
         // A parent's example is evidence for the part only when that tree actually contains it.
-        const includes = (element: Candidate["element"]): boolean => element.type === name || (element.children ?? []).some(includes);
-        if (!candidate.unsupported && !includes(candidate.element)) candidate.unsupported = `Parent example does not contain ${name}.`;
+        if (!candidate.unsupported && !contains(candidate.element, name)) candidate.unsupported = `Parent example does not contain ${name}.`;
         return candidate;
       });
       const originalReasons = examples.flatMap((candidate) => candidate.unsupported ? [candidate.unsupported] : []);
@@ -227,15 +266,21 @@ export function buildManifest(components: RegistryComponent[], types: Map<string
         const code = previews.get(example.name);
         if (!code) continue;
         const candidate = candidateFromExample(slug(name), { ...example, code }, name, defaults, known);
-        const includes = (element: Candidate["element"]): boolean => element.type === name || (element.children ?? []).some(includes);
-        if (!candidate.unsupported && checkTree(candidate.element) && includes(candidate.element) && !examples.some((existing) => existing.id === candidate.id && !existing.unsupported)) {
+        if (!candidate.unsupported && checkTree(candidate.element) && contains(candidate.element, name) && !examples.some((existing) => existing.id === candidate.id && !existing.unsupported)) {
           const index = examples.findIndex((existing) => existing.id === candidate.id);
           if (index >= 0) examples[index] = candidate;
           else examples.push(candidate);
         }
       }
+      const sample = samples.get(name);
+      if (sample) {
+        const [candidate] = candidatesFromExample(slug(name), { name: "Sample", description: `A short, complete ${name}.`, code: sample }, name, defaults, known, true);
+        if (candidate && !candidate.unsupported && checkTree(candidate.element) && contains(candidate.element, name)) examples.unshift(candidate);
+      }
       if (name === entry.component && entry.isTypeOnly) for (const candidate of examples) candidate.unsupported = "Public data model has no runtime component to compose.";
-      const readinessReasons = [...new Set([...originalReasons, ...examples.flatMap((candidate) => candidate.unsupported ? [candidate.unsupported] : [])])];
+      // Reasons say why nothing could be composed, and the sample can.
+      const isSampleOffered = examples[0]?.id === `${slug(name)}/sample`;
+      const readinessReasons = isSampleOffered ? [] : [...new Set([...originalReasons, ...examples.flatMap((candidate) => candidate.unsupported ? [candidate.unsupported] : [])])];
       const valid = examples.filter((candidate) => !candidate.unsupported);
       // Dynamic demos stay in the docs. The agent catalog offers valid trees, or one diagnostic for a gap.
       const candidates = valid.length ? valid : examples.slice(0, 1);
@@ -257,10 +302,9 @@ export function buildManifest(components: RegistryComponent[], types: Map<string
   }
   // A component can also be demonstrated in another Kit page (e.g. an Option's property picker).
   const pool = components.flatMap((entry) => entry.examples.flatMap((example) => candidatesFromExample(entry.slug, example, entry.component, {}, known)).filter((candidate) => !candidate.unsupported && checkTree(candidate.element)));
-  const includes = (element: Candidate["element"], name: string): boolean => element.type === name || (element.children ?? []).some((child) => includes(child, name));
   for (const component of entries) {
     if (component.candidates.some((candidate) => !candidate.unsupported) || components.some((entry) => entry.component === component.name && entry.isTypeOnly)) continue;
-    const candidate = pool.find((candidate) => includes(candidate.element, component.name));
+    const candidate = pool.find((candidate) => contains(candidate.element, component.name));
     if (candidate) {
       component.candidates = [{ ...candidate, id: `${component.slug}/${candidate.id}` }];
       component.readiness = component.actions.length ? "agent-actionable" : "composable";

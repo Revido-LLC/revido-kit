@@ -71,7 +71,10 @@ describe("ComboChart", () => {
     const polylines = container.querySelectorAll('polyline[data-slot="combo-chart-line"]');
     expect(polylines).toHaveLength(2);
     // Each line has a page-coloured edge below it, so it shows on a bar of a similar colour.
-    expect(container.querySelectorAll('[data-slot="combo-chart-line-edge"].stroke-background')).toHaveLength(2);
+    expect(container.querySelectorAll('.stroke-background > [data-slot="combo-chart-line-edge"]')).toHaveLength(2);
+    expect(container.querySelectorAll('.stroke-background > [data-slot="combo-chart-dot-edge"]')).toHaveLength(6);
+    // The bars stand right to left in a right-to-left page, so the lines are mirrored with them.
+    expect(container.querySelector('[data-slot="combo-chart-overlay"]')).toHaveClass("rtl:-scale-x-100");
 
     const profitLine = container.querySelector('polyline[data-series="profit"]');
     const targetLine = container.querySelector('polyline[data-series="target"]');

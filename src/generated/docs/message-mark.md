@@ -35,6 +35,20 @@ custom avatar is needed; omit it when the author already has a visual mark.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MessageMark } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessageMark tone="brand" />
+  );
+}
+```
+
 See [Message](https://kit.revido.co/components/message.md) for the complete composition.
 
 ## Examples
@@ -75,7 +89,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -165,7 +179,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-mark/text-with-two-files` — The user text stays in its bubble; sent file cards follow below it. (documented: Prop attachments is not a literal or binding.)
+- `message-mark/sample` — A short, complete MessageMark.
 
 ## Unsupported props
 

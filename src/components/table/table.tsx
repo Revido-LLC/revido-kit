@@ -14,22 +14,27 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
   return <table data-slot="table" className={cn("w-full border-separate border-spacing-0 text-body card-flush:overflow-hidden card-flush:rounded-card [[data-slot=card]:has(>[data-slot=card-header])_&]:card-flush:rounded-t-none", tableStyle.row, className)} {...props} />;
 }
 
+/** The header rows of a Table: one TableRow with a TableHead for each column. */
 export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
   return <thead data-slot="table-header" className={cn(tableStyle.header, className)} {...props} />;
 }
 
+/** The data rows of a Table. */
 export function TableBody({ className, ...props }: ComponentProps<"tbody">) {
   return <tbody data-slot="table-body" className={cn(tableStyle.row, className)} {...props} />;
 }
 
+/** The closing rows of a Table, for totals. */
 export function TableFooter({ className, ...props }: ComponentProps<"tfoot">) {
   return <tfoot data-slot="table-footer" className={cn(tableStyle.footer, className)} {...props} />;
 }
 
+/** One row of a Table, with the same hover and selected tint as a DataTable row. */
 export function TableRow({ className, ...props }: ComponentProps<"tr">) {
   return <tr data-slot="table-row" className={cn(tableStyle.row, rowState, className)} {...props} />;
 }
 
+/** The name of a column. Align it like the cells under it. */
 export function TableHead({ align = "start", className, ...props }: Omit<ComponentProps<"th">, "align"> & {
   /** Horizontal alignment of the header text. Use `"end"` above a numeric column. */
   align?: TableAlign;
@@ -37,6 +42,7 @@ export function TableHead({ align = "start", className, ...props }: Omit<Compone
   return <th data-slot="table-head" className={cn("h-(--size-step-10) border-b border-border px-3 py-2", CARD_EDGE, ALIGN[align], tableStyle.header, className)} {...props} />;
 }
 
+/** One value in a row of a Table. `align="end"` lines numbers up under each other. */
 export function TableCell({ align = "start", className, ...props }: Omit<ComponentProps<"td">, "align"> & {
   /** Horizontal alignment of the cell. `"end"` right-aligns (in reading direction) with tabular numbers, for numeric columns. */
   align?: TableAlign;

@@ -44,7 +44,7 @@ Usage fragment · Supply the application values shown below.
 <SidebarProvider>
   <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
-    <span>Acme</span>
+    <span>Willow</span>
   </div>
   <SidebarColumn><Sidebar aria-label="Main">
     <Brand />

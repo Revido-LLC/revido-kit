@@ -3,7 +3,7 @@ import type { AgentManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const agentManifest: AgentManifest = {
-  "kitVersion": "0.43.1",
+  "kitVersion": "0.44.0",
   "schemaVersion": 1,
   "components": [
     {

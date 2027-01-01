@@ -8,12 +8,13 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { FieldTouchArea } from "../../lib/field-touch-area";
 import { useCountryName, type CountryNames } from "../../lib/country-names";
 import { controlInputVariants, type ControlVariant } from "../../lib/control-styles";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { useKitMessages } from "../../providers/kit-messages";
 import { ComboBox } from "../combobox/combobox";
-import { FieldDescription, FieldError, FieldLabel, fieldStyles, type FieldSize } from "../field/field";
+import { FieldDescription, FieldError, FieldLabel, fieldStyles, type FieldSize, type FieldChromeProps } from "../field/field";
 import { singleLineStyles } from "../input/input";
 import type { OptionSection } from "../option/option";
 import {
@@ -51,7 +52,7 @@ export interface PhoneFieldChangeDetails {
   isValid: boolean;
 }
 
-export interface PhoneFieldProps {
+export interface PhoneFieldProps extends Pick<FieldChromeProps, "hideRequiredMark"> {
   ref?: Ref<HTMLDivElement>;
   /** Classes for the root (label + controls + help). */
   className?: string;
@@ -159,6 +160,7 @@ export function PhoneField({
   ref,
   className,
   label,
+  hideRequiredMark,
   "aria-label": ariaLabel,
   description,
   errorMessage,
@@ -326,7 +328,7 @@ export function PhoneField({
       aria-label={label == null ? ariaLabel : undefined}
       className={cn(fieldStyles.root, className)}
     >
-      {label != null ? <FieldLabel>{label}</FieldLabel> : null}
+      {label != null ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       <div
         data-slot="phone-field-controls"
         className="flex min-w-0 items-start gap-1.5"
@@ -355,18 +357,20 @@ export function PhoneField({
           variant={variant}
           className={cn("shrink-0", PICKER_WIDTH[size])}
         />
-        <AriaInput
-          ref={inputRef}
-          data-slot="input"
-          type="tel"
-          autoComplete="tel"
-          inputMode="tel"
-          placeholder={resolvedPlaceholder}
-          onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
-            pasted.current = event.clipboardData.getData("text").trim().length > 1;
-          }}
-          className={cn(controlInputVariants({ size, variant }), singleLineStyles, "min-w-0 flex-1 tabular-nums")}
-        />
+        <FieldTouchArea className="flex-1">
+          <AriaInput
+            ref={inputRef}
+            data-slot="input"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder={resolvedPlaceholder}
+            onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
+              pasted.current = event.clipboardData.getData("text").trim().length > 1;
+            }}
+            className={cn(controlInputVariants({ size, variant }), singleLineStyles, "tabular-nums")}
+          />
+        </FieldTouchArea>
       </div>
       {name ? <input type="hidden" name={name} value={state.value} disabled={isDisabled} /> : null}
       {description != null ? <FieldDescription>{description}</FieldDescription> : null}

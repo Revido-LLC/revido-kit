@@ -462,3 +462,8 @@ describe("TabList tabs that fold", () => {
     });
   }
 });
+
+it("has tabs of 44px high to press on touch screens, none wider than it is drawn", () => {
+  render(<Tabs><TabList aria-label="Views"><Tab id="a">A</Tab><Tab id="b">B</Tab></TabList></Tabs>);
+  for (const tab of screen.getAllByRole("tab")) expect(tab).toHaveClass("relative", "pointer-coarse:before:bottom-full", "pointer-coarse:after:top-full", "pointer-coarse:after:inset-x-0");
+});

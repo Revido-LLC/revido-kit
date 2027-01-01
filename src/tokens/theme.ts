@@ -21,7 +21,7 @@ export const revidoTheme: Theme = {
     error: { l: 0.52, c: 0.19, h: 27 },
     success: { l: 0.5, c: 0.13, h: 150 },
     warning: { l: 0.5, c: 0.12, h: 70 },
-    info: { l: 0.52, c: 0.14, h: 245 },
+    info: { l: 0.505, c: 0.14, h: 245 },
   },
   radius: { control: 8, card: 12, dialog: 16, button: 8, badge: 9999, composer: 18 },
   shadow: { card: 1, hover: 1, control: 1, button: 1 },

@@ -28,9 +28,20 @@ function ControlledGallery() {
   );
 }
 
+/** One tree that shows all of them. */
+const IMAGE_VIEWER_SAMPLE = `<ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+  <ImageViewerTrigger>View photos</ImageViewerTrigger>
+  <ImageViewerCounter />
+</ImageViewer>`;
+
 export const { meta, examples } = defineExamples(
   {
     component: "ImageViewer",
+    samples: {
+      ImageViewer: IMAGE_VIEWER_SAMPLE,
+      ImageViewerTrigger: IMAGE_VIEWER_SAMPLE,
+      ImageViewerCounter: IMAGE_VIEWER_SAMPLE,
+    },
     subcomponents: ["ImageViewerTrigger", "ImageViewerCounter"],
     category: "overlays",
     status: "beta",
@@ -41,11 +52,11 @@ export const { meta, examples } = defineExamples(
     ],
     whenNotToUse: [
       "A single file of any type — use FilePreview.",
-      "A thumbnail row without a lightbox — use Attachment.",
+      "A thumbnail row without a lightbox — use AttachmentList.",
     ],
     keyboard: ["← / → — previous / next image (wraps)", "Escape or the close button — close the viewer"],
     tokens: ["overlay", "background-dialog", "shadow-dialog", "radius-dialog"],
-    related: ["FilePreview", "Attachment", "Dialog"],
+    related: ["FilePreview", "AttachmentList", "Dialog"],
     preview: () => (
       <ImageViewer items={ITEMS}>
         <ImageViewerTrigger>Open gallery</ImageViewerTrigger>

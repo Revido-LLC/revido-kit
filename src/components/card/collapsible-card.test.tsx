@@ -123,17 +123,17 @@ describe("CollapsibleCard", () => {
     expect(screen.queryByText("Still works")).not.toBeInTheDocument();
   });
 
-  it("renders summary beside the trailing chevron in CardAction", () => {
+  it("renders summary beside the trailing chevron, which stays alone in CardAction", () => {
     const { container } = render(
-      <CollapsibleCard title="Checklist" summary={<span>3 of 5 done</span>}>
-        <p>Items</p>
+      <CollapsibleCard title="Onboarding" summary={<span>3 of 5 done</span>}>
+        <p>Steps</p>
       </CollapsibleCard>,
     );
-
-    const action = container.querySelector('[data-slot="card-action"]') as HTMLElement;
-    expect(action).toBeTruthy();
-    expect(within(action).getByText("3 of 5 done")).toBeInTheDocument();
+    const action = container.querySelector<HTMLElement>('[data-slot="card-action"]')!;
     expect(within(action).getByRole("button", { name: "Hide details" })).toBeInTheDocument();
+    // Two parts in the action slot move below the title together in a narrow card.
+    expect(action).not.toHaveTextContent("3 of 5 done");
+    expect(container.querySelector('[data-slot="collapsible-card-summary"]')).toHaveTextContent("3 of 5 done");
   });
 
   it("renders divider when divided is true (default) and omits when divided is false", () => {

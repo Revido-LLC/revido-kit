@@ -53,7 +53,7 @@ export function ChecklistProgress({ done, total }: ChecklistSummary) {
   return <span data-slot="checklist-progress" className="inline-flex shrink-0 items-center gap-2 text-xs text-foreground-secondary">
     <span className="tabular-nums">{done}/{total}</span>
     <span role="progressbar" aria-label={t("Requirements ready")} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} className="hidden w-(--size-step-16) items-center gap-0.5 @lg/callout:inline-flex">
-      {Array.from({ length: total }, (_, index) => <span key={index} data-filled={index < done} className={cn("h-(--size-step-1) flex-1 rounded-pill", index < done ? "bg-success" : "bg-foreground/15")} />)}
+      {Array.from({ length: total }, (_, index) => <span key={index} data-filled={index < done} className={cn("h-(--size-step-1) flex-1 rounded-pill", index < done ? "bg-success forced-on" : "bg-foreground/15 forced-track")} />)}
     </span>
   </span>;
 }

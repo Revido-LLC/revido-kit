@@ -1,8 +1,10 @@
 "use client";
 
-import { useContext, type HTMLAttributes, type ReactNode } from "react";
-import { DateFieldStateContext, DateSegment, type DateSegmentProps } from "react-aria-components";
+import { useContext, useRef, type HTMLAttributes, type ReactNode } from "react";
+import { DateFieldStateContext, DateInput, DateSegment, type DateInputProps, type DateSegmentProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { pressSpanTarget } from "../../lib/control-styles";
+import { usePressSpans } from "../../lib/press-spans";
 import { useDateText } from "../../lib/date-names";
 import { useKitTranslation } from "../../providers/kit-messages";
 
@@ -13,6 +15,20 @@ const segmentClassName = cn(
   "focus:bg-primary focus:text-primary-foreground",
   "disabled:text-foreground-quaternary",
 );
+
+/** Each part can be pressed over 24px, and over the height of a finger on touch screens; it is drawn as large as its text. */
+const segmentTarget = [
+  pressSpanTarget.x,
+  // position-exception: the same area, 44px high on touch screens
+  "pointer-coarse:after:inset-y-[min(0px,calc((100%_-_var(--size-step-11))/2))]",
+].join(" ");
+
+/** React Aria's row of date and time parts, which shares its room between them. @internal */
+export function KitDateInput(props: DateInputProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  usePressSpans(ref, '[data-type]:not([data-type="literal"])', "x");
+  return <DateInput {...props} ref={ref} />;
+}
 
 /**
  * One editable part of a date or time (day, month, hour, …), shared by DatePicker and TimeField. Its accessible name
@@ -53,7 +69,7 @@ export function KitDateSegment({ segment, className, children }: { segment: Date
   return (
     <DateSegment
       segment={segment}
-      className={cn(segmentClassName, className)}
+      className={cn(segmentClassName, type !== "literal" && segmentTarget, className)}
       {...(name !== undefined || valueText !== undefined ? { render: (props) => <span {...relabel(props)} /> } : {})}
     >
       {placeholder ?? children ?? segment.text}

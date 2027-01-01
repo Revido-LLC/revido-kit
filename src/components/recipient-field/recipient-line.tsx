@@ -3,13 +3,13 @@
 import { useContext, useEffect, useId, useMemo, useReducer, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { mergeProps, mergeRefs, useDrop, useFilter, useLocale } from "react-aria";
 import {
-  ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, Popover, TagGroup, TagList, Text, type Key,
+  ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, TagGroup, TagList, Text, type Key,
 } from "react-aria-components";
 import { useAfterPress } from "../../hooks/use-after-press";
 import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants, touchText } from "../../lib/control-styles";
-import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { ComboBoxPopover } from "../../lib/combobox-popover";
 import { useClipboard } from "../../lib/use-clipboard";
 import { useKitMessages } from "../../providers/kit-messages";
 import { FieldLabel, fieldStyles } from "../field/field";
@@ -21,7 +21,7 @@ import { useRemoteOptions } from "../../lib/use-remote-options";
 import { renderSelectItems } from "../select/select";
 import { listBoxClassName, listBoxPopoverClassName } from "../../lib/list-box-styles";
 import { Spinner } from "../spinner/spinner";
-import { AnchoredTooltip } from "../tooltip/tooltip";
+import { AnchoredTooltip } from "../../lib/layer-tooltip";
 import { RecipientChip } from "./recipient-chip";
 import {
   formatRecipient, isEmailAddress, isFinishedEntry, mergeRecipients, parseRecipients, pastedEntries, recipientKey, recipientName, type Recipient,
@@ -48,6 +48,7 @@ export interface RecipientLineProps {
   isDisabled?: boolean;
   isReadOnly?: boolean;
   isRequired?: boolean;
+  hideRequiredMark?: boolean;
   /** How many more recipients fit, and the maximum to name in the message. */
   room?: number;
   max?: number;
@@ -71,12 +72,11 @@ export interface RecipientLineProps {
  */
 export function RecipientLine({
   inputRef: forwardedInputRef, value, onChange, suggestions, onSearch, variant = "field", label, "aria-label": ariaLabel, description, errorMessage,
-  placeholder, isDisabled, isReadOnly, isRequired, room = Infinity, max, name, fieldOf, moves = [], drag, end, className,
+  placeholder, isDisabled, isReadOnly, isRequired, hideRequiredMark, room = Infinity, max, name, fieldOf, moves = [], drag, end, className,
 }: RecipientLineProps) {
   const t = useKitMessages();
   const { direction } = useLocale();
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
-  const placementProps = useOverlayPlacement();
   const { copy } = useClipboard();
   const id = useId();
   const frameRef = useRef<HTMLDivElement>(null);
@@ -433,10 +433,10 @@ export function RecipientLine({
               // that the chips fill. The indent keeps the caret and the text off the last chip.
               items.length > 0 && !draft && "[margin-inline-start:calc(-1px_-_var(--spacing))] indent-[calc(1px_+_var(--spacing))]")}
           />
-          <Popover {...placementProps} offset={4} triggerRef={frameRef} style={kitLayerStyle} className={listBoxPopoverClassName}>
+          <ComboBoxPopover offset={4} triggerRef={frameRef} className={listBoxPopoverClassName}>
             {/* No tick boxes: a choice becomes a chip and leaves the list. */}
             <ListBox<Option> className={cn(listBoxClassName, "[&_[data-slot=option-selection]]:hidden")}>{renderSelectItems}</ListBox>
-          </Popover>
+          </ComboBoxPopover>
         </AriaComboBox>
       </div>
       {remote.isPending && query ? <EndOfRow className={rowPadding}><Spinner size="sm" label={t("Loading options")} className="text-foreground-tertiary" /></EndOfRow> : null}
@@ -461,7 +461,7 @@ export function RecipientLine({
       className={cn(plain ? "group/field flex min-w-0 items-start gap-2 border-b border-border-subtle" : fieldStyles.root, className)}
     >
       {label ? (
-        <FieldLabel id={`${id}-label`} htmlFor={id} className={plain ? cn(ROW, rowPadding, "min-w-(--size-step-8) text-body font-normal text-foreground-tertiary") : undefined}>
+        <FieldLabel hideRequiredMark={hideRequiredMark} id={`${id}-label`} htmlFor={id} className={plain ? cn(ROW, rowPadding, "min-w-(--size-step-8) text-body font-normal text-foreground-tertiary") : undefined}>
           {label}
         </FieldLabel>
       ) : null}

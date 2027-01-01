@@ -10,7 +10,7 @@
 Single-line text input: a native `<input>` with every input prop and `ref`,
 so it works with react-hook-form `register`, `name`/form posts and Radix
 wrappers. 32px tall (`size="compact"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for
-the error border.
+the error border. On touch screens it is 32px to press too, unless you set `hasTouchArea`.
 
 Pair it with Label (`htmlFor`) in existing forms. New forms should prefer
 TextField (label, description and validation wired by React Aria).
@@ -35,6 +35,7 @@ TextField (label, description and validation wired by React Aria).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `hasTouchArea` | `boolean` | `false` | Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around the input, which then fills that element: set a width on the parent, not with `className`. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize \| number` | `"md"` | `"sm"`, `"md"` (default), or `"lg"`, matching Button, Select and SearchField. Deprecated: a number is the native `size` attribute (width in characters); pass `size` as `"md" \| "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the input; choose the variant that matches its context and emphasis. |
@@ -85,19 +86,19 @@ Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JS
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />
-<TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />
+<TextField label="Workspace URL" prefix="https://" suffix=".trailhead.example" defaultValue="willow" />
+<TextField label="Webhook URL" prefix="https://" value="hooks.trailhead.example/v1/ingest" isReadOnly copyable />
 ```
 
 ### Bare input
 
-For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.
+For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border. With `hasTouchArea` it is 44px high to press on touch screens, as TextField is; then set a width on the element around it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Label htmlFor="client">Client</Label>
-<Input id="client" {...register("client")} />
+<Input id="client" hasTouchArea {...register("client")} />
 ```
 
 ### Compact
@@ -200,6 +201,11 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
       "default": "control"
+    },
+    "hasTouchArea": {
+      "type": "boolean",
+      "description": "Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around\nthe input, which then fills that element: set a width on the parent, not with `className`.",
+      "default": false
     },
     "children": {
       "x-kit": "node"

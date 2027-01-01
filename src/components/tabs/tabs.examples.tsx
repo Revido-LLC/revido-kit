@@ -42,7 +42,7 @@ export const { meta, examples } = defineExamples(
       name: "Secondary navigation",
       description: "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       render: () => (
-        <Tabs defaultSelectedKey="month-close" className="w-(--size-step-80)">
+        <Tabs defaultSelectedKey="month-close" className="w-(--size-step-80) max-w-full">
           <TabList aria-label="Finance sections">
             <Tab id="summary">Summary</Tab>
             <Tab id="month-close">Month close</Tab>

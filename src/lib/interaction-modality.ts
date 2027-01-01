@@ -1,4 +1,4 @@
-import { getInteractionModality } from "react-aria/private/interactions/useFocusVisible";
+import { getInteractionModality, isFocusVisible } from "react-aria/private/interactions/useFocusVisible";
 
 /**
  * True when the last input was a key press. With a key held down, motion that restarts on every step never comes to rest.
@@ -6,3 +6,6 @@ import { getInteractionModality } from "react-aria/private/interactions/useFocus
  * @internal
  */
 export const isKeyboardModality = () => getInteractionModality() === "keyboard";
+
+/** Whether focus should show: it came from the keyboard or a screen reader, not from a press. @internal */
+export { isFocusVisible };

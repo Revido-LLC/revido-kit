@@ -76,15 +76,18 @@ export function FieldAdornment({ children, className }: FieldAdornmentProps) {
   );
 }
 
-export interface FieldLabelProps extends AriaLabelProps {}
+export interface FieldLabelProps extends AriaLabelProps {
+  /** Leaves out the `*` that the label shows in a required field. */
+  hideRequiredMark?: boolean;
+}
 
 /**
  * The visible label of a Kit form field (12px, medium). Inside a React Aria
  * field (TextField, Select, …) it is wired to the control automatically.
  * Standalone, pass `htmlFor`. Not for headings or section titles.
  */
-export function FieldLabel({ className, ...props }: FieldLabelProps) {
-  return <AriaLabel data-slot="field-label" {...props} className={cn(fieldStyles.label, className)} />;
+export function FieldLabel({ className, hideRequiredMark = false, ...props }: FieldLabelProps) {
+  return <AriaLabel data-slot="field-label" {...props} className={cn(fieldStyles.label, hideRequiredMark && "group-data-[required]/field:after:content-none", className)} />;
 }
 
 export interface FieldDescriptionProps extends Omit<TextProps, "slot"> {}
@@ -124,6 +127,12 @@ export function FieldError({ className, ...props }: FieldErrorProps) {
 export interface FieldChromeProps {
   /** Visible label. Omit only when an `aria-label` names the field. */
   label?: ReactNode;
+  /**
+   * Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for
+   * screen readers too.
+   * @default false
+   */
+  hideRequiredMark?: boolean;
   /** One short sentence of help under the control. */
   description?: ReactNode;
   /** Error text shown while the field is invalid (or a function of the validation result). */

@@ -8,11 +8,12 @@
 - Live docs: https://kit.revido.co/components/image-viewer
 
 Full-screen image lightbox for a set of images. Trigger buttons open it at a
-chosen image; ← and → move between images with wrap-around, Escape or the
-close button dismisses it, and focus returns to the trigger.
+chosen image; ← and → move between images with wrap-around (in right-to-left
+text ← is the next one, as on the buttons), Escape or the close button
+dismisses it, and focus returns to the trigger.
 
 Use for photo galleries, attachment previews and evidence in a review. For a
-single file of any type use FilePreview; for a thumbnail row use Attachment.
+single file of any type use FilePreview; for a thumbnail row use AttachmentList.
 
 ## When to use
 
@@ -22,7 +23,7 @@ single file of any type use FilePreview; for a thumbnail row use Attachment.
 ## When not to use
 
 - A single file of any type — use FilePreview.
-- A thumbnail row without a lightbox — use Attachment.
+- A thumbnail row without a lightbox — use AttachmentList.
 
 ## Keyboard
 
@@ -42,6 +43,23 @@ single file of any type use FilePreview; for a thumbnail row use Attachment.
 | `isOpen` | `boolean` |  | Controlled open state. |
 | `onIndexChange` | `((index: number) => void)` |  | Called with the new image index after navigation or a trigger press. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the lightbox opens or closes. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ImageViewer, ImageViewerTrigger, ImageViewerCounter } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+      <ImageViewerTrigger>View photos</ImageViewerTrigger>
+      <ImageViewerCounter />
+    </ImageViewer>
+  );
+}
+```
 
 ## Examples
 
@@ -105,12 +123,12 @@ const [index, setIndex] = useState(0);
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -199,7 +217,7 @@ const [index, setIndex] = useState(0);
 
 ## Candidates
 
-- `image-viewer/gallery-with-captions` — Trigger buttons open the lightbox; the counter and caption follow the current image. (documented: Example requires local variables, functions or state.)
+- `image-viewer/sample` — A short, complete ImageViewer.
 
 ## Unsupported props
 

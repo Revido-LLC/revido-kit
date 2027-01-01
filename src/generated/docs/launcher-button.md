@@ -57,7 +57,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <LauncherButton
   leading={<RevMarkCircle />}
-  title="Ask Rev anything…"
+  title="Ask anything…"
   description="Projects · clients · meetings · docs"
   shortcut="mod+j"
   onPress={openRev}

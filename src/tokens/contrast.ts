@@ -50,6 +50,9 @@ export const CONTRAST_PAIRS: ReadonlyArray<ContrastPair> = [
   ...SURFACES.flatMap((background) => TEXT.map((foreground) => ({ foreground, background, minimum: 4.5 }))),
   ...(["primary", "destructive", "success", "warning", "info"] as const).map((fill) => ({ foreground: `${fill}-foreground`, background: fill, minimum: 4.5 })),
   ...(["destructive", "success", "warning", "info"] as const).map((role) => ({ foreground: role, background: `${role}-subtle`, minimum: 4.5 })),
+  // A tint lets its surface through, and a notice sits on any of them.
+  ...(["background-canvas", "background-raised", "background-dialog", "background-sunken"] as const).flatMap((over) =>
+    (["destructive", "success", "warning", "info", "primary"] as const).map((role) => ({ foreground: role === "primary" ? "primary-text" : role, background: `${role}-subtle`, over, minimum: 4.5 }))),
   { foreground: "primary-text", background: "primary-subtle", minimum: 4.5 },
   { foreground: "primary-text-hover", background: "primary-subtle", minimum: 4.5 },
   ...(["neutral", "primary", "success", "warning", "danger", "info"] as const).map((tone) => ({

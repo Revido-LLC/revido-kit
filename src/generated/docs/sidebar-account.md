@@ -35,11 +35,31 @@ navigation: that is `SidebarItem`.
 |---|---|---|---|
 | `menu` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | The `Menu` the row opens, above it (`placement="top start"` by default). |
 | `name` (required) | `string` |  | The signed-in person. |
-| `aria-label` | `string` |  | Such as "Account menu for Ada". Defaults to the name. |
+| `aria-label` | `string` |  | Such as "Account menu for Ada, North Studio": say what the row shows too, or people who speak its text to press it cannot. Defaults to the name and the second line. |
 | `avatarSrc` | `string` |  | Optional picture; initials show without it. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | Optional second line under the name (company, role, email). |
 | `isPending` | `boolean` | `false` | A menu action such as sign-out is running: shows a spinner. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { SidebarAccount, SidebarProvider, Sidebar, SidebarFooter, Menu, MenuItem } from "@revido/kit";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <Sidebar aria-label="Main">
+        <SidebarFooter>
+          <SidebarAccount name="Alex" description="alex@trailhead.example" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
+        </SidebarFooter>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+```
 
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
@@ -54,9 +74,9 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <SidebarFooter>
   <SidebarAccount
-    name="Ada Lovelace"
-    description="Acme Logistics"
-    aria-label="Account menu for Ada Lovelace"
+    name="Nora Lind"
+    description="Willow Logistics"
+    aria-label="Account menu for Nora Lind"
     menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
   />
 </SidebarFooter>
@@ -82,7 +102,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -143,4 +163,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-account/expanded` — 32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows. (documented: Example requires local variables, functions or state.)
+- `sidebar-account/sample` — A short, complete SidebarAccount.
+- `sidebar-account/account-menu` — The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.

@@ -1,6 +1,7 @@
 .section{display:grid;gap:clamp(28px,3.4vw,48px);padding-inline:var(--bleed)}
 .intro{display:grid;gap:16px clamp(20px,3vw,48px);inline-size:100%;max-inline-size:calc(var(--site-frame-width) - 2*var(--bleed));justify-self:center;padding-inline:calc(var(--inset) - var(--bleed))}
-.intro h2{font:var(--type-section);letter-spacing:var(--track-title);text-wrap:balance}
+.intro h2:focus{outline:none}
+.intro h2{scroll-margin-block-start:calc(var(--site-nav-height) + 24px);font:var(--type-section);letter-spacing:var(--track-title);text-wrap:balance}
 .intro p{max-inline-size:46ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}
 @media(min-width:1024px){.intro{grid-template-columns:minmax(0,1fr) minmax(0,32rem);align-items:start}}
 .poster{display:grid;overflow:clip;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.6vw,24px);padding:clamp(12px,2vw,28px) calc(var(--inset) - var(--bleed));border-radius:var(--site-round);background:var(--poster-lime);color:var(--poster-lime-ink)}

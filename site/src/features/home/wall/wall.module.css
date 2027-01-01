@@ -12,7 +12,11 @@
 .corner{display:block;inline-size:13px;block-size:13px;border-block-start:2px solid currentColor;border-inline-start:2px solid currentColor}
 
 /* Clear of the theme bar above, which has two rows on most screens. */
-.scope{--focus-clear:calc(var(--site-nav-height) + 138px);display:grid;grid-template-columns:minmax(0,1fr);background:transparent}
+.examples{--focus-clear:calc(var(--site-nav-height) + 138px);position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+/* Like the skip link of the page: there for the Tab key, and in view once it is reached. */
+.skip{position:absolute;inset-block-start:12px;inset-inline-start:var(--inset);z-index:var(--layer-raised)}
+.skip:not(:focus-within){clip-path:inset(50%);pointer-events:none}
+.scope{display:grid;grid-template-columns:minmax(0,1fr);background:transparent}
 .ground{--gap:16px;display:grid;grid-template-columns:minmax(0,1fr);justify-self:center;inline-size:calc(100% - 2*var(--bleed));border-radius:var(--site-round);background:var(--background-canvas);color:var(--foreground);padding-block-start:clamp(8px,1.6vw,28px);padding-inline:calc(var(--inset) - var(--bleed));padding-block-end:clamp(0px,.6vw,12px);font-family:var(--font-sans),sans-serif}
 .wall{inline-size:100%;max-inline-size:calc(var(--site-frame-width) - 2*var(--inset));justify-self:center;display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--gap)}
 .block,.column,.rail,.row{display:flex;flex-direction:column;min-inline-size:0}
@@ -28,7 +32,7 @@
 @media(pointer:coarse){.parts a{padding-block:12px}}
 @media(max-width:699px){
   .tile[data-desktop]{display:none}
-  .scope{--focus-clear:calc(var(--site-nav-height) + 16px)}
+  .examples{--focus-clear:calc(var(--site-nav-height) + 16px)}
   .bar{position:static;display:grid;grid-template-columns:minmax(0,1fr);inline-size:calc(100% - 2*var(--bleed));padding:8px}
   .colors{flex-wrap:wrap;gap:4px;overflow:clip;overflow-clip-margin:6px}
   .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}

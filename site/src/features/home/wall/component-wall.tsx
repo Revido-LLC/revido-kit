@@ -1,7 +1,7 @@
 'use client';
 
 import {memo, useDeferredValue, useMemo, useState} from 'react';
-import {KitThemeScope} from '@revido/kit';
+import {Button, KitThemeScope} from '@revido/kit';
 import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
 import '../../playground/font-files';
 import {DEFAULT_STATE, serializePlayground, themeFromLook} from '../../playground/model';
@@ -85,7 +85,9 @@ export function ComponentWall({components}: {components: number}) {
       <p>One theme drives all {components} components. Change it here, then use what you see: every part below is live.</p>
     </header>
     <ThemeBar look={look} onLook={setLook} mode={mode} onMode={setMode} onCode={() => setCodeOpen(true)} />
-    <KitThemeScope theme={theme} className={styles.scope}><Tiles /></KitThemeScope>
+    {/* The wall has over 200 places for the Tab key to stop. `reloadDocument` gives a plain link: the browser itself then moves the focus along. */}
+    <div className={styles.examples}><div className={styles.skip}><Button variant="outline" shape="control" href="#pull-title" reloadDocument>Skip the examples</Button></div>
+    <KitThemeScope theme={theme} className={styles.scope}><Tiles /></KitThemeScope></div>
     <UseThemeDialog isOpen={isCodeOpen} onOpenChange={setCodeOpen} look={values} name="" link={() => `${location.origin}/playground${serializePlayground({...DEFAULT_STATE, look: values, mode})}`} />
   </section>;
 }

@@ -84,7 +84,7 @@ export function PullTheEdge() {
 
   return <section className={styles.section} aria-labelledby="pull-title">
     <div className={styles.intro}>
-      <h2 id="pull-title">Pull the edge.</h2>
+      <h2 id="pull-title" tabIndex={-1}>Pull the edge.</h2>
       <p>This screen is written once. Make it narrow: the table becomes a list, the filters fold into one button and the details get the whole window.</p>
     </div>
     <div className={styles.poster}>

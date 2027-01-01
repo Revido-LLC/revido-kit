@@ -118,3 +118,28 @@ for (const width of [390, 820, 1440, 1920]) {
     expect(gaps).toEqual([]);
   });
 }
+
+for (const width of [1440, 390]) test(`the Tab key can go past the examples at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await open(page);
+  const skip = wall(page).getByRole('link', {name: 'Skip the examples'});
+  const isSeen = () => skip.evaluate(link => {
+    const {left, top, width: wide, height} = link.getBoundingClientRect();
+    return link.contains(document.elementFromPoint(left + wide / 2, top + height / 2));
+  });
+  expect(await isSeen()).toBe(false);
+  await bar(page).getByRole('button').last().focus();
+  for (let presses = 0; presses < 4 && !await skip.evaluate(link => link === document.activeElement); presses++) await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  await expect.poll(isSeen).toBe(true);
+  await page.keyboard.press('Enter');
+  const next = page.locator('#pull-title');
+  await expect(next).toBeFocused();
+  await expect(next).toBeInViewport();
+  // The next stop is after the wall, in the section that the link names.
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => {
+    const active = document.activeElement!;
+    return !document.getElementById('home-wall-title')!.closest('section')!.contains(active) && !!(document.getElementById('pull-title')!.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING);
+  })).toBe(true);
+});

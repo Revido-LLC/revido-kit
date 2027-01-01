@@ -201,11 +201,13 @@ test.describe('the editor', () => {
   test('both sides of a divider scroll together, also one that comes later', async ({page}) => {
     await open(page,'?show=card,calendar,callout,sidebar,chat-thread,filter-bar&examples=1');
     const top = (side: string) => stage(page,side).locator('body').evaluate(() => Math.round(document.scrollingElement!.scrollTop));
-    await stage(page).locator('body').evaluate(() => scrollTo(0,500));
+    // Like a person: a side only leads once its wheel, a key or a press was used.
+    const scroll = (side: string, to: number) => stage(page,side).locator('body').evaluate((_, y) => { window.dispatchEvent(new WheelEvent('wheel')); scrollTo(0,y); }, to);
+    await scroll('theme',500);
     await expect.poll(() => top('theme')).toBe(500);
     await page.getByRole('radiogroup',{name:'Mode'}).getByRole('radio',{name:'Split'}).click();
     await expect.poll(() => top('dark').catch(() => 0),{timeout:30_000}).toBe(500);
-    await stage(page,'dark').locator('body').evaluate(() => scrollTo(0,300));
+    await scroll('dark',300);
     await expect.poll(() => top('theme')).toBe(300);
     expect(await top('dark')).toBe(300);
     // Other content can start scrolled down; a side that comes after it starts there too.

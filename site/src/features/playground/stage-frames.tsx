@@ -42,7 +42,8 @@ function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** 
       }
       if (data.kit === 'scroll') {
         // A side that comes later goes to where a person left the first one, not the other way round.
-        if (data.initial && scrolled.places.has(data.place)) return;
+        const known = scrolled.places.get(data.place);
+        if (data.initial && known) return void frame.current.contentWindow?.postMessage(known, window.location.origin);
         scrolled.places.set(data.place, data);
         for (const other of frame.current.closest('[data-device]')!.querySelectorAll('iframe')) if (other !== frame.current) other.contentWindow?.postMessage(data, window.location.origin);
         return;

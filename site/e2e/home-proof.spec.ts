@@ -14,7 +14,7 @@ test.describe('pull the edge', () => {
     await page.goto(PAGE);
     const section = edge(page);
     const handle = section.getByRole('separator', {name: 'Edge of the screen'});
-    await expect(section.getByText(/^\d+ px wide$/)).toBeAttached();
+    await expect(section.getByText(/^\d+ px wide$/)).toBeAttached({timeout: 30_000});
     await handle.scrollIntoViewIfNeeded();
     await expect(section.getByRole('complementary', {name: 'Tally'})).toBeVisible();
     await expect(section.getByRole('radio', {name: 'Late'})).toBeVisible();

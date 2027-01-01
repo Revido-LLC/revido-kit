@@ -7,7 +7,7 @@
 - Import: `import { ResponsivePanel } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/responsive-panel
 
-Responsive presentation and focus containment, without owning data or save policy.
+Responsive presentation and focus containment, without owning data or save policy. In a `KitViewportScope` it follows that region, and covers it while it is a modal.
 
 ## When to use
 

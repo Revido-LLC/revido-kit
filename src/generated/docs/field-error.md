@@ -35,26 +35,26 @@ field is invalid; the text comes from `children` or native/`validate` errors.
 
 ### Field anatomy
 
-Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.
+A field the Kit has none for: label, control, description and error, wired by the React Aria field around them.
 
 Runnable example
 
 ```tsx
 "use client";
 
-import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido/kit";
+import { ColorField, Input } from "react-aria-components";
+import { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
 
-export default function InvalidReference() {
+export default function InvalidColor() {
   return (
-  <TextField className={fieldStyles.root + " w-(--size-step-72) max-w-full"} defaultValue="INV-" isInvalid>
-    <FieldLabel>Invoice reference</FieldLabel>
+  <ColorField className={fieldStyles.root + " w-(--size-step-72) max-w-full"} isInvalid>
+    <FieldLabel>Brand color</FieldLabel>
     <div className={fieldControlVariants()}>
-      <Input className={fieldInputClassName} />
+      <Input className={fieldInputClassName} placeholder="#4460E6" />
     </div>
-    <FieldDescription>Shown on the PDF.</FieldDescription>
-    <FieldError>Enter a full reference.</FieldError>
-  </TextField>
+    <FieldDescription>Shown on your invoices.</FieldDescription>
+    <FieldError>Enter a full color code.</FieldError>
+  </ColorField>
   );
 }
 ```

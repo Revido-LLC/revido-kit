@@ -693,3 +693,40 @@ it("leaves the capitals of a group label to the theme", () => {
   expect(label).toHaveClass("label-case");
   expect(label).not.toHaveClass("uppercase");
 });
+
+describe("the names beside the rail", () => {
+  const nav = (collapsed: boolean) => <SidebarProvider collapsed={collapsed}><Sidebar aria-label="Main"><SidebarContent>
+    <SidebarItem href="/home" icon={<svg />}>Home</SidebarItem>
+    <SidebarItem asChild icon={<svg />}><AppLink href="/inbox">Inbox</AppLink></SidebarItem>
+    <SidebarItem icon={<svg />} tooltip="3 drafts"><b>Drafts</b></SidebarItem>
+    <SidebarItem icon={<svg />} isDisabled disabledReason="Ask an owner">Billing</SidebarItem>
+    <SidebarSection icon={<svg />} label="Admin"><SidebarItem href="/users">Users</SidebarItem></SidebarSection>
+  </SidebarContent></Sidebar></SidebarProvider>;
+
+  it("show one at a time on keyboard focus, and Escape hides them", () => {
+    render(nav(true));
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    for (const [role, name, text] of [["link", "Home", "Home"], ["link", "Inbox", "Inbox"], ["button", "Drafts", "3 drafts"], ["button", "Admin", "Admin"]] as const) {
+      const row = screen.getByRole(role, { name });
+      act(() => row.focus());
+      expect(screen.getByRole("tooltip")).toHaveTextContent(text);
+      expect(row).toHaveAccessibleDescription(text);
+    }
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    act(() => screen.getByRole("button", { name: "Billing" }).focus());
+    expect(screen.getAllByRole("tooltip")).toHaveLength(1);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Ask an owner");
+  });
+
+  it("stay away at full width, and the rows stay the same elements when it changes", () => {
+    const { rerender } = render(nav(false));
+    const home = screen.getByRole("link", { name: "Home" });
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => home.focus());
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    rerender(nav(true));
+    expect(screen.getByRole("link", { name: "Home" })).toBe(home);
+    expect(home).toHaveFocus();
+  });
+});

@@ -249,3 +249,14 @@ it("documents its key props as the ones to use, not as deprecated", () => {
   expect(props).toHaveLength(3);
   for (const line of props) expect(line).not.toContain("Deprecated");
 });
+
+it("can leave out the mark of a required field, which stays required", () => {
+  const field = (more: { hideRequiredMark?: boolean }) => <Select label="Plan" isRequired {...more} items={[{ id: "a", label: "A" }]} />;
+  const { container, rerender } = render(field({}));
+  const label = () => container.querySelector('[data-slot="field-label"]');
+  expect(label()).toHaveClass("group-data-[required]/field:after:content-['*']");
+  rerender(field({ hideRequiredMark: true }));
+  expect(label()).not.toHaveClass("group-data-[required]/field:after:content-['*']");
+  expect(label()).toHaveClass("group-data-[required]/field:after:content-none");
+  expect(container.querySelector('[data-slot="select"]')).toHaveAttribute("data-required", "true");
+});

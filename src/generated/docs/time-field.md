@@ -79,11 +79,13 @@ export function Example() {
 
 ### Labelled time
 
-A visible label, an optional description and the editable segments.
+A visible label, an optional description and the editable segments. `parseTime`, also from `@revido/kit`, makes the value from a text such as `09:30`.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
+const [time, setTime] = useState<Time | null>(parseTime("09:30"));
+
 <TimeField label="Starts at" description="Local time" value={time} onChange={setTime} />
 ```
 

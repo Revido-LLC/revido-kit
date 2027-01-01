@@ -4976,7 +4976,7 @@
         {
           "path": "components/field-description.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\n\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n    <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n    <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         }
       ],
       "meta": {
@@ -5005,7 +5005,7 @@
         {
           "path": "components/field-error.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\n\nimport { ColorField, Input } from \"react-aria-components\";\nimport { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvalidColor() {\n  return (\n  <ColorField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} isInvalid>\n    <FieldLabel>Brand color</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} placeholder=\"#4460E6\" />\n    </div>\n    <FieldDescription>Shown on your invoices.</FieldDescription>\n    <FieldError>Enter a full color code.</FieldError>\n  </ColorField>\n  );\n}"
         }
       ],
       "meta": {
@@ -5034,7 +5034,7 @@
         {
           "path": "components/field-label.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\n\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n    <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n    <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         }
       ],
       "meta": {
@@ -10577,7 +10577,7 @@
         {
           "path": "components/time-field.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-field\n// Supply your own: time, setTime\nimport { TimeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-field\nimport { TimeField, type Time, parseTime } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [time, setTime] = useState<Time | null>(parseTime(\"09:30\"));\n\n  return (\n    <TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />\n  );\n}\n"
         }
       ],
       "meta": {

@@ -2177,7 +2177,8 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `isPending` | `boolean` | `false` | App-owned pending work. Disables Cancel/Confirm and Escape while a save runs. |
 | `onCancel` | `(() => void)` |  | Runs when the user cancels: the Cancel button, or Escape when controlled with `isOpen`. Inside a `DialogTrigger`, Escape is reported by the trigger's `onOpenChange`. |
-| `onConfirm` | `(() => void \| Promise<unknown>)` |  | Runs on confirm. Return a promise to keep the dialog open with a loading button until it settles; it closes on success and stays open on rejection (show the error yourself — the rejection is not swallowed). |
+| `onConfirm` | `(() => void \| Promise<unknown>)` |  | Runs on confirm. Return a promise to keep the dialog open with a loading button until it settles; it closes on success. When it throws or rejects the dialog stays open; take the error with `onError`, or it stays an unhandled rejection. |
+| `onError` | `((error: unknown) => void)` |  | Takes the error of a failed `onConfirm`, to show your own message: in `children`, or as a toast. The dialog stays open, so the person can try again. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 
 ## Examples
@@ -2243,7 +2244,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Async confirm
 
-Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves.
+Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves. When it fails the dialog stays open and `onError` takes the error, for a message of your own.
 
 Usage fragment · Supply the application values shown below.
 
@@ -2253,6 +2254,7 @@ Usage fragment · Supply the application values shown below.
   description="The client gets an email with a link to review and sign."
   confirmLabel="Send"
   onConfirm={() => sendProposal(id)}
+  onError={() => toast.error("Couldn't send the proposal. Try again.")}
 />
 ```
 
@@ -2410,6 +2412,12 @@ Usage fragment · Supply the application values shown below.
     }
   },
   {
+    "name": "onError",
+    "payload": {
+      "x-kit-unsupported": "unknown has no JSON value contract."
+    }
+  },
+  {
     "name": "onCancel",
     "payload": {
       "type": "object",
@@ -2435,6 +2443,8 @@ Usage fragment · Supply the application values shown below.
 ## Unsupported props
 
 - `onConfirm` — Event handler; use component events/actions with an app binding.
+- `onError.payload` — unknown has no JSON value contract.
+- `onError` — Event handler; use component events/actions with an app binding.
 - `onCancel` — Event handler; use component events/actions with an app binding.
 - `onOpenChange` — Event handler; use component events/actions with an app binding.
 - `finalFocusRef` — React refs point to mounted objects; wire them in the app.
@@ -2926,7 +2936,8 @@ Usage fragment · Supply the application values shown below.
 
 The outer layout of an app: navigation beside the content. The theme's `frame` value sets the look. By default
 the content is edge to edge; with an `inset` it is one raised sheet on the frame background, with its own
-corners, a soft ring and a shadow. Below `md` the content always fills the screen.
+corners, a soft ring and a shadow. Below `md` the content always fills the screen. Inside a `KitViewportScope` `md` is
+the width of that region.
 
 It fills a flex parent that has a height (`<div className="flex h-dvh">`), inside `SidebarProvider`. It adds no
 header or padding of its own. The content scrolls inside the sheet, so sticky headers stick to its top. Use it once per app; not for a panel inside a page (use Card).
@@ -7542,7 +7553,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
 | `size` | `CalendarSize` | `"md"` | On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too. |
 | `timeZone` | `string` | `the zone of the value, else of the browser` | IANA zone that decides which day is today, for example the one of the shop being booked. |
-| `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
+| `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
 | `onChange` | `((value: MappedDateValue<T>) => void)` |  | Handler that is called when the value changes. |
@@ -7672,7 +7683,7 @@ Usage fragment · Supply the application values shown below.
         2,
         3
       ],
-      "description": "Months shown side by side (1–3). Default 1.",
+      "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
       "default": 1
     },
     "showFooter": {
@@ -32923,23 +32934,22 @@ when rendered inside a React Aria field. Keep it to one short sentence.
 
 ### Help text
 
-Connect a visible instruction to its field so it is announced when the input receives focus.
+Connect a visible instruction to a bare Input so it is announced when the input receives focus. TextField does this itself with `label` and `description`.
 
 Runnable example
 
 ```tsx
 "use client";
 
-import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
+import { FieldDescription, FieldLabel, fieldStyles, Input } from "@revido/kit";
 
 export default function InvoiceReference() {
   return (
-  <TextField className={fieldStyles.root + " w-full max-w-(--size-step-72)"} defaultValue="INV-26">
-    <FieldLabel>Invoice reference</FieldLabel>
-    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
-    <FieldDescription>Shown on the PDF.</FieldDescription>
-  </TextField>
+  <div className={fieldStyles.root + " w-full max-w-(--size-step-72)"}>
+    <FieldLabel htmlFor="invoice-reference">Invoice reference</FieldLabel>
+    <Input id="invoice-reference" aria-describedby="invoice-reference-help" defaultValue="INV-26" />
+    <FieldDescription id="invoice-reference-help">Shown on the PDF.</FieldDescription>
+  </div>
   );
 }
 ```
@@ -33037,26 +33047,26 @@ field is invalid; the text comes from `children` or native/`validate` errors.
 
 ### Field anatomy
 
-Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.
+A field the Kit has none for: label, control, description and error, wired by the React Aria field around them.
 
 Runnable example
 
 ```tsx
 "use client";
 
-import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido/kit";
+import { ColorField, Input } from "react-aria-components";
+import { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
 
-export default function InvalidReference() {
+export default function InvalidColor() {
   return (
-  <TextField className={fieldStyles.root + " w-(--size-step-72) max-w-full"} defaultValue="INV-" isInvalid>
-    <FieldLabel>Invoice reference</FieldLabel>
+  <ColorField className={fieldStyles.root + " w-(--size-step-72) max-w-full"} isInvalid>
+    <FieldLabel>Brand color</FieldLabel>
     <div className={fieldControlVariants()}>
-      <Input className={fieldInputClassName} />
+      <Input className={fieldInputClassName} placeholder="#4460E6" />
     </div>
-    <FieldDescription>Shown on the PDF.</FieldDescription>
-    <FieldError>Enter a full reference.</FieldError>
-  </TextField>
+    <FieldDescription>Shown on your invoices.</FieldDescription>
+    <FieldError>Enter a full color code.</FieldError>
+  </ColorField>
   );
 }
 ```
@@ -33148,8 +33158,8 @@ Standalone, pass `htmlFor`. Not for headings or section titles.
 
 ## When to use
 
-- Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields.
-- Most of the time you don't: Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props.
+- Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields.
+- Most of the time you don't: TextField, Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props.
 
 ## When not to use
 
@@ -33173,49 +33183,48 @@ Standalone, pass `htmlFor`. Not for headings or section titles.
 
 ### Help text
 
-Connect a visible instruction to its field so it is announced when the input receives focus.
+Connect a visible instruction to a bare Input so it is announced when the input receives focus. TextField does this itself with `label` and `description`.
 
 Runnable example
 
 ```tsx
 "use client";
 
-import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
+import { FieldDescription, FieldLabel, fieldStyles, Input } from "@revido/kit";
 
 export default function InvoiceReference() {
   return (
-  <TextField className={fieldStyles.root + " w-full max-w-(--size-step-72)"} defaultValue="INV-26">
-    <FieldLabel>Invoice reference</FieldLabel>
-    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
-    <FieldDescription>Shown on the PDF.</FieldDescription>
-  </TextField>
+  <div className={fieldStyles.root + " w-full max-w-(--size-step-72)"}>
+    <FieldLabel htmlFor="invoice-reference">Invoice reference</FieldLabel>
+    <Input id="invoice-reference" aria-describedby="invoice-reference-help" defaultValue="INV-26" />
+    <FieldDescription id="invoice-reference-help">Shown on the PDF.</FieldDescription>
+  </div>
   );
 }
 ```
 
 ### Field anatomy
 
-Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.
+A field the Kit has none for: label, control, description and error, wired by the React Aria field around them.
 
 Runnable example
 
 ```tsx
 "use client";
 
-import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido/kit";
+import { ColorField, Input } from "react-aria-components";
+import { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
 
-export default function InvalidReference() {
+export default function InvalidColor() {
   return (
-  <TextField className={fieldStyles.root + " w-(--size-step-72) max-w-full"} defaultValue="INV-" isInvalid>
-    <FieldLabel>Invoice reference</FieldLabel>
+  <ColorField className={fieldStyles.root + " w-(--size-step-72) max-w-full"} isInvalid>
+    <FieldLabel>Brand color</FieldLabel>
     <div className={fieldControlVariants()}>
-      <Input className={fieldInputClassName} />
+      <Input className={fieldInputClassName} placeholder="#4460E6" />
     </div>
-    <FieldDescription>Shown on the PDF.</FieldDescription>
-    <FieldError>Enter a full reference.</FieldError>
-  </TextField>
+    <FieldDescription>Shown on your invoices.</FieldDescription>
+    <FieldError>Enter a full color code.</FieldError>
+  </ColorField>
   );
 }
 ```
@@ -33227,7 +33236,9 @@ export default function InvalidReference() {
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div className={fieldControlVariants({ size: "compact" })}>…</div>
+<div className={fieldControlVariants({ size: "compact" })}>
+  <input aria-label="Filter" className={fieldInputClassName} placeholder="Filter…" />
+</div>
 ```
 
 ### Label for a custom control
@@ -33258,7 +33269,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // Inside a field with isInvalid; on its own it shows nothing.
-<FieldError>Choose a billing contact before you send the invoice.</FieldError>
+<FieldError>Choose a brand color before you send the invoice.</FieldError>
 ```
 
 ## Tokens
@@ -36868,8 +36879,9 @@ Usage fragment · Supply the application values shown below.
 - Live docs: https://kit.revido.co/components/image-viewer
 
 Full-screen image lightbox for a set of images. Trigger buttons open it at a
-chosen image; ← and → move between images with wrap-around, Escape or the
-close button dismisses it, and focus returns to the trigger.
+chosen image; ← and → move between images with wrap-around (in right-to-left
+text ← is the next one, as on the buttons), Escape or the close button
+dismisses it, and focus returns to the trigger.
 
 Use for photo galleries, attachment previews and evidence in a review. For a
 single file of any type use FilePreview; for a thumbnail row use AttachmentList.
@@ -37849,7 +37861,7 @@ Usage fragment · Supply the application values shown below.
 Single-line text input: a native `<input>` with every input prop and `ref`,
 so it works with react-hook-form `register`, `name`/form posts and Radix
 wrappers. 32px tall (`size="compact"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for
-the error border.
+the error border. On touch screens it is 32px to press too, unless you set `hasTouchArea`.
 
 Pair it with Label (`htmlFor`) in existing forms. New forms should prefer
 TextField (label, description and validation wired by React Aria).
@@ -37874,6 +37886,7 @@ TextField (label, description and validation wired by React Aria).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `hasTouchArea` | `boolean` | `false` | Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around the input, which then fills that element: set a width on the parent, not with `className`. |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize \| number` | `"md"` | `"sm"`, `"md"` (default), or `"lg"`, matching Button, Select and SearchField. Deprecated: a number is the native `size` attribute (width in characters); pass `size` as `"md" \| "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the input; choose the variant that matches its context and emphasis. |
@@ -37930,13 +37943,13 @@ Usage fragment · Supply the application values shown below.
 
 ### Bare input
 
-For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.
+For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border. With `hasTouchArea` it is 44px high to press on touch screens, as TextField is; then set a width on the element around it.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Label htmlFor="client">Client</Label>
-<Input id="client" {...register("client")} />
+<Input id="client" hasTouchArea {...register("client")} />
 ```
 
 ### Compact
@@ -38039,6 +38052,11 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
       "default": "control"
+    },
+    "hasTouchArea": {
+      "type": "boolean",
+      "description": "Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around\nthe input, which then fills that element: set a width on the parent, not with `className`.",
+      "default": false
     },
     "children": {
       "x-kit": "node"
@@ -40185,9 +40203,10 @@ export default function ThemedDrawer() {
 - Live docs: https://kit.revido.co/components/kit-viewport-scope
 
 Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that
-part. `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`, `FilterButton` and
-`DisplayOptions` inside it follow the region; without it they follow the window. Layers that open over the page
-still follow the window, because they have all of it. Write `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` for the
+part. `AppFrame`, `Sidebar`, `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`,
+`ResponsivePanel`, `FilterButton` and `DisplayOptions` inside it follow the region; without it they follow the window.
+A `Sheet` slides in over the region instead of over the window. Other layers (Dialog, Popover, Menu) still have the
+whole window. What is `fixed` inside stays in the region as well. Write `at-sm:`, `at-md:`, `at-lg:`, `below-sm:` and `below-md:` for the
 same in your own classes: they follow the region in a scope, and the window elsewhere.
 
 ## When to use
@@ -48004,6 +48023,7 @@ codes (use a text input) and not for rough values (use Slider).
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `inputMode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
@@ -48227,6 +48247,11 @@ Usage fragment · Supply the application values shown below.
     "endAdornment": {
       "x-kit": "node",
       "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "id": {
       "type": "string"
@@ -52815,6 +52840,7 @@ notes (TextField).
 | `defaultValue` | `string` |  | The initial E.164 value (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the field. |
 | `errorMessage` | `string \| ((validation: PhoneFieldValidation) => ReactNode)` |  | Error text while invalid. A string replaces every message; a function receives why the field is invalid, so apps can translate `"required"` and `"invalid"` separately. Defaults come from the Kit catalog: `Enter a phone number.` and `Enter a valid phone number.` |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `isDisabled` | `boolean` |  | Disables the country picker and the number input. |
 | `isInvalid` | `boolean` |  | Forces the invalid state (server errors). Otherwise the field validates itself when it is left or its form is submitted, never mid-typing. |
 | `isReadOnly` | `boolean` |  | Shows the value without allowing edits. |
@@ -53021,6 +53047,11 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
       "default": "default"
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     }
   },
   "additionalProperties": false,
@@ -58316,7 +58347,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
 | `size` | `CalendarSize` | `"md"` | On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too. |
 | `timeZone` | `string` | `the zone of the value, else of the browser` | IANA zone that decides which day is today, for example the one of the shop being booked. |
-| `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
+| `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1. |
 | `commitBehavior` | `"clear" \| "reset" \| "select"` | `'select'` | Controls the behavior when a pointer is released outside the calendar or a blur occurs mid selection: - `clear`: clear the currently selected range of dates. - `reset`: reset the selection to the previously selected range of dates. - `select`: select the currently hovered range of dates. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
 | `defaultValue` | `RangeValue<T>` |  | The default value (uncontrolled). |
@@ -58399,7 +58430,7 @@ Usage fragment · Supply the application values shown below.
         2,
         3
       ],
-      "description": "Months shown side by side (1–3). Default 1.",
+      "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
       "default": 1
     },
     "showFooter": {
@@ -65376,7 +65407,7 @@ Usage fragment · Supply the application values shown below.
 - Import: `import { ResponsivePanel } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/responsive-panel
 
-Responsive presentation and focus containment, without owning data or save policy.
+Responsive presentation and focus containment, without owning data or save policy. In a `KitViewportScope` it follows that region, and covers it while it is a modal.
 
 ## When to use
 
@@ -67420,6 +67451,7 @@ searchable lists (ComboBox), and not for actions (Menu).
 | `defaultSelectedKey` | `Key` |  | The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `items` | `SelectItems` |  | Options and/or sections. Omit to pass `SelectItem` children instead. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onSelectionChange` | `((key: Key) => void)` |  | Called with the newly selected id. |
@@ -67475,6 +67507,11 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Select aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />
+
+<Select label="Owner" isRequired isInvalid errorMessage="Pick an owner." items={owners} />
+
+// Every field of this form is required, so none has a star.
+<Select label="Owner" isRequired hideRequiredMark items={owners} />
 ```
 
 ### Hand-written sections
@@ -67735,6 +67772,11 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
       "default": "control"
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "id": {
       "type": "string"
@@ -70210,7 +70252,8 @@ rail (`--sidebar-width-collapsed`) where every item keeps its label as a
 tooltip. A collapsed sidebar can *peek* — open at full width over the
 content — from a section icon; it closes on Escape, on leaving it or after
 navigating.
-Below the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.
+Below the md breakpoint (of the window, or of the `KitViewportScope` around it) it renders as an off-canvas sheet
+opened by `SidebarTrigger`; items close it after navigating.
 
 Compose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /
 `SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a
@@ -78951,11 +78994,13 @@ export function Example() {
 
 ### Labelled time
 
-A visible label, an optional description and the editable segments.
+A visible label, an optional description and the editable segments. `parseTime`, also from `@revido/kit`, makes the value from a text such as `09:30`.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
+const [time, setTime] = useState<Time | null>(parseTime("09:30"));
+
 <TimeField label="Starts at" description="Local time" value={time} onChange={setTime} />
 ```
 

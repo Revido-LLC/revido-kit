@@ -7,6 +7,7 @@ import {
   useLocale,
   type Key,
 } from "react-aria-components";
+import { unmarkedLabel, type RequiredMarkProps } from "../../lib/required-mark";
 import { cn } from "../../lib/cn";
 import { FieldTouchArea } from "../../lib/field-touch-area";
 import { useCountryName, type CountryNames } from "../../lib/country-names";
@@ -52,7 +53,7 @@ export interface PhoneFieldChangeDetails {
   isValid: boolean;
 }
 
-export interface PhoneFieldProps {
+export interface PhoneFieldProps extends RequiredMarkProps {
   ref?: Ref<HTMLDivElement>;
   /** Classes for the root (label + controls + help). */
   className?: string;
@@ -160,6 +161,7 @@ export function PhoneField({
   ref,
   className,
   label,
+  hideRequiredMark = false,
   "aria-label": ariaLabel,
   description,
   errorMessage,
@@ -327,7 +329,7 @@ export function PhoneField({
       aria-label={label == null ? ariaLabel : undefined}
       className={cn(fieldStyles.root, className)}
     >
-      {label != null ? <FieldLabel>{label}</FieldLabel> : null}
+      {label != null ? <FieldLabel className={hideRequiredMark ? unmarkedLabel : undefined}>{label}</FieldLabel> : null}
       <div
         data-slot="phone-field-controls"
         className="flex min-w-0 items-start gap-1.5"

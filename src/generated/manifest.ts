@@ -830,6 +830,7 @@ export const manifest: KitManifest = {
       "slots": ["title","description","children","confirmLabel","cancelLabel"],
       "events": [
         {"name":"onConfirm","payload":{"type":"object","properties":{},"additionalProperties":false}},
+        {"name":"onError","payload":{"x-kit-unsupported":"unknown has no JSON value contract."}},
         {"name":"onCancel","payload":{"type":"object","properties":{},"additionalProperties":false}},
         {"name":"onOpenChange","payload":{"type":"boolean"}}
       ],
@@ -911,6 +912,8 @@ export const manifest: KitManifest = {
       ],
       "unsupported": [
         {"prop":"onConfirm","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"onError.payload","reason":"unknown has no JSON value contract."},
+        {"prop":"onError","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onCancel","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"finalFocusRef","reason":"React refs point to mounted objects; wire them in the app."}
@@ -2826,7 +2829,12 @@ export const manifest: KitManifest = {
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "errorMessage": {"type":"string","description":"Shown under the grid while the value is invalid."},
-          "visibleMonths": {"type":"number","enum":[1,2,3],"description":"Months shown side by side (1–3). Default 1.","default":1},
+          "visibleMonths": {
+            "type": "number",
+            "enum": [1,2,3],
+            "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
+            "default": 1
+          },
           "showFooter": {"type":"boolean","description":"The \"Today\" button and selection summary under the grid. Default true.","default":true},
           "id": {"type":"string"},
           "value": {"$ref":"#/definitions/shared1"},
@@ -12838,7 +12846,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop className is not a literal or binding.","Element div is outside the Kit catalog.","Parent example does not contain FieldDescription."],
+      "readinessReasons": ["Element div is outside the Kit catalog.","Element ColorField is outside the Kit catalog.","Parent example does not contain FieldDescription."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -12875,11 +12883,11 @@ export const manifest: KitManifest = {
         {
           "id": "field-error/message-for-a-missing-value",
           "description": "Place FieldError inside a field; it stays hidden until that field is invalid.",
-          "element": {"type":"FieldError","props":{"children":"Choose a billing contact before you send the invoice."}}
+          "element": {"type":"FieldError","props":{"children":"Choose a brand color before you send the invoice."}}
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop className is not a literal or binding.","Element div is outside the Kit catalog.","Parent example does not contain FieldError."],
+      "readinessReasons": ["Element div is outside the Kit catalog.","Element ColorField is outside the Kit catalog.","Parent example does not contain FieldError."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"className","reason":"Function or render prop; needs app code."},
@@ -12894,8 +12902,8 @@ export const manifest: KitManifest = {
       "import": "@revido/kit",
       "description": "The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.",
       "whenToUse": [
-        "Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields.",
-        "Most of the time you don't: Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
+        "Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields.",
+        "Most of the time you don't: TextField, Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
       ],
       "whenNotToUse": ["Section titles or headings — use a heading.","Standalone captions — use text-foreground-tertiary text."],
       "props": {
@@ -12925,7 +12933,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop className is not a literal or binding.","Element div is outside the Kit catalog.","Parent example does not contain FieldLabel."],
+      "readinessReasons": ["Element div is outside the Kit catalog.","Element ColorField is outside the Kit catalog.","Parent example does not contain FieldLabel."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -14631,6 +14639,11 @@ export const manifest: KitManifest = {
             "enum": ["control","button","pill"],
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
+          },
+          "hasTouchArea": {
+            "type": "boolean",
+            "description": "Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around\nthe input, which then fills that element: set a width on the parent, not with `className`.",
+            "default": false
           },
           "children": {"x-kit":"node"},
           "defaultChecked": {"type":"boolean"},
@@ -18614,6 +18627,11 @@ export const manifest: KitManifest = {
           "align": {"type":"string","enum":["start","end"],"description":"Right-align the number (amount columns).","default":"start"},
           "startAdornment": {"x-kit":"node","description":"Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`."},
           "endAdornment": {"x-kit":"node","description":"Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "id": {"type":"string"},
           "name": {"type":"string"},
           "form": {"type":"string"},
@@ -20520,6 +20538,11 @@ export const manifest: KitManifest = {
             "enum": ["default","subtle","ghost"],
             "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
             "default": "default"
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -22144,7 +22167,12 @@ export const manifest: KitManifest = {
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
           },
           "errorMessage": {"type":"string","description":"Shown under the grid while the value is invalid."},
-          "visibleMonths": {"type":"number","enum":[1,2,3],"description":"Months shown side by side (1–3). Default 1.","default":1},
+          "visibleMonths": {
+            "type": "number",
+            "enum": [1,2,3],
+            "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
+            "default": 1
+          },
           "showFooter": {"type":"boolean","description":"The \"Today\" button and selection summary under the grid. Default true.","default":true},
           "presets": {
             "anyOf": [
@@ -25874,6 +25902,11 @@ export const manifest: KitManifest = {
             "enum": ["control","button","pill"],
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           },
           "id": {"type":"string"},
           "isRequired": {"type":"boolean"},

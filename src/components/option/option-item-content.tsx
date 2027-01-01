@@ -142,6 +142,7 @@ export function OptionItemContent({
     {list && shortcut ? <OptionShortcut shortcut={shortcut} /> : null}
     {list ? trailing : null}
     {list && selectionMode === "single" ? <OptionSelectionMark mode="single" isSelected={isSelected} /> : null}
-    {hasSubmenu ? <ChevronRight aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary rtl:rotate-180" /> : null}
+    {/* `rtl:` also answers to a right-to-left page around a left-to-right menu. */}
+    {hasSubmenu ? <ChevronRight aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary rtl:rotate-180 [&:dir(ltr)]:rotate-0" /> : null}
   </span>;
 }

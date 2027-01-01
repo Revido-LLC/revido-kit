@@ -245,7 +245,7 @@ export const runtimeManifest: RuntimeManifest = {
         "required": ["title","description"]
       },
       "slots": ["title","description","children","confirmLabel","cancelLabel"],
-      "events": [{"name":"onConfirm"},{"name":"onCancel"},{"name":"onOpenChange"}],
+      "events": [{"name":"onConfirm"},{"name":"onError"},{"name":"onCancel"},{"name":"onOpenChange"}],
       "actions": []
     },
     {
@@ -6755,6 +6755,7 @@ export const runtimeManifest: RuntimeManifest = {
           "size": {"anyOf":[{"type":"string","enum":["sm","md","lg","compact"]},{"type":"number"}]},
           "variant": {"type":"string","enum":["default","subtle","ghost"]},
           "shape": {"type":"string","enum":["control","button","pill"]},
+          "hasTouchArea": {"type":"boolean"},
           "children": {"x-kit":"node"},
           "defaultChecked": {"type":"boolean"},
           "defaultValue": {"anyOf":[{"type":"string"},{"type":"number"},{"type":"array","items":{"type":"string"}}]},
@@ -8297,6 +8298,7 @@ export const runtimeManifest: RuntimeManifest = {
           "align": {"type":"string","enum":["start","end"]},
           "startAdornment": {"x-kit":"node"},
           "endAdornment": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "id": {"type":"string"},
           "name": {"type":"string"},
           "form": {"type":"string"},
@@ -9098,7 +9100,8 @@ export const runtimeManifest: RuntimeManifest = {
           "placeholder": {"type":"string"},
           "autoFocus": {"type":"boolean"},
           "size": {"type":"string","enum":["sm","md","lg"]},
-          "variant": {"type":"string","enum":["default","subtle","ghost"]}
+          "variant": {"type":"string","enum":["default","subtle","ghost"]},
+          "hideRequiredMark": {"type":"boolean"}
         },
         "additionalProperties": false,
         "x-kit-aria": true,
@@ -11555,6 +11558,7 @@ export const runtimeManifest: RuntimeManifest = {
           "size": {"type":"string","enum":["sm","md","lg","compact"]},
           "variant": {"type":"string","enum":["default","subtle","ghost"]},
           "shape": {"type":"string","enum":["control","button","pill"]},
+          "hideRequiredMark": {"type":"boolean"},
           "id": {"type":"string"},
           "isRequired": {"type":"boolean"},
           "isDisabled": {"type":"boolean"},

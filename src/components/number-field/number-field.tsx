@@ -23,6 +23,7 @@ import {
   useLocale,
   useSlottedContext,
 } from "react-aria-components";
+import { unmarkedLabel, type RequiredMarkProps } from "../../lib/required-mark";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, controlLargeAffordance, fieldTouchRoom, type ControlShape, type ControlVariant } from "../../lib/control-styles";
 import { cachedNumberFormat } from "../../lib/intl-formatters";
@@ -40,7 +41,7 @@ import {
 } from "../field/field";
 import { useNumberState } from "./use-number-state";
 
-export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className" | "children" | "style" | "render">, FieldChromeProps {
+export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className" | "children" | "style" | "render">, FieldChromeProps, RequiredMarkProps {
   /**
    * The characters numbers are written with, such as `{ decimal: ",", group: "." }`. Default: the locale's. Set them
    * for a language the browser has no number data for (Chromium then quietly uses English), such as Albanian.
@@ -107,6 +108,7 @@ export function NumberField({
   startAdornment,
   endAdornment,
   label,
+  hideRequiredMark = false,
   description,
   errorMessage,
   inputMode,
@@ -201,7 +203,7 @@ export function NumberField({
         data-invalid={isInvalid || undefined}
         className={cn(fieldStyles.root, className)}
       >
-        {label ? <FieldLabel>{label}</FieldLabel> : null}
+        {label ? <FieldLabel className={hideRequiredMark ? unmarkedLabel : undefined}>{label}</FieldLabel> : null}
         <Group className={cn(fieldControlVariants({ size, variant, shape }), showStepper && (atSides ? "px-0" : "pe-1"), controlClassName)}>
           {atSides ? decrement : null}
           {startAdornment != null ? <FieldAdornment>{startAdornment}</FieldAdornment> : null}

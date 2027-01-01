@@ -160,7 +160,7 @@ async function removeComment() {
     },
     {
       name: "Async confirm",
-      description: "Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves.",
+      description: "Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves. When it fails the dialog stays open and `onError` takes the error, for a message of your own.",
       render: () => (
         <DialogTrigger>
           <Button>Send proposal</Button>
@@ -177,6 +177,7 @@ async function removeComment() {
   description="The client gets an email with a link to review and sign."
   confirmLabel="Send"
   onConfirm={() => sendProposal(id)}
+  onError={() => toast.error("Couldn't send the proposal. Try again.")}
 />`,
     },
 

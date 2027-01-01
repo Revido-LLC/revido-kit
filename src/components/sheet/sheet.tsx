@@ -3,6 +3,7 @@
 import { AnimatePresence, useIsPresent, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import {
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -24,6 +25,7 @@ import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { ModalPortalProvider } from "../../lib/modal-portal";
+import { ViewportScopeContext } from "../../lib/viewport-scope";
 import { currentOpeners, focusOpener, giveFocus } from "../../lib/openers";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
@@ -130,7 +132,7 @@ export interface SheetProps {
 
 /**
  * Side panel that slides in from an edge with the `panel` spring: record
- * details, long forms, filters. Composes with `SheetHeader`, `SheetTitle`,
+ * details, long forms, filters. Inside a `KitViewportScope` it covers that region, not the window. Composes with `SheetHeader`, `SheetTitle`,
  * `SheetDescription`, `SheetBody`, `SheetFooter` and `SheetClose`.
  *
  * Animates with `m` from motion/react under the `LazyMotion` that `KitProvider`
@@ -160,6 +162,9 @@ export function Sheet({
 }: SheetProps) {
   const state = useOverlayState({ isOpen, defaultOpen, onOpenChange });
   const reduceMotion = useReducedMotion();
+  const viewport = useContext(ViewportScopeContext);
+  // In a region the sheet waits for the place it opens in, or it would start over the window and mount twice.
+  const isHostReady = !viewport || Boolean(viewport.host);
   const { describedBy, value } = useDescriptionWiring();
   const [portalHost, setPortalHost] = useState<Element | null>(null);
   const { draggedOut, grabberProps } = useSheetDrag({ isOpen: state.isOpen, reduceMotion: Boolean(reduceMotion), onRequestClose, close: state.close });
@@ -175,7 +180,7 @@ export function Sheet({
     side !== "bottom" && WIDTHS[size],
     className,
   );
-  const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top)))` } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
+  const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top))${viewport ? ", 100% - 1rem" : ""})` } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
   if (inline) {
     if (isOpen === false) return null;
     return (
@@ -227,6 +232,8 @@ export function Sheet({
         isDismissable={isDismissable ?? false}
         isKeyboardDismissDisabled={isKeyboardDismissDisabled}
         finalFocusRef={finalFocusRef}
+        isHostReady={isHostReady}
+        host={viewport?.host}
       >
         {(ref) => (
           <AnimatePresence>
@@ -253,9 +260,10 @@ export function Sheet({
 
   return (
     <AnimatePresence>
-      {state.isOpen ? (
+      {isHostReady && state.isOpen ? (
         <PresentOverlay
           key="sheet"
+          UNSTABLE_portalContainer={viewport?.host ?? undefined}
           onOpenChange={state.setOpen}
           isDismissable={isDismissable ?? true}
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
@@ -280,7 +288,7 @@ export function Sheet({
             exit={OFFSCREEN[side]}
             transition={transition}
           >
-            <ModalPortalProvider panel={portalHost}>{content}</ModalPortalProvider>
+            <ModalPortalProvider panel={portalHost} viewport={viewport}>{content}</ModalPortalProvider>
           </MotionModal>
         </PresentOverlay>
       ) : null}
@@ -313,12 +321,17 @@ function NonModalSheet({
   isDismissable,
   isKeyboardDismissDisabled,
   finalFocusRef,
+  isHostReady,
+  host,
   children,
 }: {
   state: OverlayState;
   isDismissable: boolean;
   isKeyboardDismissDisabled: boolean;
   finalFocusRef?: RefObject<HTMLElement | null>;
+  isHostReady: boolean;
+  /** Of the `KitViewportScope` around it, when there is one. */
+  host?: HTMLElement | null;
   children: (ref: RefObject<HTMLDivElement | null>) => ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -372,10 +385,10 @@ function NonModalSheet({
     };
   }, [isOpen, close, isDismissable, isKeyboardDismissDisabled]);
 
-  if (!mounted) return null;
+  if (!mounted || !isHostReady) return null;
   return createPortal(
     <OverlayTriggerStateContext.Provider value={state}>{children(ref)}</OverlayTriggerStateContext.Provider>,
-    getContainer?.() ?? document.body,
+    host ?? getContainer?.() ?? document.body,
   );
 }
 

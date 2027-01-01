@@ -9,7 +9,8 @@
 
 The outer layout of an app: navigation beside the content. The theme's `frame` value sets the look. By default
 the content is edge to edge; with an `inset` it is one raised sheet on the frame background, with its own
-corners, a soft ring and a shadow. Below `md` the content always fills the screen.
+corners, a soft ring and a shadow. Below `md` the content always fills the screen. Inside a `KitViewportScope` `md` is
+the width of that region.
 
 It fills a flex parent that has a height (`<div className="flex h-dvh">`), inside `SidebarProvider`. It adds no
 header or padding of its own. The content scrolls inside the sheet, so sticky headers stick to its top. Use it once per app; not for a panel inside a page (use Card).

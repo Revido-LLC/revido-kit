@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
+import { useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import { ToggleButton, ToggleButtonGroup } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
@@ -56,6 +56,9 @@ interface TrackOverflow { overflow: boolean; start: boolean; end: boolean; rtl: 
 const FITS: TrackOverflow = { overflow: false, start: false, end: false, rtl: false };
 /** What the server sends: it cannot measure, so the track can scroll until the browser knows that it fits. */
 const UNMEASURED: TrackOverflow = { ...FITS, overflow: true };
+const never = () => () => {};
+/** True while React takes over what the server sent. A control that starts in the browser is plain from the start: taking the scroll treatment away to measure it would lay the page out once for every control. */
+const useIsHydrating = () => useSyncExternalStore(never, () => false, () => true);
 
 /**
  * When the options are wider than the room the track has, the track scrolls sideways instead of spilling out. Each
@@ -64,7 +67,7 @@ const UNMEASURED: TrackOverflow = { ...FITS, overflow: true };
  * rings unclipped. Scrolling sets the track's own scrollLeft, never scrollIntoView, so the page does not move.
  */
 function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string, deps: ReadonlyArray<unknown>): TrackOverflow {
-  const [state, setState] = useState<TrackOverflow>(UNMEASURED);
+  const [state, setState] = useState<TrackOverflow>(useIsHydrating() ? UNMEASURED : FITS);
   const isMeasured = useRef(false);
 
   useIsomorphicLayoutEffect(() => {
@@ -83,7 +86,7 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
     if (!isMeasured.current) {
       isMeasured.current = true;
       // A track that scrolls can be narrower than one that does not, so the first time it is measured as a plain one.
-      track.removeAttribute("data-overflow");
+      if (track.hasAttribute("data-overflow")) track.removeAttribute("data-overflow");
       const fits = track.scrollWidth - track.clientWidth <= 1;
       if (!fits) track.setAttribute("data-overflow", "");
     }

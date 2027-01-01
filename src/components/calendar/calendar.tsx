@@ -654,7 +654,7 @@ function CalendarBody({
         <div className="flex min-w-0 flex-col gap-3">
           <CalendarHeader view={view} setView={setView} />
           <div className="min-w-(--size-step-64)">
-            <m.div animate={controls} initial={false} className={cn("gap-4", view === "day" ? "flex" : "hidden")}>
+            <m.div animate={controls} initial={false} className={cn("gap-4", view === "day" ? "flex flex-wrap" : "hidden")}>
               {Array.from({ length: visibleMonths }, (_, offset) => (
                 <MonthGrid key={offset} offset={offset} ctx={ctx} label={visibleMonths > 1} />
               ))}
@@ -698,7 +698,7 @@ interface CalendarExtras {
   className?: string;
   /** Shown under the grid while the value is invalid. */
   errorMessage?: string;
-  /** Months shown side by side (1–3). Default 1. */
+  /** Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1. */
   visibleMonths?: 1 | 2 | 3;
   /** The "Today" button and selection summary under the grid. Default true. */
   showFooter?: boolean;
@@ -791,7 +791,7 @@ export function RangeCalendar<T extends DateValue>({
       ref={ref}
       visibleDuration={{ months: visibleMonths }}
       data-slot="range-calendar"
-      className={cn("w-fit", className)}
+      className={cn("w-fit max-w-full max-sm:w-full", className)}
     >
       <CalendarBody
         name={props["aria-label"]}

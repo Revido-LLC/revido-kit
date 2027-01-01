@@ -43,7 +43,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
 | `size` | `CalendarSize` | `"md"` | On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too. |
 | `timeZone` | `string` | `the zone of the value, else of the browser` | IANA zone that decides which day is today, for example the one of the shop being booked. |
-| `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
+| `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1. |
 | `commitBehavior` | `"clear" \| "reset" \| "select"` | `'select'` | Controls the behavior when a pointer is released outside the calendar or a blur occurs mid selection: - `clear`: clear the currently selected range of dates. - `reset`: reset the selection to the previously selected range of dates. - `select`: select the currently hovered range of dates. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
 | `defaultValue` | `RangeValue<T>` |  | The default value (uncontrolled). |
@@ -126,7 +126,7 @@ Usage fragment · Supply the application values shown below.
         2,
         3
       ],
-      "description": "Months shown side by side (1–3). Default 1.",
+      "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
       "default": 1
     },
     "showFooter": {

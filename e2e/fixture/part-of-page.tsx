@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server.browser";
 import { Home } from "lucide-react";
-import { Button, Checkbox, ColorPicker, ComboBox, Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, FilterButton, type FilterValue, Menu, MenuItem, MenuTrigger, MultiComboBox, Page, PageBar, PageContent, PageHeader, PageProvider, Popover, PopoverTrigger, Radio, RadioGroup, ReviewRow, SegmentedControl, Select, Sheet, SheetClose, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SubmenuTrigger, Switch, TextField, Tooltip } from "../../src/components";
+import { AppFrame, Button, Checkbox, ColorPicker, ComboBox, Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, FieldLabel, FilterButton, type FilterValue, ImageViewer, ImageViewerTrigger, Input, Menu, MenuItem, MenuTrigger, MultiComboBox, Page, PageBar, PageContent, PageHeader, PageProvider, Popover, PopoverTrigger, Radio, RadioGroup, RangeCalendar, ResponsivePanel, ReviewRow, SegmentedControl, Select, Sheet, SheetClose, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SidebarTrigger, SubmenuTrigger, Switch, TextField, Tooltip } from "../../src/components";
 import { KitProvider } from "../../src/providers/kit-provider";
 import { KitViewportScope } from "../../src/providers/kit-viewport-scope";
 import "./style.css";
@@ -64,11 +64,34 @@ function Column() {
   </PageProvider>;
   return <div data-testid="column" style={{ width: Number(params.get("width")) }}>{params.has("scope") ? <KitViewportScope>{app}</KitViewportScope> : app}</div>;
 }
+/** A whole app in a region of `?width=`, 500px high and away from the corner of the window. */
+function App() {
+  const [isPanelOpen, setPanelOpen] = useState(false);
+  const isModal = !params.has("nonmodal");
+  const app = <SidebarProvider><div className="flex h-(--size-step-96)"><AppFrame contentAs="div" sidebar={<Sidebar aria-label="Main"><SidebarContent><SidebarGroup label="Work"><SidebarItem icon={<Home />}>Orders</SidebarItem></SidebarGroup></SidebarContent></Sidebar>}>
+    <SidebarTrigger />
+    <DialogTrigger defaultOpen={params.has("open")}><Button>Sheet</Button><Sheet modal={isModal} side={params.get("side") === "bottom" ? "bottom" : "right"}><SheetHeader><SheetTitle>Sheet title</SheetTitle></SheetHeader><SheetFooter><SheetClose>Done</SheetClose></SheetFooter></Sheet></DialogTrigger>
+    <Button onPress={() => setPanelOpen(true)}>Panel</Button>
+    <ResponsivePanel label="Details" active={isPanelOpen} onDismiss={() => setPanelOpen(false)}><Button onPress={() => setPanelOpen(false)}>Close panel</Button></ResponsivePanel>
+  </AppFrame></div></SidebarProvider>;
+  return <div className="p-10"><div data-testid="region" style={{ width: Number(params.get("width")) }}>{params.has("scope") ? <KitViewportScope>{app}</KitViewportScope> : app}</div></div>;
+}
+const PHOTOS = ["One", "Two", "Three"].map((alt) => ({ alt, src: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" }));
+/** A page whose bar has little room for its accessory. */
+const AccessoryBar = () => <PageProvider>
+  <PageBar crumbs={[{ label: "Deals" }]} trailing={<Button>Help</Button>} />
+  <PageContent><Page><PageHeader title="Deals" count={12} accessory={<><span>Last updated by the night import of the warehouse at 23:59</span><Button size="sm" variant="ghost">Refresh</Button></>} accessoryPlacement="inline" primaryAction={{ label: "New deal", onPress: () => {} }} /></Page></PageContent>
+</PageProvider>;
 const PARTS: Record<string, () => React.ReactNode> = {
   combobox: () => <Scroller smooth={params.has("smooth")} />,
   overlays: () => <div dir={params.get("local") ?? undefined} data-testid="part"><Overlays /></div>,
   inline: () => <Inline />,
   column: () => <Column />,
+  app: () => <App />,
+  images: () => <div dir={params.get("local") ?? undefined}><ImageViewer items={PHOTOS}><ImageViewerTrigger>Photos</ImageViewerTrigger></ImageViewer></div>,
+  range: () => <div data-testid="place" className="p-4"><RangeCalendar aria-label="Stay" visibleMonths={2} presets={params.has("presets")} /></div>,
+  accessory: () => <AccessoryBar />,
+  input: () => <div className="flex flex-col gap-10 p-4"><FieldLabel htmlFor="plain">Plain</FieldLabel><Input id="plain" /><FieldLabel htmlFor="roomy">Roomy</FieldLabel><Input id="roomy" hasTouchArea /></div>,
   color: () => <Colors />,
   switch: () => <div className="flex flex-col gap-4"><TextField label="Name" /><Switch>Labelled</Switch><Switch size="sm" description="Help">Small</Switch><Switch description="Help">With help</Switch><div className="flex gap-4">{(["sm", "md", "lg"] as const).map((size) => <Switch key={size} size={size} aria-label={`Bare ${size}`} />)}</div></div>,
   choices: () => <div className="flex flex-col gap-10">

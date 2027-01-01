@@ -938,8 +938,8 @@
         },
         {
           "name": "Async confirm",
-          "description": "Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves.",
-          "code": "<AlertDialog\n  title=\"Send proposal to Acme?\"\n  description=\"The client gets an email with a link to review and sign.\"\n  confirmLabel=\"Send\"\n  onConfirm={() => sendProposal(id)}\n/>"
+          "description": "Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves. When it fails the dialog stays open and `onError` takes the error, for a message of your own.",
+          "code": "<AlertDialog\n  title=\"Send proposal to Acme?\"\n  description=\"The client gets an email with a link to review and sign.\"\n  confirmLabel=\"Send\"\n  onConfirm={() => sendProposal(id)}\n  onError={() => toast.error(\"Couldn't send the proposal. Try again.\")}\n/>"
         },
         {
           "name": "Leave without saving",
@@ -1075,7 +1075,14 @@
           "name": "onConfirm",
           "type": "(() => void | Promise<unknown>)",
           "required": false,
-          "description": "Runs on confirm. Return a promise to keep the dialog open with a loading\nbutton until it settles; it closes on success and stays open on rejection\n(show the error yourself — the rejection is not swallowed).",
+          "description": "Runs on confirm. Return a promise to keep the dialog open with a loading\nbutton until it settles; it closes on success. When it throws or rejects the\ndialog stays open; take the error with `onError`, or it stays an unhandled rejection.",
+          "source": "kit"
+        },
+        {
+          "name": "onError",
+          "type": "((error: unknown) => void)",
+          "required": false,
+          "description": "Takes the error of a failed `onConfirm`, to show your own message: in `children`, or as a toast. The dialog stays\nopen, so the person can try again.",
           "source": "kit"
         },
         {
@@ -1409,7 +1416,7 @@
       "category": "layout",
       "status": "beta",
       "description": "The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.",
-      "docs": "The outer layout of an app: navigation beside the content. The theme's `frame` value sets the look. By default\nthe content is edge to edge; with an `inset` it is one raised sheet on the frame background, with its own\ncorners, a soft ring and a shadow. Below `md` the content always fills the screen.\n\nIt fills a flex parent that has a height (`<div className=\"flex h-dvh\">`), inside `SidebarProvider`. It adds no\nheader or padding of its own. The content scrolls inside the sheet, so sticky headers stick to its top. Use it once per app; not for a panel inside a page (use Card).",
+      "docs": "The outer layout of an app: navigation beside the content. The theme's `frame` value sets the look. By default\nthe content is edge to edge; with an `inset` it is one raised sheet on the frame background, with its own\ncorners, a soft ring and a shadow. Below `md` the content always fills the screen. Inside a `KitViewportScope` `md` is\nthe width of that region.\n\nIt fills a flex parent that has a height (`<div className=\"flex h-dvh\">`), inside `SidebarProvider`. It adds no\nheader or padding of its own. The content scrolls inside the sheet, so sticky headers stick to its top. Use it once per app; not for a panel inside a page (use Card).",
       "whenToUse": [
         "Once per app, around every signed-in page."
       ],
@@ -4126,7 +4133,7 @@
           "type": "1 | 2 | 3",
           "required": false,
           "default": "1",
-          "description": "Months shown side by side (1–3). Default 1.",
+          "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
           "source": "kit"
         },
         {
@@ -15838,8 +15845,8 @@
       "docs": "Help text under a field (12px, tertiary). Linked via `aria-describedby`\nwhen rendered inside a React Aria field. Keep it to one short sentence.",
       "whenToUse": [
         "Use FieldDescription when composing FieldLabel.",
-        "Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields.",
-        "Most of the time you don't: Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
+        "Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields.",
+        "Most of the time you don't: TextField, Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
       ],
       "whenNotToUse": [
         "Use FieldLabel for the complete pattern rather than FieldDescription alone.",
@@ -15871,9 +15878,9 @@
       "examples": [
         {
           "name": "Help text",
-          "description": "Connect a visible instruction to its field so it is announced when the input receives focus.",
-          "code": "<TextField className={fieldStyles.root}>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "description": "Connect a visible instruction to a bare Input so it is announced when the input receives focus. TextField does this itself with `label` and `description`.",
+          "code": "<div className={fieldStyles.root}>\n  <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n  <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n  <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n</div>",
+          "recipe": "\"use client\";\n\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n    <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n    <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         }
       ],
       "props": [
@@ -15914,8 +15921,8 @@
       "docs": "Validation message for a field (12px, destructive). Only renders while the\nfield is invalid; the text comes from `children` or native/`validate` errors.",
       "whenToUse": [
         "Use FieldError when composing FieldLabel.",
-        "Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields.",
-        "Most of the time you don't: Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
+        "Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields.",
+        "Most of the time you don't: TextField, Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
       ],
       "whenNotToUse": [
         "Use FieldLabel for the complete pattern rather than FieldError alone.",
@@ -15947,9 +15954,9 @@
       "examples": [
         {
           "name": "Field anatomy",
-          "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
-          "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "description": "A field the Kit has none for: label, control, description and error, wired by the React Aria field around them.",
+          "code": "import { ColorField, Input } from \"react-aria-components\";\n\n<ColorField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Brand color</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on your invoices.</FieldDescription>\n  <FieldError>Enter a full color code.</FieldError>\n</ColorField>",
+          "recipe": "\"use client\";\n\nimport { ColorField, Input } from \"react-aria-components\";\nimport { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvalidColor() {\n  return (\n  <ColorField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} isInvalid>\n    <FieldLabel>Brand color</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} placeholder=\"#4460E6\" />\n    </div>\n    <FieldDescription>Shown on your invoices.</FieldDescription>\n    <FieldError>Enter a full color code.</FieldError>\n  </ColorField>\n  );\n}"
         }
       ],
       "props": [
@@ -15993,8 +16000,8 @@
       "description": "The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.",
       "docs": "The visible label of a Kit form field (12px, medium). Inside a React Aria\nfield (TextField, Select, …) it is wired to the control automatically.\nStandalone, pass `htmlFor`. Not for headings or section titles.",
       "whenToUse": [
-        "Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields.",
-        "Most of the time you don't: Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
+        "Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields.",
+        "Most of the time you don't: TextField, Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
       ],
       "whenNotToUse": [
         "Section titles or headings — use a heading.",
@@ -16045,20 +16052,20 @@
       "examples": [
         {
           "name": "Help text",
-          "description": "Connect a visible instruction to its field so it is announced when the input receives focus.",
-          "code": "<TextField className={fieldStyles.root}>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "description": "Connect a visible instruction to a bare Input so it is announced when the input receives focus. TextField does this itself with `label` and `description`.",
+          "code": "<div className={fieldStyles.root}>\n  <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n  <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n  <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n</div>",
+          "recipe": "\"use client\";\n\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n    <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n    <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         },
         {
           "name": "Field anatomy",
-          "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
-          "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "description": "A field the Kit has none for: label, control, description and error, wired by the React Aria field around them.",
+          "code": "import { ColorField, Input } from \"react-aria-components\";\n\n<ColorField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Brand color</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on your invoices.</FieldDescription>\n  <FieldError>Enter a full color code.</FieldError>\n</ColorField>",
+          "recipe": "\"use client\";\n\nimport { ColorField, Input } from \"react-aria-components\";\nimport { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvalidColor() {\n  return (\n  <ColorField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} isInvalid>\n    <FieldLabel>Brand color</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} placeholder=\"#4460E6\" />\n    </div>\n    <FieldDescription>Shown on your invoices.</FieldDescription>\n    <FieldError>Enter a full color code.</FieldError>\n  </ColorField>\n  );\n}"
         },
         {
           "name": "Compact control",
           "description": "28px frame for filters and table cells.",
-          "code": "<div className={fieldControlVariants({ size: \"compact\" })}>…</div>"
+          "code": "<div className={fieldControlVariants({ size: \"compact\" })}>\n  <input aria-label=\"Filter\" className={fieldInputClassName} placeholder=\"Filter…\" />\n</div>"
         },
         {
           "name": "Label for a custom control",
@@ -16073,7 +16080,7 @@
         {
           "name": "Message for a missing value",
           "description": "Place FieldError inside a field; it stays hidden until that field is invalid.",
-          "code": "// Inside a field with isInvalid; on its own it shows nothing.\n<FieldError>Choose a billing contact before you send the invoice.</FieldError>"
+          "code": "// Inside a field with isInvalid; on its own it shows nothing.\n<FieldError>Choose a brand color before you send the invoice.</FieldError>"
         }
       ],
       "props": [
@@ -17606,7 +17613,7 @@
       "category": "overlays",
       "status": "beta",
       "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter.",
-      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around, Escape or the\nclose button dismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use AttachmentList.",
+      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around (in right-to-left\ntext ← is the next one, as on the buttons), Escape or the close button\ndismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use AttachmentList.",
       "whenToUse": [
         "Photo galleries and attachment previews that need a closer look.",
         "Evidence images in a review, with the position visible."
@@ -18175,7 +18182,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.",
-      "docs": "Single-line text input: a native `<input>` with every input prop and `ref`,\nso it works with react-hook-form `register`, `name`/form posts and Radix\nwrappers. 32px tall (`size=\"compact\"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for\nthe error border.\n\nPair it with Label (`htmlFor`) in existing forms. New forms should prefer\nTextField (label, description and validation wired by React Aria).",
+      "docs": "Single-line text input: a native `<input>` with every input prop and `ref`,\nso it works with react-hook-form `register`, `name`/form posts and Radix\nwrappers. 32px tall (`size=\"compact\"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for\nthe error border. On touch screens it is 32px to press too, unless you set `hasTouchArea`.\n\nPair it with Label (`htmlFor`) in existing forms. New forms should prefer\nTextField (label, description and validation wired by React Aria).",
       "whenToUse": [
         "New forms: TextField (label, description, error wired by React Aria).",
         "Existing react-hook-form / native forms: bare Input + Label with `htmlFor`."
@@ -18256,8 +18263,8 @@
         },
         {
           "name": "Bare input",
-          "description": "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.",
-          "code": "<Label htmlFor=\"client\">Client</Label>\n<Input id=\"client\" {...register(\"client\")} />"
+          "description": "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border. With `hasTouchArea` it is 44px high to press on touch screens, as TextField is; then set a width on the element around it.",
+          "code": "<Label htmlFor=\"client\">Client</Label>\n<Input id=\"client\" hasTouchArea {...register(\"client\")} />"
         },
         {
           "name": "Compact",
@@ -18276,6 +18283,14 @@
         }
       ],
       "props": [
+        {
+          "name": "hasTouchArea",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around\nthe input, which then fills that element: set a width on the parent, not with `className`.",
+          "source": "kit"
+        },
         {
           "name": "shape",
           "type": "ControlShape",
@@ -19564,7 +19579,7 @@
       "category": "layout",
       "status": "beta",
       "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
-      "docs": "Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that\npart. `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`, `FilterButton` and\n`DisplayOptions` inside it follow the region; without it they follow the window. Layers that open over the page\nstill follow the window, because they have all of it. Write `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` for the\nsame in your own classes: they follow the region in a scope, and the window elsewhere.",
+      "docs": "Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that\npart. `AppFrame`, `Sidebar`, `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`,\n`ResponsivePanel`, `FilterButton` and `DisplayOptions` inside it follow the region; without it they follow the window.\nA `Sheet` slides in over the region instead of over the window. Other layers (Dialog, Popover, Menu) still have the\nwhole window. What is `fixed` inside stays in the region as well. Write `at-sm:`, `at-md:`, `at-lg:`, `below-sm:` and `below-md:` for the\nsame in your own classes: they follow the region in a scope, and the window elsewhere.",
       "whenToUse": [
         "Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window."
       ],
@@ -24559,6 +24574,14 @@
           "source": "kit"
         },
         {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "source": "kit"
+        },
+        {
           "name": "inputMode",
           "type": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
           "required": false,
@@ -27457,6 +27480,14 @@
           "type": "string | ((validation: PhoneFieldValidation) => ReactNode)",
           "required": false,
           "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -30642,7 +30673,7 @@
           "type": "1 | 2 | 3",
           "required": false,
           "default": "1",
-          "description": "Months shown side by side (1–3). Default 1.",
+          "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
           "source": "kit"
         },
         {
@@ -32944,7 +32975,7 @@
       "category": "layout",
       "status": "beta",
       "description": "An inline detail or composer panel that becomes a focus-contained phone dialog.",
-      "docs": "Responsive presentation and focus containment, without owning data or save policy.",
+      "docs": "Responsive presentation and focus containment, without owning data or save policy. In a `KitViewportScope` it follows that region, and covers it while it is a modal.",
       "whenToUse": [
         "Keep the same editor or detail content on desktop and phone"
       ],
@@ -34086,7 +34117,7 @@
         {
           "name": "Compact, placeholder and error",
           "description": "Shows compact, placeholder and error with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
-          "code": "<Select aria-label=\"Priority\" size=\"compact\" placeholder=\"Priority\" items={priorityOptions()} />"
+          "code": "<Select aria-label=\"Priority\" size=\"compact\" placeholder=\"Priority\" items={priorityOptions()} />\n\n<Select label=\"Owner\" isRequired isInvalid errorMessage=\"Pick an owner.\" items={owners} />\n\n// Every field of this form is required, so none has a star.\n<Select label=\"Owner\" isRequired hideRequiredMark items={owners} />"
         },
         {
           "name": "Hand-written sections",
@@ -34133,6 +34164,14 @@
           "type": "string | ((validation: ValidationResult) => string)",
           "required": false,
           "description": "Error text shown while the field is invalid (or a function of the validation result).",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -35579,7 +35618,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",
-      "docs": "App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon\nrail (`--sidebar-width-collapsed`) where every item keeps its label as a\ntooltip. A collapsed sidebar can *peek* — open at full width over the\ncontent — from a section icon; it closes on Escape, on leaving it or after\nnavigating.\nBelow the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.\n\nCompose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /\n`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a\n`SidebarProvider`. Place it in a flex row (it stretches to the row's\nheight); the app positions that row (fixed full-height frame, sticky, or a\ngrid column). Not for in-page section\nnavigation — use Tabs or a list.",
+      "docs": "App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon\nrail (`--sidebar-width-collapsed`) where every item keeps its label as a\ntooltip. A collapsed sidebar can *peek* — open at full width over the\ncontent — from a section icon; it closes on Escape, on leaving it or after\nnavigating.\nBelow the md breakpoint (of the window, or of the `KitViewportScope` around it) it renders as an off-canvas sheet\nopened by `SidebarTrigger`; items close it after navigating.\n\nCompose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /\n`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a\n`SidebarProvider`. Place it in a flex row (it stretches to the row's\nheight); the app positions that row (fixed full-height frame, sticky, or a\ngrid column). Not for in-page section\nnavigation — use Tabs or a list.",
       "whenToUse": [
         "The primary navigation of an app shell (one per app).",
         "Let people collapse it to the rail, and keep their choice in a cookie."
@@ -40817,8 +40856,8 @@
       "examples": [
         {
           "name": "Labelled time",
-          "description": "A visible label, an optional description and the editable segments.",
-          "code": "<TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />"
+          "description": "A visible label, an optional description and the editable segments. `parseTime`, also from `@revido/kit`, makes the value from a text such as `09:30`.",
+          "code": "const [time, setTime] = useState<Time | null>(parseTime(\"09:30\"));\n\n<TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />"
         },
         {
           "name": "Granularity",

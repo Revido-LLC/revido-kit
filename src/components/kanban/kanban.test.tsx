@@ -151,3 +151,12 @@ it("draws the focus ring of a filling board on top of its viewport, where nothin
   render(<KanbanBoard aria-label="Free" fill={false} />);
   expect(screen.getByRole("region", { name: "Free" })).toHaveClass("focus-visible:ring-2");
 });
+
+it("leaves its first measurement to the browser, which knows the layout by then", () => {
+  vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+  const width = vi.spyOn(HTMLElement.prototype, "scrollWidth", "get");
+  render(<KanbanBoard aria-label="Board"><KanbanColumn name="Todo" count={0} /></KanbanBoard>);
+  expect(width).not.toHaveBeenCalled();
+  width.mockRestore();
+  vi.unstubAllGlobals();
+});

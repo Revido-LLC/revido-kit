@@ -36,7 +36,8 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
     const board = boardRef.current;
     if (!board) return;
     const measure = () => setScrollable(board.scrollWidth > board.clientWidth + 1);
-    measure();
+    // The observer reports the first size by itself, once the browser has laid the page out: asking here makes it do so now.
+    if (typeof ResizeObserver === "undefined") measure();
     const observe = () => observeResize([board, ...board.children], measure);
     let stopObserving = observe();
     const mutation = new MutationObserver(() => {

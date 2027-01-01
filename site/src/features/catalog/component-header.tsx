@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {Fragment, type ReactNode} from 'react';
 import {Breadcrumbs, Icon, Link, Status, defineStatuses} from '@revido/kit';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {JOBS} from './component-jobs';
@@ -27,11 +27,16 @@ export function ComponentHeader({component, line, actions}: {component: IndexCom
   </header>;
 }
 
+/** A long name breaks between its words, ChatReply/Preview, and not inside one. */
+function ComponentName({name}: {name: string}) {
+  return name.split(/(?<=[a-z\d])(?=[A-Z])/).map((word, index) => <Fragment key={index}>{index ? <wbr /> : null}{word}</Fragment>);
+}
+
 /** The components before and after this one in its job, at the end of the page. */
 export function ComponentPager({prev, next}: {prev: IndexComponent | null; next: IndexComponent | null}) {
   if (!prev && !next) return null;
   return <nav aria-label="Previous and next component" className="component-pager">
-    {prev ? <Link variant="subtle" underline={false} href={`/components/${prev.slug}`} aria-label={`Previous: ${prev.component}`}><span><Icon as={ArrowLeft} className="rtl:-scale-x-100" /> Previous</span><strong>{prev.component}</strong></Link> : null}
-    {next ? <Link variant="subtle" underline={false} href={`/components/${next.slug}`} aria-label={`Next: ${next.component}`} data-next=""><span>Next <Icon as={ArrowRight} className="rtl:-scale-x-100" /></span><strong>{next.component}</strong></Link> : null}
+    {prev ? <Link variant="subtle" underline={false} href={`/components/${prev.slug}`} aria-label={`Previous: ${prev.component}`}><span><Icon as={ArrowLeft} className="rtl:-scale-x-100" /> Previous</span><strong><ComponentName name={prev.component} /></strong></Link> : null}
+    {next ? <Link variant="subtle" underline={false} href={`/components/${next.slug}`} aria-label={`Next: ${next.component}`} data-next=""><span>Next <Icon as={ArrowRight} className="rtl:-scale-x-100" /></span><strong><ComponentName name={next.component} /></strong></Link> : null}
   </nav>;
 }

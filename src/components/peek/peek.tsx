@@ -21,6 +21,7 @@ import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effec
 import { useOverlayState } from "../../lib/overlay-state";
 import { currentOpeners, focusOpener, openersOf, rememberOpeners } from "../../lib/openers";
 import { getTabbables } from "../../lib/tabbable";
+import { useMediaQuery } from "../../lib/use-media-query";
 import { observeResize } from "../../lib/use-resize-observer";
 import { inertCoveredControls, inertEverythingElse, isOverlayAbovePeek, reachablePageControls, releaseInert } from "./peek-containment";
 import {
@@ -65,7 +66,7 @@ export interface PeekProps {
    * (e.g. `"revido-peek-width"`). Omit to skip persistence.
    */
   widthCookie?: string;
-  /** Initial width from Kit layout tokens, before optional user resizing. */
+  /** Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone. */
   size?: keyof typeof WIDTHS;
   /** Controlled expanded (full-width) state. */
   expanded?: boolean;
@@ -152,6 +153,10 @@ export function Peek({
     },
     [expandedProp, onExpandedChange],
   );
+
+  // What a narrow record would leave of a phone is a strip that nobody can use.
+  const fillsPhone = useMediaQuery("(width < 40rem)") && size !== "default";
+  const fills = expanded || fillsPhone;
 
   useEffect(() => setMounted(true), []);
   useEffect(() => {
@@ -360,9 +365,9 @@ export function Peek({
     right: `max(${PEEK_INSET}, var(--safe-right))`,
     bottom: `max(${PEEK_INSET}, var(--safe-bottom))`,
     // direction-exception: expanding Peek reaches the physical left screen edge
-    left: expanded ? `max(${PEEK_INSET}, var(--safe-left))` : undefined,
-    width: expanded ? undefined : width === null ? `var(${WIDTHS[size]})` : `${width}px`,
-    maxWidth: expanded ? undefined : `calc(100% - 2 * ${PEEK_INSET})`,
+    left: fills ? `max(${PEEK_INSET}, var(--safe-left))` : undefined,
+    width: fills ? undefined : width === null ? `var(${WIDTHS[size]})` : `${width}px`,
+    maxWidth: fills ? undefined : `calc(100% - 2 * ${PEEK_INSET})`,
   } as CSSProperties;
 
   if (!mounted) return null;
@@ -401,7 +406,7 @@ export function Peek({
                 className="flex h-full min-h-0 flex-col outline-none"
               >
                 {/* Inside the dialog, or a screen reader that reads the dialog does not reach it. It is placed against the panel. */}
-                {!expanded && !fullWidth ? (
+                {!fills && !fullWidth ? (
                   <div
                     role="separator"
                     aria-orientation="vertical"

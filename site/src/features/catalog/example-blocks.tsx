@@ -1,5 +1,5 @@
 'use client';
-import {useEffect, useId, useState} from 'react';
+import {memo, startTransition, useEffect, useId, useMemo, useState} from 'react';
 import {Button, Icon, Link} from '@revido/kit';
 import {ArrowUpRight, CodeXml} from 'lucide-react';
 import {AddressPreview} from '../examples/address-preview';
@@ -25,7 +25,8 @@ const SITE_LIVE: Record<string, LiveExample> = {
   'address-fields': {name: SITE_EXAMPLES['address-fields']!.name, render: () => <AddressPreview />},
 };
 
-function ExampleBlock({example, loading, onDemand, code}: {example: PairedExample & ExampleItem; loading: boolean; onDemand: boolean; code: string}) {
+/** Drawn once: a page can have twenty of these, and each new one would draw all others again. */
+const ExampleBlock = memo(function ExampleBlock({example, loading, onDemand, code}: {example: PairedExample & ExampleItem; loading: boolean; onDemand: boolean; code: string}) {
   const [isOpen, setOpen] = useState(false);
   const panel = useId();
   const {first, rest} = splitSentence(example.description ?? '');
@@ -50,7 +51,7 @@ function ExampleBlock({example, loading, onDemand, code}: {example: PairedExampl
       </div> : null}
     </div>
   </section>;
-}
+});
 
 /** Examples one after the other: a title, a sentence, the live thing, and its code that opens in place. */
 export function ExampleBlocks({slug, parentSlug, previewPolicy, examples, importLine, importPaths}: {
@@ -63,14 +64,16 @@ export function ExampleBlocks({slug, parentSlug, previewPolicy, examples, import
   importPaths: ImportPaths;
 }) {
   const live = useLiveModule(slug, parentSlug);
-  const own = SITE_LIVE[slug];
-  const paired = pairExamples(examples, [...(live?.examples ?? []), ...(own ? [own] : [])]) as (PairedExample & ExampleItem)[];
+  const paired = useMemo(() => {
+    const own = SITE_LIVE[slug];
+    return pairExamples(examples, [...(live?.examples ?? []), ...(own ? [own] : [])]) as (PairedExample & ExampleItem)[];
+  }, [slug, examples, live]);
   // One more example each time the browser has a moment, so a page with twenty editors can be scrolled from the start.
   const [drawn, setDrawn] = useState(0);
   useEffect(() => setDrawn(0), [slug]);
   useEffect(() => {
     if (!live || drawn >= examples.length) return;
-    const next = () => setDrawn(count => count + 1);
+    const next = () => startTransition(() => setDrawn(count => count + 1));
     if (typeof requestIdleCallback === 'undefined') {
       const timer = setTimeout(next, 30);
       return () => clearTimeout(timer);

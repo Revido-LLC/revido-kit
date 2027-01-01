@@ -11,6 +11,8 @@ for (const slug of ['sidebar', 'editor', 'page', 'app-frame', 'dialog']) {
   test(`the live examples of ${slug} stay below the headings of the page`, async ({page}) => {
     const asked: string[] = [];
     page.on('request', request => asked.push(request.url()));
+    // A sample video comes from another company's server: when that one is slow, the network here never gets quiet.
+    await page.route(url => url.hostname !== 'localhost', route => route.abort());
     await page.goto(`/components/${slug}`);
     await page.waitForLoadState('networkidle');
     // Far examples draw when the reader comes near.

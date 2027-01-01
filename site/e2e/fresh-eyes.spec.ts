@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {openLayers} from './open-layers';
 
 test.use({contextOptions: {reducedMotion: 'reduce'}});
 
@@ -47,7 +48,9 @@ test('a dialog page shows the dialog open, and the real one still opens', async 
   await page.goto('/components/dialog');
   const stage = page.locator('.doc-preview');
   await expect(stage.locator('.stage-picture').getByText('Share Ridge loop')).toBeVisible();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('dialog', {name: 'Share Ridge loop'})).toHaveCount(0);
+  await expect(page.getByRole('dialog', {name: 'Rename project'})).toHaveCount(0);
+  expect(await openLayers(page)).toBe(0);
   await expect(async () => {
     await stage.getByRole('button', {name: 'Open dialog'}).click();
     await expect(page.getByRole('dialog', {name: 'Rename project'})).toBeVisible({timeout: 1500});

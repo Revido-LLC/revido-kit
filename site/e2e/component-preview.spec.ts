@@ -51,10 +51,15 @@ test.describe('every component page, as shipped',()=>{
       const outgrown=await tab.evaluate(()=>{
        const box=document.querySelector<HTMLElement>('.preview-content');
        if(!box)return 0;
-       const canvas=getComputedStyle(box.querySelector('.example-canvas')!);
+       const live=box.querySelector('.example-canvas');
+       // A map is only drawn here, in a box whose height is set.
+       if(!live&&box.querySelector('.stage-picture-frame:last-child'))return 0;
+       const canvas=getComputedStyle(live!);
        // The height the preview asks for by itself: beside a long list of controls the stage is taller than that.
        const needed=Math.ceil(box.querySelector('.preview-stage')!.getBoundingClientRect().height+parseFloat(canvas.paddingBlockStart)+parseFloat(canvas.paddingBlockEnd));
-       return needed-parseFloat(getComputedStyle(box).minBlockSize)>8?needed:0;
+       // Under a still picture, which has a set height of its own, the live component keeps the room.
+       const room=box.querySelector('.stage-picture')?canvas.minBlockSize:getComputedStyle(box).minBlockSize;
+       return needed-parseFloat(room)>8?needed:0;
       });
       if(outgrown)problems.push(`${slug} at ${width}px: the stage needs ${outgrown}px and has no room kept for it; set it in stage-room.ts`);
       // Two small examples share a row; one that scrolls there has grown and must leave compact-examples.ts.

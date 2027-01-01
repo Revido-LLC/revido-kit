@@ -72,7 +72,7 @@ test.describe('the stage at the top',()=>{
  test('turns dark, right to left and as narrow as a phone, without touching the page',async({page})=>{
   await page.goto('/components/date-range-picker');
   const box=stage(page).locator('.preview-content');
-  await expect(box.locator('[data-slot="date-range-picker"]')).toBeVisible({timeout:30000});
+  await expect(box.locator('.example-canvas [data-slot="date-range-picker"]')).toBeVisible({timeout:30000});
   const surface=()=>box.evaluate(element=>getComputedStyle(element).backgroundColor);
   const light=await surface();
   await toggle(stage(page).getByRole('button',{name:'Dark stage'}),'aria-pressed','true');

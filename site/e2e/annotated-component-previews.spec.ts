@@ -21,7 +21,7 @@ test('the address preview uses the edge country and opens flagged choices on foc
 
 test('the range preview shows both dates and switches display formats', async ({page}) => {
   await page.goto('/components/date-range-picker');
-  const preview = page.locator('.doc-preview');
+  const preview = page.locator('.doc-preview .example-canvas');
   const range = preview.locator('[data-slot="date-range-picker"]');
   await expect(range).toBeVisible();
   await expect(preview.getByRole('spinbutton').filter({visible:true})).toHaveCount(6);
@@ -54,7 +54,10 @@ test('ModelPicker examples keep an inset at desktop and phone widths', async ({p
 test('the date month picker fits a short viewport without clipping', async ({page}) => {
   await page.setViewportSize({width:1024,height:600});
   await page.goto('/components/date-picker');
-  await page.locator('.doc-preview .preview-stage').getByRole('button').click();
+  const calendar = page.locator('.doc-preview .preview-stage').getByRole('button');
+  // The list may use the room under the field, so the field stands at the top, as far as the sticky header lets it.
+  await calendar.evaluate(element => window.scrollBy({top:element.getBoundingClientRect().top-120,behavior:'instant'}));
+  await calendar.click();
   await page.getByRole('button', {name:/Choose month/}).click();
   const monthGrid = page.locator('[data-slot="calendar-months"]');
   await expect(monthGrid).toBeVisible();
@@ -128,7 +131,7 @@ test('shows a real checkbox group and shows a part inside its parent', async ({p
 test('the AI prompt and the code under the stage copy the same complete range example', async ({page,context}) => {
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/components/date-range-picker');
-  await expect(page.locator('.doc-preview [data-slot="date-range-picker"]')).toBeVisible();
+  await expect(page.locator('.doc-preview .example-canvas [data-slot="date-range-picker"]')).toBeVisible();
   const stage = page.locator('.doc-preview');
   const source = (await stage.locator('pre').innerText()).trim();
   expect(source).toContain('export default function RangeFormats');

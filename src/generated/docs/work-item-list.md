@@ -35,6 +35,22 @@ selectable collections and DataTable for sortable, multi-column data.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { WorkItemList, WorkItemRow } from "@revido/kit";
+
+export function Example() {
+  return (
+    <WorkItemList aria-label="Tasks">
+      <WorkItemRow item={{ id: "1", name: "Write the release notes" }} identifier="WEB-1" leading={{ kind: "status", category: "in-progress" }} />
+    </WorkItemList>
+  );
+}
+```
+
 See [WorkItemRow](https://kit.revido.co/components/work-item-row.md) for the complete composition.
 
 ## Examples

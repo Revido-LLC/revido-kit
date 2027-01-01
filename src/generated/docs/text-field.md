@@ -273,6 +273,7 @@ Usage fragment · Supply the application values shown below.
 
 - `text-field/text-field#project-name` — Label, description and validation in one component — the default for new forms.
 - `text-field/text-field#email` — Label, description and validation in one component — the default for new forms.
+- `text-field/label-action` — `labelAction` sits at the end of the label row, for a secondary action such as a password reset link.
 - `text-field/units-inside-the-field` — `startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName="text-end"`. Single-line only. For parsed money use NumberField.
 - `text-field/joined-addons-and-copy#workspace-url` — Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.
 - `text-field/joined-addons-and-copy#webhook-url` — Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.

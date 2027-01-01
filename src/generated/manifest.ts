@@ -71,35 +71,27 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "accordion/variants",
-          "description": "Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content.",
+          "id": "accordion/sample",
+          "description": "A short, complete Accordion.",
           "element": {
             "type": "Accordion",
-            "props": {"variant":"bordered","defaultExpandedKeys":["general"]},
+            "props": {"variant":"bordered"},
             "children": [
               {
                 "type": "AccordionItem",
-                "props": {"id":"general"},
-                "children": [
-                  {"type":"AccordionTrigger","props":{"children":"General"}},
-                  {"type":"AccordionContent","props":{"children":"Workspace name, timezone and default language."}}
-                ]
+                "props": {"id":"delivery"},
+                "children": [{"type":"AccordionTrigger","props":{"children":"Delivery"}},{"type":"AccordionContent","props":{"children":"Orders leave the same day."}}]
               },
               {
                 "type": "AccordionItem",
-                "props": {"id":"members"},
-                "children": [
-                  {"type":"AccordionTrigger","props":{"children":"Members"}},
-                  {"type":"AccordionContent","props":{"children":"Invite teammates and manage their roles."}}
-                ]
+                "props": {"id":"returns"},
+                "children": [{"type":"AccordionTrigger","props":{"children":"Returns"}},{"type":"AccordionContent","props":{"children":"Send items back within 30 days."}}]
               }
             ]
-          },
-          "unsupported": "Element props require an app binding or do not satisfy the exported props schema."
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Example requires local variables, functions or state."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"expandedKeys","reason":"Iterable is a runtime collection; supply a JSON array or object binding."},
@@ -143,35 +135,27 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "accordion-content/variants",
-          "description": "Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content.",
+          "id": "accordion-content/sample",
+          "description": "A short, complete AccordionContent.",
           "element": {
             "type": "Accordion",
-            "props": {"variant":"bordered","defaultExpandedKeys":["general"]},
+            "props": {"variant":"bordered"},
             "children": [
               {
                 "type": "AccordionItem",
-                "props": {"id":"general"},
-                "children": [
-                  {"type":"AccordionTrigger","props":{"children":"General"}},
-                  {"type":"AccordionContent","props":{"children":"Workspace name, timezone and default language."}}
-                ]
+                "props": {"id":"delivery"},
+                "children": [{"type":"AccordionTrigger","props":{"children":"Delivery"}},{"type":"AccordionContent","props":{"children":"Orders leave the same day."}}]
               },
               {
                 "type": "AccordionItem",
-                "props": {"id":"members"},
-                "children": [
-                  {"type":"AccordionTrigger","props":{"children":"Members"}},
-                  {"type":"AccordionContent","props":{"children":"Invite teammates and manage their roles."}}
-                ]
+                "props": {"id":"returns"},
+                "children": [{"type":"AccordionTrigger","props":{"children":"Returns"}},{"type":"AccordionContent","props":{"children":"Send items back within 30 days."}}]
               }
             ]
-          },
-          "unsupported": "Element props require an app binding or do not satisfy the exported props schema."
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Example requires local variables, functions or state."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -210,35 +194,27 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "accordion-item/variants",
-          "description": "Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content.",
+          "id": "accordion-item/sample",
+          "description": "A short, complete AccordionItem.",
           "element": {
             "type": "Accordion",
-            "props": {"variant":"bordered","defaultExpandedKeys":["general"]},
+            "props": {"variant":"bordered"},
             "children": [
               {
                 "type": "AccordionItem",
-                "props": {"id":"general"},
-                "children": [
-                  {"type":"AccordionTrigger","props":{"children":"General"}},
-                  {"type":"AccordionContent","props":{"children":"Workspace name, timezone and default language."}}
-                ]
+                "props": {"id":"delivery"},
+                "children": [{"type":"AccordionTrigger","props":{"children":"Delivery"}},{"type":"AccordionContent","props":{"children":"Orders leave the same day."}}]
               },
               {
                 "type": "AccordionItem",
-                "props": {"id":"members"},
-                "children": [
-                  {"type":"AccordionTrigger","props":{"children":"Members"}},
-                  {"type":"AccordionContent","props":{"children":"Invite teammates and manage their roles."}}
-                ]
+                "props": {"id":"returns"},
+                "children": [{"type":"AccordionTrigger","props":{"children":"Returns"}},{"type":"AccordionContent","props":{"children":"Send items back within 30 days."}}]
               }
             ]
-          },
-          "unsupported": "Element props require an app binding or do not satisfy the exported props schema."
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Example requires local variables, functions or state."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -285,35 +261,27 @@ export const manifest: KitManifest = {
       "state": {"type":"object","properties":{"value":{"type":"string"}},"additionalProperties":false},
       "candidates": [
         {
-          "id": "accordion-trigger/variants",
-          "description": "Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content.",
+          "id": "accordion-trigger/sample",
+          "description": "A short, complete AccordionTrigger.",
           "element": {
             "type": "Accordion",
-            "props": {"variant":"bordered","defaultExpandedKeys":["general"]},
+            "props": {"variant":"bordered"},
             "children": [
               {
                 "type": "AccordionItem",
-                "props": {"id":"general"},
-                "children": [
-                  {"type":"AccordionTrigger","props":{"children":"General"}},
-                  {"type":"AccordionContent","props":{"children":"Workspace name, timezone and default language."}}
-                ]
+                "props": {"id":"delivery"},
+                "children": [{"type":"AccordionTrigger","props":{"children":"Delivery"}},{"type":"AccordionContent","props":{"children":"Orders leave the same day."}}]
               },
               {
                 "type": "AccordionItem",
-                "props": {"id":"members"},
-                "children": [
-                  {"type":"AccordionTrigger","props":{"children":"Members"}},
-                  {"type":"AccordionContent","props":{"children":"Invite teammates and manage their roles."}}
-                ]
+                "props": {"id":"returns"},
+                "children": [{"type":"AccordionTrigger","props":{"children":"Returns"}},{"type":"AccordionContent","props":{"children":"Send items back within 30 days."}}]
               }
             ]
-          },
-          "unsupported": "Element props require an app binding or do not satisfy the exported props schema."
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Element props require an app binding or do not satisfy the exported props schema.","Example requires local variables, functions or state."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -1030,13 +998,22 @@ export const manifest: KitManifest = {
           "element": {"type":"Amount","props":{"value":48250,"minorUnits":true,"format":{"style":"currency","currency":"USD"}}}
         },
         {
+          "id": "amount/in-a-stat-and-a-table-cell#balance",
+          "description": "Shows in a stat and a table cell with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
+          "element": {
+            "type": "StatCard",
+            "props": {"label":"Balance"},
+            "slots": {"value":{"type":"Amount","props":{"value":1234.5,"format":{"style":"currency","currency":"USD"}}}}
+          }
+        },
+        {
           "id": "amount/missing-value",
           "description": "Shows missing value with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
           "element": {"type":"Amount","props":{"value":null}}
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop value is not a literal or binding.","Prop data is not a literal or binding."],
+      "readinessReasons": ["Prop data is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -1183,14 +1160,35 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "app-frame/edge-to-edge",
-          "description": "The default look: the page fills everything beside the sidebar and scrolls on its own.",
-          "element": {"type":"AppFrame","props":{}},
-          "unsupported": "Element div is outside the Kit catalog."
+          "id": "app-frame/sample",
+          "description": "A short, complete AppFrame.",
+          "element": {
+            "type": "SidebarProvider",
+            "props": {},
+            "children": [
+              {
+                "type": "AppFrame",
+                "props": {},
+                "children": [{"type":"PageContent","props":{},"children":[{"type":"Page","props":{},"children":[{"type":"PageHeader","props":{"title":"Projects"}}]}]}],
+                "slots": {
+                  "sidebar": {
+                    "type": "Sidebar",
+                    "props": {"aria-label":"Main"},
+                    "children": [
+                      {
+                        "type": "SidebarContent",
+                        "props": {},
+                        "children": [{"type":"SidebarItem","props":{"href":"/projects","isActive":true,"children":"Projects"}}]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Element div is outside the Kit catalog.","Example has no roots; it needs a Kit element tree."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -1380,14 +1378,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "attachment-chip/ready-draft",
-          "description": "A queued document with a remove action.",
-          "element": {"type":"AttachmentChip","props":{}},
-          "unsupported": "Prop item is not a literal or binding."
+          "id": "attachment-chip/sample",
+          "description": "A short, complete AttachmentChip.",
+          "element": {"type":"AttachmentChip","props":{"item":{"id":"report","name":"report.pdf","type":"application/pdf","size":248000}}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop item is not a literal or binding.","Prop items is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"onRemove","reason":"Event handler; use component events/actions with an app binding."},
@@ -1482,14 +1478,17 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "attachment-list/ready-draft",
-          "description": "A queued document with a remove action.",
-          "element": {"type":"AttachmentList","props":{}},
-          "unsupported": "Prop item is not a literal or binding."
+          "id": "attachment-list/sample",
+          "description": "A short, complete AttachmentList.",
+          "element": {
+            "type": "AttachmentList",
+            "props": {
+              "items": [{"id":"report","name":"report.pdf","type":"application/pdf","size":248000},{"id":"notes","name":"notes.txt","type":"text/plain","size":1200}]
+            }
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop item is not a literal or binding.","Prop items is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"onRemove","reason":"Event handler; use component events/actions with an app binding."},
@@ -1659,14 +1658,15 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "attachment-preview/plain-text",
-          "description": "Wrapped monospace text stays readable and signals a truncated response.",
-          "element": {"type":"AttachmentPreview","props":{}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "attachment-preview/sample",
+          "description": "A short, complete AttachmentPreview.",
+          "element": {
+            "type": "AttachmentPreview",
+            "props": {"item":{"id":"notes","name":"notes.txt","type":"text/plain","size":1200},"content":{"kind":"text","text":"Call the supplier on Monday."}}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Example requires local variables, functions or state.","Prop item is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"content.onRetry","reason":"Event handler; use component events/actions with an app binding."},
@@ -1828,14 +1828,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "auth-layout/sign-in",
-          "description": "Shows sign in with AuthLayout. Use it for sign-in, account recovery and workspace setup outside the application shell.",
-          "element": {"type":"AuthLayout","props":{}},
-          "unsupported": "Prop header is not a literal or binding."
+          "id": "auth-layout/sample",
+          "description": "A short, complete AuthLayout.",
+          "element": {
+            "type": "AuthLayout",
+            "props": {"title":"Sign in","description":"Use your work email.","layout":"centered"},
+            "children": [{"type":"TextField","props":{"label":"Email","type":"email"}},{"type":"Button","props":{"type":"submit","children":"Continue"}}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop header is not a literal or binding.","Element WorkspaceChooser is outside the Kit catalog."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -2182,7 +2184,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop icon is not a literal or binding.","Element Bell is outside the Kit catalog."],
+      "readinessReasons": ["Element Check is outside the Kit catalog.","Element Scale is outside the Kit catalog.","Element Bell is outside the Kit catalog."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -2405,14 +2407,19 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "breakdown/operators-and-result",
-          "description": "Shows operators and result with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.",
-          "element": {"type":"Breakdown","props":{}},
-          "unsupported": "Prop lines is not a literal or binding."
+          "id": "breakdown/sample",
+          "description": "A short, complete Breakdown.",
+          "element": {
+            "type": "Breakdown",
+            "props": {
+              "aria-label": "Order total",
+              "lines": [{"id":"price","label":"Price","value":"€ 100.00"},{"id":"vat","label":"VAT","value":"€ 21.00","operator":"plus"}],
+              "result": {"id":"total","label":"Total","value":"€ 121.00"}
+            }
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop lines is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -2451,14 +2458,12 @@ export const manifest: KitManifest = {
       "state": {"type":"object","properties":{"isOpen":{"type":"boolean","description":"Controlled visibility. Defaults to `count > 0`."}},"additionalProperties":false},
       "candidates": [
         {
-          "id": "bulk-action-bar/with-a-selection#rows",
-          "description": "Visible actions plus an overflow menu. Pass `useBulkActionBarInset()` as the scroll container's style so the last row stays visible.",
-          "element": {"type":"BulkActionBar","props":{}},
-          "unsupported": "Element div is outside the Kit catalog."
+          "id": "bulk-action-bar/sample",
+          "description": "A short, complete BulkActionBar.",
+          "element": {"type":"BulkActionBar","props":{"count":3},"slots":{"actions":{"type":"Button","props":{"size":"sm","children":"Archive"}}}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Element div is outside the Kit catalog.","Prop count is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onClear","reason":"Event handler; use component events/actions with an app binding."}
@@ -2963,7 +2968,7 @@ export const manifest: KitManifest = {
       "readinessReasons": [
         "Prop onDismiss is not settable; use component events/actions.",
         "Prop actions is not a literal or binding.",
-        "Prop summary is not a literal or binding.",
+        "Spread props require application code.",
         "Parent example does not contain Callout."
       ],
       "unsupported": [
@@ -3954,23 +3959,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "chat-composer-shell/bubble-states",
-          "description": "Delivery states, retry, missing content and an unsent reply.",
+          "id": "chat-composer-shell/sample",
+          "description": "A short, complete ChatComposerShell.",
           "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [
-              {
-                "type": "ChatBubble",
-                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
-              }
-            ]
-          },
-          "unsupported": "Parent example does not contain ChatComposerShell."
+            "type": "ChatComposerShell",
+            "props": {},
+            "slots": {"editor":{"type":"Textarea","props":{"aria-label":"Message"}},"trailing":{"type":"Button","props":{"size":"sm","children":"Send"}}}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatComposerShell.","Prop messageIds is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -4006,23 +4004,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "chat-day-separator/bubble-states",
-          "description": "Delivery states, retry, missing content and an unsent reply.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [
-              {
-                "type": "ChatBubble",
-                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
-              }
-            ]
-          },
-          "unsupported": "Parent example does not contain ChatDaySeparator."
+          "id": "chat-day-separator/sample",
+          "description": "A short, complete ChatDaySeparator.",
+          "element": {"type":"ChatDaySeparator","props":{"children":"Today"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatDaySeparator.","Prop messageIds is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -4178,14 +4165,21 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "chat-message-actions/message-actions",
-          "description": "Shows message actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.",
-          "element": {"type":"ChatMessageActions","props":{}},
-          "unsupported": "Prop actions is not a literal or binding."
+          "id": "chat-message-actions/sample",
+          "description": "A short, complete ChatMessageActions.",
+          "element": {"type":"ChatMessageActions","props":{"items":[{"id":"copy","label":"Copy"}]}}
+        },
+        {
+          "id": "chat-message-actions/disabled-actions",
+          "description": "Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.",
+          "element": {
+            "type": "ChatBubble",
+            "props": {"messageId":"locked","sender":"Jan","time":"17:57","direction":"in","text":"A locked message"},
+            "slots": {"actions":{"type":"ChatMessageActions","props":{"replyDisabled":true,"replyDisabledReason":"Conversation is archived"}}}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop actions is not a literal or binding.","Prop onReply is not settable; use component events/actions."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"onReact","reason":"Event handler; use component events/actions with an app binding."},
@@ -4314,14 +4308,12 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "chat-reaction-picker/quick-reactions",
-          "description": "Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.",
-          "element": {"type":"ChatReactionPicker","props":{}},
-          "unsupported": "Prop value is not a literal or binding."
+          "id": "chat-reaction-picker/sample",
+          "description": "A short, complete ChatReactionPicker.",
+          "element": {"type":"ChatReactionPicker","props":{"value":"👍","inline":true}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop value is not a literal or binding.","Prop triggerRef is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
@@ -4387,7 +4379,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop top is not a literal or binding.","Prop text is not a literal or binding."],
+      "readinessReasons": ["Prop onCancel is not settable; use component events/actions.","Prop text is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"onCancel","reason":"Event handler; use component events/actions with an app binding."}
@@ -4426,23 +4418,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "chat-system-notice/bubble-states",
-          "description": "Delivery states, retry, missing content and an unsent reply.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [
-              {
-                "type": "ChatBubble",
-                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
-              }
-            ]
-          },
-          "unsupported": "Parent example does not contain ChatSystemNotice."
+          "id": "chat-system-notice/sample",
+          "description": "A short, complete ChatSystemNotice.",
+          "element": {"type":"ChatSystemNotice","props":{"children":"Alex joined the conversation."}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatSystemNotice.","Prop messageIds is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -4563,23 +4544,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "chat-unread-divider/bubble-states",
-          "description": "Delivery states, retry, missing content and an unsent reply.",
-          "element": {
-            "type": "ChatThread",
-            "props": {"messageIds":["m1"],"className":"h-(--size-step-72)"},
-            "children": [
-              {
-                "type": "ChatBubble",
-                "props": {"messageId":"m1","sender":"You","direction":"out","time":"17:57","text":"Your order is on its way.","status":"read"}
-              }
-            ]
-          },
-          "unsupported": "Parent example does not contain ChatUnreadDivider."
+          "id": "chat-unread-divider/sample",
+          "description": "A short, complete ChatUnreadDivider.",
+          "element": {"type":"ChatUnreadDivider","props":{"count":3,"children":"Unread messages"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Parent example does not contain ChatUnreadDivider.","Prop messageIds is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -4866,7 +4836,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain Checklist.",
         "Prop onDismiss is not settable; use component events/actions.",
         "Prop actions is not a literal or binding.",
-        "Prop summary is not a literal or binding."
+        "Spread props require application code."
       ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
@@ -4909,7 +4879,7 @@ export const manifest: KitManifest = {
         "Parent example does not contain ChecklistProgress.",
         "Prop onDismiss is not settable; use component events/actions.",
         "Prop actions is not a literal or binding.",
-        "Prop summary is not a literal or binding."
+        "Spread props require application code."
       ],
       "unsupported": []
     },
@@ -4955,19 +4925,12 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "chip/people",
-          "description": "An avatar at the start, a remove button at the end.",
-          "element": {"type":"Chip","props":{}},
-          "unsupported": "Prop leading is not a literal or binding."
+          "id": "chip/sample",
+          "description": "A short, complete Chip.",
+          "element": {"type":"Chip","props":{"children":"Alex"},"slots":{"leading":{"type":"Avatar","props":{"name":"Alex","size":"xs"}}}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop leading is not a literal or binding.",
-        "Prop onRemove is not settable; use component events/actions.",
-        "Prop isSelected is not a literal or binding.",
-        "Parent example does not contain Chip."
-      ],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -5004,14 +4967,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "citation-marker/cited-reason",
-          "description": "Shows cited reason with CitationMarker. Use it to show a numbered source beside a decision reason or agent contribution.",
-          "element": {"type":"CitationMarker","props":{}},
-          "unsupported": "Prop onOpen is not settable; use component events/actions."
+          "id": "citation-marker/sample",
+          "description": "A short, complete CitationMarker.",
+          "element": {"type":"CitationMarker","props":{"number":1,"title":"Delivery terms","passage":"Orders leave the same day.","locator":"Page 2"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop onOpen is not settable; use component events/actions."],
+      "readiness": "composable",
       "unsupported": [{"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -5078,7 +5039,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop summary is not a literal or binding.","Element p is outside the Kit catalog.","Prop isExpanded is not a literal or binding."],
+      "readinessReasons": ["Element p is outside the Kit catalog.","Prop isExpanded is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -6434,14 +6395,12 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "command-trigger/shell-search",
-          "description": "Shows shell search with CommandTrigger. Use it for global navigation or command search.",
-          "element": {"type":"CommandTrigger","props":{}},
-          "unsupported": "Prop onPress is not settable; use component events/actions."
+          "id": "command-trigger/sample",
+          "description": "A short, complete CommandTrigger.",
+          "element": {"type":"CommandTrigger","props":{"label":"Search","shortcut":"⌘ K"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop onPress is not settable; use component events/actions."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -6535,14 +6494,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "composer-surface/prepared-reply#reply",
-          "description": "Edit puts an EditorComposer with the same elevation and header in its place; the text does not move.",
-          "element": {"type":"ComposerSurface","props":{}},
-          "unsupported": "Prop header is not a literal or binding."
+          "id": "composer-surface/sample",
+          "description": "A short, complete ComposerSurface.",
+          "element": {"type":"ComposerSurface","props":{"header":"New message"},"children":[{"type":"Textarea","props":{"aria-label":"Message","variant":"ghost"}}]}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop header is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -6975,7 +6932,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop onSuggestion is not settable; use component events/actions.","Prop footer is not a literal or binding."],
+      "readinessReasons": ["Prop onSuggestion is not settable; use component events/actions.","Prop suggestions is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -7223,14 +7180,49 @@ export const manifest: KitManifest = {
       "state": {"type":"object","properties":{"value":{"x-kit-unsupported":"object is not a supported JSON type."}},"additionalProperties":false},
       "candidates": [
         {
-          "id": "conversation-row/inbox",
-          "description": "Unread, prepared and answered conversations. Point at a row, or select it, to see its actions.",
-          "element": {"type":"ConversationRow","props":{}},
-          "unsupported": "Prop items is not a literal or binding."
+          "id": "conversation-row/sample",
+          "description": "A short, complete ConversationRow.",
+          "element": {
+            "type": "ListView",
+            "props": {"aria-label":"Inbox"},
+            "children": [
+              {
+                "type": "ConversationRow",
+                "props": {"id":"alex","title":"Alex","preview":"Can we meet on Monday?","time":"10:24","isUnread":true},
+                "slots": {"leading":{"type":"Avatar","props":{"name":"Alex"}}}
+              }
+            ]
+          }
+        },
+        {
+          "id": "conversation-row/two-preview-lines",
+          "description": "`comfortable` shows more of the message where the list has room.",
+          "element": {
+            "type": "ListView",
+            "props": {"aria-label":"Tickets","className":"w-full max-w-sm"},
+            "children": [
+              {
+                "type": "ConversationRow",
+                "props": {
+                  "id": "tom",
+                  "density": "comfortable",
+                  "title": "Tom Okafor",
+                  "time": "09:15",
+                  "preview": "The rear wheel makes a clicking noise when I ride uphill, and it gets louder in the lowest gear.",
+                  "isWaiting": true
+                },
+                "slots": {"leading":{"type":"Avatar","props":{"size":"xl","name":"Tom Okafor"}}}
+              },
+              {
+                "type": "ConversationRow",
+                "props": {"id":"ana","density":"comfortable","title":"Ana Lima","time":"Mon"},
+                "slots": {"leading":{"type":"Avatar","props":{"size":"xl","name":"Ana Lima"}}}
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop items is not a literal or binding.","Prop id is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"value","reason":"object is not a supported JSON type."}
@@ -7647,20 +7639,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "cursor-pagination/numbered-pages",
-          "description": "Shows numbered pages with Pagination. Use it for finite result sets in tables and lists.",
-          "element": {"type":"CursorPagination","props":{}},
-          "unsupported": "Prop page is not a literal or binding."
+          "id": "cursor-pagination/sample",
+          "description": "A short, complete CursorPagination.",
+          "element": {"type":"CursorPagination","props":{"hasPrevious":true,"hasNext":true,"summary":"21–40 of 96"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop page is not a literal or binding.",
-        "Parent example does not contain CursorPagination.",
-        "Prop selectedCount is not a literal or binding.",
-        "Prop total is not a literal or binding.",
-        "Prop hasPrevious is not a literal or binding."
-      ],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -8423,7 +8407,7 @@ export const manifest: KitManifest = {
         "Prop value is not a literal or binding.",
         "Prop minValue is not a literal or binding.",
         "Parent example does not contain DatePicker.",
-        "Prop suffix is not a literal or binding."
+        "Element span is outside the Kit catalog."
       ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
@@ -8559,7 +8543,7 @@ export const manifest: KitManifest = {
         "Prop value is not a literal or binding.",
         "Parent example does not contain DateRangePicker.",
         "Prop minValue is not a literal or binding.",
-        "Prop suffix is not a literal or binding."
+        "Element span is outside the Kit catalog."
       ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
@@ -8634,14 +8618,12 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "date-text/formats#date-text",
-          "description": "`auto` counts within the last week and then writes the date. The other formats never switch.",
-          "element": {"type":"DateText","props":{"value":"2026-12-30T11:00:00Z","format":"auto"}},
-          "unsupported": "Prop value is not a literal or binding."
+          "id": "date-text/sample",
+          "description": "A short, complete DateText.",
+          "element": {"type":"DateText","props":{"value":"2026-10-12T09:30:00Z","format":"dateTime","timeZone":"Europe/Amsterdam"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop value is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"value","reason":"Date is a runtime object, not a JSON object."},
@@ -8711,14 +8693,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "description-list/in-a-settings-card",
-          "description": "Inside CardContent: the card owns the padding and the list adds none. Values can hold a Badge, a Link or a Button.",
-          "element": {"type":"DescriptionList","props":{}},
-          "unsupported": "Prop items is not a literal or binding."
+          "id": "description-list/sample",
+          "description": "A short, complete DescriptionList.",
+          "element": {"type":"DescriptionList","props":{"items":[{"term":"Status","details":"Paid"},{"term":"Due date","details":"12 October"}]}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop items is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -12073,26 +12053,21 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "editor-provider/delivery-brief",
-          "description": "Edit a Markdown document with task items and a formatting menu.",
-          "element": {"type":"Editor","props":{"aria-label":"Delivery brief","defaultMarkdown":"Review the delivery plan."}},
-          "unsupported": "Parent example does not contain EditorProvider."
+          "id": "editor-provider/sample",
+          "description": "A short, complete EditorProvider.",
+          "element": {
+            "type": "EditorProvider",
+            "props": {},
+            "children": [
+              {
+                "type": "EditorReadOnly",
+                "props": {"value":{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"Call the supplier."}]}]}}
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Parent example does not contain EditorProvider.",
-        "Prop defaultMarkdown is not a literal or binding.",
-        "Example requires local variables, functions or state.",
-        "Prop sources is not a literal or binding.",
-        "Prop onUploadImage is not settable; use component events/actions.",
-        "Prop resolveMediaSrc is not a literal or binding.",
-        "Prop onUploadVideo is not settable; use component events/actions.",
-        "Prop onSubmit is not settable; use component events/actions.",
-        "Prop value is not a literal or binding.",
-        "Prop attachments is not a literal or binding.",
-        "Prop stopAction is not a literal or binding."
-      ],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"sources[].search","reason":"Function or render prop; needs app code."},
         {"prop":"sources[].canOpen","reason":"Function or render prop; needs app code."},
@@ -13041,14 +13016,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "file-preview/image",
-          "description": "Shows image with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.",
-          "element": {"type":"FilePreview","props":{}},
-          "unsupported": "Prop src is not a literal or binding."
+          "id": "file-preview/sample",
+          "description": "A short, complete FilePreview.",
+          "element": {"type":"FilePreview","props":{"src":"/files/report.pdf","name":"report.pdf","type":"application/pdf","maxPages":3}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop src is not a literal or binding.","Element div is outside the Kit catalog."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -13116,14 +13089,12 @@ export const manifest: KitManifest = {
       "state": {"type":"object","properties":{"isOpen":{"type":"boolean","description":"Whether the spotlight preview modal is open."}},"additionalProperties":false},
       "candidates": [
         {
-          "id": "file-preview-dialog/image-spotlight",
-          "description": "Shows an image inside the spotlight dialog with type badge and metadata.",
-          "element": {"type":"FilePreviewDialog","props":{"status":"ready"}},
-          "unsupported": "Prop isOpen is not a literal or binding."
+          "id": "file-preview-dialog/sample",
+          "description": "A short, complete FilePreviewDialog.",
+          "element": {"type":"FilePreviewDialog","props":{"isOpen":true,"title":"Report","name":"report.pdf","src":"/files/report.pdf","type":"application/pdf"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop isOpen is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"blob","reason":"Blob is a runtime object, not a JSON object."},
@@ -14094,14 +14065,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "hover-card/mention-preview",
-          "description": "Shows mention preview with HoverCard. Use it to show a read-only record preview from a mention or row.",
-          "element": {"type":"HoverCard","props":{}},
-          "unsupported": "Prop trigger is not a literal or binding."
+          "id": "hover-card/sample",
+          "description": "A short, complete HoverCard.",
+          "element": {
+            "type": "HoverCard",
+            "props": {"children":"Designer in the web team"},
+            "slots": {"trigger":{"type":"Link","props":{"href":"/people/alex","children":"Alex"}}}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop trigger is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": []
     },
     {
@@ -14362,14 +14335,16 @@ export const manifest: KitManifest = {
       "state": {"type":"object","properties":{"isOpen":{"type":"boolean","description":"Controlled open state."}},"additionalProperties":false},
       "candidates": [
         {
-          "id": "image-viewer/gallery-with-captions",
-          "description": "Trigger buttons open the lightbox; the counter and caption follow the current image.",
-          "element": {"type":"ImageViewer","props":{}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "image-viewer/sample",
+          "description": "A short, complete ImageViewer.",
+          "element": {
+            "type": "ImageViewer",
+            "props": {"items":[{"src":"/images/front.jpg","alt":"Front of the house"},{"src":"/images/garden.jpg","alt":"Garden"}]},
+            "children": [{"type":"ImageViewerTrigger","props":{"children":"View photos"}},{"type":"ImageViewerCounter","props":{}}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Example requires local variables, functions or state.","Prop items is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"onIndexChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
@@ -14404,14 +14379,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "image-viewer-counter/gallery-with-captions",
-          "description": "Trigger buttons open the lightbox; the counter and caption follow the current image.",
-          "element": {"type":"ImageViewerCounter","props":{}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "image-viewer-counter/sample",
+          "description": "A short, complete ImageViewerCounter.",
+          "element": {
+            "type": "ImageViewer",
+            "props": {"items":[{"src":"/images/front.jpg","alt":"Front of the house"},{"src":"/images/garden.jpg","alt":"Garden"}]},
+            "children": [{"type":"ImageViewerTrigger","props":{"children":"View photos"}},{"type":"ImageViewerCounter","props":{}}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Example requires local variables, functions or state.","Prop items is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -14453,14 +14430,16 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "image-viewer-trigger/gallery-with-captions",
-          "description": "Trigger buttons open the lightbox; the counter and caption follow the current image.",
-          "element": {"type":"ImageViewerTrigger","props":{}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "image-viewer-trigger/sample",
+          "description": "A short, complete ImageViewerTrigger.",
+          "element": {
+            "type": "ImageViewer",
+            "props": {"items":[{"src":"/images/front.jpg","alt":"Front of the house"},{"src":"/images/garden.jpg","alt":"Garden"}]},
+            "children": [{"type":"ImageViewerTrigger","props":{"children":"View photos"}},{"type":"ImageViewerCounter","props":{}}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Example requires local variables, functions or state.","Prop items is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -14601,10 +14580,18 @@ export const manifest: KitManifest = {
           "id": "inline-status/tones",
           "description": "Compares the semantic tones of InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.",
           "element": {"type":"InlineStatus","props":{"tone":"success","children":"Measurements complete"}}
+        },
+        {
+          "id": "inline-status/meter-caption",
+          "description": "Shows meter caption with InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.",
+          "element": {
+            "type": "Meter",
+            "props": {"label":"Planned progress","value":11,"size":"sm","showHeader":false,"details":"11% of items complete"},
+            "slots": {"trailing":{"type":"InlineStatus","props":{"tone":"warning","tooltip":"Eight items are missing measurements.","children":"Partial · 8 missing"}}}
+          }
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop trailing is not a literal or binding."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -14691,7 +14678,6 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": [
         "Parent example does not contain Input.",
-        "Prop labelAction is not a literal or binding.",
         "Element props require an app binding or do not satisfy the exported props schema.",
         "Spread props require application code."
       ],
@@ -15611,14 +15597,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "kit-viewport-scope/an-app-in-a-narrow-column",
-          "description": "The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title.",
-          "element": {"type":"KitViewportScope","props":{}},
-          "unsupported": "Prop crumbs is not a literal or binding."
+          "id": "kit-viewport-scope/sample",
+          "description": "A short, complete KitViewportScope.",
+          "element": {
+            "type": "KitViewportScope",
+            "props": {},
+            "children": [{"type":"PageContent","props":{},"children":[{"type":"Page","props":{},"children":[{"type":"PageHeader","props":{"title":"Projects"}}]}]}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop crumbs is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": []
     },
     {
@@ -15742,7 +15730,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop leading is not a literal or binding.","Prop onPress is not settable; use component events/actions."],
+      "readinessReasons": ["Element RevMarkCircle is outside the Kit catalog.","Prop onPress is not settable; use component events/actions."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -16066,14 +16054,19 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "list-row-button/message-and-document",
-          "description": "Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list.",
-          "element": {"type":"ListRowButton","props":{}},
-          "unsupported": "Prop description is not a literal or binding."
+          "id": "list-row-button/sample",
+          "description": "A short, complete ListRowButton.",
+          "element": {
+            "type": "ListRows",
+            "props": {},
+            "children": [
+              {"type":"ListRowButton","props":{"title":"Website redesign","description":"Waiting for review","meta":"Today"}},
+              {"type":"ListRowButton","props":{"title":"Price list","description":"Updated by Alex","meta":"Monday"}}
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop description is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -16173,14 +16166,19 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "list-rows/message-and-document",
-          "description": "Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list.",
-          "element": {"type":"ListRows","props":{}},
-          "unsupported": "Prop description is not a literal or binding."
+          "id": "list-rows/sample",
+          "description": "A short, complete ListRows.",
+          "element": {
+            "type": "ListRows",
+            "props": {},
+            "children": [
+              {"type":"ListRowButton","props":{"title":"Website redesign","description":"Waiting for review","meta":"Today"}},
+              {"type":"ListRowButton","props":{"title":"Price list","description":"Updated by Alex","meta":"Monday"}}
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop description is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -16350,14 +16348,22 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "map-area/delivery-zones",
-          "description": "One tone per zone, and the meaning in the name. Areas without onPress let every press through to the map.",
-          "element": {"type":"MapArea","props":{}},
-          "unsupported": "Prop defaultCenter is not a literal or binding."
+          "id": "map-area/sample",
+          "description": "A short, complete MapArea.",
+          "element": {
+            "type": "MapProvider",
+            "props": {"apiKey":"your-maps-key","mapId":"your-map-id"},
+            "children": [
+              {
+                "type": "MapView",
+                "props": {"label":"Delivery stops","defaultCenter":{"lat":52.37,"lng":4.9},"defaultZoom":12},
+                "children": [{"type":"MapArea","props":{"label":"Centre","points":[{"lat":52.38,"lng":4.88},{"lat":52.38,"lng":4.92},{"lat":52.36,"lng":4.9}]}}]
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop defaultCenter is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -16462,14 +16468,16 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "map-area-editor/new-area",
-          "description": "An empty value starts a new area at `defaultCenter`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone.",
-          "element": {"type":"MapAreaEditor","props":{"label":"Delivery zone North","isDisabled":false}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "map-area-editor/sample",
+          "description": "A short, complete MapAreaEditor.",
+          "element": {
+            "type": "MapProvider",
+            "props": {"apiKey":"your-maps-key","mapId":"your-map-id"},
+            "children": [{"type":"MapAreaEditor","props":{"label":"Delivery area","value":[{"lat":52.38,"lng":4.88},{"lat":52.38,"lng":4.92},{"lat":52.36,"lng":4.9}]}}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Example requires local variables, functions or state.","Prop value is not a literal or binding.","Prop disabled is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -16518,14 +16526,22 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "map-marker/delivery-day",
-          "description": "Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points.",
-          "element": {"type":"MapMarker","props":{}},
-          "unsupported": "Prop apiKey is not a literal or binding."
+          "id": "map-marker/sample",
+          "description": "A short, complete MapMarker.",
+          "element": {
+            "type": "MapProvider",
+            "props": {"apiKey":"your-maps-key","mapId":"your-map-id"},
+            "children": [
+              {
+                "type": "MapView",
+                "props": {"label":"Delivery stops","defaultCenter":{"lat":52.37,"lng":4.9},"defaultZoom":12},
+                "children": [{"type":"MapMarker","props":{"position":{"lat":52.37,"lng":4.9},"label":"Warehouse","number":1}}]
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop apiKey is not a literal or binding.","Element div is outside the Kit catalog."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"icon","reason":"Function or render prop; needs app code."},
         {"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}
@@ -16623,14 +16639,16 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "map-pin-picker/empty",
-          "description": "No point yet: the map starts at defaultCenter. The parent gives the height; 30rem leaves room for the map and wrapped buttons on a phone.",
-          "element": {"type":"MapPinPicker","props":{"label":"Entrance of the building","isDisabled":false}},
-          "unsupported": "Prop apiKey is not a literal or binding."
+          "id": "map-pin-picker/sample",
+          "description": "A short, complete MapPinPicker.",
+          "element": {
+            "type": "MapProvider",
+            "props": {"apiKey":"your-maps-key","mapId":"your-map-id"},
+            "children": [{"type":"MapPinPicker","props":{"label":"Entrance","value":{"lat":52.37,"lng":4.9},"defaultCenter":{"lat":52.37,"lng":4.9}}}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop apiKey is not a literal or binding.","Prop defaultCenter is not a literal or binding.","Prop value is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onLocate","reason":"Event handler; use component events/actions with an app binding."}
@@ -16663,14 +16681,22 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "map-provider/delivery-day",
-          "description": "Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points.",
-          "element": {"type":"MapProvider","props":{}},
-          "unsupported": "Prop apiKey is not a literal or binding."
+          "id": "map-provider/sample",
+          "description": "A short, complete MapProvider.",
+          "element": {
+            "type": "MapProvider",
+            "props": {"apiKey":"your-maps-key","mapId":"your-map-id"},
+            "children": [
+              {
+                "type": "MapView",
+                "props": {"label":"Delivery stops","defaultCenter":{"lat":52.37,"lng":4.9},"defaultZoom":12},
+                "children": [{"type":"MapMarker","props":{"position":{"lat":52.37,"lng":4.9},"label":"Warehouse","number":1}}]
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop apiKey is not a literal or binding.","Element div is outside the Kit catalog."],
+      "readiness": "composable",
       "unsupported": []
     },
     {
@@ -16718,14 +16744,22 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "map-route/delivery-day",
-          "description": "Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points.",
-          "element": {"type":"MapRoute","props":{}},
-          "unsupported": "Prop apiKey is not a literal or binding."
+          "id": "map-route/sample",
+          "description": "A short, complete MapRoute.",
+          "element": {
+            "type": "MapProvider",
+            "props": {"apiKey":"your-maps-key","mapId":"your-map-id"},
+            "children": [
+              {
+                "type": "MapView",
+                "props": {"label":"Delivery stops","defaultCenter":{"lat":52.37,"lng":4.9},"defaultZoom":12},
+                "children": [{"type":"MapRoute","props":{"path":[{"lat":52.37,"lng":4.9},{"lat":52.38,"lng":4.92}]}}]
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop apiKey is not a literal or binding.","Element div is outside the Kit catalog."],
+      "readiness": "composable",
       "unsupported": []
     },
     {
@@ -16754,14 +16788,23 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "map-split/reorder-a-delivery-day",
-          "description": "Eighteen stops. `onReorder` on the ListView changes the order, and the markers and the route follow because both sides read the same array. The live map needs a key; the list works without one.",
-          "element": {"type":"MapSplit","props":{}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "map-split/sample",
+          "description": "A short, complete MapSplit.",
+          "element": {
+            "type": "MapSplit",
+            "props": {"listLabel":"Stops","mapLabel":"Map"},
+            "slots": {
+              "list": {"type":"ListRows","props":{},"children":[{"type":"ListRowButton","props":{"title":"Warehouse","description":"Station Road 12"}}]},
+              "map": {
+                "type": "MapProvider",
+                "props": {"apiKey":"your-maps-key","mapId":"your-map-id"},
+                "children": [{"type":"MapView","props":{"label":"Stops","defaultCenter":{"lat":52.37,"lng":4.9}}}]
+              }
+            }
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Example requires local variables, functions or state."],
+      "readiness": "composable",
       "unsupported": [{"prop":"onViewChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -16840,14 +16883,22 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "map-view/delivery-day",
-          "description": "Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points.",
-          "element": {"type":"MapView","props":{}},
-          "unsupported": "Prop apiKey is not a literal or binding."
+          "id": "map-view/sample",
+          "description": "A short, complete MapView.",
+          "element": {
+            "type": "MapProvider",
+            "props": {"apiKey":"your-maps-key","mapId":"your-map-id"},
+            "children": [
+              {
+                "type": "MapView",
+                "props": {"label":"Delivery stops","defaultCenter":{"lat":52.37,"lng":4.9},"defaultZoom":12},
+                "children": [{"type":"MapMarker","props":{"position":{"lat":52.37,"lng":4.9},"label":"Warehouse","number":1}}]
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop apiKey is not a literal or binding.","Element div is outside the Kit catalog."],
+      "readiness": "composable",
       "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -17618,7 +17669,7 @@ export const manifest: KitManifest = {
       "readinessReasons": [
         "Prop attachments is not a literal or binding.",
         "Prop sentAt is not a literal or binding.",
-        "Prop actions is not a literal or binding.",
+        "Prop onPress is not settable; use component events/actions.",
         "Prop copyTexts is not a literal or binding.",
         "Prop copyText is not a literal or binding.",
         "Child expression requires application code."
@@ -17674,21 +17725,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "message-copy-button/text-with-two-files",
-          "description": "The user text stays in its bubble; sent file cards follow below it.",
-          "element": {"type":"MessageCopyButton","props":{}},
-          "unsupported": "Prop attachments is not a literal or binding."
+          "id": "message-copy-button/sample",
+          "description": "A short, complete MessageCopyButton.",
+          "element": {"type":"MessageCopyButton","props":{"text":"Orders leave the same day."}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop attachments is not a literal or binding.",
-        "Prop sentAt is not a literal or binding.",
-        "Prop actions is not a literal or binding.",
-        "Prop copyTexts is not a literal or binding.",
-        "Prop copyText is not a literal or binding.",
-        "Child expression requires application code."
-      ],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -17725,23 +17767,8 @@ export const manifest: KitManifest = {
       "slots": ["children"],
       "events": [{"name":"onPress","payload":{"type":"object","properties":{},"additionalProperties":false}}],
       "actions": [],
-      "candidates": [
-        {
-          "id": "message-edit-button/text-with-two-files",
-          "description": "The user text stays in its bubble; sent file cards follow below it.",
-          "element": {"type":"MessageEditButton","props":{}},
-          "unsupported": "Prop attachments is not a literal or binding."
-        }
-      ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop attachments is not a literal or binding.",
-        "Prop sentAt is not a literal or binding.",
-        "Prop actions is not a literal or binding.",
-        "Prop copyTexts is not a literal or binding.",
-        "Prop copyText is not a literal or binding.",
-        "Child expression requires application code."
-      ],
+      "candidates": [{"id":"message-edit-button/sample","description":"A short, complete MessageEditButton.","element":{"type":"MessageEditButton","props":{}}}],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -17794,21 +17821,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "message-group/text-with-two-files",
-          "description": "The user text stays in its bubble; sent file cards follow below it.",
-          "element": {"type":"MessageGroup","props":{"identity":"shown"}},
-          "unsupported": "Prop attachments is not a literal or binding."
+          "id": "message-group/sample",
+          "description": "A short, complete MessageGroup.",
+          "element": {
+            "type": "MessageGroup",
+            "props": {"copyText":"Orders leave the same day.","model":"Assistant","sentAt":"2026-10-12T09:30:00Z","timeZone":"UTC"},
+            "children": [{"type":"Message","props":{"from":"assistant","author":"Assistant","children":"Orders leave the same day."}}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop attachments is not a literal or binding.",
-        "Prop sentAt is not a literal or binding.",
-        "Prop actions is not a literal or binding.",
-        "Prop copyTexts is not a literal or binding.",
-        "Prop copyText is not a literal or binding.",
-        "Child expression requires application code."
-      ],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -17891,23 +17913,8 @@ export const manifest: KitManifest = {
       "slots": ["children"],
       "events": [],
       "actions": [],
-      "candidates": [
-        {
-          "id": "message-mark/text-with-two-files",
-          "description": "The user text stays in its bubble; sent file cards follow below it.",
-          "element": {"type":"MessageMark","props":{}},
-          "unsupported": "Prop attachments is not a literal or binding."
-        }
-      ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop attachments is not a literal or binding.",
-        "Prop sentAt is not a literal or binding.",
-        "Prop actions is not a literal or binding.",
-        "Prop copyTexts is not a literal or binding.",
-        "Prop copyText is not a literal or binding.",
-        "Child expression requires application code."
-      ],
+      "candidates": [{"id":"message-mark/sample","description":"A short, complete MessageMark.","element":{"type":"MessageMark","props":{"tone":"brand"}}}],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -17968,14 +17975,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "message-preview/compact-and-comfortable",
-          "description": "Shows compact and comfortable with MessagePreview. Use it for review a prepared reply before an explicit action.",
-          "element": {"type":"MessagePreview","props":{}},
-          "unsupported": "Prop onOpen is not settable; use component events/actions."
+          "id": "message-preview/sample",
+          "description": "A short, complete MessagePreview.",
+          "element": {"type":"MessagePreview","props":{"heading":"Alex","text":"Can we meet on Monday?","supporting":"10:24"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop onOpen is not settable; use component events/actions.","Prop heading is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."}
@@ -18278,14 +18283,21 @@ export const manifest: KitManifest = {
       "state": {"type":"object","properties":{"value":{"type":"string","description":"Selected model ID."}},"additionalProperties":false},
       "candidates": [
         {
-          "id": "model-picker/model-choices",
-          "description": "Eight models across four vendors with search. The surrounding card owns the inset.",
-          "element": {"type":"ModelPicker","props":{"size":"sm","disabled":false}},
-          "unsupported": "Prop models is not a literal or binding."
+          "id": "model-picker/sample",
+          "description": "A short, complete ModelPicker.",
+          "element": {
+            "type": "ModelPicker",
+            "props": {
+              "value": "fast",
+              "models": [
+                {"id":"fast","label":"Fast","vendor":"Example","description":"Short questions"},
+                {"id":"thorough","label":"Thorough","vendor":"Example","description":"Long documents"}
+              ]
+            }
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop models is not a literal or binding.","Prop footer is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -19445,21 +19457,25 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "page-edge/list-page#page-provider",
-          "description": "PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a far-end ⋯ menu after app controls on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.",
-          "element": {"type":"PageEdge","props":{}},
-          "unsupported": "Prop crumbs is not a literal or binding."
+          "id": "page-edge/sample",
+          "description": "A short, complete PageEdge.",
+          "element": {
+            "type": "PageContent",
+            "props": {},
+            "children": [
+              {
+                "type": "Page",
+                "props": {},
+                "children": [
+                  {"type":"PageHeader","props":{"title":"Hours"}},
+                  {"type":"PageEdge","props":{},"children":[{"type":"Callout","props":{"title":"Hours are due on Friday"}}]}
+                ]
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop crumbs is not a literal or binding.",
-        "Prop count is not a literal or binding.",
-        "Prop primaryAction is not a literal or binding.",
-        "Element Board is outside the Kit catalog.",
-        "Parent example does not contain PageEdge.",
-        "Child expression requires application code."
-      ],
+      "readiness": "composable",
       "unsupported": []
     },
     {
@@ -19578,7 +19594,7 @@ export const manifest: KitManifest = {
       "readinessReasons": [
         "Prop title is not a literal or binding.",
         "Prop crumbs is not a literal or binding.",
-        "Prop overflowMenuLeading is not a literal or binding.",
+        "Prop items is not a literal or binding.",
         "Element div is outside the Kit catalog."
       ],
       "unsupported": [
@@ -20430,14 +20446,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "person-name/sizes#person-name",
-          "description": "The picture follows the text: one line, or two with a description.",
-          "element": {"type":"PersonName","props":{"name":"Ada Lovelace","description":"","size":"md","shape":"person"}},
-          "unsupported": "Prop name is not a literal or binding."
+          "id": "person-name/sample",
+          "description": "A short, complete PersonName.",
+          "element": {"type":"PersonName","props":{"name":"Alex","description":"Designer"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop name is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -20954,10 +20968,18 @@ export const manifest: KitManifest = {
           "id": "project-card/project-metrics",
           "description": "Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.",
           "element": {"type":"ProjectCard","props":{"size":"compact","title":"Client portal","metric":{"label":"Labour cost","value":"$6,043"}}}
+        },
+        {
+          "id": "project-card/project-context",
+          "description": "Shows project context with ProjectCard. Use it to show project summaries or metrics in a grid.",
+          "element": {
+            "type": "ProjectCard",
+            "props": {"title":"Website","subtitle":"Revido","children":"Delivery team: 4 people"},
+            "slots": {"status":{"type":"Badge","props":{"tone":"success","children":"On track"}}}
+          }
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop status is not a literal or binding."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -21001,14 +21023,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "property-editor/editable-rich-text-value",
-          "description": "Shows editable rich-text value with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row.",
-          "element": {"type":"PropertyEditor","props":{}},
-          "unsupported": "Prop defaultMarkdown is not a literal or binding."
+          "id": "property-editor/sample",
+          "description": "A short, complete PropertyEditor.",
+          "element": {
+            "type": "PropertyEditor",
+            "props": {},
+            "children": [{"type":"Textarea","props":{"aria-label":"Notes","variant":"ghost","defaultValue":"Call the supplier on Monday."}}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop defaultMarkdown is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -21706,21 +21730,8 @@ export const manifest: KitManifest = {
       "slots": ["children"],
       "events": [],
       "actions": [],
-      "candidates": [
-        {
-          "id": "prose/document",
-          "description": "Document scale for headings, links, inline code, lists and quotations.",
-          "element": {"type":"Prose","props":{"density":"default","measure":"full"}},
-          "unsupported": "Element h1 is outside the Kit catalog."
-        }
-      ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Element h1 is outside the Kit catalog.",
-        "Element h2 is outside the Kit catalog.",
-        "Prop dangerouslySetInnerHTML is not settable; use component events/actions.",
-        "Element p is outside the Kit catalog."
-      ],
+      "candidates": [{"id":"prose/sample","description":"A short, complete Prose.","element":{"type":"Prose","props":{"children":"Orders leave the same day."}}}],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -22317,14 +22328,15 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "recipient-field/composer-rows",
-          "description": "`variant=\"plain\"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc.",
-          "element": {"type":"RecipientField","props":{"variant":"field"}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "recipient-field/sample",
+          "description": "A short, complete RecipientField.",
+          "element": {
+            "type": "RecipientField",
+            "props": {"label":"To","defaultValue":[{"email":"alex@example.com","name":"Alex"}],"suggestions":[{"email":"sam@example.com","name":"Sam"}]}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Example requires local variables, functions or state.","Prop suggestions is not a literal or binding.","Prop value is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"onSearch.signal","reason":"AbortSignal is a runtime object, not a JSON object."},
         {"prop":"onSearch","reason":"Event handler; use component events/actions with an app binding."},
@@ -22467,14 +22479,15 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "recipient-fields/composer-rows",
-          "description": "`variant=\"plain\"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc.",
-          "element": {"type":"RecipientFields","props":{"variant":"field","isCollapsible":false}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "recipient-fields/sample",
+          "description": "A short, complete RecipientFields.",
+          "element": {
+            "type": "RecipientFields",
+            "props": {"defaultValue":{"to":[{"email":"alex@example.com","name":"Alex"}]},"suggestions":[{"email":"sam@example.com","name":"Sam"}]}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Example requires local variables, functions or state.","Prop suggestions is not a literal or binding.","Prop value is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"onSearch.signal","reason":"AbortSignal is a runtime object, not a JSON object."},
         {"prop":"onSearch","reason":"Event handler; use component events/actions with an app binding."},
@@ -22655,19 +22668,25 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "record-card/compact-rows-and-card",
-          "description": "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
-          "element": {"type":"RecordCard","props":{}},
-          "unsupported": "Prop summary is not a literal or binding."
+          "id": "record-card/sample",
+          "description": "A short, complete RecordCard.",
+          "element": {
+            "type": "RecordCard",
+            "props": {
+              "summary": {
+                "type": "project",
+                "id": "p1",
+                "title": "Website redesign",
+                "identifier": "WEB-1",
+                "leading": {"kind":"status","category":"in-progress"},
+                "status": {"label":"In progress","category":"in-progress"},
+                "fields": []
+              }
+            }
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop summary is not a literal or binding.",
-        "Element div is outside the Kit catalog.",
-        "Prop refs is not a literal or binding.",
-        "Example requires local variables, functions or state."
-      ],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -22711,6 +22730,15 @@ export const manifest: KitManifest = {
           "element": {"type":"RecordChip","props":{"type":"feature","displayId":"HBR-WEB-1","label":"Navigation"}}
         },
         {
+          "id": "record-chip/preview-and-loading",
+          "description": "Shows preview and loading with RecordChip. Use it for name a known, available record or person inside a message.",
+          "element": {
+            "type": "RecordChip",
+            "props": {"type":"feature","label":"Navigation"},
+            "slots": {"preview":{"type":"RecordPreview","props":{"type":"feature","title":"Navigation"}}}
+          }
+        },
+        {
           "id": "record-chip/compact-anatomy",
           "description": "One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.",
           "element": {"type":"RecordChip","props":{"type":"deal","displayId":"ACME-D2","label":"Renewal","href":"/deals/2"}}
@@ -22722,7 +22750,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop preview is not a literal or binding.","Element p is outside the Kit catalog."],
+      "readinessReasons": ["Element p is outside the Kit catalog."],
       "unsupported": [{"prop":"onOpen","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -23438,19 +23466,31 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "record-list/compact-rows-and-card",
-          "description": "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
-          "element": {"type":"RecordList","props":{}},
-          "unsupported": "Prop summary is not a literal or binding."
+          "id": "record-list/sample",
+          "description": "A short, complete RecordList.",
+          "element": {
+            "type": "RecordList",
+            "props": {
+              "refs": [{"type":"project","id":"p1"}],
+              "results": [
+                {
+                  "status": "ok",
+                  "summary": {
+                    "type": "project",
+                    "id": "p1",
+                    "title": "Website redesign",
+                    "identifier": "WEB-1",
+                    "leading": {"kind":"status","category":"in-progress"},
+                    "status": {"label":"In progress","category":"in-progress"},
+                    "fields": []
+                  }
+                }
+              ]
+            }
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop summary is not a literal or binding.",
-        "Element div is outside the Kit catalog.",
-        "Prop refs is not a literal or binding.",
-        "Example requires local variables, functions or state."
-      ],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"results[].summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -23987,14 +24027,21 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "record-preview/loaded",
-          "description": "Shows RecordPreview after its data has loaded. Use it to give an inline record chip a short, non-interactive preview.",
-          "element": {"type":"RecordPreview","props":{}},
-          "unsupported": "Element div is outside the Kit catalog."
+          "id": "record-preview/sample",
+          "description": "A short, complete RecordPreview.",
+          "element": {
+            "type": "RecordPreview",
+            "props": {
+              "type": "Project",
+              "displayId": "WEB-1",
+              "title": "Website redesign",
+              "status": {"label":"In progress","tone":"info"},
+              "properties": [{"label":"Owner","value":"Alex"}]
+            }
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Element div is outside the Kit catalog."],
+      "readiness": "composable",
       "unsupported": [{"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."}]
     },
     {
@@ -24539,19 +24586,25 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "record-row/compact-rows-and-card",
-          "description": "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
-          "element": {"type":"RecordRow","props":{}},
-          "unsupported": "Prop summary is not a literal or binding."
+          "id": "record-row/sample",
+          "description": "A short, complete RecordRow.",
+          "element": {
+            "type": "RecordRow",
+            "props": {
+              "summary": {
+                "type": "project",
+                "id": "p1",
+                "title": "Website redesign",
+                "identifier": "WEB-1",
+                "leading": {"kind":"status","category":"in-progress"},
+                "status": {"label":"In progress","category":"in-progress"},
+                "fields": []
+              }
+            }
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Prop summary is not a literal or binding.",
-        "Element div is outside the Kit catalog.",
-        "Prop refs is not a literal or binding.",
-        "Example requires local variables, functions or state."
-      ],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"summary.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onOpen.payload.fields[].key","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -24899,14 +24952,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "responsive-panel/inline-content",
-          "description": "Shows inline content with ResponsivePanel. Use it to keep the same editor or detail content on desktop and phone.",
-          "element": {"type":"ResponsivePanel","props":{}},
-          "unsupported": "Prop active is not a literal or binding."
+          "id": "responsive-panel/sample",
+          "description": "A short, complete ResponsivePanel.",
+          "element": {
+            "type": "ResponsivePanel",
+            "props": {"label":"Details","active":true},
+            "children": [{"type":"DescriptionList","props":{"items":[{"term":"Status","details":"Paid"}]}}]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop active is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"onDismiss","reason":"Event handler; use component events/actions with an app binding."}
@@ -25148,14 +25203,12 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "reveal/direct-utility",
-          "description": "Use the CSS class when no wrapper component is needed.",
-          "element": {"type":"Reveal","props":{}},
-          "unsupported": "Element p is outside the Kit catalog."
+          "id": "reveal/sample",
+          "description": "A short, complete Reveal.",
+          "element": {"type":"Reveal","props":{},"children":[{"type":"Callout","props":{"title":"Your report is ready"}}]}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Element p is outside the Kit catalog.","Element div is outside the Kit catalog."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"as.propTypes","reason":"any has no JSON value contract."},
@@ -25208,14 +25261,37 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "review-row/wide-and-narrow",
-          "description": "Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values.",
-          "element": {"type":"ReviewRow","props":{}},
-          "unsupported": "Prop context is not a literal or binding."
+          "id": "review-row/sample",
+          "description": "A short, complete ReviewRow.",
+          "element": {
+            "type": "ReviewRow",
+            "props": {"context":"Update the address"},
+            "children": [{"type":"ReviewValues","props":{"items":[{"label":"Street","value":"Station Road 12"},{"label":"City","value":"Utrecht"}]}}],
+            "slots": {"summary":{"type":"ReviewSummaryButton","props":{"children":"New office address"}}}
+          }
+        },
+        {
+          "id": "review-row/rows-in-a-list",
+          "description": "Rows that share the frame of a Card have a line between them and no frame of their own.",
+          "element": {
+            "type": "Card",
+            "props": {"padding":"none"},
+            "children": [
+              {
+                "type": "ReviewRow",
+                "props": {"selected":true,"context":"Customer request","summary":"Prepared reply"},
+                "slots": {"review":{"type":"Button","props":{"children":"Send reply"}}}
+              },
+              {
+                "type": "ReviewRow",
+                "props": {"context":"Order change","summary":"Prepared order"},
+                "slots": {"review":{"type":"Button","props":{"children":"Confirm order"}}}
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop context is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -25296,14 +25372,17 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "review-summary-button/wide-and-narrow",
-          "description": "Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values.",
-          "element": {"type":"ReviewSummaryButton","props":{}},
-          "unsupported": "Prop context is not a literal or binding."
+          "id": "review-summary-button/sample",
+          "description": "A short, complete ReviewSummaryButton.",
+          "element": {
+            "type": "ReviewRow",
+            "props": {"context":"Update the address"},
+            "children": [{"type":"ReviewValues","props":{"items":[{"label":"Street","value":"Station Road 12"},{"label":"City","value":"Utrecht"}]}}],
+            "slots": {"summary":{"type":"ReviewSummaryButton","props":{"children":"New office address"}}}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop context is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -25358,14 +25437,17 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "review-values/wide-and-narrow",
-          "description": "Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values.",
-          "element": {"type":"ReviewValues","props":{}},
-          "unsupported": "Prop context is not a literal or binding."
+          "id": "review-values/sample",
+          "description": "A short, complete ReviewValues.",
+          "element": {
+            "type": "ReviewRow",
+            "props": {"context":"Update the address"},
+            "children": [{"type":"ReviewValues","props":{"items":[{"label":"Street","value":"Station Road 12"},{"label":"City","value":"Utrecht"}]}}],
+            "slots": {"summary":{"type":"ReviewSummaryButton","props":{"children":"New office address"}}}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop context is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -27305,8 +27387,12 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Parent example does not contain Sidebar.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [
@@ -27347,22 +27433,51 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-account/expanded",
-          "description": "32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows.",
-          "element": {"type":"SidebarAccount","props":{}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "sidebar-account/sample",
+          "description": "A short, complete SidebarAccount.",
+          "element": {
+            "type": "SidebarProvider",
+            "props": {},
+            "children": [
+              {
+                "type": "Sidebar",
+                "props": {"aria-label":"Main"},
+                "children": [
+                  {
+                    "type": "SidebarFooter",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "SidebarAccount",
+                        "props": {"name":"Alex","description":"alex@example.com"},
+                        "slots": {
+                          "menu": {"type":"Menu","props":{"aria-label":"Account"},"children":[{"type":"MenuItem","props":{"id":"sign-out","children":"Sign out"}}]}
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "sidebar-account/account-menu",
+          "description": "The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.",
+          "element": {
+            "type": "SidebarFooter",
+            "props": {},
+            "children": [
+              {
+                "type": "SidebarAccount",
+                "props": {"name":"Ada Lovelace","description":"Acme Logistics","aria-label":"Account menu for Ada Lovelace"},
+                "slots": {"menu":{"type":"Menu","props":{},"children":[{"type":"MenuItem","props":{"id":"logout","tone":"danger","children":"Log out"}}]}}
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Example requires local variables, functions or state.",
-        "Prop collapsed is not a literal or binding.",
-        "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
-        "Parent example does not contain SidebarAccount.",
-        "Element p is outside the Kit catalog."
-      ],
+      "readiness": "composable",
       "unsupported": []
     },
     {
@@ -27393,22 +27508,34 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "sidebar-action/expanded",
-          "description": "32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows.",
-          "element": {"type":"SidebarAction","props":{}},
-          "unsupported": "Example requires local variables, functions or state."
+          "id": "sidebar-action/sample",
+          "description": "A short, complete SidebarAction.",
+          "element": {
+            "type": "SidebarProvider",
+            "props": {},
+            "children": [
+              {
+                "type": "Sidebar",
+                "props": {"aria-label":"Main"},
+                "children": [
+                  {
+                    "type": "SidebarContent",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "SidebarAction",
+                        "props": {"href":"/invoices/new","children":"New invoice"},
+                        "slots": {"icon":{"type":"Icon","props":{"name":"plus"}}}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": [
-        "Example requires local variables, functions or state.",
-        "Prop collapsed is not a literal or binding.",
-        "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
-        "Parent example does not contain SidebarAction.",
-        "Element p is outside the Kit catalog."
-      ],
+      "readiness": "composable",
       "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -27481,8 +27608,12 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Parent example does not contain SidebarContent.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
@@ -27515,6 +27646,21 @@ export const manifest: KitManifest = {
       "events": [],
       "actions": [],
       "candidates": [
+        {
+          "id": "sidebar-footer/account-menu",
+          "description": "The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.",
+          "element": {
+            "type": "SidebarFooter",
+            "props": {},
+            "children": [
+              {
+                "type": "SidebarAccount",
+                "props": {"name":"Ada Lovelace","description":"Acme Logistics","aria-label":"Account menu for Ada Lovelace"},
+                "slots": {"menu":{"type":"Menu","props":{},"children":[{"type":"MenuItem","props":{"id":"logout","tone":"danger","children":"Log out"}}]}}
+              }
+            ]
+          }
+        },
         {
           "id": "sidebar-footer/row-states",
           "description": "Pinned and disabled rows.",
@@ -27557,8 +27703,11 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
@@ -27643,8 +27792,12 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Parent example does not contain SidebarGroup.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
@@ -27719,8 +27872,12 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Parent example does not contain SidebarHeader.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
@@ -27813,8 +27970,12 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Parent example does not contain SidebarItem.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
@@ -27886,8 +28047,12 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Parent example does not contain SidebarProvider.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [
@@ -27967,8 +28132,12 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Parent example does not contain SidebarSection.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": [{"prop":"onExpandedChange","reason":"Event handler; use component events/actions with an app binding."}]
@@ -28038,8 +28207,12 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Parent example does not contain SidebarToggle.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": []
@@ -28110,8 +28283,12 @@ export const manifest: KitManifest = {
         "Example requires local variables, functions or state.",
         "Prop collapsed is not a literal or binding.",
         "Element div is outside the Kit catalog.",
-        "Prop icon is not a literal or binding.",
-        "Prop menu is not a literal or binding.",
+        "Element FolderKanban is outside the Kit catalog.",
+        "Element Inbox is outside the Kit catalog.",
+        "Element Shield is outside the Kit catalog.",
+        "Element Bell is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Parent example does not contain SidebarTrigger.",
         "Element p is outside the Kit catalog."
       ],
       "unsupported": []
@@ -28634,7 +28811,14 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop onPress is not settable; use component events/actions.","Prop icon is not a literal or binding."],
+      "readinessReasons": [
+        "Prop onPress is not settable; use component events/actions.",
+        "Element Copy is outside the Kit catalog.",
+        "Element Save is outside the Kit catalog.",
+        "Element Plus is outside the Kit catalog.",
+        "Element Download is outside the Kit catalog.",
+        "Element GitMerge is outside the Kit catalog."
+      ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -28825,6 +29009,15 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
+          "id": "stat-card/pressable-cards",
+          "description": "With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.",
+          "element": {
+            "type": "StatCard",
+            "props": {"pressable":true,"label":"Orders to process","value":"13"},
+            "slots": {"action":{"type":"StatCardAction","props":{"href":"/orders","children":"Process orders"}}}
+          }
+        },
+        {
           "id": "stat-card/metrics-row#pipeline",
           "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
           "element": {"type":"StatCard","props":{"label":"Pipeline","value":"$128k","detail":"12 open"}}
@@ -28841,7 +29034,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop action is not a literal or binding."],
+      "readinessReasons": ["Prop onPress is not settable; use component events/actions."],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -28883,14 +29076,25 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
+          "id": "stat-card-action/sample",
+          "description": "A short, complete StatCardAction.",
+          "element": {
+            "type": "StatCard",
+            "props": {"label":"Open invoices","value":"12"},
+            "slots": {"action":{"type":"StatCardAction","props":{"href":"/invoices","children":"View all"}}}
+          }
+        },
+        {
           "id": "stat-card-action/pressable-cards",
           "description": "With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.",
-          "element": {"type":"StatCardAction","props":{}},
-          "unsupported": "Prop action is not a literal or binding."
+          "element": {
+            "type": "StatCard",
+            "props": {"pressable":true,"label":"Orders to process","value":"13"},
+            "slots": {"action":{"type":"StatCardAction","props":{"href":"/orders","children":"Process orders"}}}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop action is not a literal or binding.","Parent example does not contain StatCardAction."],
+      "readiness": "composable",
       "unsupported": [{"prop":"onPress","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -29351,14 +29555,15 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "steps/states",
-          "description": "Done steps show a check, the current step is highlighted and next steps are muted.",
-          "element": {"type":"Steps","props":{"currentStep":"parcels"}},
-          "unsupported": "Prop steps is not a literal or binding."
+          "id": "steps/sample",
+          "description": "A short, complete Steps.",
+          "element": {
+            "type": "Steps",
+            "props": {"aria-label":"Order","steps":[{"id":"address","label":"Address"},{"id":"payment","label":"Payment"}],"currentStep":"payment"}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop steps is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -29994,14 +30199,41 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "table-footer/in-a-card-with-two-lines-per-row",
-          "description": "Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar.",
-          "element": {"type":"TableFooter","props":{}},
-          "unsupported": "Mixed text and element children need explicit slots."
+          "id": "table-footer/sample",
+          "description": "A short, complete TableFooter.",
+          "element": {
+            "type": "Table",
+            "props": {"aria-label":"Hours"},
+            "children": [
+              {
+                "type": "TableHeader",
+                "props": {},
+                "children": [{"type":"TableRow","props":{},"children":[{"type":"TableHead","props":{"children":"Task"}},{"type":"TableHead","props":{"children":"Hours"}}]}]
+              },
+              {
+                "type": "TableBody",
+                "props": {},
+                "children": [
+                  {
+                    "type": "TableRow",
+                    "props": {},
+                    "children": [
+                      {"type":"TableCell","props":{},"children":[{"type":"TableTitle","props":{"detail":"Website redesign","children":"Design"}}]},
+                      {"type":"TableCell","props":{"children":"12"}}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "TableFooter",
+                "props": {},
+                "children": [{"type":"TableRow","props":{},"children":[{"type":"TableCell","props":{"children":"Total"}},{"type":"TableCell","props":{"children":"12"}}]}]
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain TableFooter."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -30313,14 +30545,41 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "table-title/in-a-card-with-two-lines-per-row",
-          "description": "Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar.",
-          "element": {"type":"TableTitle","props":{}},
-          "unsupported": "Mixed text and element children need explicit slots."
+          "id": "table-title/sample",
+          "description": "A short, complete TableTitle.",
+          "element": {
+            "type": "Table",
+            "props": {"aria-label":"Hours"},
+            "children": [
+              {
+                "type": "TableHeader",
+                "props": {},
+                "children": [{"type":"TableRow","props":{},"children":[{"type":"TableHead","props":{"children":"Task"}},{"type":"TableHead","props":{"children":"Hours"}}]}]
+              },
+              {
+                "type": "TableBody",
+                "props": {},
+                "children": [
+                  {
+                    "type": "TableRow",
+                    "props": {},
+                    "children": [
+                      {"type":"TableCell","props":{},"children":[{"type":"TableTitle","props":{"detail":"Website redesign","children":"Design"}}]},
+                      {"type":"TableCell","props":{"children":"12"}}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "TableFooter",
+                "props": {},
+                "children": [{"type":"TableRow","props":{},"children":[{"type":"TableCell","props":{"children":"Total"}},{"type":"TableCell","props":{"children":"12"}}]}]
+              }
+            ]
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Mixed text and element children need explicit slots.","Parent example does not contain TableTitle."],
+      "readiness": "composable",
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -30789,14 +31048,12 @@ export const manifest: KitManifest = {
       "state": {"type":"object","properties":{"value":{"type":"array","items":{"type":"string"},"description":"The tags, in order."}},"additionalProperties":false},
       "candidates": [
         {
-          "id": "tag-field/keywords",
-          "description": "Type a keyword and press Enter or a comma; paste a list to add several; Backspace removes the last one.",
-          "element": {"type":"TagField","props":{}},
-          "unsupported": "Prop value is not a literal or binding."
+          "id": "tag-field/sample",
+          "description": "A short, complete TagField.",
+          "element": {"type":"TagField","props":{"label":"Tags","value":["Urgent","Website"]}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop value is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
@@ -30994,6 +31251,15 @@ export const manifest: KitManifest = {
           "element": {"type":"TextField","props":{"label":"Email","type":"email","isRequired":true,"errorMessage":"Enter a valid email."}}
         },
         {
+          "id": "text-field/label-action",
+          "description": "`labelAction` sits at the end of the label row, for a secondary action such as a password reset link.",
+          "element": {
+            "type": "TextField",
+            "props": {"label":"Password","type":"password"},
+            "slots": {"labelAction":{"type":"Link","props":{"size":"label","href":"/forgot-password","children":"Forgot password?"}}}
+          }
+        },
+        {
           "id": "text-field/units-inside-the-field",
           "description": "`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName=\"text-end\"`. Single-line only. For parsed money use NumberField.",
           "element": {"type":"TextField","props":{"label":"Unit price","startAdornment":"€","endAdornment":"EUR","inputClassName":"text-end"}}
@@ -31011,7 +31277,6 @@ export const manifest: KitManifest = {
       ],
       "readiness": "composable",
       "readinessReasons": [
-        "Prop labelAction is not a literal or binding.",
         "Element props require an app binding or do not satisfy the exported props schema.",
         "Spread props require application code.",
         "Parent example does not contain TextField."
@@ -31059,14 +31324,16 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
-          "id": "thread-header/owner-and-more",
-          "description": "An owner picker and one menu keep the header calm; everything else goes in the menu.",
-          "element": {"type":"ThreadHeader","props":{}},
-          "unsupported": "Prop leading is not a literal or binding."
+          "id": "thread-header/sample",
+          "description": "A short, complete ThreadHeader.",
+          "element": {
+            "type": "ThreadHeader",
+            "props": {"title":"Alex","description":"Last seen today"},
+            "slots": {"leading":{"type":"Avatar","props":{"name":"Alex"}},"actions":{"type":"Button","props":{"size":"sm","children":"Assign"}}}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop leading is not a literal or binding.","Prop title is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
@@ -31120,14 +31387,21 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "tier-stepper/estimate-size",
-          "description": "Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate; the caption underneath reports the previous tier after a change.",
-          "element": {"type":"TierStepper","props":{}},
-          "unsupported": "Prop options is not a literal or binding."
+          "id": "tier-stepper/sample",
+          "description": "A short, complete TierStepper.",
+          "element": {
+            "type": "TierStepper",
+            "props": {
+              "label": "Seats",
+              "value": 10,
+              "options": [{"value":5,"label":"5 seats"},{"value":10,"label":"10 seats"},{"value":25,"label":"25 seats"}],
+              "minReason": "5 seats is the smallest plan",
+              "maxReason": "Contact us for more than 25 seats"
+            }
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop options is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [{"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -31194,14 +31468,12 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "time-field/labelled-time",
-          "description": "A visible label, an optional description and the editable segments.",
-          "element": {"type":"TimeField","props":{"granularity":"minute","size":"md"}},
-          "unsupported": "Prop value is not a literal or binding."
+          "id": "time-field/sample",
+          "description": "A short, complete TimeField.",
+          "element": {"type":"TimeField","props":{"label":"Start time","description":"In your own time zone"}}
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop value is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"errorMessage","reason":"Function or render prop; needs app code."},
@@ -31650,14 +31922,15 @@ export const manifest: KitManifest = {
       },
       "candidates": [
         {
-          "id": "time-slot-picker/beside-a-calendar#day",
-          "description": "The app gives the free times of the chosen day. From nine times on they are split in morning, afternoon and evening. A day without times says so and leads to the next one.",
-          "element": {"type":"TimeSlotPicker","props":{"hourCycle":"24","isGrouped":true,"isLoading":false,"isDisabled":false}},
-          "unsupported": "Prop value is not a literal or binding."
+          "id": "time-slot-picker/sample",
+          "description": "A short, complete TimeSlotPicker.",
+          "element": {
+            "type": "TimeSlotPicker",
+            "props": {"label":"Choose a time","slots":[{"start":"2026-10-12T09:00:00Z"},{"start":"2026-10-12T14:30:00Z"}],"timeZone":"Europe/Amsterdam"}
+          }
         }
       ],
-      "readiness": "documented",
-      "readinessReasons": ["Prop value is not a literal or binding.","Prop slots is not a literal or binding."],
+      "readiness": "composable",
       "unsupported": [
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
         {"prop":"slots[].start","reason":"Date is a runtime object, not a JSON object."},
@@ -32048,7 +32321,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop filters is not a literal or binding.","Prop display is not a literal or binding."],
+      "readinessReasons": ["Prop fields is not a literal or binding.","Prop layouts is not a literal or binding."],
       "unsupported": []
     },
     {

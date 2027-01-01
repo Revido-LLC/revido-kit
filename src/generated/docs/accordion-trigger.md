@@ -44,6 +44,29 @@ panel, and Enter, Space and pointer presses toggle it.
 | `type` | `"button" \| "submit" \| "reset"` | `'button'` | The behavior of the button when used in an HTML form. |
 | `value` | `string` |  | The value associated with the button's name when it's submitted with the form data. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AccordionTrigger, Accordion, AccordionItem, AccordionContent } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Accordion variant="bordered">
+      <AccordionItem id="delivery">
+        <AccordionTrigger>Delivery</AccordionTrigger>
+        <AccordionContent>Orders leave the same day.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem id="returns">
+        <AccordionTrigger>Returns</AccordionTrigger>
+        <AccordionContent>Send items back within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
 See [Accordion](https://kit.revido.co/components/accordion.md) for the complete composition.
 
 ## Examples
@@ -86,7 +109,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -141,7 +164,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `accordion-trigger/variants` — Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content. (documented: Element props require an app binding or do not satisfy the exported props schema.)
+- `accordion-trigger/sample` — A short, complete AccordionTrigger.
 
 ## Unsupported props
 

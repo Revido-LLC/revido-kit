@@ -105,6 +105,20 @@ cannot run in your app. `src` is never opened for a PDF: without `blob`, the `fa
 | `type` | `string` |  | Media type; the extension is used when absent. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { FilePreview } from "@revido/kit";
+
+export function Example() {
+  return (
+    <FilePreview src="/files/report.pdf" name="report.pdf" type="application/pdf" maxPages={3} />
+  );
+}
+```
+
 ## Examples
 
 ### Image
@@ -167,7 +181,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -227,7 +241,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `file-preview/image` — Shows image with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app. (documented: Prop src is not a literal or binding.)
+- `file-preview/sample` — A short, complete FilePreview.
 
 ## Unsupported props
 

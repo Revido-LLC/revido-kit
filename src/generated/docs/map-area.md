@@ -37,6 +37,24 @@ press through to the map. To let people draw or change an area, use MapAreaEdito
 | `showLabel` | `boolean` | `true` | Draw the name inside the area. With `onPress`, a hidden name still shows while it has keyboard focus. |
 | `tone` | `MapAreaTone` | `1` | Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapArea, MapProvider, MapView } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapArea label="Centre" points={[{ lat: 52.38, lng: 4.88 }, { lat: 52.38, lng: 4.92 }, { lat: 52.36, lng: 4.9 }]} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Delivery zones
@@ -90,7 +108,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -177,7 +195,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-area/delivery-zones` — One tone per zone, and the meaning in the name. Areas without onPress let every press through to the map. (documented: Prop defaultCenter is not a literal or binding.)
+- `map-area/sample` — A short, complete MapArea.
 
 ## Unsupported props
 

@@ -41,6 +41,20 @@ larger file preview when the content itself matters.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AttachmentChip } from "@revido/kit";
+
+export function Example() {
+  return (
+    <AttachmentChip item={{ id: "report", name: "report.pdf", type: "application/pdf", size: 248000 }} />
+  );
+}
+```
+
 ## Examples
 
 ### Ready draft
@@ -101,7 +115,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -283,7 +297,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `attachment-chip/ready-draft` — A queued document with a remove action. (documented: Prop item is not a literal or binding.)
+- `attachment-chip/sample` — A short, complete AttachmentChip.
 
 ## Unsupported props
 

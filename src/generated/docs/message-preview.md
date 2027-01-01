@@ -42,6 +42,22 @@ Consumers own provenance, pricing, drafts and every action.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { MessagePreview, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessagePreview heading="Alex" text="Can we meet on Monday?" supporting="10:24" onOpen={() => toast("Message opened")} />
+  );
+}
+```
+
 ## Examples
 
 ### Compact and comfortable
@@ -77,7 +93,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -176,7 +192,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-preview/compact-and-comfortable` — Shows compact and comfortable with MessagePreview. Use it for review a prepared reply before an explicit action. (documented: Prop onOpen is not settable; use component events/actions.)
+- `message-preview/sample` — A short, complete MessagePreview.
 
 ## Unsupported props
 

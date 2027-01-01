@@ -42,6 +42,22 @@ FilterBar. To let people type or pick the values use TagField or MultiComboBox.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { Chip, Avatar, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Chip leading={<Avatar name="Alex" size="xs" />} onRemove={() => toast("Alex removed")}>Alex</Chip>
+  );
+}
+```
+
 ## Examples
 
 ### People
@@ -86,7 +102,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -159,7 +175,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chip/people` — An avatar at the start, a remove button at the end. (documented: Prop leading is not a literal or binding.)
+- `chip/sample` — A short, complete Chip.
 
 ## Unsupported props
 

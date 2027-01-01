@@ -31,6 +31,25 @@ The font needs the Kit's stylesheet on the page (`@revido/kit/css` or `@revido/k
 | `theme` (required) | `KitThemeSnapshot` |  | Portable theme variables and display mode for this region. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { KitThemeScope, Button } from "@revido/kit";
+import { createKitThemeSnapshot, createTheme } from "@revido/kit/tokens";
+
+export function Example() {
+  const theme = createKitThemeSnapshot(createTheme({ name: "forest", colors: { brand: "#136F53" } }), "light");
+
+  return (
+    <KitThemeScope theme={theme}>
+      <Button>Save</Button>
+    </KitThemeScope>
+  );
+}
+```
+
 ## Examples
 
 ### Themed drawer

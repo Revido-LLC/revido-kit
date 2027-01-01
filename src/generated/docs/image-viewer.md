@@ -43,6 +43,23 @@ single file of any type use FilePreview; for a thumbnail row use AttachmentList.
 | `onIndexChange` | `((index: number) => void)` |  | Called with the new image index after navigation or a trigger press. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the lightbox opens or closes. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ImageViewer, ImageViewerTrigger, ImageViewerCounter } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+      <ImageViewerTrigger>View photos</ImageViewerTrigger>
+      <ImageViewerCounter />
+    </ImageViewer>
+  );
+}
+```
+
 ## Examples
 
 ### Gallery with captions
@@ -110,7 +127,7 @@ const [index, setIndex] = useState(0);
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -199,7 +216,7 @@ const [index, setIndex] = useState(0);
 
 ## Candidates
 
-- `image-viewer/gallery-with-captions` — Trigger buttons open the lightbox; the counter and caption follow the current image. (documented: Example requires local variables, functions or state.)
+- `image-viewer/sample` — A short, complete ImageViewer.
 
 ## Unsupported props
 

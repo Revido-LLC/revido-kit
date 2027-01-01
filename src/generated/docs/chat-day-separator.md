@@ -30,6 +30,20 @@ Quiet date text that stays in view while its day scrolls. It covers messages onl
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ChatDaySeparator } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ChatDaySeparator>Today</ChatDaySeparator>
+  );
+}
+```
+
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
 ## Examples
@@ -71,7 +85,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -101,7 +115,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-day-separator/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatDaySeparator.)
+- `chat-day-separator/sample` — A short, complete ChatDaySeparator.
 
 ## Unsupported props
 

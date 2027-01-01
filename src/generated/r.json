@@ -5404,7 +5404,7 @@
         {
           "path": "components/image-viewer-counter.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/image-viewer-counter\nimport { ImageViewerCounter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ImageViewerCounter />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/image-viewer-counter\nimport { ImageViewerCounter, ImageViewer, ImageViewerTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ImageViewer items={[{ src: \"/images/front.jpg\", alt: \"Front of the house\" }, { src: \"/images/garden.jpg\", alt: \"Garden\" }]}>\n      <ImageViewerTrigger>View photos</ImageViewerTrigger>\n      <ImageViewerCounter />\n    </ImageViewer>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6628,7 +6628,7 @@
         {
           "path": "components/message-copy-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-copy-button\nimport { MessageCopyButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageCopyButton text=\"The assistant answer\" />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-copy-button\nimport { MessageCopyButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageCopyButton text=\"Orders leave the same day.\" />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8289,7 +8289,7 @@
         {
           "path": "components/record-card.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-card\n// Supply your own: recordSummary\nimport { RecordCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={recordSummary} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-card\nimport { RecordCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={{ type: \"project\", id: \"p1\", title: \"Website redesign\", identifier: \"WEB-1\", leading: { kind: \"status\", category: \"in-progress\" }, status: { label: \"In progress\", category: \"in-progress\" }, fields: [] }} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8497,7 +8497,7 @@
         {
           "path": "components/record-peek.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-peek\n// Supply your own: recordSummary, loadDetail, closePeek\nimport { RecordPeek } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-peek\nimport { RecordPeek, type RecordSummary } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const summary: RecordSummary = { type: \"project\", id: \"p1\", title: \"Website redesign\", leading: { kind: \"status\", category: \"todo\" }, fields: [] };\n  const [open, setOpen] = useState<RecordSummary | null>(summary);\n\n  return (\n    <RecordPeek summary={open} loadDetail={async () => ({ status: \"ok\", detail: { sections: [] } })} onClose={() => setOpen(null)} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8828,7 +8828,7 @@
         {
           "path": "components/review-summary-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-summary-button\nimport { ReviewSummaryButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-summary-button\nimport { ReviewSummaryButton, ReviewRow, ReviewValues } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n      <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n    </ReviewRow>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8855,7 +8855,7 @@
         {
           "path": "components/review-values.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-values\nimport { ReviewValues } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewValues items={[{ label: \"Status\", value: \"Ready\" }]} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-values\nimport { ReviewValues, ReviewRow, ReviewSummaryButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n      <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n    </ReviewRow>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10218,7 +10218,7 @@
         {
           "path": "components/table-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-footer\nimport { TableFooter, Table, TableRow, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-footer\nimport { TableFooter, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table aria-label=\"Hours\">\n      <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>\n      <TableBody><TableRow><TableCell><TableTitle detail=\"Website redesign\">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>\n      <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>\n    </Table>\n  );\n}\n"
         }
       ],
       "meta": {

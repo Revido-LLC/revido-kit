@@ -38,6 +38,24 @@ header or padding of its own. The content scrolls inside the sheet, so sticky he
 | `sidebar` | `ReactNode` |  | App navigation at the starting side, normally a `Sidebar`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AppFrame, SidebarProvider, Sidebar, SidebarContent, SidebarItem, PageContent, Page, PageHeader } from "@revido/kit";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <AppFrame sidebar={<Sidebar aria-label="Main"><SidebarContent><SidebarItem href="/projects" isActive>Projects</SidebarItem></SidebarContent></Sidebar>}>
+        <PageContent><Page><PageHeader title="Projects" /></Page></PageContent>
+      </AppFrame>
+    </SidebarProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Edge to edge
@@ -98,7 +116,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -153,7 +171,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `app-frame/edge-to-edge` — The default look: the page fills everything beside the sidebar and scrolls on its own. (documented: Element div is outside the Kit catalog.)
+- `app-frame/sample` — A short, complete AppFrame.
 
 ## Unsupported props
 

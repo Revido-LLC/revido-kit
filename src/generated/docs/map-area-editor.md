@@ -44,6 +44,27 @@ wrap on a phone. Use it for delivery zones and service areas; to only show areas
 | `others` | `readonly { id: string; label: string; points: readonly LatLng[]; tone?: MapAreaTone; }[]` | `[]` | Areas shown for reference, such as the neighbouring zones. They cannot be changed here. |
 | `tone` | `MapAreaTone` | `1` | Colour of the area, from 1 to 8. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { MapAreaEditor, MapProvider } from "@revido/kit/map";
+import { useState } from "react";
+
+export function Example() {
+  const [points, setPoints] = useState([{ lat: 52.38, lng: 4.88 }, { lat: 52.38, lng: 4.92 }, { lat: 52.36, lng: 4.9 }]);
+
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapAreaEditor label="Delivery area" value={points} onChange={setPoints} />
+    </MapProvider>
+  );
+}
+```
+
 ## Examples
 
 ### New area
@@ -116,7 +137,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -295,7 +316,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-area-editor/new-area` — An empty value starts a new area at `defaultCenter`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone. (documented: Example requires local variables, functions or state.)
+- `map-area-editor/sample` — A short, complete MapAreaEditor.
 
 ## Unsupported props
 

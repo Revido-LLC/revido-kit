@@ -40,6 +40,20 @@ Use it inside `CardContent` for connection status, account details and similar f
 | `layout` | `"stacked" \| "inline"` | `"stacked"` | `stacked`: each term above its value. `inline`: terms in one column, values aligned in the next; `columns` does not apply. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { DescriptionList } from "@revido/kit";
+
+export function Example() {
+  return (
+    <DescriptionList items={[{ term: "Status", details: "Paid" }, { term: "Due date", details: "12 October" }]} />
+  );
+}
+```
+
 ## Examples
 
 ### In a settings card
@@ -119,7 +133,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -199,7 +213,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `description-list/in-a-settings-card` — Inside CardContent: the card owns the padding and the list adds none. Values can hold a Badge, a Link or a Button. (documented: Prop items is not a literal or binding.)
+- `description-list/sample` — A short, complete DescriptionList.
 
 ## Unsupported props
 

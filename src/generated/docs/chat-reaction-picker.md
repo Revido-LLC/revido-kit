@@ -61,6 +61,25 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 | `triggerRef` | `RefObject<Element>` |  | The ref for the element which the popover positions itself with respect to. When used within a trigger component such as DialogTrigger, MenuTrigger, Select, etc., this is set automatically. It is only required when used standalone. |
 | `UNSTABLE_portalContainer` | `Element` | `document.body` | **Deprecated:** - Use a parent UNSAFE_PortalProvider to set your portal container instead.. The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { ChatReactionPicker } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [emoji, setEmoji] = useState("👍");
+
+  return (
+    <ChatReactionPicker value={emoji} onChange={(next) => setEmoji(next ?? "")} inline />
+  );
+}
+```
+
 ## Examples
 
 ### Quick reactions
@@ -91,7 +110,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -221,7 +240,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-reaction-picker/quick-reactions` — Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger. (documented: Prop value is not a literal or binding.)
+- `chat-reaction-picker/sample` — A short, complete ChatReactionPicker.
 
 ## Unsupported props
 

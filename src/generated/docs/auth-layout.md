@@ -41,6 +41,23 @@ authentication in the app. Use Page inside an authenticated app shell.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AuthLayout, TextField, Button } from "@revido/kit";
+
+export function Example() {
+  return (
+    <AuthLayout title="Sign in" description="Use your work email." layout="centered">
+      <TextField label="Email" type="email" />
+      <Button type="submit">Continue</Button>
+    </AuthLayout>
+  );
+}
+```
+
 ## Examples
 
 ### Sign in
@@ -98,7 +115,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -177,7 +194,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `auth-layout/sign-in` — Shows sign in with AuthLayout. Use it for sign-in, account recovery and workspace setup outside the application shell. (documented: Prop header is not a literal or binding.)
+- `auth-layout/sample` — A short, complete AuthLayout.
 
 ## Unsupported props
 

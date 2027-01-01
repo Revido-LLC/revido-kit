@@ -57,6 +57,20 @@ Use `variant="plain"` in the header of a composer. For a single list use Recipie
 | `value` | `RecipientFieldsValue` |  | People per line. |
 | `variant` | `"field" \| "plain"` | `"field"` | `field` has a frame; `plain` is a row without one, for the top of a composer. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecipientFields } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecipientFields defaultValue={{ to: [{ email: "alex@example.com", name: "Alex" }] }} suggestions={[{ email: "sam@example.com", name: "Sam" }]} />
+  );
+}
+```
+
 ## Examples
 
 ### Composer rows
@@ -121,7 +135,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -381,7 +395,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `recipient-fields/composer-rows` — `variant="plain"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc. (documented: Example requires local variables, functions or state.)
+- `recipient-fields/sample` — A short, complete RecipientFields.
 
 ## Unsupported props
 

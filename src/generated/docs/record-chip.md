@@ -184,6 +184,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `record-chip/every-record-type` — Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.
+- `record-chip/preview-and-loading` — Shows preview and loading with RecordChip. Use it for name a known, available record or person inside a message.
 - `record-chip/compact-anatomy` — One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.
 - `record-chip/light-and-dark` — Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.
 

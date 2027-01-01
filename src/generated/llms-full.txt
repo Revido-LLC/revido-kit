@@ -465,6 +465,29 @@ every part through the Accordion style context.
 | `variant` | `"default" \| "bordered" \| "flush"` | `"default"` | Frame treatment. `default` separates items with hairlines, `bordered` adds a card frame, `flush` removes both for accordions nested in padded content. |
 | `render` | `DOMRenderFunction<"div", DisclosureGroupRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Accordion variant="bordered">
+      <AccordionItem id="delivery">
+        <AccordionTrigger>Delivery</AccordionTrigger>
+        <AccordionContent>Orders leave the same day.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem id="returns">
+        <AccordionTrigger>Returns</AccordionTrigger>
+        <AccordionContent>Send items back within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
 ## Examples
 
 ### Variants
@@ -571,7 +594,7 @@ const [keys, setKeys] = useState<Set<string>>(new Set(["general"]));
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -658,7 +681,7 @@ const [keys, setKeys] = useState<Set<string>>(new Set(["general"]));
 
 ## Candidates
 
-- `accordion/variants` — Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content. (documented: Element props require an app binding or do not satisfy the exported props schema.)
+- `accordion/sample` — A short, complete Accordion.
 
 ## Unsupported props
 
@@ -712,6 +735,29 @@ wired by React Aria from the surrounding Disclosure.
 | `render` | `DOMRenderFunction<"div", DisclosurePanelRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `role` | `"group" \| "region"` | `'group'` | The accessibility role for the disclosure's panel. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AccordionContent, Accordion, AccordionItem, AccordionTrigger } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Accordion variant="bordered">
+      <AccordionItem id="delivery">
+        <AccordionTrigger>Delivery</AccordionTrigger>
+        <AccordionContent>Orders leave the same day.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem id="returns">
+        <AccordionTrigger>Returns</AccordionTrigger>
+        <AccordionContent>Send items back within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
 See [Accordion](https://kit.revido.co/components/accordion.md) for the complete composition.
 
 ## Examples
@@ -754,7 +800,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -788,7 +834,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `accordion-content/variants` — Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content. (documented: Element props require an app binding or do not satisfy the exported props schema.)
+- `accordion-content/sample` — A short, complete AccordionContent.
 
 ## Unsupported props
 
@@ -838,6 +884,29 @@ Compose an `AccordionTrigger` and an `AccordionContent` inside. Pass
 | `onExpandedChange` | `((isExpanded: boolean) => void)` |  | Handler that is called when the disclosure's expanded state changes. |
 | `render` | `DOMRenderFunction<"div", DisclosureRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AccordionItem, Accordion, AccordionTrigger, AccordionContent } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Accordion variant="bordered">
+      <AccordionItem id="delivery">
+        <AccordionTrigger>Delivery</AccordionTrigger>
+        <AccordionContent>Orders leave the same day.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem id="returns">
+        <AccordionTrigger>Returns</AccordionTrigger>
+        <AccordionContent>Send items back within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
 See [Accordion](https://kit.revido.co/components/accordion.md) for the complete composition.
 
 ## Examples
@@ -880,7 +949,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -931,7 +1000,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `accordion-item/variants` — Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content. (documented: Element props require an app binding or do not satisfy the exported props schema.)
+- `accordion-item/sample` — A short, complete AccordionItem.
 
 ## Unsupported props
 
@@ -987,6 +1056,29 @@ panel, and Enter, Space and pointer presses toggle it.
 | `type` | `"button" \| "submit" \| "reset"` | `'button'` | The behavior of the button when used in an HTML form. |
 | `value` | `string` |  | The value associated with the button's name when it's submitted with the form data. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AccordionTrigger, Accordion, AccordionItem, AccordionContent } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Accordion variant="bordered">
+      <AccordionItem id="delivery">
+        <AccordionTrigger>Delivery</AccordionTrigger>
+        <AccordionContent>Orders leave the same day.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem id="returns">
+        <AccordionTrigger>Returns</AccordionTrigger>
+        <AccordionContent>Send items back within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
 See [Accordion](https://kit.revido.co/components/accordion.md) for the complete composition.
 
 ## Examples
@@ -1029,7 +1121,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -1084,7 +1176,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `accordion-trigger/variants` — Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content. (documented: Element props require an app binding or do not satisfy the exported props schema.)
+- `accordion-trigger/sample` — A short, complete AccordionTrigger.
 
 ## Unsupported props
 
@@ -2611,6 +2703,7 @@ Usage fragment · Supply the application values shown below.
 
 - `amount/signs-and-tones` — Shows signs and tones with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
 - `amount/money-percent-and-units` — Shows money, percent and units with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
+- `amount/in-a-stat-and-a-table-cell#balance` — Shows in a stat and a table cell with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
 - `amount/missing-value` — Shows missing value with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
 
 ## Unsupported props
@@ -2862,6 +2955,24 @@ header or padding of its own. The content scrolls inside the sheet, so sticky he
 | `sidebar` | `ReactNode` |  | App navigation at the starting side, normally a `Sidebar`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AppFrame, SidebarProvider, Sidebar, SidebarContent, SidebarItem, PageContent, Page, PageHeader } from "@revido/kit";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <AppFrame sidebar={<Sidebar aria-label="Main"><SidebarContent><SidebarItem href="/projects" isActive>Projects</SidebarItem></SidebarContent></Sidebar>}>
+        <PageContent><Page><PageHeader title="Projects" /></Page></PageContent>
+      </AppFrame>
+    </SidebarProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Edge to edge
@@ -2922,7 +3033,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -2977,7 +3088,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `app-frame/edge-to-edge` — The default look: the page fills everything beside the sidebar and scrolls on its own. (documented: Element div is outside the Kit catalog.)
+- `app-frame/sample` — A short, complete AppFrame.
 
 ## Unsupported props
 
@@ -3300,6 +3411,20 @@ larger file preview when the content itself matters.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AttachmentChip } from "@revido/kit";
+
+export function Example() {
+  return (
+    <AttachmentChip item={{ id: "report", name: "report.pdf", type: "application/pdf", size: 248000 }} />
+  );
+}
+```
+
 ## Examples
 
 ### Ready draft
@@ -3360,7 +3485,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -3542,7 +3667,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `attachment-chip/ready-draft` — A queued document with a remove action. (documented: Prop item is not a literal or binding.)
+- `attachment-chip/sample` — A short, complete AttachmentChip.
 
 ## Unsupported props
 
@@ -3595,6 +3720,25 @@ A wrapping row of draft chips or sent file cards. Use chips beneath a composer a
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AttachmentList } from "@revido/kit";
+
+export function Example() {
+  return (
+    <AttachmentList
+      items={[
+        { id: "report", name: "report.pdf", type: "application/pdf", size: 248000 },
+        { id: "notes", name: "notes.txt", type: "text/plain", size: 1200 },
+      ]}
+    />
+  );
+}
+```
+
 See [AttachmentChip](https://kit.revido.co/components/attachment-chip.md) for the complete composition.
 
 ## Examples
@@ -3627,7 +3771,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -3822,7 +3966,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `attachment-list/ready-draft` — A queued document with a remove action. (documented: Prop item is not a literal or binding.)
+- `attachment-list/sample` — A short, complete AttachmentList.
 
 ## Unsupported props
 
@@ -3888,6 +4032,26 @@ Usage fragment · Supply the application values shown below.
 | `unavailableLabel` | `string` | `"Preview unavailable"` | Unavailable heading. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { AttachmentPreview } from "@revido/kit";
+
+export function Example() {
+  return (
+    <AttachmentPreview
+      item={{ id: "notes", name: "notes.txt", type: "text/plain", size: 1200 }}
+      content={{ kind: "text", text: "Call the supplier on Monday." }}
+      onOpenChange={() => {}}
+    />
+  );
+}
+```
 
 ## Examples
 
@@ -3964,7 +4128,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -4377,7 +4541,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `attachment-preview/plain-text` — Wrapped monospace text stays readable and signals a truncated response. (documented: Example requires local variables, functions or state.)
+- `attachment-preview/sample` — A short, complete AttachmentPreview.
 
 ## Unsupported props
 
@@ -4687,6 +4851,23 @@ authentication in the app. Use Page inside an authenticated app shell.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AuthLayout, TextField, Button } from "@revido/kit";
+
+export function Example() {
+  return (
+    <AuthLayout title="Sign in" description="Use your work email." layout="centered">
+      <TextField label="Email" type="email" />
+      <Button type="submit">Continue</Button>
+    </AuthLayout>
+  );
+}
+```
+
 ## Examples
 
 ### Sign in
@@ -4744,7 +4925,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -4823,7 +5004,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `auth-layout/sign-in` — Shows sign in with AuthLayout. Use it for sign-in, account recovery and workspace setup outside the application shell. (documented: Prop header is not a literal or binding.)
+- `auth-layout/sample` — A short, complete AuthLayout.
 
 ## Unsupported props
 
@@ -6139,6 +6320,27 @@ properties and StatGroup for unrelated metrics.
 | `subtotalAfter` | `readonly string[]` |  | Intermediate results: line ids after which a hairline subtotal rule is drawn. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Breakdown } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Breakdown
+      aria-label="Order total"
+      lines={[
+        { id: "price", label: "Price", value: "€ 100.00" },
+        { id: "vat", label: "VAT", value: "€ 21.00", operator: "plus" },
+      ]}
+      result={{ id: "total", label: "Total", value: "€ 121.00" }}
+    />
+  );
+}
+```
+
 ## Examples
 
 ### Operators and result
@@ -6198,7 +6400,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -6366,7 +6568,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `breakdown/operators-and-result` — Shows operators and result with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements. (documented: Prop lines is not a literal or binding.)
+- `breakdown/sample` — A short, complete Breakdown.
 
 ## Unsupported props
 
@@ -6420,6 +6622,25 @@ or for page-level primary actions (use PageHeader actions).
 | `isOpen` | `boolean` |  | Controlled visibility. Defaults to `count > 0`. |
 | `overflowActions` | `ReactNode` |  | `MenuItem`s for the ⋯ menu. The menu button only shows when this is set. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { BulkActionBar, Button } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [count, setCount] = useState(3);
+
+  return (
+    <BulkActionBar count={count} onClear={() => setCount(0)} actions={<Button size="sm">Archive</Button>} />
+  );
+}
+```
+
 ## Examples
 
 ### With a selection
@@ -6448,7 +6669,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -6511,7 +6732,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `bulk-action-bar/with-a-selection#rows` — Visible actions plus an overflow menu. Pass `useBulkActionBarInset()` as the scroll container's style so the last row stays visible. (documented: Element div is outside the Kit catalog.)
+- `bulk-action-bar/sample` — A short, complete BulkActionBar.
 
 ## Unsupported props
 
@@ -9614,6 +9835,20 @@ Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply acc
 | `trailing` | `ReactNode` |  | Content placed after the main label in chat composer shell; use it for metadata or a secondary control. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ChatComposerShell, Textarea, Button } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ChatComposerShell editor={<Textarea aria-label="Message" />} trailing={<Button size="sm">Send</Button>} />
+  );
+}
+```
+
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
 ## Examples
@@ -9650,7 +9885,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -9696,7 +9931,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-composer-shell/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatComposerShell.)
+- `chat-composer-shell/sample` — A short, complete ChatComposerShell.
 
 ## Unsupported props
 
@@ -9735,6 +9970,20 @@ Quiet date text that stays in view while its day scrolls. It covers messages onl
 |---|---|---|---|
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ChatDaySeparator } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ChatDaySeparator>Today</ChatDaySeparator>
+  );
+}
+```
 
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
@@ -9777,7 +10026,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -9807,7 +10056,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-day-separator/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatDaySeparator.)
+- `chat-day-separator/sample` — A short, complete ChatDaySeparator.
 
 ## Unsupported props
 
@@ -9861,6 +10110,22 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
 | `replyShortcut` | `boolean` |  | Opt in to R on the focused bubble. Never intercepts nested controls/editors. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { ChatMessageActions, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ChatMessageActions onReply={() => toast("Reply")} items={[{ id: "copy", label: "Copy", onPress: () => toast("Copied") }]} />
+  );
+}
+```
+
 ## Examples
 
 ### Message actions
@@ -9892,7 +10157,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -10198,7 +10463,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-message-actions/message-actions` — Shows message actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow. (documented: Prop actions is not a literal or binding.)
+- `chat-message-actions/sample` — A short, complete ChatMessageActions.
+- `chat-message-actions/disabled-actions` — Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.
 
 ## Unsupported props
 
@@ -10419,6 +10685,25 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 | `triggerRef` | `RefObject<Element>` |  | The ref for the element which the popover positions itself with respect to. When used within a trigger component such as DialogTrigger, MenuTrigger, Select, etc., this is set automatically. It is only required when used standalone. |
 | `UNSTABLE_portalContainer` | `Element` | `document.body` | **Deprecated:** - Use a parent UNSAFE_PortalProvider to set your portal container instead.. The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { ChatReactionPicker } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [emoji, setEmoji] = useState("👍");
+
+  return (
+    <ChatReactionPicker value={emoji} onChange={(next) => setEmoji(next ?? "")} inline />
+  );
+}
+```
+
 ## Examples
 
 ### Quick reactions
@@ -10449,7 +10734,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -10579,7 +10864,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-reaction-picker/quick-reactions` — Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger. (documented: Prop value is not a literal or binding.)
+- `chat-reaction-picker/sample` — A short, complete ChatReactionPicker.
 
 ## Unsupported props
 
@@ -10782,6 +11067,20 @@ A quiet event between sender groups; event sentences are consumer-owned and shou
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ChatSystemNotice } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>
+  );
+}
+```
+
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
 ## Examples
@@ -10818,7 +11117,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -10848,7 +11147,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-system-notice/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatSystemNotice.)
+- `chat-system-notice/sample` — A short, complete ChatSystemNotice.
 
 ## Unsupported props
 
@@ -11115,6 +11414,20 @@ Unread boundary. Count is a snapshot from the consumer's read cursor, independen
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ChatUnreadDivider } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>
+  );
+}
+```
+
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
 ## Examples
@@ -11151,7 +11464,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -11188,7 +11501,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-unread-divider/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatUnreadDivider.)
+- `chat-unread-divider/sample` — A short, complete ChatUnreadDivider.
 
 ## Unsupported props
 
@@ -12127,6 +12440,22 @@ FilterBar. To let people type or pick the values use TagField or MultiComboBox.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { Chip, Avatar, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Chip leading={<Avatar name="Alex" size="xs" />} onRemove={() => toast("Alex removed")}>Alex</Chip>
+  );
+}
+```
+
 ## Examples
 
 ### People
@@ -12171,7 +12500,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -12244,7 +12573,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chip/people` — An avatar at the start, a remove button at the end. (documented: Prop leading is not a literal or binding.)
+- `chip/sample` — A short, complete Chip.
 
 ## Unsupported props
 
@@ -12291,6 +12620,22 @@ Numbered source marker with a read-only preview and a source-open action.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `locator` | `string` |  | Optional source location included in the accessible name. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { CitationMarker, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <CitationMarker number={1} title="Delivery terms" passage="Orders leave the same day." locator="Page 2" onOpen={() => toast("Source opened")} />
+  );
+}
+```
+
 ## Examples
 
 ### Cited reason
@@ -12317,7 +12662,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -12372,7 +12717,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `citation-marker/cited-reason` — Shows cited reason with CitationMarker. Use it to show a numbered source beside a decision reason or agent contribution. (documented: Prop onOpen is not settable; use component events/actions.)
+- `citation-marker/sample` — A short, complete CitationMarker.
 
 ## Unsupported props
 
@@ -15448,6 +15793,22 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
 | `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { CommandTrigger, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <CommandTrigger label="Search" shortcut="⌘ K" onPress={() => toast("Search opened")} />
+  );
+}
+```
+
 ## Examples
 
 ### Shell search
@@ -15472,7 +15833,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -15674,7 +16035,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `command-trigger/shell-search` — Shows shell search with CommandTrigger. Use it for global navigation or command search. (documented: Prop onPress is not settable; use component events/actions.)
+- `command-trigger/sample` — A short, complete CommandTrigger.
 
 ## Unsupported props
 
@@ -15852,6 +16213,22 @@ The composer's sheet without an editor: a prepared reply as plain text, with Edi
 | `minHeight` | `number` | `64` | Minimum text height in CSS pixels. Give EditorComposer the same. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ComposerSurface, Textarea } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ComposerSurface header="New message">
+      <Textarea aria-label="Message" variant="ghost" />
+    </ComposerSurface>
+  );
+}
+```
+
 ## Examples
 
 ### Prepared reply
@@ -15882,7 +16259,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -15959,7 +16336,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `composer-surface/prepared-reply#reply` — Edit puts an EditorComposer with the same elevation and header in its place; the text does not move. (documented: Prop header is not a literal or binding.)
+- `composer-surface/sample` — A short, complete ComposerSurface.
 
 ## Unsupported props
 
@@ -17420,6 +17797,22 @@ Use `ListRow` for tasks and records with properties, and `ListRowButton` outside
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `object` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ConversationRow, ListView, Avatar } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ListView aria-label="Inbox">
+      <ConversationRow id="alex" title="Alex" preview="Can we meet on Monday?" time="10:24" leading={<Avatar name="Alex" />} isUnread />
+    </ListView>
+  );
+}
+```
+
 ## Examples
 
 ### Inbox
@@ -17471,7 +17864,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -17622,7 +18015,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `conversation-row/inbox` — Unread, prepared and answered conversations. Point at a row, or select it, to see its actions. (documented: Prop items is not a literal or binding.)
+- `conversation-row/sample` — A short, complete ConversationRow.
+- `conversation-row/two-preview-lines` — `comfortable` shows more of the message where the list has room.
 
 ## Unsupported props
 
@@ -18689,6 +19083,22 @@ pages; this footer intentionally shows no page numbers or size picker.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { CursorPagination, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <CursorPagination hasPrevious hasNext summary="21–40 of 96" onPrevious={() => toast("Previous page")} onNext={() => toast("Next page")} />
+  );
+}
+```
+
 See [Pagination](https://kit.revido.co/components/pagination.md) for the complete composition.
 
 ## Examples
@@ -18718,7 +19128,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -18802,7 +19212,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `cursor-pagination/numbered-pages` — Shows numbered pages with Pagination. Use it for finite result sets in tables and lists. (documented: Prop page is not a literal or binding.)
+- `cursor-pagination/sample` — A short, complete CursorPagination.
 
 ## Unsupported props
 
@@ -18880,6 +19290,34 @@ label/empty-state props still take precedence. The complete catalog is in
 | `virtualize` | `boolean` | `true` | Windowing can be disabled for short tables. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { DataGrid, EmptyState } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [rows, setRows] = useState([{ id: "1", name: "Design", hours: 12 }, { id: "2", name: "Build", hours: 30 }]);
+
+  return (
+    <DataGrid
+      aria-label="Hours"
+      data={rows}
+      columns={[
+        { id: "name", header: "Task", kind: "text", getValue: (row) => row.name },
+        { id: "hours", header: "Hours", kind: "number", getValue: (row) => row.hours },
+      ]}
+      emptyState={<EmptyState density="compact" icon="inbox" title="No tasks yet" description="Add a task to plan hours." />}
+      onCellCommit={async ({ rowId, columnId, value }) => setRows(rows.map((row) => (row.id === rowId ? { ...row, [columnId]: value } : row)))}
+    />
+  );
+}
+```
 
 ## Examples
 
@@ -21341,6 +21779,20 @@ ago" keeps counting. To choose a date use DatePicker; for text outside a compone
 | `timeZone` | `string` | `the zone of the browser` | IANA zone, for example the one of the project. **Throws:** RangeError for an unknown zone: a wrong time would go unseen. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { DateText } from "@revido/kit";
+
+export function Example() {
+  return (
+    <DateText value="2026-10-12T09:30:00Z" format="dateTime" timeZone="Europe/Amsterdam" />
+  );
+}
+```
+
 ## Examples
 
 ### Formats
@@ -21377,7 +21829,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -21456,7 +21908,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `date-text/formats#date-text` — `auto` counts within the last week and then writes the date. The other formats never switch. (documented: Prop value is not a literal or binding.)
+- `date-text/sample` — A short, complete DateText.
 
 ## Unsupported props
 
@@ -21507,6 +21959,20 @@ Use it inside `CardContent` for connection status, account details and similar f
 | `columns` | `DescriptionListColumns` | `"auto"` | How many columns to use, decided by the list's own container width. `"auto"` (default): one column, two from `md` (28rem). `1`: always one. `2`: two from `xs` (20rem), for a half-width column of a drawer. `3`: two from `xs`, three from `xl` (36rem). |
 | `layout` | `"stacked" \| "inline"` | `"stacked"` | `stacked`: each term above its value. `inline`: terms in one column, values aligned in the next; `columns` does not apply. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { DescriptionList } from "@revido/kit";
+
+export function Example() {
+  return (
+    <DescriptionList items={[{ term: "Status", details: "Paid" }, { term: "Due date", details: "12 October" }]} />
+  );
+}
+```
 
 ## Examples
 
@@ -21587,7 +22053,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -21667,7 +22133,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `description-list/in-a-settings-card` — Inside CardContent: the card owns the padding and the list adds none. Values can hold a Badge, a Link or a Button. (documented: Prop items is not a literal or binding.)
+- `description-list/sample` — A short, complete DescriptionList.
 
 ## Unsupported props
 
@@ -30257,6 +30723,22 @@ Configure reference search, chip rendering and navigation once for an app or pro
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Turns a stored media path into a URL the browser can load, such as a signed one. |
 | `sources` | `ReferenceSource<unknown>[]` | `emptySources` | Sources that find and resolve mentions and linked records. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { EditorProvider, EditorReadOnly } from "@revido/kit/editor";
+
+export function Example() {
+  return (
+    <EditorProvider>
+      <EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "Call the supplier." }] }] }} />
+    </EditorProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Per-project setup
@@ -30309,7 +30791,7 @@ const projectSources = [
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/editor`
 
@@ -30403,7 +30885,7 @@ const projectSources = [
 
 ## Candidates
 
-- `editor-provider/delivery-brief` — Edit a Markdown document with task items and a formatting menu. (documented: Parent example does not contain EditorProvider.)
+- `editor-provider/sample` — A short, complete EditorProvider.
 
 ## Unsupported props
 
@@ -33122,6 +33604,20 @@ cannot run in your app. `src` is never opened for a PDF: without `blob`, the `fa
 | `type` | `string` |  | Media type; the extension is used when absent. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { FilePreview } from "@revido/kit";
+
+export function Example() {
+  return (
+    <FilePreview src="/files/report.pdf" name="report.pdf" type="application/pdf" maxPages={3} />
+  );
+}
+```
+
 ## Examples
 
 ### Image
@@ -33184,7 +33680,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -33244,7 +33740,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `file-preview/image` — Shows image with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app. (documented: Prop src is not a literal or binding.)
+- `file-preview/sample` — A short, complete FilePreview.
 
 ## Unsupported props
 
@@ -33309,6 +33805,25 @@ PDFs use the browser's own viewer until the app calls `setPdfLoader`; see `FileP
 | `type` | `string` |  | Media type; extension in `name` is used when absent. |
 | `typeLabel` | `string` |  | Optional explicit type badge label (e.g. `"Signed PDF"`). Defaults to `filePreviewTypeLabel(type, name)`. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { FilePreviewDialog } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [isOpen, setIsOpen] = useState(true);
+
+  return (
+    <FilePreviewDialog isOpen={isOpen} onOpenChange={setIsOpen} title="Report" name="report.pdf" src="/files/report.pdf" type="application/pdf" />
+  );
+}
+```
+
 ## Examples
 
 ### Image spotlight
@@ -33369,7 +33884,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -33523,7 +34038,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `file-preview-dialog/image-spotlight` — Shows an image inside the spotlight dialog with type badge and metadata. (documented: Prop isOpen is not a literal or binding.)
+- `file-preview-dialog/sample` — A short, complete FilePreviewDialog.
 
 ## Unsupported props
 
@@ -35753,6 +36268,20 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
 | `mention` | `boolean` | `false` | Treat the trigger as a mention when its loaded preview describes the linked entity. |
 | `triggerOpensDialog` | `boolean` | `true` | Whether activating a mention trigger opens a dialog; set false for a hover-only preview. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { HoverCard, Link } from "@revido/kit";
+
+export function Example() {
+  return (
+    <HoverCard trigger={<Link href="/people/alex">Alex</Link>}>Designer in the web team</HoverCard>
+  );
+}
+```
+
 ## Examples
 
 ### Mention preview
@@ -35789,7 +36318,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -35844,7 +36373,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `hover-card/mention-preview` — Shows mention preview with HoverCard. Use it to show a read-only record preview from a mention or row. (documented: Prop trigger is not a literal or binding.)
+- `hover-card/sample` — A short, complete HoverCard.
 
 ---
 
@@ -36374,6 +36903,23 @@ single file of any type use FilePreview; for a thumbnail row use AttachmentList.
 | `onIndexChange` | `((index: number) => void)` |  | Called with the new image index after navigation or a trigger press. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the lightbox opens or closes. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ImageViewer, ImageViewerTrigger, ImageViewerCounter } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+      <ImageViewerTrigger>View photos</ImageViewerTrigger>
+      <ImageViewerCounter />
+    </ImageViewer>
+  );
+}
+```
+
 ## Examples
 
 ### Gallery with captions
@@ -36441,7 +36987,7 @@ const [index, setIndex] = useState(0);
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -36530,7 +37076,7 @@ const [index, setIndex] = useState(0);
 
 ## Candidates
 
-- `image-viewer/gallery-with-captions` — Trigger buttons open the lightbox; the counter and caption follow the current image. (documented: Example requires local variables, functions or state.)
+- `image-viewer/sample` — A short, complete ImageViewer.
 
 ## Unsupported props
 
@@ -36572,6 +37118,23 @@ elsewhere too.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ImageViewerCounter, ImageViewer, ImageViewerTrigger } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+      <ImageViewerTrigger>View photos</ImageViewerTrigger>
+      <ImageViewerCounter />
+    </ImageViewer>
+  );
+}
+```
+
 See [ImageViewer](https://kit.revido.co/components/image-viewer.md) for the complete composition.
 
 ## Examples
@@ -36583,7 +37146,10 @@ Shows ImageViewerCounter in the ImageViewer pattern. Use it when composing that 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ImageViewerCounter />
+<ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+  <ImageViewerTrigger>View photos</ImageViewerTrigger>
+  <ImageViewerCounter />
+</ImageViewer>
 ```
 
 ## Tokens
@@ -36601,7 +37167,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -36631,7 +37197,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `image-viewer-counter/gallery-with-captions` — Trigger buttons open the lightbox; the counter and caption follow the current image. (documented: Example requires local variables, functions or state.)
+- `image-viewer-counter/sample` — A short, complete ImageViewerCounter.
 
 ## Unsupported props
 
@@ -36674,6 +37240,23 @@ at a specific image (`index`). Style the thumbnail yourself through
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ImageViewerTrigger, ImageViewer, ImageViewerCounter } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+      <ImageViewerTrigger>View photos</ImageViewerTrigger>
+      <ImageViewerCounter />
+    </ImageViewer>
+  );
+}
+```
+
 See [ImageViewer](https://kit.revido.co/components/image-viewer.md) for the complete composition.
 
 ## Examples
@@ -36710,7 +37293,7 @@ const items = [
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -36770,7 +37353,7 @@ const items = [
 
 ## Candidates
 
-- `image-viewer-trigger/gallery-with-captions` — Trigger buttons open the lightbox; the counter and caption follow the current image. (documented: Example requires local variables, functions or state.)
+- `image-viewer-trigger/sample` — A short, complete ImageViewerTrigger.
 
 ## Unsupported props
 
@@ -37244,6 +37827,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `inline-status/tones` — Compares the semantic tones of InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.
+- `inline-status/meter-caption` — Shows meter caption with InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.
 
 ## Unsupported props
 
@@ -39468,6 +40052,25 @@ The font needs the Kit's stylesheet on the page (`@revido/kit/css` or `@revido/k
 | `theme` (required) | `KitThemeSnapshot` |  | Portable theme variables and display mode for this region. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { KitThemeScope, Button } from "@revido/kit";
+import { createKitThemeSnapshot, createTheme } from "@revido/kit/tokens";
+
+export function Example() {
+  const theme = createKitThemeSnapshot(createTheme({ name: "forest", colors: { brand: "#136F53" } }), "light");
+
+  return (
+    <KitThemeScope theme={theme}>
+      <Button>Save</Button>
+    </KitThemeScope>
+  );
+}
+```
+
 ## Examples
 
 ### Themed drawer
@@ -39607,6 +40210,22 @@ same in your own classes: they follow the region in a scope, and the window else
 | `children` (required) | `ReactNode` |  | The app or screen that takes its layout from the width of this region. |
 | `className` | `string` |  | Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { KitViewportScope, PageContent, Page, PageHeader } from "@revido/kit";
+
+export function Example() {
+  return (
+    <KitViewportScope>
+      <PageContent><Page><PageHeader title="Projects" /></Page></PageContent>
+    </KitViewportScope>
+  );
+}
+```
+
 ## Examples
 
 ### An app in a narrow column
@@ -39632,7 +40251,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -39662,7 +40281,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kit-viewport-scope/an-app-in-a-narrow-column` — The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title. (documented: Prop crumbs is not a literal or binding.)
+- `kit-viewport-scope/sample` — A short, complete KitViewportScope.
 
 ---
 
@@ -40614,6 +41233,23 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 | `variant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Action priority: primary for the main action, secondary or ghost for quieter ones, danger for destructive ones. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ListRowButton, ListRows } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ListRows>
+      <ListRowButton title="Website redesign" description="Waiting for review" meta="Today" />
+      <ListRowButton title="Price list" description="Updated by Alex" meta="Monday" />
+    </ListRows>
+  );
+}
+```
+
 ## Examples
 
 ### Message and document
@@ -40653,7 +41289,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -40873,7 +41509,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `list-row-button/message-and-document` — Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list. (documented: Prop description is not a literal or binding.)
+- `list-row-button/sample` — A short, complete ListRowButton.
 
 ## Unsupported props
 
@@ -41060,6 +41696,23 @@ rows, so the fill of a selected row never touches the line around the list, and 
 | `inset` | `ListInset` | `"inside"` | Where the space around the rows goes. `inside` (default): for a `Card` without padding, a pane or a drawer. `outside`: in a padded `Card` or `CardContent`; the text of the rows stays on the edge of the title and the fill reaches 12px past it. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ListRows, ListRowButton } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ListRows>
+      <ListRowButton title="Website redesign" description="Waiting for review" meta="Today" />
+      <ListRowButton title="Price list" description="Updated by Alex" meta="Monday" />
+    </ListRows>
+  );
+}
+```
+
 See [ListRowButton](https://kit.revido.co/components/list-row-button.md) for the complete composition.
 
 ## Examples
@@ -41091,7 +41744,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -41134,7 +41787,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `list-rows/message-and-document` — Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list. (documented: Prop description is not a literal or binding.)
+- `list-rows/sample` — A short, complete ListRows.
 
 ## Unsupported props
 
@@ -41586,6 +42239,24 @@ press through to the map. To let people draw or change an area, use MapAreaEdito
 | `showLabel` | `boolean` | `true` | Draw the name inside the area. With `onPress`, a hidden name still shows while it has keyboard focus. |
 | `tone` | `MapAreaTone` | `1` | Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapArea, MapProvider, MapView } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapArea label="Centre" points={[{ lat: 52.38, lng: 4.88 }, { lat: 52.38, lng: 4.92 }, { lat: 52.36, lng: 4.9 }]} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Delivery zones
@@ -41639,7 +42310,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -41726,7 +42397,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-area/delivery-zones` — One tone per zone, and the meaning in the name. Areas without onPress let every press through to the map. (documented: Prop defaultCenter is not a literal or binding.)
+- `map-area/sample` — A short, complete MapArea.
 
 ## Unsupported props
 
@@ -41779,6 +42450,27 @@ wrap on a phone. Use it for delivery zones and service areas; to only show areas
 | `isDisabled` | `boolean` | `false` | Shows the area without letting anyone change it. |
 | `others` | `readonly { id: string; label: string; points: readonly LatLng[]; tone?: MapAreaTone; }[]` | `[]` | Areas shown for reference, such as the neighbouring zones. They cannot be changed here. |
 | `tone` | `MapAreaTone` | `1` | Colour of the area, from 1 to 8. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { MapAreaEditor, MapProvider } from "@revido/kit/map";
+import { useState } from "react";
+
+export function Example() {
+  const [points, setPoints] = useState([{ lat: 52.38, lng: 4.88 }, { lat: 52.38, lng: 4.92 }, { lat: 52.36, lng: 4.9 }]);
+
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapAreaEditor label="Delivery area" value={points} onChange={setPoints} />
+    </MapProvider>
+  );
+}
+```
 
 ## Examples
 
@@ -41852,7 +42544,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -42031,7 +42723,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-area-editor/new-area` — An empty value starts a new area at `defaultCenter`. The parent gives the height; 32rem leaves room for the map and wrapped buttons on a phone. (documented: Example requires local variables, functions or state.)
+- `map-area-editor/sample` — A short, complete MapAreaEditor.
 
 ## Unsupported props
 
@@ -42077,6 +42769,24 @@ Enter and Space; Tab reaches the markers and arrow keys move between them, the w
 | `onPress` | `(() => void)` |  | Makes the marker a button. Without it the marker is only a picture. |
 | `tone` | `MapMarkerTone` | `"primary"` | Colour of the pin. Say the meaning in `label` too: colour alone is not enough. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapMarker, MapProvider, MapView } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapMarker position={{ lat: 52.37, lng: 4.9 }} label="Warehouse" number={1} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
+
 ## Examples
 
 ### One address
@@ -42112,7 +42822,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -42196,7 +42906,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-marker/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+- `map-marker/sample` — A short, complete MapMarker.
 
 ## Unsupported props
 
@@ -42247,6 +42957,27 @@ loading dock. To show a place without changing it, use MapView with a MapMarker.
 | `defaultZoom` | `number` | `12` | Zoom to start with while there is no point, from 0 (the world) to 21 (a building). Use 17 or more when the map starts at a known address. |
 | `isDisabled` | `boolean` | `false` | Shows the point without letting anyone move it. |
 | `onLocate` | `(() => Promise<LatLng>)` |  | Adds a "Use my location" button. Resolve with the device's position; reject when it is unavailable. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { MapPinPicker, MapProvider } from "@revido/kit/map";
+import { useState } from "react";
+
+export function Example() {
+  const [place, setPlace] = useState({ lat: 52.37, lng: 4.9 });
+
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapPinPicker label="Entrance" value={place} onChange={setPlace} defaultCenter={{ lat: 52.37, lng: 4.9 }} />
+    </MapProvider>
+  );
+}
+```
 
 ## Examples
 
@@ -42320,7 +43051,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -42443,7 +43174,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-pin-picker/empty` — No point yet: the map starts at defaultCenter. The parent gives the height; 30rem leaves room for the map and wrapped buttons on a phone. (documented: Prop apiKey is not a literal or binding.)
+- `map-pin-picker/sample` — A short, complete MapPinPicker.
 
 ## Unsupported props
 
@@ -42486,6 +43217,24 @@ in the language of the Kit locale; pages without a map download nothing.
 | `children` (required) | `ReactNode` |  | The part of the app that shows maps. Wrapping the whole app costs nothing: Google's code loads with the first map. |
 | `mapId` (required) | `string` |  | Map ID from the Google Cloud console. Markers need one; its style may follow light and dark mode. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapProvider, MapView, MapMarker } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapMarker position={{ lat: 52.37, lng: 4.9 }} label="Warehouse" number={1} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Without a key
@@ -42521,7 +43270,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -42557,7 +43306,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-provider/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+- `map-provider/sample` — A short, complete MapProvider.
 
 ---
 
@@ -42593,6 +43342,24 @@ It says nothing to screen readers; give the distance, time and stops as text nex
 |---|---|---|---|
 | `path` (required) | `string \| readonly LatLng[]` |  | The line to draw: points in order, or the encoded polyline that Google's routing services return. |
 | `tone` | `"primary" \| "neutral"` | `"primary"` | `primary` for the route in use, `neutral` for one that is done or only offered. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapRoute, MapProvider, MapView } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapRoute path={[{ lat: 52.37, lng: 4.9 }, { lat: 52.38, lng: 4.92 }]} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
 
 ## Examples
 
@@ -42643,7 +43410,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -42701,7 +43468,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-route/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+- `map-route/sample` — A short, complete MapRoute.
 
 ---
 
@@ -42746,6 +43513,26 @@ Use it for the stops of a day or the addresses of a team. For a map alone, use M
 | `mapLabel` (required) | `string` |  | Name of the map, for the switch and for screen readers. |
 | `onViewChange` | `((view: "list" \| "map") => void)` |  | Called when someone switches sides. |
 | `view` | `"list" \| "map"` |  | Which side small screens show. Leave it out to let the component remember it. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapSplit, MapProvider, MapView } from "@revido/kit/map";
+import { ListRows, ListRowButton } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MapSplit
+      listLabel="Stops"
+      mapLabel="Map"
+      list={<ListRows><ListRowButton title="Warehouse" description="Station Road 12" /></ListRows>}
+      map={<MapProvider apiKey="your-maps-key" mapId="your-map-id"><MapView label="Stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} /></MapProvider>}
+    />
+  );
+}
+```
 
 ## Examples
 
@@ -42849,7 +43636,7 @@ const [view, setView] = useState<"list" | "map">("list");
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -42915,7 +43702,7 @@ const [view, setView] = useState<"list" | "map">("list");
 
 ## Candidates
 
-- `map-split/reorder-a-delivery-day` — Eighteen stops. `onReorder` on the ListView changes the order, and the markers and the route follow because both sides read the same array. The live map needs a key; the list works without one. (documented: Example requires local variables, functions or state.)
+- `map-split/sample` — A short, complete MapSplit.
 
 ## Unsupported props
 
@@ -42970,6 +43757,24 @@ every map created. Google's logo and terms stay visible, as its terms require.
 | `gestures` | `"cooperative" \| "greedy"` | `"cooperative"` | `cooperative` lets one finger scroll the page and two move the map; choose `greedy` (one finger moves the map) only where the map fills the screen and there is no page to scroll. |
 | `onPress` | `((at: LatLng) => void)` |  | Called with the place someone pressed on the map itself, not on a marker. |
 | `showTraffic` | `boolean` | `false` | Draw live traffic on the roads. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapView, MapProvider, MapMarker } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapMarker position={{ lat: 52.37, lng: 4.9 }} label="Warehouse" number={1} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
 
 ## Examples
 
@@ -43048,7 +43853,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -43171,7 +43976,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-view/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+- `map-view/sample` — A short, complete MapView.
 
 ## Unsupported props
 
@@ -44845,6 +45650,20 @@ application can supply the exact text to copy; do not use it for an unfinished r
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MessageCopyButton } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessageCopyButton text="Orders leave the same day." />
+  );
+}
+```
+
 See [Message](https://kit.revido.co/components/message.md) for the complete composition.
 
 ## Examples
@@ -44856,7 +45675,7 @@ Shows MessageCopyButton in the Message pattern. Use it when composing that part 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessageCopyButton text="The assistant answer" />
+<MessageCopyButton text="Orders leave the same day." />
 ```
 
 ## Tokens
@@ -44885,7 +45704,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -44961,7 +45780,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-copy-button/text-with-two-files` — The user text stays in its bubble; sent file cards follow below it. (documented: Prop attachments is not a literal or binding.)
+- `message-copy-button/sample` — A short, complete MessageCopyButton.
 
 ## Unsupported props
 
@@ -45008,6 +45827,22 @@ application can replace the message, for example to resend it with changes.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { MessageEditButton, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessageEditButton onPress={() => toast("Edit")} />
+  );
+}
+```
+
 See [Message](https://kit.revido.co/components/message.md) for the complete composition.
 
 ## Examples
@@ -45048,7 +45883,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -45102,7 +45937,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-edit-button/text-with-two-files` — The user text stays in its bubble; sent file cards follow below it. (documented: Prop attachments is not a literal or binding.)
+- `message-edit-button/sample` — A short, complete MessageEditButton.
 
 ## Unsupported props
 
@@ -45155,6 +45990,22 @@ after a user turn or model notice. Do not wrap a user message in it.
 | `timeZone` | `string` |  | IANA time zone for the displayed time. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MessageGroup, Message } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessageGroup copyText="Orders leave the same day." model="Assistant" sentAt="2026-10-12T09:30:00Z" timeZone="UTC">
+      <Message from="assistant" author="Assistant">Orders leave the same day.</Message>
+    </MessageGroup>
+  );
+}
+```
+
 See [Message](https://kit.revido.co/components/message.md) for the complete composition.
 
 ## Examples
@@ -45195,7 +46046,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -45289,7 +46140,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-group/text-with-two-files` — The user text stays in its bubble; sent file cards follow below it. (documented: Prop attachments is not a literal or binding.)
+- `message-group/sample` — A short, complete MessageGroup.
 
 ## Unsupported props
 
@@ -45338,6 +46189,20 @@ custom avatar is needed; omit it when the author already has a visual mark.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MessageMark } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessageMark tone="brand" />
+  );
+}
+```
+
 See [Message](https://kit.revido.co/components/message.md) for the complete composition.
 
 ## Examples
@@ -45378,7 +46243,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -45468,7 +46333,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-mark/text-with-two-files` — The user text stays in its bubble; sent file cards follow below it. (documented: Prop attachments is not a literal or binding.)
+- `message-mark/sample` — A short, complete MessageMark.
 
 ## Unsupported props
 
@@ -45522,6 +46387,22 @@ Consumers own provenance, pricing, drafts and every action.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { MessagePreview, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessagePreview heading="Alex" text="Can we meet on Monday?" supporting="10:24" onOpen={() => toast("Message opened")} />
+  );
+}
+```
+
 ## Examples
 
 ### Compact and comfortable
@@ -45557,7 +46438,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -45656,7 +46537,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-preview/compact-and-comfortable` — Shows compact and comfortable with MessagePreview. Use it for review a prepared reply before an explicit action. (documented: Prop onOpen is not settable; use component events/actions.)
+- `message-preview/sample` — A short, complete MessagePreview.
 
 ## Unsupported props
 
@@ -46125,6 +47006,32 @@ offers several models; a fixed model needs only a text label.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { ModelPicker } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [model, setModel] = useState("fast");
+
+  return (
+    <ModelPicker
+      value={model}
+      onChange={setModel}
+      models={[
+        { id: "fast", label: "Fast", vendor: "Example", description: "Short questions" },
+        { id: "thorough", label: "Thorough", vendor: "Example", description: "Long documents" },
+      ]}
+    />
+  );
+}
+```
+
 ## Examples
 
 ### Model choices
@@ -46219,7 +47126,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -46407,7 +47314,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `model-picker/model-choices` — Eight models across four vendors with search. The surrounding card owns the inset. (documented: Prop models is not a literal or binding.)
+- `model-picker/sample` — A short, complete ModelPicker.
 
 ## Unsupported props
 
@@ -49419,6 +50326,25 @@ wrapper. Kanban boards break out on their own; use PageInset inside for a readab
 | `children` (required) | `ReactNode` |  | Content that runs to the page's edges. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { PageEdge, PageContent, Page, PageHeader, Callout } from "@revido/kit";
+
+export function Example() {
+  return (
+    <PageContent>
+      <Page>
+        <PageHeader title="Hours" />
+        <PageEdge><Callout title="Hours are due on Friday" /></PageEdge>
+      </Page>
+    </PageContent>
+  );
+}
+```
+
 See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
 ## Examples
@@ -49455,7 +50381,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -49485,7 +50411,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-edge/list-page#page-provider` — PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a far-end ⋯ menu after app controls on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary. (documented: Prop crumbs is not a literal or binding.)
+- `page-edge/sample` — A short, complete PageEdge.
 
 ---
 
@@ -51686,6 +52612,20 @@ ends in "…". To choose a person use PropertySelect with `personOption`; for se
 | `src` | `string` |  | Picture; the initials show without it. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { PersonName } from "@revido/kit";
+
+export function Example() {
+  return (
+    <PersonName name="Alex" description="Designer" />
+  );
+}
+```
+
 ## Examples
 
 ### Sizes
@@ -51724,7 +52664,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -51820,7 +52760,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `person-name/sizes#person-name` — The picture follows the text: one line, or two with a description. (documented: Prop name is not a literal or binding.)
+- `person-name/sample` — A short, complete PersonName.
 
 ## Unsupported props
 
@@ -53165,6 +54105,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `project-card/project-metrics` — Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.
+- `project-card/project-context` — Shows project context with ProjectCard. Use it to show project summaries or metrics in a grid.
 
 ## Unsupported props
 
@@ -53210,6 +54151,22 @@ descriptions and documents, and a Dialog for comfortable expanded editing.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { PropertyEditor, Textarea } from "@revido/kit";
+
+export function Example() {
+  return (
+    <PropertyEditor>
+      <Textarea aria-label="Notes" variant="ghost" defaultValue="Call the supplier on Monday." />
+    </PropertyEditor>
+  );
+}
+```
+
 ## Examples
 
 ### Editable rich-text value
@@ -53248,7 +54205,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -53299,7 +54256,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `property-editor/editable-rich-text-value` — Shows editable rich-text value with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row. (documented: Prop defaultMarkdown is not a literal or binding.)
+- `property-editor/sample` — A short, complete PropertyEditor.
 
 ## Unsupported props
 
@@ -56257,6 +57214,20 @@ The Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML y
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Prose } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Prose>Orders leave the same day.</Prose>
+  );
+}
+```
+
 ## Examples
 
 ### Document
@@ -56326,7 +57297,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -56379,7 +57350,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `prose/document` — Document scale for headings, links, inline code, lists and quotations. (documented: Element h1 is outside the Kit catalog.)
+- `prose/sample` — A short, complete Prose.
 
 ## Unsupported props
 
@@ -57627,6 +58598,20 @@ formatRecipient({ name: "Visser, Mark", email: "mark@example.com" });
 | `value` | `Recipient[]` |  | The recipients. Wrong addresses stay in the list; check them with `isEmailAddress`. |
 | `variant` | `"field" \| "plain"` |  | `field` has a frame; `plain` is a row without one, for the top of a composer. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecipientField } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecipientField label="To" defaultValue={[{ email: "alex@example.com", name: "Alex" }]} suggestions={[{ email: "sam@example.com", name: "Sam" }]} />
+  );
+}
+```
+
 See [RecipientFields](https://kit.revido.co/components/recipient-fields.md) for the complete composition.
 
 ## Examples
@@ -57661,7 +58646,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -57831,7 +58816,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `recipient-field/composer-rows` — `variant="plain"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc. (documented: Example requires local variables, functions or state.)
+- `recipient-field/sample` — A short, complete RecipientField.
 
 ## Unsupported props
 
@@ -57901,6 +58886,20 @@ Use `variant="plain"` in the header of a composer. For a single list use Recipie
 | `value` | `RecipientFieldsValue` |  | People per line. |
 | `variant` | `"field" \| "plain"` | `"field"` | `field` has a frame; `plain` is a row without one, for the top of a composer. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecipientFields } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecipientFields defaultValue={{ to: [{ email: "alex@example.com", name: "Alex" }] }} suggestions={[{ email: "sam@example.com", name: "Sam" }]} />
+  );
+}
+```
+
 ## Examples
 
 ### Composer rows
@@ -57965,7 +58964,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -58225,7 +59224,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `recipient-fields/composer-rows` — `variant="plain"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc. (documented: Example requires local variables, functions or state.)
+- `recipient-fields/sample` — A short, complete RecipientFields.
 
 ## Unsupported props
 
@@ -58270,6 +59269,20 @@ Single-record answer with up to three summary fields. Boards should keep KanbanC
 | `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record card; use compact in dense lists and default or comfortable where space allows. |
 | `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when the card is pressed. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordCard } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecordCard summary={{ type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] }} />
+  );
+}
+```
+
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
@@ -58281,7 +59294,7 @@ Shows RecordCard in the RecordRow pattern. Use it when composing that part of Re
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordCard summary={recordSummary} />
+<RecordCard summary={{ type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] }} />
 ```
 
 ## Tokens
@@ -58304,7 +59317,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -58684,7 +59697,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-card/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-card/sample` — A short, complete RecordCard.
 
 ## Unsupported props
 
@@ -58881,6 +59894,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `record-chip/every-record-type` — Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.
+- `record-chip/preview-and-loading` — Shows preview and loading with RecordChip. Use it for name a known, available record or person inside a message.
 - `record-chip/compact-anatomy` — One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.
 - `record-chip/light-and-dark` — Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.
 
@@ -60263,6 +61277,20 @@ Reply surface: ordered mixed records, final-size loading rows, retry, and in-pla
 | `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when a row is pressed. |
 | `results` | `RecordResult[]` |  | Preloaded results in the same order as refs. When omitted, RecordProvider loads them. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordList } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecordList refs={[{ type: "project", id: "p1" }]} results={[{ status: "ok", summary: { type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] } }]} />
+  );
+}
+```
+
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
@@ -60297,7 +61325,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -60751,7 +61779,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-list/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-list/sample` — A short, complete RecordList.
 
 ## Unsupported props
 
@@ -60800,6 +61828,26 @@ Read-only record panel on RecordDrawer; host drawer handover uses returnToWorksp
 | `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Older name for `onOpenRelated`. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Goes back to the editable drawer this panel replaced. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { RecordPeek, type RecordSummary } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const summary: RecordSummary = { type: "project", id: "p1", title: "Website redesign", leading: { kind: "status", category: "todo" }, fields: [] };
+  const [open, setOpen] = useState<RecordSummary | null>(summary);
+
+  return (
+    <RecordPeek summary={open} loadDetail={async () => ({ status: "ok", detail: { sections: [] } })} onClose={() => setOpen(null)} />
+  );
+}
+```
+
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
@@ -60811,7 +61859,10 @@ Shows RecordPeek in the RecordRow pattern. Use it when composing that part of Re
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />
+const summary: RecordSummary = { type: "project", id: "p1", title: "Website redesign", leading: { kind: "status", category: "todo" }, fields: [] };
+const [open, setOpen] = useState<RecordSummary | null>(summary);
+
+<RecordPeek summary={open} loadDetail={async () => ({ status: "ok", detail: { sections: [] } })} onClose={() => setOpen(null)} />
 ```
 
 ## Tokens
@@ -61805,6 +62856,20 @@ Read-only record preview body; its parent chooses the width.
 | `title` | `string` | `summary?.title` | Record title; defaults to the summary's. |
 | `type` | `RecordType` | `summary?.type` | Record or file type used by record preview; provide it so the correct preview and label can be chosen. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordPreview } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecordPreview type="Project" displayId="WEB-1" title="Website redesign" status={{ label: "In progress", tone: "info" }} properties={[{ label: "Owner", value: "Alex" }]} />
+  );
+}
+```
+
 ## Examples
 
 ### Loaded
@@ -61842,7 +62907,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -62115,7 +63180,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-preview/loaded` — Shows RecordPreview after its data has loaded. Use it to give an inline record chip a short, non-interactive preview. (documented: Element div is outside the Kit catalog.)
+- `record-preview/sample` — A short, complete RecordPreview.
 
 ## Unsupported props
 
@@ -62263,6 +63328,27 @@ Supplies Kit record surfaces with app-owned loading and actions, and hosts one r
 | `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Older name for `onOpenRelated`. |
 | `recordTypes` | `Readonly<Record<string, RecordTypeDefinition>>` |  | Your own record types by name, such as `invoice`: a label, and optionally a context label and an icon. Every record surface inside reads them. An entry for a type the Kit knows replaces its name and icon. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Used when a workspace's editable drawer hands its place to a read-only record. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordProvider, type RecordSummary, RecordList } from "@revido/kit";
+
+export function Example() {
+  const summary: RecordSummary = { type: "project", id: "p1", title: "Website redesign", leading: { kind: "status", category: "todo" }, fields: [] };
+
+  return (
+    <RecordProvider
+      loadSummaries={async (refs) => refs.map(() => ({ status: "ok", summary }))}
+      loadDetail={async () => ({ status: "ok", detail: { sections: [] } })}
+    >
+      <RecordList refs={[{ type: "project", id: "p1" }]} />
+    </RecordProvider>
+  );
+}
+```
 
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
@@ -63125,6 +64211,20 @@ Two-line record opener for lists of mixed records. Use a plain ListRow for selec
 | `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record row; use compact in dense lists and default or comfortable where space allows. |
 | `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when the row is pressed. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordRow } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecordRow summary={{ type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] }} />
+  );
+}
+```
+
 ## Examples
 
 ### Compact rows and card
@@ -63231,7 +64331,7 @@ const recordTypes = {
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -63611,7 +64711,7 @@ const recordTypes = {
 
 ## Candidates
 
-- `record-row/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-row/sample` — A short, complete RecordRow.
 
 ## Unsupported props
 
@@ -64303,6 +65403,27 @@ Responsive presentation and focus containment, without owning data or save polic
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { ResponsivePanel, DescriptionList } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [active, setActive] = useState(true);
+
+  return (
+    <ResponsivePanel label="Details" active={active} onDismiss={() => setActive(false)}>
+      <DescriptionList items={[{ term: "Status", details: "Paid" }]} />
+    </ResponsivePanel>
+  );
+}
+```
+
 ## Examples
 
 ### Inline content
@@ -64327,7 +65448,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -64401,7 +65522,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `responsive-panel/inline-content` — Shows inline content with ResponsivePanel. Use it to keep the same editor or detail content on desktop and phone. (documented: Prop active is not a literal or binding.)
+- `responsive-panel/sample` — A short, complete ResponsivePanel.
 
 ## Unsupported props
 
@@ -64442,6 +65563,20 @@ A CSS-only entrance. Server-rendered content becomes visible without hydration.
 | `delay` | `string` |  | CSS entrance delay; use with `animate-enter-stagger` on a parent for a sequence. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Reveal, Callout } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Reveal><Callout title="Your report is ready" /></Reveal>
+  );
+}
+```
+
 ## Examples
 
 ### Direct utility
@@ -64475,7 +65610,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -64737,7 +65872,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `reveal/direct-utility` — Use the CSS class when no wrapper component is needed. (documented: Element p is outside the Kit catalog.)
+- `reveal/sample` — A short, complete Reveal.
 
 ## Unsupported props
 
@@ -64786,6 +65921,22 @@ Review a prepared action beside its source. Container width, not device width, d
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ReviewRow, ReviewSummaryButton, ReviewValues } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+      <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+    </ReviewRow>
+  );
+}
+```
+
 ## Examples
 
 ### Wide and narrow
@@ -64824,7 +65975,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -64877,7 +66028,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `review-row/wide-and-narrow` — Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values. (documented: Prop context is not a literal or binding.)
+- `review-row/sample` — A short, complete ReviewRow.
+- `review-row/rows-in-a-list` — Rows that share the frame of a Card have a line between them and no frame of their own.
 
 ## Unsupported props
 
@@ -64928,6 +66080,22 @@ Multiline prepared content opener. A control-shaped focus/hover surface, separat
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ReviewSummaryButton, ReviewRow, ReviewValues } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+      <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+    </ReviewRow>
+  );
+}
+```
+
 See [ReviewRow](https://kit.revido.co/components/review-row.md) for the complete composition.
 
 ## Examples
@@ -64939,7 +66107,9 @@ Shows ReviewSummaryButton in the ReviewRow pattern. Use it when composing that p
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>
+<ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+  <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+</ReviewRow>
 ```
 
 ## Tokens
@@ -64955,7 +66125,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -65145,7 +66315,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `review-summary-button/wide-and-narrow` — Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values. (documented: Prop context is not a literal or binding.)
+- `review-summary-button/sample` — A short, complete ReviewSummaryButton.
 
 ## Unsupported props
 
@@ -65190,6 +66360,22 @@ Consumer-formatted values. No arithmetic, parsing, currencies or approval logic 
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ReviewValues, ReviewRow, ReviewSummaryButton } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+      <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+    </ReviewRow>
+  );
+}
+```
+
 See [ReviewRow](https://kit.revido.co/components/review-row.md) for the complete composition.
 
 ## Examples
@@ -65201,7 +66387,9 @@ Shows ReviewValues in the ReviewRow pattern. Use it when composing that part of 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ReviewValues items={[{ label: "Status", value: "Ready" }]} />
+<ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+  <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+</ReviewRow>
 ```
 
 ## Tokens
@@ -65217,7 +66405,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -65273,7 +66461,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `review-values/wide-and-narrow` — Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values. (documented: Prop context is not a literal or binding.)
+- `review-values/sample` — A short, complete ReviewValues.
 
 ## Unsupported props
 
@@ -69304,6 +70492,26 @@ navigation: that is `SidebarItem`.
 | `description` | `ReactNode` |  | Optional second line under the name (company, role, email). |
 | `isPending` | `boolean` | `false` | A menu action such as sign-out is running: shows a spinner. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { SidebarAccount, SidebarProvider, Sidebar, SidebarFooter, Menu, MenuItem } from "@revido/kit";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <Sidebar aria-label="Main">
+        <SidebarFooter>
+          <SidebarAccount name="Alex" description="alex@example.com" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
+        </SidebarFooter>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+```
+
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
@@ -69345,7 +70553,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -69406,7 +70614,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-account/expanded` — 32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows. (documented: Example requires local variables, functions or state.)
+- `sidebar-account/sample` — A short, complete SidebarAccount.
+- `sidebar-account/account-menu` — The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.
 
 ---
 
@@ -69449,6 +70658,24 @@ button with the name in a tooltip. Use at most one. Not for navigation to a list
 | `href` | `string` |  | Navigate through the Kit router. |
 | `onPress` | `(() => void)` |  | Run an in-app action instead of navigating. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { SidebarAction, SidebarProvider, Sidebar, SidebarContent, Icon } from "@revido/kit";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <Sidebar aria-label="Main">
+        <SidebarContent><SidebarAction href="/invoices/new" icon={<Icon name="plus" />}>New invoice</SidebarAction></SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+```
+
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
@@ -69486,7 +70713,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -69540,7 +70767,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-action/expanded` — 32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows. (documented: Example requires local variables, functions or state.)
+- `sidebar-action/sample` — A short, complete SidebarAction.
 
 ## Unsupported props
 
@@ -69764,6 +70991,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `sidebar-footer/account-menu` — The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.
 - `sidebar-footer/row-states` — Pinned and disabled rows.
 
 ## Unsupported props
@@ -72665,6 +73893,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `stat-card/pressable-cards` — With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.
 - `stat-card/metrics-row#pipeline` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 - `stat-card/metrics-row#won-mtd` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 - `stat-card/in-a-narrow-place` — A number stays whole: it gets smaller where the card has no room for it at full size.
@@ -72717,6 +73946,20 @@ Prefer this over `Button variant="link"` inside metric cards.
 | `isDisabled` | `boolean` |  | Turns the action off. |
 | `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { StatCardAction, StatCard } from "@revido/kit";
+
+export function Example() {
+  return (
+    <StatCard label="Open invoices" value="12" action={<StatCardAction href="/invoices">View all</StatCardAction>} />
+  );
+}
+```
+
 See [StatCard](https://kit.revido.co/components/stat-card.md) for the complete composition.
 
 ## Examples
@@ -72755,7 +73998,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -72814,7 +74057,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `stat-card-action/pressable-cards` — With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list. (documented: Prop action is not a literal or binding.)
+- `stat-card-action/sample` — A short, complete StatCardAction.
+- `stat-card-action/pressable-cards` — With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.
 
 ## Unsupported props
 
@@ -73069,6 +74313,25 @@ screen never picks a color by itself. For a kind instead of a state (a tag, a ty
 | `size` | `"md" \| "sm"` | `"md", and for a label "sm", the height of a line of text` | Height of the badge. |
 | `variant` | `"badge" \| "label"` | `` "label" for a workflow (a status with a `category`), otherwise "badge" `` | `badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Status, defineStatuses } from "@revido/kit";
+
+export function Example() {
+  const invoiceStatuses = defineStatuses({
+    draft: { label: "Draft", tone: "neutral" },
+    paid: { label: "Paid", tone: "success" },
+  });
+
+  return (
+    <Status of={invoiceStatuses} value="paid" />
+  );
+}
+```
 
 ## Examples
 
@@ -73827,6 +75090,20 @@ page's location (use `Breadcrumbs`) or sibling views (use `Tabs`).
 | `onStepPress` | `((id: string) => void)` |  | Makes done steps pressable, to go back and change them. Next steps never are: the wizard decides when the person may continue. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Steps } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Steps aria-label="Order" steps={[{ id: "address", label: "Address" }, { id: "payment", label: "Payment" }]} currentStep="payment" />
+  );
+}
+```
+
 ## Examples
 
 ### States
@@ -73886,7 +75163,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -73959,7 +75236,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `steps/states` — Done steps show a check, the current step is highlighted and next steps are muted. (documented: Prop steps is not a literal or binding.)
+- `steps/sample` — A short, complete Steps.
 
 ## Unsupported props
 
@@ -75058,6 +76335,24 @@ The closing rows of a Table, for totals.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { TableFooter, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableTitle } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Table aria-label="Hours">
+      <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>
+      <TableBody><TableRow><TableCell><TableTitle detail="Website redesign">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>
+      <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>
+    </Table>
+  );
+}
+```
+
 See [Table](https://kit.revido.co/components/table.md) for the complete composition.
 
 ## Examples
@@ -75069,7 +76364,11 @@ Shows TableFooter in the Table pattern. Use it when composing that part of Table
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>
+<Table aria-label="Hours">
+  <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>
+  <TableBody><TableRow><TableCell><TableTitle detail="Website redesign">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>
+  <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>
+</Table>
 ```
 
 ## Tokens
@@ -75087,7 +76386,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -75117,7 +76416,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `table-footer/in-a-card-with-two-lines-per-row` — Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar. (documented: Mixed text and element children need explicit slots.)
+- `table-footer/sample` — A short, complete TableFooter.
 
 ## Unsupported props
 
@@ -75508,6 +76807,24 @@ First cell of a row that carries two lines: the title, a Link or text, over a qu
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { TableTitle, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableFooter } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Table aria-label="Hours">
+      <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>
+      <TableBody><TableRow><TableCell><TableTitle detail="Website redesign">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>
+      <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>
+    </Table>
+  );
+}
+```
+
 See [Table](https://kit.revido.co/components/table.md) for the complete composition.
 
 ## Examples
@@ -75552,7 +76869,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -75590,7 +76907,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `table-title/in-a-card-with-two-lines-per-row` — Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar. (documented: Mixed text and element children need explicit slots.)
+- `table-title/sample` — A short, complete TableTitle.
 
 ## Unsupported props
 
@@ -76464,6 +77781,25 @@ RecipientField, for choices from a fixed list MultiComboBox, for one value TextF
 | `size` | `ControlSize` | `"md"` | Control size, like TextField. |
 | `validate` | `((tag: string) => string)` |  | Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { TagField } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [tags, setTags] = useState(["Urgent", "Website"]);
+
+  return (
+    <TagField label="Tags" value={tags} onChange={setTags} />
+  );
+}
+```
+
 ## Examples
 
 ### Keywords
@@ -76502,7 +77838,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -76608,7 +77944,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `tag-field/keywords` — Type a keyword and press Enter or a comma; paste a list to add several; Backspace removes the last one. (documented: Prop value is not a literal or binding.)
+- `tag-field/sample` — A short, complete TagField.
 
 ## Unsupported props
 
@@ -77101,6 +78437,7 @@ Usage fragment · Supply the application values shown below.
 
 - `text-field/text-field#project-name` — Label, description and validation in one component — the default for new forms.
 - `text-field/text-field#email` — Label, description and validation in one component — the default for new forms.
+- `text-field/label-action` — `labelAction` sits at the end of the label row, for a secondary action such as a password reset link.
 - `text-field/units-inside-the-field` — `startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName="text-end"`. Single-line only. For parsed money use NumberField.
 - `text-field/joined-addons-and-copy#workspace-url` — Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.
 - `text-field/joined-addons-and-copy#webhook-url` — Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.
@@ -77152,6 +78489,20 @@ It names a pane, not the page: a `PageHeader` puts its title and actions in the 
 | `onBack` | `(() => void)` |  | Shows a back button at the start, for screens where the list is hidden. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ThreadHeader, Avatar, Button } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ThreadHeader title="Alex" description="Last seen today" leading={<Avatar name="Alex" />} actions={<Button size="sm">Assign</Button>} />
+  );
+}
+```
+
 ## Examples
 
 ### Owner and more
@@ -77192,7 +78543,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -77283,7 +78634,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `thread-header/owner-and-more` — An owner picker and one menu keep the header calm; everything else goes in the menu. (documented: Prop leading is not a literal or binding.)
+- `thread-header/sample` — A short, complete ThreadHeader.
 
 ## Unsupported props
 
@@ -77334,6 +78685,32 @@ An ordered, labelled tier control with a single keyboard stop.
 | `isDisabled` | `boolean` | `false` | Turns the control off. |
 | `size` | `"lg"` | `"lg"` | The decision-page control size. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { TierStepper } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [seats, setSeats] = useState(10);
+
+  return (
+    <TierStepper
+      label="Seats"
+      value={seats}
+      onChange={setSeats}
+      options={[{ value: 5, label: "5 seats" }, { value: 10, label: "10 seats" }, { value: 25, label: "25 seats" }]}
+      minReason="5 seats is the smallest plan"
+      maxReason="Contact us for more than 25 seats"
+    />
+  );
+}
+```
+
 ## Examples
 
 ### Estimate size
@@ -77372,7 +78749,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -77485,7 +78862,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `tier-stepper/estimate-size` — Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate; the caption underneath reports the previous tier after a change. (documented: Prop options is not a literal or binding.)
+- `tier-stepper/sample` — A short, complete TierStepper.
 
 ## Unsupported props
 
@@ -77556,6 +78933,20 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 | `value` | `T` |  | The current value (controlled). |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { TimeField } from "@revido/kit";
+
+export function Example() {
+  return (
+    <TimeField label="Start time" description="In your own time zone" />
+  );
+}
+```
+
 ## Examples
 
 ### Labelled time
@@ -77616,7 +79007,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -77723,7 +79114,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `time-field/labelled-time` — A visible label, an optional description and the editable segments. (documented: Prop value is not a literal or binding.)
+- `time-field/sample` — A short, complete TimeField.
 
 ## Unsupported props
 
@@ -78514,6 +79905,20 @@ use TimeField; for a date with a time in a form use DatePicker.
 | `timeZone` | `string` | `the zone of the browser` | IANA zone the times are written in. Say in `description` which one it is when it can differ from the reader's. |
 | `value` | `string` |  | The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { TimeSlotPicker } from "@revido/kit";
+
+export function Example() {
+  return (
+    <TimeSlotPicker label="Choose a time" slots={[{ start: "2026-10-12T09:00:00Z" }, { start: "2026-10-12T14:30:00Z" }]} timeZone="Europe/Amsterdam" />
+  );
+}
+```
+
 ## Examples
 
 ### Beside a calendar
@@ -78578,7 +79983,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -78784,7 +80189,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `time-slot-picker/beside-a-calendar#day` — The app gives the free times of the chosen day. From nine times on they are split in morning, afternoon and evening. A day without times says so and leads to the next one. (documented: Prop value is not a literal or binding.)
+- `time-slot-picker/sample` — A short, complete TimeSlotPicker.
 
 ## Unsupported props
 
@@ -80510,6 +81915,22 @@ selectable collections and DataTable for sortable, multi-column data.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { WorkItemList, WorkItemRow } from "@revido/kit";
+
+export function Example() {
+  return (
+    <WorkItemList aria-label="Tasks">
+      <WorkItemRow item={{ id: "1", name: "Write the release notes" }} identifier="WEB-1" leading={{ kind: "status", category: "in-progress" }} />
+    </WorkItemList>
+  );
+}
+```
+
 See [WorkItemRow](https://kit.revido.co/components/work-item-row.md) for the complete composition.
 
 ## Examples
@@ -80647,6 +82068,22 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
 | `reviewer` | `ReactNode` |  | The assigned reviewer, such as an avatar. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { WorkItemRow, WorkItemList } from "@revido/kit";
+
+export function Example() {
+  return (
+    <WorkItemList aria-label="Tasks">
+      <WorkItemRow item={{ id: "1", name: "Write the release notes" }} identifier="WEB-1" leading={{ kind: "status", category: "in-progress" }} />
+    </WorkItemList>
+  );
+}
+```
 
 ## Examples
 

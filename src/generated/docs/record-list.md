@@ -34,6 +34,20 @@ Reply surface: ordered mixed records, final-size loading rows, retry, and in-pla
 | `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when a row is pressed. |
 | `results` | `RecordResult[]` |  | Preloaded results in the same order as refs. When omitted, RecordProvider loads them. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordList } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecordList refs={[{ type: "project", id: "p1" }]} results={[{ status: "ok", summary: { type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] } }]} />
+  );
+}
+```
+
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
@@ -68,7 +82,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -522,7 +536,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-list/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-list/sample` — A short, complete RecordList.
 
 ## Unsupported props
 

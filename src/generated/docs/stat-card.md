@@ -222,6 +222,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `stat-card/pressable-cards` — With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.
 - `stat-card/metrics-row#pipeline` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 - `stat-card/metrics-row#won-mtd` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 - `stat-card/in-a-narrow-place` — A number stays whole: it gets smaller where the card has no room for it at full size.

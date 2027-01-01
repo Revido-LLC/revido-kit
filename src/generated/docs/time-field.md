@@ -61,6 +61,20 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 | `value` | `T` |  | The current value (controlled). |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { TimeField } from "@revido/kit";
+
+export function Example() {
+  return (
+    <TimeField label="Start time" description="In your own time zone" />
+  );
+}
+```
+
 ## Examples
 
 ### Labelled time
@@ -121,7 +135,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -228,7 +242,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `time-field/labelled-time` — A visible label, an optional description and the editable segments. (documented: Prop value is not a literal or binding.)
+- `time-field/sample` — A short, complete TimeField.
 
 ## Unsupported props
 

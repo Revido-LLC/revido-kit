@@ -32,6 +32,23 @@ rows, so the fill of a selected row never touches the line around the list, and 
 | `inset` | `ListInset` | `"inside"` | Where the space around the rows goes. `inside` (default): for a `Card` without padding, a pane or a drawer. `outside`: in a padded `Card` or `CardContent`; the text of the rows stays on the edge of the title and the fill reaches 12px past it. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ListRows, ListRowButton } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ListRows>
+      <ListRowButton title="Website redesign" description="Waiting for review" meta="Today" />
+      <ListRowButton title="Price list" description="Updated by Alex" meta="Monday" />
+    </ListRows>
+  );
+}
+```
+
 See [ListRowButton](https://kit.revido.co/components/list-row-button.md) for the complete composition.
 
 ## Examples
@@ -63,7 +80,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -106,7 +123,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `list-rows/message-and-document` — Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list. (documented: Prop description is not a literal or binding.)
+- `list-rows/sample` — A short, complete ListRows.
 
 ## Unsupported props
 

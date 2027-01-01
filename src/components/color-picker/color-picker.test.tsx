@@ -115,3 +115,10 @@ describe("ColorPicker", () => {
     expect(hue).toHaveValue("2");
   });
 });
+
+it("does not cut off the area to press of its trigger on touch screens", () => {
+  render(<ControlledPicker />);
+  const trigger = screen.getByRole("button", { name: "Brand color" });
+  expect(trigger).toHaveClass("relative", "pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]");
+  expect(trigger).not.toHaveClass("overflow-hidden");
+});

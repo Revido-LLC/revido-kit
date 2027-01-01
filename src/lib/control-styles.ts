@@ -140,12 +140,39 @@ export const touchTarget =
   "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
 
 /**
+ * `touchTarget` for controls that stand side by side, such as tabs: 44px high and no wider, so none reaches over its
+ * neighbour. It is a strip above and one below, so a button inside a tab keeps its own press.
+ */
+export const touchTargetBlock = [
+  // position-exception: invisible touch-target pseudo-element above its own control
+  "pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:bottom-full pointer-coarse:before:h-[max(0px,calc((var(--size-step-11)_-_100%)/2))]",
+  // position-exception: invisible touch-target pseudo-element below its own control
+  "pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-full pointer-coarse:after:h-[max(0px,calc((var(--size-step-11)_-_100%)/2))]",
+].join(" ");
+
+/**
  * The same for a small button inside a field frame: 44px high and 4px wider at each side, so it leaves the text and the
  * button beside it alone.
  */
 const fieldTouchTarget =
   // position-exception: invisible touch-target pseudo-element, centred on its own control
   "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:inset-y-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
+
+/**
+ * Room for the small buttons at the end of a field, so that they are 44px wide on touch screens as well. The row takes it
+ * from the text, which keeps its first 96px (`input`): in a narrower field nothing moves. Each button stands in a `cell`
+ * that it can be pressed in everywhere, which makes the cell its containing block: give the button `button`.
+ */
+export const fieldTouchRoom = {
+  input: "pointer-coarse:basis-(--size-step-24)",
+  row: "pointer-coarse:grow-[999]",
+  cell: "relative flex flex-1 items-center",
+  button: "static",
+  // position-exception: of two buttons, each touch target ends in the middle of the gap between them
+  first: "static pointer-coarse:after:-end-px",
+  // position-exception: see above
+  last: "static pointer-coarse:after:-start-px",
+} as const;
 
 export const controlAffordanceVariants = cva(
   [fieldTouchTarget, "inline-flex shrink-0 cursor-pointer items-center justify-center text-foreground-tertiary outline-none transition-[background-color,color] duration-(--duration-fast) ease-standard hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary data-disabled:hover:bg-transparent data-disabled:hover:text-foreground-tertiary motion-reduce:transition-none"],

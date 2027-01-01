@@ -610,7 +610,7 @@ export function DataTable<TData extends { id: string }>({
               <Column
                 key="select"
                 style={selectionStyle}
-                className={cn("relative h-(--size-step-10) w-(--size-step-10) border-b border-border px-2 stacked:flex stacked:w-auto stacked:shrink-0 stacked:items-center stacked:border-0 stacked:px-0", selectionEdge, tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
+                className={cn("relative h-(--size-step-10) pointer-coarse:h-(--size-step-11) w-(--size-step-10) border-b border-border px-2 stacked:flex stacked:w-auto stacked:shrink-0 stacked:items-center stacked:border-0 stacked:px-0", selectionEdge, tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
                 <AriaCheckbox slot="selection" isDisabled={loading} className={selectionBox}>
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
@@ -646,7 +646,8 @@ export function DataTable<TData extends { id: string }>({
                   style={columnStyle(index, header.column.id)}
                   data-sticky-shadow={(index === 0 && showShadow) || undefined}
                   className={cn(
-                    "h-(--size-step-10) border-b border-border px-4 text-start whitespace-nowrap", tableStyle.header, edge(index),
+                    // On touch as high as the area to press of its sort button, which the edge of the table would cut off.
+                    "h-(--size-step-10) pointer-coarse:h-(--size-step-11) border-b border-border px-4 text-start whitespace-nowrap", tableStyle.header, edge(index),
                     // The name of a column that cannot be sorted is above each of its values already.
                     stacks && (sortable ? "stacked:flex stacked:w-auto! stacked:min-w-0! stacked:max-w-none! stacked:shrink-0 stacked:items-center stacked:border-0 stacked:px-0" : "stacked:sr-only"),
                     end && "text-end",

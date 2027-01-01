@@ -71,9 +71,10 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
             disabled={isDisabled}
             variant={variant === "ghost" ? "ghost" : "outline"}
             size={size === "sm" || size === "compact" ? "icon-sm" : size === "lg" ? "icon-lg" : "icon"}
-            className={cn(controlVariants({ size, variant }), "overflow-hidden p-0", className)}
+            className={cn(controlVariants({ size, variant }), "p-0", className)}
           >
-            <ColorSwatch aria-hidden className="size-full" />
+            {/* Rounded itself: cutting it off at the trigger would cut off the area to press on touch screens too. */}
+            <ColorSwatch aria-hidden className="size-full rounded-[inherit]" />
           </Button>
           <Popover aria-label={ariaLabel} size="xs">
             <div className="flex flex-col gap-3">

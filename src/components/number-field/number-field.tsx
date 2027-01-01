@@ -24,7 +24,7 @@ import {
   useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlAffordanceVariants, controlLargeAffordance, type ControlShape, type ControlVariant } from "../../lib/control-styles";
+import { controlAffordanceVariants, controlLargeAffordance, fieldTouchRoom, type ControlShape, type ControlVariant } from "../../lib/control-styles";
 import { cachedNumberFormat } from "../../lib/intl-formatters";
 import type { NumberSeparators } from "../../lib/number-text";
 import { useKitTranslation } from "../../providers/kit-messages";
@@ -65,7 +65,8 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
   /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
   /**
-   * Show − / + buttons. Off by default; arrow keys and the wheel still step. Their names follow React Aria's
+   * Show − / + buttons. Off by default; arrow keys and the wheel still step. On touch screens they stand further apart
+   * where the field has room, so each has 44px to press. Their names follow React Aria's
    * languages; translate `Decrease {label}` and `Increase {label}` in the Kit's messages for any other.
    */
   showStepper?: boolean;
@@ -165,8 +166,8 @@ export function NumberField({
   // `lg` is the touch size: a real 44px box on each side of the number, like a stepper on a phone.
   const atSides = showStepper && size === "lg";
   const stepButtonClassName = cn(controlAffordanceVariants({ shape }), "pressed:bg-background-active", atSides && controlLargeAffordance);
-  const decrement = <AriaButton slot="decrement" className={stepButtonClassName}><Minus aria-hidden /></AriaButton>;
-  const increment = <AriaButton slot="increment" className={stepButtonClassName}><Plus aria-hidden /></AriaButton>;
+  const decrement = <AriaButton slot="decrement" className={cn(stepButtonClassName, !atSides && fieldTouchRoom.first)}><Minus aria-hidden /></AriaButton>;
+  const increment = <AriaButton slot="increment" className={cn(stepButtonClassName, !atSides && fieldTouchRoom.last)}><Plus aria-hidden /></AriaButton>;
   return (
     <Provider
       values={[
@@ -208,13 +209,13 @@ export function NumberField({
           <Input
             placeholder={placeholder}
             inputMode={keyboard}
-            className={cn(fieldInputClassName, "tabular-nums", align === "end" && "text-end")}
+            className={cn(fieldInputClassName, "tabular-nums", showStepper && !atSides && fieldTouchRoom.input, align === "end" && "text-end")}
           />
           {endAdornment != null ? <FieldAdornment>{endAdornment}</FieldAdornment> : null}
           {atSides ? increment : showStepper ? (
-            <span className="flex shrink-0 items-center gap-0.5">
-              {decrement}
-              {increment}
+            <span className={cn("flex shrink-0 items-center gap-0.5 pointer-coarse:max-w-(--size-step-20)", fieldTouchRoom.row)}>
+              <span className={cn(fieldTouchRoom.cell, "justify-center")}>{decrement}</span>
+              <span className={cn(fieldTouchRoom.cell, "justify-center")}>{increment}</span>
             </span>
           ) : null}
         </Group>

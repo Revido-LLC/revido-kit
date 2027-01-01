@@ -1,4 +1,4 @@
-import { controlHeight, controlIconSize } from "./control-styles";
+import { controlHeight, controlIconSize, touchTargetBlock } from "./control-styles";
 import { interactiveMotion, surfaceTier } from "./surface-styles";
 
 /**
@@ -17,6 +17,7 @@ export const segmentStyles = {
     "relative inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-button-inner font-medium",
     "text-foreground-secondary outline-none select-none",
     interactiveMotion,
+    touchTargetBlock,
     "hover:text-foreground hover:not-selected:bg-background-hover pressed:bg-background-active selected:bg-background-raised selected:text-foreground selected:shadow-card",
     // Once the sliding pill is measured it paints the raised surface; the frame/track carries `group/segments` + `data-pill`.
     "group-data-pill/segments:selected:bg-transparent group-data-pill/segments:selected:shadow-none",

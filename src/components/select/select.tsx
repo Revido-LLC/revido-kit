@@ -20,7 +20,7 @@ import {
   type SelectProps as AriaSelectProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import type { ControlShape, ControlVariant } from "../../lib/control-styles";
+import { touchTarget, type ControlShape, type ControlVariant } from "../../lib/control-styles";
 import { listBoxClassName, listBoxPopoverClassName } from "../../lib/list-box-styles";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
@@ -252,7 +252,8 @@ export function Select({
         data-slot="select-trigger"
         className={cn(
           fieldControlVariants({ size, variant, shape }),
-          "cursor-pointer justify-between text-start duration-(--duration-fast) motion-reduce:transition-none",
+          touchTarget,
+          "relative cursor-pointer justify-between text-start duration-(--duration-fast) motion-reduce:transition-none",
           "pressed:bg-background-active",
           // Open and invalid are separate states: the open frame gets its own surface cue
           // and border, and the compound rule keeps the destructive border when both hold.

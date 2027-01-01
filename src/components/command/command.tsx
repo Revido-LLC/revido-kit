@@ -175,7 +175,7 @@ export function CommandItem({ className, leading, description, disabledReason, t
         if (inDialog && closeOnSelect) overlay?.close();
       }}
       className={cn(
-        "flex min-h-row cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-body text-foreground outline-none",
+        "flex min-h-row pointer-coarse:min-h-(--size-step-11) cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-body text-foreground outline-none",
         "transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
         "data-[selected=true]:bg-background-hover active:bg-background-active data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",

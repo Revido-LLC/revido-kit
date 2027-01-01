@@ -69,7 +69,7 @@ describe("SegmentedControl", () => {
     );
     // The only additions are the positioning that anchors the sliding pill and the scroll treatment for a track
     // whose options do not fit (inert until the track carries data-overflow).
-    const overflowOnly = (c: string) => c.startsWith("data-overflow:") || c === "group-data-overflow/segments:focus-visible:ring-inset";
+    const overflowOnly = (c: string) => c.startsWith("data-overflow:") || c.includes("group-data-overflow/segments:");
     const segmentedTrack = screen.getByRole("radiogroup", { name: "View" }).className.split(" ").filter((c) => c !== "relative" && c !== "isolate" && c !== "group/segments" && !overflowOnly(c));
     expect(segmentedTrack.join(" ")).toBe(screen.getByRole("tablist", { name: "Tabs" }).className);
     const segment = screen.getByRole("radio", { name: "Board" }).className.split(" ").filter((c) => !overflowOnly(c)).join(" ");
@@ -219,4 +219,9 @@ describe("SegmentedControl overflow", () => {
     render(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
     expect(screen.getByRole("radio", { name: "All" }).className).toContain("group-data-overflow/segments:focus-visible:ring-inset");
   });
+});
+
+it("has options of 44px high to press on touch screens, none wider than it is drawn", () => {
+  render(<SegmentedControl aria-label="View" value="a" onChange={() => {}} options={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} />);
+  for (const option of screen.getAllByRole("radio")) expect(option).toHaveClass("relative", "pointer-coarse:before:bottom-full", "pointer-coarse:after:top-full", "pointer-coarse:after:inset-x-0");
 });

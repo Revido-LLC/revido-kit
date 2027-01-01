@@ -455,3 +455,9 @@ describe("NumberField reading and stepping", () => {
     expect(new FormData(form).get("seats")).toBe("2");
   });
 });
+
+it("lets each step button reach no further than the middle of the gap on touch screens", () => {
+  render(<NumberField aria-label="Hours" showStepper />);
+  expect(screen.getByRole("button", { name: "Decrease Hours" })).toHaveClass("static", "pointer-coarse:after:-end-px");
+  expect(screen.getByRole("button", { name: "Increase Hours" })).toHaveClass("static", "pointer-coarse:after:-start-px");
+});

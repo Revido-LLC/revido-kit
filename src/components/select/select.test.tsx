@@ -236,3 +236,8 @@ describe("Select outside press", () => {
     await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   });
 });
+
+it("has 44px to press on touch screens, without a larger look", () => {
+  render(<Select aria-label="Status" size="compact" items={STATUSES} />);
+  expect(screen.getByRole("button")).toHaveClass("relative", "pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]", "h-control-height-sm");
+});

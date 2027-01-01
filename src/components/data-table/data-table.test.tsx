@@ -715,6 +715,34 @@ describe("DataTable", () => {
       expect(root()).toHaveAttribute("data-stacked");
     });
 
+    it("gives an actions column its place by its id, wherever it stands", () => {
+      const more = { cell: () => <Button aria-label="More">…</Button> };
+      const first = work.columns([work.display({ id: "actions", header: "Actions", ...more }), work.accessor("title", { header: "Title" }), work.accessor("kind", { header: "Type" })]);
+      render(<DataTable aria-label="Work" data={WORK} columns={first} />);
+      expect(places()).toEqual([["end", null], ["title", null], ["meta", null]]);
+      expect(screen.getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Audit", "Docs"]);
+      cleanup();
+      const middle = work.columns([work.accessor("title", { header: "Title" }), work.display({ id: "menu", ...more }), work.accessor("kind", { header: "Type" })]);
+      render(<DataTable aria-label="Work" data={WORK} columns={middle} />);
+      expect(places()).toEqual([["title", null], ["end", null], ["meta", null]]);
+    });
+
+    it("marks a value that shows nothing, so no dot stands for it, and not one that shows something without text", () => {
+      const onScreen = vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
+      const size = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) { return { width: this.classList.contains("dot") ? 8 : 0, height: 8 } as DOMRect; });
+      const columns = work.columns([
+        work.accessor("title", { header: "Title" }), work.display({ id: "none", header: "None", cell: () => <span><i /></span> }),
+        work.display({ id: "icon", header: "Icon", cell: () => <span><svg /></span> }), work.display({ id: "dot", header: "Dot", cell: () => <span className="dot" /> }),
+      ]);
+      const { rerender } = render(<DataTable aria-label="Work" data={WORK.slice(0, 1)} columns={columns} />);
+      const marked = () => [...document.querySelectorAll("tbody [data-slot=data-table-value]")].map((value) => value.hasAttribute("data-empty"));
+      expect(marked()).toEqual([false, true, false, false]);
+      rerender(<DataTable aria-label="Work" data={WORK.slice(0, 1)} columns={columns.map((column, index) => index === 1 ? { ...column, cell: () => <span>Now a value</span> } : column) as typeof columns} />);
+      expect(marked()).toEqual([false, false, false, false]);
+      onScreen.mockRestore();
+      size.mockRestore();
+    });
+
     it("sorts and selects from the bar above the rows", () => {
       const onRowSelectionChange = vi.fn();
       render(<DataTable aria-label="Work" data={WORK} columns={all} selectable onRowSelectionChange={onRowSelectionChange} />);
@@ -729,6 +757,14 @@ describe("DataTable", () => {
       fireEvent.click(within(bar).getByRole("checkbox", { hidden: true }));
       expect(onRowSelectionChange).toHaveBeenLastCalledWith({ a: true, b: true });
     });
+  });
+
+  it("starts every cell at the top with verticalAlign, the checkbox too", () => {
+    const { rerender } = render(<DataTable aria-label="People" data={DATA} columns={columns} selectable />);
+    const cells = () => [...screen.getAllByRole("row")[1]!.children];
+    for (const cell of cells()) expect(cell).not.toHaveClass("align-top");
+    rerender(<DataTable aria-label="People" data={DATA} columns={columns} selectable verticalAlign="top" />);
+    for (const cell of cells()) expect(cell).toHaveClass("align-top");
   });
 
   it("starts group headings where the cells start", () => {

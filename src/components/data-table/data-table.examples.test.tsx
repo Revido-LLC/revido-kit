@@ -21,6 +21,7 @@ describe("DataTable examples", () => {
       "Sortable + paginated",
       "As a list on a phone",
       "Rows named by another column",
+      "Cells with several lines",
       "In a card",
       "Selectable",
       "Column widths and external selection count",

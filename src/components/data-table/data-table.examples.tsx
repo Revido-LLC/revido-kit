@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Users } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
+import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Card, CardAction, CardHeader, CardTitle } from "../card/card";
 import { EmptyState } from "../empty-state/empty-state";
@@ -221,7 +222,7 @@ const columns = helper.columns([
     },
     {
       name: "As a list on a phone",
-      description: "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
+      description: "Narrower than 32rem, a table of three or more columns becomes a list: the first column with a name is the title, an icon or expand button before it stays before it, and the other values follow under it. `narrowColumns` says where each value goes: `end` beside the title, `title` for another title, `labelled` with the name of its column, or `hidden`. A column of row actions, with an id such as `actions` or `menu`, stands beside the title. Tables that people compare by column keep their columns with `narrowLayout=\"scroll\"`.",
       render: () => (
         <div className="w-full max-w-sm">
           <DataTable aria-label="Invoices on a phone" data={INVOICES} columns={invoiceColumns} columnAlign={{ amount: "end" }} hidePagination
@@ -241,6 +242,19 @@ const columns = helper.columns([
           narrowColumns={{ client: "title", status: "end" }} />
       ),
       code: `<DataTable aria-label="Sessions" data={sessions} columns={columns} narrowColumns={{ client: "title", status: "end" }} />`,
+    },
+    {
+      name: "Cells with several lines",
+      description: "`verticalAlign=\"top\"` starts every cell on the first line, for rows with a note or an address of several lines. Rows of one line look the same either way.",
+      render: () => (
+        <DataTable aria-label="Visits" className="w-full max-w-2xl" hidePagination selectable verticalAlign="top" getRowLabel={(visit) => visit.client}
+          data={[
+            { id: "1", client: "Harbor Studio", address: "Quay 12, second floor\nRing at the side door\nRotterdam", kind: "Delivery" },
+            { id: "2", client: "North Studio", address: "Mill Street 4", kind: "Repair" },
+          ]}
+          columns={[{ accessorKey: "client", header: "Client" }, { accessorKey: "address", header: "Address", cell: ({ row }) => <span className="whitespace-pre-line">{row.original.address}</span> }, { accessorKey: "kind", header: "Kind", cell: ({ row }) => <Badge>{row.original.kind}</Badge> }]} />
+      ),
+      code: `<DataTable aria-label="Visits" data={visits} columns={columns} selectable verticalAlign="top" />`,
     },
     {
       name: "In a card",

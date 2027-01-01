@@ -70,9 +70,10 @@ const stackedCell = "stacked:block stacked:h-auto stacked:w-auto! stacked:min-w-
 const stackedLabel = "stacked:data-label:before:pe-1 stacked:data-label:before:font-normal stacked:data-label:before:text-foreground-tertiary stacked:data-label:before:content-[attr(data-label)_/_'']";
 /** What a cell holds, as one box: a block such as a badge row or an avatar with a name stays on the line of its label and its dot. */
 const stackedValue = "contents stacked:block stacked:min-w-0";
-const stackedEmpty = "stacked:has-[>[data-slot=data-table-value]:empty]:hidden";
+/** A value with nothing to see, such as an element without text, which `:empty` does not know: `StackedValue` marks it. */
+const stackedEmpty = "stacked:has-[>[data-slot=data-table-value]:is(:empty,[data-empty])]:hidden";
 /** A dot after each value that another one follows. */
-const stackedMeta = cn("stacked:order-4 stacked:font-normal stacked:flex stacked:items-baseline stacked:leading-5 stacked:[&>*>*]:align-top stacked:text-foreground-tertiary stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:self-end stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:ps-1.5 stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:text-foreground-quaternary stacked:[&:has(~[data-narrow=meta]>:not(:empty))]:after:content-['·'_/_'']", stackedEmpty);
+const stackedMeta = cn("stacked:order-4 stacked:font-normal stacked:flex stacked:items-baseline stacked:leading-5 stacked:[&>*>*]:align-top stacked:text-foreground-tertiary stacked:[&:has(~[data-narrow=meta]>:not(:empty,[data-empty]))]:after:self-end stacked:[&:has(~[data-narrow=meta]>:not(:empty,[data-empty]))]:after:ps-1.5 stacked:[&:has(~[data-narrow=meta]>:not(:empty,[data-empty]))]:after:text-foreground-quaternary stacked:[&:has(~[data-narrow=meta]>:not(:empty,[data-empty]))]:after:content-['·'_/_'']", stackedEmpty);
 const stackedTitle = "stacked:order-1 stacked:flex-1 stacked:basis-1/2 stacked:leading-6 stacked:font-medium stacked:text-foreground stacked:[&_[data-slot=link]]:text-foreground";
 /** An icon, a checkbox or an expand button in a column before the title stands before it here too. */
 const stackedLead = cn("stacked:order-0 stacked:flex stacked:min-h-(--size-step-6) stacked:shrink-0 stacked:items-center stacked:leading-6", stackedEmpty);
@@ -86,6 +87,23 @@ const stackedControls =
 const stackedEnd = cn("stacked:order-2 stacked:font-normal stacked:shrink-0 stacked:ps-3 stacked:leading-6 stacked:text-foreground-secondary stacked:tabular-nums", stackedEmpty);
 /** A second value at the end closes the line under the title. */
 const stackedEndBelow = cn("stacked:order-5 stacked:font-normal stacked:grow stacked:ps-3 stacked:text-end stacked:leading-5 stacked:text-foreground-secondary stacked:tabular-nums", stackedEmpty);
+/**
+ * The actions of a row stand beside the title, on its center line. Buttons with text that share that place with a value or
+ * with each other would wrap between the title and the line under it, so they close the row instead.
+ */
+const stackedActions = "stacked:py-0! stacked:[&>[data-slot=data-table-value]]:flex stacked:[&>[data-slot=data-table-value]]:h-(--size-step-6) stacked:[&>[data-slot=data-table-value]]:items-center stacked:[&>[data-slot=data-table-value]]:justify-end stacked:has-[:is(a,button):not([data-size^=icon])~:is(a,button)]:order-5 stacked:has-[:is(a,button):not([data-size^=icon])~:is(a,button)]:grow";
+const stackedActionsBesideValue = "stacked:has-[:is(a,button):not([data-size^=icon])]:order-5 stacked:has-[:is(a,button):not([data-size^=icon])]:grow";
+/**
+ * For cells that start at the top: the height of the first line, which is taller with a badge, avatar or button in it. The
+ * space above a cell is half of what is left of the height of a row and its line of 1px, so the middle of every first line is where it is in a row of
+ * one line.
+ */
+const FIRST_LINE = [
+  "align-top [--cell-first-line:var(--size-step-5)]",
+  "has-[>:is([data-slot=badge]:not([data-size=sm]),[data-slot=avatar][data-size=md],[data-slot=button][data-size=xs],[data-slot=button][data-size=icon-xs]):first-child,>:first-child>:is([data-slot=badge]:not([data-size=sm]),[data-slot=avatar][data-size=md],[data-slot=button][data-size=xs],[data-slot=button][data-size=icon-xs]):first-child,>:first-child>:first-child>:is([data-slot=badge]:not([data-size=sm]),[data-slot=avatar][data-size=md],[data-slot=button][data-size=xs],[data-slot=button][data-size=icon-xs]):first-child]:[--cell-first-line:var(--size-step-6)]",
+  "has-[>:is([data-slot=button][data-size=sm],[data-slot=button][data-size=icon-sm]):first-child,>:first-child>:is([data-slot=button][data-size=sm],[data-slot=button][data-size=icon-sm]):first-child,>:first-child>:first-child>:is([data-slot=button][data-size=sm],[data-slot=button][data-size=icon-sm]):first-child]:[--cell-first-line:var(--size-step-7)]",
+  "has-[>:is([data-slot=avatar][data-size=lg],[data-slot=button][data-size=md],[data-slot=button][data-size=icon]):first-child,>:first-child>:is([data-slot=avatar][data-size=lg],[data-slot=button][data-size=md],[data-slot=button][data-size=icon]):first-child,>:first-child>:first-child>:is([data-slot=avatar][data-size=lg],[data-slot=button][data-size=md],[data-slot=button][data-size=icon]):first-child]:[--cell-first-line:var(--size-step-8)]",
+].join(" ");
 const stackedPlaces = { lead: cn(stackedLead, stackedControls), title: cn(stackedTitle, stackedLink), meta: cn(stackedMeta, stackedControls), end: cn(stackedEnd, stackedControls), endBelow: cn(stackedEndBelow, stackedControls), hidden: "stacked:hidden" } as const;
 const stackedSelection =
 // position-exception: the checkbox stands before the text, over the full height of its row
@@ -105,6 +123,35 @@ function HeaderName({ name, onName, children }: { name: string | undefined; onNa
     if (shown !== name) onName(shown);
   });
   return <span ref={ref} className="contents">{children}</span>;
+}
+
+/** What shows without any text. */
+const DRAWN = "img,svg,video,canvas,input,button";
+
+/** Whether a cell shows nothing: no text, no picture or control, and no element with a size, such as a colored dot. */
+function showsNothing(value: HTMLElement) {
+  if (value.textContent?.trim() || value.querySelector(DRAWN)) return false;
+  const cell = value.parentElement;
+  // Nothing has a size while the table itself is not on screen, so there only `:empty` counts.
+  if (!cell || cell.getClientRects().length === 0) return false;
+  return ![...value.querySelectorAll("*")].some((element) => { const { width, height } = element.getBoundingClientRect(); return width > 0 && height > 0; });
+}
+
+/** The value of a cell in a table that can stack. Marks one that shows nothing, so its row has no dot for it. */
+function StackedValue({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const value = ref.current;
+    // `:empty` covers a cell without any element.
+    if (!value?.firstElementChild) return value?.removeAttribute("data-empty");
+    const mark = () => { value.removeAttribute("data-empty"); const empty = showsNothing(value); value.toggleAttribute("data-empty", empty); return empty; };
+    if (!mark()) return;
+    // A cell can load its value by itself, without a new render of the table.
+    const observer = new MutationObserver(() => { if (!mark()) observer.disconnect(); });
+    observer.observe(value, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  });
+  return <div ref={ref} data-slot="data-table-value" className={stackedValue}>{children}</div>;
 }
 
 /** On a Card the first and last column keep to the edge of the CardHeader above them. */
@@ -206,6 +253,12 @@ export interface DataTableProps<TData extends { id: string }> {
   itemLabel?: string;
   /** Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values. @default "comfortable" */
   density?: "compact" | "comfortable";
+  /**
+   * Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the
+   * checkbox, on one line; a row of one line looks the same as with `middle`.
+   * @default "middle"
+   */
+  verticalAlign?: "middle" | "top";
   /** Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface. @default false */
   striped?: boolean;
   /**
@@ -219,7 +272,9 @@ export interface DataTableProps<TData extends { id: string }> {
   /**
    * Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon
    * or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned
-   * number has the name of its column before it, and a last column with row actions stands beside the title.
+   * number has the name of its column before it. Row actions (a last column without a header, or any display column with an
+   * id such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or
+   * when a value is at the `end`.
    * Use `end` for the one value people look for, such as an amount.
    *
    * The `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the
@@ -396,6 +451,7 @@ export function DataTable<TData extends { id: string }>({
   itemLabel,
   density = "comfortable",
   striped = false,
+  verticalAlign = "middle",
   stickyFirstColumn = false,
   narrowLayout = stickyFirstColumn ? "scroll" : "stack",
   narrowColumns,
@@ -485,6 +541,8 @@ export function DataTable<TData extends { id: string }>({
   const rowHeight = density === "comfortable" ? "h-(--size-step-12)" : "h-row";
   // The row height is a minimum: a cell with two lines keeps this room above and below. An icon button is as high as one line may be.
   const cellSpace = density === "comfortable" ? "py-2 has-[[data-size^=icon]]:py-1" : "py-1 has-[[data-size^=icon]]:py-0.5";
+  const cellPlace = verticalAlign === "middle" ? cellSpace : cn(FIRST_LINE, density === "comfortable" ? "py-[calc((var(--size-step-12)-1px-var(--cell-first-line))/2)]" : "py-[calc((var(--size-step-9)-1px-var(--cell-first-line))/2)]");
+  const selectionPlace = verticalAlign === "top" && cn("align-top", density === "comfortable" ? "pt-[calc((var(--size-step-12)-1px-var(--size-step-4))/2)]" : "pt-[calc((var(--size-step-9)-1px-var(--size-step-4))/2)]");
 
   function changeSelection(next: RowSelectionState) {
     if (controlledSelection === undefined) setUncontrolledSelection(next);
@@ -539,16 +597,19 @@ export function DataTable<TData extends { id: string }>({
   const labelOf = (index: number) => nameOf(index) || undefined;
   /** A column that shows no value of the row under a name: an icon, a checkbox, an expand button, the row actions. */
   const isBare = (index: number) => headers[index]!.column.accessorFn === undefined && nameOf(index) === "";
+  /** A display column that is for actions by its id, wherever it stands. */
+  const isNamedActions = (index: number) => headers[index]!.column.accessorFn === undefined && nameOf(index) !== "" && ACTIONS_ID.test(headers[index]!.column.id);
   const chosenTitle = headers.findIndex((header) => narrowColumns?.[header.column.id] === "title");
-  const titleIndex = Math.max(0, chosenTitle === -1 ? headers.findIndex((_, index) => !isBare(index)) : chosenTitle);
-  const holdsActions = (index: number) => index === headers.length - 1 && (nameOf(index) === "" || (headers[index]!.column.accessorFn === undefined && ACTIONS_ID.test(headers[index]!.column.id)));
+  const titleIndex = Math.max(0, chosenTitle === -1 ? headers.findIndex((_, index) => !isBare(index) && !isNamedActions(index)) : chosenTitle);
+  const holdsActions = (index: number) => isNamedActions(index) || (isBare(index) && index > titleIndex && ACTIONS_ID.test(headers[index]!.column.id)) || (index === headers.length - 1 && nameOf(index) === "");
+  const hasEndValue = headers.some((header) => narrowColumns?.[header.column.id] === "end");
   /** Where the value of a column goes in a stacked row, and whether the name of the column stands before it. */
-  function narrowPlace(index: number): { place: keyof typeof stackedPlaces; label?: string } {
+  function narrowPlace(index: number): { place: keyof typeof stackedPlaces; label?: string; isActions?: boolean } {
     const id = headers[index]!.column.id;
     if (index === titleIndex) return { place: "title" };
     const choice = narrowColumns?.[id];
     if (!choice && index < titleIndex && isBare(index)) return { place: "lead" };
-    if (!choice) return holdsActions(index) ? { place: "end" } : { place: "meta", label: columnAlign?.[id] === "end" ? labelOf(index) : undefined };
+    if (!choice) return holdsActions(index) ? { place: "end", isActions: true } : { place: "meta", label: columnAlign?.[id] === "end" ? labelOf(index) : undefined };
     if (choice === "end" && headers.slice(0, index).some((header, before) => before !== titleIndex && narrowColumns?.[header.column.id] === "end")) return { place: "endBelow" };
     return choice === "labelled" || choice === "title" ? { place: "meta", label: choice === "labelled" ? labelOf(index) : undefined } : { place: choice };
   }
@@ -724,7 +785,7 @@ export function DataTable<TData extends { id: string }>({
                 )}
               >
                 {selectable ? (
-                  <Cell key="select" style={selectionStyle} className={cn("relative w-(--size-step-10) border-b border-border-subtle px-2", !footerRow && rowIndex === rows.length - 1 && details == null && "border-b-0", selectionEdge, stackedCell, stackedSelection, stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background-raised", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
+                  <Cell key="select" style={selectionStyle} className={cn("relative w-(--size-step-10) border-b border-border-subtle px-2", selectionPlace, !footerRow && rowIndex === rows.length - 1 && details == null && "border-b-0", selectionEdge, stackedCell, stackedSelection, stickyFirstColumn && stickyCellClassName, stickyFirstColumn && interactive && stickyCellHoverClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background-raised", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
                     <AriaCheckbox slot="selection" className={selectionBox} aria-label={t("Select {row}", { row: getRowLabel?.(row.original).trim() || row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
@@ -755,9 +816,9 @@ export function DataTable<TData extends { id: string }>({
                       data-label={narrowAs?.label}
                       data-sticky-shadow={(index === 0 && showShadow) || undefined}
                       className={cn(
-                        "border-b border-border-subtle px-4 [&>[data-slot=badge]]:align-middle [&>[data-slot=data-table-value]>[data-slot=badge]]:align-middle", cellSpace, edge(index), index === 0 ? "font-medium text-foreground [&_[data-slot=link]]:text-foreground" : columnAlign?.[cell.column.id] === "end" ? "text-foreground" : "text-foreground-secondary", !footerRow && rowIndex === rows.length - 1 && details == null && "border-b-0",
+                        "border-b border-border-subtle px-4 [&>[data-slot=badge]]:align-middle [&>[data-slot=data-table-value]>[data-slot=badge]]:align-middle", cellPlace, edge(index), index === 0 ? "font-medium text-foreground [&_[data-slot=link]]:text-foreground" : columnAlign?.[cell.column.id] === "end" ? "text-foreground" : "text-foreground-secondary", !footerRow && rowIndex === rows.length - 1 && details == null && "border-b-0",
                         columnAlign?.[cell.column.id] === "end" && endAlignClassName,
-                        stackedCell, stackedLabel, narrowAs && stackedPlaces[narrowAs.place],
+                        stackedCell, stackedLabel, narrowAs && stackedPlaces[narrowAs.place], narrowAs?.isActions && [stackedActions, hasEndValue && stackedActionsBesideValue],
                         stickyFirstColumn && "whitespace-nowrap",
                         index === 0 && stickyFirstColumn && stickyCellClassName,
                         index === 0 && stickyFirstColumn && interactive && stickyCellHoverClassName,
@@ -770,7 +831,7 @@ export function DataTable<TData extends { id: string }>({
                         <div data-slot="data-table-value" className="truncate stacked:min-w-0 stacked:max-w-none! stacked:whitespace-normal" style={{ maxWidth: `calc(${cap} - 1.5rem)` }} title={typeof value === "string" || typeof value === "number" ? String(value) : undefined}>
                           <table.FlexRender cell={cell} />
                         </div>
-                      ) : stacks ? <div data-slot="data-table-value" className={stackedValue}><table.FlexRender cell={cell} /></div> : <table.FlexRender cell={cell} />}
+                      ) : stacks ? <StackedValue><table.FlexRender cell={cell} /></StackedValue> : <table.FlexRender cell={cell} />}
                     </Cell>
                   );
                 })}

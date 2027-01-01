@@ -7,6 +7,7 @@ const real=items.filter(item=>!item.isPart);
 const avatar=items.find(item=>item.slug==='avatar')!;
 const rail=(page:Page)=>page.locator('aside[data-slot="sidebar"]');
 const header=(page:Page)=>page.locator('[data-component-header]');
+const pager=(page:Page)=>page.getByRole('navigation',{name:'Previous and next component'});
 
 test.describe('components rail by job',()=>{
  test('offers no search on the index but one on every detail page',async({page})=>{
@@ -69,17 +70,17 @@ test.describe('components rail by job',()=>{
    const first=group.entries[0]!;
    const last=group.entries.at(-1)!;
    await page.goto(`/components/${first.slug}`);
-   await expect(header(page).getByRole('link',{name:/^Previous:/})).toHaveCount(0);
+   await expect(pager(page).getByRole('link',{name:/^Previous:/})).toHaveCount(0);
    expect(jobNeighbors(items,first.slug)!.next).not.toBeNull();
    await page.goto(`/components/${last.slug}`);
-   await expect(header(page).getByRole('link',{name:/^Next:/})).toHaveCount(0);
-   await expect(header(page).getByRole('link',{name:/^Previous:/})).toHaveCount(1);
+   await expect(pager(page).getByRole('link',{name:/^Next:/})).toHaveCount(0);
+   await expect(pager(page).getByRole('link',{name:/^Previous:/})).toHaveCount(1);
   }
  });
 
  test('next from a parent lands on its first part, whose breadcrumb names the parent',async({page})=>{
   await page.goto('/components/avatar');
-  await header(page).getByRole('link',{name:/^Next:/}).click();
+  await pager(page).getByRole('link',{name:/^Next:/}).click();
   await expect(page).toHaveURL(new RegExp(`/components/${avatar.parts[0]!.slug}$`));
   const crumbs=header(page).getByRole('navigation',{name:'Breadcrumbs'});
   await expect(crumbs.getByRole('link',{name:'Avatar',exact:true})).toHaveAttribute('href','/components/avatar');

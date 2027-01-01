@@ -29,14 +29,14 @@ export function lastModifiedFor(sources: readonly string[], dates: ReadonlyMap<s
   return newest;
 }
 
-const EXAMPLE_SOURCES = ['site/src/features/examples/workflow-demo.tsx', 'site/src/features/examples/workflow-examples.ts', 'site/src/app/examples/[workflow]/'];
+const EXAMPLE_SOURCES = ['site/src/features/examples/workflow-demo.tsx', 'site/src/features/examples/workflow-examples.ts', 'site/src/app/examples/[workflow]/', 'site/src/features/examples/apps/'];
 const PAGE_SOURCES: Record<string, string[]> = {
   '/': ['site/src/app/page.tsx', 'site/src/features/home/'],
   '/components': ['src/components/'],
   '/examples': ['site/src/app/examples/', 'site/src/features/examples/'],
   '/colors': ['site/src/app/colors/', 'site/src/features/colors/'],
   '/playground': ['site/src/app/playground/', 'site/src/features/playground/'],
-  '/docs': ['site/src/app/docs/'],
+  '/docs': ['site/src/app/docs/', 'site/src/features/docs/'],
   '/build': ['site/src/app/build/'],
 };
 

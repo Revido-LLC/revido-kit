@@ -10,13 +10,13 @@ test('searches components with an accessible empty state', async ({ page }) => {
   await expect(page.getByText('No components found.')).toBeVisible();
   await search.fill('');
   // Clearing brings the job sections back.
-  await expect(page.locator('aside[data-slot="sidebar"]').getByRole('button', { name: 'Take actions', exact: true })).toBeVisible();
+  await expect(page.locator('aside[data-slot="sidebar"]').getByRole('heading', { name: 'Take actions', exact: true })).toBeVisible();
 });
 
 test('mobile navigation exposes component, example and documentation links', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'Open navigation' }).click();
   const navigation = page.getByRole('navigation', { name: 'Mobile navigation' });
   await expect(navigation.getByRole('link', { name: 'Components' })).toBeVisible();
   await navigation.getByRole('link', { name: 'Examples' }).click();
@@ -48,14 +48,21 @@ test('documentation tells AI agents where to read the Kit', async ({ page }) => 
 test('the generation prompt has a visible keyboard focus indicator', async ({ page }) => {
   await page.goto('/build');
   const prompt = page.getByRole('textbox', { name: 'What page do you want to build?' });
-  const composer = page.locator('[data-slot="chat-composer-shell"]');
-  const idle = await composer.evaluate(el => getComputedStyle(el).boxShadow);
-  await page.getByRole('button',{name:'New chat'}).focus();
-  for (let i = 0; i < 20 && !(await prompt.evaluate(el => el === document.activeElement)); i++) {
+  const ring = () => prompt.evaluate(el => {
+    // The ring may sit on the field or on the frame around it.
+    const styles: string[] = [];
+    for (let node: Element | null = el, i = 0; node && i < 4; node = node.parentElement, i++) {
+      const style = getComputedStyle(node);
+      styles.push(style.boxShadow, style.outlineStyle, style.borderColor);
+    }
+    return styles.join('|');
+  });
+  const idle = await ring();
+  for (let i = 0; i < 40 && !(await prompt.evaluate(el => el === document.activeElement)); i++) {
     await page.keyboard.press('Tab');
   }
   await expect(prompt).toBeFocused();
-  await expect.poll(()=>composer.evaluate(el=>getComputedStyle(el).boxShadow)).not.toBe(idle);
+  await expect.poll(ring).not.toBe(idle);
 });
 
 test('page headings use the homepage display font at phone widths', async ({ page }) => {

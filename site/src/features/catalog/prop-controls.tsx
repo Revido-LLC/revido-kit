@@ -1,6 +1,7 @@
 'use client';
 import {useId} from 'react';
 import {Button, NumberField, Select, Switch, TextField} from '@revido/kit';
+import {attribute} from './stage-code';
 import type {ControlValue, ControlValues} from './use-live-module';
 
 /** One live control, as the registry documents it from a component's `controls`. */
@@ -14,18 +15,11 @@ export type PreviewControls = Record<string, PreviewControl>;
 export const defaultValues = (controls: PreviewControls): ControlValues =>
   Object.fromEntries(Object.entries(controls).map(([name, control]) => [name, control.default]));
 
-/** One JSX attribute for a control value: shorthand for a true boolean, braces for numbers and unsafe strings. */
-function attribute(name: string, value: ControlValue): string {
-  if (typeof value === 'boolean') return value ? name : `${name}={false}`;
-  if (typeof value === 'number') return `${name}={${value}}`;
-  return /["\n]/.test(value) ? `${name}={${JSON.stringify(value)}}` : `${name}="${value}"`;
-}
-
 // Attributes every form element of the browser takes, so the registry does not list them for each component.
 const NATIVE = new Set(['disabled', 'placeholder', 'required', 'type', 'value']);
 
 /**
- * The sample for a component that does not write its own: its name plus every current control value that is a prop. A
+ * The sample for a component that has none in its examples or in stage-code.ts: its name plus every current control value that is a prop. A
  * control can also change something around the component, and that must not read as a prop of it.
  */
 export function genericSnippet(component: string, values: ControlValues, props: readonly string[]): string {

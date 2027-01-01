@@ -100,8 +100,8 @@ const PEEK_INTERACTIVE_TARGETS =
  *
  * Focus containment: page controls that sit under the Peek are made `inert`, so
  * Tab never lands on something you cannot see. A partial-width Peek leaves the
- * visible rest of the page usable (Tab from its last control returns to the
- * opener). When the Peek is as wide as the viewport it is modal: `aria-modal`,
+ * visible rest of the page usable, also the free part of a page-wide list (Tab
+ * from its last control returns to the opener). When the Peek is as wide as the viewport it is modal: `aria-modal`,
  * the rest of the app is `inert`, and Tab wraps inside it. Escape and the close
  * button return focus to the opener.
  *

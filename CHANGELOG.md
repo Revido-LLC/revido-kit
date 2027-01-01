@@ -1,5 +1,11 @@
 # @revido/kit
 
+## 0.43.1
+
+### Patch Changes
+
+- A page-wide list or field stays usable beside a `Peek` or `RecordDrawer`. Before, a `ListView` could not be clicked at all when the page opened with the drawer already open, such as after a reload or from a shared link. The same goes for a control cut by the edge of the drawer: what people can see and hit, works.
+
 ## 0.43.0
 
 ### Minor Changes

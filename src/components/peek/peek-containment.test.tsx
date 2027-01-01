@@ -94,4 +94,35 @@ describe("partial Peek containment", () => {
     releaseInert(madeInert);
     expect(reachablePageControls(panel, pageRoots)).toEqual([above, covered, belowCovered, aboveCovered, clipped, belowClear]);
   });
+
+  it("leaves what reaches out beside the Peek usable, as far as a finger can hit it", () => {
+    const { container } = render(<>
+      <div role="grid" aria-label="Page-wide list" tabIndex={0} />
+      <div role="grid" aria-label="Sliver of a list" tabIndex={0} />
+      <button type="button">Small, half beside</button>
+      <button type="button">Small, mostly beside</button>
+      <div role="grid" aria-label="Scrolled to the left" tabIndex={0} />
+      <aside data-testid="peek" />
+    </>);
+    const panel = screen.getByTestId("peek");
+    Object.defineProperties(panel, panelGeometry);
+    Object.defineProperty(document, "elementFromPoint", { configurable: true, value: () => null });
+    const place = (name: string, ...[x, y, width, height]: [number, number, number, number]) => {
+      const element = name.startsWith("Small") ? screen.getByRole("button", { name }) : screen.getByRole("grid", { name });
+      vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(x, y, width, height));
+      return element;
+    };
+    const wide = place("Page-wide list", 20, 50, 980, 600);
+    const sliver = place("Sliver of a list", 480, 50, 500, 600);
+    const half = place("Small, half beside", 492, 50, 20, 20);
+    const mostly = place("Small, mostly beside", 485, 50, 20, 20);
+    // All of the free side shows it, however far it reaches.
+    const scrolled = place("Scrolled to the left", -900, 50, 2400, 600);
+    const made = new Set<Element>();
+
+    inertCoveredControls(panel, made, new Set([container]));
+
+    expect(made).toEqual(new Set([sliver, half]));
+    expect([wide, mostly, scrolled].some((element) => element.closest("[inert]"))).toBe(false);
+  });
 });

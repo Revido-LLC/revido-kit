@@ -52,6 +52,9 @@ export function releaseInert(made: Set<Element>) {
   for (const element of Array.from(made)) unsetInert(element, made);
 }
 
+/** As much of a control beside the Peek as people need to see its focus and hit it: the smallest target size of WCAG. */
+const USABLE_BESIDE_PX = 24;
+
 /** Panel rectangle from layout (ignores the slide-in transform, so it is right from the first frame). */
 function panelRect(panel: HTMLElement) {
   return { left: panel.offsetLeft, top: panel.offsetTop, right: panel.offsetLeft + panel.offsetWidth, bottom: panel.offsetTop + panel.offsetHeight };
@@ -87,7 +90,9 @@ export function inertCoveredControls(panel: HTMLElement, made: Set<Element>, pag
     const box = element.getBoundingClientRect();
     const x = box.left + box.width / 2;
     const y = box.top + box.height / 2;
-    const inPeekColumn = x >= rect.left && x <= rect.right;
+    // A page-wide list or field has its middle under the Peek, and is still there to use beside it.
+    const beside = Math.max(rect.left - Math.max(box.left, 0), Math.min(box.right, window.innerWidth) - rect.right);
+    const inPeekColumn = x >= rect.left && x <= rect.right && beside < USABLE_BESIDE_PX;
     if (!inPeekColumn) continue;
     const behindPeek = y >= rect.top && y <= rect.bottom;
     // Native Tab can scroll an offscreen control into the Peek before the

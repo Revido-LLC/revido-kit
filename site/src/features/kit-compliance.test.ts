@@ -99,6 +99,7 @@ function scanStyles(): Violation[] {
 // this class of violation fails loudly here instead.
 const KIT_OWNED_DECLARATION = /\b(background|background-color|border-radius|box-shadow|outline)\s*:/;
 const documentedExceptions: Record<string, string> = {
+  'css:scope': 'a theme scope always paints a background, and on the home page the colored stage behind it has to show',
   'css:composer': 'the composer card is the single input surface; its shadow is the focus ring',
   'input:composer-input': 'the composer is one input surface, so its field drops its own chrome',
 };

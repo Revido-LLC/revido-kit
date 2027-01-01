@@ -27,8 +27,18 @@ export function Start() {
         <Projects />
       </Way>
       <Way color="cobalt" title="A coding agent" text="Paste this in Claude Code, Codex or Cursor. It sets up the Kit, builds a page and checks it." link={<Button size="lg" variant="outline" href="/docs#coding-agents">Read the agent guide <Icon as={ArrowRight} size="sm" className="rtl:-scale-x-100" /></Button>}>
-        <p className={styles.prompt}>{FIRST_PROMPT}</p>
-        <div className={styles.copy}><CopyPrompt text={FIRST_PROMPT} /></div>
+        <CopyPrompt text={FIRST_PROMPT} />
+        <div className={styles.adds}>
+          <h4>What it asks for</h4>
+          <ul>
+            <li>The setup, if the Kit is not there yet</li>
+            <li>A look at the docs of each component</li>
+            <li>An invoices page with sample data</li>
+            <li>A check of the code, with every mistake fixed</li>
+            <li>A try on a phone and a desktop, in light and dark, with only the keyboard</li>
+          </ul>
+          <p>Change the page to the one you need.</p>
+        </div>
       </Way>
     </div>
   </section>;

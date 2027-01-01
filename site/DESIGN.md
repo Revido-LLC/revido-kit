@@ -16,7 +16,9 @@ when it would look right between those, and shows more.
   bands of color, lines or boxes. No grid paper, no gradients as decoration, no tinted header.
 - Color comes in big and on purpose: a **poster**, a full-width rounded block (`--site-round`) in one of four colors
   (`--poster-cobalt`, `-mint`, `-lime`, `-coral`, each with its `-ink`). At most one poster per screenful, and only
-  around a live thing. Never for plain text, and never two of the same color after each other.
+  around a live thing. Never for plain text, and never two of the same color after each other. One exception: the end of
+  the home page has three posters side by side, one for each way to start, in three colors. They are one choice, so they
+  are seen together. Do not do this on another page.
 - Everywhere else a live preview stands on `--site-stage`, without a pattern and without a border.
 - The brand blue is for the one main action and the current item. Not for icons in lists, not for headings.
 

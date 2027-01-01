@@ -22,12 +22,10 @@
 .adds li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
 .adds li::before{content:"+";color:var(--success);font-family:var(--font-mono);font-weight:600}
 .adds p{color:var(--foreground-secondary)}
-.prompt{padding:4px;font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
 @media(min-width:1100px){
-  .ways{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.25fr);grid-template-rows:auto 1fr auto}
+  .ways{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr auto}
   .way{grid-row:span 3;grid-template-rows:subgrid;align-content:stretch}
-  .way[data-poster=cobalt] .inside{block-size:100%;grid-template-rows:1fr auto}
-  .way[data-poster=coral] .inside{block-size:100%;grid-template-rows:auto auto 1fr}
+  .way:is([data-poster=coral],[data-poster=cobalt]) .inside{block-size:100%;grid-template-rows:auto auto 1fr}
   .adds{grid-template-rows:auto auto 1fr}
   .adds p{align-self:end}
 }

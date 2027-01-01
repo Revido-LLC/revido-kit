@@ -40,6 +40,7 @@ Runtime export gaps: none.
 - `onConfirm` — Event handler; use component events/actions with an app binding.
 - `onCancel` — Event handler; use component events/actions with an app binding.
 - `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `finalFocusRef` — React refs point to mounted objects; wire them in the app.
 
 ## Amount
 

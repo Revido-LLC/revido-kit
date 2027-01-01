@@ -2082,7 +2082,7 @@
         {
           "path": "components/alert-dialog.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: api, comment\nimport { AlertDialog, useConfirm, toast } from \"@revido/kit\";\n\nexport function example() {\n  const confirm = useConfirm();\n\n  async function removeComment() {\n    const isDeleted = await confirm({\n      danger: true,\n      title: \"Delete this comment?\",\n      description: \"It is removed for everyone. This can't be undone.\",\n      onConfirm: () => api.deleteComment(comment.id),\n    });\n    if (isDeleted) toast.success(\"Comment deleted\");\n  }\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: api, comment, listRef\nimport { AlertDialog, useConfirm, toast } from \"@revido/kit\";\n\nexport function example() {\n  const confirm = useConfirm();\n\n  async function removeComment() {\n    const isDeleted = await confirm({\n      danger: true,\n      title: \"Delete this comment?\",\n      description: \"It is removed for everyone. This can't be undone.\",\n      onConfirm: () => api.deleteComment(comment.id),\n      onError: () => toast.error(\"Couldn't delete the comment. Try again.\"), // optional\n      finalFocusRef: listRef, // optional: where focus goes when the button that asked is gone\n    });\n    if (isDeleted) toast.success(\"Comment deleted\");\n  }\n}\n"
         }
       ],
       "meta": {

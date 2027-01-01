@@ -44,6 +44,7 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
 | `danger` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
+| `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row. |
 | `holdDurationMs` | `number` | `1200` | Hold time in milliseconds for `confirmMode="hold"`. |
 | `isConfirmDisabled` | `boolean` | `false` | Block confirmation for validation/stale previews while Cancel and body controls remain usable. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
@@ -56,7 +57,7 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 
 ### Asking from code
 
-`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done.
+`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done. When the work fails the dialog stays open and says so; `onError` takes the error instead, for a message of your own.
 
 Usage fragment · Supply the application values shown below.
 
@@ -69,6 +70,8 @@ async function removeComment() {
     title: "Delete this comment?",
     description: "It is removed for everyone. This can't be undone.",
     onConfirm: () => api.deleteComment(comment.id),
+    onError: () => toast.error("Couldn't delete the comment. Try again."), // optional
+    finalFocusRef: listRef, // optional: where focus goes when the button that asked is gone
   });
   if (isDeleted) toast.success("Comment deleted");
 }
@@ -250,6 +253,10 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Starts open, when uncontrolled."
     },
+    "finalFocusRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row."
+    },
     "className": {
       "type": "string",
       "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -303,3 +310,4 @@ Usage fragment · Supply the application values shown below.
 - `onConfirm` — Event handler; use component events/actions with an app binding.
 - `onCancel` — Event handler; use component events/actions with an app binding.
 - `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `finalFocusRef` — React refs point to mounted objects; wire them in the app.

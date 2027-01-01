@@ -83,6 +83,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | address-fields/address-messages | `Address line 3`; `Apartment, suite, etc.`; `District`; `Do/Si`; `Eircode`; `House number`; `Oblast`; `PIN code`; `Post town`; `Postal code`; `Sorting code`; `Street address`; `Townland`; `Village / township`; `ZIP code` |
 | address-fields/us-zip-states | `MD` |
 | alert-dialog/alert-dialog | `Cancel`; `Confirm`; `Delete`; `Press and hold the button for {seconds} seconds to confirm.` |
+| alert-dialog/use-confirm | `Couldn't complete the action. Try again.` |
 | amount/amount | `Not available` |
 | attachment/attachment-card | `CSV`; `Excel`; `File`; `MD`; `Open {name}`; `PDF`; `Word` |
 | attachment/attachment-chip | `Open {name}`; `Remove {name}`; `Retry {name}` |

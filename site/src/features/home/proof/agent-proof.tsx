@@ -70,7 +70,7 @@ export function AgentProof() {
           </blockquote>
         </Step></TabPanel>
         <TabPanel id="check"><Step title="The Kit reads the code." score={SCORES.draft} side={<InstallCommand commands={['npx @revido/kit check']} />}
-          text={`It looks fine at first sight. The check finds ${inWords(FINDINGS.length)} mistakes, and every message names the fix. Your agent sees the same in its lint output.`}>
+          text={`This code runs, and it looks fine. But the check finds ${inWords(FINDINGS.length)} mistakes, and every message names the fix. Your agent sees the same in its lint output.`}>
           <CodeView code={DRAFT} file={FILE} from={FROM} marks={WRONG} />
         </Step></TabPanel>
         <TabPanel id="repair"><Step title={`One command repairs ${inWords(PLACES.upgrade)} of them.`} score={SCORES.repaired} before={SCORES.draft}

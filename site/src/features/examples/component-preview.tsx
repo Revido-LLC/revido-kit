@@ -120,7 +120,7 @@ export function ComponentPreview({slug, parentSlug, component, controls, propNam
       <KitThemeScope theme={snapshot} className="stage-scope">
         <Direction isRtl={isRtl}>
           <div className="preview-content" data-mode={isFlipped ? mode : undefined} data-phone={isPhone || undefined}>
-            {picture ? <div className="stage-picture-frame"><Picture picture={picture} /><p className="stage-note">{picture.kind === 'drawing'
+            {picture ? <div className="stage-picture-frame"><Picture picture={picture} /><p dir="auto" className="stage-note">{picture.kind === 'drawing'
               ? <>This map is a drawing. The real one is Google Maps, and it needs your own key: pass it to <Link href="/components/map-provider">MapProvider</Link>.</>
               : 'The picture shows it open. The real one is below: try it.'}</p></div> : null}
             {picture?.kind === 'drawing' ? null : <LiveExample key={slug} under={2} isLarge={!picture} isRtl={isRtl} label={`${component} preview`} loading={siteCode ? !siteStage : !live} onRetry={siteCode ? site.hasFailed ? site.retry : undefined : hasFailed ? retry : undefined} render={render} onDemand={previewPolicy?.actsOnMount ?? OPENS_BY_ITSELF.has(slug)} />}

@@ -113,7 +113,7 @@ ${[...trail.slice(0, Math.max(1, Number(v.depth)) - 1), '{ label: "REV-128" }'].
     <CardTitle>${jsxText(v.title)}</CardTitle>
     <CardDescription>Invoiced, excl. VAT</CardDescription>
   </CardHeader>
-  <CardContent>€ 48.250</CardContent>
+  <CardContent>€48,250</CardContent>
 </Card>`,
   checkbox: (v, p) => `<Checkbox${v.state === 'checked' ? ' defaultSelected' : v.state === 'indeterminate' ? ' isIndeterminate' : ''}${p('isDisabled=disabled')}>${jsxText(v.label)}</Checkbox>`,
   'collapsible-card': (_, p) => `<CollapsibleCard${p('title')} description="Updated 5 minutes ago"${p('titleSize', 'divided')}>
@@ -273,7 +273,7 @@ ${SERIES}
 </PopoverTrigger>`,
   'progress-pill': (_, p) => `<ProgressPill${p('value', 'tone', 'detail')} />`,
   'progress-ring': (_, p) => `<ProgressRing label="Quota usage"${p('value', 'shape', 'size', 'tone', 'caption')} />`,
-  'project-card': (_, p) => `<ProjectCard title="Client portal"${p('size')} metric={{ label: "Labour cost", value: "$6,043" }} />`,
+  'project-card': (_, p) => `<ProjectCard title="Client portal"${p('size')} metric={{ label: "Labour cost", value: "€6,043" }} />`,
   'property-select': (v, p) => `${STATUSES}
 
 <PropertySelect

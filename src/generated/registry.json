@@ -21636,7 +21636,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.",
-      "docs": "A list of actions or options in a popover: row actions, \"more\" buttons,\ndisplay options. Items support a leading icon, a trailing shortcut,\ndanger tone, sections, separators, submenus and single/multiple\nselection (`selectionMode`).\n\nUse inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use\n`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for\nnavigation lists (use links).",
+      "docs": "A list of actions or options in a popover: row actions, \"more\" buttons,\ndisplay options. Items support a leading icon, a trailing shortcut,\ndanger tone, sections, separators, submenus and single/multiple\nselection (`selectionMode`).\n\nUse inside `MenuTrigger` (or `SubmenuTrigger`). It brings its own popover; inside a\n`Popover` of yours it is only the list, and that popover owns size and placement. For right-click menus use\n`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for\nnavigation lists (use links).",
       "whenToUse": [
         "Row and record actions behind a \"more\" button.",
         "Display options (group by, visible properties) with selection.",
@@ -27355,7 +27355,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Floating panel anchored to a trigger for quick edits, pickers and previews.",
-      "docs": "Floating, non-blocking panel anchored to a trigger: quick edits, pickers,\nsmall forms, previews. Interactive contents are wrapped in a dialog, so focus\nmoves in. `preview` uses React Aria's preview mode and keeps trigger focus.\n\nPut it inside a `DialogTrigger` after the trigger button (or pass\n`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use\n`Tooltip`) or blocking tasks (use `Dialog`).",
+      "docs": "Floating, non-blocking panel anchored to a trigger: quick edits, pickers,\nsmall forms, previews. Interactive contents are wrapped in a dialog, so focus\nmoves in. `preview` uses React Aria's preview mode and keeps trigger focus.\n\nPut it inside a `DialogTrigger` after the trigger button (or pass\n`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`, which brings its own popover), hints (use\n`Tooltip`) or blocking tasks (use `Dialog`).",
       "whenToUse": [
         "Inline editing of one property (assignee, due date, estimate).",
         "Small forms and previews tied to a control."

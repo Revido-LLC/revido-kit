@@ -42911,7 +42911,8 @@ display options. Items support a leading icon, a trailing shortcut,
 danger tone, sections, separators, submenus and single/multiple
 selection (`selectionMode`).
 
-Use inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use
+Use inside `MenuTrigger` (or `SubmenuTrigger`). It brings its own popover; inside a
+`Popover` of yours it is only the list, and that popover owns size and placement. For right-click menus use
 `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
 navigation lists (use links).
 
@@ -51859,7 +51860,7 @@ small forms, previews. Interactive contents are wrapped in a dialog, so focus
 moves in. `preview` uses React Aria's preview mode and keeps trigger focus.
 
 Put it inside a `DialogTrigger` after the trigger button (or pass
-`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use
+`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`, which brings its own popover), hints (use
 `Tooltip`) or blocking tasks (use `Dialog`).
 
 ## When to use

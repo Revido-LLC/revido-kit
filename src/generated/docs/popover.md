@@ -12,7 +12,7 @@ small forms, previews. Interactive contents are wrapped in a dialog, so focus
 moves in. `preview` uses React Aria's preview mode and keeps trigger focus.
 
 Put it inside a `DialogTrigger` after the trigger button (or pass
-`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use
+`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`, which brings its own popover), hints (use
 `Tooltip`) or blocking tasks (use `Dialog`).
 
 ## When to use

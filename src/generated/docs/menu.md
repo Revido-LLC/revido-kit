@@ -12,7 +12,8 @@ display options. Items support a leading icon, a trailing shortcut,
 danger tone, sections, separators, submenus and single/multiple
 selection (`selectionMode`).
 
-Use inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use
+Use inside `MenuTrigger` (or `SubmenuTrigger`). It brings its own popover; inside a
+`Popover` of yours it is only the list, and that popover owns size and placement. For right-click menus use
 `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
 navigation lists (use links).
 

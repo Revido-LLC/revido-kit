@@ -17,6 +17,8 @@ The title keeps its full text on hover and keyboard focus when truncated.
 The breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and
 to the edge, so more of the title fits.
 
+In an app shown in a part of a page, put a `KitViewportScope` around it: `md` is then the width of that part.
+
 Needs a `PageProvider` above both the bar and the pages. The root carries
 `group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact
 themselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).

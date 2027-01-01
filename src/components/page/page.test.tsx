@@ -97,7 +97,7 @@ describe("PageBar", () => {
   });
   it("aligns its breadcrumb gutter with the shell content at both breakpoints", () => {
     render(<Shell />);
-    expect(screen.getByRole("banner").firstElementChild).toHaveClass("ps-4", "md:px-6");
+    expect(screen.getByRole("banner").firstElementChild).toHaveClass("ps-4", "at-md:px-6");
   });
   it("titles every page: the last crumb is the h1 even without a PageHeader", () => {
     render(<Shell crumbs={[{ label: "Settings", href: "/settings" }, { label: "Appearance" }]} />);
@@ -142,8 +142,8 @@ describe("PageBar", () => {
     render(<Shell crumbs={[{ label: "Proposals", href: "/proposals" }, { label: "New proposal" }]} />);
     const back = screen.getByRole("link", { name: "Back to Proposals" });
     expect(back).toHaveAttribute("href", "/proposals");
-    expect(back.className).toContain("md:hidden");
-    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveClass("hidden", "md:block");
+    expect(back.className).toContain("at-md:hidden");
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveClass("hidden", "at-md:block");
   });
 
   it("uses the PageHeader title and count; the count badge has a spoken label", () => {

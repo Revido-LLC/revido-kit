@@ -5739,6 +5739,13 @@
           "source": "kit"
         },
         {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+          "source": "kit"
+        },
+        {
           "name": "preview",
           "type": "boolean",
           "required": false,
@@ -7411,8 +7418,8 @@
       "component": "ColorPicker",
       "category": "forms",
       "status": "beta",
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
-      "docs": "Swatch control opening a saturation/brightness area, hue slider, hex field\nand optional presets. Use for choosing an arbitrary color in a theme or\nappearance editor; use Select for named categories and Badge for status.\n\nEnter / Space opens, arrow keys adjust color channels, and Escape closes.\nThe controlled API accepts and emits hex strings; React Aria supplies the\ncolor descriptions and keyboard behavior for each channel.",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.",
+      "docs": "Swatch control opening a saturation/brightness area, hue slider, hex field\nand optional presets. Use for choosing an arbitrary color in a theme or\nappearance editor; use Select for named categories and Badge for status.\n\nEnter / Space opens, arrow keys adjust color channels, and Escape closes.\n`inline` shows the same controls in the page, for a panel that is about the color.\n\nThe controlled API accepts and emits hex strings; React Aria supplies the\ncolor descriptions and keyboard behavior for each channel.",
       "whenToUse": [
         "Choosing a brand color in a theme builder.",
         "Editing an arbitrary color with visual and exact hex controls."
@@ -7464,6 +7471,11 @@
           "code": "<ColorPicker aria-label=\"Brand color\" value={color} onChange={setColor} presets={brandColors} />"
         },
         {
+          "name": "In the page",
+          "description": "`inline` shows the controls without a button and a popover, for a settings panel that is about the color.",
+          "code": "<ColorPicker inline aria-label=\"Accent color\" value={color} onChange={setColor} presets={brandColors} />"
+        },
+        {
           "name": "Client brand color",
           "description": "Save the value from onChange; the swatch and the hex field both follow it.",
           "code": "<ColorPicker aria-label=\"Client brand color\" value=\"hsl(210, 50%, 50%)\" onChange={setColor} />"
@@ -7474,7 +7486,7 @@
           "name": "aria-label",
           "type": "string",
           "required": true,
-          "description": "Accessible name for the swatch trigger and its popover.",
+          "description": "Accessible name for the swatch trigger and its popover, or for the group of controls with `inline`.",
           "source": "kit"
         },
         {
@@ -7495,14 +7507,22 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "description": "Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
           "source": "kit"
         },
         {
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
-          "description": "Disables the swatch trigger.",
+          "description": "Disables the swatch trigger, or the controls with `inline`.",
           "source": "kit"
         },
         {
@@ -7516,7 +7536,7 @@
           "name": "presets",
           "type": "string[]",
           "required": false,
-          "description": "Optional hex colors offered as quick picks inside the popover.",
+          "description": "Optional hex colors offered as quick picks under the other controls.",
           "source": "kit"
         },
         {
@@ -7638,7 +7658,6 @@
           "type": "Key",
           "required": false,
           "description": "The initially selected option id (uncontrolled).",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -7691,7 +7710,6 @@
           "type": "((key: Key) => void)",
           "required": false,
           "description": "Called with the newly selected id (`null` when cleared).",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -7706,7 +7724,6 @@
           "type": "Key",
           "required": false,
           "description": "The selected option id (controlled).",
-          "deprecated": "yes",
           "source": "kit"
         },
         {
@@ -12633,6 +12650,11 @@
           "name": "Invoice details",
           "description": "Compose these parts when people read a record and then return to the page.",
           "code": "<DialogTrigger>\n  <Button variant=\"outline\">View invoice</Button>\n  <Dialog>\n    <DialogHeader>\n      <DialogTitle>Invoice INV-204</DialogTitle>\n      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n    </DialogHeader>\n    <DialogBody>Design work, due on October 31.</DialogBody>\n    <DialogFooter>\n      <DialogClose>Close</DialogClose>\n    </DialogFooter>\n  </Dialog>\n</DialogTrigger>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "code": "<Dialog inline size=\"sm\">\n  <DialogHeader>\n    <DialogTitle>Archive project?</DialogTitle>\n    <DialogDescription>Its tasks stay available in reports.</DialogDescription>\n  </DialogHeader>\n  <DialogFooter>\n    <DialogClose />\n    <Button>Archive</Button>\n  </DialogFooter>\n</Dialog>"
         }
       ],
       "props": [
@@ -12676,6 +12698,14 @@
           "type": "RefObject<HTMLElement>",
           "required": false,
           "description": "Element to focus when the surface opens instead of the first tabbable element.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -16029,7 +16059,7 @@
       ],
       "related": [
         "Button",
-        "Progress"
+        "AttachmentChip"
       ],
       "subcomponents": [],
       "controls": {
@@ -17501,14 +17531,14 @@
       "category": "overlays",
       "status": "beta",
       "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter.",
-      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around, Escape or the\nclose button dismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use Attachment.",
+      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around, Escape or the\nclose button dismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use AttachmentList.",
       "whenToUse": [
         "Photo galleries and attachment previews that need a closer look.",
         "Evidence images in a review, with the position visible."
       ],
       "whenNotToUse": [
         "A single file of any type — use FilePreview.",
-        "A thumbnail row without a lightbox — use Attachment."
+        "A thumbnail row without a lightbox — use AttachmentList."
       ],
       "keyboard": [
         "← / → — previous / next image (wraps)",
@@ -17522,7 +17552,7 @@
       ],
       "related": [
         "FilePreview",
-        "Attachment",
+        "AttachmentList",
         "Dialog"
       ],
       "subcomponents": [
@@ -17632,7 +17662,7 @@
       "whenNotToUse": [
         "Use ImageViewer for the complete pattern rather than ImageViewerCounter alone.",
         "A single file of any type — use FilePreview.",
-        "A thumbnail row without a lightbox — use Attachment."
+        "A thumbnail row without a lightbox — use AttachmentList."
       ],
       "keyboard": [
         "← / → — previous / next image (wraps)",
@@ -17646,7 +17676,7 @@
       ],
       "related": [
         "FilePreview",
-        "Attachment",
+        "AttachmentList",
         "Dialog"
       ],
       "subcomponents": [],
@@ -17693,7 +17723,7 @@
       "whenNotToUse": [
         "Use ImageViewer for the complete pattern rather than ImageViewerTrigger alone.",
         "A single file of any type — use FilePreview.",
-        "A thumbnail row without a lightbox — use Attachment."
+        "A thumbnail row without a lightbox — use AttachmentList."
       ],
       "keyboard": [
         "← / → — previous / next image (wraps)",
@@ -17707,7 +17737,7 @@
       ],
       "related": [
         "FilePreview",
-        "Attachment",
+        "AttachmentList",
         "Dialog"
       ],
       "subcomponents": [],
@@ -19445,6 +19475,58 @@
           "type": "string",
           "required": false,
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "kit-viewport-scope",
+      "component": "KitViewportScope",
+      "category": "layout",
+      "status": "beta",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
+      "docs": "Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that\npart. `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`, `FilterButton` and\n`DisplayOptions` inside it follow the region; without it they follow the window. Layers that open over the page\nstill follow the window, because they have all of it. Write `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` for the\nsame in your own classes: they follow the region in a scope, and the window elsewhere.",
+      "whenToUse": [
+        "Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window."
+      ],
+      "whenNotToUse": [
+        "An app that fills the window: it follows the window by itself.",
+        "A theme for one region — use KitThemeScope."
+      ],
+      "keyboard": [
+        "The scope adds no focus stop."
+      ],
+      "tokens": [],
+      "related": [
+        "KitThemeScope",
+        "PageBar",
+        "FilterButton"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/providers/kit-viewport-scope.examples.tsx",
+      "examples": [
+        {
+          "name": "An app in a narrow column",
+          "description": "The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title.",
+          "code": "<KitViewportScope>\n  <PageProvider>\n    <PageBar crumbs={crumbs} />\n    <PageContent>{children}</PageContent>\n  </PageProvider>\n</KitViewportScope>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The app or screen that takes its layout from the width of this region.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
       ]
@@ -21742,6 +21824,11 @@
           "name": "Menu at a set position",
           "description": "Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.",
           "code": "<ContextMenu position={{ x: 240, y: 160 }}>\n  <MenuItem id=\"open\">Open task</MenuItem>\n  <MenuItem id=\"copy\">Copy link</MenuItem>\n</ContextMenu>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "code": "<Menu inline size=\"xs\" aria-label=\"Task actions\">\n  <MenuItem id=\"open\">Open task</MenuItem>\n  <MenuItem id=\"copy\" shortcut=\"⌘L\">Copy link</MenuItem>\n  <MenuSeparator />\n  <MenuItem id=\"delete\" tone=\"danger\">Delete</MenuItem>\n</Menu>"
         }
       ],
       "props": [
@@ -21750,6 +21837,14 @@
           "type": "string",
           "required": false,
           "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -25399,7 +25494,7 @@
       "category": "layout",
       "status": "stable",
       "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
-      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact\nthemselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).\nIt looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.\nDo not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every\nsmall change on it.",
+      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nIn an app shown in a part of a page, put a `KitViewportScope` around it: `md` is then the width of that part.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact\nthemselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).\nIt looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.\nDo not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every\nsmall change on it.",
       "whenToUse": [
         "Use PageBar when composing Page.",
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
@@ -27435,6 +27530,11 @@
           "name": "Payment terms",
           "description": "Tuck a short explanation behind a button when only some people need it.",
           "code": "<PopoverTrigger>\n  <Button variant=\"outline\">Payment terms</Button>\n  <Popover>Invoices are due 30 days after they are sent.</Popover>\n</PopoverTrigger>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "code": "<Popover inline size=\"xs\" aria-label=\"Payment terms\">\n  Invoices are due 30 days after they are sent.\n</Popover>"
         }
       ],
       "props": [
@@ -27457,6 +27557,14 @@
           "type": "string",
           "required": false,
           "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -30940,7 +31048,7 @@
       ],
       "whenNotToUse": [
         "Unavailable records: render the saved label as plain text.",
-        "Composer references: use ReferenceChip."
+        "References while writing: use Editor with its reference sources."
       ],
       "keyboard": [
         "Tab focuses a linked chip.",
@@ -30961,7 +31069,7 @@
       "related": [
         "RecordPreview",
         "HoverCard",
-        "ReferenceChip"
+        "Editor"
       ],
       "subcomponents": [],
       "controls": {},
@@ -32878,7 +32986,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "Source, prepared content and explicit action aligned in a responsive review row.",
-      "docs": "Review a prepared action beside its source. Container width, not device width, determines the layout.",
+      "docs": "Review a prepared action beside its source. Container width, not device width, determines the layout. In a list the rows are divided by a line; `framed` is for one on its own.",
       "whenToUse": [
         "Review a prepared action alongside its source and values"
       ],
@@ -32909,7 +33017,12 @@
         {
           "name": "Wide and narrow",
           "description": "Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values.",
-          "code": "<ReviewRow context={source} summary={preparedContent} review={explicitAction} />"
+          "code": "<ReviewRow framed context={source} summary={preparedContent} review={explicitAction} />"
+        },
+        {
+          "name": "Rows in a list",
+          "description": "Rows that share the frame of a Card have a line between them and no frame of their own.",
+          "code": "<Card padding=\"none\">\n  <ReviewRow selected context={request} summary={reply} review={sendReply} />\n  <ReviewRow context={change} summary={order} review={confirmOrder} />\n</Card>"
         }
       ],
       "props": [
@@ -32918,6 +33031,13 @@
           "type": "ReactNode",
           "required": true,
           "description": "What is reviewed, with its source.",
+          "source": "kit"
+        },
+        {
+          "name": "framed",
+          "type": "boolean",
+          "required": false,
+          "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame.",
           "source": "kit"
         },
         {
@@ -34691,6 +34811,11 @@
           "name": "Non-modal (peek)",
           "description": "modal={false}: no backdrop, the page stays usable; Escape inside closes it.",
           "code": "<Sheet modal={false} isOpen={open} onOpenChange={setOpen} aria-label=\"Peek\">…</Sheet>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "code": "<Sheet inline size=\"sm\">\n  <SheetHeader>\n    <SheetTitle>Website redesign</SheetTitle>\n    <SheetDescription>Deal · Acme Corp</SheetDescription>\n  </SheetHeader>\n  <SheetBody>Stage: Proposal sent</SheetBody>\n  <SheetFooter>\n    <SheetClose />\n    <Button>Save changes</Button>\n  </SheetFooter>\n</Sheet>"
         }
       ],
       "props": [
@@ -34734,6 +34859,14 @@
           "type": "RefObject<HTMLElement>",
           "required": false,
           "description": "Element to focus when the surface opens instead of the first tabbable element.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -35409,7 +35542,7 @@
         },
         {
           "name": "Totals and attention",
-          "description": "A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.",
+          "description": "A quiet total is plain text, on the current row too. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.",
           "code": "<SidebarItem icon={<Inbox />} count={12} countTone=\"quiet\" isActive>New</SidebarItem>\n<SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>\n<PopoverTrigger>\n  <SidebarItem icon={<Bell />} count={2} badgeLabel=\"2 unread\">Notifications</SidebarItem>\n  <Popover aria-label=\"Notifications\">…</Popover>\n</PopoverTrigger>"
         },
         {
@@ -35847,7 +35980,7 @@
           "name": "label",
           "type": "ReactNode",
           "required": false,
-          "description": "Small group heading; a hairline in the rail.",
+          "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`.",
           "source": "kit"
         },
         {
@@ -36037,7 +36170,7 @@
           "name": "countTone",
           "type": "\"attention\" | \"quiet\"",
           "required": false,
-          "description": "`quiet` is a plain total: text, solid on the current row, not in the rail.",
+          "description": "`quiet` is a plain total: text, on the current row too, and not in the rail.",
           "source": "kit"
         },
         {

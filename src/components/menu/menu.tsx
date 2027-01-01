@@ -11,7 +11,6 @@ import {
   MenuSection as AriaMenuSection,
   MenuTrigger as AriaMenuTrigger,
   OverlayTriggerStateContext,
-  Popover as AriaPopover,
   PopoverContext,
   Separator,
   SubmenuTrigger as AriaSubmenuTrigger,
@@ -28,7 +27,9 @@ import { cn } from "../../lib/cn";
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
 import { useRememberOpeners } from "../../lib/openers";
-import { kitLayerStyle, popoverSurface, popoverWidths, useOverlayPlacement } from "../../lib/overlay";
+import { directionOf } from "../../lib/local-direction";
+import { LayerPopover } from "../../lib/layer-popover";
+import { popoverSurface, popoverWidths } from "../../lib/overlay";
 import { useReopenFocus } from "../../lib/use-reopen-focus";
 
 const menuListClass = "max-h-[inherit] min-w-(--menu-min-width) overflow-auto py-1 outline-none";
@@ -74,6 +75,11 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
   placement?: PopoverProps["placement"];
   /** Distance from the trigger in px. Default 6. */
   offset?: number;
+  /**
+   * Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take
+   * the focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.
+   */
+  inline?: boolean;
   /** Classes for the popover surface. */
   className?: string;
 }
@@ -89,8 +95,7 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
  * `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
  * navigation lists (use links).
  */
-export function Menu<T extends object>({ placement, offset, size = "auto", className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
-  const placementProps = useOverlayPlacement();
+export function Menu<T extends object>({ placement, offset, size = "auto", className, triggerRef, isOpen, onOpenChange, inline = false, ...props }: MenuProps<T>) {
   // A SubmenuTrigger supplies its own placement ("end top") through the
   // popover context; explicit props would override it and stack the submenu
   // on top of its parent. Only root menus get the Kit defaults.
@@ -99,12 +104,19 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
   // React Aria takes the trigger away from what a popover holds. So an open surface without one is already around
   // this menu, and a second popover would have nothing to open from.
   const surface = useContext(OverlayTriggerStateContext);
+  if (inline) {
+    if (isOpen === false) return null;
+    return (
+      <div data-slot="menu-popover" className={cn(popoverSurface, popoverWidths[size], className)}>
+        <MenuList data-slot="menu" {...props} onClose={() => { props.onClose?.(); onOpenChange?.(false); }} />
+      </div>
+    );
+  }
   if (surface && !trigger && !triggerRef && isOpen === undefined) {
     return <MenuList data-slot="menu" {...props} onClose={() => { props.onClose?.(); surface.close(); }} />;
   }
   return (
-    <AriaPopover
-      {...placementProps}
+    <LayerPopover
       triggerRef={triggerRef}
       isOpen={isOpen}
       onOpenChange={onOpenChange}
@@ -112,10 +124,9 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
       offset={offset ?? (isSubmenu ? undefined : 6)}
       data-slot="menu-popover"
       className={cn(popoverSurface, popoverWidths[size], className)}
-      style={kitLayerStyle}
     >
       <MenuList data-slot="menu" isSubmenu={isSubmenu} {...props} />
-    </AriaPopover>
+    </LayerPopover>
   );
 }
 
@@ -214,6 +225,8 @@ export function MenuSeparator({ className }: { className?: string }) {
 interface Point {
   x: number;
   y: number;
+  /** Reading direction of what was right-clicked; the menu follows it. Without it the menu follows the page. */
+  dir?: "ltr" | "rtl";
 }
 
 export interface UseContextMenuResult {
@@ -236,13 +249,14 @@ export function useContextMenu(): UseContextMenuResult {
   const close = useCallback(() => setPosition(null), []);
   const onContextMenu = useCallback((event: MouseEvent<HTMLElement>) => {
     event.preventDefault();
+    const dir = directionOf(event.currentTarget);
     if (event.clientX === 0 && event.clientY === 0) {
       // Keyboard-invoked (Shift+F10 / menu key): anchor to the element instead.
       const rect = event.currentTarget.getBoundingClientRect();
-      setPosition({ x: rect.left, y: rect.bottom });
+      setPosition({ x: rect.left, y: rect.bottom, dir });
       return;
     }
-    setPosition({ x: event.clientX, y: event.clientY });
+    setPosition({ x: event.clientX, y: event.clientY, dir });
   }, []);
   return {
     triggerProps: { onContextMenu },
@@ -275,7 +289,6 @@ export function ContextMenu<T extends object>({
   "aria-label": ariaLabelMessageOverride,
   ...props
 }: ContextMenuProps<T>) {
-  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const ariaLabel = ariaLabelMessageOverride === undefined ? t("Context menu") : ariaLabelMessageOverride;
   const anchorRef = useRef<HTMLSpanElement>(null);
@@ -286,6 +299,7 @@ export function ContextMenu<T extends object>({
         <span
           ref={anchorRef}
           aria-hidden
+          dir={position.dir}
           data-slot="context-menu-anchor"
           className="pointer-events-none fixed size-0"
           style={{
@@ -296,8 +310,7 @@ export function ContextMenu<T extends object>({
         />,
         document.body,
       )}
-      <AriaPopover
-        {...placementProps}
+      <LayerPopover
         triggerRef={anchorRef}
         isOpen
         onOpenChange={(open) => {
@@ -307,10 +320,9 @@ export function ContextMenu<T extends object>({
         offset={2}
         data-slot="context-menu"
         className={cn(popoverSurface, className)}
-        style={kitLayerStyle}
       >
         <MenuList aria-label={ariaLabel} autoFocus="first" onClose={onClose} {...props} />
-      </AriaPopover>
+      </LayerPopover>
     </>
   );
 }

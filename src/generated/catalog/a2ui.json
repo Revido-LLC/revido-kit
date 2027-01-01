@@ -3636,6 +3636,10 @@
           "type": "boolean",
           "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
         },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
+        },
         "className": {
           "type": "string",
           "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -4235,15 +4239,20 @@
           "items": {
             "type": "string"
           },
-          "description": "Optional hex colors offered as quick picks inside the popover."
+          "description": "Optional hex colors offered as quick picks under the other controls."
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
+          "default": false
         },
         "className": {
           "type": "string",
-          "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          "description": "Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
         },
         "isDisabled": {
           "type": "boolean",
-          "description": "Disables the swatch trigger."
+          "description": "Disables the swatch trigger, or the controls with `inline`."
         },
         "size": {
           "type": "string",
@@ -4278,7 +4287,7 @@
         "value",
         "aria-label"
       ],
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors."
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page."
     },
     "ComboBox": {
       "type": "object",
@@ -5675,6 +5684,14 @@
                 },
                 "y": {
                   "type": "number"
+                },
+                "dir": {
+                  "type": "string",
+                  "enum": [
+                    "ltr",
+                    "rtl"
+                  ],
+                  "description": "Reading direction of what was right-clicked; the menu follows it. Without it the menu follows the page."
                 }
               },
               "required": [
@@ -8183,6 +8200,11 @@
         "finalFocusRef": {
           "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
           "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+          "default": false
         },
         "className": {
           "type": "string",
@@ -15888,6 +15910,24 @@
       ],
       "description": "Apply one Kit theme to a region and the overlays it opens."
     },
+    "KitViewportScope": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node",
+          "description": "The app or screen that takes its layout from the width of this region."
+        },
+        "className": {
+          "type": "string",
+          "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "children"
+      ],
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part."
+    },
     "Label": {
       "type": "object",
       "properties": {
@@ -17214,6 +17254,11 @@
         "offset": {
           "type": "number",
           "description": "Distance from the trigger in px. Default 6."
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+          "default": false
         },
         "className": {
           "type": "string",
@@ -20775,6 +20820,11 @@
         "preview": {
           "type": "boolean",
           "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+          "default": false
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "default": false
         },
         "className": {
@@ -25256,6 +25306,10 @@
           "type": "boolean",
           "description": "Marks the current row."
         },
+        "framed": {
+          "type": "boolean",
+          "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame."
+        },
         "children": {
           "x-kit": "node"
         },
@@ -26987,6 +27041,11 @@
           "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
           "default": "95dvh"
         },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+          "default": false
+        },
         "className": {
           "type": "string",
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -27388,7 +27447,7 @@
       "properties": {
         "label": {
           "x-kit": "node",
-          "description": "Small group heading; a hairline in the rail."
+          "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`."
         },
         "headingLevel": {
           "type": "number",
@@ -27490,7 +27549,7 @@
             "attention",
             "quiet"
           ],
-          "description": "`quiet` is a plain total: text, solid on the current row, not in the rail."
+          "description": "`quiet` is a plain total: text, on the current row too, and not in the rail."
         },
         "tooltip": {
           "type": "string",

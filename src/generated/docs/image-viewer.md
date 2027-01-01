@@ -12,7 +12,7 @@ chosen image; ← and → move between images with wrap-around, Escape or the
 close button dismisses it, and focus returns to the trigger.
 
 Use for photo galleries, attachment previews and evidence in a review. For a
-single file of any type use FilePreview; for a thumbnail row use Attachment.
+single file of any type use FilePreview; for a thumbnail row use AttachmentList.
 
 ## When to use
 
@@ -22,7 +22,7 @@ single file of any type use FilePreview; for a thumbnail row use Attachment.
 ## When not to use
 
 - A single file of any type — use FilePreview.
-- A thumbnail row without a lightbox — use Attachment.
+- A thumbnail row without a lightbox — use AttachmentList.
 
 ## Keyboard
 
@@ -105,7 +105,7 @@ const [index, setIndex] = useState(0);
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness

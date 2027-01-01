@@ -695,6 +695,23 @@ const theme = createKitThemeSnapshot(
 Serialize the snapshot with the project and load it into the same scope in the
 downloaded app.
 
+### Show an app in a part of a page
+
+Responsive parts follow the window. In a preview, a split view or a docs page an
+app has less room than that, so put `KitViewportScope` around it:
+
+```tsx
+import { KitViewportScope } from "@revido/kit";
+
+<KitViewportScope className="h-full"><Workspace /></KitViewportScope>
+```
+
+`PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`,
+`FilterButton` and `DisplayOptions` then take their layout from the width of that
+region. For your own parts use `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` in
+place of `sm:`, `md:`, `lg:` and `max-sm:`; without a scope they mean the same.
+`Sidebar`, `AppFrame`, `ResponsivePanel` and `Sheet` still follow the window.
+
 ## Utilities
 
 `@revido/kit/css` adds two Tailwind classes:

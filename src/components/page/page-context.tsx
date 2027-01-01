@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { PageGutterRoot } from "../../lib/page-gutter";
-import { useMediaQuery } from "../../lib/use-media-query";
+import { useIsAtLeast } from "../../lib/viewport-scope";
 
 /** What a page tells the bar: its title, item count and an optional accessory. */
 export interface PageRegistration {
@@ -48,13 +48,13 @@ const sameTrail = (a: PageRegistration["ancestors"], b: PageRegistration["ancest
   a === b || (!!a && !!b && a.length === b.length && a.every((item, i) => item.label === b[i]!.label && item.href === b[i]!.href));
 
 /** Labelled page actions in the bar from this width (Tailwind `md` — where the sidebar shows). */
-const DESKTOP_BAR = "(min-width: 768px)";
+const DESKTOP_BAR_PX = 768;
 
 const noopSubscribe = () => () => {};
 
-/** True from `md` up (false on the server and before hydration). */
+/** True from `md` up, of the window or of the `KitViewportScope` around it (false on the server and before hydration). */
 export function useIsDesktopBar() {
-  return useMediaQuery(DESKTOP_BAR);
+  return useIsAtLeast(DESKTOP_BAR_PX);
 }
 
 /** False on the server and during hydration, true afterwards. */

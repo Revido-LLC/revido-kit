@@ -11,7 +11,6 @@ import {
   DateRangePicker as AriaDateRangePicker,
   Dialog,
   Group,
-  Popover,
   useLocale,
   type DatePickerProps as AriaDatePickerProps,
   type DateRangePickerProps as AriaDateRangePickerProps,
@@ -22,7 +21,8 @@ import { cn } from "../../lib/cn";
 import { useDateText, type DateTextPart } from "../../lib/date-names";
 import { controlAffordanceVariants, controlTouchAffordance, controlVariants, type ControlShape } from "../../lib/control-styles";
 import { railValueControl } from "../../lib/rail-value";
-import { kitLayerStyle, popoverMotion, useModalWidth, useOverlayPlacement } from "../../lib/overlay";
+import { LayerPopover } from "../../lib/layer-popover";
+import { popoverMotion, useModalWidth } from "../../lib/overlay";
 import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
@@ -250,7 +250,6 @@ export function DatePicker<T extends DateValue>({
 }: DatePickerProps<T>) {
   const inRail = useContext(PropertyRailContext);
   const size = inRail ? "sm" : sizeProp;
-  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add date") : emptyLabelMessageOverride;
   const { locale } = useLocale();
@@ -274,13 +273,13 @@ export function DatePicker<T extends DateValue>({
               <CalendarButton shape={shape} size={size} />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
+            <LayerPopover offset={4} placement="bottom start" className={popoverClassName}>
               <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}><DateField><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div> : null}
                 <Calendar size={calendarSize} />
                 {variant === "ghost" ? <DatePopoverActions empty={state.value == null} invalid={state.isInvalid} onClear={() => { state.setValue(null); state.setOpen(false); }} onDone={() => state.setOpen(false)} /> : null}
               </Dialog>
-            </Popover>
+            </LayerPopover>
           </>
         );
       }}
@@ -338,7 +337,6 @@ export function DateRangePicker<T extends DateValue>({
 }: DateRangePickerProps<T>) {
   const inRail = useContext(PropertyRailContext);
   const size = inRail ? "sm" : sizeProp;
-  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add dates") : emptyLabelMessageOverride;
   const { locale } = useLocale();
@@ -376,7 +374,7 @@ export function DateRangePicker<T extends DateValue>({
               <CalendarButton shape={shape} size={size} />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
+            <LayerPopover offset={4} placement="bottom start" className={popoverClassName}>
               <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" className="flex flex-col gap-2" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}>
                   <div role="group" aria-label={t("Start date")}><DateField slot="start"><FieldLabel>{t("Start")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
@@ -386,7 +384,7 @@ export function DateRangePicker<T extends DateValue>({
                 {variant === "ghost" ? <RangeCalendar size={calendarSize} /> : <RangeCalendar size={calendarSize} visibleMonths={narrow ? 1 : 2} presets />}
                 {variant === "ghost" ? <DatePopoverActions empty={state.value == null} invalid={state.isInvalid} onClear={() => { state.setValue(null); state.setOpen(false); }} onDone={() => state.setOpen(false)} /> : null}
               </Dialog>
-            </Popover>
+            </LayerPopover>
           </>
         );
       }}

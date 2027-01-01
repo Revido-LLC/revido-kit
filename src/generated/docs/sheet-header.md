@@ -100,6 +100,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-header/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-header/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-header/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 

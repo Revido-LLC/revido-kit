@@ -54,6 +54,8 @@ const EDGE_FADE = 24;
 
 interface TrackOverflow { overflow: boolean; start: boolean; end: boolean; rtl: boolean }
 const FITS: TrackOverflow = { overflow: false, start: false, end: false, rtl: false };
+/** What the server sends: it cannot measure, so the track can scroll until the browser knows that it fits. */
+const UNMEASURED: TrackOverflow = { ...FITS, overflow: true };
 
 /**
  * When the options are wider than the room the track has, the track scrolls sideways instead of spilling out. Each
@@ -62,7 +64,8 @@ const FITS: TrackOverflow = { overflow: false, start: false, end: false, rtl: fa
  * rings unclipped. Scrolling sets the track's own scrollLeft, never scrollIntoView, so the page does not move.
  */
 function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string, deps: ReadonlyArray<unknown>): TrackOverflow {
-  const [state, setState] = useState<TrackOverflow>(FITS);
+  const [state, setState] = useState<TrackOverflow>(UNMEASURED);
+  const isMeasured = useRef(false);
 
   useIsomorphicLayoutEffect(() => {
     const track = trackRef.current;
@@ -75,8 +78,15 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
       const next: TrackOverflow = overflow
         ? { overflow, start: offset > 1, end: offset < hidden - 1, rtl: getComputedStyle(track).direction === "rtl" }
         : FITS;
-      setState((prev) => (prev.overflow === next.overflow && prev.start === next.start && prev.end === next.end && prev.rtl === next.rtl ? prev : next));
+      setState((prev) => (prev.overflow === next.overflow && prev.start === next.start && prev.end === next.end && prev.rtl === next.rtl && prev !== UNMEASURED ? prev : next));
     };
+    if (!isMeasured.current) {
+      isMeasured.current = true;
+      // A track that scrolls can be narrower than one that does not, so the first time it is measured as a plain one.
+      track.removeAttribute("data-overflow");
+      const fits = track.scrollWidth - track.clientWidth <= 1;
+      if (!fits) track.setAttribute("data-overflow", "");
+    }
     update();
     track.addEventListener("scroll", update, { passive: true });
     const stopObserving = observeResize([track], update);
@@ -88,15 +98,15 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
 
   useIsomorphicLayoutEffect(() => {
     const track = trackRef.current;
-    // Physical offsets only map onto scrollLeft directly in left-to-right tracks.
-    if (!track || !state.overflow || state.rtl) return;
+    if (!track || !state.overflow || state === UNMEASURED) return;
     const selected = track.querySelector<HTMLElement>(`${SEGMENT_SELECTOR}[data-selected="true"]`);
     if (!selected) return;
+    // In a right-to-left track both run from 0 at the right edge to below 0, so the same sums hold.
     const left = selected.offsetLeft;
     const right = left + selected.offsetWidth;
-    if (left - EDGE_FADE < track.scrollLeft) track.scrollLeft = Math.max(0, left - EDGE_FADE);
-    else if (right + EDGE_FADE > track.scrollLeft + track.clientWidth) track.scrollLeft = right + EDGE_FADE - track.clientWidth;
-  }, [value, state.overflow, state.rtl]);
+    if (left - EDGE_FADE < track.scrollLeft) track.scrollLeft = state.rtl ? left - EDGE_FADE : Math.max(0, left - EDGE_FADE);
+    else if (right + EDGE_FADE > track.scrollLeft + track.clientWidth) track.scrollLeft = state.rtl ? Math.min(0, right + EDGE_FADE - track.clientWidth) : right + EDGE_FADE - track.clientWidth;
+  }, [value, state.overflow, state.rtl, state === UNMEASURED]);
 
   return state;
 }

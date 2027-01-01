@@ -85,7 +85,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [Button](https://kit.revido.co/components/button.md)
-- Progress (not in the Kit yet)
+- [AttachmentChip](https://kit.revido.co/components/attachment-chip.md)
 
 ## Agent readiness
 

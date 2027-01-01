@@ -5,6 +5,7 @@ import { ArrowLeft, MoreHorizontal, Plus } from "lucide-react";
 import { Children, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
+import { useViewportClass } from "../../lib/viewport-scope";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Menu, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
@@ -218,13 +219,14 @@ export function PageHeader({
   const active = useActivePage();
   const mounted = useMounted();
   const isDesktop = useIsDesktopBar();
+  const inRow = useViewportClass("sm:flex-row sm:items-center sm:justify-between", "at-sm:flex-row at-sm:items-center at-sm:justify-between");
 
   const fullActions = (
     <>
       {children}
-      {secondaryActions.map((action) => <span key={action.label} className={secondaryActionsFrom === "lg" ? "hidden lg:inline-flex" : "inline-flex"}><ActionButton action={action} /></span>)}
-      {secondaryActionsFrom === "lg" ? <OverflowMenu secondary={secondaryActions} overflow={overflowActions} leading={overflowMenuLeading} className="hidden md:inline-flex lg:hidden" /> : null}
-      <OverflowMenu secondary={[]} overflow={overflowActions} leading={overflowMenuLeading} className={secondaryActionsFrom === "lg" ? "hidden lg:inline-flex" : "inline-flex"} />
+      {secondaryActions.map((action) => <span key={action.label} className={secondaryActionsFrom === "lg" ? "hidden at-lg:inline-flex" : "inline-flex"}><ActionButton action={action} /></span>)}
+      {secondaryActionsFrom === "lg" ? <OverflowMenu secondary={secondaryActions} overflow={overflowActions} leading={overflowMenuLeading} className="hidden at-md:inline-flex at-lg:hidden" /> : null}
+      <OverflowMenu secondary={[]} overflow={overflowActions} leading={overflowMenuLeading} className={secondaryActionsFrom === "lg" ? "hidden at-lg:inline-flex" : "inline-flex"} />
       {primaryAction ? <ActionButton action={primaryAction} primary /> : null}
     </>
   );
@@ -245,7 +247,7 @@ export function PageHeader({
   }
 
   return (
-    <div data-slot="page-header" className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between", className)}>
+    <div data-slot="page-header" className={cn("flex flex-col gap-3", inRow, className)}>
       {/* max-w-full keeps a non-stretching parent (align-items: flex-start) from sizing this column to max-content, so the title can truncate. */}
       <div className="flex min-w-0 max-w-full flex-col gap-1">
         <div className={cn("flex min-w-0 items-center gap-2", accessoryPlacement === "inline" ? "flex-nowrap" : "flex-wrap")}>
@@ -256,7 +258,7 @@ export function PageHeader({
         {description ? <p className="m-0 text-body text-foreground-secondary">{description}</p> : null}
       </div>
       {hasCustom || hasStructured ? (
-        <div className="flex shrink-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x sm:justify-end [&::-webkit-scrollbar]:hidden">
+        <div className="flex shrink-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x at-sm:justify-end [&::-webkit-scrollbar]:hidden">
           {fullActions}
         </div>
       ) : null}
@@ -266,11 +268,13 @@ export function PageHeader({
 
 /** Below md, custom (non-structured) page actions keep one right-aligned row with reserved height. */
 function CustomRow({ children, className }: { children?: ReactNode; className?: string }) {
+  const untilDesktop = useViewportClass("md:hidden", "at-md:hidden");
   return (
     <div
       data-slot="page-header-actions"
       className={cn(
-        "flex min-h-control-compact items-center justify-end gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x md:hidden [&::-webkit-scrollbar]:hidden",
+        "flex min-h-control-compact items-center justify-end gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x [&::-webkit-scrollbar]:hidden",
+        untilDesktop,
         className,
       )}
     >

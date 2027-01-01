@@ -8,7 +8,8 @@
     "@revido/kit"
   ],
   "registryDependencies": [
-    "button"
+    "button",
+    "attachment-chip"
   ],
   "files": [
     {

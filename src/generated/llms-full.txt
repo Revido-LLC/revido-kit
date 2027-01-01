@@ -56,7 +56,7 @@ fill that grows across the button while you hold.
 - [Checkbox](https://kit.revido.co/components/checkbox.md): 18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.
 - [CheckboxGroup](https://kit.revido.co/components/checkbox-group.md): A labelled set of checkboxes whose selected `value`s are one string array.
 - [CheckboxIndicator](https://kit.revido.co/components/checkbox-indicator.md): Check / dash glyph for a checkbox box — used by DataTable selection slots.
-- [ColorPicker](https://kit.revido.co/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
+- [ColorPicker](https://kit.revido.co/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.
 - [ComboBox](https://kit.revido.co/components/combo-box.md): Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 - [CountrySelect](https://kit.revido.co/components/country-select.md) [beta]: Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.
 - [CurrencyField](https://kit.revido.co/components/currency-field.md) [beta]: Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.
@@ -371,6 +371,7 @@ side.
 - [KanbanEmptyState](https://kit.revido.co/components/kanban-empty-state.md): Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.
 - [KitProvider](https://kit.revido.co/components/kit-provider.md): Root context for Kit messages, locale, navigation, icons and motion.
 - [KitThemeScope](https://kit.revido.co/components/kit-theme-scope.md) [beta]: Apply one Kit theme to a region and the overlays it opens.
+- [KitViewportScope](https://kit.revido.co/components/kit-viewport-scope.md) [beta]: Lets an app shown in a part of a page take its layout from the width of that part.
 - [MapSplit](https://kit.revido.co/components/map-split.md) [beta]: A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do. Import: `import { MapSplit } from "@revido/kit/map";`
 - [Page](https://kit.revido.co/components/page.md): The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
 - [PageBar](https://kit.revido.co/components/page-bar.md): The app shell's compact top bar: breadcrumb trail ending in the page title (the
@@ -10357,6 +10358,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 | `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `emojiList` | `readonly ChatEmoji[]` | `chatEmoji` | Optional compact replacement dataset with accessible names in English/Dutch. |
 | `emojis` | `readonly string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | Quick row; defaults to six common reactions. |
+| `inline` | `boolean` |  | Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `preview` | `boolean` |  | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` |  | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `value` | `string` |  | Current reader's reaction; choosing it again calls onChange(null). |
@@ -10489,6 +10491,10 @@ Usage fragment · Supply the application values shown below.
     "preview": {
       "type": "boolean",
       "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
+    },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
     },
     "className": {
       "type": "string",
@@ -12566,7 +12572,7 @@ Usage fragment · Supply the application values shown below.
 
 # ColorPicker
 
-> A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
+> A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.
 
 - Status: **beta**
 - Category: Forms
@@ -12578,6 +12584,8 @@ and optional presets. Use for choosing an arbitrary color in a theme or
 appearance editor; use Select for named categories and Badge for status.
 
 Enter / Space opens, arrow keys adjust color channels, and Escape closes.
+`inline` shows the same controls in the page, for a panel that is about the color.
+
 The controlled API accepts and emits hex strings; React Aria supplies the
 color descriptions and keyboard behavior for each channel.
 
@@ -12603,13 +12611,14 @@ color descriptions and keyboard behavior for each channel.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-label` (required) | `string` |  | Accessible name for the swatch trigger and its popover. |
+| `aria-label` (required) | `string` |  | Accessible name for the swatch trigger and its popover, or for the group of controls with `inline`. |
 | `onChange` (required) | `(hex: string) => void` |  | Called with an uppercase six-digit hex string when a color is picked. |
 | `value` (required) | `string` |  | Current color as a hex string. |
-| `className` | `string` |  | Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
-| `isDisabled` | `boolean` |  | Disables the swatch trigger. |
+| `className` | `string` |  | Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `inline` | `boolean` | `false` | Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`, `variant`, `onOpenChange` and `ref` are about the button and do nothing then. |
+| `isDisabled` | `boolean` |  | Disables the swatch trigger, or the controls with `inline`. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the popover opens or closes, for example to return focus to the content being edited. |
-| `presets` | `string[]` |  | Optional hex colors offered as quick picks inside the popover. |
+| `presets` | `string[]` |  | Optional hex colors offered as quick picks under the other controls. |
 | `size` | `ControlSize` | `"md"` | Control size for the color picker; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the color picker; choose the variant that matches its context and emphasis. |
 
@@ -12633,6 +12642,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />
+```
+
+### In the page
+
+`inline` shows the controls without a button and a popover, for a settings panel that is about the color.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<ColorPicker inline aria-label="Accent color" value={color} onChange={setColor} presets={brandColors} />
 ```
 
 ### Client brand color
@@ -12682,15 +12701,20 @@ Usage fragment · Supply the application values shown below.
       "items": {
         "type": "string"
       },
-      "description": "Optional hex colors offered as quick picks inside the popover."
+      "description": "Optional hex colors offered as quick picks under the other controls."
+    },
+    "inline": {
+      "type": "boolean",
+      "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
+      "default": false
     },
     "className": {
       "type": "string",
-      "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disables the swatch trigger."
+      "description": "Disables the swatch trigger, or the controls with `inline`."
     },
     "size": {
       "type": "string",
@@ -12800,16 +12824,16 @@ projects). For short fixed lists use Select; for free text use TextField.
 | `items` (required) | `SelectItems` |  | Options and/or sections (same shape as Select). |
 | `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
-| `defaultSelectedKey` | `Key` |  | **Deprecated:** yes. The initially selected option id (uncontrolled). |
+| `defaultSelectedKey` | `Key` |  | The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `emptyState` | `ReactNode` | `"No results"` | Shown in the popover when nothing matches. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `filter` | `"contains" \| "startsWith" \| "none"` | `"contains"` | `"contains"` (default) / `"startsWith"` filter `items` as the user types. Options whose label or keyword is what was typed come first, then those that start with it ("usa" puts United States first), and Enter picks the first. `"none"` shows `items` as given — filter them yourself (e.g. server-side from `onInputChange`) for async search. |
 | `isLoading` | `boolean` | `false` | Shows a spinner in the input while async results load. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
-| `onSelectionChange` | `((key: Key) => void)` |  | **Deprecated:** yes. Called with the newly selected id (`null` when cleared). |
+| `onSelectionChange` | `((key: Key) => void)` |  | Called with the newly selected id (`null` when cleared). |
 | `placeholder` | `string` |  | Hint shown while the field is empty. |
-| `selectedKey` | `Key` |  | **Deprecated:** yes. The selected option id (controlled). |
+| `selectedKey` | `Key` |  | The selected option id (controlled). |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the combo box; choose the variant that matches its context and emphasis. |
@@ -16019,6 +16043,14 @@ const menu = useContextMenu();
             },
             "y": {
               "type": "number"
+            },
+            "dir": {
+              "type": "string",
+              "enum": [
+                "ltr",
+                "rtl"
+              ],
+              "description": "Reading direction of what was right-clicked; the menu follows it. Without it the menu follows the page."
             }
           },
           "required": [
@@ -21641,6 +21673,7 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
+| `inline` | `boolean` | `false` | Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
@@ -21708,6 +21741,25 @@ Usage fragment · Supply the application values shown below.
     </DialogFooter>
   </Dialog>
 </DialogTrigger>
+```
+
+### Open in the page
+
+`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Dialog inline size="sm">
+  <DialogHeader>
+    <DialogTitle>Archive project?</DialogTitle>
+    <DialogDescription>Its tasks stay available in reports.</DialogDescription>
+  </DialogHeader>
+  <DialogFooter>
+    <DialogClose />
+    <Button>Archive</Button>
+  </DialogFooter>
+</Dialog>
 ```
 
 ## Tokens
@@ -21806,6 +21858,11 @@ Usage fragment · Supply the application values shown below.
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
       "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
     },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -21842,6 +21899,7 @@ Usage fragment · Supply the application values shown below.
 
 - `dialog/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
 - `dialog/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22237,6 +22295,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-close/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-close/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22356,6 +22415,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-description/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-description/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22469,6 +22529,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-footer/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-footer/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22582,6 +22643,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-header/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-header/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22698,6 +22760,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-title/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-title/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -32779,7 +32842,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [Button](https://kit.revido.co/components/button.md)
-- Progress (not in the Kit yet)
+- [AttachmentChip](https://kit.revido.co/components/attachment-chip.md)
 
 ## Agent readiness
 
@@ -36197,7 +36260,7 @@ chosen image; ← and → move between images with wrap-around, Escape or the
 close button dismisses it, and focus returns to the trigger.
 
 Use for photo galleries, attachment previews and evidence in a review. For a
-single file of any type use FilePreview; for a thumbnail row use Attachment.
+single file of any type use FilePreview; for a thumbnail row use AttachmentList.
 
 ## When to use
 
@@ -36207,7 +36270,7 @@ single file of any type use FilePreview; for a thumbnail row use Attachment.
 ## When not to use
 
 - A single file of any type — use FilePreview.
-- A thumbnail row without a lightbox — use Attachment.
+- A thumbnail row without a lightbox — use AttachmentList.
 
 ## Keyboard
 
@@ -36290,7 +36353,7 @@ const [index, setIndex] = useState(0);
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
@@ -36450,7 +36513,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
@@ -36559,7 +36622,7 @@ const items = [
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
@@ -39423,6 +39486,100 @@ export default function ThemedDrawer() {
 ## Unsupported props
 
 - `theme.variables` — Record<`--${string}`, string> has no expressible JSON fields.
+
+---
+
+# KitViewportScope
+
+> Lets an app shown in a part of a page take its layout from the width of that part.
+
+- Status: **beta**
+- Category: Layout
+- Import: `import { KitViewportScope } from "@revido/kit";`
+- Live docs: https://kit.revido.co/components/kit-viewport-scope
+
+Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that
+part. `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`, `FilterButton` and
+`DisplayOptions` inside it follow the region; without it they follow the window. Layers that open over the page
+still follow the window, because they have all of it. Write `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` for the
+same in your own classes: they follow the region in a scope, and the window elsewhere.
+
+## When to use
+
+- Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window.
+
+## When not to use
+
+- An app that fills the window: it follows the window by itself.
+- A theme for one region — use KitThemeScope.
+
+## Keyboard
+
+- The scope adds no focus stop.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  | The app or screen that takes its layout from the width of this region. |
+| `className` | `string` |  | Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### An app in a narrow column
+
+The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<KitViewportScope>
+  <PageProvider>
+    <PageBar crumbs={crumbs} />
+    <PageContent>{children}</PageContent>
+  </PageProvider>
+</KitViewportScope>
+```
+
+## Related
+
+- [KitThemeScope](https://kit.revido.co/components/kit-theme-scope.md)
+- [PageBar](https://kit.revido.co/components/page-bar.md)
+- [FilterButton](https://kit.revido.co/components/filter-button.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
+- Component entry: `@revido/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node",
+      "description": "The app or screen that takes its layout from the width of this region."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `kit-viewport-scope/an-app-in-a-narrow-column` — The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title. (documented: Prop crumbs is not a literal or binding.)
 
 ---
 
@@ -42985,6 +43142,7 @@ navigation lists (use links).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `className` | `string` |  | Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `inline` | `boolean` | `false` | Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`. |
 | `isOpen` | `boolean` |  | Controlled visibility when using a custom trigger instead of MenuTrigger. |
 | `offset` | `number` |  | Distance from the trigger in px. Default 6. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Visibility changes for a custom trigger (Escape, outside press, dismissal). |
@@ -43108,6 +43266,21 @@ Usage fragment · Supply the application values shown below.
 </ContextMenu>
 ```
 
+### Open in the page
+
+`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Menu inline size="xs" aria-label="Task actions">
+  <MenuItem id="open">Open task</MenuItem>
+  <MenuItem id="copy" shortcut="⌘L">Copy link</MenuItem>
+  <MenuSeparator />
+  <MenuItem id="delete" tone="danger">Delete</MenuItem>
+</Menu>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -43191,6 +43364,11 @@ Usage fragment · Supply the application values shown below.
       "type": "number",
       "description": "Distance from the trigger in px. Default 6."
     },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -43271,6 +43449,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `menu/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
+- `menu/open-in-the-page` — `inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ## Unsupported props
 
@@ -43642,6 +43821,7 @@ Usage fragment · Supply the application values shown below.
 
 - `menu-item/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 - `menu-item/menu-at-a-set-position` — Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
+- `menu-item/open-in-the-page` — `inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ## Unsupported props
 
@@ -43935,6 +44115,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `menu-separator/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
+- `menu-separator/open-in-the-page` — `inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ---
 
@@ -48738,6 +48919,8 @@ The title keeps its full text on hover and keyboard focus when truncated.
 The breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and
 to the edge, so more of the title fits.
 
+In an app shown in a part of a page, put a `KitViewportScope` around it: `md` is then the width of that part.
+
 Needs a `PageProvider` above both the bar and the pages. The root carries
 `group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact
 themselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).
@@ -51928,6 +52111,7 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | The popover's content. |
 | `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `inline` | `boolean` | `false` | Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `preview` | `boolean` | `false` | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"auto"` | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
@@ -51998,6 +52182,18 @@ Usage fragment · Supply the application values shown below.
 </PopoverTrigger>
 ```
 
+### Open in the page
+
+`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Popover inline size="xs" aria-label="Payment terms">
+  Invoices are due 30 days after they are sent.
+</Popover>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -52054,6 +52250,11 @@ Usage fragment · Supply the application values shown below.
     "preview": {
       "type": "boolean",
       "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+      "default": false
+    },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
       "default": false
     },
     "className": {
@@ -52128,6 +52329,7 @@ Usage fragment · Supply the application values shown below.
 
 - `popover/placements` — Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).
 - `popover/payment-terms` — Tuck a short explanation behind a button when only some people need it.
+- `popover/open-in-the-page` — `inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ## Unsupported props
 
@@ -58414,7 +58616,7 @@ Read-only inline record reference for message and document prose.
 ## When not to use
 
 - Unavailable records: render the saved label as plain text.
-- Composer references: use ReferenceChip.
+- References while writing: use Editor with its reference sources.
 
 ## Keyboard
 
@@ -58503,7 +58705,7 @@ Usage fragment · Supply the application values shown below.
 
 - [RecordPreview](https://kit.revido.co/components/record-preview.md)
 - [HoverCard](https://kit.revido.co/components/hover-card.md)
-- ReferenceChip (not in the Kit yet)
+- [Editor](https://kit.revido.co/components/editor.md)
 
 ## Agent readiness
 
@@ -64461,7 +64663,7 @@ Usage fragment · Supply the application values shown below.
 - Import: `import { ReviewRow, ReviewValues, ReviewSummaryButton } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/review-row
 
-Review a prepared action beside its source. Container width, not device width, determines the layout.
+Review a prepared action beside its source. Container width, not device width, determines the layout. In a list the rows are divided by a line; `framed` is for one on its own.
 
 ## When to use
 
@@ -64480,6 +64682,7 @@ Review a prepared action beside its source. Container width, not device width, d
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `context` (required) | `ReactNode` |  | What is reviewed, with its source. |
+| `framed` | `boolean` |  | Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame. |
 | `review` | `ReactNode` |  | Review content shown by review row; provide it for the proposed change being inspected. |
 | `selected` | `boolean` |  | Marks the current row. |
 | `summary` | `ReactNode` |  | Facts beside it, such as extracted values. |
@@ -64495,7 +64698,20 @@ Shows wide and narrow with ReviewRow. Use it for review a prepared action alongs
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ReviewRow context={source} summary={preparedContent} review={explicitAction} />
+<ReviewRow framed context={source} summary={preparedContent} review={explicitAction} />
+```
+
+### Rows in a list
+
+Rows that share the frame of a Card have a line between them and no frame of their own.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Card padding="none">
+  <ReviewRow selected context={request} summary={reply} review={sendReply} />
+  <ReviewRow context={change} summary={order} review={confirmOrder} />
+</Card>
 ```
 
 ## Tokens
@@ -64538,6 +64754,10 @@ Usage fragment · Supply the application values shown below.
     "selected": {
       "type": "boolean",
       "description": "Marks the current row."
+    },
+    "framed": {
+      "type": "boolean",
+      "description": "Draws the line, corners and shadow of a Card around it, for a row that stands on its own. Leave it off in a list, where the rows share one frame."
     },
     "children": {
       "x-kit": "node"
@@ -67525,6 +67745,7 @@ Usage fragment · Supply the application values shown below.
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
+| `inline` | `boolean` | `false` | Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
@@ -67641,6 +67862,26 @@ Usage fragment · Supply the application values shown below.
 <Sheet modal={false} isOpen={open} onOpenChange={setOpen} aria-label="Peek">…</Sheet>
 ```
 
+### Open in the page
+
+`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Sheet inline size="sm">
+  <SheetHeader>
+    <SheetTitle>Website redesign</SheetTitle>
+    <SheetDescription>Deal · Acme Corp</SheetDescription>
+  </SheetHeader>
+  <SheetBody>Stage: Proposal sent</SheetBody>
+  <SheetFooter>
+    <SheetClose />
+    <Button>Save changes</Button>
+  </SheetFooter>
+</Sheet>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -67751,6 +67992,11 @@ Usage fragment · Supply the application values shown below.
       "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
       "default": "95dvh"
     },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -67792,6 +68038,7 @@ Usage fragment · Supply the application values shown below.
 - `sheet/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet/sides` — Right is the default; bottom suits mobile-first flows.
 - `sheet/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -67905,6 +68152,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-body/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-body/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-body/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68197,6 +68445,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-close/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-close/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-close/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68321,6 +68570,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-description/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-description/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-description/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68430,6 +68680,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-footer/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-footer/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-footer/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68539,6 +68790,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-header/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-header/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-header/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68651,6 +68903,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-title/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-title/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-title/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68779,7 +69032,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Totals and attention
 
-A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
+A quiet total is plain text, on the current row too. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
 
 Usage fragment · Supply the application values shown below.
 
@@ -69452,7 +69705,7 @@ A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Outline level of the heading, to fit the headings around the sidebar. It does not change the look. |
-| `label` | `ReactNode` |  | Small group heading; a hairline in the rail. |
+| `label` | `ReactNode` |  | Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: "sentence" }` in `createTheme`. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -69508,7 +69761,7 @@ const [active, setActive] = useState("home");
   "properties": {
     "label": {
       "x-kit": "node",
-      "description": "Small group heading; a hairline in the rail."
+      "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`."
     },
     "headingLevel": {
       "type": "number",
@@ -69694,7 +69947,7 @@ Also works as the button of a `PopoverTrigger` or `MenuTrigger`: it opens that a
 | `children` | `ReactNode` |  | The label; with `asChild`, the child element's own children. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as "8 ready". |
-| `countTone` | `"attention" \| "quiet"` |  | `quiet` is a plain total: text, solid on the current row, not in the rail. |
+| `countTone` | `"attention" \| "quiet"` |  | `quiet` is a plain total: text, on the current row too, and not in the rail. |
 | `disabledReason` | `string` |  | With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip. |
 | `href` | `string` |  | Destination (routed through KitProvider's navigate). |
 | `icon` | `ReactNode` |  | Leading 16px icon (required for a readable rail). |
@@ -69806,7 +70059,7 @@ const [active, setActive] = useState("home");
         "attention",
         "quiet"
       ],
-      "description": "`quiet` is a plain total: text, solid on the current row, not in the rail."
+      "description": "`quiet` is a plain total: text, on the current row too, and not in the rail."
     },
     "tooltip": {
       "type": "string",

@@ -16,7 +16,7 @@ Read-only inline record reference for message and document prose.
 ## When not to use
 
 - Unavailable records: render the saved label as plain text.
-- Composer references: use ReferenceChip.
+- References while writing: use Editor with its reference sources.
 
 ## Keyboard
 
@@ -105,7 +105,7 @@ Usage fragment · Supply the application values shown below.
 
 - [RecordPreview](https://kit.revido.co/components/record-preview.md)
 - [HoverCard](https://kit.revido.co/components/hover-card.md)
-- ReferenceChip (not in the Kit yet)
+- [Editor](https://kit.revido.co/components/editor.md)
 
 ## Agent readiness
 

@@ -143,6 +143,7 @@
 - **KbdGroup — composable:** No declared agent action or target adapter.
 - **KitProvider — composable:** No declared agent action or target adapter.
 - **KitThemeScope — documented:** No valid candidate tree: Prop theme is not a literal or binding.
+- **KitViewportScope — documented:** No valid candidate tree: Prop crumbs is not a literal or binding.
 - **Label — composable:** No declared agent action or target adapter.
 - **LauncherButton — composable:** No declared agent action or target adapter.
 - **Link — composable:** No declared agent action or target adapter.

@@ -11,7 +11,6 @@ import {
   ListBox,
   ListBoxItem,
   ListBoxSection,
-  Popover,
   Select as AriaSelect,
   SelectStateContext,
   SelectValue,
@@ -24,7 +23,7 @@ import { touchTarget, type ControlShape, type ControlVariant } from "../../lib/c
 import { listBoxClassName, listBoxPopoverClassName } from "../../lib/list-box-styles";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
-import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { LayerPopover } from "../../lib/layer-popover";
 import { useReopenFocus } from "../../lib/use-reopen-focus";
 import {
   FieldHelp,
@@ -235,7 +234,6 @@ export function Select({
   errorMessage,
   ...props
 }: SelectProps) {
-  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const placeholder = placeholderMessageOverride === undefined ? t("Select…") : placeholderMessageOverride;
   return (
@@ -268,9 +266,9 @@ export function Select({
         <ChevronDown aria-hidden className="text-foreground-tertiary" />
       </AriaButton>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <LayerPopover offset={4} className={listBoxPopoverClassName}>
         <SelectList items={items}>{children}</SelectList>
-      </Popover>
+      </LayerPopover>
     </AriaSelect>
   );
 }

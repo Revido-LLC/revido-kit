@@ -84,6 +84,18 @@ const [open, setOpen] = useState(false);
   <Popover>Invoices are due 30 days after they are sent.</Popover>
 </PopoverTrigger>`,
     },
+    {
+      name: "Open in the page",
+      description: "`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      render: () => (
+        <Popover inline size="xs" aria-label="Payment terms">
+          Invoices are due 30 days after they are sent.
+        </Popover>
+      ),
+      code: `<Popover inline size="xs" aria-label="Payment terms">
+  Invoices are due 30 days after they are sent.
+</Popover>`,
+    },
   ],
 );
 

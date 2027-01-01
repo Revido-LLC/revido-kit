@@ -10,9 +10,9 @@ const preview = <RecordPreview type="feature" displayId="HBR-WEB-1" title="Navig
 
 export const { meta, examples } = defineExamples({
   component: "RecordChip", category: "data-display", status: "beta", description: "An inline, read-only record tag for chat prose with an optional hover preview.",
-  whenToUse: ["Name a known, available record or person inside a message."], whenNotToUse: ["Unavailable records: render the saved label as plain text.", "Composer references: use ReferenceChip."],
+  whenToUse: ["Name a known, available record or person inside a message."], whenNotToUse: ["Unavailable records: render the saved label as plain text.", "References while writing: use Editor with its reference sources."],
   keyboard: ["Tab focuses a linked chip.", "Focus opens its preview; Escape closes it.", "Cmd/Ctrl-click follows its page link."],
-  tokens: ["background-raised", "border-subtle", "border", "primary", "background-hover", "background-active", "foreground", "foreground-tertiary", "radius-control"], related: ["RecordPreview", "HoverCard", "ReferenceChip"],
+  tokens: ["background-raised", "border-subtle", "border", "primary", "background-hover", "background-active", "foreground", "foreground-tertiary", "radius-control"], related: ["RecordPreview", "HoverCard", "Editor"],
   preview: () => <p className="text-body leading-6">Review <RecordChip type="feature" displayId="HBR-WEB-1" label="Navigation" href="/features/navigation" preview={preview} /> today.</p>,
   playground: () => <p className="text-body leading-6">Review <RecordChip type="feature" displayId="HBR-WEB-1" label="Navigation" href="/features/navigation" preview={preview} /> today.</p>,
 }, [

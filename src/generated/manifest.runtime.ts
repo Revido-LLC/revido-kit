@@ -1501,6 +1501,7 @@ export const runtimeManifest: RuntimeManifest = {
           },
           "size": {"type":"string","enum":["auto","compact","lg","md","sm","xl","xs"]},
           "preview": {"type":"boolean"},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "isOpen": {"type":"boolean"},
           "defaultOpen": {"type":"boolean"}
@@ -1800,6 +1801,7 @@ export const runtimeManifest: RuntimeManifest = {
         "properties": {
           "value": {"type":"string"},
           "presets": {"type":"array","items":{"type":"string"}},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "isDisabled": {"type":"boolean"},
           "size": {"type":"string","enum":["sm","md","lg","compact"]},
@@ -2398,7 +2400,15 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "position": {
-            "anyOf": [{"type":"object","properties":{"x":{"type":"number"},"y":{"type":"number"}},"required":["x","y"],"additionalProperties":false},{"type":"null"}]
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {"x":{"type":"number"},"y":{"type":"number"},"dir":{"type":"string","enum":["ltr","rtl"]}},
+                "required": ["x","y"],
+                "additionalProperties": false
+              },
+              {"type":"null"}
+            ]
           },
           "className": {"type":"string"},
           "id": {"type":"string"},
@@ -3313,6 +3323,7 @@ export const runtimeManifest: RuntimeManifest = {
           "defaultOpen": {"type":"boolean"},
           "initialFocusRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app."},
           "finalFocusRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app."},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "overlayClassName": {"type":"string"}
         },
@@ -7075,6 +7086,14 @@ export const runtimeManifest: RuntimeManifest = {
       "actions": []
     },
     {
+      "name": "KitViewportScope",
+      "import": "@revido/kit",
+      "props": {"type":"object","properties":{"children":{"x-kit":"node"},"className":{"type":"string"}},"additionalProperties":false,"required":["children"]},
+      "slots": ["children"],
+      "events": [],
+      "actions": []
+    },
+    {
       "name": "Label",
       "import": "@revido/kit",
       "props": {
@@ -7617,6 +7636,7 @@ export const runtimeManifest: RuntimeManifest = {
             ]
           },
           "offset": {"type":"number"},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "id": {"type":"string"},
           "selectionMode": {"type":"string","enum":["none","single","multiple"]},
@@ -9094,6 +9114,7 @@ export const runtimeManifest: RuntimeManifest = {
           "size": {"type":"string","enum":["auto","compact","lg","md","sm","xl","xs"]},
           "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "preview": {"type":"boolean"},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "offset": {"type":"number"},
           "placement": {
@@ -11193,6 +11214,7 @@ export const runtimeManifest: RuntimeManifest = {
           "summary": {"x-kit":"node"},
           "review": {"x-kit":"node"},
           "selected": {"type":"boolean"},
+          "framed": {"type":"boolean"},
           "children": {"x-kit":"node"},
           "className": {"type":"string"},
           "id": {"type":"string"}
@@ -11872,6 +11894,7 @@ export const runtimeManifest: RuntimeManifest = {
           "initialFocusRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app."},
           "finalFocusRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app."},
           "maxHeight": {"anyOf":[{"type":"string"},{"type":"number"},{"type":"string"}]},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"}
         },
         "additionalProperties": false,

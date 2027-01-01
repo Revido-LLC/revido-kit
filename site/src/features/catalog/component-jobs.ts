@@ -191,6 +191,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'kanban-board': 'structure-a-page',
   'kit-provider': 'structure-a-page',
   'kit-theme-scope': 'structure-a-page',
+  'kit-viewport-scope': 'structure-a-page',
   page: 'structure-a-page',
   'page-header': 'structure-a-page',
   'property-grid': 'structure-a-page',

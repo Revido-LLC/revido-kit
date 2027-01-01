@@ -77,6 +77,7 @@ import * as kanbanBoardExamples from "../components/kanban/kanban.examples";
 import * as kbdExamples from "../components/kbd/kbd.examples";
 import * as kitProviderExamples from "../components/providers/kit-provider.examples";
 import * as kitThemeScopeExamples from "../components/providers/kit-theme-scope.examples";
+import * as kitViewportScopeExamples from "../components/providers/kit-viewport-scope.examples";
 import * as labelExamples from "../components/label/label.examples";
 import * as launcherButtonExamples from "../components/launcher-button/launcher-button.examples";
 import * as linkExamples from "../components/link/link.examples";
@@ -324,6 +325,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "kbd-group": subcomponentExamples(kbdExamples.meta, kbdExamples.examples, "KbdGroup"),
   "kit-provider": kitProviderExamples,
   "kit-theme-scope": kitThemeScopeExamples,
+  "kit-viewport-scope": kitViewportScopeExamples,
   "label": labelExamples,
   "launcher-button": launcherButtonExamples,
   "link": linkExamples,

@@ -55,7 +55,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness

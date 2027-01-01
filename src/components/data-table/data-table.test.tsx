@@ -737,4 +737,12 @@ describe("DataTable", () => {
     expect(heading).toHaveClass("px-4", "card-flush:px-(--card-inset)", "bg-muted");
     expect(screen.getByRole("rowheader", { name: "Ada" })).toHaveClass("px-4", "card-flush:ps-(--card-inset)");
   });
+
+  it("names the rows by the title column, and by what is going on while loading", () => {
+    const { rerender } = render(<DataTable aria-label="People" data={DATA} columns={columns} narrowColumns={{ role: "title" }} />);
+    expect(screen.getByRole("rowheader", { name: "Engineer" })).toBeInTheDocument();
+    expect(screen.queryByRole("rowheader", { name: "Ada" })).toBeNull();
+    rerender(<DataTable aria-label="People" data={DATA} columns={columns} loading loadingRows={2} />);
+    expect(screen.getAllByRole("rowheader", { name: "Loading" })).toHaveLength(2);
+  });
 });

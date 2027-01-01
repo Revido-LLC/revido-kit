@@ -687,7 +687,7 @@ export function DataTable<TData extends { id: string }>({
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
                 const place = narrowPlace(cellIndex).place;
-                return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-4", edge(cellIndex), end && "text-end", stackedCell, stacks && (place === "title" ? stackedTitle : place === "lead" ? stackedLead : cn("stacked:order-4 stacked:py-0.5", place === "hidden" && "stacked:hidden")), cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3", place === "title" && "stacked:w-2/3", place === "lead" && "stacked:min-w-(--size-step-6)")} /></Cell>;
+                return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-4", edge(cellIndex), end && "text-end", stackedCell, stacks && (place === "title" ? stackedTitle : place === "lead" ? stackedLead : cn("stacked:order-4 stacked:py-0.5", place === "hidden" && "stacked:hidden")), cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3", place === "title" && "stacked:w-2/3", place === "lead" && "stacked:min-w-(--size-step-6)")} />{cellIndex === titleIndex ? <span className="sr-only">{t("Loading")}</span> : null}</Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);

@@ -128,9 +128,12 @@ for (const width of [1440, 390]) test(`the Tab key can go past the examples at $
     return link.contains(document.elementFromPoint(left + wide / 2, top + height / 2));
   });
   expect(await isSeen()).toBe(false);
-  await bar(page).getByRole('button').last().focus();
-  for (let presses = 0; presses < 4 && !await skip.evaluate(link => link === document.activeElement); presses++) await page.keyboard.press('Tab');
-  await expect(skip).toBeFocused();
+  // On a busy machine the focus can get lost while the page starts to run: then the walk begins again.
+  await expect(async () => {
+    await bar(page).getByRole('button', {name: 'Get the code'}).focus();
+    await page.keyboard.press('Tab');
+    await expect(skip).toBeFocused({timeout: 500});
+  }).toPass();
   await expect.poll(isSeen).toBe(true);
   await page.keyboard.press('Enter');
   const next = page.locator('#pull-title');

@@ -3,14 +3,14 @@
 .page code{font-family:var(--font-mono);font-size:.92em}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,2.6vw,36px);padding-block-start:clamp(20px,2vw,32px);padding-inline:clamp(8px,1.1vw,16px)}
-.intro{display:grid;gap:16px clamp(20px,3vw,48px);inline-size:100%;max-inline-size:1360px;justify-self:center;padding-inline:clamp(10px,2.4vw,32px)}
+.intro{display:grid;gap:16px clamp(20px,3vw,48px);inline-size:100%;max-inline-size:calc(var(--site-frame-width) - 2*clamp(8px,1.1vw,16px));justify-self:center;padding-inline:calc(var(--site-edge) - clamp(8px,1.1vw,16px))}
 .intro h1{font:var(--type-title);letter-spacing:var(--track-title);text-wrap:balance}
 .intro p{max-inline-size:46ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}
 @media(min-width:1024px){.intro{grid-template-columns:minmax(0,1fr) minmax(0,31rem);align-items:end}}
 /* The poster is the chosen color, and its shades stand along the bottom of it: the one in the middle is the poster itself. */
 .poster{display:grid;grid-template-columns:minmax(0,1fr);overflow:clip;border-radius:var(--site-round);background:var(--brand);color:var(--on-brand)}
 .poster>:last-child{border-radius:0}
-.demo{display:grid;gap:clamp(16px,2.4vw,40px);inline-size:100%;max-inline-size:1408px;justify-self:center;padding:clamp(16px,2.6vw,40px) clamp(16px,3.9vw,56px)}
+.demo{display:grid;gap:clamp(16px,2.4vw,40px);inline-size:100%;max-inline-size:calc(var(--site-frame-width) - 2*clamp(8px,1.1vw,16px));justify-self:center;padding:clamp(16px,2.6vw,40px) calc(var(--site-edge) - clamp(8px,1.1vw,16px))}
 .pick{display:grid;align-content:center;gap:clamp(12px,1.6vw,24px);min-inline-size:0}
 .big{font:600 clamp(52px,5.4vw,82px)/1 var(--site-display-font);letter-spacing:var(--track-display);font-variant-numeric:tabular-nums}
 .verdict{display:flex;gap:8px;min-block-size:20px;color:var(--foreground-secondary);font-size:14px;line-height:20px}
@@ -20,7 +20,7 @@
 @media(min-width:1024px){.demo{grid-template-columns:minmax(0,23.5rem) minmax(0,1fr)}}
 .hint{justify-self:center;color:var(--foreground-secondary);font-size:14px;text-align:center}
 
-.part{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,2.8vw,40px);inline-size:100%;max-inline-size:1392px;justify-self:center;padding-inline:calc(clamp(8px,1.1vw,16px) + clamp(10px,2.4vw,32px))}
+.part{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,2.8vw,40px);inline-size:100%;max-inline-size:var(--site-frame-width);justify-self:center;padding-inline:var(--site-edge)}
 .part>header{display:grid;gap:14px}
 .part h2{font:var(--type-section);letter-spacing:var(--track-title);text-wrap:balance;scroll-margin-block-start:calc(var(--site-nav-height) + 20px)}
 .part>header p{max-inline-size:60ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}

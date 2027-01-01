@@ -179,6 +179,8 @@ export function CommandItem({ className, leading, description, disabledReason, t
         "transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
         "data-[selected=true]:bg-background-hover active:bg-background-active data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
+        // Two lines fill the height of a row, so they bring their own room.
+        (description != null || (props.disabled && disabledReason != null)) && "py-1",
         className,
       )}
       {...props}

@@ -277,3 +277,19 @@ describe("Command listbox structure", () => {
     expect(listbox.querySelector("[cmdk-separator]")).toBeNull();
   });
 });
+
+describe("CommandItem height", () => {
+  it("has room above and below two lines, and keeps the row height of one", () => {
+    render(<Command label="Go to"><CommandList>
+      <CommandItem>Home</CommandItem>
+      <CommandItem description="Everything you sent">Invoices</CommandItem>
+      <CommandItem disabled disabledReason="Ask an admin">Billing</CommandItem>
+      <CommandItem disabledReason="Ask an admin">Team</CommandItem>
+    </CommandList></Command>);
+    const item = (text: string) => screen.getByText(text).closest('[data-slot="command-item"]');
+    expect(item("Invoices")).toHaveClass("py-1");
+    expect(item("Billing")).toHaveClass("py-1");
+    expect(item("Home")).not.toHaveClass("py-1");
+    expect(item("Team")).not.toHaveClass("py-1");
+  });
+});

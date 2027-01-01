@@ -16,7 +16,7 @@ export function kitPackageJsonLd(version: string): JsonLd {
     '@type': 'SoftwareSourceCode',
     name: '@revido/kit',
     alternateName: SITE_NAME,
-    description: 'Themable, accessible React component kit (React Aria, Tailwind CSS v4) for the Revido ERP and the client apps Revido builds.',
+    description: 'Themable, accessible React component kit (React Aria, Tailwind CSS v4) for any kind of app.',
     url: SITE_URL,
     sameAs: [NPM_PACKAGE_URL, GITHUB_REPO_URL],
     programmingLanguage: 'TypeScript',

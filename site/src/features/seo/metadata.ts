@@ -64,8 +64,8 @@ export function componentMetadata({slug, component, description, docs, composedW
 export function componentsIndexMetadata({components, parts}: {components: number; parts: number}): PageMeta {
   return buildMeta({
     path: '/components',
-    title: `Components — React UI components for Revido products | ${SITE_NAME}`,
-    description: `Browse ${components} components and ${parts} parts for Revido ERP and client apps, with live previews, props and copyable examples. Themable and accessible (WCAG 2.2 AA).`,
+    title: `Components — React UI components | ${SITE_NAME}`,
+    description: `Browse ${components} components and ${parts} parts for any kind of app, with live previews, props and copyable examples. Themable and accessible (WCAG 2.2 AA).`,
     card: 'components',
   });
 }

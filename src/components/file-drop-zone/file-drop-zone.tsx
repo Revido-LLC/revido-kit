@@ -1,10 +1,12 @@
 "use client";
 
-import { useKitMessages } from "../../providers/kit-messages";
+import { useKitMessages, useKitTranslation } from "../../providers/kit-messages";
 import { UploadCloud } from "lucide-react";
 import { useId, useState, type HTMLAttributes, type Ref } from "react";
+import { useLocale } from "react-aria";
 import { Button as AriaButton, DropZone, FileTrigger } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { formatSizeLimit } from "../../lib/file-size";
 import { IconTile } from "../icon/icon-tile";
 
 /** File intake constraints apply equally to file chooser and dropped files. */
@@ -14,10 +16,9 @@ export interface FileDropZoneProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   label: string;
   /** MIME types, wildcard MIME families, or extensions (for example image/*, .pdf). */
   accept?: string[];
-  /** Maximum bytes per file. */
+  /** Maximum bytes per file. People read it as a size: `5_000_000` and `5 * 1024 * 1024` are both "5 MB". */
   maxSize?: number;
-  /** @default true */
-  /** Allow several files in file drop zone; enable it when the upload accepts a batch. */
+  /** Accept several files at once. @default true */
   multiple?: boolean;
   /** Turns the drop zone off. */
   isDisabled?: boolean;
@@ -46,6 +47,9 @@ function matches(file: File, accept: string[]) {
 export function FileDropZone({ ref, label, accept = [], maxSize, multiple = true, isDisabled = false,
   onFiles, children, className, ...props }: FileDropZoneProps) {
   const t = useKitMessages();
+  const translation = useKitTranslation();
+  const { locale } = useLocale();
+  const size = maxSize === undefined ? "" : formatSizeLimit(maxSize, locale);
   const id = useId();
   const [errors, setErrors] = useState<string[]>([]);
   const [reading, setReading] = useState(false);
@@ -55,7 +59,11 @@ export function FileDropZone({ ref, label, accept = [], maxSize, multiple = true
     if (!multiple && files.length > 1) next.push(t("Choose only one file."));
     for (const file of files) {
       if (!matches(file, accept)) next.push(t("{file}: file type is not accepted. Allowed: {types}.", { file: file.name, types: accept.join(", ") }));
-      if (maxSize !== undefined && file.size > maxSize) next.push(t("{file}: exceeds the {maxSize} byte size limit.", { file: file.name, maxSize }));
+      if (maxSize !== undefined && file.size > maxSize) {
+        // An app may still translate the message this one replaces.
+        const earlier = translation("{file}: exceeds the {maxSize} byte size limit.", { file: file.name, maxSize });
+        next.push(translation("{file}: larger than {size}.", { file: file.name, size }) ?? earlier ?? t("{file}: larger than {size}.", { file: file.name, size }));
+      }
     }
     setErrors(next);
     if (!next.length) onFiles(files);
@@ -81,7 +89,7 @@ export function FileDropZone({ ref, label, accept = [], maxSize, multiple = true
     <span className="font-medium">{label}</span>
     {children ?? <span className="text-foreground-tertiary">{t("Drop files here or choose files")}</span>}
     <span id={`${id}-help`} className="text-xs text-foreground-tertiary">
-      {accept.length ? t("Accepted: {types}. ", { types: accept.join(", ") }) : t("All file types. ")}{maxSize !== undefined ? t("Maximum {maxSize} bytes per file.", { maxSize }) : ""}
+      {accept.length ? t("Accepted: {types}. ", { types: accept.join(", ") }) : t("All file types. ")}{maxSize !== undefined ? translation("Maximum {size} per file.", { size }) ?? translation("Maximum {maxSize} bytes per file.", { maxSize }) ?? t("Maximum {size} per file.", { size }) : ""}
     </span>
     <FileTrigger acceptedFileTypes={accept} allowsMultiple={multiple} onSelect={(files) => receive(Array.from(files ?? []))}>
       <AriaButton isDisabled={isDisabled || reading} aria-label={t("Choose files for {label}", { label })}

@@ -768,6 +768,8 @@ export const kitMessageKeys = [
   "Working days",
   "One day",
   "Hours of {day} copied: {days}",
+  "Maximum {size} per file.",
+  "{file}: larger than {size}.",
 ] as const;
 
 /** Kit-owned copy. App labels, errors and React Aria translations remain app/locale owned. */

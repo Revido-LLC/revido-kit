@@ -55,7 +55,7 @@ function ComponentNames({components, activeSlug, withSearch}: {components: reado
 
   return <div ref={list} className="catalog-sidebar">
     {withSearch || isMobile ? <SidebarHeader>
-      <SearchField className="w-full" aria-label="Search components" value={query} onChange={setQuery} placeholder="Find a component" />
+      <SearchField className="w-full" aria-label="Search components" value={query} onChange={setQuery} placeholder="Search" />
     </SidebarHeader> : null}
     <SidebarContent aria-label="All components">
       {shown.length === 0 ? <p className="catalog-none" role="status">No components found.</p> : null}

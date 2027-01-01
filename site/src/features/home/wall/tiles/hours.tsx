@@ -4,8 +4,7 @@ import {useState} from 'react';
 import {Button, Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle, WeeklyHoursEditor, weeklyHoursProblems, type WeeklyHours} from '@revido/kit';
 
 const START: WeeklyHours[] = [
-  {weekday: 1, start: '09:00', end: '12:30'}, {weekday: 1, start: '13:30', end: '17:00'}, {weekday: 2, start: '09:00', end: '17:00'}, {weekday: 3, start: '09:00', end: '17:00'},
-  {weekday: 4, start: '09:00', end: '17:00'}, {weekday: 5, start: '09:00', end: '15:00'},
+  {weekday: 1, start: '09:00', end: '17:00'}, {weekday: 2, start: '09:00', end: '17:00'}, {weekday: 4, start: '09:00', end: '15:00'},
 ];
 
 export default function Hours() {

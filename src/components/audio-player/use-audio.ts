@@ -154,7 +154,13 @@ export function useAudio({ src: givenSrc, recordingId, duration: knownDuration, 
       if (!audioRef.current?.ended) onPause?.();
     },
     onEnded: () => { setPlaying(false); setWaiting(false); setPosition(0); onEnded?.(); },
-    onTimeUpdate: () => { if (!audioRef.current?.ended) readPosition(); },
+    onTimeUpdate: () => {
+      const audio = audioRef.current;
+      if (!audio || audio.ended) return;
+      // After a jump, "waiting" can be the last thing a browser reports. Sound that goes on is not waiting.
+      if (!audio.paused && !audio.seeking && audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) setWaiting(false);
+      readPosition();
+    },
     onDurationChange: readDuration,
     onLoadedMetadata: () => {
       readDuration();

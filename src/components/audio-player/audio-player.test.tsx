@@ -40,6 +40,20 @@ describe("AudioPlayer", () => {
     expect(clockOf("Voice message")).toHaveTextContent(/^0:01$/);
   });
 
+  it("stops waiting once the sound goes on, also when the browser does not say so", async () => {
+    render(<AudioPlayer src="/a.ogg" label="Voice message" duration={20} />);
+    await act(async () => press("Play"));
+    const audio = audioOf("Voice message");
+    const report = (readyState: number, seeking: boolean) => {
+      Object.defineProperties(audio, { readyState: { configurable: true, value: readyState }, seeking: { configurable: true, value: seeking } });
+      fireEvent.timeUpdate(audio);
+      return screen.getByRole("group").dataset.state;
+    };
+    fireEvent.waiting(audio);
+    expect([report(HTMLMediaElement.HAVE_CURRENT_DATA, false), report(HTMLMediaElement.HAVE_ENOUGH_DATA, true)]).toEqual(["loading", "loading"]);
+    expect(report(HTMLMediaElement.HAVE_ENOUGH_DATA, false)).toBe("playing");
+  });
+
   it("plays, waits, pauses and reports it", async () => {
     const onPlay = vi.fn();
     const onPause = vi.fn();

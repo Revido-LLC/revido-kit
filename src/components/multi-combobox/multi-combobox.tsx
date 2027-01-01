@@ -9,7 +9,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
-import { LayerPopover } from "../../lib/layer-popover";
+import { ComboBoxPopover } from "../../lib/combobox-popover";
 import { chipSurface, chipText, thingBody, thingFrame, thingSize } from "../../lib/chip-styles";
 import { chipRemoveButton, focusRing } from "../../lib/surface-styles";
 import { Badge, type BadgeTone } from "../badge/badge";
@@ -150,7 +150,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
     </Group>
     <FieldHelp description={description} errorMessage={errorMessage} />
     {failure ? <LoadFailure message={failure} isDisabled={!!locked} onRetry={retry} /> : null}
-    <LayerPopover offset={4} className={listBoxPopoverClassName}>
+    <ComboBoxPopover offset={4} className={listBoxPopoverClassName}>
       <ListBox className={listBoxClassName} renderEmptyState={() => <span className="p-2 text-body text-foreground-tertiary">{loading ? t("Loading…") : failure ? t("Options unavailable") : emptyState}</span>}>
         {(item: MultiComboBoxOption) => <ListBoxItem id={item.id} textValue={item.label} aria-description={item.disabledReason}
           className="flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-body outline-none transition-[background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus:bg-background-hover pressed:bg-background-active selected:bg-background-selected disabled:cursor-not-allowed disabled:opacity-50">
@@ -160,7 +160,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
       </ListBox>
       {failure ? <div className="border-t border-border-subtle p-2"><LoadFailure message={failure} isDisabled={!!locked} onRetry={retry} /></div> : null}
       {onCreate && query.trim() ? <CreateAction query={query.trim()} label={createLabel} isDisabled={!!locked || loading} onCreate={onCreate} /> : null}
-    </LayerPopover>
+    </ComboBoxPopover>
   </AriaComboBox>;
 }
 

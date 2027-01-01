@@ -20,7 +20,7 @@ import { controlAffordanceVariants } from "../../lib/control-styles";
 import { optionMatches, optionRank } from "../../lib/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
-import { LayerPopover } from "../../lib/layer-popover";
+import { ComboBoxPopover } from "../../lib/combobox-popover";
 import {
   FieldHelp,
   FieldLabel,
@@ -266,7 +266,7 @@ export function ComboBox({
         </AriaButton>
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <LayerPopover offset={4} className={listBoxPopoverClassName}>
+      <ComboBoxPopover offset={4} className={listBoxPopoverClassName}>
         <ListBox<Entry>
           className={listBoxClassName}
           renderEmptyState={() => (
@@ -277,7 +277,7 @@ export function ComboBox({
         >
           {renderSelectItems}
         </ListBox>
-      </LayerPopover>
+      </ComboBoxPopover>
     </AriaComboBox>
   );
 }

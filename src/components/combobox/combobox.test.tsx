@@ -13,6 +13,9 @@ function type(input: HTMLElement, value: string) {
   fireEvent.change(input, { target: { value } });
 }
 
+/** A list that just opened stays open while the page scrolls the field into view. Waits until that is over. */
+const settle = () => act(() => new Promise((done) => setTimeout(done, 300)));
+
 const CLIENTS: SelectOption[] = [
   { id: "acme", label: "Acme Corp" },
   { id: "globex", label: "Globex", description: "Rotterdam" },
@@ -73,17 +76,41 @@ describe("ComboBox", () => {
     expect(screen.queryByRole("listbox")).toBeNull();
   });
 
-  it.each(["Escape", "Enter", "Tab", "blur", "scroll"])("%s after text that hides the selected option puts its name back", (how) => {
+  it.each(["Escape", "Enter", "Tab", "blur", "scroll"])("%s after text that hides the selected option puts its name back", async (how) => {
     const onSelectionChange = vi.fn();
     render(<ComboBox label="Client" items={CLIENTS} selectedKey="globex" onSelectionChange={onSelectionChange} />);
     const input = screen.getByRole("combobox", { name: "Client" });
     type(input, "zzz");
     if (how === "blur") act(() => input.blur());
-    else if (how === "scroll") fireEvent.scroll(document);
+    else if (how === "scroll") {
+      await settle();
+      fireEvent.scroll(document);
+    }
     else fireEvent.keyDown(input, { key: how });
     expect(input).toHaveValue("Globex");
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(onSelectionChange).not.toHaveBeenCalled();
+  });
+
+  it("stays open while the page scrolls the field into view, and closes when it scrolls later", async () => {
+    render(<ComboBox label="Client" items={CLIENTS} menuTrigger="focus" />);
+    act(() => screen.getByRole("combobox").focus());
+    for (let frame = 0; frame < 6; frame += 1) {
+      fireEvent.scroll(document);
+      await act(() => new Promise((done) => requestAnimationFrame(done)));
+    }
+    expect(screen.getByRole("listbox")).toBeVisible();
+    await settle();
+    fireEvent.scroll(document);
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("closes when the person scrolls right after it opens", () => {
+    render(<ComboBox label="Client" items={CLIENTS} menuTrigger="focus" />);
+    act(() => screen.getByRole("combobox").focus());
+    fireEvent.wheel(document);
+    fireEvent.scroll(document);
+    expect(screen.queryByRole("listbox")).toBeNull();
   });
 
   it("keeps the field empty after the user clears it", () => {

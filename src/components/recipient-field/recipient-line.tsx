@@ -9,7 +9,7 @@ import { useAfterPress } from "../../hooks/use-after-press";
 import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants, touchText } from "../../lib/control-styles";
-import { LayerPopover } from "../../lib/layer-popover";
+import { ComboBoxPopover } from "../../lib/combobox-popover";
 import { useClipboard } from "../../lib/use-clipboard";
 import { useKitMessages } from "../../providers/kit-messages";
 import { FieldLabel, fieldStyles } from "../field/field";
@@ -432,10 +432,10 @@ export function RecipientLine({
               // that the chips fill. The indent keeps the caret and the text off the last chip.
               items.length > 0 && !draft && "[margin-inline-start:calc(-1px_-_var(--spacing))] indent-[calc(1px_+_var(--spacing))]")}
           />
-          <LayerPopover offset={4} triggerRef={frameRef} className={listBoxPopoverClassName}>
+          <ComboBoxPopover offset={4} triggerRef={frameRef} className={listBoxPopoverClassName}>
             {/* No tick boxes: a choice becomes a chip and leaves the list. */}
             <ListBox<Option> className={cn(listBoxClassName, "[&_[data-slot=option-selection]]:hidden")}>{renderSelectItems}</ListBox>
-          </LayerPopover>
+          </ComboBoxPopover>
         </AriaComboBox>
       </div>
       {remote.isPending && query ? <EndOfRow className={rowPadding}><Spinner size="sm" label={t("Loading options")} className="text-foreground-tertiary" /></EndOfRow> : null}

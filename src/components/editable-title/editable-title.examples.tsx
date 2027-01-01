@@ -23,6 +23,11 @@ function CompactHeaderDemo() {
   );
 }
 
+function CenteredTitle() {
+  const [value, setValue] = useState("Summer campaign");
+  return <div className="w-full max-w-sm text-center"><EditableTitle value={value} onChange={setValue} className="w-full" /></div>;
+}
+
 function EditableTitlePlayground({ mode }: { mode: "clickToEdit" | "input" }) {
   const [value, setValue] = useState("Acme rollout");
   return (
@@ -72,6 +77,12 @@ export const { meta, examples } = defineExamples(
       description: "Shows always input with EditableTitle. Use it for record names in peek / sheet headers.",
       render: () => <AlwaysInputDemo />,
       code: `<EditableTitle mode="input" value={name} onChange={setName} autoFocus />`,
+    },
+    {
+      name: "In centered text",
+      description: "The title takes the alignment of the text around it, resting and while you edit. Set `align` to give it one of its own.",
+      render: () => <CenteredTitle />,
+      code: `<div className="text-center"><EditableTitle value={name} onChange={setName} className="w-full" /></div>`,
     },
     {
       name: "Long name in a one-row header",

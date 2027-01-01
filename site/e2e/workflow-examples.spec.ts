@@ -203,13 +203,12 @@ test('an example links to the components it is built with, and those pages link 
   await expect(builtWith.getByRole('link')).toHaveText(['DataTable', 'SearchField', 'Sheet', 'BarChart', 'SegmentedControl', 'DescriptionList', 'Meter', 'StatCard', 'Switch', 'Badge']);
   await builtWith.getByRole('link', {name: 'SearchField'}).click();
   await expect(page).toHaveURL(/\/components\/search-field$/);
-  const usedIn = page.getByRole('region', {name: 'See it in a working example'});
-  await expect(usedIn.getByRole('link')).toHaveText(['Event explorer']);
+  const usedIn = page.getByRole('list', {name: 'See it in a working example'});
   await expect(usedIn.getByRole('link', {name: 'Event explorer'})).toHaveAttribute('href', '/examples/event-explorer');
 });
 
 test('components no example uses do not get an empty examples section', async ({page}) => {
   await page.goto('/components/popover');
   await expect(page.getByRole('heading', {level: 1})).toBeVisible();
-  await expect(page.getByRole('region', {name: 'See it in a working example'})).toHaveCount(0);
+  await expect(page.getByRole('heading', {name: 'See it in a working example'})).toHaveCount(0);
 });

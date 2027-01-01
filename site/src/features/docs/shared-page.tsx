@@ -11,7 +11,7 @@ export function SharedPage() {
     {!mounted && <div className="share-wait">
       <div role="status" className="grid justify-items-center gap-3">
         {failed
-          ? <><h2>The shared page did not load</h2><p>Check your connection and try again. If it still does not load, ask for a new link.</p></>
+          ? <><h2>The shared page did not load</h2><p>The link may not be complete, or the connection was lost. Try again, or ask for a new link.</p></>
           : <><Spinner size="lg" label="" /><p>Loading the shared page…</p></>}
       </div>
       {failed && <Button variant="outline" onPress={() => location.reload()}>Try again</Button>}

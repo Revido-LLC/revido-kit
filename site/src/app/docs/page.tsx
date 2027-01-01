@@ -106,7 +106,7 @@ export default function Docs() {
           <p className={styles.text}>Run this in your app. You need React 19 and Tailwind CSS v4.</p>
           <Command label="install command" commands={inOrder(installKit(version), runKit('init'))} />
           <p className={styles.text}>The first line installs the Kit from the <Link href={`https://www.npmjs.com/package/${KIT}`}>public npm registry</Link>; you need no account. The second sets up your app. It shows every change and asks before it writes.</p>
-          <p className={styles.text}>{version ? 'This is the version used by the component demos on this site.' : 'This installs the public release. The local catalog may show upcoming APIs.'} No app yet? The Next.js starter has all of this done.</p>
+          <p className={styles.text}>{version ? 'This is the version used by the component demos on this site.' : 'This installs the newest public release. A component on this site can be newer than that release.'} No app yet? The Next.js starter has all of this done.</p>
           <StartPicture />
         </section>
 

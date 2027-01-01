@@ -85,7 +85,7 @@ export function ExamplesIndex() {
       </article>)}</div>
     </section>
     <section className={styles.more} aria-labelledby="more-title">
-      <h2 id="more-title">Need only a part?</h2>
+      <div><h2 id="more-title">Need only a part?</h2><p>Every screen above is made of the same components. Take the ones you need, one by one.</p></div>
       <Button size="lg" variant="outline" href="/components">Browse the components<Icon as={ArrowRight} className="rtl:-scale-x-100" /></Button>
     </section>
   </main>;

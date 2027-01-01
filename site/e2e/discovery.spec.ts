@@ -30,7 +30,7 @@ test('documentation explains setup and prototype scope honestly', async ({ page 
   await expect(main.getByRole('link', { name: /Get the Next.js starter/ })).toHaveAttribute('href', 'https://github.com/Revido-LLC/revido-kit-starter-public');
   // Only a build with a verified release names a version; any other says that it installs the public release.
   await expect(main.getByRole('figure', { name: 'install command', exact: true }).locator('code')).toHaveText('npm install --save-exact @revido/kit\nnpx @revido/kit init');
-  await expect(main.getByText(/the local catalog may show upcoming APIs/i)).toBeVisible();
+  await expect(main.getByText('A component on this site can be newer than that release.')).toBeVisible();
   await expect(main.getByRole('figure', { name: 'global stylesheet', exact: true })).toContainText('@import "@revido/kit/css";');
   await expect(main.getByRole('figure', { name: 'provider', exact: true })).toContainText('NextKitProvider');
   await expect(main.getByText(/synthetic/i)).toBeVisible();

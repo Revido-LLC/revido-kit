@@ -14,7 +14,7 @@ test('keeps one studio and its draft across workspace navigation without inferen
  await page.route('**/studio-assets/releases/**',r=>r.fulfill({contentType:'application/javascript',body:code}));
  await page.goto('/build');await page.locator('revido-studio').waitFor({state:'attached'});await page.getByLabel('What page do you want to build?').fill('A project dashboard');
  await expect(page.getByRole('button', {name: 'Send'})).toHaveCount(0);
- await expect(page.getByText('Making pages by chat on this site is switched off for now.')).toBeVisible();
+ await expect(page.getByText('This page writes the text. Your coding agent builds the page in your own project.')).toBeVisible();
  await page.getByRole('button',{name:'Toggle theme'}).click();
  await page.evaluate(()=>{(window as unknown as {studio:Element|null}).studio=document.querySelector('revido-studio')});
  await page.getByRole('banner').getByRole('link',{name:'Docs',exact:true}).click();await expect(page).toHaveURL(/\/docs$/);
@@ -30,7 +30,7 @@ test('says plainly that generation is off and offers starters, examples and an a
  await page.route('**/api/health',r=>r.fulfill({json:{status:'degraded',generationEnabled:false}}));
  await page.route('**/studio-assets/releases/**',r=>r.fulfill({contentType:'application/javascript',body:code}));
  await page.goto('/build');
- await expect(page.getByText('Making pages by chat on this site is switched off for now.')).toBeVisible();
+ await expect(page.getByText('This page writes the text. Your coding agent builds the page in your own project.')).toBeVisible();
  await expect(page.locator('main').getByRole('alert')).toHaveCount(0);
  await expect(page.getByText('3 AI requests per session',{exact:false})).toHaveCount(0);
  await page.getByRole('textbox',{name:'What page do you want to build?'}).fill('A client directory');

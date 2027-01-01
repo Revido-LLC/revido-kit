@@ -78,6 +78,8 @@
 .gallery-tile{position:relative;display:flex;flex-direction:column;gap:12px}
 .gallery-stage{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:safe center center;block-size:var(--row-height);overflow:clip;contain:layout paint;content-visibility:auto;border-radius:var(--radius-dialog);background:var(--site-stage);color:var(--foreground);pointer-events:none;transition:box-shadow 200ms cubic-bezier(.23,1,.32,1)}
 .gallery-stage[data-crop]{align-items:start}
+/* Three quiet lines hold the place of a tile until it is drawn. */
+.gallery-stage[data-thumbnail=pending]::before{content:"";place-self:center;inline-size:220px;max-inline-size:60%;aspect-ratio:220/64;background:var(--foreground);opacity:.1;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 64'%3E%3Cpath d='M66 6h88M6 32h208M39 58h142' stroke='%23000' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .gallery-picture{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;inline-size:100%;padding:24px;animation:gallery-in 240ms cubic-bezier(.23,1,.32,1)}
 .gallery-stage[data-crop] .gallery-picture{padding-block-start:32px}
 .gallery-stage[style*="--preview-width"] .preview-stage{inline-size:min(100%,var(--preview-width));text-align:start}

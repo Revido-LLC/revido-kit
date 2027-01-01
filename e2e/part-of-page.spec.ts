@@ -152,6 +152,38 @@ test.describe("switch on touch screens", () => {
   });
 });
 
+test.describe("options and boxes on touch screens", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  /** The height that presses a control, and whether every point of each drawn control presses that control. */
+  const press = (page: Page, names: string[]) => page.evaluate((names) => names.map((name) => {
+    const input = [...document.querySelectorAll<HTMLInputElement>("input")].find((each) => (each.getAttribute("aria-label") ?? each.closest("label")?.textContent) === name)!;
+    const label = input.closest("label")!;
+    label.scrollIntoView({ block: "center" });
+    const box = label.getBoundingClientRect(), x = box.left + 8, middle = box.top + box.height / 2;
+    const isHit = (y: number) => label.contains(document.elementFromPoint(x, y));
+    let top = middle, bottom = middle;
+    while (isHit(top - 0.5)) top -= 0.5;
+    while (isHit(bottom + 0.5)) bottom += 0.5;
+    return { height: Math.round(bottom - top), ownsItself: top <= box.top + 1 && bottom >= box.bottom - 1 };
+  }), names);
+
+  test("a switch and the options of a labelled group have 44px, and nothing covers a neighbour", async ({ page }) => {
+    await open(page, "part=choices");
+    const roomy = await press(page, ["Roomy a", "Roomy c", "Switch a"]);
+    for (const each of roomy) { expect(each.height).toBeGreaterThanOrEqual(38); expect(each.ownsItself).toBe(true); }
+    expect(roomy[0]!.height).toBeGreaterThanOrEqual(43);
+    for (const each of await press(page, ["Plain a", "Plain b", "Plain c"])) { expect(each.height).toBeGreaterThanOrEqual(27); expect(each.ownsItself).toBe(true); }
+    for (const each of await press(page, ["Bare a", "Bare b", "Bare c"])) { expect(each.height).toBeGreaterThanOrEqual(24); expect(each.ownsItself).toBe(true); }
+  });
+  test("a link in a description keeps its own press", async ({ page }) => {
+    await open(page, "part=choices");
+    for (const name of ["Help", "More"]) await page.getByRole("link", { name }).tap();
+    await expect(page).toHaveURL(/#more$/);
+    await expect(page.getByRole("radio", { name: "Roomy b" })).not.toBeChecked();
+    await expect(page.getByRole("switch", { name: "Switch b" })).not.toBeChecked();
+  });
+});
+
 /* ---- Sidebar ---- */
 
 for (const theme of ["light", "dark"]) test(`a quiet count stays quiet on the current row: ${theme}`, async ({ page }) => {

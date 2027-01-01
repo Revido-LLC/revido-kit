@@ -13,7 +13,7 @@ import {
   type CheckboxRenderProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { touchTargetBlock } from "../../lib/control-styles";
+import { touchReach, touchTarget, touchTargetBlock } from "../../lib/control-styles";
 import {
   FieldDescription,
   FieldHelp,
@@ -113,9 +113,9 @@ export interface CheckboxProps
  * CheckboxGroup.
  *
  * On touch screens a labelled box is 44px high to press, without growing. Put boxes under each other in a CheckboxGroup:
- * it gives each its own 44px there.
+ * it gives each its own 44px there. A box without a label reaches 6px around itself, so that it leaves its neighbours alone.
  *
- * Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
+ * Accepts the Radix props of the older wrapper (`checked`, `defaultChecked`,
  * `onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,
  * and exposes `data-state="checked|unchecked|indeterminate"` on the root.
  */
@@ -176,7 +176,7 @@ export function Checkbox({
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn(checkboxBoxClassName(state), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
+            : cn(checkboxBoxClassName(state), "relative cursor-pointer", touchTarget, touchReach.mark, state.isDisabled && "cursor-not-allowed", className)
         }
       >
         {(state) =>

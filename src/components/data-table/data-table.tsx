@@ -33,7 +33,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { cachedCollator } from "../../lib/intl-formatters";
-import { touchTarget } from "../../lib/control-styles";
+import { touchTarget, touchTargetCell } from "../../lib/control-styles";
 import { tableFrame, rowState, tableStyle } from "../../lib/surface-styles";
 import { sameView } from "../../lib/view-control";
 import { rootRem } from "../../lib/root-rem";
@@ -373,10 +373,8 @@ function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly
 }
 
 const endAlignClassName = "text-end tabular-nums";
-/** On touch the whole cell presses the checkbox: 44px would reach into the rows above and below. The cell is `relative`. */
-const selectionBox =
-// position-exception: invisible touch target that fills the checkbox's own cell
-"flex items-center justify-center pointer-coarse:after:absolute pointer-coarse:after:inset-0";
+/** On touch the whole cell presses the checkbox: 44px would reach into the rows above and below. */
+const selectionBox = `flex items-center justify-center ${touchTargetCell}`;
 
 export function DataTable<TData extends { id: string }>({
   data,

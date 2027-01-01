@@ -134,10 +134,11 @@ export const controlMultilineVariants = cva([
 /**
  * A 44px area to press on touch screens, on a control that is drawn smaller: invisible, centred on the control, and it
  * moves nothing. The control itself is its containing block, so give it `relative` or another position.
+ * `touchReach` keeps it, and `touchTargetBlock`, off close neighbours.
  */
 export const touchTarget =
   // position-exception: invisible touch-target pseudo-element, centred on its own control
-  "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
+  "pointer-coarse:after:absolute pointer-coarse:after:inset-[max(calc(var(--touch-reach,var(--size-step-11))*-1),min(0px,calc((100%_-_var(--size-step-11))/2)))]";
 
 /**
  * `touchTarget` for controls that stand side by side, such as tabs: 44px high and no wider, so none reaches over its
@@ -145,10 +146,24 @@ export const touchTarget =
  */
 export const touchTargetBlock = [
   // position-exception: invisible touch-target pseudo-element above its own control
-  "pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:bottom-full pointer-coarse:before:h-[max(0px,calc((var(--size-step-11)_-_100%)/2))]",
+  "pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:bottom-full pointer-coarse:before:h-[clamp(0px,calc((var(--size-step-11)_-_100%)/2),var(--touch-reach,var(--size-step-11)))]",
   // position-exception: invisible touch-target pseudo-element below its own control
-  "pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-full pointer-coarse:after:h-[max(0px,calc((var(--size-step-11)_-_100%)/2))]",
+  "pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-full pointer-coarse:after:h-[clamp(0px,calc((var(--size-step-11)_-_100%)/2),var(--touch-reach,var(--size-step-11)))]",
 ].join(" ");
+
+/**
+ * How far `touchTarget` and `touchTargetBlock` may reach outside their control, where its neighbours can stand closer
+ * than 44px: `row` is half the 8px between two rows, `mark` half the room between two marks beside their text.
+ */
+export const touchReach = {
+  row: "[--touch-reach:var(--size-step-1)]",
+  mark: "[--touch-reach:var(--size-step-1-5)]",
+} as const;
+
+/** For the one control of a table cell: on touch screens the whole cell presses it. The cell is `relative` or `sticky`. */
+export const touchTargetCell =
+  // position-exception: invisible touch target that fills the control's own cell
+  "static pointer-coarse:after:absolute pointer-coarse:after:inset-0";
 
 /**
  * The area to press of small controls in a row, along the axis they stand on: `usePressSpans` measures it. Across that

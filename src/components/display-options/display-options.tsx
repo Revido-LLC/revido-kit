@@ -101,7 +101,7 @@ function SettingRow({ label, icon, children }: { label: string; icon: ReactNode;
  * one it is flush with the section's left padding (never a phantom indent).
  */
 function SwitchRow({ label, leading, isSelected, onChange }: { label: string; leading?: OptionLeading; isSelected: boolean; onChange: (on: boolean) => void }) {
-  return <Switch isSelected={isSelected} onChange={onChange} className="flex min-h-control w-full flex-row-reverse items-center justify-between gap-3 px-3 text-body text-foreground-secondary">
+  return <Switch isSelected={isSelected} onChange={onChange} className="flex min-h-control w-full flex-row-reverse pointer-coarse:min-h-(--size-step-11) items-center justify-between gap-3 px-3 text-body text-foreground-secondary">
     <OptionItemContent presentation="value" label={label} leading={leading} />
   </Switch>;
 }

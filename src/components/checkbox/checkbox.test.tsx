@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { touchTargetBlock } from "../../lib/control-styles";
+import { touchReach, touchTarget, touchTargetBlock } from "../../lib/control-styles";
 import { Checkbox, CheckboxGroup, checkboxBoxClassName } from "./checkbox";
 
 afterEach(cleanup);
@@ -157,4 +157,9 @@ describe("checkboxBoxClassName", () => {
     expect(hovered).toContain("duration-(--duration-fast)");
     expect(hovered).toContain("motion-reduce:transition-none");
   });
+});
+
+it("reaches around a box without a label on touch screens, but not over its neighbours", () => {
+  const { container } = render(<Checkbox aria-label="Pick" />);
+  expect(container.querySelector('[data-slot="checkbox"]')).toHaveClass(...touchTarget.split(" "), touchReach.mark);
 });

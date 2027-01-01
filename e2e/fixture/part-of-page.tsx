@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server.browser";
 import { Home } from "lucide-react";
-import { Button, ColorPicker, ComboBox, Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, FilterButton, type FilterValue, Menu, MenuItem, MenuTrigger, MultiComboBox, Page, PageBar, PageContent, PageHeader, PageProvider, Popover, PopoverTrigger, ReviewRow, SegmentedControl, Select, Sheet, SheetClose, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SubmenuTrigger, Switch, TextField, Tooltip } from "../../src/components";
+import { Button, Checkbox, ColorPicker, ComboBox, Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, FilterButton, type FilterValue, Menu, MenuItem, MenuTrigger, MultiComboBox, Page, PageBar, PageContent, PageHeader, PageProvider, Popover, PopoverTrigger, Radio, RadioGroup, ReviewRow, SegmentedControl, Select, Sheet, SheetClose, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SubmenuTrigger, Switch, TextField, Tooltip } from "../../src/components";
 import { KitProvider } from "../../src/providers/kit-provider";
 import { KitViewportScope } from "../../src/providers/kit-viewport-scope";
 import "./style.css";
@@ -71,6 +71,12 @@ const PARTS: Record<string, () => React.ReactNode> = {
   column: () => <Column />,
   color: () => <Colors />,
   switch: () => <div className="flex flex-col gap-4"><TextField label="Name" /><Switch>Labelled</Switch><Switch size="sm" description="Help">Small</Switch><Switch description="Help">With help</Switch><div className="flex gap-4">{(["sm", "md", "lg"] as const).map((size) => <Switch key={size} size={size} aria-label={`Bare ${size}`} />)}</div></div>,
+  choices: () => <div className="flex flex-col gap-10">
+    <RadioGroup label="Roomy"><Radio value="a">Roomy a</Radio><Radio value="b" description={<a href="#help">Help</a>}>Roomy b</Radio><Radio value="c">Roomy c</Radio></RadioGroup>
+    <RadioGroup aria-label="Plain"><Radio value="a">Plain a</Radio><Radio value="b">Plain b</Radio><Radio value="c">Plain c</Radio></RadioGroup>
+    <div className="flex flex-col gap-2">{["a", "b", "c"].map((id) => <Checkbox key={id} aria-label={`Bare ${id}`} />)}</div>
+    <div className="flex flex-col gap-2"><Switch>Switch a</Switch><Switch description={<a href="#more">More</a>}>Switch b</Switch></div>
+  </div>,
   sidebar: () => <SidebarProvider><div className="flex h-(--size-step-96)"><Sidebar className="max-md:block"><SidebarContent><SidebarGroup label="Work"><SidebarItem icon={<Home />} isActive count={12} countTone="quiet">Current</SidebarItem><SidebarItem icon={<Home />} count={48} countTone="quiet">Other</SidebarItem></SidebarGroup></SidebarContent></Sidebar></div></SidebarProvider>,
   segments: () => params.has("plain") ? <Segments initial="Overview" /> : params.has("row") ? <div className="flex items-center gap-3"><Segments initial="Overview" /><Button>Add</Button></div> : <div className="w-(--size-step-60)"><Segments initial={params.get("value") ?? "Messages"} /></div>,
   review: () => <div className="flex flex-col gap-4 bg-background-canvas p-4"><ReviewRow framed={params.has("framed")} context="Request" summary="Reply" selected /><ReviewRow framed={params.has("framed")} context="Request" summary="Reply" /></div>,

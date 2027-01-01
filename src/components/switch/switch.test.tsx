@@ -2,6 +2,7 @@
 import { act, cleanup, createEvent, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { touchTarget, touchTargetBlock } from "../../lib/control-styles";
 import { Switch, switchTrackClassName } from "./switch";
 import { PropertyField } from "../property/property-field";
 import { PropertyRailContext } from "../../lib/property-context";
@@ -158,7 +159,12 @@ it("starts on the line of the fields above it, with its help under its label", (
   }
 });
 
+it("has 44px to press on touch screens with a label, and keeps the links in its description above that", () => {
+  const { container } = render(<Switch description={<a href="#more">More</a>}>Active</Switch>);
+  expect(container.querySelector('[data-slot="switch"]')).toHaveClass("relative", ...touchTargetBlock.split(" "));
+  expect(container.querySelector('[slot="description"]')).toHaveClass("pointer-coarse:[&_:is(a,button)]:relative");
+});
 it("has 44px to press on touch screens without a label", () => {
   const { container } = render(<Switch aria-label="Active" size="sm" />);
-  expect(container.querySelector('[data-slot="switch"]')).toHaveClass("relative", "pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]");
+  expect(container.querySelector('[data-slot="switch"]')).toHaveClass("relative", ...touchTarget.split(" "));
 });

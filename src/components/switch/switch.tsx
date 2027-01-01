@@ -3,7 +3,7 @@
 import { useContext, useState, type ReactNode, type Ref } from "react";
 import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlHeight, touchTarget, type ControlSize } from "../../lib/control-styles";
+import { controlHeight, touchTarget, touchTargetBlock, type ControlSize } from "../../lib/control-styles";
 import { railValueInset } from "../../lib/rail-value";
 import { FieldDescription } from "../field/field";
 import { splitDataAttributes } from "../../lib/split-data-attributes";
@@ -90,7 +90,9 @@ export interface SwitchProps
  * fields that are submitted later (use Checkbox) or for choosing between
  * views (use segmented Tabs).
  *
- * Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
+ * On touch screens it is 44px high to press, without growing.
+ *
+ * Accepts the Radix props of the older wrapper (`checked`, `defaultChecked`,
  * `onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,
  * and exposes `data-state="checked|unchecked"` on the root.
  */
@@ -144,7 +146,7 @@ export function Switch({
           hasLabel
             ? cn(
                 "relative inline-flex cursor-pointer items-center gap-2 rounded-control pe-1 wrap-anywhere text-foreground outline-none",
-                labelledHeight[size], size === "sm" || size === "compact" ? "text-xs" : "text-body",
+                touchTargetBlock, labelledHeight[size], size === "sm" || size === "compact" ? "text-xs" : "text-body",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
@@ -166,7 +168,9 @@ export function Switch({
           )
         }
       </SwitchButton>
-      {description && hasLabel ? <FieldDescription className={size === "sm" || size === "compact" ? "ps-9" : "ps-10"}>{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className={cn(
+      // A link in the description stays above the area to press of the switch.
+      "pointer-coarse:[&_:is(a,button)]:relative", size === "sm" || size === "compact" ? "ps-9" : "ps-10")}>{description}</FieldDescription> : null}
     </SwitchField>
   );
 }

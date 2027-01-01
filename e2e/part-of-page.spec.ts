@@ -160,3 +160,46 @@ for (const theme of ["light", "dark"]) test(`a quiet count stays quiet on the cu
   expect(looks).toHaveLength(2);
   expect(looks[0]).toEqual(looks[1]);
 });
+
+/* ---- Segmented control ---- */
+
+for (const dir of ["ltr", "rtl"]) for (const value of ["Overview", "Activity", "Documents", "Invoices", "Messages", "Settings"]) {
+  test(`a scrolling segmented control shows its selected option clear of the fades: ${dir} ${value}`, async ({ page }) => {
+    await open(page, `part=segments&dir=${dir}&value=${value}`);
+    const track = page.locator("[data-slot=segmented-control]");
+    await expect(track).toHaveAttribute("data-overflow");
+    const room = await track.evaluate((element) => {
+      const outer = element.getBoundingClientRect(), inner = element.querySelector("[data-selected=true]")!.getBoundingClientRect();
+      const before = inner.left - outer.left, after = outer.right - inner.right;
+      return getComputedStyle(element).direction === "rtl" ? { start: after, end: before } : { start: before, end: after };
+    });
+    // 24px of fade, at an edge that hides more; the first and last option lie at the edge itself.
+    expect(room.start).toBeGreaterThanOrEqual(value === "Overview" ? 0 : 23);
+    expect(room.end).toBeGreaterThanOrEqual(value === "Settings" ? 0 : 23);
+  });
+}
+
+test.describe("segmented control before scripts run", () => {
+  test.use({ viewport: { width: 320, height: 400 } });
+  const width = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth);
+
+  test("does not push a narrow page wider, and can be scrolled", async ({ page }) => {
+    await open(page, "part=segments&server&plain");
+    expect(await width(page)).toBe(320);
+    const track = page.locator("[data-slot=segmented-control]");
+    expect(await track.evaluate((element) => { element.scrollLeft = 100; return element.scrollLeft; })).toBe(100);
+  });
+
+  for (const query of ["plain", "row", "value=Overview"]) test(`keeps its size when scripts arrive: ${query}`, async ({ page }) => {
+    for (const size of [320, 900]) {
+      await page.setViewportSize({ width: size, height: 400 });
+      await open(page, `part=segments&server&${query}`);
+      const track = page.locator("[data-slot=segmented-control]");
+      const before = await box(track);
+      await page.evaluate(() => window.hydrate());
+      await expect(track).toHaveAttribute("data-pill");
+      expect(await box(track)).toEqual(before);
+      if (size === 900 && query !== "value=Overview") await expect(track).not.toHaveAttribute("data-overflow");
+    }
+  });
+});

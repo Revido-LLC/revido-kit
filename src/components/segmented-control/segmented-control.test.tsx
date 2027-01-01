@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { LayoutGrid, List } from "lucide-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Tab, TabList, Tabs } from "../tabs/tabs";
@@ -213,6 +214,25 @@ describe("SegmentedControl overflow", () => {
     expect(track.scrollLeft).toBe(400 + 60 - 200 + 24);
     expect(scrollIntoView).not.toHaveBeenCalled();
     expect(pageScroll).not.toHaveBeenCalled();
+  });
+
+  it("brings the selected option clear of the fade in a right-to-left track too", () => {
+    // There the scroll position runs from 0 to -400, and what lies to the left of the first view has a negative offset.
+    mockLayout({ scrollWidth: 600, clientWidth: 200, selectedLeft: -300, selectedWidth: 60 });
+    const { rerender } = render(<div dir="rtl"><SegmentedControl aria-label="Job" value="navigate" onChange={vi.fn()} options={many} /></div>);
+    const track = screen.getByRole("radiogroup", { name: "Job" });
+    expect(track.scrollLeft).toBe(-300 - 24);
+    layout = { ...layout, selectedLeft: 140 };
+    rerender(<div dir="rtl"><SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} /></div>);
+    expect(track.scrollLeft).toBe(0);
+  });
+
+  it("can scroll in the server's markup, where nothing is measured yet", () => {
+    const html = renderToString(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
+    expect(html).toContain('data-overflow=""');
+    mockLayout({ scrollWidth: 200, clientWidth: 200, selectedLeft: 0, selectedWidth: 40 });
+    const { container } = render(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
+    expect(container.firstElementChild).not.toHaveAttribute("data-overflow");
   });
 
   it("draws focus rings inside the track while it scrolls, so the scroll edge cannot clip them", () => {

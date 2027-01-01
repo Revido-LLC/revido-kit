@@ -1,32 +1,161 @@
-/* Component detail pages: header, Preview | Code example blocks, then the reference sections. Kit tokens only. */
-.component-detail>[data-slot=page]>[data-slot=page-body]{gap:32px}
-.component-header{display:flex;flex-direction:column;gap:14px}
-.component-header .component-header-title{align-items:flex-start}
-.component-header-title h1{margin:0;font:720 clamp(29px,4.5vw,52px)/1.03 var(--site-display-font);letter-spacing:-.045em;overflow-wrap:anywhere}
-/* Pixels, not ch: a ch is as wide as the 0 of the font in use, so the limit would move when the web font arrives. */
-.component-header p{margin:0;max-width:630px;color:var(--site-muted);font-size:15px;line-height:1.6}
-.component-header-nav{display:flex;flex-wrap:wrap;gap:8px}
-.example-blocks{display:flex;flex-direction:column;gap:28px}
-.example-blocks>h2{margin:0;font:680 24px/1.12 var(--site-display-font);letter-spacing:-.03em}
-.example-block{display:flex;flex-direction:column;gap:12px}
-.example-block-head{display:flex;flex-direction:column;gap:4px}
-.example-block-head h3{margin:0;font-size:15px}
-.example-block-head p{margin:0;max-width:560px;color:var(--site-muted);font-size:13px;line-height:1.6}
-.example-canvas{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-block-size:128px;padding:clamp(16px,3vw,32px);overflow:auto;background:var(--background-raised);border:1px solid var(--border-subtle);border-radius:var(--radius-dialog)}
-/* The matrix supplies its own surface, dividers, and horizontal scrolling. */
-.example-canvas:has(>.preview-stage>[data-slot=example-matrix]){min-block-size:0;padding:0;border:0;background:transparent;overflow:visible}
-.example-canvas>.preview-stage:has(>[data-slot=example-matrix]){inline-size:100%}
-.playground-canvas{min-block-size:160px}
-.example-note{margin:0;color:var(--site-muted);font-size:13px}
-.example-code{min-inline-size:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;border:1px solid var(--site-brand-border);border-radius:var(--radius-dialog);background:var(--background-raised)}
-.example-block [data-slot=tab-panel]{padding-block-start:12px}
-.example-code-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-block-end:1px solid var(--site-brand-border);border-start-start-radius:inherit;border-start-end-radius:inherit;background:var(--site-brand-paper)}
-.example-code pre{margin:0;padding:16px;overflow:auto;font-family:var(--font-mono);font-size:13px;line-height:1.7}
-.component-detail .doc-preview{margin:0}
+/* The page of one component. Everything live stands in a tray: a rounded, quiet surface that holds the stage, the
+   controls and the code as one thing. */
+.component-detail{--tray-round:clamp(18px,1.8vw,26px);--tray-pad:8px;--inner-round:calc(var(--tray-round) - var(--tray-pad))}
+.component-detail>[data-slot=page]>[data-slot=page-body]{gap:clamp(20px,2vw,28px)}
+.component-detail :is(h1,h2,h3,p,ul,dl,dd){margin:0} /* spacing-exception: the browser's own margins go; the gaps below space everything */
+.component-detail :is(.component-header,.example-block-head,.example-more,.use-cases,.keyboard-notes,.anatomy-parts,.prop-description,.doc-notes,.related-tiles,.prop-control-note) code{padding:1px 5px;border-radius:5px;background:var(--background-hover);font-family:var(--font-mono);font-size:.88em;overflow-wrap:anywhere}
 
-/* Use with AI menu (header action) */
-.agent-menu{display:flex;flex-direction:column;align-items:flex-end;max-inline-size:100%}
-.agent-menu-status{font-size:12px}
-.agent-menu-status:not(:empty){padding-block-start:8px}
-.agent-menu-manual{width:min(560px,100%)}
-.example-ondemand{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+/* Name, one sentence, and the copy for an agent. */
+.component-header{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:clamp(12px,1.4vw,18px)}
+.component-header-main{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
+.component-header-words{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-inline-size:0;flex:1 1 24rem}
+.component-header-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.component-header-title h1{min-inline-size:0;font:var(--type-title);letter-spacing:var(--track-title)}
+/* Pixels, not ch: a ch is as wide as the 0 of the font in use, so the limit would move when the web font arrives. */
+.component-header p{max-inline-size:660px;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}
+.agent-menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* position-exception: a passing message under the buttons must not push the stage down */
+.agent-menu-status{position:absolute;inset-block-start:100%;inset-inline-start:0;padding-block-start:6px;font-size:14px;white-space:nowrap}
+.agent-menu-manual{flex:1 1 100%;max-inline-size:560px}
+@media(min-width:768px){.agent-menu{justify-content:flex-end}.agent-menu-status{inset-inline:auto 0}}
+
+/* The stage at the top. */
+.doc-preview{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tray-pad);padding:var(--tray-pad);border-radius:var(--tray-round);background:var(--site-stage)}
+.stage-view{display:grid;grid-template:auto minmax(0,1fr) / minmax(0,1fr);min-inline-size:0}
+.stage-tools{display:flex;justify-content:flex-end;gap:2px}
+.stage-direction,.stage-scope{display:grid;grid-template-columns:minmax(0,1fr);min-inline-size:0}
+/* --stage-room: the known height of a tall preview (stage-room.ts), kept free while it loads. */
+.preview-content{--stage-room:var(--stage-room-phone,0px);display:grid;grid-template-columns:minmax(0,1fr);min-block-size:max(220px,var(--stage-room));border-radius:var(--inner-round);color:var(--foreground)}
+.preview-content[data-mode=dark]{background:var(--background-raised)}
+.preview-content[data-mode=light]{background:var(--background-canvas)}
+.preview-content[data-phone]{justify-self:center;inline-size:min(100%,390px);background:var(--background);box-shadow:0 0 0 1px var(--border)}
+.example-canvas{display:grid;grid-template-columns:minmax(0,1fr);align-items:safe center;min-inline-size:0;padding:clamp(16px,2.4vw,32px);border-radius:inherit;overflow:auto}
+.preview-stage[data-small]{zoom:1.5}
+.stage-note{font-size:15px;color:var(--foreground-secondary)}
+.stage-start{display:grid;justify-items:center;gap:14px;text-align:center}
+@media(min-width:1024px){
+  .doc-preview[data-controls]{grid-template-columns:minmax(0,1fr) 296px}
+  .doc-preview>.example-code{grid-column:1 / -1}
+  .preview-content{--stage-room:var(--stage-room-wide,0px);min-block-size:max(348px,var(--stage-room))}
+}
+
+/* The props as controls: the name at the start of a row, its control at the end. */
+.prop-controls{display:grid;align-content:start;gap:2px;min-inline-size:0;padding:12px 16px 16px;border-radius:var(--inner-round);background:var(--background)}
+.prop-controls-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block-end:4px}
+.prop-controls-head h2{font:600 15px/1.4 var(--font-sans),sans-serif}
+.prop-control{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:2px 12px;min-block-size:40px}
+.prop-control-name{overflow:hidden;font:500 13px/1.4 var(--font-mono);text-overflow:ellipsis}
+.prop-control[data-control=boolean]{grid-template-columns:minmax(0,1fr) auto}
+.prop-control-note{grid-column:1 / -1;padding-block-end:6px;font-size:13px;line-height:1.45;color:var(--foreground-secondary)}
+@media(pointer:coarse){.prop-control{min-block-size:48px}}
+
+/* Code. */
+.example-code{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-inline-size:0;border-radius:var(--inner-round);background:var(--background)}
+.example-code-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;min-inline-size:0;padding:6px 6px 0 18px;font-size:14px;color:var(--foreground-secondary)}
+.component-detail .code-block{max-block-size:26rem;padding:8px 18px 18px;border-radius:var(--inner-round);overflow:auto;font:13.5px/1.7 var(--font-mono);tab-size:2}
+.example-code>.code-block:first-child{padding-block-start:18px}
+.code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+
+/* The rest of the page: the list of sections in a column of its own once there is room, before the content otherwise. */
+.component-body{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-block-start:clamp(8px,2vw,32px)}
+.component-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(56px,5.6vw,80px);min-inline-size:0}
+.doc-section{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.component-sections [id]{scroll-margin-block-start:calc(var(--site-nav-height) + 24px)}
+.doc-section>h2{font:600 clamp(24px,2vw,30px)/1.15 var(--site-display-font);letter-spacing:-.02em}
+.on-this-page{display:grid;align-content:start;gap:10px;min-inline-size:0;font-size:14px}
+.on-this-page h2{font:600 14px/1.4 var(--font-sans),sans-serif}
+.on-this-page ul{display:grid;list-style:none;padding:0}
+.on-this-page a{color:var(--foreground-secondary);text-wrap:pretty}
+.on-this-page a:hover{color:var(--foreground)}
+.on-this-page a[aria-current]{color:var(--primary-text);font-weight:500}
+@media(max-width:1279px){
+  .on-this-page>ul{display:flex;flex-wrap:wrap;gap:8px}
+  .on-this-page li>ul{display:none}
+  .on-this-page a{display:flex;align-items:center;min-block-size:44px;padding-inline:16px;border-radius:999px;background:var(--site-stage)}
+}
+@media(min-width:1280px){
+  .component-body{grid-template-columns:minmax(0,1fr) 184px;gap:56px}
+  .on-this-page{order:1;position:sticky;inset-block-start:calc(var(--site-nav-height) + 24px);align-self:start;max-block-size:calc(100dvh - var(--site-nav-height) - 48px);overflow-y:auto;scrollbar-width:none}
+  .on-this-page a{display:block;padding-block:5px}
+  .on-this-page li>ul{display:none;padding-inline-start:12px;border-inline-start:1px solid var(--border)}
+  .on-this-page li[data-open]>ul{display:grid}
+}
+
+/* Examples. Two small ones share a row; their trays start and end on the same lines. */
+.example-list{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,3.6vw,48px) 16px}
+.example-block{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:1024px){
+  .example-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .example-block:not([data-half]){grid-column:1 / -1}
+  .example-block[data-half]{grid-row:span 2;grid-template-rows:subgrid;align-items:start}
+}
+.example-block-head{display:grid;gap:4px}
+.example-block-head h3,.props-group>h3,.use-cases h3,.used-in h3{font:600 17px/1.4 var(--font-sans),sans-serif}
+.example-block-head p{max-inline-size:66ch;font-size:15px;line-height:1.55;color:var(--foreground-secondary);text-wrap:pretty}
+.example-tray{--tray-round:20px;--inner-round:12px;display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--tray-round);background:var(--site-stage)}
+.example-tray>.example-canvas{min-block-size:132px;padding-block-end:12px}
+.example-block[data-half] .example-canvas{padding-inline:16px}
+.example-bar{display:flex;align-items:center;gap:4px 12px;padding:0 8px 8px;font-size:14px}
+.example-bar-label{padding:10px 12px 0;color:var(--foreground-secondary)}
+.example-bar-end{display:flex;flex:1;justify-content:flex-end}
+.example-tray>.example-code{border:8px solid transparent;border-block-start:0;background-clip:padding-box;border-radius:var(--tray-round)}
+.example-more{padding:16px 18px 0;font-size:15px;line-height:1.55;color:var(--foreground-secondary);max-inline-size:72ch}
+
+/* When to use it and when not: two lists that belong together. */
+.use-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.use-cases>div{display:grid;align-content:start;gap:14px;padding:clamp(18px,2vw,26px);border-radius:20px;background:var(--site-stage)}
+.use-cases>div[data-kind=avoid]{background:transparent;box-shadow:inset 0 0 0 1px var(--border)}
+.use-cases ul{display:grid;gap:12px;list-style:none;padding:0}
+.use-cases li[hidden]{display:none}
+.use-cases li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:15px;line-height:1.5}
+.use-cases li>svg{block-size:1.5lh;block-size:1lh}
+
+.keyboard-keys{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:var(--foreground-secondary)}
+.keyboard-notes{display:grid;gap:8px;list-style:none;padding:0;font-size:15px;line-height:1.55;color:var(--foreground-secondary)}
+
+.doc-section-lead{font-size:15px;line-height:1.55;color:var(--foreground-secondary)}
+.anatomy-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px 32px}
+.anatomy-parts>div{display:grid;align-content:start;gap:3px}
+.anatomy-parts dt{font-size:15px;font-weight:500}
+.anatomy-parts dd{font-size:14px;line-height:1.5;color:var(--foreground-secondary);text-wrap:pretty}
+.anatomy-import{--inner-round:20px;background:var(--site-stage)}
+
+/* Props. */
+.props-group{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.props-group>div{container:props / inline-size}
+/* Beside the component list a tablet has no room for four columns, so the table takes the width at which it is a list. */
+@media(max-width:959px){.props-group>div{max-inline-size:510px}}
+.prop-facts{display:none}
+.component-detail .prop-description .prop-facts code{padding:0;background:none;font-size:12.5px}
+.prop-facts>span{white-space:nowrap}
+@container props (max-width:511px){.prop-facts{display:flex;flex-wrap:wrap;gap:2px 14px;padding-block-end:3px}}
+.props-group+.props-group{padding-block-start:16px}
+.prop-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.prop-name code{font:600 13px/1.5 var(--font-mono)}
+.prop-type,.prop-default{font:12.5px/1.6 var(--font-mono);overflow-wrap:anywhere;white-space:normal}
+.prop-description{font-size:14px;line-height:1.5;white-space:normal;color:var(--foreground-secondary)}
+.prop-description strong{font-weight:400;color:var(--foreground)}
+
+.doc-notes strong{font-weight:600;color:var(--foreground)}
+.doc-notes{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:14px;max-inline-size:72ch;font-size:15px;line-height:1.65;color:var(--foreground-secondary)}
+
+.related-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:20px 12px;list-style:none;padding:0}
+.related-tiles>li{position:relative;display:grid;align-content:start;gap:12px}
+.related-tiles .thumbnail{block-size:148px;border:0;border-radius:20px;background-image:none;transition:background-color var(--duration-fast) var(--ease-standard)}
+.related-tiles>li:hover .thumbnail{background-color:var(--background-sunken)}
+.related-tiles>li>div:last-child{display:grid;gap:2px;padding-inline:4px}
+.related-tiles>li>div:last-child a{font-size:15px;font-weight:600;color:var(--foreground)}
+/* position-exception: the link covers the whole tile */
+.related-tiles>li>div:last-child a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.related-tiles p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.5;color:var(--foreground-secondary)}
+.related-others{font-size:15px;color:var(--foreground-secondary)}
+.used-in{display:grid;gap:10px;padding-block-start:12px}
+.used-in ul{display:grid;gap:8px;list-style:none;padding:0;font-size:15px}
+.used-in li{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--foreground-secondary)}
+
+.component-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.component-pager a{display:grid;gap:4px;min-inline-size:0;padding:18px 20px;border-radius:20px;background:var(--site-stage);transition:background-color var(--duration-fast) var(--ease-standard)}
+.component-pager a:hover{background:var(--background-active)}
+.component-pager a[data-next]{grid-column:2;justify-items:end;text-align:end}
+.component-pager span{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--foreground-secondary)}
+.component-pager strong{color:var(--foreground);max-inline-size:100%;font:600 17px/1.3 var(--font-sans),sans-serif;overflow-wrap:anywhere}

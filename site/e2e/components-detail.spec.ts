@@ -7,8 +7,17 @@ import { expectCopied } from './clipboard';
 const all=toIndexComponents(registry.components);
 const header=(page:Page)=>page.locator('[data-component-header]');
 const block=(page:Page,index:number)=>page.locator('[data-example-block]').nth(index);
-// Retry the click until the tab is selected: a click before hydration is silently ignored.
-const selectTab=(tab:Locator)=>expect(async()=>{await tab.click();await expect(tab).toHaveAttribute('aria-selected','true',{timeout:1500})}).toPass({timeout:15000});
+const stage=(page:Page)=>page.locator('.doc-preview');
+const pager=(page:Page)=>page.getByRole('navigation',{name:'Previous and next component'});
+// Retry until the code is open: a click before hydration is silently ignored.
+const showCode=(example:Locator)=>expect(async()=>{
+ if(!await example.locator('pre').isVisible())await example.getByRole('button',{name:'Show code'}).click({timeout:1500});
+ await expect(example.locator('pre')).toBeVisible({timeout:1500});
+}).toPass({timeout:15000});
+const toggle=(control:Locator,attribute:string,value:string)=>expect(async()=>{
+ if(await control.getAttribute(attribute)!==value)await control.click();
+ await expect(control).toHaveAttribute(attribute,value,{timeout:1500});
+}).toPass({timeout:15000});
 
 test.describe('component detail header',()=>{
  test('shows breadcrumb, status and neighbours',async({page})=>{
@@ -18,45 +27,164 @@ test.describe('component detail header',()=>{
   // The job crumb opens the index filtered to that job.
   await expect(crumbs.getByRole('link',{name:'Take actions',exact:true})).toHaveAttribute('href','/components?job=take-actions');
   await expect(header(page).getByRole('heading',{level:1,name:'Button',exact:true})).toBeVisible();
-  await expect(header(page).locator('[data-slot="badge"]',{hasText:'stable'})).toBeVisible();
+  await expect(header(page).locator('[data-slot="badge"]',{hasText:'Stable'})).toBeVisible();
   const around=jobNeighbors(all,'button')!;
-  await expect(header(page).getByRole('link',{name:/^Previous:/})).toHaveCount(around.prev?1:0);
-  const next=header(page).getByRole('link',{name:`Next: ${around.next!.component}`});
+  await expect(pager(page).getByRole('link',{name:/^Previous:/})).toHaveCount(around.prev?1:0);
+  const next=pager(page).getByRole('link',{name:`Next: ${around.next!.component}`});
   await expect(next).toHaveAttribute('href',`/components/${around.next!.slug}`);
  });
  test('the last component of a job has no next link and never crosses jobs',async({page})=>{
   const group=railOrder(all).find(entry=>entry.job.id==='take-actions')!;
   const last=group.entries.at(-1)!;
   await page.goto(`/components/${last.slug}`);
-  await expect(header(page).getByRole('link',{name:/^Next:/})).toHaveCount(0);
-  await expect(header(page).getByRole('link',{name:`Previous: ${group.entries.at(-2)!.component}`})).toBeVisible();
+  await expect(pager(page).getByRole('link',{name:/^Next:/})).toHaveCount(0);
+  await expect(pager(page).getByRole('link',{name:`Previous: ${group.entries.at(-2)!.component}`})).toBeVisible();
+ });
+});
+
+test.describe('the stage at the top',()=>{
+ test.use({viewport:{width:1440,height:900}});
+
+ test('name, sentence, agent copy, stage, controls and code stand above the fold',async({page})=>{
+  await page.goto('/components/button');
+  await expect(header(page).locator('p')).toHaveText(/^[^.]+\.$/);
+  await expect(header(page).getByRole('button',{name:'Copy for your agent'})).toBeInViewport({ratio:1});
+  await expect(stage(page).locator('.preview-stage [data-slot="button"]').first()).toBeInViewport({ratio:1});
+  await expect(stage(page).getByRole('region',{name:'Try the props'})).toBeInViewport({ratio:1});
+  await expect(stage(page).locator('pre')).toBeInViewport();
+ });
+
+ test('the code follows the controls, and Reset brings both back',async({page})=>{
+  await page.goto('/components/button');
+  const code=stage(page).locator('pre');
+  const live=stage(page).locator('.preview-stage [data-slot="button"]').first();
+  await expect(live).toBeVisible({timeout:30000});
+  const before=await code.innerText();
+  const label=stage(page).getByRole('region',{name:'Try the props'}).getByRole('textbox').first();
+  await label.fill('Send invoice');
+  await expect(live).toContainText('Send invoice');
+  await expect(code).toContainText('Send invoice');
+  await stage(page).getByRole('button',{name:'Reset'}).click();
+  await expect(live).not.toContainText('Send invoice');
+  expect(await code.innerText()).toBe(before);
+ });
+
+ test('turns dark, right to left and as narrow as a phone, without touching the page',async({page})=>{
+  await page.goto('/components/date-range-picker');
+  const box=stage(page).locator('.preview-content');
+  await expect(box.locator('[data-slot="date-range-picker"]')).toBeVisible({timeout:30000});
+  const surface=()=>box.evaluate(element=>getComputedStyle(element).backgroundColor);
+  const light=await surface();
+  await toggle(stage(page).getByRole('button',{name:'Dark stage'}),'aria-pressed','true');
+  await expect(stage(page).locator('[data-slot="kit-theme-scope"]')).toHaveAttribute('data-theme','dark');
+  expect(await surface()).not.toBe(light);
+  await toggle(stage(page).getByRole('button',{name:'Phone width'}),'aria-pressed','true');
+  expect((await box.boundingBox())!.width).toBeLessThanOrEqual(390);
+  await toggle(stage(page).getByRole('button',{name:'Right to left'}),'aria-pressed','true');
+  await expect(box).toHaveCSS('direction','rtl');
+  expect(await page.evaluate(()=>[document.documentElement.classList.contains('dark'),getComputedStyle(document.documentElement).direction])).toEqual([false,'ltr']);
+ });
+
+ test('a list opened in a right to left, dark stage follows it',async({page})=>{
+  await page.goto('/components/country-select');
+  await expect(stage(page).getByRole('combobox',{name:'Country of origin'})).toBeVisible({timeout:30000});
+  await toggle(stage(page).getByRole('button',{name:'Dark stage'}),'aria-pressed','true');
+  await toggle(stage(page).getByRole('button',{name:'Right to left'}),'aria-pressed','true');
+  await stage(page).getByRole('combobox',{name:'Country of origin'}).click();
+  const list=page.getByRole('listbox');
+  await expect(list).toBeVisible();
+  await expect(list).toHaveCSS('direction','rtl');
+  await expect(list).toHaveCSS('color-scheme','dark');
+  await list.getByRole('option',{name:'Belgium',exact:true}).click();
+  await expect(stage(page).getByRole('combobox',{name:'Country of origin'})).toHaveValue('Belgium');
+ });
+
+ test('a component without controls shows its first example once',async({page})=>{
+  const row=registry.components.find(item=>item.slug==='record-row')!;
+  await page.goto('/components/record-row');
+  await expect(stage(page).locator('[data-slot="record-row"]').first()).toBeVisible({timeout:30000});
+  await expect(stage(page).locator('.example-code-tools')).toContainText(row.examples[0]!.name);
+  await expect(page.locator('[data-example-block]')).toHaveCount(row.examples.length-1);
+  await expect(page.locator('[data-example-block]').getByRole('heading',{level:3,name:row.examples[0]!.name,exact:true})).toHaveCount(0);
+ });
+});
+
+test.describe('on this page',()=>{
+ test.use({viewport:{width:1440,height:900}});
+ test('marks the section being read and leads to it',async({page})=>{
+  await page.goto('/components/button');
+  const nav=page.getByRole('navigation',{name:'On this page'});
+  // Every link has its place on the page.
+  const missing=await nav.getByRole('link').evaluateAll(links=>links.map(link=>link.getAttribute('href')!).filter(href=>!document.getElementById(href.slice(1))));
+  expect(missing).toEqual([]);
+  await expect(page.locator('[data-example-loading]')).toHaveCount(0,{timeout:30000});
+  const props=nav.getByRole('link',{name:'Props',exact:true});
+  await props.click();
+  await expect(page).toHaveURL(/#props$/);
+  await expect(page.getByRole('heading',{level:2,name:'Props',exact:true})).toBeInViewport();
+  await expect(nav.locator('[aria-current]')).toHaveCount(1);
+  await expect(nav.locator('li[data-open]').getByRole('link',{name:'Props',exact:true})).toBeInViewport();
+ });
+});
+
+test.describe('texts and props',()=>{
+ test('a long list of uses opens on request',async({page})=>{
+  await page.goto('/components/editor');
+  const uses=page.locator('.use-cases [data-kind=use] li');
+  await expect(uses.filter({visible:true})).toHaveCount(5);
+  const more=page.getByRole('button',{name:/^Show \d+ more: when to use Editor$/});
+  await expect(async()=>{await more.click({timeout:1500});}).toPass({timeout:15000});
+  await expect(uses.filter({visible:true})).toHaveCount(registry.components.find(item=>item.slug==='editor')!.whenToUse.length);
+ });
+
+ for(const width of [390,820])test(`props keep their type, default and whole description at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto('/components/button');
+  const table=page.getByRole('region',{name:'From the Kit'});
+  await expect(table.locator('.prop-facts').first()).toBeVisible();
+  const cut=()=>table.locator('.prop-description').evaluateAll(nodes=>nodes.filter(node=>{const box=node.getBoundingClientRect();const frame=node.closest('section')!.getBoundingClientRect();return box.width<200||box.right>frame.right;}).length);
+  await expect.poll(cut).toBe(0);
  });
 });
 
 test.describe('component examples',()=>{
- test('switch between preview and code, with the keyboard too',async({page})=>{
+ test('open and close their code in place, with the keyboard too',async({page})=>{
   await page.goto('/components/button');
   const first=block(page,0);
-  await expect(first.getByRole('tab',{name:'Preview'})).toHaveAttribute('aria-selected','true');
   await expect(first.locator('[data-slot="button"]').first()).toBeVisible();
-  await selectTab(first.getByRole('tab',{name:'Code'}));
+  await expect(first.locator('pre')).toHaveCount(0);
+  await showCode(first);
   await expect(first.locator('pre')).toContainText('<Button');
-  await first.getByRole('tab',{name:'Preview'}).focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(first.getByRole('tab',{name:'Code'})).toHaveAttribute('aria-selected','true');
-  await page.keyboard.press('ArrowLeft');
-  await expect(first.getByRole('tab',{name:'Preview'})).toHaveAttribute('aria-selected','true');
+  // The live example stays while its code is open.
+  await expect(first.locator('.example-canvas')).toBeVisible();
+  const hide=first.getByRole('button',{name:'Hide code'});
+  await hide.focus();
+  await page.keyboard.press('Enter');
+  await expect(first.locator('pre')).toHaveCount(0);
+  await expect(first.getByRole('button',{name:'Show code'})).toBeFocused();
  });
  test('copy code puts the snippet on the clipboard',async({page,context})=>{
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/components/button');
   const first=block(page,0);
-  await selectTab(first.getByRole('tab',{name:'Code'}));
+  await showCode(first);
   const snippet=(await first.locator('pre').innerText()).trim();
+  expect(snippet).toMatch(/^import /);
   await expectCopied(page,async()=>{
-   await first.getByRole('button',{name:'Copy fragment'}).click();
+   await first.getByRole('button',{name:'Copy code'}).click();
    await expect(first.getByRole('button',{name:'Copied'})).toBeVisible();
   },text=>expect(text.trim()).toBe(snippet));
+ });
+ test('code has syntax colors that differ between light and dark',async({page})=>{
+  await page.goto('/components/button');
+  const colors=()=>page.locator('.doc-preview pre [data-token]').evaluateAll(tokens=>[...new Set(tokens.map(token=>getComputedStyle(token).color))].sort());
+  await expect(page.locator('.doc-preview pre [data-token]').first()).toBeVisible();
+  const light=await colors();
+  expect(light.length).toBeGreaterThanOrEqual(3);
+  await page.evaluate(()=>localStorage.setItem('revido-kit-theme','dark'));
+  await page.reload();
+  await expect.poll(colors).not.toEqual(light);
+  expect((await colors()).length).toBeGreaterThanOrEqual(3);
  });
  test('every registry example gets its own block',async({page})=>{
   const button=registry.components.find(item=>item.slug==='button')!;
@@ -97,32 +225,18 @@ test.describe('catalog preview coverage',()=>{
   await page.goto('/components/editor-provider');
   await expect(page.locator('.doc-preview').getByRole('textbox',{name:'Project document'})).toBeVisible({timeout:30000});
   await expect(page.locator('.doc-preview').getByRole('textbox',{name:'Project comment'})).toBeVisible();
-  const first=block(page,0);
-  await selectTab(first.getByRole('tab',{name:'Code'}));
-  await expect(first.locator('pre')).toContainText('<EditorProvider');
+  await expect(page.locator('.doc-preview pre')).toContainText('<EditorProvider');
  });
 
- test('pages whose live examples render above show each example once',async({page})=>{
-  // The 12 draft-review components render their examples full width at the top; the example blocks must not repeat them.
-  await page.goto('/components/record-row');
-  await expect(page.locator('[data-slot="live-examples"] [data-slot="record-row"]').first()).toBeVisible();
-  await expect(page.locator('[data-example-block] [data-slot="record-row"]')).toHaveCount(0);
-  // The code-only block is also a region with that name, so what must be unique is the rendered row inside it.
-  await expect(page.getByRole('region',{name:'Long meeting title and metric'}).locator('[data-slot="record-row"]')).toHaveCount(1);
-  // The code is still there for every one of them.
-  await expect(page.locator('[data-example-block]').first()).toBeVisible();
- });
-
- test('other pages render each live example inside its block',async({page})=>{
+ test('pages render each live example inside its block',async({page})=>{
   await page.goto('/components/badge');
   await expect(page.locator('[data-example-block] [data-slot="badge"]').first()).toBeVisible();
  });
 
- test('code-only examples show their code without an empty preview tab',async({page})=>{
+ test('code stays at hand for a part with a single example',async({page})=>{
   await page.goto('/components/message-copy-button');
-  const example=page.getByRole('region',{name:'MessageCopyButton part'});
-  await expect(example.locator('pre')).toContainText('MessageCopyButton');
-  await expect(example.getByRole('tab',{name:'Preview'})).toHaveCount(0);
+  await expect(page.locator('.doc-preview pre')).toContainText('MessageCopyButton');
+  await expect(page.locator('[data-example-block]')).toHaveCount(0);
  });
 
  test('examples that act on their own wait to be asked',async({page})=>{
@@ -130,8 +244,10 @@ test.describe('catalog preview coverage',()=>{
   // Wait until the example blocks have finished loading, or a late modal would be missed.
   await expect(page.locator('[data-example-block] .example-canvas').first()).not.toContainText('Loading preview',{timeout:30000});
   await page.waitForTimeout(800);
-  // Modals portal to <body>, so count them anywhere. The page's own hero preview may open one (it always has); the example blocks must add none.
-  expect(await page.locator('[role="dialog"]').count()).toBeLessThanOrEqual(1);
+  // Modals portal to <body>, so count them anywhere.
+  await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+  await page.locator('.doc-preview').getByRole('button',{name:'Show live preview'}).click();
+  await expect(page.locator('[role="dialog"]')).toHaveCount(1);
   await page.goto('/components/editable-title');
   await expect(page.locator('[data-example-block] .example-canvas').first()).not.toContainText('Loading preview',{timeout:30000});
   await page.waitForTimeout(800);

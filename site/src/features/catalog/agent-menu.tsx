@@ -1,7 +1,7 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import {Button, Icon, InlineStatus, Menu, MenuItem, MenuSeparator, MenuTrigger, Textarea} from '@revido/kit';
-import {Copy, ExternalLink, FileText} from 'lucide-react';
+import {ChevronDown, Copy, ExternalLink, FileText} from 'lucide-react';
 import {agentLinks, buildAgentPrompt} from './agent-prompt';
 import {AssistantMark} from '../brand/assistant-mark';
 
@@ -15,8 +15,8 @@ export interface AgentMenuProps {
 }
 
 /**
- * "Use with AI": hands this component to a coding agent. The prompt and Markdown copy work in any agent; the
- * Open in links prefill Claude, ChatGPT or Cursor with a short prompt that cites the component's Markdown page.
+ * Hands this component to a coding agent. One press copies a prompt that works in any agent; the "Use with AI" menu has
+ * the Markdown page and the Open in links, which prefill Claude, ChatGPT or Cursor with a short prompt that cites the component's Markdown page.
  * If the browser blocks clipboard access the text is shown, selected, instead of failing silently.
  */
 export function AgentMenu({slug, name, description, importLine, example}: AgentMenuProps) {
@@ -65,8 +65,9 @@ export function AgentMenu({slug, name, description, importLine, example}: AgentM
 
   return (
     <div className="agent-menu">
+      <Button onPress={copyPrompt}><Icon as={Copy} />Copy for your agent</Button>
       <MenuTrigger>
-        <Button variant="outline" shape="control" size="sm"><AssistantMark size="md" /> Use with AI</Button>
+        <Button variant="outline"><AssistantMark size="md" /> Use with AI<Icon as={ChevronDown} /></Button>
         <Menu aria-label="Use with your AI agent" placement="bottom end">
           <MenuItem onAction={copyPrompt} leading={{kind: 'icon', icon: <Copy />}} description="Works in Codex, Claude Code, and Cursor">Copy prompt for your AI agent</MenuItem>
           <MenuItem onAction={copyMarkdown} leading={{kind: 'icon', icon: <FileText />}}>Copy page as Markdown</MenuItem>

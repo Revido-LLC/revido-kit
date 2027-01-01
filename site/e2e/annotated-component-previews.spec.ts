@@ -4,9 +4,12 @@ import { expectCopied } from './clipboard';
 test('the address preview uses the edge country and opens flagged choices on focus', async ({page}) => {
   await page.route('**/api/country', route => route.fulfill({json:{country:'NL'}}));
   await page.goto('/components/address-fields');
-  const preview = page.locator('.doc-preview');
+  const preview = page.getByRole('region', {name:'Start with the visitor’s country'});
   const country = preview.getByRole('combobox', {name:'Country'});
-  await expect(country).toHaveValue('Netherlands');
+  // Examples are drawn one after another once the page is idle.
+  await expect(country).toHaveValue('Netherlands', {timeout:30_000});
+  // A list closes when the page scrolls, so bring the form into view before it takes the focus.
+  await country.evaluate(element => element.scrollIntoView({block:'center',behavior:'instant'}));
   await country.focus();
   const france = page.getByRole('option', {name:'France',exact:true});
   await expect(france).toBeVisible();
@@ -36,21 +39,22 @@ test('FieldDescription shows accessible help in its primary preview', async ({pa
   await expect(preview.getByRole('textbox',{name:'Invoice reference'})).toHaveAccessibleDescription('Shown on the PDF.');
 });
 
-test('ModelPicker live examples have container insets at desktop and phone widths', async ({page}) => {
+test('ModelPicker examples keep an inset at desktop and phone widths', async ({page}) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({width,height:800});
     await page.goto('/components/model-picker');
-    const examples=page.locator('.doc-preview [data-slot="live-examples"]');
-    await expect(examples.getByRole('heading',{name:'Live examples'})).toBeVisible();
-    expect(await examples.evaluate(el=>parseFloat(getComputedStyle(el).paddingInlineStart))).toBeGreaterThanOrEqual(16);
-    expect(await examples.evaluate(el=>parseFloat(getComputedStyle(el).paddingBlockEnd))).toBeGreaterThanOrEqual(16);
+    const example=page.getByRole('region',{name:'Model choices',exact:true});
+    await expect(example.locator('[data-slot="model-picker"], button').first()).toBeVisible();
+    const canvas=example.locator('.example-canvas');
+    for(const side of ['paddingInlineStart','paddingInlineEnd','paddingBlockStart'] as const)
+      expect(await canvas.evaluate((el,name)=>parseFloat(getComputedStyle(el)[name]),side),`${side} at ${width}px`).toBeGreaterThanOrEqual(16);
   }
 });
 
 test('the date month picker fits a short viewport without clipping', async ({page}) => {
   await page.setViewportSize({width:1024,height:600});
   await page.goto('/components/date-picker');
-  await page.locator('.doc-preview').getByRole('button').click();
+  await page.locator('.doc-preview .preview-stage').getByRole('button').click();
   await page.getByRole('button', {name:/Choose month/}).click();
   const monthGrid = page.locator('[data-slot="calendar-months"]');
   await expect(monthGrid).toBeVisible();
@@ -63,7 +67,8 @@ test('the date month picker fits a short viewport without clipping', async ({pag
 
 test('the editable title stays centered when editing', async ({page}) => {
   await page.goto('/components/editable-title');
-  const preview = page.locator('.doc-preview');
+  const preview = page.getByRole('region', {name:'Click to edit',exact:true});
+  await preview.getByRole('button',{name:'Show live preview'}).click({timeout:30_000});
   await preview.getByRole('button',{name:'Edit Acme rollout'}).click();
   const field = preview.getByRole('textbox');
   await expect(field).toHaveCSS('text-align','center');
@@ -81,9 +86,9 @@ test('the editable title stays centered when editing', async ({page}) => {
 
 test('editor previews are usable and read-only references open contextual popovers', async ({page}) => {
   await page.goto('/components/editor');
-  const editor = page.locator('.doc-preview').getByRole('textbox',{name:'Delivery brief'});
+  const editor = page.getByRole('region',{name:'Delivery brief',exact:true}).getByRole('textbox',{name:'Delivery brief'});
   // The editor bundle loads after the page; this waits for it, and does not measure speed.
-  await expect(editor).toBeVisible({timeout:15_000});
+  await expect(editor).toBeVisible({timeout:30_000});
   const task = editor.getByRole('checkbox',{name:/Review page structure/});
   await expect(task).toBeChecked();
   await expect(task.locator('xpath=ancestor::*[@data-slot="checkbox"]')).toHaveAttribute('data-state','checked');
@@ -108,24 +113,26 @@ test('editor previews are usable and read-only references open contextual popove
   await expect(page.getByRole('dialog',{name:'Delivery spec'})).toContainText('Website launch');
 });
 
-test('shows a real checkbox group and labels child pages without a dedicated preview', async ({page}) => {
+test('shows a real checkbox group and shows a part inside its parent', async ({page}) => {
   await page.goto('/components/checkbox-group');
   const group = page.locator('.doc-preview').getByRole('group', {name:'Notify me by'});
   await group.getByText('Slack', {exact:true}).click();
   await expect(page.locator('.doc-preview').getByText('Selected channels: email, slack')).toBeVisible();
   await page.goto('/components/sheet-title');
-  await expect(page.getByRole('paragraph').filter({hasText:'for the complete composition.'}).getByRole('link', {name:'Sheet'})).toHaveAttribute('href','/components/sheet');
-  await expect(page.locator('.doc-preview')).toHaveCount(0);
+  const crumbs = page.getByRole('navigation', {name:'Breadcrumbs'});
+  await expect(crumbs.getByRole('link', {name:'Sheet',exact:true})).toHaveAttribute('href','/components/sheet');
+  await page.locator('.doc-preview .preview-stage').getByRole('button').first().click();
+  await expect(page.getByRole('dialog').getByRole('heading').first()).toBeVisible();
 });
 
-test('AI prompt and code tab copy the same complete range example', async ({page,context}) => {
+test('the AI prompt and the code under the stage copy the same complete range example', async ({page,context}) => {
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/components/date-range-picker');
   await expect(page.locator('.doc-preview [data-slot="date-range-picker"]')).toBeVisible();
-  await page.getByRole('tab', {name:'Code'}).click();
-  const source = (await page.locator('[data-example-block] pre').innerText()).trim();
+  const stage = page.locator('.doc-preview');
+  const source = (await stage.locator('pre').innerText()).trim();
   expect(source).toContain('export default function RangeFormats');
-  await expectCopied(page, () => page.getByRole('button', {name:'Copy runnable example'}).click(), text => expect(text).toBe(source));
+  await expectCopied(page, () => stage.getByRole('button', {name:'Copy code'}).click(), text => expect(text).toBe(source));
   await expectCopied(page, async () => {
     await page.getByRole('button', {name:'Use with AI'}).click();
     await page.getByRole('menuitem',{name:/Copy prompt for your AI agent/}).click();

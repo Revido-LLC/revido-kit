@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
-import {createElement} from 'react';
+import {createElement, Fragment} from 'react';
 import {cleanup,render,screen,within} from '@testing-library/react';
 import {afterEach,describe,expect,it,vi} from 'vitest';
 import registry from '@revido/kit/registry.json';
-import {ComponentHeader} from './component-header';
+import {ComponentHeader, ComponentPager} from './component-header';
 import {jobNeighbors,toIndexComponents} from './index-model';
 
 const all=toIndexComponents(registry.components as never);
 const find=(slug:string)=>all.find(item=>item.slug===slug)!;
 const draw=(slug:string)=>{
  const around=jobNeighbors(all,slug)!;
- return render(createElement(ComponentHeader,{component:find(slug),prev:around.prev,next:around.next}));
+ return render(createElement(Fragment,null,createElement(ComponentHeader,{component:find(slug)}),createElement(ComponentPager,{prev:around.prev,next:around.next})));
 };
 const crumbs=()=>screen.getByRole('navigation',{name:'Breadcrumbs'});
 
@@ -53,5 +53,10 @@ describe('ComponentHeader',()=>{
   draw('conversation');
   expect(screen.getByRole('heading',{level:1,name:'Conversation'})).toBeTruthy();
   expect(screen.getByText(find('conversation').status, {exact: false})).toBeTruthy();
+ });
+ it('says one short sentence about a component with a long description',()=>{
+  draw('button');
+  expect(screen.getByText('Action or styled navigation.')).toBeTruthy();
+  expect(screen.queryByText(/invisible hit area/)).toBeNull();
  });
 });

@@ -16,7 +16,7 @@ export const { meta, examples } = defineExamples({
   whenToUse: ["Collect attachments or import files before application-owned upload."],
   whenNotToUse: ["Upload progress and existing attachments need a separate file list."],
   keyboard: ["Tab to Choose files; Enter or Space opens the system file chooser.", "React Aria keyboard drag/drop also supports dropping file items."],
-  tokens: ["background-raised", "input", "ring", "radius-card", "destructive"], related: ["Button", "Progress"],
+  tokens: ["background-raised", "input", "ring", "radius-card", "destructive"], related: ["Button", "AttachmentChip"],
   preview: () => <FileDropZone label="Attachments" onFiles={() => {}} className="w-full" />,
   controls: { disabled: { type: "boolean", default: false }, multiple: { type: "boolean", default: true } },
   playground: ({ disabled, multiple }) => <FileDropZone label="Attachments" isDisabled={disabled} multiple={multiple} accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={() => {}} />,

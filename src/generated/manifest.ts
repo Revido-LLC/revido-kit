@@ -14170,7 +14170,7 @@ export const manifest: KitManifest = {
       "import": "@revido/kit",
       "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter.",
       "whenToUse": ["Photo galleries and attachment previews that need a closer look.","Evidence images in a review, with the position visible."],
-      "whenNotToUse": ["A single file of any type — use FilePreview.","A thumbnail row without a lightbox — use Attachment."],
+      "whenNotToUse": ["A single file of any type — use FilePreview.","A thumbnail row without a lightbox — use AttachmentList."],
       "props": {
         "type": "object",
         "properties": {
@@ -22425,7 +22425,7 @@ export const manifest: KitManifest = {
       "import": "@revido/kit",
       "description": "An inline, read-only record tag for chat prose with an optional hover preview.",
       "whenToUse": ["Name a known, available record or person inside a message."],
-      "whenNotToUse": ["Unavailable records: render the saved label as plain text.","Composer references: use ReferenceChip."],
+      "whenNotToUse": ["Unavailable records: render the saved label as plain text.","References while writing: use Editor with its reference sources."],
       "props": {
         "type": "object",
         "properties": {

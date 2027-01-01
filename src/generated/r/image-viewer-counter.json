@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "file-preview",
+    "attachment-list",
     "dialog"
   ],
   "files": [

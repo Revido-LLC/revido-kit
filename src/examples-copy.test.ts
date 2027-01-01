@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import registry from "./generated/registry.json";
 
 /**
  * Example names are headings on the public docs site and descriptions feed the
@@ -7,6 +8,7 @@ import { describe, expect, it } from "vitest";
  */
 
 interface ExamplesModule {
+  meta?: { component: string; related?: string[] };
   examples: { name: string; description?: string }[];
 }
 
@@ -28,6 +30,12 @@ function repeated(key: "name" | "description"): string[] {
 }
 
 describe("Kit example names and descriptions", () => {
+  it("related names are components with a page of their own", () => {
+    const pages = new Set(registry.components.map(({ component }) => component));
+    const offenders = Object.entries(MODULES).flatMap(([file, { meta }]) => (meta?.related ?? []).filter((name) => !pages.has(name)).map((name) => `${file} "${name}"`));
+    expect(offenders, "Use the public name of the component, as in src/generated/registry.json").toEqual([]);
+  });
+
   it("finds the examples", () => {
     expect(Object.keys(MODULES).length).toBeGreaterThan(50);
     expect(ENTRIES.length).toBeGreaterThan(300);

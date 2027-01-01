@@ -16039,7 +16039,7 @@
       ],
       "related": [
         "Button",
-        "Progress"
+        "AttachmentChip"
       ],
       "subcomponents": [],
       "controls": {
@@ -17511,14 +17511,14 @@
       "category": "overlays",
       "status": "beta",
       "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter.",
-      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around, Escape or the\nclose button dismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use Attachment.",
+      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around, Escape or the\nclose button dismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use AttachmentList.",
       "whenToUse": [
         "Photo galleries and attachment previews that need a closer look.",
         "Evidence images in a review, with the position visible."
       ],
       "whenNotToUse": [
         "A single file of any type — use FilePreview.",
-        "A thumbnail row without a lightbox — use Attachment."
+        "A thumbnail row without a lightbox — use AttachmentList."
       ],
       "keyboard": [
         "← / → — previous / next image (wraps)",
@@ -17532,7 +17532,7 @@
       ],
       "related": [
         "FilePreview",
-        "Attachment",
+        "AttachmentList",
         "Dialog"
       ],
       "subcomponents": [
@@ -17642,7 +17642,7 @@
       "whenNotToUse": [
         "Use ImageViewer for the complete pattern rather than ImageViewerCounter alone.",
         "A single file of any type — use FilePreview.",
-        "A thumbnail row without a lightbox — use Attachment."
+        "A thumbnail row without a lightbox — use AttachmentList."
       ],
       "keyboard": [
         "← / → — previous / next image (wraps)",
@@ -17656,7 +17656,7 @@
       ],
       "related": [
         "FilePreview",
-        "Attachment",
+        "AttachmentList",
         "Dialog"
       ],
       "subcomponents": [],
@@ -17703,7 +17703,7 @@
       "whenNotToUse": [
         "Use ImageViewer for the complete pattern rather than ImageViewerTrigger alone.",
         "A single file of any type — use FilePreview.",
-        "A thumbnail row without a lightbox — use Attachment."
+        "A thumbnail row without a lightbox — use AttachmentList."
       ],
       "keyboard": [
         "← / → — previous / next image (wraps)",
@@ -17717,7 +17717,7 @@
       ],
       "related": [
         "FilePreview",
-        "Attachment",
+        "AttachmentList",
         "Dialog"
       ],
       "subcomponents": [],
@@ -30950,7 +30950,7 @@
       ],
       "whenNotToUse": [
         "Unavailable records: render the saved label as plain text.",
-        "Composer references: use ReferenceChip."
+        "References while writing: use Editor with its reference sources."
       ],
       "keyboard": [
         "Tab focuses a linked chip.",
@@ -30971,7 +30971,7 @@
       "related": [
         "RecordPreview",
         "HoverCard",
-        "ReferenceChip"
+        "Editor"
       ],
       "subcomponents": [],
       "controls": {},

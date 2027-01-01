@@ -69,7 +69,7 @@ export interface ImageViewerProps {
  * close button dismisses it, and focus returns to the trigger.
  *
  * Use for photo galleries, attachment previews and evidence in a review. For a
- * single file of any type use FilePreview; for a thumbnail row use Attachment.
+ * single file of any type use FilePreview; for a thumbnail row use AttachmentList.
  */
 export function ImageViewer({
   items,

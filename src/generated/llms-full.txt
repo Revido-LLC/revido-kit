@@ -32805,7 +32805,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [Button](https://kit.revido.co/components/button.md)
-- Progress (not in the Kit yet)
+- [AttachmentChip](https://kit.revido.co/components/attachment-chip.md)
 
 ## Agent readiness
 
@@ -36223,7 +36223,7 @@ chosen image; ← and → move between images with wrap-around, Escape or the
 close button dismisses it, and focus returns to the trigger.
 
 Use for photo galleries, attachment previews and evidence in a review. For a
-single file of any type use FilePreview; for a thumbnail row use Attachment.
+single file of any type use FilePreview; for a thumbnail row use AttachmentList.
 
 ## When to use
 
@@ -36233,7 +36233,7 @@ single file of any type use FilePreview; for a thumbnail row use Attachment.
 ## When not to use
 
 - A single file of any type — use FilePreview.
-- A thumbnail row without a lightbox — use Attachment.
+- A thumbnail row without a lightbox — use AttachmentList.
 
 ## Keyboard
 
@@ -36316,7 +36316,7 @@ const [index, setIndex] = useState(0);
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
@@ -36476,7 +36476,7 @@ Usage fragment · Supply the application values shown below.
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
@@ -36585,7 +36585,7 @@ const items = [
 ## Related
 
 - [FilePreview](https://kit.revido.co/components/file-preview.md)
-- Attachment (not in the Kit yet)
+- [AttachmentList](https://kit.revido.co/components/attachment-list.md)
 - [Dialog](https://kit.revido.co/components/dialog.md)
 
 ## Agent readiness
@@ -58440,7 +58440,7 @@ Read-only inline record reference for message and document prose.
 ## When not to use
 
 - Unavailable records: render the saved label as plain text.
-- Composer references: use ReferenceChip.
+- References while writing: use Editor with its reference sources.
 
 ## Keyboard
 
@@ -58529,7 +58529,7 @@ Usage fragment · Supply the application values shown below.
 
 - [RecordPreview](https://kit.revido.co/components/record-preview.md)
 - [HoverCard](https://kit.revido.co/components/hover-card.md)
-- ReferenceChip (not in the Kit yet)
+- [Editor](https://kit.revido.co/components/editor.md)
 
 ## Agent readiness
 

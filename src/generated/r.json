@@ -5048,7 +5048,8 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "button"
+        "button",
+        "attachment-chip"
       ],
       "files": [
         {
@@ -5362,6 +5363,7 @@
       ],
       "registryDependencies": [
         "file-preview",
+        "attachment-list",
         "dialog"
       ],
       "files": [
@@ -5389,6 +5391,7 @@
       ],
       "registryDependencies": [
         "file-preview",
+        "attachment-list",
         "dialog"
       ],
       "files": [
@@ -5416,6 +5419,7 @@
       ],
       "registryDependencies": [
         "file-preview",
+        "attachment-list",
         "dialog"
       ],
       "files": [
@@ -8272,7 +8276,8 @@
       ],
       "registryDependencies": [
         "record-preview",
-        "hover-card"
+        "hover-card",
+        "editor"
       ],
       "files": [
         {

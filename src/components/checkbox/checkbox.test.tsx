@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { touchTargetBlock } from "../../lib/control-styles";
 import { Checkbox, CheckboxGroup, checkboxBoxClassName } from "./checkbox";
 
 afterEach(cleanup);
@@ -113,6 +114,15 @@ describe("Checkbox", () => {
     expect(onChange).toHaveBeenCalledWith(["email", "slack"]);
     const slackRoot = screen.getByRole("checkbox", { name: "Slack" }).closest('[data-slot="checkbox"]');
     expect(slackRoot?.getAttribute("data-state")).toBe("checked");
+  });
+});
+
+describe("Checkbox on touch", () => {
+  it("grows what you can press, and keeps boxes in a group as far apart", () => {
+    render(<CheckboxGroup label="Channels"><Checkbox value="email">Email</Checkbox></CheckboxGroup>);
+    const label = screen.getByText("Email").closest("label")!;
+    for (const name of touchTargetBlock.split(" ")) expect(label).toHaveClass(name);
+    expect(label.closest(".flex-col.gap-2")).toHaveClass("pointer-coarse:gap-6");
   });
 });
 

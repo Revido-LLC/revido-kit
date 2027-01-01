@@ -43,6 +43,11 @@ function Actions({ onAction }: { onAction?: (key: Key) => void }) {
 }
 
 describe("Menu", () => {
+  it("has items 44px high on touch", () => {
+    render(<MenuTrigger defaultOpen><Button>Actions</Button><Menu aria-label="Actions"><MenuItem>Archive</MenuItem></Menu></MenuTrigger>);
+    expect(screen.getByRole("menuitem", { name: "Archive" })).toHaveClass("min-h-control-compact", "pointer-coarse:min-h-(--size-step-11)");
+  });
+
   it.each(["mouse", "touch"])("runs a real %s action once", (pointerType) => {
     const onAction = vi.fn();
     render(<MenuTrigger defaultOpen><Button>Actions</Button><Menu aria-label="Actions" onAction={onAction}><MenuItem id="archive">Archive</MenuItem></Menu></MenuTrigger>);

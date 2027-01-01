@@ -50,6 +50,17 @@ describe('ComponentHeader',()=>{
   draw('bulk-action-bar');
   expect(screen.queryByRole('link',{name:/^Previous:/})).toBeNull();
  });
+ it('lets a long name break between its words only',()=>{
+  const name=(component:string)=>{
+   cleanup();
+   render(createElement(ComponentPager,{prev:{...find('avatar'),component},next:null}));
+   const strong=screen.getByRole('link',{name:`Previous: ${component}`}).querySelector('strong')!;
+   expect(strong.textContent).toBe(component);
+   return strong.innerHTML.split('<wbr>');
+  };
+  expect(name('ChatReplyPreview')).toEqual(['Chat','Reply','Preview']);
+  expect(name('Avatar')).toEqual(['Avatar']);
+ });
  it('shows the status badge and the title',()=>{
   draw('conversation');
   expect(screen.getByRole('heading',{level:1,name:'Conversation'})).toBeTruthy();

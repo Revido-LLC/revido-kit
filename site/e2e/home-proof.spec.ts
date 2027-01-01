@@ -58,7 +58,8 @@ test.describe('pull the edge', () => {
     const row = section.getByRole('row').nth(1);
     const tall = (await row.boundingBox())!.height;
     await section.getByText('Dense rows').click();
-    await expect.poll(async () => (await row.boundingBox())!.height).toBeLessThan(tall);
+    // The press also swaps the drawn table for the live one; a row that is just being replaced has no height yet.
+    await expect.poll(async () => (await row.boundingBox())?.height ?? tall).toBeLessThan(tall);
     const light = await section.locator('[data-window]').evaluate(element => getComputedStyle(element).backgroundColor);
     await section.getByText('Dark', {exact: true}).click();
     await expect.poll(() => section.locator('[data-window]').evaluate(element => getComputedStyle(element).backgroundColor)).not.toBe(light);

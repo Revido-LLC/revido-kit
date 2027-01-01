@@ -53,7 +53,11 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
     known.current = {page, look};
     const again = () => {
       // Another value can matter now: the corners of the sheet only do once there is room around it.
-      if (leads && chosen.current?.isConnected) tell({kit: 'known', part: trace.partAt(chosen.current)?.info ?? null});
+      const part = chosen.current;
+      if (!leads || !part?.isConnected) return;
+      tell({kit: 'known', part: trace.partAt(part)?.info ?? null});
+      // It can have been chosen after this look at the page began, and have come too late for it.
+      trace.catchUp(part);
     };
     const timer = setTimeout(() => {
       // The other side of a divider only shows what is chosen; on a large page it does without the rest.
@@ -71,6 +75,7 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
       const found = tracer.current!.partAt(target);
       chosen.current = found?.element ?? null;
       tell({kit: 'chosen', part: found?.info ?? null});
+      if (found) tracer.current!.catchUp(found.element);
     };
     const block = (event: Event) => {
       if (!inPage(event.target)) return;

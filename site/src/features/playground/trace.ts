@@ -114,6 +114,9 @@ export class Tracer {
   private reached = new Map<string, Reach>();
   /** Answers for one part only, for a click that comes before the whole page is known. */
   private near: Map<string, Reach> | null = null;
+  /** What was on the page when it was tried. Something that came later is not known, however complete the answers are. */
+  private tried = new WeakSet<Element>();
+  private done: () => void = () => undefined;
   private waiting = 0;
   private todo: string[] = [];
   private list: Target[] | null = null;
@@ -131,17 +134,22 @@ export class Tracer {
     this.list = this.before = this.base = null;
     this.changes.clear();
     this.todo = [...PATHS];
-    if (!keep) this.reached.clear();
+    if (!keep) {
+      this.reached.clear();
+      this.tried = new WeakSet();
+    }
   }
 
   /** Tries what has not been tried yet, a little at a time, and continues where it was stopped. */
   finish(done: () => void) {
+    this.done = done;
     if (this.todo.length === 0) return;
     // One value at least each time: a fast screen or a busy computer may never have a long moment free.
     const work = (deadline: IdleDeadline) => {
       do this.measure(this.todo.shift()!); while (this.todo.length > 0 && deadline.timeRemaining() > 8);
       if (this.todo.length > 0) this.waiting = requestIdleCallback(work, {timeout: 200});
       else {
+        this.tried = new WeakSet(this.list?.map(({element}) => element));
         this.list = this.before = null;
         done();
       }
@@ -151,22 +159,32 @@ export class Tracer {
 
   stop() { cancelIdleCallback(this.waiting); }
 
+  /** Looks at the whole page again when `part` was not there, or not to be seen, the last time. */
+  catchUp(part: Element) {
+    // What is still not to be seen, or stands outside the theme, would not be found the next time either.
+    if (this.todo.length > 0 || this.knows(part) || !isSeen(part) || !scopes().some(scope => scope !== part && scope.contains(part))) return;
+    this.todo = [...PATHS];
+    this.finish(this.done);
+  }
+
   /** What one theme value does to each element. */
-  private reach(path: string): Reach { return this.reached.get(path) ?? this.near?.get(path) ?? this.measure(path); }
+  private reach(path: string): Reach { return this.near?.get(path) ?? this.reached.get(path) ?? this.measure(path); }
 
   /** Whether every value has been tried on this page. */
   get isComplete() { return PATHS.every(path => this.reached.has(path)); }
+  private knows(part: Element) { return this.isComplete && this.tried.has(part); }
 
   /** What a pointer is over. Until the page is known that is any part, because trying takes longer than a frame. */
   partUnder(element: Element | null): Element | null {
-    return this.isComplete ? this.partAt(element)?.element ?? null : element && ownerOf(element);
+    const part = element && ownerOf(element);
+    return part && this.knows(part) ? this.partAt(part)?.element ?? null : part;
   }
 
   /** The nearest thing around an element that a person can style, with the values that do it. */
   partAt(element: Element | null): {element: Element; info: PartInfo} | null {
     for (let part = element && ownerOf(element); part; part = nearestPart(part.parentElement)) {
       const at = part;
-      const complete = this.isComplete;
+      const complete = this.knows(at);
       if (!complete) this.measureNear(at);
       const values = this.valuesOf(at);
       this.near = null;
@@ -185,7 +203,7 @@ export class Tracer {
     const list = targets(new Set([part, ...part.querySelectorAll('*'), ...own]));
     const roots = [part, ...own.filter(element => !part.contains(element))].filter(element => element instanceof HTMLElement);
     const near = {list, roots, before: null, complete: dependents()};
-    this.near = new Map(PATHS.map(path => [path, this.reached.get(path) ?? this.measure(path, near)]));
+    this.near = new Map(PATHS.map(path => [path, this.measure(path, near)]));
   }
 
   /** The variables a value changes, once for each option when there are several. */

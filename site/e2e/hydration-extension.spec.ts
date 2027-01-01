@@ -4,12 +4,16 @@ import {test, expect} from '@playwright/test';
 async function loadWithAttribute(page: import('@playwright/test').Page, target:'html'|'body') {
   const errors:string[]=[];
   page.on('console', message=>{if(message.type()==='error'&&/hydrated but some attributes|hydration failed/i.test(message.text())) errors.push(message.text());});
-  await page.route('**/', async route=>{
-    const response=await route.fetch();
-    const html=await response.text();
-    const modified=html.replace(`<${target}`, `<${target} data-cap-chrome-extension-installed="true"`);
-    await route.fulfill({response,body:modified});
-  });
+  // As an extension does it: on the element itself, as soon as it is there. Changed HTML from `page.route` comes from no
+  // address, and a new Chromium keeps such a page away from the dev server's socket, which Next.js waits for.
+  await page.addInitScript(name=>{
+    const mark=()=>{
+      const element=document.querySelector(name);
+      element?.setAttribute('data-cap-chrome-extension-installed','true');
+      return Boolean(element);
+    };
+    if(!mark()) new MutationObserver((_,observer)=>{if(mark())observer.disconnect();}).observe(document,{childList:true,subtree:true});
+  },target);
   await page.goto('/');
   return errors;
 }

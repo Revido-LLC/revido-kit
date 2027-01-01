@@ -150,8 +150,9 @@ test('the header keeps every control in view at any width', async ({page}) => {
 });
 
 test('the theme editor starts with the colors and their shades', async ({page}) => {
+  // The built site, so a dev server that compiles a page for the first time cannot stall it.
   await page.setViewportSize({width:1440,height:1000});
-  await page.goto('/playground');
+  await page.goto('http://localhost:3188/playground');
   await expect(page.locator('[data-playground][data-ready=true]')).toBeVisible({timeout:60_000});
   const panel = page.getByRole('complementary',{name:'Theme values'});
   for (const name of ['Brand','Grays','Success','Warning','Error','Info'])

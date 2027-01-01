@@ -169,7 +169,7 @@
 .used-in li{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--foreground-secondary)}
 
 .component-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.component-pager a{display:grid;gap:4px;min-inline-size:0;padding:18px 20px;border-radius:20px;background:var(--site-stage);transition:background-color var(--duration-fast) var(--ease-standard)}
+.component-pager a{display:grid;align-content:start;gap:4px;min-inline-size:0;padding:18px 20px;border-radius:20px;background:var(--site-stage);transition:background-color var(--duration-fast) var(--ease-standard)}
 @media(hover:hover){.component-pager a:hover{background:var(--background-active)}}
 .component-pager a[data-next]{grid-column:2;justify-items:end;text-align:end}
 .component-pager span{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--foreground-secondary)}

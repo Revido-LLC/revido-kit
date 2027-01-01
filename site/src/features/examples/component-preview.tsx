@@ -13,7 +13,8 @@ import {PropControls, defaultValues, genericSnippet, type PreviewControls} from 
 import {PreviewBoundary} from '../catalog/preview-boundary';
 import {SITE_STAGES} from '../catalog/site-stages';
 import {stageCode, type PropDefaults} from '../catalog/stage-code';
-import {loadStagePicture, stagePicture, type StagePicture} from '../catalog/stage-pictures';
+import {loadStagePicture} from '../catalog/load-stage-picture';
+import {stagePicture, type StagePicture} from '../catalog/stage-pictures';
 import {stageRoom} from '../catalog/stage-room';
 import {useLiveModule, type ControlValues} from '../catalog/use-live-module';
 import {useStudio} from '../studio/provider';

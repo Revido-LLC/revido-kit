@@ -99,6 +99,26 @@ for (const path of ['/', '/docs', '/colors', '/examples/projects', '/components/
   });
 }
 
+test('somebody faster than the home page goes back up with the keyboard and misses nothing', async ({page}) => {
+  await page.setViewportSize({width: 1280, height: 700});
+  await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', {rate: 4});
+  await page.goto('/', {waitUntil: 'commit'});
+  await page.locator('.site-footer a').first().focus();
+  // Parts go live under the keyboard meanwhile. The focus is never lost, and never called back to a part further down.
+  let last = Infinity;
+  for (let step = 0; step < 70; step++) {
+    await page.keyboard.press('Shift+Tab');
+    const {name, top} = await page.evaluate(() => {
+      const element = document.activeElement!;
+      return {name: element === document.body ? 'nothing' : element.getAttribute('aria-label') ?? element.textContent, top: element.getBoundingClientRect().top + scrollY};
+    });
+    expect(name, `step ${step}`).not.toBe('nothing');
+    // Columns stand next to each other, so a step can go down a little.
+    expect(top, `step ${step}: ${name}`).toBeLessThan(last + 900);
+    last = top;
+  }
+});
+
 test('the sample app on a phone does not repeat the name of the site menu', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   for (const path of ['/', '/colors']) {

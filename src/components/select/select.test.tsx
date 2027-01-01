@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { touchTarget } from "../../lib/control-styles";
 import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "../popover/popover";
 import { Select, SelectItem, SelectSection, type SelectItems } from "./select";
@@ -240,7 +241,7 @@ describe("Select outside press", () => {
 
 it("has 44px to press on touch screens, without a larger look", () => {
   render(<Select aria-label="Status" size="compact" items={STATUSES} />);
-  expect(screen.getByRole("button")).toHaveClass("relative", "pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]", "h-control-height-sm");
+  expect(screen.getByRole("button")).toHaveClass("relative", ...touchTarget.split(" "), "h-control-height-sm");
 });
 
 it("documents its key props as the ones to use, not as deprecated", () => {

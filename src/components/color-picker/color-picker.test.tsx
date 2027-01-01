@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { touchTarget } from "../../lib/control-styles";
 import { ColorPicker } from "./color-picker";
 
 afterEach(cleanup);
@@ -119,7 +120,7 @@ describe("ColorPicker", () => {
 it("does not cut off the area to press of its trigger on touch screens", () => {
   render(<ControlledPicker />);
   const trigger = screen.getByRole("button", { name: "Brand color" });
-  expect(trigger).toHaveClass("relative", "pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]");
+  expect(trigger).toHaveClass("relative", ...touchTarget.split(" "));
   expect(trigger).not.toHaveClass("overflow-hidden");
 });
 
@@ -146,6 +147,6 @@ it("disables every control with inline", () => {
 
 it("gives each preset 44px to press on touch screens, apart from the next", () => {
   render(<ColorPicker inline aria-label="Brand color" value="#4460E6" presets={["#16A34A"]} onChange={() => {}} />);
-  expect(screen.getByRole("option")).toHaveClass("relative", "pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]");
+  expect(screen.getByRole("option")).toHaveClass("relative", ...touchTarget.split(" "));
   expect(screen.getByRole("listbox")).toHaveClass("pointer-coarse:gap-5");
 });

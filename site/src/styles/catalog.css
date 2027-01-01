@@ -42,22 +42,26 @@
 @media(pointer:coarse){.gallery-jumps a{min-block-size:44px}}
 .gallery-filter-count{display:grid;place-items:center;min-inline-size:18px;block-size:18px;border-radius:999px;background:var(--primary);color:var(--primary-foreground);font-size:12px;font-weight:600}
 @media(min-width:768px){.gallery-menu{display:none}}
-.gallery-groups{display:none}
 @container catalog (max-width:720px){
   .gallery-toolbar{gap:8px}
   .gallery-filter-word{display:none}
   .gallery-search{flex-basis:200px}
   .gallery-toolbar .gallery-jumps ul{padding-inline-end:24px;mask-image:linear-gradient(to right,var(--foreground) calc(100% - 24px),transparent)}
 }
-/* A phone: the row keeps the menu, the search and the filter. The groups stand once above it, and the menu has every name. */
+/* A phone: two rows. The menu, the search and the filter scroll away; the groups stay under the header. */
 @container catalog (max-width:500px){
-  .gallery-toolbar .gallery-jumps,.gallery-start{display:none}
+  .components-overview{--gallery-bar:60px}
+  .gallery-start{display:none}
+  .gallery-toolbar{--search-row:56px;flex-wrap:wrap;gap:0 8px;inset-block-start:calc(var(--site-nav-height) - var(--search-row))}
+  /* While somebody searches there are no groups to jump to, and the field they use stays. */
+  .gallery-toolbar:is([data-searching],:has(:is(.gallery-menu,.gallery-search,[aria-expanded]) :focus,[aria-expanded]:focus)){inset-block-start:var(--site-nav-height)}
+  .gallery-toolbar>:not(button,.gallery-jumps){display:grid;align-content:center;min-block-size:var(--search-row)}
   .gallery-search{flex:1}
   .gallery-found{flex:none}
-  .gallery-groups{display:block;padding-block-end:12px}
-  .gallery-groups ul{flex-wrap:wrap;gap:8px}
-  .gallery-groups li{background:var(--site-stage)}
-  .gallery-groups a{min-block-size:44px;padding-inline:16px}
+  /* The room above keeps the names clear of the header's soft lower edge. */
+  .gallery-toolbar .gallery-jumps{order:1;flex:0 0 100%;padding-block-start:8px}
+  .gallery-toolbar .gallery-jumps li:has([aria-current]){background:var(--background-active)}
+  .gallery-toolbar .gallery-jumps a{min-block-size:44px;padding-inline:14px}
 }
 
 .gallery-body{display:flex;flex-direction:column;gap:var(--site-section-gap);padding-block-start:28px;scroll-margin-block-start:var(--gallery-clear)}
@@ -73,16 +77,14 @@
 .gallery-row{display:flex;flex-wrap:wrap;gap:32px 16px}
 .gallery-tile,.gallery-rest{flex:var(--span) 1 max(var(--span)*60px,var(--min,0px));min-inline-size:0}
 .gallery-rest{block-size:0}
-/* On a phone only the smallest ones stand in pairs. */
-@container catalog (max-width:500px){.gallery-tile{flex-basis:clamp(50% - 8px,(var(--span) - 2)*999px,100%)}.gallery-rest{display:none}}
 .gallery-tile{position:relative;display:flex;flex-direction:column;gap:12px}
 .gallery-stage{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:safe center center;block-size:var(--row-height);overflow:clip;contain:layout paint;content-visibility:auto;border-radius:var(--radius-dialog);background:var(--site-stage);color:var(--foreground);pointer-events:none;transition:box-shadow 200ms cubic-bezier(.23,1,.32,1)}
 .gallery-stage[data-crop]{align-items:start}
 .gallery-picture{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;inline-size:100%;padding:24px;animation:gallery-in 240ms cubic-bezier(.23,1,.32,1)}
 .gallery-stage[data-crop] .gallery-picture{padding-block-start:32px}
-.gallery-stage[style*="--preview-width"] .preview-stage{inline-size:min(100%,var(--preview-width));text-align:start}
-.gallery-stage[style*="--preview-width:9999px"] .gallery-picture{block-size:100%;padding:0}
-.gallery-stage[style*="--preview-width:9999px"] .preview-stage{block-size:100%}
+.gallery-stage[data-width] .preview-stage{inline-size:min(100%,var(--preview-width));text-align:start}
+.gallery-stage[data-fill] .gallery-picture{block-size:100%;padding:0}
+.gallery-stage[data-fill] .preview-stage{block-size:100%}
 .gallery-words{padding:24px;font-size:14px;color:var(--foreground-secondary);text-align:center}
 @keyframes gallery-in{from{opacity:0}}
 .gallery-link{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-inline-size:0;padding-inline:4px;text-decoration:none;scroll-margin-block:calc(var(--gallery-clear) + 24px) 24px}
@@ -105,4 +107,34 @@
 .gallery-stage[data-poster=coral]{background:var(--poster-coral)}
 .gallery-stage[data-poster] .gallery-picture{padding:clamp(16px,4vw,48px)}
 .gallery-stage[data-poster][data-crop] .gallery-picture{padding-block-end:0}
+
+/* A phone or a small tablet: even little tiles, each with its whole preview made smaller (gallery-fit.ts). The first
+   one of a group is large, so every group opens with something to look at. */
+@container catalog (max-width:720px){
+  .gallery-body{gap:56px}
+  .gallery-group{gap:20px}
+  .gallery-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+  .gallery-row{display:contents}
+  .gallery-rest{display:none}
+  .gallery-tile{gap:8px}
+  .gallery-stage,.gallery-stage[data-poster]{--gallery-fit:1;place-items:center;block-size:120px;padding:10px;border-radius:var(--radius-card)}
+  .gallery-stage[data-tall]{align-items:start}
+  .gallery-stage .gallery-picture,.gallery-stage[data-crop] .gallery-picture,.gallery-stage[data-poster] .gallery-picture,.gallery-stage[data-poster][data-crop] .gallery-picture{inline-size:max(min(var(--preview-width,340px),var(--gallery-room,340px)),var(--min,0px) - 48px);padding:0}
+  .gallery-stage[data-width] .preview-stage{inline-size:100%}
+  .gallery-picture>.preview-stage{scale:var(--fit,1);transform-origin:center}
+  .gallery-stage[data-tall] .preview-stage{transform-origin:top center}
+  .gallery-stage[data-fill]{padding:0}
+  .gallery-stage[data-fill] .gallery-picture{inline-size:200%;block-size:200%}
+  /* From this window width an app keeps its sidebar open, and needs the room beside it. */
+  @media(min-width:768px){.gallery-stage[data-fill]:has([data-slot=sidebar]) .gallery-picture{inline-size:400%;block-size:400%}}
+  .gallery-words{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;padding:0;font-size:12px}
+  /* The name alone, on one line: "Beta" drops out where a long name needs the room. */
+  .gallery-name{flex-wrap:wrap;gap:0 6px;block-size:20px;overflow:hidden;font-size:14px}
+  .gallery-tile:not([data-part]) .gallery-line{display:none}
+  .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child:not([data-part]){grid-column:1/-1}
+  .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child .gallery-stage{--gallery-room:560px;block-size:220px;padding:16px;border-radius:var(--site-round)}
+}
+/* The longest names still fit on one line of a 320px screen. */
+@container catalog (max-width:350px){.gallery-tile:not([data-part]) .gallery-name{font-size:13px;letter-spacing:-.02em}}
+@container catalog (max-width:440px){.gallery-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.gallery-stage,.gallery-jumps li{transition:none}.gallery-picture{animation:none}}

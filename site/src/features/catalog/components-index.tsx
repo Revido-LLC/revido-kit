@@ -40,7 +40,7 @@ function useCurrentGroup(isOn: boolean): string | null {
   return current;
 }
 
-function GroupLinks({jobs, current, className = ''}: {jobs: readonly {id: string; short: string}[]; current: string | null; className?: string}) {
+function GroupLinks({jobs, current}: {jobs: readonly {id: string; short: string}[]; current: string | null}) {
   const list = useRef<HTMLUListElement>(null);
   // Keeps the current name in sight where the row is too narrow for all nine.
   useEffect(() => {
@@ -49,7 +49,7 @@ function GroupLinks({jobs, current, className = ''}: {jobs: readonly {id: string
     if (!box) return;
     box.scrollLeft = link ? link.offsetLeft - (box.clientWidth - link.offsetWidth) / 2 : 0;
   }, [current]);
-  return <nav aria-label="Groups" className={`gallery-jumps ${className}`}><ul ref={list}>
+  return <nav aria-label="Groups" className="gallery-jumps"><ul ref={list}>
     {jobs.map(job => <li key={job.id}><Link href={`#${sectionId(job.id)}`} onPress={() => focusGroup(job.id)} underline={false} variant={job.id === current ? 'default' : 'subtle'} aria-current={job.id === current ? 'true' : undefined}>{job.short}</Link></li>)}
   </ul></nav>;
 }
@@ -170,8 +170,7 @@ export function ComponentsIndex({components}: {components: readonly IndexCompone
       <h2 id="start-here">Start here</h2>
       <ul>{startHere.map(item => <li key={item.slug}><Link href={`/components/${item.slug}`}>{item.component}</Link></li>)}</ul>
     </nav>
-    <GroupLinks jobs={jobs} current={null} className="gallery-groups" />
-    <div className="gallery-toolbar">
+    <div className="gallery-toolbar" data-searching={isSearching || undefined}>
       <div className="gallery-menu"><SidebarTrigger label="Open components menu" /></div>
       <div className="gallery-search" data-components-search>
         <SearchField size="lg" aria-label="Filter components" placeholder="Search" value={query} onChange={setQuery} maxLength={80} />

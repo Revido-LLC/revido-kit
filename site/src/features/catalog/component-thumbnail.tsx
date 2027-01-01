@@ -3,7 +3,8 @@ import {createElement, startTransition, useEffect, useState, type CSSProperties,
 import {KitProvider} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
 import type {JobId} from './component-jobs';
-import type {Tile} from './gallery-layout';
+import {useGalleryFit} from './gallery-fit';
+import {FILL, type Tile} from './gallery-layout';
 import {PreviewBoundary} from './preview-boundary';
 import {PreviewStage} from './preview-stage';
 import {actsOnMountPreview, type PreviewPolicy} from './preview-policy';
@@ -30,12 +31,13 @@ async function loadPicture(slug: string, job: JobId | undefined, previewPolicy: 
 }
 
 /**
- * The real component at its real size. It mounts once the tile is near the viewport, is inert and hidden from
+ * The real component at its real size, or made smaller to fit the small tiles of a phone. It mounts once the tile is near the viewport, is inert and hidden from
  * assistive tech (the tile's link carries the name), and never throws. The box has its height from the start and
  * contains fixed-position children, so nothing moves when a preview arrives and none can cover the page.
  */
 export function ComponentThumbnail({slug, job, fallback, previewPolicy, width, crop, poster}: Props) {
   const [ref, inView] = useInView<HTMLDivElement>({rootMargin: '600px'});
+  const fit = useGalleryFit();
   const [state, setState] = useState<ThumbnailState>('pending');
   const [picture, setPicture] = useState<ReactNode>(null);
 
@@ -56,12 +58,14 @@ export function ComponentThumbnail({slug, job, fallback, previewPolicy, width, c
     data-thumbnail={state}
     data-crop={crop || undefined}
     data-poster={poster}
+    data-width={width}
+    data-fill={width === FILL || undefined}
     style={width ? {'--preview-width': `${width}px`} as CSSProperties : undefined}
     aria-hidden="true"
     inert
   >
     {state === 'ready'
-      ? <KitProvider><PreviewBoundary fallback={words} onError={() => setState('failed')}><div className="gallery-picture"><PreviewStage>{picture}</PreviewStage></div></PreviewBoundary></KitProvider>
+      ? <KitProvider><PreviewBoundary fallback={words} onError={() => setState('failed')}><div ref={fit} className="gallery-picture"><PreviewStage>{picture}</PreviewStage></div></PreviewBoundary></KitProvider>
       : state === 'pending' ? null : words}
   </div>;
 }

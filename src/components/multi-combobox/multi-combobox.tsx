@@ -8,7 +8,7 @@ import {
   ListBoxItem, Tag, TagGroup, TagList, Text, type ComboBoxProps as AriaComboBoxProps, type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlAffordanceVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { controlAffordanceVariants, fieldInputTouch, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { ComboBoxPopover } from "../../lib/combobox-popover";
 import { chipSurface, chipText, thingBody, thingFrame, thingSize } from "../../lib/chip-styles";
 import { chipRemoveButton, focusRing } from "../../lib/surface-styles";
@@ -84,7 +84,7 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
  */
 export function MultiComboBox({ ref, className, items = [], selectedKeys, defaultSelectedKeys = [], onSelectionChange,
   inputValue, onInputChange, loadOptions, isLoading = false, loadError, onRetry, onCreate, createLabel: createLabelMessageOverride,
-  placeholder, size = "md", variant = "default", shape = "control", emptyState: emptyStateMessageOverride, label, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
+  placeholder, size = "md", variant = "default", shape = "control", emptyState: emptyStateMessageOverride, label, hideRequiredMark, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
   const t = useKitMessages();
   const createLabel = createLabelMessageOverride === undefined ? t("Create") : createLabelMessageOverride;
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
@@ -122,7 +122,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
       onOpenChange?.(open, trigger);
     }}
     isDisabled={isDisabled} isReadOnly={isReadOnly} allowsEmptyCollection disabledKeys={[...(disabledKeys ?? []), ...options.filter((item) => item.isDisabled).map((item) => item.id)]}>
-    {label ? <FieldLabel>{label}</FieldLabel> : null}
+    {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
     <Group className={cn(fieldControlVariants({ size, variant, shape }), "h-auto py-px has-[[role=row]]:ps-0.5", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
       {/* Only the chips and the input wrap, so the arrow keeps its place at the end. */}
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
@@ -139,7 +139,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
           </TagList>
         </TagGroup>}</ComboBoxValue> : null}
         {/* A line box of its own: on touch screens the input is taller than it, and the frame keeps its height. */}
-        <span className="flex h-(--size-step-4) pointer-coarse:h-(--size-step-5) min-w-(--size-step-16) flex-1 items-center"><Input ref={inputRef} placeholder={placeholder} enterKeyHint="enter" className={cn(fieldInputClassName, "text-ellipsis")}
+        <span className="flex h-(--size-step-4) pointer-coarse:h-(--size-step-5) min-w-(--size-step-16) flex-1 items-center"><Input ref={inputRef} placeholder={placeholder} enterKeyHint="enter" className={cn(fieldInputClassName, fieldInputTouch, "text-ellipsis")}
           onKeyDown={(event) => {
             if (event.key === "Backspace" && !query && keys.length && !locked) {
               event.preventDefault(); change(keys.slice(0, -1));

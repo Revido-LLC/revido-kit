@@ -18,7 +18,7 @@ beforeEach(() => {
   desktop = true;
   vi.stubGlobal("matchMedia", (query: string) => ({
     get matches() {
-      return query.includes("768px") ? desktop : false;
+      return query.includes("48rem") ? desktop : false;
     },
     media: query,
     addEventListener: (_: string, cb: () => void) => listeners.add(cb),

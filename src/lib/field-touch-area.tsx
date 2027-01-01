@@ -13,7 +13,7 @@ export function FieldTouchArea({ children, className }: { children: ReactNode; c
     <div
       role="presentation"
       data-slot="field-touch-area"
-      className={cn("relative flex min-w-0", touchTargetBlock, className)}
+      className={cn("relative flex w-full min-w-0", touchTargetBlock, className)}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.querySelector("input")?.focus();
       }}

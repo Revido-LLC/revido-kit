@@ -6,7 +6,11 @@ import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect";
 
 type Direction = "ltr" | "rtl";
 
-/** The direction an element reads in, from the `dir` or style around it. @internal */
+/**
+ * The direction an element reads in, from the `dir` or style around it: the one way to ask an element that is drawn.
+ * `useLocale().direction` of React Aria is that of the language, for what React Aria itself goes by, such as its keys.
+ * @internal
+ */
 export const directionOf = (element: Element | null | undefined) =>
   element ? (getComputedStyle(element).direction as Direction) || undefined : undefined;
 

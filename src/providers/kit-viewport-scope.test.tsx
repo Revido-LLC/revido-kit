@@ -13,13 +13,13 @@ import { KitViewportScope } from "./kit-viewport-scope";
 
 let width = 400;
 let resize: () => void = () => {};
-const Size = () => <output>{useIsAtLeast(768) ? "wide" : "narrow"}</output>;
+const Size = () => <output>{useIsAtLeast(48) ? "wide" : "narrow"}</output>;
 
 beforeEach(() => {
   width = 400;
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(() => width);
   vi.stubGlobal("ResizeObserver", class { constructor(report: ResizeObserverCallback) { resize = () => report([], this as never); } observe() {} unobserve() {} disconnect() {} });
-  vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(min-width: 768px)", media: query, addEventListener() {}, removeEventListener() {} }));
+  vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(min-width: 48rem)", media: query, addEventListener() {}, removeEventListener() {} }));
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 

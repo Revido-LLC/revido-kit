@@ -44,6 +44,7 @@ projects). For short fixed lists use Select; for free text use TextField.
 | `emptyState` | `ReactNode` | `"No results"` | Shown in the popover when nothing matches. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `filter` | `"contains" \| "startsWith" \| "none"` | `"contains"` | `"contains"` (default) / `"startsWith"` filter `items` as the user types. Options whose label or keyword is what was typed come first, then those that start with it ("usa" puts United States first), and Enter picks the first. `"none"` shows `items` as given — filter them yourself (e.g. server-side from `onInputChange`) for async search. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `isLoading` | `boolean` | `false` | Shows a spinner in the input while async results load. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onSelectionChange` | `((key: Key) => void)` |  | Called with the newly selected id (`null` when cleared). |
@@ -342,6 +343,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "description": {
       "x-kit": "node",

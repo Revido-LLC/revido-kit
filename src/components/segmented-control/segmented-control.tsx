@@ -1,10 +1,14 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
+import { useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { ToggleButton, ToggleButtonGroup } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { directionOf } from "../../lib/local-direction";
+import { rootRem } from "../../lib/root-rem";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
+import { useMounted } from "../../lib/use-mounted";
 import { observeResize } from "../../lib/use-resize-observer";
+import { SCROLL_FADE, useScrollFade } from "../../lib/use-scroll-fade";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option } from "../option/option";
 import { Tooltip } from "../tooltip/tooltip";
@@ -50,16 +54,10 @@ const INDICATOR_SELECTOR = '[data-slot="segmented-control-indicator"]';
 
 const HIDDEN_LABEL = { sm: "max-sm:sr-only", md: "max-md:sr-only" } as const;
 
-/** Width of the fade at an edge that hides more options; the selected option is kept this far clear of it. */
-const EDGE_FADE = 24;
-
 interface TrackOverflow { overflow: boolean; start: boolean; end: boolean; rtl: boolean }
 const FITS: TrackOverflow = { overflow: false, start: false, end: false, rtl: false };
 /** What the server sends: it cannot measure, so the track can scroll until the browser knows that it fits. */
 const UNMEASURED: TrackOverflow = { ...FITS, overflow: true };
-const never = () => () => {};
-/** True while React takes over what the server sent. A control that starts in the browser is plain from the start: taking the scroll treatment away to measure it would lay the page out once for every control. */
-const useIsHydrating = () => useSyncExternalStore(never, () => false, () => true);
 
 /**
  * How much of the options the track hides, in px. The pill follows one render after the options, or glides, so for a
@@ -91,7 +89,9 @@ function hiddenWidth(track: HTMLElement): number {
  * rings unclipped. Scrolling sets the track's own scrollLeft, never scrollIntoView, so the page does not move.
  */
 function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string, deps: ReadonlyArray<unknown>): TrackOverflow {
-  const [state, setState] = useState<TrackOverflow>(useIsHydrating() ? UNMEASURED : FITS);
+  // A control that starts in the browser is plain from the start: taking the scroll treatment away to measure it would lay
+  // the page out once for every control.
+  const [state, setState] = useState<TrackOverflow>(useMounted() ? FITS : UNMEASURED);
   const isMeasured = useRef(false);
 
   useIsomorphicLayoutEffect(() => {
@@ -103,7 +103,7 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
       // RTL tracks report a negative scrollLeft that grows towards the inline end.
       const offset = Math.abs(track.scrollLeft);
       const next: TrackOverflow = overflow
-        ? { overflow, start: offset > 1, end: offset < hidden - 1, rtl: getComputedStyle(track).direction === "rtl" }
+        ? { overflow, start: offset > 1, end: offset < hidden - 1, rtl: directionOf(track) === "rtl" }
         : FITS;
       setState((prev) => (prev.overflow === next.overflow && prev.start === next.start && prev.end === next.end && prev.rtl === next.rtl && prev !== UNMEASURED ? prev : next));
     };
@@ -131,19 +131,12 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
     // In a right-to-left track both run from 0 at the right edge to below 0, so the same sums hold.
     const left = selected.offsetLeft;
     const right = left + selected.offsetWidth;
-    if (left - EDGE_FADE < track.scrollLeft) track.scrollLeft = state.rtl ? left - EDGE_FADE : Math.max(0, left - EDGE_FADE);
-    else if (right + EDGE_FADE > track.scrollLeft + track.clientWidth) track.scrollLeft = state.rtl ? Math.min(0, right + EDGE_FADE - track.clientWidth) : right + EDGE_FADE - track.clientWidth;
+    const fade = SCROLL_FADE * rootRem();
+    if (left - fade < track.scrollLeft) track.scrollLeft = state.rtl ? left - fade : Math.max(0, left - fade);
+    else if (right + fade > track.scrollLeft + track.clientWidth) track.scrollLeft = state.rtl ? Math.min(0, right + fade - track.clientWidth) : right + fade - track.clientWidth;
   }, [value, state.overflow, state.rtl, state === UNMEASURED]);
 
   return state;
-}
-
-function edgeMask({ overflow, start, end, rtl }: TrackOverflow): CSSProperties | undefined {
-  if (!overflow) return undefined;
-  const from = start ? `transparent 0, #000 ${EDGE_FADE}px` : "#000 0";
-  const to = end ? `#000 calc(100% - ${EDGE_FADE}px), transparent 100%` : "#000 100%";
-  const maskImage = `linear-gradient(to ${rtl ? "left" : "right"}, ${from}, ${to})`;
-  return { maskImage, WebkitMaskImage: maskImage };
 }
 
 /**
@@ -171,6 +164,7 @@ export function SegmentedControl<T extends string>({
   const trackRef = useRef<HTMLDivElement>(null);
   const { box, animated } = useSegmentIndicator(trackRef, SEGMENT_SELECTOR, [value, options.length, size, iconOnly, hideLabelsBelow]);
   const overflow = useTrackOverflow(trackRef, value, [options.length, size, iconOnly, hideLabelsBelow]);
+  useScrollFade(trackRef, "x", overflow.overflow);
 
   const enabled = options.filter((option) => !option.isDisabled);
   // One Tab stop, as in every radio group: the chosen option, or the first one while nothing is chosen.
@@ -181,7 +175,7 @@ export function SegmentedControl<T extends string>({
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
     const horizontal = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     const vertical = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
-    const step = vertical || (getComputedStyle(event.currentTarget).direction === "rtl" ? -horizontal : horizontal);
+    const step = vertical || (directionOf(event.currentTarget) === "rtl" ? -horizontal : horizontal);
     if (!step) return false;
     const segments = [...event.currentTarget.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR)].filter((_, index) => !options[index]?.isDisabled);
     const from = segments.indexOf(event.target as HTMLElement);
@@ -216,11 +210,10 @@ export function SegmentedControl<T extends string>({
       data-overflow={overflow.overflow ? "" : undefined}
       data-overflow-start={overflow.start ? "" : undefined}
       data-overflow-end={overflow.end ? "" : undefined}
-      style={edgeMask(overflow)}
       className={cn(
         segmentStyles.track,
         "group/segments relative isolate",
-        "data-overflow:overflow-x-auto data-overflow:overscroll-x-contain data-overflow:[scrollbar-width:none] data-overflow:[&::-webkit-scrollbar]:hidden",
+        "data-overflow:scroll-fade-x data-overflow:overflow-x-auto data-overflow:overscroll-x-contain data-overflow:[scrollbar-width:none] data-overflow:[&::-webkit-scrollbar]:hidden",
         // A scrolling track cuts off what sticks out, so there the area to press fills the track.
         emphasis === "primary" ? "data-overflow:[--touch-reach:var(--size-step-1)]" : "data-overflow:[--touch-reach:var(--size-step-0-5)]",
         emphasis === "primary" && "gap-1 rounded-control border border-border p-1",

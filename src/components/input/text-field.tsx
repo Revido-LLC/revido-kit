@@ -14,26 +14,20 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { FieldTouchArea } from "../../lib/field-touch-area";
-import { controlInputVariants, controlMultilineVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { controlInputVariants, controlMultilineVariants, fieldInputTouch, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { inputHints, type AutoCapitalizeProps } from "../../lib/input-hints";
 import { useClipboard } from "../../lib/use-clipboard";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
-import { FieldAdornment, fieldControlVariants, fieldInputClassName } from "../field/field";
+import { FieldAdornment, fieldControlVariants, fieldInputClassName, type FieldChromeProps } from "../field/field";
 import { Icon } from "../icon/icon";
 import { Label } from "../label/label";
 import { singleLineStyles } from "./input";
 
-export interface TextFieldProps extends Omit<AriaTextFieldProps, "children">, AutoCapitalizeProps {
+export interface TextFieldProps extends Omit<AriaTextFieldProps, "children">, AutoCapitalizeProps, Pick<FieldChromeProps, "hideRequiredMark"> {
   /** Visible label. Without one, pass `aria-label`. */
   label?: ReactNode;
-  /**
-   * Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.
-   * The field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction="Optional"`.
-   * @default false
-   */
-  hideRequiredMark?: boolean;
-  /** Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). */
+  /** Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"), or `Optional` in a form that marks its optional fields and has `hideRequiredMark` on the others. */
   labelAction?: ReactNode;
   /** Helper text under the field (linked via aria-describedby). */
   description?: ReactNode;
@@ -166,7 +160,7 @@ export function TextField({
             </span>
           ) : null}
           {startAdornment != null ? <FieldAdornment>{startAdornment}</FieldAdornment> : null}
-          <AriaInput ref={inputRef} data-slot="input" placeholder={placeholder} className={cn(fieldInputClassName, inputClassName)} />
+          <AriaInput ref={inputRef} data-slot="input" placeholder={placeholder} className={cn(fieldInputClassName, fieldInputTouch, inputClassName)} />
           {endAdornment != null ? <FieldAdornment>{endAdornment}</FieldAdornment> : null}
           {copyable ? (
             <>

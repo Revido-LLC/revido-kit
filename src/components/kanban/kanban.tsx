@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Info, Plus } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { directionOf } from "../../lib/local-direction";
 import { observeResize } from "../../lib/use-resize-observer";
 import { useScrollFade } from "../../lib/use-scroll-fade";
 import { surfaceTier } from "../../lib/surface-styles";
@@ -86,7 +87,7 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
         const style = getComputedStyle(scroller);
         const column = scroller.querySelector<HTMLElement>('[data-slot="kanban-column"]');
         const step = (column?.offsetWidth ?? scroller.clientWidth) + (parseFloat(style.columnGap) || 12);
-        const rtl = style.direction === "rtl";
+        const rtl = directionOf(scroller) === "rtl";
         const max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
         let left: number;
         switch (event.key) {

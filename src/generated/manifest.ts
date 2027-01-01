@@ -4690,6 +4690,11 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"`Checkbox` elements, each with a `value`."},
           "orientation": {"type":"string","enum":["vertical","horizontal"],"description":"Lay the boxes out in a column (default) or a wrapping row.","default":"vertical"},
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -5298,6 +5303,11 @@ export const manifest: KitManifest = {
             "default": "control"
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -7485,6 +7495,11 @@ export const manifest: KitManifest = {
             "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name."
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -7629,7 +7644,12 @@ export const manifest: KitManifest = {
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
-          "align": {"type":"string","enum":["start","end"],"description":"Aligns the amount; `end` for columns of amounts.","default":"start"}
+          "align": {"type":"string","enum":["start","end"],"description":"Aligns the amount; `end` for columns of amounts.","default":"start"},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          }
         },
         "additionalProperties": false,
         "x-kit-aria": true,
@@ -8453,6 +8473,11 @@ export const manifest: KitManifest = {
             "default": "numeric"
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -8572,6 +8597,11 @@ export const manifest: KitManifest = {
             "default": "numeric"
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -13019,6 +13049,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {"type":"boolean","description":"Leaves out the `*` that the label shows in a required field.","default":false},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -18464,6 +18495,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -18707,6 +18743,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -18758,11 +18799,6 @@ export const manifest: KitManifest = {
           "align": {"type":"string","enum":["start","end"],"description":"Right-align the number (amount columns).","default":"start"},
           "startAdornment": {"x-kit":"node","description":"Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`."},
           "endAdornment": {"x-kit":"node","description":"Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."},
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-            "default": false
-          },
           "id": {"type":"string"},
           "name": {"type":"string"},
           "form": {"type":"string"},
@@ -18812,6 +18848,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "length": {"type":"number","description":"Number of boxes. Default 6.","default":6},
           "groupSize": {"type":"number","description":"Boxes per visual group (3: `123 456`)."},
           "value": {"type":"string","description":"Controlled code."},
@@ -20623,6 +20664,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -20671,11 +20717,6 @@ export const manifest: KitManifest = {
             "enum": ["default","subtle","ghost"],
             "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
             "default": "default"
-          },
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-            "default": false
           }
         },
         "additionalProperties": false,
@@ -22048,6 +22089,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -22130,6 +22176,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -22416,6 +22467,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "suggestions": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"People to suggest while typing."},
           "variant": {"type":"string","enum":["field","plain"],"description":"`field` has a frame; `plain` is a row without one, for the top of a composer."},
           "description": {"x-kit":"node","description":"Help under the field."},
@@ -22522,6 +22578,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "suggestions": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"People to suggest while typing."},
           "variant": {
             "type": "string",
@@ -25629,6 +25690,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -25961,6 +26027,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -26040,11 +26111,6 @@ export const manifest: KitManifest = {
             "enum": ["control","button","pill"],
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
-          },
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-            "default": false
           },
           "id": {"type":"string"},
           "isRequired": {"type":"boolean"},
@@ -31187,6 +31253,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "value": {"type":"array","items":{"type":"string"},"description":"The tags, in order."},
           "label": {"x-kit":"node","description":"Visible label. Omit only with an `aria-label`."},
           "description": {"x-kit":"node","description":"One short sentence of help under the field."},
@@ -31326,15 +31397,15 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
           "hideRequiredMark": {
             "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
             "default": false
           },
+          "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
           "labelAction": {
             "x-kit": "node",
-            "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
+            "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\"), or `Optional` in a form that marks its optional fields and has `hideRequiredMark` on the others."
           },
           "description": {"x-kit":"node","description":"Helper text under the field (linked via aria-describedby)."},
           "errorMessage": {
@@ -31588,6 +31659,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -32003,6 +32079,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "slots": {
             "type": "array",

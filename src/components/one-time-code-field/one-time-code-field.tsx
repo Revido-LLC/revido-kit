@@ -16,13 +16,13 @@ import {
 import { cn } from "../../lib/cn";
 import { controlInputVariants, type ControlVariant } from "../../lib/control-styles";
 import { useKitMessages } from "../../providers/kit-messages";
-import { FieldLabel, fieldStyles } from "../field/field";
+import { FieldLabel, fieldStyles, type FieldChromeProps } from "../field/field";
 
 /** Box size on the shared control-height scale. */
 export type OneTimeCodeFieldSize = "sm" | "md" | "lg";
 
 export interface OneTimeCodeFieldProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "defaultValue" | "onChange" | "onPaste" | "role"> {
+  extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "defaultValue" | "onChange" | "onPaste" | "role">, Pick<FieldChromeProps, "hideRequiredMark"> {
   ref?: Ref<HTMLDivElement>;
   /** Number of boxes. Default 6. */
   length?: number;
@@ -83,6 +83,7 @@ export function OneTimeCodeField({
   onChange,
   onComplete,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   isInvalid = false,
@@ -208,7 +209,7 @@ export function OneTimeCodeField({
       className={cn(fieldStyles.root, className)}
     >
       {label != null ? (
-        <FieldLabel elementType="span" id={labelId} onClick={() => !isDisabled && focusBox(code.length)}>
+        <FieldLabel hideRequiredMark={hideRequiredMark} elementType="span" id={labelId} onClick={() => !isDisabled && focusBox(code.length)}>
           {label}
         </FieldLabel>
       ) : null}

@@ -6737,6 +6737,14 @@
           "source": "kit"
         },
         {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "source": "kit"
+        },
+        {
           "name": "label",
           "type": "ReactNode",
           "required": false,
@@ -7734,6 +7742,14 @@
           "required": false,
           "default": "\"contains\"",
           "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types. Options whose label or\nkeyword is what was typed come first, then those that start with it (\"usa\" puts United States\nfirst), and Enter picks the first.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -10596,6 +10612,14 @@
           "source": "kit"
         },
         {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "source": "kit"
+        },
+        {
           "name": "isLoading",
           "type": "boolean",
           "required": false,
@@ -10931,6 +10955,14 @@
           "type": "string",
           "required": false,
           "description": "Id of the form the field belongs to when it is outside of it.",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -12065,6 +12097,14 @@
           "source": "kit"
         },
         {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "source": "kit"
+        },
+        {
           "name": "label",
           "type": "ReactNode",
           "required": false,
@@ -12304,6 +12344,14 @@
           "type": "string | ((validation: ValidationResult) => string)",
           "required": false,
           "description": "Error text shown while the field is invalid (or a function of the validation result).",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -16101,6 +16149,14 @@
         }
       ],
       "props": [
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` that the label shows in a required field.",
+          "source": "kit"
+        },
         {
           "name": "elementType",
           "type": "string",
@@ -24126,6 +24182,14 @@
           "source": "kit"
         },
         {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "source": "kit"
+        },
+        {
           "name": "inputValue",
           "type": "string",
           "required": false,
@@ -24920,6 +24984,14 @@
           "type": "number",
           "required": false,
           "description": "Boxes per visual group (3: `123 456`).",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -30134,6 +30206,14 @@
           "source": "kit"
         },
         {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "source": "kit"
+        },
+        {
           "name": "label",
           "type": "ReactNode",
           "required": false,
@@ -30363,6 +30443,14 @@
           "type": "string | ((validation: ValidationResult) => string)",
           "required": false,
           "description": "Error text shown while the field is invalid (or a function of the validation result).",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -30829,6 +30917,14 @@
           "source": "kit"
         },
         {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "source": "kit"
+        },
+        {
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
@@ -31026,6 +31122,14 @@
           "type": "string",
           "required": false,
           "description": "Error from the form.",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -33564,6 +33668,14 @@
           "type": "string | ((validation: ValidationResult) => string)",
           "required": false,
           "description": "Error text shown while the field is invalid (or a function of the validation result).",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -40063,6 +40175,14 @@
           "source": "kit"
         },
         {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "source": "kit"
+        },
+        {
           "name": "id",
           "type": "string",
           "required": false,
@@ -40324,7 +40444,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -40345,7 +40465,7 @@
           "name": "labelAction",
           "type": "ReactNode",
           "required": false,
-          "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\").",
+          "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\"), or `Optional` in a form that marks its optional fields and has `hideRequiredMark` on the others.",
           "source": "kit"
         },
         {
@@ -40935,6 +41055,14 @@
           "source": "kit"
         },
         {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "source": "kit"
+        },
+        {
           "name": "label",
           "type": "ReactNode",
           "required": false,
@@ -41498,6 +41626,14 @@
           "type": "string",
           "required": false,
           "description": "What is wrong, while `isInvalid`.",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {

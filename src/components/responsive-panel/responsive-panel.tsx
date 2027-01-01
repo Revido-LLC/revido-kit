@@ -19,7 +19,7 @@ export interface ResponsivePanelProps extends Omit<ComponentProps<"div">, "role"
 
 /** Responsive presentation and focus containment, without owning data or save policy. In a `KitViewportScope` it follows that region, and covers it while it is a modal. */
 export function ResponsivePanel({ label, active = true, modalBelow = "sm", onDismiss, onKeyDown, className, children, ref, ...props }: ResponsivePanelProps) {
-  const narrow = useIsBelow(modalBelow === "md" ? 768 : 640);
+  const narrow = useIsBelow(modalBelow === "md" ? 48 : 40);
   const modal = active && Boolean(modalBelow) && narrow;
   return <FocusScope contain={modal}><PanelContent {...props} ref={ref} label={label} modal={modal} onDismiss={onDismiss} onKeyDown={onKeyDown} className={className}>{children}</PanelContent></FocusScope>;
 }

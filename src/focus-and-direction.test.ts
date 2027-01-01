@@ -37,4 +37,13 @@ describe("focus and reading direction", () => {
   it("mirrors directional icons", () => {
     expect(sources.flatMap(({ file, source }) => unmirroredIcons(source).map((hit) => `${file}: ${hit}`))).toEqual([]);
   });
+
+  it("asks an element for its direction, a width and a mounted page in one way", () => {
+    const hits = (pattern: RegExp, home: string) => sources.filter(({ file, source }) => file !== home && pattern.test(source)).map(({ file }) => file);
+    expect(hits(/getComputedStyle\([^)]*\)\.direction|\bstyle\.direction\b/, "lib/local-direction.ts"), "use directionOf").toEqual([]);
+    // `md:` and `at-md:` are in rem, which is not the same width when the browser has a larger font.
+    expect(hits(/useMediaQuery\([^)]*\d+px|matchMedia\([^)]*\d+px|useIs(?:AtLeast|Below)\([^)]*\d{3}/, ""), "write the width in rem").toEqual([]);
+    expect(hits(/useSyncExternalStore\([^;]*=> (?:true|false), \(\) => (?:true|false)\)/, "lib/use-mounted.ts"), "use useMounted").toEqual([]);
+    expect(hits(/linear-gradient\(to [^)]*(?:transparent|#000)/, ""), "use scroll-fade-x with useScrollFade").toEqual([]);
+  });
 });

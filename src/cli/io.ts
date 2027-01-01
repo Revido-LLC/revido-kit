@@ -13,9 +13,18 @@ export interface CliIO {
   run: (command: string, args: string[], cwd: string) => boolean;
 }
 
+/** One command for the shell of Windows, or undefined with a character that it reads as more than text, also in quotes. */
+function windowsCommand(parts: string[]): string | undefined {
+  if (parts.some((part) => /["%!\r\n]/.test(part))) return undefined;
+  return parts.map((part) => /^[\w@./\\:=+-]+$/.test(part) ? part : `"${part}"`).join(" ");
+}
+
 function runInTerminal(command: string, args: string[], cwd: string): boolean {
-  // On Windows the package managers are scripts, which only a shell can start.
-  return spawnSync(command, args, { cwd, stdio: "inherit", shell: process.platform === "win32" }).status === 0;
+  if (process.platform !== "win32") return spawnSync(command, args, { cwd, stdio: "inherit" }).status === 0;
+  // There the package managers are scripts, which only a shell can start. It gets one string: Node does not quote a list
+  // of arguments for it, and warns about one (DEP0190).
+  const line = windowsCommand([command, ...args]);
+  return line !== undefined && spawnSync(line, { cwd, stdio: "inherit", shell: true }).status === 0;
 }
 
 async function askInTerminal(message: string): Promise<boolean> {

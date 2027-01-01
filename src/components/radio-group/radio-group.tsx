@@ -105,6 +105,7 @@ export function RadioGroup({
   className,
   children,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   orientation = "vertical",
@@ -132,7 +133,7 @@ export function RadioGroup({
       data-slot="radio-group"
       className={cn(hasChrome ? "flex min-w-0 flex-col gap-2" : itemsLayout, className)}
     >
-      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       {/* The group's label slot belongs to the group, not to labels inside items. */}
       <LabelContext.Provider value={null}>
         {hasChrome ? <HasTouchRoomContext value><div className={cn(itemsLayout, orientation === "horizontal" ? "pointer-coarse:gap-y-6" : "pointer-coarse:gap-6")}>{children}</div></HasTouchRoomContext> : children}

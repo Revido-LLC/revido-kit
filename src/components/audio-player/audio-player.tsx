@@ -5,6 +5,7 @@ import { useRef, useState, type CSSProperties, type HTMLAttributes, type Keyboar
 import { useFocusRing, useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
 import { cachedNumberFormat } from "../../lib/intl-formatters";
+import { directionOf } from "../../lib/local-direction";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -96,7 +97,7 @@ function SeekTrack({ trackRef, peaks, position, duration = 0, isPlaying, isDisab
     onSeek(next);
   };
   const jump = (event: KeyboardEvent<HTMLInputElement>) => {
-    const isForward = getComputedStyle(event.currentTarget).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+    const isForward = directionOf(event.currentTarget) === "rtl" ? "ArrowLeft" : "ArrowRight";
     if (!event.key.startsWith("Arrow") || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
     seek(position + (event.key === isForward || event.key === "ArrowUp" ? 1 : -1) * (duration > 60 ? 5 : 1));
@@ -106,7 +107,7 @@ function SeekTrack({ trackRef, peaks, position, duration = 0, isPlaying, isDisab
     const box = event.currentTarget.getBoundingClientRect();
     // direction-exception: a pointer has only physical coordinates
     const share = box.width ? Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)) : 0;
-    return duration * (getComputedStyle(event.currentTarget).direction === "rtl" ? 1 - share : share);
+    return duration * (directionOf(event.currentTarget) === "rtl" ? 1 - share : share);
   };
   const release = (event: PointerEvent<HTMLDivElement>, isSeek: boolean) => {
     const start = pointer.current;

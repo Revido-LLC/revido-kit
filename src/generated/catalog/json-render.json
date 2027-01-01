@@ -4279,6 +4279,11 @@
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {
             "x-kit": "node",
             "description": "One short sentence of help under the control."
@@ -5094,6 +5099,11 @@
           "label": {
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           },
           "description": {
             "x-kit": "node",
@@ -7283,6 +7293,11 @@
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {
             "x-kit": "node",
             "description": "One short sentence of help under the control."
@@ -7507,6 +7522,11 @@
             ],
             "description": "Aligns the amount; `end` for columns of amounts.",
             "default": "start"
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -8636,6 +8656,11 @@
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {
             "x-kit": "node",
             "description": "One short sentence of help under the control."
@@ -8769,6 +8794,11 @@
           "label": {
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           },
           "description": {
             "x-kit": "node",
@@ -14107,6 +14137,11 @@
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` that the label shows in a required field.",
+            "default": false
+          },
           "children": {
             "x-kit": "node"
           },
@@ -20043,6 +20078,11 @@
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {
             "x-kit": "node",
             "description": "One short sentence of help under the control."
@@ -20362,6 +20402,11 @@
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {
             "x-kit": "node",
             "description": "One short sentence of help under the control."
@@ -20471,11 +20516,6 @@
             "x-kit": "node",
             "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
           },
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-            "default": false
-          },
           "id": {
             "type": "string"
           },
@@ -20517,6 +20557,11 @@
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "length": {
             "type": "number",
             "description": "Number of boxes. Default 6.",
@@ -22391,6 +22436,11 @@
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -22507,11 +22557,6 @@
             ],
             "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
             "default": "default"
-          },
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-            "default": false
           }
         },
         "additionalProperties": false,
@@ -24115,6 +24160,11 @@
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {
             "x-kit": "node",
             "description": "One short sentence of help under the control."
@@ -24217,6 +24267,11 @@
           "label": {
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           },
           "description": {
             "x-kit": "node",
@@ -24494,6 +24549,11 @@
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "suggestions": {
             "type": "array",
             "items": {
@@ -24609,6 +24669,11 @@
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "suggestions": {
             "type": "array",
             "items": {
@@ -27611,6 +27676,11 @@
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {
             "x-kit": "node",
             "description": "One short sentence of help under the control."
@@ -28112,6 +28182,11 @@
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {
             "x-kit": "node",
             "description": "One short sentence of help under the control."
@@ -28304,11 +28379,6 @@
             ],
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
-          },
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-            "default": false
           },
           "id": {
             "type": "string"
@@ -32187,6 +32257,11 @@
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "value": {
             "type": "array",
             "items": {
@@ -32376,18 +32451,18 @@
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "label": {
             "x-kit": "node",
             "description": "Visible label. Without one, pass `aria-label`."
           },
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
-            "default": false
-          },
           "labelAction": {
             "x-kit": "node",
-            "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
+            "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\"), or `Optional` in a form that marks its optional fields and has `hideRequiredMark` on the others."
           },
           "description": {
             "x-kit": "node",
@@ -32708,6 +32783,11 @@
           "label": {
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           },
           "description": {
             "x-kit": "node",
@@ -33270,6 +33350,11 @@
           "label": {
             "x-kit": "node",
             "description": "Visible label. Omit only when an `aria-label` names the field."
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           },
           "description": {
             "x-kit": "node",

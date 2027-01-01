@@ -48,6 +48,7 @@ export interface RecipientLineProps {
   isDisabled?: boolean;
   isReadOnly?: boolean;
   isRequired?: boolean;
+  hideRequiredMark?: boolean;
   /** How many more recipients fit, and the maximum to name in the message. */
   room?: number;
   max?: number;
@@ -71,7 +72,7 @@ export interface RecipientLineProps {
  */
 export function RecipientLine({
   inputRef: forwardedInputRef, value, onChange, suggestions, onSearch, variant = "field", label, "aria-label": ariaLabel, description, errorMessage,
-  placeholder, isDisabled, isReadOnly, isRequired, room = Infinity, max, name, fieldOf, moves = [], drag, end, className,
+  placeholder, isDisabled, isReadOnly, isRequired, hideRequiredMark, room = Infinity, max, name, fieldOf, moves = [], drag, end, className,
 }: RecipientLineProps) {
   const t = useKitMessages();
   const { direction } = useLocale();
@@ -460,7 +461,7 @@ export function RecipientLine({
       className={cn(plain ? "group/field flex min-w-0 items-start gap-2 border-b border-border-subtle" : fieldStyles.root, className)}
     >
       {label ? (
-        <FieldLabel id={`${id}-label`} htmlFor={id} className={plain ? cn(ROW, rowPadding, "min-w-(--size-step-8) text-body font-normal text-foreground-tertiary") : undefined}>
+        <FieldLabel hideRequiredMark={hideRequiredMark} id={`${id}-label`} htmlFor={id} className={plain ? cn(ROW, rowPadding, "min-w-(--size-step-8) text-body font-normal text-foreground-tertiary") : undefined}>
           {label}
         </FieldLabel>
       ) : null}

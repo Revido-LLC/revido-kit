@@ -78,7 +78,7 @@ export function StackedBarChart({
   const t = useKitMessages();
   const frameRef = useRef<HTMLDivElement>(null);
   const mergedRef = useMemo(() => mergeRefs(ref, frameRef), [ref]);
-  usePressSpans(frameRef, '[data-slot="stacked-bar-chart-target"]', orientation === "vertical" ? "y" : "x");
+  usePressSpans(frameRef, '[data-slot="stacked-bar-chart-target"]', orientation === "vertical" ? "y" : "x", true);
   const format = useChartFormat(valueFormat);
   const name = ariaLabel ?? title ?? t("Stacked bar chart");
   const vertical = orientation === "vertical";

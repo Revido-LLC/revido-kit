@@ -42,6 +42,7 @@ use TimeField; for a date with a time in a form use DatePicker.
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `emptyState` | `ReactNode` | `"No times available"` | Shown when there are no times, for example an EmptyState with a button to the next free day. |
 | `errorMessage` | `string` |  | What is wrong, while `isInvalid`. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `hourCycle` | `12 \| 24` | `what the locale uses` | 12 or 24 hours. |
 | `isDisabled` | `boolean` |  | Makes every slot unavailable, while saving for example. |
 | `isGrouped` | `boolean` | `from 9 times on` | Puts Morning, Afternoon and Evening above the times. |
@@ -147,6 +148,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "description": {
       "x-kit": "node",

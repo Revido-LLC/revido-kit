@@ -68,7 +68,8 @@ export function usePressSpans(ref: RefObject<HTMLElement | null>, selector: stri
     const root = ref.current;
     if (!root) return;
     let stopObserving = () => {};
-    const measure = () => {
+    const measured = new WeakMap<Element, string>();
+    const measure = (onlyMoved = false) => {
       const min = 1.5 * rootRem();
       const rows = new Map<Element | null, HTMLElement[]>();
       for (const element of root.querySelectorAll<HTMLElement>(selector)) {
@@ -85,6 +86,11 @@ export function usePressSpans(ref: RefObject<HTMLElement | null>, selector: stri
         }).sort((a, b) => a.start - b.start || a.end - b.end);
         // Nothing is laid out: a hidden panel, or no browser.
         if (marks.every(({ start, end }) => start === end)) continue;
+        // Typing in a long page of fields asks often, and the room around a row is the costly part to read.
+        const parent = marks[0]!.element.parentElement;
+        const places = marks.map(({ start, end }) => `${start}-${end}`).join();
+        if (onlyMoved && parent && measured.get(parent) === places) continue;
+        if (parent) measured.set(parent, places);
         const first = marks[0]!;
         const bar = { start: first.start, end: Math.max(...marks.map(({ end }) => end)) };
         let room = bar;
@@ -106,15 +112,16 @@ export function usePressSpans(ref: RefObject<HTMLElement | null>, selector: stri
     };
     const observe = () => {
       stopObserving();
-      stopObserving = observeResize([root, ...root.querySelectorAll(selector)], measure);
+      stopObserving = observeResize([root, ...root.querySelectorAll(selector)], () => measure());
     };
     measure();
     observe();
     if (typeof MutationObserver === "undefined") return () => stopObserving();
     // Text that changes inside a line of text changes no box that can be observed.
     const mutationObserver = new MutationObserver((records) => {
-      if (records.some((record) => record.type === "childList")) observe();
-      measure();
+      const hasNewParts = records.some((record) => record.type === "childList");
+      if (hasNewParts) observe();
+      measure(!hasNewParts);
     });
     mutationObserver.observe(root, { subtree: true, childList: true, characterData: true });
     return () => { mutationObserver.disconnect(); stopObserving(); };

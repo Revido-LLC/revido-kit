@@ -21,7 +21,7 @@ The installed package documents itself, for its exact version. Never guess a com
 2. `npx @revido/kit docs DateRangePicker` prints props, keyboard behaviour and working examples. The same text is in `node_modules/@revido/kit/dist/generated/docs/<slug>.md`.
 3. Copy the closest example, then change it. `npx @revido/kit add-recipe <slug>` writes it into the project.
 
-A project without the Kit's styles, lint rules or provider: run `npx @revido/kit init` first.
+A project without the Kit's styles, lint rules or provider: run `npx @revido/kit init --yes` first.
 
 ## Resolution Hierarchy
 
@@ -86,7 +86,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.43.1",
+  "kitVersion": "0.44.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {

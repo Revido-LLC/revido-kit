@@ -5,6 +5,7 @@ import { Home } from "lucide-react";
 import { AppFrame, Button, Checkbox, ColorPicker, ComboBox, Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, FieldLabel, FilterButton, type FilterValue, ImageViewer, ImageViewerTrigger, Input, Menu, MenuItem, MenuTrigger, MultiComboBox, Page, PageBar, PageContent, PageHeader, PageProvider, Popover, PopoverTrigger, Radio, RadioGroup, RangeCalendar, ResponsivePanel, ReviewRow, SegmentedControl, Select, Sheet, SheetClose, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SidebarTrigger, SubmenuTrigger, Switch, TextField, Tooltip } from "../../src/components";
 import { KitProvider } from "../../src/providers/kit-provider";
 import { KitViewportScope } from "../../src/providers/kit-viewport-scope";
+import { showPart } from "./show-part";
 import "./style.css";
 
 declare global { interface Window { hydrate: () => void } }
@@ -106,7 +107,7 @@ const PARTS: Record<string, () => React.ReactNode> = {
 };
 
 const page = (
-  <KitProvider locale={document.documentElement.dir === "rtl" ? "ar" : "en"}><main className="min-h-screen bg-background p-4 text-foreground">{PARTS[params.get("part")!]!()}</main></KitProvider>
+  <KitProvider locale={document.documentElement.dir === "rtl" ? "ar" : "en"}><main className="min-h-screen bg-background p-4 text-foreground">{showPart(PARTS, params.get("part"))}</main></KitProvider>
 );
 const root = document.getElementById("root")!;
 // `&server` shows what a server sends until the test calls `window.hydrate()`.

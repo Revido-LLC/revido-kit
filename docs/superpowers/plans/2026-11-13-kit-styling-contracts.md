@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Branch `feat/kit-styling-contracts` from `origin/staging`; worktree `/Users/rodrig/Documents/GitHub/revido-kit-record-header-threshold`.
+- Branch `feat/kit-styling-contracts` from `origin/staging`; a worktree of its own.
 - `eslint/*.js` stays plain ESM JavaScript with a matching hand-written `.d.ts`; `eslint/restyle.js` imports nothing (agent tooling loads it without ESLint).
 - Default severity of `no-kit-restyle` is `"warn"`; strict components are always `"error"`.
 - Default Kit import sources: exactly `@revido-llc/kit` and `@revido-llc/kit/next`. `uiImportHint` is never used for matching.

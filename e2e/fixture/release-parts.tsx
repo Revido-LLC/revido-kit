@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { ComboBox, DataTable, DatePicker, DateRangePicker, Input, KitProvider, KitViewportScope, MultiComboBox, NumberField, PhoneField, ResponsivePanel, Select, StackedBarChart, Status, TextField, TimeField, createDataTableColumnHelper, defineStatuses, fieldControlVariants, fieldInputClassName } from "../../src";
 import { useIsAtLeast } from "../../src/lib/viewport-scope";
+import { showPart } from "./show-part";
 import "./style.css";
 
 /** Sizes that only a browser can measure: `?case=bars`, with `&dir=rtl`. */
@@ -56,4 +57,4 @@ const CASES: Record<string, () => ReactNode> = {
     <KitViewportScope><Wide /><div data-testid="scope-class" className="hidden at-md:block">wide</div></KitViewportScope></>,
 };
 
-createRoot(document.getElementById("root")!).render(<KitProvider locale="en"><main className="flex min-h-screen flex-col gap-6 bg-background p-4 text-foreground">{CASES[query.get("case")!]!()}</main></KitProvider>);
+createRoot(document.getElementById("root")!).render(<KitProvider locale="en"><main className="flex min-h-screen flex-col gap-6 bg-background p-4 text-foreground">{showPart(CASES, query.get("case"))}</main></KitProvider>);

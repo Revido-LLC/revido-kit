@@ -15945,7 +15945,7 @@
           "name": "Help text",
           "description": "Connect a visible instruction to a bare Input so it is announced when the input receives focus. TextField does this itself with `label` and `description`.",
           "code": "<div className={fieldStyles.root}>\n  <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n  <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n  <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n</div>",
-          "recipe": "\"use client\";\n\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n    <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n    <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
+          "recipe": "\"use client\";\n\nimport { useId } from \"react\";\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  const id = useId();\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor={id}>Invoice reference</FieldLabel>\n    <Input id={id} aria-describedby={id + \"-help\"} defaultValue=\"INV-26\" />\n    <FieldDescription id={id + \"-help\"}>Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         }
       ],
       "props": [
@@ -16119,7 +16119,7 @@
           "name": "Help text",
           "description": "Connect a visible instruction to a bare Input so it is announced when the input receives focus. TextField does this itself with `label` and `description`.",
           "code": "<div className={fieldStyles.root}>\n  <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n  <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n  <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n</div>",
-          "recipe": "\"use client\";\n\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n    <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n    <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
+          "recipe": "\"use client\";\n\nimport { useId } from \"react\";\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  const id = useId();\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor={id}>Invoice reference</FieldLabel>\n    <Input id={id} aria-describedby={id + \"-help\"} defaultValue=\"INV-26\" />\n    <FieldDescription id={id + \"-help\"}>Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         },
         {
           "name": "Field anatomy",

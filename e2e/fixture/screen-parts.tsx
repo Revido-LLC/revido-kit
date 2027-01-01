@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { parseDate } from "@internationalized/date";
 import { AuthLayout, Button, Calendar, Card, CardContent, Checkbox, CheckboxGroup, DataTable, Dialog, DialogBody, DialogHeader, DialogTitle, KitProvider, Menu, MenuItem, MenuTrigger, RangeCalendar, RecordDrawer, Sidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarProvider, Tab, TabList, TabPanel, Tabs, TimeSlotPicker, Toaster, toast, useConfirm, type ColumnDef } from "../../src";
+import { showPart } from "./show-part";
 import "./style.css";
 
 /** Parts that only show a fault in a whole screen: `?part=table&theme=dark&dir=rtl`. */
@@ -56,5 +57,5 @@ const PARTS: Record<string, () => ReactNode> = {
 
 const part = query.get("part") ?? "table";
 createRoot(document.getElementById("root")!).render(
-  <KitProvider locale={dir === "rtl" ? "ar" : "en"}>{part === "auth" ? PARTS.auth!() : <main className="flex min-h-screen flex-col gap-8 bg-background p-4 text-foreground">{PARTS[part]!()}</main>}</KitProvider>,
+  <KitProvider locale={dir === "rtl" ? "ar" : "en"}>{part === "auth" ? showPart(PARTS, part) : <main className="flex min-h-screen flex-col gap-8 bg-background p-4 text-foreground">{showPart(PARTS, part)}</main>}</KitProvider>,
 );

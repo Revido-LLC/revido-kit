@@ -31,7 +31,7 @@ interface Captured {
   err: string[];
 }
 
-function capture(confirm: boolean | (() => boolean) = true): Captured {
+function capture(confirm: boolean | "no terminal" | (() => boolean) = true): Captured {
   const out: string[] = [];
   const err: string[] = [];
   return {
@@ -40,7 +40,7 @@ function capture(confirm: boolean | (() => boolean) = true): Captured {
     overrides: {
       out: (text) => out.push(text),
       err: (text) => err.push(text),
-      confirm: async () => (typeof confirm === "boolean" ? confirm : confirm()),
+      confirm: async () => (confirm === "no terminal" ? undefined : typeof confirm === "boolean" ? confirm : confirm()),
       run: (command, args) => { throw new Error(`Unexpected command: ${command} ${args.join(" ")}`); },
     },
   };
@@ -364,6 +364,15 @@ describe("init", () => {
     expect(declined.out.join("\n")).toMatch(/Aborted/);
   });
 
+  it("fails when there is no terminal to ask in, so an agent does not take it for done", async () => {
+    const dir = nextProject();
+    const before = snapshotTree(dir);
+    const agent = capture("no terminal");
+    expect(await runCli(["init", "--cwd", dir], agent.overrides)).toBe(1);
+    expect(agent.err.join("\n")).toContain("run it again with --yes");
+    expect(snapshotTree(dir)).toEqual(before);
+  });
+
   it("writes nothing on a dry run", async () => {
     const dir = nextProject();
     const before = snapshotTree(dir);
@@ -377,6 +386,8 @@ describe("init", () => {
 describe("init in an app without the Kit", () => {
   const VERSION = (JSON.parse(readFileSync("package.json", "utf8")) as { version: string }).version;
   const KIT = `@revido/kit@${VERSION}`;
+  /** Yarn does not add what a package asks its app for. */
+  const PEERS = "lucide-react@1 motion@14";
 
   function appWithout(files: Record<string, string> = {}): string {
     const dir = tempDir();
@@ -411,9 +422,9 @@ describe("init in an app without the Kit", () => {
     ["pnpm", { "pnpm-lock.yaml": "" }, `pnpm add --save-exact ${KIT}`],
     ["pnpm at the root of a workspace", { "pnpm-lock.yaml": "", "pnpm-workspace.yaml": "packages: [apps/*]\n" }, `pnpm add --save-exact --workspace-root ${KIT}`],
     ["pnpm, named in package.json", { "package.json": '{ "packageManager": "pnpm@9.15.0" }' }, `pnpm add --save-exact ${KIT}`],
-    ["Yarn", { "yarn.lock": "# yarn lockfile v1\n" }, `yarn add --exact ${KIT}`],
-    ["Yarn 1 at the root of a workspace", { "yarn.lock": "# yarn lockfile v1\n", "package.json": '{ "workspaces": ["apps/*"] }' }, `yarn add --exact --ignore-workspace-root-check ${KIT}`],
-    ["a later Yarn at the root of a workspace", { "yarn.lock": "__metadata:\n", "package.json": '{ "workspaces": ["apps/*"] }' }, `yarn add --exact ${KIT}`],
+    ["Yarn", { "yarn.lock": "# yarn lockfile v1\n" }, `yarn add --exact ${KIT} ${PEERS}`],
+    ["Yarn 1 at the root of a workspace", { "yarn.lock": "# yarn lockfile v1\n", "package.json": '{ "workspaces": ["apps/*"] }' }, `yarn add --exact --ignore-workspace-root-check ${KIT} ${PEERS}`],
+    ["a later Yarn at the root of a workspace", { "yarn.lock": "__metadata:\n", "package.json": '{ "workspaces": ["apps/*"] }' }, `yarn add --exact ${KIT} ${PEERS}`],
     ["Bun", { "bun.lock": "" }, `bun add --exact ${KIT}`],
   ])("adds this version with %s, and shows the command first", async (_name, files, command) => {
     const dir = appWithout(files);
@@ -425,7 +436,7 @@ describe("init in an app without the Kit", () => {
 
   it.each([
     ["pnpm dlx", "pnpm/9.15.0 npm/? node/v22.0.0 linux x64", `pnpm add --save-exact ${KIT}`],
-    ["yarn dlx", "yarn/4.5.0 npm/? node/v22.0.0 linux x64", `yarn add --exact ${KIT}`],
+    ["yarn dlx", "yarn/4.5.0 npm/? node/v22.0.0 linux x64", `yarn add --exact ${KIT} ${PEERS}`],
     ["bunx", "bun/1.2.0 npm/? node/v22.0.0 linux x64", `bun add --exact ${KIT}`],
     ["npx", "npm/10.9.0 node/v22.0.0 linux x64 workspaces/false", `npm install --save-exact ${KIT}`],
     ["something else", "deno/2.0.0", `npm install --save-exact ${KIT}`],
@@ -439,7 +450,18 @@ describe("init in an app without the Kit", () => {
     const named = appWithout({ "yarn.lock": "" });
     const other = manager(named);
     expect(await runCli(["init", "--yes", "--cwd", named], other.overrides)).toBe(0);
-    expect(other.commands).toEqual([`yarn add --exact ${KIT}`]);
+    expect(other.commands).toEqual([`yarn add --exact ${KIT} ${PEERS}`]);
+  });
+
+  it("names only the packages that an app with Yarn still needs", async () => {
+    const dir = appWithout({ "yarn.lock": "", "package.json": '{ "dependencies": { "next": "16.0.0", "motion": "14.14.0" } }' });
+    const run = manager(dir);
+    expect(await runCli(["init", "--yes", "--cwd", dir], run.overrides)).toBe(0);
+    expect(run.commands).toEqual([`yarn add --exact ${KIT} lucide-react@1`]);
+    // An app that has the Kit already hears what it misses.
+    const again = capture();
+    expect(await runCli(["init", "--yes", "--cwd", dir], again.overrides)).toBe(0);
+    expect(again.err.join("\n")).toContain("yarn add lucide-react@1");
   });
 
   it("does not take a package that a folder above the repository lists for its own", async () => {

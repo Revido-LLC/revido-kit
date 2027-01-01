@@ -1,5 +1,144 @@
 # @revido/kit
 
+## 0.44.0
+
+### Minor Changes
+
+- 3313917: `AlertDialog` and `useConfirm` take `finalFocusRef`, for when the element that opened the dialog is gone after it, such as a deleted row.
+- 7b021c7: `AlertDialog` takes `onError`, which gets the error when `onConfirm` fails. The dialog stays open, so you can show a message and let people try again. Without it nothing changes: the dialog stays open and the error is an unhandled rejection.
+- d837689: `AuthLayout` takes `layout="centered"`: one column in the middle at every width. The default is unchanged.
+- 9f7e852: `ColorPicker` can show its area, hue slider, hex field and presets in the page itself with `inline`. On touch screens its presets and hue slider have 44px to press.
+- 38edf03: `CommandDialog` takes `width` (`md`, `lg` or `xl`) and `preview`, a panel beside the list on wide screens. The default width is unchanged.
+- b548154: When `onConfirm` of `useConfirm` fails, the dialog stays open, says "Couldn't complete the action. Try again." and focus stays in it. The error goes to the console and is no longer an unhandled rejection. If you show your own message or report the error, do that in the new `onError`, which takes the place of the message. An `AlertDialog` that stays open after its work keeps focus too.
+- 101763c: `DataTable` takes `verticalAlign="top"` for rows with several lines. As a list on a phone it has no dot for a value that shows nothing, and keeps row actions beside the title or after the details, wherever their column stands. It knows that column by the last whole word of its id, such as `actions`, `rowMenu` or `row_actions`, so `transactions` or `shippingOptions` is a value like any other.
+- ecc75ff: `EmptyState` takes `headingLevel` (3 by default) and `action`, your own action in place of the built-in button.
+- 97273cf: High contrast modes that force colors (Windows) show switches, sliders, meters, charts, the chosen segment, tab, day or row, and dots and marks, which disappeared. New utilities for parts of your own that are only a background: `forced-mark`, `forced-on`, `forced-on-mark`, `forced-track`, `forced-chosen` and `forced-data`.
+- f7e9d79: `Timeline` and `SidebarGroup` take `headingLevel`, to fit the headings around them. The defaults stay 4 and 2.
+- 9a46dab: `Popover`, `Menu`, `Dialog` and `Sheet` have an `inline` option that draws them open in the page where you write them, for docs, previews and tests. They cover nothing and do not take the focus.
+- 7b021c7: `Input` takes `hasTouchArea`, which makes it 44px high to press on touch screens, as in `TextField`. It looks the same. It is off by default, because it puts an element around the input.
+- a1be0f6: `leading` of `ListRow` and `Chip` takes the same things: an element such as an `Avatar`, or a semantic visual such as `{ kind: "avatar", name }`. An avatar larger than an icon keeps its gap to the text.
+- 7b021c7: `parseTime` and the type `Time` come from `@revido/kit`, for the value of a `TimeField`.
+- e9ee8e9: `RadioCardGroup` takes `orientation="horizontal"`: the cards stand side by side, equally wide, and stack where there is no room for two.
+- 7b021c7: Every field with a label takes `hideRequiredMark`, for a form where every field is required: it leaves out the `*`, and the field stays required. To mark the optional fields instead, give a `TextField` `labelAction="Optional"`. `FieldLabel` takes it as well, for a field you compose yourself.
+- e6e2fa3: `ResizableHandle` takes `variant="grip"`: a large grip in the gap between the panels, without the line, with a 44px target for touch.
+- eea3c22: `ReviewRow` has a `framed` option: the line, corners and shadow of a Card, for a row that stands on its own. Rows in a list stay as they are.
+- a34f182: **`onChange` of a `SegmentedControl` now runs for each option that the arrow keys pass.** Where a choice starts slow work, such as loading data, set `keyboardActivation="manual"` for what it did before: the arrow keys only move the focus, and Space or Enter chooses.
+
+  The arrow keys choose now because they do in any radio group. In a `Toolbar` they still move between its controls.
+
+- 9b7359a: `Slider` takes a `valueFormat`, as `Meter` does, to write its value in any way, next to the label and for screen readers: `valueFormat={(value) => value + " px"}`. `Intl.NumberFormat` has no pixels, so `formatOptions` could not.
+- 837a0f7: `Timeline` and `TimelineItem` take `hourCycle` (12 or 24). Without it, the language decides as before.
+- 0513cb0: `KitViewportScope` lets an app shown in a part of a page take its layout from the width of that part. `AppFrame`, `Sidebar`, the page parts (`PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`), `ResponsivePanel`, `FilterButton` and `DisplayOptions` follow it, and a `Sheet` opens inside it. Without a scope nothing changes: they follow the window. `at-sm:`, `at-md:`, `at-lg:`, `below-sm:` and `below-md:` do the same for your own classes.
+- d4bc7ae: **When you upgrade to 0.44.0**, these are the changes that an app or its tests may notice.
+
+  Your code:
+
+  - The arrow keys choose in a `SegmentedControl`, so `onChange` runs for each option passed on the way. Where a choice starts slow work, set `keyboardActivation="manual"`.
+  - When `onConfirm` of `useConfirm` fails, the dialog stays open with a message and the error goes to the console. It is no longer an unhandled rejection, so an error reporter that listens for those no longer gets it: report it in `onError`.
+  - The summary of a `CollapsibleCard` has its own `data-slot="collapsible-card-summary"` and is no longer inside `card-action`.
+  - `KanbanEmptyState` with `onAction` also shows its message. Pass `message=""` to keep only the button.
+  - `RangeCalendar` fills its place on a phone: a `w-full` of your own can go.
+  - The input of a `TextField` and a `PhoneField` stands in an extra `<div data-slot="field-touch-area">`. CSS or a test that expects it directly inside the field needs that step.
+  - A `DataTable` shown as a list knows its actions column by the last whole word of its id, such as `actions` or `row_actions`. A column like `transactions` is a value now, and so is `rowactions` in one word: name it `rowActions`.
+
+  Your tests:
+
+  - The month button of a `Calendar` is named "Choose month, October 2026", and the year button of its year view "Back to days, 2026".
+  - `SidebarAccount` is named by both lines that it shows.
+  - `PageBar` inside `<main>` no longer has the role `banner`: find it by `[data-slot=page-bar]`.
+  - Empty header cells of a `DataTable` have the names "Actions" and "Selection", and its loading rows have a name.
+  - A test that fakes `matchMedia` for the phone layout gets other questions: `(min-width: 48rem)` for `(min-width: 768px)`, `(width < 48rem)` for `(max-width: 767px)`, `(width < 40rem)` for `(max-width: 639px)` and `(width < 54rem)` for `(max-width: 863px)`.
+  - `CommandEmpty` is not in the HTML that a server sends.
+  - Classes on fields, cards, stacked table rows and press areas have other, shorter names. Snapshots of class names change.
+
+  Your translations:
+
+  - New messages: `Maximum {size} per file.`, `{file}: larger than {size}.`, `Actions`, `Selection`, `Drag`, `Drag {label}`, `Back to days, {year}` and `Couldn't complete the action. Try again.`
+
+  What people see:
+
+  - Touch screens have more room to press. Menu items, `CommandItem`, the header of a `DataTable` and the days of a one-month `Calendar` are taller there, and radios, the boxes of a `CheckboxGroup` and the − / + buttons of a `NumberField` stand further apart. Lists and forms can get longer on a phone. With a mouse this does not change.
+  - `KanbanColumn` is opaque, and cards placed directly in it stand 8px apart. A gap or background of your own that made up for this can go.
+  - A labelled `Switch` starts on the line of the fields above it, 4px earlier. The thumb of a switch that is off is white with a light brand color too.
+  - A `Status` label without a `category` (the plain one, with a dot) is 20px high instead of 24px. `size="md"` gives the old height.
+  - A `SidebarItem` count with `countTone="quiet"` stays plain text on the current row.
+  - `StatCard` shows a long number smaller in a narrow card instead of on two lines. `PropertyGrid columns={2}` and a calendar with several months become one column where two do not fit.
+  - A long plain title of a `RecordDrawer` takes more lines, and a `RecordDrawer` or `Peek` of size `sm`, `md` or `record` fills a phone.
+  - In a narrow place the buttons of a `PageBar` take a row of their own.
+  - The default info color is a little darker and the success tint a little lighter in light mode. The tints of your own status colors can change a little.
+  - The marks of a `ConversationOutline` stand 24px apart instead of 14px.
+  - `AvatarGroup` shows the whole initials, and the first breadcrumb lines up with the edge of the page.
+  - In right-to-left pages `ComboChart` and horizontal bar charts are mirrored, and menus, dialogs and other layers follow the direction of the part of the page they open from.
+
+### Patch Changes
+
+- 9de02ab: `AvatarGroup` shows the whole initial of a covered avatar at the sizes `xs`, `sm` and `md`.
+- fd8c88d: The text of the first breadcrumb lines up with the edge of the page; only its hover area sticks out.
+- 9e846fd: A `Calendar` on a phone spreads its days over its full width. Two of its buttons have the year that they show in their name. The month button is "Choose month, October 2026", and the year button of the year view is "Back to days, 2026", before "Back to days". Tests that look for the old names need the year. The second name is a new message, `Back to days, {year}`: an app that translates the Kit adds it, or that button is in English.
+- a7e216b: A button in `CardAction`, alone or beside a badge, is centered on the title of the card.
+- ee4f8b7: Charts with upright bars, such as `ComboChart`, fade at the edge when there is more to scroll to. `scroll-fade-x` fades the correct edge in right-to-left pages.
+- 9b6377b: `CollapsibleCard` and `SetupChecklist` keep the arrow on the title's line in a narrow card. The summary sits beside the title and moves below it only when there is no room. It now has its own `data-slot="collapsible-card-summary"` and is no longer inside `card-action`.
+- 3cd2a55: `ComboChart` mirrors its lines in a right-to-left page, so every point stands on its own bar, and gives lines and points a wider edge in the page color, so they show on a bar of the same hue.
+- cb3245b: The docs and your editor no longer call `selectedKey`, `defaultSelectedKey` and `onSelectionChange` of `ComboBox` deprecated. They are the props to use.
+- d1c544a: The list of ComboBox, MultiComboBox and RecipientField stays open when focus scrolls the field into view. Before, the page or box around the field scrolled and the list closed as it opened. Scrolling yourself still closes it.
+- b3512cf: `CommandEmpty` is no longer in the page a server sends: it said that nothing was found until the page became interactive.
+- 39486dc: A `CommandItem` with a `description` has room above and below its two lines.
+- 6e2faf6: Each component has sample code that is complete as it is: its page in the docs starts with a `Sample` where no example could be pasted without changes. Agents can now compose 75 more components, such as `Accordion`, `Steps`, `TimeField` and `SidebarAction`, because the manifest offers a valid tree for them.
+- 315e476: Group headings of a `DataTable` start in line with the cells below them, also in a card, and are no longer almost black in the dark theme.
+- 07c4158: Rows of a `DataTable` that is loading have a name for screen readers.
+- 324e4c0: The docs of `DataTable` say how to name its rows by another column than the first: `narrowColumns={{ client: "title" }}`. It works at every width.
+- d8b0e1f: `EditableTitle` without `align` follows the text alignment of its parent.
+- 7b021c7: A `Sidebar` with many items draws in about half the time: one tooltip serves all icons of the rail. `SegmentedControl` and `KanbanBoard` no longer make the browser lay out the page for each of them when they start.
+- 7b021c7: The examples of `FieldLabel` use the Kit's `Input`, and a React Aria `ColorField` for a field that the Kit has none for. They showed React Aria's `TextField`, which has the name of the Kit's and works in another way.
+- 0d7358d: `FileDropZone` writes its limit as "Maximum 5 MB per file." instead of "Maximum 5000000 bytes per file." New messages to translate: `Maximum {size} per file.` and `{file}: larger than {size}.` A translation of the two earlier messages still shows until you add these.
+- 30ce6cb: `npx @revido/kit init` adds the package to an app that does not list it, in the version that is running and with the app's own package manager. In an app that names none yet, that is the one that runs the command, as in `pnpm dlx`, `yarn dlx` or `bunx`. It shows the command and asks first. When that fails, or the folder has no package.json, it writes nothing and prints the command to run. It looks for installed packages no further up than the root of the repository. With Yarn, which does not add peer packages, it adds `lucide-react` and `motion` too. Without a terminal to ask in, as for an agent or in CI, it fails and asks for `--yes`; before, it did nothing and reported success.
+- 9b5696e: `KanbanColumn` is opaque, so a colored page or a dragged card no longer shows through it.
+- 1112b7d: `KanbanEmptyState` shows its message and its add button together. With `onAction`, the message was dropped. Pass `message=""` to keep only the button.
+- 1a79efb: `KanbanBoard` shows its whole focus ring; the box around it cut it off.
+- 646ac7a: `KanbanColumn` keeps cards placed directly in it 8px apart; they touched before. Cards in a wrapper of your own keep that wrapper's gap.
+- d76094a: `Sidebar`, `PageBar`, `ResponsivePanel` and `DateRangePicker` change to their phone layout at the same width as the classes `sm:` and `md:`, also when the browser has a larger font. Before, they counted in pixels, so between the two widths a page could have half of each layout. With the usual 16px nothing changes. A test that fakes `matchMedia` for these widths now gets `(min-width: 48rem)` instead of `(min-width: 768px)`.
+- 2257739: The drag handle of a `ListView` row has a name while reordering is disabled.
+- a1be0f6: `ListView` documents `disallowEmptySelection`, which keeps the selected row selected when it is pressed again.
+- 68bc686: Popover, Menu, ContextMenu, Select, ComboBox, MultiComboBox, DatePicker, Dialog, Sheet, Peek and Tooltip read in the direction of the part of the page they open from. Before, a layer opened from a right-to-left part of a left-to-right page was left to right, and it lined up with the wrong edge.
+- f30e00e: A `Menu` inside a `Popover` no longer crashes the page: it becomes the list of that popover. `Menu` alone in `MenuTrigger` is still the simplest way.
+- 08dbc33: `PageBar` is a banner only where a banner may stand, outside `<main>`; inside it no longer adds one. In a narrow place its buttons take a row of their own instead of being cut off. A test that finds the bar by the role `banner` inside `<main>` can use `[data-slot=page-bar]`.
+- 7b021c7: A long `accessory` of a page no longer covers the buttons in `PageBar`: it is cut off before them.
+- 2233c27: `PropertyGrid columns={2}` becomes one column where two do not fit, instead of two that overlap.
+- 7b021c7: `RangeCalendar` and `Calendar` with several months put them below each other where the place is too narrow, such as on a phone; they were wider than the screen. On a phone `RangeCalendar` fills its place without `w-full`.
+- 4905d04: A long plain `title` of a `RecordDrawer` goes on over more lines instead of being cut off.
+- 2e38a3a: A `RecordDrawer` or `Peek` of size `sm`, `md` or `record` fills a phone. `sm` left a strip beside it that nobody could use.
+- 4779428: The resize handle of `Peek` and `RecordDrawer` is part of the dialog, so screen readers reach it.
+- 72d4e37: The docs of ImageViewer, FileDropZone and RecordChip point to related components that exist: AttachmentList, AttachmentChip and Editor.
+- 480e86a: The `no-kit-restyle` message puts class names and suggested props in backticks.
+- 09ef5c6: The fades of charts, `KanbanBoard`, page actions and the message composer also show in browsers without scroll timelines.
+- d4bc7ae: A `SegmentedControl` whose options get narrower, as when its web font arrives, no longer keeps a fade at its edge as if there were more options to scroll to. One whose options get wider keeps the chosen one in sight.
+- 533279d: A `SegmentedControl` wider than its place scrolls before scripts run too, so a server-rendered page on a small phone is no longer pushed wider. In right-to-left pages it brings the selected option into view, clear of the fade.
+- 6cacbd1: The docs and your editor no longer call `selectedKey`, `defaultSelectedKey` and `onSelectionChange` of `Select` deprecated. They are the props to use.
+- 01662b7: `revido-kit/no-misuse` no longer calls a `Select` or `ComboBox` a dead control when its `SelectItem`s are links (`href`), or when its options are not written out where the lint rule looks.
+- c467801: The name of `SidebarAccount` for screen readers has both lines that it shows. Tests that look for the name alone need the second line too.
+- c99cb3e: A `SidebarItem` count with `countTone="quiet"` stays plain text on the current row. Before, it turned into a solid chip in the brand color, which looked like something that needs attention.
+- 715cc99: Small marks are at least 24px to press with a mouse: the parts of `StackedBarChart` and `GroupedBarChart`, the segments of a date or time field, the marks of `ConversationOutline` and the operator of a filter chip. The charts and date fields look the same. The marks of `ConversationOutline` stand 24px apart instead of 14px, and its list scrolls where they do not fit.
+- 852df6a: Smaller downloads. `revidoFont` preloads only the upright font; the italic loads once a page shows italic text. `MessageCopyButton` and `MessageEditButton` no longer bring the rest of the chat code along. `Sheet`, `Peek` and `Calendar` import `motion/react-m`, so webpack leaves out the parts of Motion that the Kit does not use.
+- d4bc7ae: Pages that a server sends are smaller again. The classes for the press area on touch screens, the states of a field, the header of a `Card` and the stacked rows of a `DataTable` have short names now instead of long selectors on every element. Nothing looks different.
+- d550251: `StackedBarChart` no longer cuts off its last bar or a total in a narrow card, and a chart with `orientation="horizontal"` (also `BarChart` and `GroupedBarChart`) is mirrored as a whole in a right-to-left page.
+- 08dbc33: `StatCard` keeps a number whole in a narrow card: it gets smaller instead of breaking in the middle.
+- 4b9c703: A `StatusLabel`, and `Status` with `variant="label"`, stands on the baseline of the text beside it. For that, a `Status` label with a dot is now 20px high, the height of a line of text, instead of 24px; `size="md"` gives the old height. A badge or status label alone in `CardAction` is centered on the card's title.
+- 0ea242d: Info and success text reads on its own tint over every surface (4.5:1): the default info color is a little darker and the success tint a little lighter in light mode. For the status colors of a theme, the tint is as strong as its text allows. A hovered `Notice` or `InlineStatus` with an action turns its text to the default color.
+- 7b021c7: `ImageViewer` reads in the direction of the part of the page it opens from. In right-to-left text the left arrow key shows the next image, as the buttons do. The arrow keys and the chevron of a submenu follow the direction of the menu, not of the language.
+- 65c5890: A `Switch` with a label starts on the line of the fields above it. Before, it started 4px further in. Its description lines up with its label in every size, and a `Switch` without a label has 44px to press on touch screens.
+- 204b77c: The thumb of a `Switch` stays in its track in right-to-left text. With a light brand color, a switch that is off has the same white thumb as in any other theme; before, it was black.
+- b9bbf11: `DataTable` names a header cell that shows nothing: "Actions" for the actions of a row, "Selection" for checkboxes of your own. The hidden header of a stacked table is no longer a scroll area the keyboard cannot reach. Translate the new messages `Actions` and `Selection`.
+- 7dcbb1e: `TimeSlotPicker` leaves as much room between its label and the first part of the day as between the parts.
+- 0413f78: Toasts keep their styles under a Content-Security-Policy without `unsafe-inline`. They take the nonce of `<meta property="csp-nonce">`, else that of the scripts of the page.
+- ba44132: On touch screens a `Switch` with a label is 44px high to press, and so is each `Radio` of a `RadioGroup` with a label or description: its options stand further apart there. In a `RadioGroup` without either, the layout stays and each option reaches 4px above and below itself. A `Checkbox`, `Radio` or `RadioGroupItem` without a label reaches 6px around itself. In a selectable `DataGrid` the whole cell presses its checkbox. With a mouse nothing changes.
+- 3e05860: On touch screens, text fields, comboboxes, the links of `Breadcrumbs` and the days of a one-month calendar are 44px high to press. Fields and links look the same; the days are drawn larger, where a phone has the room. Nothing changes with a mouse.
+
+  For this the input of a `TextField` and of a `PhoneField` now stands in an extra `<div data-slot="field-touch-area">`, as wide as the field. CSS or a test that expects the input directly inside the field, such as `[data-slot=text-field] > input`, needs that step. `fieldInputClassName`, for a field you compose yourself, is the same as before.
+
+- 0aadcc1: On touch screens a `MenuItem` is 44px high and a labelled `Checkbox` is 44px high to press. The boxes of a `CheckboxGroup` stand further apart there, so that their areas do not overlap.
+- cdcd7d6: On touch screens `SegmentedControl`, `Tab`, `Select`, `ColorPicker`, the − / + buttons of `NumberField`, the clear button of `SearchField`, the sort buttons of `DataTable` and `CommandItem` are 44px high to press. They look as before, except that the − / + buttons stand further apart where the field has room, and a `CommandItem` and the header of a `DataTable` are 44px high. With a mouse nothing changes.
+- The range and the selection count in the footer of a `Pagination` or `DataTable` keep their word order when English text stands in a right-to-left page.
+
 ## 0.43.1
 
 ### Patch Changes

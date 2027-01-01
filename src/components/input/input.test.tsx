@@ -237,6 +237,14 @@ describe("TextField prefix, suffix, and copyable", () => {
     );
     expect(screen.getByRole("button", { name: "Copiar API Key" })).toBeDisabled();
   });
+
+  it("can leave out the mark of a required field, which stays required", () => {
+    const { container, rerender } = render(<KitProvider><TextField label="Email" isRequired /></KitProvider>);
+    expect(container.querySelector("label")).toHaveAttribute("data-required", "true");
+    rerender(<KitProvider><TextField label="Email" isRequired hideRequiredMark /></KitProvider>);
+    expect(container.querySelector("label")).not.toHaveAttribute("data-required");
+    expect(screen.getByRole("textbox", { name: "Email" })).toBeRequired();
+  });
 });
 
 describe("touch", () => {

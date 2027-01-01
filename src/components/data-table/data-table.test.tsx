@@ -730,6 +730,21 @@ describe("DataTable", () => {
       expect(onRowSelectionChange).toHaveBeenLastCalledWith({ a: true, b: true });
     });
   });
+
+  it("starts group headings where the cells start", () => {
+    const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} renderGroupHeader={(row) => row.role} />);
+    const heading = container.querySelector('[data-slot="data-table-group"] td')!;
+    expect(heading).toHaveClass("px-4", "card-flush:px-(--card-inset)", "bg-muted");
+    expect(screen.getByRole("rowheader", { name: "Ada" })).toHaveClass("px-4", "card-flush:ps-(--card-inset)");
+  });
+
+  it("names the rows by the title column, and by what is going on while loading", () => {
+    const { rerender } = render(<DataTable aria-label="People" data={DATA} columns={columns} narrowColumns={{ role: "title" }} />);
+    expect(screen.getByRole("rowheader", { name: "Engineer" })).toBeInTheDocument();
+    expect(screen.queryByRole("rowheader", { name: "Ada" })).toBeNull();
+    rerender(<DataTable aria-label="People" data={DATA} columns={columns} loading loadingRows={2} />);
+    expect(screen.getAllByRole("rowheader", { name: "Loading" })).toHaveLength(2);
+  });
 });
 
 describe("column headers that show nothing", () => {

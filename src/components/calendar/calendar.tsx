@@ -60,10 +60,23 @@ function useCalendarState(): { state: AnyCalendarState | RangeState; range: Rang
 
 const touchHeight = "pointer-coarse:h-(--size-step-11)";
 const touchSquare = "pointer-coarse:size-(--size-step-11)";
-/** The days of one month take 44px where seven of them fit the screen, and never less than they have with a mouse. */
-const touchDay = "pointer-coarse:size-[clamp(var(--size-step-9),calc((100vw_-_var(--size-step-16))/7),var(--size-step-11))]";
-/** Several months side by side only take the room with `size="lg"`, where the app counts on it. */
-const touchDaySize = ({ isLarge, multiMonth }: Pick<CellContext, "isLarge" | "multiMonth">) => isLarge ? touchSquare : multiMonth ? undefined : touchDay;
+/**
+ * How large a day is on touch screens. The days of one month take 44px where seven of them fit the screen, and never less
+ * than they have with a mouse (`fit`). Several months side by side only take the room with `size="lg"`, where the app
+ * counts on it.
+ */
+const dayTouchSize = ({ isLarge, multiMonth }: Pick<CellContext, "isLarge" | "multiMonth">) => isLarge ? "large" : multiMonth ? "same" : "fit";
+const touchDay = {
+  large: touchSquare,
+  fit: "pointer-coarse:size-[clamp(var(--size-step-9),calc((100vw_-_var(--size-step-16))/7),var(--size-step-11))]",
+  same: undefined,
+};
+/** The cell around the day is as wide as its column, so this is its least width. */
+const touchCell = {
+  large: "pointer-coarse:h-(--size-step-11) pointer-coarse:min-w-(--size-step-11)",
+  fit: "pointer-coarse:h-[clamp(var(--size-step-9),calc((100vw_-_var(--size-step-16))/7),var(--size-step-11))] pointer-coarse:min-w-[clamp(var(--size-step-9),calc((100vw_-_var(--size-step-16))/7),var(--size-step-11))]",
+  same: undefined,
+};
 
 const iconButtonBase = cn(
   "inline-flex size-(--size-step-7) cursor-pointer items-center justify-center rounded-button text-foreground-tertiary outline-none",
@@ -120,7 +133,6 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
   const dateText = useDateText();
   const iconButtonClassName = cn(iconButtonBase, touchSquare);
   const { start, end } = state.visibleRange;
-  const month = dateText.month(start, "long");
   const title = rangeTitle(dateText, start, end);
   const titleParts = dateText.monthYearParts(start);
   // React Aria names these buttons itself, in its own languages.
@@ -146,7 +158,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
           </AriaButton>
         ) : null}
         {view === "day" ? (
-          <Caption label={t("Choose month, {month}", { month })} expanded={false} onPress={() => setView("month")}>
+          <Caption label={t("Choose month, {month}", { month: dateText.monthYear(start) })} expanded={false} onPress={() => setView("month")}>
             <span className="whitespace-nowrap capitalize">
               {titleParts.map((part, index) => (
                 <span key={index} className={part.type === "year" ? "font-normal tabular-nums text-foreground-tertiary" : undefined}>
@@ -157,7 +169,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
           </Caption>
         ) : (
           <Caption
-            label={view === "month" ? t("Choose year, {year}", { year: start.year }) : t("Back to days")}
+            label={view === "month" ? t("Choose year, {year}", { year: start.year }) : `${t("Back to days")}, ${start.year}`}
             expanded={view === "year"}
             onPress={() => setView(view === "month" ? "year" : "day")}
           >
@@ -311,8 +323,8 @@ function cellClassName(state: CalendarCellRenderProps, date: CalendarDate, { ran
   const rowStart = weekday === 0 || date.day === 1;
   const rowEnd = weekday === 6 || date.day === date.calendar.getDaysInMonth(date);
   return cn(
-    "group/cell relative flex size-(--size-step-9) cursor-pointer items-center justify-center outline-none",
-    touchDaySize({ isLarge, multiMonth }),
+    "group/cell relative flex h-(--size-step-9) w-full min-w-(--size-step-9) cursor-pointer items-center justify-center outline-none",
+    touchCell[dayTouchSize({ isLarge, multiMonth })],
     inBand && !isSelectionStart && !isSelectionEnd && "bg-primary-subtle",
     // Range ends: the band starts/stops at the middle of the cell, behind the cobalt cap.
     inBand && isSelectionStart && "bg-linear-to-r rtl:bg-linear-to-l from-transparent from-50% to-primary-subtle to-50%",
@@ -344,7 +356,7 @@ function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { rang
   const muted = isDisabled || isUnavailable || isOutsideMonth;
   return cn(
     "relative flex size-(--size-step-9) items-center justify-center rounded-pill text-body tabular-nums",
-    touchDaySize({ isLarge, multiMonth }),
+    touchDay[dayTouchSize({ isLarge, multiMonth })],
     "transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard",
     !isCap && (isWeekend(date, locale) ? "text-foreground-secondary" : "text-foreground"),
     !isCap && !muted && isHovered && (isSelected ? "bg-background-selected" : "bg-background-hover"),
@@ -393,7 +405,7 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
   const month = state.visibleRange.start.add({ months: offset });
   const monthLabel = dateText.monthYear(month);
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 max-sm:flex-1">
       {label ? (
         <div aria-hidden className="text-center text-xs font-medium capitalize text-foreground-secondary">
           {monthLabel}
@@ -402,7 +414,8 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
       <CalendarGrid
         offset={{ months: offset }}
         weekdayStyle="short"
-        className="border-collapse [&_td]:p-0 [&_td]:py-0.5"
+        // On a phone the calendar is as wide as its place, and the days spread over it.
+        className="border-collapse max-sm:w-full [&_td]:p-0 [&_td]:py-0.5"
         // React Aria's own label wins over a prop, so its month is replaced on the element.
         {...(dateText.isTranslated ? { render: (props) => <table {...props} aria-label={props["aria-label"]?.replace(dateText.nativeMonthYear(month), () => monthLabel)} /> } : {})}
       >

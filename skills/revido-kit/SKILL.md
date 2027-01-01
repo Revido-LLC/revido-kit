@@ -108,6 +108,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 | "This dialog is short, so I centre its title." | Titles of dialogs, sheets and alert dialogs start at the same edge everywhere; `revido-kit/no-kit-restyle` reports alignment classes on them. | Remove `text-center` / `justify-center`. An icon before the text in `DialogTitle` gets its own gap. |
 | "I draw a tinted box for this message." | A message is a `Callout` (in a region) or a `Notice` (one line). Both are Cards with the tone in an `IconTile`. | Use `<Callout tone="warning" title="…">`; never a hand-made coloured box. |
 | "I hide table columns on a phone, or let the table scroll." | `DataTable` turns its rows into a readable list on a phone by itself. | Say where a value goes with `narrowColumns={{ status: "end", points: "hidden" }}`. |
+| "The first column of my table is a time, so that is what its rows are called." | Screen readers name a row by its `title` column. | Point to the column that says what the row is: `narrowColumns={{ client: "title" }}`. |
 | "Compose isn't flexible enough without a `valueFormatter` callback." | Functions cannot serialize in `PageSpec` JSON and are stripped as unsupported. | Pass formatted string props (`valueText`, `caption`) and kebab `IconName` strings. |
 
 ## This is NOT shadcn/Radix

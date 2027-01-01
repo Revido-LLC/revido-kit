@@ -238,6 +238,7 @@ export const runtimeManifest: RuntimeManifest = {
           "closeOnConfirm": {"type":"boolean"},
           "isOpen": {"type":"boolean"},
           "defaultOpen": {"type":"boolean"},
+          "finalFocusRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app."},
           "className": {"type":"string"}
         },
         "additionalProperties": false,
@@ -649,6 +650,7 @@ export const runtimeManifest: RuntimeManifest = {
           "eyebrow": {"x-kit":"node"},
           "description": {"x-kit":"node"},
           "header": {"x-kit":"node"},
+          "layout": {"type":"string","enum":["split","centered"]},
           "aside": {"x-kit":"node"},
           "footer": {"x-kit":"node"},
           "children": {"x-kit":"node"},
@@ -5761,8 +5763,10 @@ export const runtimeManifest: RuntimeManifest = {
             ]
           },
           "title": {"x-kit":"node"},
+          "headingLevel": {"type":"number","enum":[1,2,3,4,5,6]},
           "description": {"x-kit":"node"},
           "actionLabel": {"type":"string"},
+          "action": {"x-kit":"node"},
           "actionVariant": {"anyOf":[{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}]},
           "isActionDisabled": {"type":"boolean"},
           "actionDisabledReason": {"type":"string"},
@@ -5777,7 +5781,7 @@ export const runtimeManifest: RuntimeManifest = {
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes"},
-      "slots": ["title","description","children"],
+      "slots": ["title","description","action","children"],
       "events": [{"name":"onAction"}],
       "actions": []
     },
@@ -13269,6 +13273,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "labelAction": {"x-kit":"node"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},

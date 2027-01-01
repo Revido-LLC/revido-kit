@@ -35,6 +35,7 @@ owns the label and error rendering.
 | `description` | `ReactNode` |  | Helper text under the field (linked via aria-describedby). |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only. |
 | `errorMessage` | `ReactNode \| ((validation: ValidationResult) => ReactNode)` |  | Shown when the field is invalid; defaults to the browser/validator message. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field. The field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction="Optional"`. |
 | `inputClassName` | `string` |  | Classes for the input/textarea element (className styles the wrapper). |
 | `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
 | `labelAction` | `ReactNode` |  | Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). |
@@ -120,6 +121,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Without one, pass `aria-label`."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
+      "default": false
     },
     "labelAction": {
       "x-kit": "node",

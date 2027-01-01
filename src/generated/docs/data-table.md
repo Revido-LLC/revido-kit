@@ -39,7 +39,7 @@
 | `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
 | `footerDataAttributes` | `DataTableDataAttributes` |  | Domain metadata on the totals row. |
-| `getRowLabel` | `((row: TData) => string)` |  | Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. |
+| `getRowLabel` | `((row: TData) => string)` |  | Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`. |
 | `hidePagination` | `boolean` | `false` | Omit the built-in footer when the application owns a separate Pagination. |
 | `hideSelectionSummary` | `boolean` | `false` | Hides the table's own "n selected" summary in the footer, for when a `BulkActionBar` (or other UI) already shows the count. Selection itself is unchanged. |
 | `isRowDisabled` | `((row: TData) => boolean)` |  | Disable interactions on auxiliary data rows such as totals and empty placeholders. |
@@ -49,7 +49,7 @@
 | `manualPagination` | `boolean` | `false` | Data already contains the current page; do not slice it again. |
 | `manualSorting` | `boolean` | `false` | Preserve application/server row order while reporting header sort changes. |
 | `maxHeight` | `DataTableMaxHeight` |  | Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside. Turns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly. Accepts rem, vh, dvh, a CSS variable or calc(), for example "32rem" or "calc(100dvh - 12rem)". |
-| `narrowColumns` | `Readonly<Partial<Record<string, DataTableNarrowPlace>>>` |  | Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned number has the name of its column before it, and a last column with row actions stands beside the title. Use `end` for the one value people look for, such as an amount. |
+| `narrowColumns` | `Readonly<Partial<Record<string, DataTableNarrowPlace>>>` |  | Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned number has the name of its column before it, and a last column with row actions stands beside the title. Use `end` for the one value people look for, such as an amount. The `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the first column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: "title" }}`. |
 | `narrowLayout` | `"stack" \| "scroll"` | `` "stack", or "scroll" with `stickyFirstColumn` `` | What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the rows into a list without a frame: the first column is the title, the other values follow in one line, and a menu above sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for tables that are read across columns. |
 | `onPaginationChange` | `((pagination: PaginationState) => void)` |  | Atomic page/size change; adapt pageIndex + 1 to a one-based URL page. |
 | `onRowAction` | `((row: TData) => void)` |  | Activate a record through React Aria pointer/keyboard row actions. |
@@ -120,6 +120,16 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <DataTable aria-label="Invoices" data={invoices} columns={columns} columnAlign={{ amount: "end" }}
   narrowColumns={{ amount: "end", status: "end", due: "labelled" }} />
+```
+
+### Rows named by another column
+
+The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: "title" }}`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Sessions" data={sessions} columns={columns} narrowColumns={{ client: "title", status: "end" }} />
 ```
 
 ### In a card
@@ -436,7 +446,7 @@ const columns = helper.columns([
           "hidden"
         ]
       },
-      "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount."
+      "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
     },
     "stickyFirstColumn": {
       "type": "boolean",
@@ -555,7 +565,7 @@ const columns = helper.columns([
     },
     "getRowLabel": {
       "x-kit-unsupported": "Function or render prop; needs app code.",
-      "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
+      "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`."
     },
     "isRowDisabled": {
       "x-kit-unsupported": "Function or render prop; needs app code.",
@@ -885,6 +895,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 ## Candidates
 
 - `data-table/team-members-and-roles` — Point each column at a field with accessorKey when the cells only show plain text.
+- `data-table/rows-named-by-another-column` — The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: "title" }}`.
 
 ## Unsupported props
 

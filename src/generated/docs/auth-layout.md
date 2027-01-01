@@ -31,12 +31,13 @@ authentication in the app. Use Page inside an authenticated app shell.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `title` (required) | `ReactNode` |  | Page heading: the page's single h1, unless `headingLevel` says otherwise. |
-| `aside` | `ReactNode` |  | Optional supporting content, visible beside the form on wide screens. |
+| `aside` | `ReactNode` |  | Optional supporting content, visible beside the form on wide screens. Only with the `split` layout. |
 | `description` | `ReactNode` |  | Explain the current step, rather than repeating general product copy. |
 | `eyebrow` | `ReactNode` |  | Short context above the heading, such as “Get started”. |
 | `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. |
 | `header` | `ReactNode` |  | Product identity and utilities, such as a theme switch. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main. |
+| `layout` | `"split" \| "centered"` | `"split"` | `split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle at every width, for a short form without an `aside`. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -51,6 +52,18 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <AuthLayout title="Welcome back" eyebrow="Sign in" description="Continue to your workspace." header={<Brand />} footer={<PrivacyLinks />}>
   <SignInCard />
+</AuthLayout>
+```
+
+### Centered
+
+`layout="centered"` keeps the title and the form in one column in the middle at every width, for a short form with nothing beside it.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<AuthLayout layout="centered" title="Check your email" description="Enter the address you signed up with." header={<Brand />}>
+  <EmailForm />
 </AuthLayout>
 ```
 
@@ -126,9 +139,18 @@ Usage fragment · Supply the application values shown below.
       "x-kit": "node",
       "description": "Product identity and utilities, such as a theme switch."
     },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "split",
+        "centered"
+      ],
+      "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
+      "default": "split"
+    },
     "aside": {
       "x-kit": "node",
-      "description": "Optional supporting content, visible beside the form on wide screens."
+      "description": "Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."
     },
     "footer": {
       "x-kit": "node",

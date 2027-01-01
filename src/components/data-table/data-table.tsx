@@ -221,6 +221,9 @@ export interface DataTableProps<TData extends { id: string }> {
    * or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned
    * number has the name of its column before it, and a last column with row actions stands beside the title.
    * Use `end` for the one value people look for, such as an amount.
+   *
+   * The `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the
+   * first column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: "title" }}`.
    */
   narrowColumns?: Readonly<Partial<Record<string, DataTableNarrowPlace>>>;
   /** Pin the first data column and any selection column during horizontal scroll. */
@@ -271,7 +274,7 @@ export interface DataTableProps<TData extends { id: string }> {
   onRowAction?: (row: TData) => void;
   /** Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. */
   onRowPress?: (row: TData, event: DataTableRowPressEvent) => void;
-  /** Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. */
+  /** Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`. */
   getRowLabel?: (row: TData) => string;
   /** Disable interactions on auxiliary data rows such as totals and empty placeholders. */
   isRowDisabled?: (row: TData) => boolean;
@@ -689,7 +692,7 @@ export function DataTable<TData extends { id: string }>({
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
                 const place = narrowPlace(cellIndex).place;
-                return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-4", edge(cellIndex), end && "text-end", stackedCell, stacks && (place === "title" ? stackedTitle : place === "lead" ? stackedLead : cn("stacked:order-4 stacked:py-0.5", place === "hidden" && "stacked:hidden")), cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3", place === "title" && "stacked:w-2/3", place === "lead" && "stacked:min-w-(--size-step-6)")} />{place === "title" ? <span className="sr-only">{t("Loading")}</span> : null}</Cell>;
+                return <Cell key={header.id} style={columnStyle(cellIndex, header.column.id)} className={cn("border-b border-border-subtle px-4", edge(cellIndex), end && "text-end", stackedCell, stacks && (place === "title" ? stackedTitle : place === "lead" ? stackedLead : cn("stacked:order-4 stacked:py-0.5", place === "hidden" && "stacked:hidden")), cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3", place === "title" && "stacked:w-2/3", place === "lead" && "stacked:min-w-(--size-step-6)")} />{cellIndex === titleIndex ? <span className="sr-only">{t("Loading")}</span> : null}</Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);
@@ -700,7 +703,7 @@ export function DataTable<TData extends { id: string }>({
               const stickyBottom = row.original.id === stickyBottomRowId;
               return [
               groupHeader != null && groupHeader !== false ? <Row key={`${auxiliaryRowPrefix}-group-${row.id}`} id={`${auxiliaryRowPrefix}-group-${row.id}`} data-slot="data-table-group" className="stacked:block" isDisabled>
-                <Cell colSpan={columnCount} className={cn("border-b border-border px-3 py-2 stacked:block stacked:px-4", tableStyle.groupHeader)}>{groupHeader}</Cell>
+                <Cell colSpan={columnCount} className={cn("border-b border-border px-4 py-2 card-flush:px-(--card-inset) stacked:block stacked:px-4", tableStyle.groupHeader)}>{groupHeader}</Cell>
               </Row> : null,
               <Row
                 {...rowDataAttributes?.(row.original)}

@@ -103,4 +103,35 @@ describe("useConfirm", () => {
     expect(() => render(<App />)).toThrow("useConfirm needs a KitProvider around the app");
     quiet.mockRestore();
   });
+
+  it("stays open when the work fails, says so, and tries again", async () => {
+    show();
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const failure = new Error("offline");
+    const onConfirm = vi.fn().mockRejectedValueOnce(failure).mockResolvedValueOnce(undefined);
+    const answered = vi.fn();
+    void ask({ onConfirm }).then(answered);
+    press("Confirm");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't complete the action. Try again.");
+    expect(quiet).toHaveBeenCalledWith(failure);
+    quiet.mockRestore();
+    const confirmButton = screen.getByRole("button", { name: "Confirm" });
+    expect(confirmButton).not.toBeDisabled();
+    expect(answered).not.toHaveBeenCalled();
+    press("Confirm");
+    await waitFor(() => expect(answered).toHaveBeenCalledWith(true));
+    expect(onConfirm).toHaveBeenCalledTimes(2);
+    await isGone();
+  });
+
+  it("hands the error to the app, also of work that throws at once", async () => {
+    show();
+    const failure = new Error("offline"), onError = vi.fn();
+    const answer = ask({ onConfirm: () => { throw failure; }, onError });
+    press("Confirm");
+    await waitFor(() => expect(onError).toHaveBeenCalledWith(failure));
+    expect(screen.queryByRole("alert")).toBeNull();
+    press("Cancel");
+    await expect(answer).resolves.toBe(false);
+  });
 });

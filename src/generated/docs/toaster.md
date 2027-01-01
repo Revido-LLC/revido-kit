@@ -16,6 +16,9 @@ ideally with an Undo action instead of a confirm dialog. Not for errors
 that need action (inline error or `AlertDialog`) or persistent state
 (banner / empty state).
 
+With a Content-Security-Policy without `unsafe-inline` its styles take the nonce of the page, from
+`<meta property="csp-nonce" content="…">` or from a script that has one.
+
 ## When to use
 
 - Brief confirmation of something the user just did (saved, sent, archived).

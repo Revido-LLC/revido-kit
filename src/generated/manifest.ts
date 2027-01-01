@@ -847,6 +847,10 @@ export const manifest: KitManifest = {
           "closeOnConfirm": {"type":"boolean","description":"Close after onConfirm resolves. Set false when the app closes only after a successful save.","default":true},
           "isOpen": {"type":"boolean","description":"Controlled open state (only when not inside a `DialogTrigger`)."},
           "defaultOpen": {"type":"boolean","description":"Starts open, when uncontrolled."},
+          "finalFocusRef": {
+            "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+            "description": "Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row."
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -940,7 +944,8 @@ export const manifest: KitManifest = {
       "unsupported": [
         {"prop":"onConfirm","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onCancel","reason":"Event handler; use component events/actions with an app binding."},
-        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}
+        {"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."},
+        {"prop":"finalFocusRef","reason":"React refs point to mounted objects; wire them in the app."}
       ]
     },
     {
@@ -1793,7 +1798,13 @@ export const manifest: KitManifest = {
           "eyebrow": {"x-kit":"node","description":"Short context above the heading, such as “Get started”."},
           "description": {"x-kit":"node","description":"Explain the current step, rather than repeating general product copy."},
           "header": {"x-kit":"node","description":"Product identity and utilities, such as a theme switch."},
-          "aside": {"x-kit":"node","description":"Optional supporting content, visible beside the form on wide screens."},
+          "layout": {
+            "type": "string",
+            "enum": ["split","centered"],
+            "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
+            "default": "split"
+          },
+          "aside": {"x-kit":"node","description":"Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."},
           "footer": {"x-kit":"node","description":"Optional reassurance or legal links below the content."},
           "children": {"x-kit":"node"},
           "className": {
@@ -8035,7 +8046,7 @@ export const manifest: KitManifest = {
             "type": "object",
             "properties": {},
             "additionalProperties": {"type":"string","enum":["title","meta","labelled","end","hidden"]},
-            "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount."
+            "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
           },
           "stickyFirstColumn": {"type":"boolean","description":"Pin the first data column and any selection column during horizontal scroll.","default":false},
           "stickyHeader": {
@@ -8092,7 +8103,7 @@ export const manifest: KitManifest = {
           "loadingRows": {"type":"number","description":"Placeholder row count while loading.","default":5},
           "getRowLabel": {
             "x-kit-unsupported": "Function or render prop; needs app code.",
-            "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
+            "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`."
           },
           "isRowDisabled": {
             "x-kit-unsupported": "Function or render prop; needs app code.",
@@ -8244,6 +8255,21 @@ export const manifest: KitManifest = {
                 {"id":"lena","name":"Lena Fischer","role":"Project lead"}
               ],
               "columns": [{"accessorKey":"name","header":"Name","enableSorting":true},{"accessorKey":"role","header":"Role"}]
+            }
+          }
+        },
+        {
+          "id": "data-table/rows-named-by-another-column",
+          "description": "The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: \"title\" }}`.",
+          "element": {
+            "type": "DataTable",
+            "props": {
+              "aria-label": "Sessions",
+              "className": "w-full max-w-2xl",
+              "hidePagination": true,
+              "data": [{"id":"1","time":"09:00","client":"Harbor Studio","status":"Booked"},{"id":"2","time":"10:30","client":"North Studio","status":"Open"}],
+              "columns": [{"accessorKey":"time","header":"Time"},{"accessorKey":"client","header":"Client"},{"accessorKey":"status","header":"Status"}],
+              "narrowColumns": {"client":"title","status":"end"}
             }
           }
         }
@@ -12743,8 +12769,18 @@ export const manifest: KitManifest = {
             ]
           },
           "title": {"x-kit":"node","description":"Short headline (one line)."},
+          "headingLevel": {
+            "type": "number",
+            "enum": [1,2,3,4,5,6],
+            "description": "Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading.",
+            "default": 3
+          },
           "description": {"x-kit":"node","description":"One supporting sentence."},
           "actionLabel": {"type":"string","description":"Label for the optional primary action. Requires `onAction`."},
+          "action": {
+            "x-kit": "node",
+            "description": "Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size=\"sm\"` as the built-in one does."
+          },
           "actionVariant": {
             "anyOf": [{"type":"string","enum":["primary","secondary","outline","primary-outline","ghost","quiet","danger","link"]},{"type":"null"}],
             "description": "Quiet secondary actions suit record sections; pages default to primary.",
@@ -12771,7 +12807,7 @@ export const manifest: KitManifest = {
       },
       "aria": true,
       "inherits": {"from":"DOMAttributes | AriaAttributes | HTMLAttributes","count":274,"note":"standard attributes are accepted but not listed"},
-      "slots": ["title","description","children"],
+      "slots": ["title","description","action","children"],
       "events": [{"name":"onAction","payload":{"type":"object","properties":{},"additionalProperties":false}}],
       "actions": [],
       "candidates": [
@@ -19891,7 +19927,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["default","md","record","sm"],
-            "description": "Initial width from Kit layout tokens, before optional user resizing.",
+            "description": "Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone.",
             "default": "default"
           },
           "expanded": {"type":"boolean","description":"Controlled expanded (full-width) state."},
@@ -30863,6 +30899,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
+            "default": false
+          },
           "labelAction": {
             "x-kit": "node",
             "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."

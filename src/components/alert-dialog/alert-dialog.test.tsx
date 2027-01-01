@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { DialogTrigger } from "../dialog/dialog";
@@ -134,5 +135,15 @@ describe("AlertDialog", () => {
     render(<AlertDialog isOpen title="Delete?" description="Really." onCancel={onCancel} />);
     fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
     expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives focus to the element of finalFocusRef when it closes", async () => {
+    function App() {
+      const list = useRef<HTMLHeadingElement>(null);
+      return <><h2 ref={list} tabIndex={-1}>Files</h2><AlertDialog defaultOpen finalFocusRef={list} title="Delete it?" description="This can't be undone." /></>;
+    }
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Files" })).toHaveFocus());
   });
 });

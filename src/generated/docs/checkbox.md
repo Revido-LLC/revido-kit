@@ -16,6 +16,9 @@ tables. Not for settings that apply immediately (use Switch) or for picking
 one of several options (use RadioGroup or Select). Group related boxes in a
 CheckboxGroup.
 
+On touch screens a labelled box is 44px high to press, without growing. Put boxes under each other in a CheckboxGroup:
+it gives each its own 44px there.
+
 Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
 `onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,
 and exposes `data-state="checked|unchecked|indeterminate"` on the root.

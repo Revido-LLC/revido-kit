@@ -2079,6 +2079,7 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
 | `danger` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
+| `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row. |
 | `holdDurationMs` | `number` | `1200` | Hold time in milliseconds for `confirmMode="hold"`. |
 | `isConfirmDisabled` | `boolean` | `false` | Block confirmation for validation/stale previews while Cancel and body controls remain usable. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
@@ -2091,7 +2092,7 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 
 ### Asking from code
 
-`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done.
+`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done. When the work fails the dialog stays open and says so; `onError` takes the error instead, for a message of your own.
 
 Usage fragment · Supply the application values shown below.
 
@@ -2104,6 +2105,8 @@ async function removeComment() {
     title: "Delete this comment?",
     description: "It is removed for everyone. This can't be undone.",
     onConfirm: () => api.deleteComment(comment.id),
+    onError: () => toast.error("Couldn't delete the comment. Try again."), // optional
+    finalFocusRef: listRef, // optional: where focus goes when the button that asked is gone
   });
   if (isDeleted) toast.success("Comment deleted");
 }
@@ -2285,6 +2288,10 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Starts open, when uncontrolled."
     },
+    "finalFocusRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row."
+    },
     "className": {
       "type": "string",
       "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -2338,6 +2345,7 @@ Usage fragment · Supply the application values shown below.
 - `onConfirm` — Event handler; use component events/actions with an app binding.
 - `onCancel` — Event handler; use component events/actions with an app binding.
 - `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `finalFocusRef` — React refs point to mounted objects; wire them in the app.
 
 ---
 
@@ -4665,12 +4673,13 @@ authentication in the app. Use Page inside an authenticated app shell.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `title` (required) | `ReactNode` |  | Page heading: the page's single h1, unless `headingLevel` says otherwise. |
-| `aside` | `ReactNode` |  | Optional supporting content, visible beside the form on wide screens. |
+| `aside` | `ReactNode` |  | Optional supporting content, visible beside the form on wide screens. Only with the `split` layout. |
 | `description` | `ReactNode` |  | Explain the current step, rather than repeating general product copy. |
 | `eyebrow` | `ReactNode` |  | Short context above the heading, such as “Get started”. |
 | `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. |
 | `header` | `ReactNode` |  | Product identity and utilities, such as a theme switch. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main. |
+| `layout` | `"split" \| "centered"` | `"split"` | `split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle at every width, for a short form without an `aside`. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -4685,6 +4694,18 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <AuthLayout title="Welcome back" eyebrow="Sign in" description="Continue to your workspace." header={<Brand />} footer={<PrivacyLinks />}>
   <SignInCard />
+</AuthLayout>
+```
+
+### Centered
+
+`layout="centered"` keeps the title and the form in one column in the middle at every width, for a short form with nothing beside it.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<AuthLayout layout="centered" title="Check your email" description="Enter the address you signed up with." header={<Brand />}>
+  <EmailForm />
 </AuthLayout>
 ```
 
@@ -4760,9 +4781,18 @@ Usage fragment · Supply the application values shown below.
       "x-kit": "node",
       "description": "Product identity and utilities, such as a theme switch."
     },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "split",
+        "centered"
+      ],
+      "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
+      "default": "split"
+    },
     "aside": {
       "x-kit": "node",
-      "description": "Optional supporting content, visible beside the form on wide screens."
+      "description": "Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."
     },
     "footer": {
       "x-kit": "node",
@@ -11179,6 +11209,9 @@ Use for independent on/off choices in forms and multi-select in lists or
 tables. Not for settings that apply immediately (use Switch) or for picking
 one of several options (use RadioGroup or Select). Group related boxes in a
 CheckboxGroup.
+
+On touch screens a labelled box is 44px high to press, without growing. Put boxes under each other in a CheckboxGroup:
+it gives each its own 44px there.
 
 Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
 `onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,
@@ -19692,7 +19725,7 @@ Usage fragment · Supply the application values shown below.
 | `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
 | `footerDataAttributes` | `DataTableDataAttributes` |  | Domain metadata on the totals row. |
-| `getRowLabel` | `((row: TData) => string)` |  | Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. |
+| `getRowLabel` | `((row: TData) => string)` |  | Readable row name for the selection checkbox ("Select {row}"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`. |
 | `hidePagination` | `boolean` | `false` | Omit the built-in footer when the application owns a separate Pagination. |
 | `hideSelectionSummary` | `boolean` | `false` | Hides the table's own "n selected" summary in the footer, for when a `BulkActionBar` (or other UI) already shows the count. Selection itself is unchanged. |
 | `isRowDisabled` | `((row: TData) => boolean)` |  | Disable interactions on auxiliary data rows such as totals and empty placeholders. |
@@ -19702,7 +19735,7 @@ Usage fragment · Supply the application values shown below.
 | `manualPagination` | `boolean` | `false` | Data already contains the current page; do not slice it again. |
 | `manualSorting` | `boolean` | `false` | Preserve application/server row order while reporting header sort changes. |
 | `maxHeight` | `DataTableMaxHeight` |  | Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside. Turns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly. Accepts rem, vh, dvh, a CSS variable or calc(), for example "32rem" or "calc(100dvh - 12rem)". |
-| `narrowColumns` | `Readonly<Partial<Record<string, DataTableNarrowPlace>>>` |  | Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned number has the name of its column before it, and a last column with row actions stands beside the title. Use `end` for the one value people look for, such as an amount. |
+| `narrowColumns` | `Readonly<Partial<Record<string, DataTableNarrowPlace>>>` |  | Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon or expand button in a display column before it stays before it. Text follows the title on its own, an "end" aligned number has the name of its column before it, and a last column with row actions stands beside the title. Use `end` for the one value people look for, such as an amount. The `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the first column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: "title" }}`. |
 | `narrowLayout` | `"stack" \| "scroll"` | `` "stack", or "scroll" with `stickyFirstColumn` `` | What happens where the table is narrower than 32rem and has three or more columns, as on a phone. `stack` turns the rows into a list without a frame: the first column is the title, the other values follow in one line, and a menu above sorts them (`narrowColumns` says where each value goes). `scroll` keeps the columns and scrolls sideways, for tables that are read across columns. |
 | `onPaginationChange` | `((pagination: PaginationState) => void)` |  | Atomic page/size change; adapt pageIndex + 1 to a one-based URL page. |
 | `onRowAction` | `((row: TData) => void)` |  | Activate a record through React Aria pointer/keyboard row actions. |
@@ -19773,6 +19806,16 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <DataTable aria-label="Invoices" data={invoices} columns={columns} columnAlign={{ amount: "end" }}
   narrowColumns={{ amount: "end", status: "end", due: "labelled" }} />
+```
+
+### Rows named by another column
+
+The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: "title" }}`.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<DataTable aria-label="Sessions" data={sessions} columns={columns} narrowColumns={{ client: "title", status: "end" }} />
 ```
 
 ### In a card
@@ -20089,7 +20132,7 @@ const columns = helper.columns([
           "hidden"
         ]
       },
-      "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount."
+      "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
     },
     "stickyFirstColumn": {
       "type": "boolean",
@@ -20208,7 +20251,7 @@ const columns = helper.columns([
     },
     "getRowLabel": {
       "x-kit-unsupported": "Function or render prop; needs app code.",
-      "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`."
+      "description": "Readable row name for the selection checkbox (\"Select {row}\"), such as an invoice number rather than a UUID; blank or omitted uses `id`. The row itself is named by its `title` column: see `narrowColumns`."
     },
     "isRowDisabled": {
       "x-kit-unsupported": "Function or render prop; needs app code.",
@@ -20538,6 +20581,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 ## Candidates
 
 - `data-table/team-members-and-roles` — Point each column at a field with accessorKey when the cells only show plain text.
+- `data-table/rows-named-by-another-column` — The title column is the name of a row for screen readers, at every width. It is the first column with a name; when that is a date, a time or a status, point to the column that says what the row is with `narrowColumns={{ client: "title" }}`.
 
 ## Unsupported props
 
@@ -32085,11 +32129,13 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 |---|---|---|---|
 | `icon` (required) | `LucideIcon \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "fold…` |  | Leading Lucide icon in a muted circle. |
 | `title` (required) | `ReactNode` |  | Short headline (one line). |
+| `action` | `ReactNode` |  | Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size="sm"` as the built-in one does. |
 | `actionDisabledReason` | `string` |  | Why the action cannot be used, for assistive technology. |
 | `actionLabel` | `string` |  | Label for the optional primary action. Requires `onAction`. |
 | `actionVariant` | `"primary" \| "secondary" \| "outline" \| "primary-outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` | Quiet secondary actions suit record sections; pages default to primary. |
 | `density` | `EmptyStateDensity` | `"default"` | `inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. |
 | `description` | `ReactNode` |  | One supporting sentence. |
+| `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading. |
 | `isActionDisabled` | `boolean` | `false` | Disabled actions remain focusable so their explanation can be read. |
 | `onAction` | `(() => void)` |  | Called when the action button is pressed. |
 | `children` | `ReactNode` |  |  |
@@ -32137,6 +32183,22 @@ Usage fragment · Supply the application values shown below.
 />
 ```
 
+### Your own action
+
+`action` takes the place of the built-in button. `headingLevel` puts the title one level under the heading above it; the default is 3.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<EmptyState
+  icon={FolderOpen}
+  headingLevel={2}
+  title="No projects"
+  description="Start from scratch or bring your projects along."
+  action={<div className="flex flex-wrap justify-center gap-2"><Button size="sm">New project</Button><Button size="sm" variant="outline">Import</Button></div>}
+/>
+```
+
 ### Record section with action
 
 Main section: centered icon tile, sentence-case title and secondary sm action with tight padding.
@@ -32180,7 +32242,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `title`, `description`, `children`
+- Slots: `title`, `description`, `action`, `children`
 
 ### Props schema
 
@@ -32225,6 +32287,19 @@ Usage fragment · Supply the application values shown below.
       "x-kit": "node",
       "description": "Short headline (one line)."
     },
+    "headingLevel": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading.",
+      "default": 3
+    },
     "description": {
       "x-kit": "node",
       "description": "One supporting sentence."
@@ -32232,6 +32307,10 @@ Usage fragment · Supply the application values shown below.
     "actionLabel": {
       "type": "string",
       "description": "Label for the optional primary action. Requires `onAction`."
+    },
+    "action": {
+      "x-kit": "node",
+      "description": "Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size=\"sm\"` as the built-in one does."
     },
     "actionVariant": {
       "anyOf": [
@@ -50543,7 +50622,7 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 | `onExitComplete` | `(() => void)` |  | Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Called when the panel expands or shrinks. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
-| `size` | `"default" \| "md" \| "record" \| "sm"` | `"default"` | Initial width from Kit layout tokens, before optional user resizing. |
+| `size` | `"default" \| "md" \| "record" \| "sm"` | `"default"` | Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone. |
 | `widthCookie` | `string` |  | Cookie name used to remember the peek width across sessions (e.g. `"revido-peek-width"`). Omit to skip persistence. |
 
 ## Examples
@@ -50649,7 +50728,7 @@ Usage fragment · Supply the application values shown below.
         "record",
         "sm"
       ],
-      "description": "Initial width from Kit layout tokens, before optional user resizing.",
+      "description": "Initial width from Kit layout tokens, before optional user resizing. The record sizes (`sm`, `md`, `record`) fill a phone.",
       "default": "default"
     },
     "expanded": {
@@ -69201,7 +69280,7 @@ navigation: that is `SidebarItem`.
 |---|---|---|---|
 | `menu` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>` |  | The `Menu` the row opens, above it (`placement="top start"` by default). |
 | `name` (required) | `string` |  | The signed-in person. |
-| `aria-label` | `string` |  | Such as "Account menu for Ada". Defaults to the name. |
+| `aria-label` | `string` |  | Such as "Account menu for Ada, North Studio": say what the row shows too, or people who speak its text to press it cannot. Defaults to the name and the second line. |
 | `avatarSrc` | `string` |  | Optional picture; initials show without it. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | Optional second line under the name (company, role, email). |
@@ -76752,6 +76831,7 @@ owns the label and error rendering.
 | `description` | `ReactNode` |  | Helper text under the field (linked via aria-describedby). |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only. |
 | `errorMessage` | `ReactNode \| ((validation: ValidationResult) => ReactNode)` |  | Shown when the field is invalid; defaults to the browser/validator message. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field. The field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction="Optional"`. |
 | `inputClassName` | `string` |  | Classes for the input/textarea element (className styles the wrapper). |
 | `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
 | `labelAction` | `ReactNode` |  | Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). |
@@ -76837,6 +76917,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Without one, pass `aria-label`."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
+      "default": false
     },
     "labelAction": {
       "x-kit": "node",
@@ -78695,6 +78780,9 @@ Use for brief, non-blocking feedback about something the user just did —
 ideally with an Undo action instead of a confirm dialog. Not for errors
 that need action (inline error or `AlertDialog`) or persistent state
 (banner / empty state).
+
+With a Content-Security-Policy without `unsafe-inline` its styles take the nonce of the page, from
+`<meta property="csp-nonce" content="…">` or from a script that has one.
 
 ## When to use
 

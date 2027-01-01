@@ -739,7 +739,7 @@ export interface SidebarAccountProps {
   avatarSrc?: string | null;
   /** The `Menu` the row opens, above it (`placement="top start"` by default). */
   menu: ReactElement;
-  /** Such as "Account menu for Ada". Defaults to the name. */
+  /** Such as "Account menu for Ada, North Studio": say what the row shows too, or people who speak its text to press it cannot. Defaults to the name and the second line. */
   "aria-label"?: string;
   /** A menu action such as sign-out is running: shows a spinner. */
   isPending?: boolean;
@@ -759,7 +759,7 @@ export function SidebarAccount({ name, description, avatarSrc, menu, "aria-label
   const trigger = (
     <AriaButton
       data-slot="sidebar-account"
-      aria-label={ariaLabel ?? name}
+      aria-label={ariaLabel}
       aria-busy={isPending || undefined}
       className={cn(
         "flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-start outline-none",
@@ -770,7 +770,8 @@ export function SidebarAccount({ name, description, avatarSrc, menu, "aria-label
     >
       <Avatar size="md" name={name} src={avatarSrc} aria-hidden />
       <span className="flex min-w-0 flex-1 flex-col group-data-rail/sidebar:sr-only">
-        <span className="truncate text-body font-medium text-foreground">{name}</span>
+        {/* Without an aria-label both lines are the name of the button; the space keeps their words apart. */}
+        <span className="truncate text-body font-medium text-foreground">{name}</span>{" "}
         {description != null ? <span className="truncate text-xs text-foreground-tertiary">{description}</span> : null}
       </span>
       <span aria-hidden className="flex shrink-0 text-foreground-tertiary group-data-rail/sidebar:hidden">

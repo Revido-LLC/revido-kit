@@ -173,7 +173,7 @@ export function MenuItem<T extends object>({
       data-tone={tone}
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={cn(
-        "group flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-1",
+        "group flex min-h-control-compact pointer-coarse:min-h-(--size-step-11) cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-1",
         "text-body text-foreground outline-none",
         "transition-[background-color,color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
         "hover:bg-background-hover pressed:bg-background-active focus:bg-background-hover open:bg-background-hover",

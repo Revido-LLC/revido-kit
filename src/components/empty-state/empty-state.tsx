@@ -13,12 +13,16 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
   icon: LucideIcon | IconName;
   /** Short headline (one line). */
   title: ReactNode;
+  /** Level of the title, one under the heading it belongs to: 2 right under the h1 of a page. The `inline` density has no heading. @default 3 */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /** One supporting sentence. */
   description?: ReactNode;
   /** Label for the optional primary action. Requires `onAction`. */
   actionLabel?: string;
   /** Called when the action button is pressed. */
   onAction?: () => void;
+  /** Your own action in place of that button, such as a SplitButton or a MenuTrigger. Use `size="sm"` as the built-in one does. */
+  action?: ReactNode;
   /** Quiet secondary actions suit record sections; pages default to primary. */
   actionVariant?: ButtonProps["variant"];
   /** Disabled actions remain focusable so their explanation can be read. */
@@ -42,7 +46,9 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
 export function EmptyState({
   icon,
   title,
+  headingLevel = 3,
   description,
+  action,
   actionLabel,
   onAction,
   actionVariant = "primary",
@@ -56,6 +62,7 @@ export function EmptyState({
   const Icon = typeof icon === "string" ? Object.hasOwn(iconRegistry, icon) ? iconRegistry[icon] : undefined : icon;
   const compact = density === "compact";
   const inline = density === "inline";
+  const Heading = `h${headingLevel}` as const;
   const showAction = Boolean(actionLabel && onAction);
 
   return (
@@ -83,14 +90,14 @@ export function EmptyState({
         /> : null}
       </div> : null}
       <div className={cn("flex min-w-0 flex-col gap-1 wrap-anywhere", !inline && "items-center")}>
-        {inline ? <span className="text-xs text-foreground-tertiary">{title}</span> : <h3 className={cn("m-0", compact ? "text-body font-medium text-foreground-secondary" : "text-sm font-medium text-foreground")}>{title}</h3>}
+        {inline ? <span className="text-xs text-foreground-tertiary">{title}</span> : <Heading className={cn("m-0", compact ? "text-body font-medium text-foreground-secondary" : "text-sm font-medium text-foreground")}>{title}</Heading>}
         {description != null ? <p className="m-0 max-w-sm text-body text-foreground-tertiary">{description}</p> : null}
       </div>
-      {showAction ? (
+      {action ?? (showAction ? (
         <Button size="sm" variant={inline ? "ghost" : actionVariant} aria-disabled={isActionDisabled || undefined} aria-description={isActionDisabled ? actionDisabledReason : undefined} className="aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed" onPress={() => { if (!isActionDisabled) onAction?.(); }}>
           {actionLabel}
         </Button>
-      ) : null}
+      ) : null)}
     </div>
   );
 }

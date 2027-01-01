@@ -27,6 +27,12 @@ import { singleLineStyles } from "./input";
 export interface TextFieldProps extends Omit<AriaTextFieldProps, "children">, AutoCapitalizeProps {
   /** Visible label. Without one, pass `aria-label`. */
   label?: ReactNode;
+  /**
+   * Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.
+   * The field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction="Optional"`.
+   * @default false
+   */
+  hideRequiredMark?: boolean;
   /** Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). */
   labelAction?: ReactNode;
   /** Helper text under the field (linked via aria-describedby). */
@@ -73,6 +79,7 @@ function focusSiblingInput(event: MouseEvent<HTMLElement>) {
  */
 export function TextField({
   label,
+  hideRequiredMark = false,
   labelAction,
   description,
   errorMessage,
@@ -128,11 +135,11 @@ export function TextField({
       {({ isInvalid, isDisabled }) => <>
       {label != null && labelAction != null ? (
         <div className="flex items-center justify-between gap-2">
-          <Label isRequired={props.isRequired}>{label}</Label>
+          <Label isRequired={props.isRequired && !hideRequiredMark}>{label}</Label>
           {labelAction}
         </div>
       ) : label != null ? (
-        <Label isRequired={props.isRequired}>{label}</Label>
+        <Label isRequired={props.isRequired && !hideRequiredMark}>{label}</Label>
       ) : labelAction != null ? (
         <div className="flex items-center justify-end">{labelAction}</div>
       ) : null}

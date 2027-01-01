@@ -52,7 +52,7 @@ describe("Calendar", () => {
   it("has one month/year title and quiet circular navigation", () => {
     render(<Calendar aria-label="Date" defaultFocusedValue={parseDate("2026-10-10")} />);
     const header = document.querySelector("header")!;
-    const title = within(header).getByRole("button", { name: "Choose month, October" });
+    const title = within(header).getByRole("button", { name: /^Choose month, October \d{4}$/ });
     expect(title).toHaveTextContent("October 2026");
     expect(title.querySelector(".text-foreground-tertiary")).toHaveTextContent("2026");
     expect(within(header).getAllByRole("button")).toHaveLength(3);
@@ -66,7 +66,7 @@ describe("Calendar", () => {
 
   it("jumps to a month from the month picker and back to the days", () => {
     render(<Calendar aria-label="Date" defaultFocusedValue={parseDate("2026-10-10")} />);
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     const months = within(document.querySelector<HTMLElement>('[data-slot="calendar-months"]')!).getAllByRole("button");
     expect(months).toHaveLength(12);
     expect(screen.getByRole("button", { name: "Oct" })).toHaveAttribute("aria-pressed", "true");
@@ -77,7 +77,7 @@ describe("Calendar", () => {
 
   it("jumps to a year, then a month", () => {
     render(<Calendar aria-label="Date" defaultFocusedValue={parseDate("2026-10-10")} />);
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Choose year, 2026" }));
     expect(document.querySelector('[data-slot="calendar-years"]')).not.toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "2030" }));
@@ -89,7 +89,7 @@ describe("Calendar", () => {
 
   it("leaves the month picker with Escape", () => {
     render(<Calendar aria-label="Date" defaultFocusedValue={parseDate("2026-10-10")} />);
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     fireEvent.keyDown(screen.getByRole("button", { name: "Mar" }), { key: "Escape" });
     expect(document.querySelector('[data-slot="calendar-months"]')).toBeNull();
     expect(screen.getByRole("grid")).toBeTruthy();
@@ -97,18 +97,18 @@ describe("Calendar", () => {
 
   it("returns to the days from either picker header", () => {
     render(<Calendar aria-label="Date" defaultFocusedValue={parseDate("2026-10-10")} />);
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Back to days" }));
     expect(screen.getByRole("grid")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Choose year, 2026" }));
-    fireEvent.click(screen.getByRole("button", { name: "Back to days" }));
+    fireEvent.click(screen.getByRole("button", { name: "Back to days, 2026" }));
     expect(screen.getByRole("grid")).toBeInTheDocument();
   });
 
   it("pages picker years and preserves date constraints", () => {
     render(<Calendar aria-label="Date" defaultFocusedValue={parseDate("2027-10-10")} minValue={parseDate("2026-10-06")} />);
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Previous year" }));
     expect(screen.getByRole("button", { name: "Choose year, 2026" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sep" })).toBeDisabled();
@@ -141,7 +141,7 @@ describe("Calendar", () => {
 
   it("disables months outside minValue", () => {
     render(<Calendar aria-label="Date" defaultFocusedValue={parseDate("2026-10-10")} minValue={parseDate("2026-10-06")} />);
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     expect(screen.getByRole("button", { name: "Sep" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Oct" })).not.toBeDisabled();
   });
@@ -343,10 +343,10 @@ describe("Calendar in a language the browser does not know", () => {
     const days = () => Array.from(document.querySelectorAll("[data-slot=calendar-cell]"));
     expect(targets().filter((node) => !days().includes(node)).every(large)).toBe(true);
     // Seven columns of 44px are wider than a small phone.
-    expect(days().every((node) => node.className.includes("pointer-coarse:size-[clamp("))).toBe(true);
+    expect(days().every((node) => node.className.includes("pointer-coarse:h-[clamp(") && node.className.includes("pointer-coarse:min-w-[clamp("))).toBe(true);
     // Two months side by side keep their size, unless the app asks for the large one.
     rerender(<Calendar aria-label="Date" visibleMonths={2} />);
-    expect(days().some((node) => node.className.includes("pointer-coarse:size-"))).toBe(false);
+    expect(days().some((node) => node.className.includes("pointer-coarse:"))).toBe(false);
   });
 
   it("takes today from the given zone, for the mark, the label and the Today button", () => {
@@ -364,5 +364,14 @@ describe("Calendar in a language the browser does not know", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("names its header buttons after the text they show", () => {
+    render(<Calendar aria-label="Date" defaultValue={parseDate("2026-10-12")} />);
+    const month = screen.getByRole("button", { name: "Choose month, October 2026" });
+    expect(month).toHaveTextContent("October 2026");
+    fireEvent.click(month);
+    fireEvent.click(screen.getByRole("button", { name: "Choose year, 2026" }));
+    expect(screen.getByRole("button", { name: "Back to days, 2026" })).toHaveTextContent("2026");
   });
 });

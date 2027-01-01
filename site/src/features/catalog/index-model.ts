@@ -1,10 +1,12 @@
-import type {BrowseComponent} from './browse';
+import type {SearchComponent} from './search';
 import {JOBS, assignJobs, type Job, type JobId} from './component-jobs';
 import type {PreviewPolicy} from './preview-policy';
 import {searchComponents} from './search';
 
 /** A registry entry as the index shows it: the browser's fields plus its job and how it relates to a parent component. */
-export interface IndexComponent extends BrowseComponent {
+export interface IndexComponent extends SearchComponent {
+  status: string;
+  exampleCount: number;
   job: JobId;
   /** The first "when to use" line: the one-line reason to open it. */
   useWhen: string;

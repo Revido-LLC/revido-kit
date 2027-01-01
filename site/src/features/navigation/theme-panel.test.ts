@@ -42,6 +42,13 @@ describe('ThemePanel', () => {
     setup({brand: grove});
     expect(screen.queryByRole('radio', {name: /Your own/})).toBeNull();
   });
+  it('shows each theme in its own colors and corners', () => {
+    setup();
+    for (const option of brandDirections) {
+      const style = screen.getByRole('radio', {name: new RegExp(option.title)}).closest('label')!.querySelector<HTMLElement>('.theme-picture')!.style;
+      expect(['accent', 'stage', 'neutral', 'radius'].map(name => style.getPropertyValue(`--look-${name}`)), option.id).toEqual([option.accent, option.stage, option.neutral, `${option.radius[1]}px`]);
+    }
+  });
   it('switches light and dark, and opens fine-tuning', () => {
     const props = setup();
     fireEvent.click(screen.getByRole('radio', {name: 'Dark'}));

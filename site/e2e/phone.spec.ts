@@ -43,7 +43,6 @@ for(const look of ['own','kit','other'])for(const width of [320,768,1024]){
   for(const slug of ['finance','monitor-settings']){
    await page.goto(`/examples/${slug}/app${look==='own'?'':`?look=${look}`}`);
    await expect(page.locator('[data-ready=true]')).toBeVisible({timeout:30000});
-   await page.evaluate(()=>document.fonts.ready);
    expect(await brokenNumbers(page,'main'),slug).toEqual([]);
   }
  });
@@ -79,3 +78,15 @@ test('a long name or an example with its own width does not push a component pag
   expect(await page.evaluate(()=>document.documentElement.scrollWidth),slug).toBe(320);
  }
 });
+
+for(const width of [320,390]){
+ test(`the inbox example shows every time in full at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:844});
+  await page.goto('/examples/inbox');
+  const times=page.frameLocator('iframe').first().locator('[data-slot=conversation-row-time]');
+  await expect(times.first()).toBeVisible({timeout:30000});
+  // The widths hold once the app runs in its own font.
+  await times.first().evaluate(async time=>{const {fonts}=time.ownerDocument;await new Promise(done=>setTimeout(done,500));await fonts.ready;});
+  expect(await times.evaluateAll(all=>all.filter(time=>[...time.children].some(text=>text.scrollWidth>text.clientWidth)).map(time=>time.textContent))).toEqual([]);
+ });
+}

@@ -10,6 +10,7 @@ import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { touchText } from "../../lib/control-styles";
 import { surfaceTier } from "../../lib/surface-styles";
+import { useMounted } from "../../lib/use-mounted";
 import { OptionItemContent, type OptionItemContentProps } from "../option/option-item-content";
 import { Dialog } from "../dialog/dialog";
 
@@ -138,6 +139,8 @@ export type CommandEmptyProps = ComponentProps<typeof Cmdk.Empty>;
 
 /** Shown when nothing matches the search. */
 export function CommandEmpty({ className, ...props }: CommandEmptyProps) {
+  // Items report themselves in the browser: until then cmdk counts none, and a server would send "nothing found".
+  if (!useMounted()) return null;
   return (
     <Cmdk.Empty
       data-slot="command-empty"

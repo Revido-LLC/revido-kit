@@ -14,11 +14,11 @@ import { ConversationOutlineMenu, jumpToQuestion, renderConversationOutlineMenu,
 import {
   useActivePage,
   useIsDesktopBar,
-  useMounted,
   usePageContext,
   usePageRegistration,
   type PageRegistration,
 } from "./page-context";
+import { useMounted } from "../../lib/use-mounted";
 
 /** A list page's item count after its title — the same badge on every page. */
 export function PageCount({ count, title }: {

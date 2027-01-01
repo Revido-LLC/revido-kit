@@ -7,7 +7,6 @@ import {
   useLayoutEffect,
   useMemo,
   useState,
-  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { PageGutterRoot } from "../../lib/page-gutter";
@@ -50,16 +49,9 @@ const sameTrail = (a: PageRegistration["ancestors"], b: PageRegistration["ancest
 /** Labelled page actions in the bar from this width (Tailwind `md` — where the sidebar shows). */
 const DESKTOP_BAR_PX = 768;
 
-const noopSubscribe = () => () => {};
-
 /** True from `md` up, of the window or of the `KitViewportScope` around it (false on the server and before hydration). */
 export function useIsDesktopBar() {
   return useIsAtLeast(DESKTOP_BAR_PX);
-}
-
-/** False on the server and during hydration, true afterwards. */
-export function useMounted() {
-  return useSyncExternalStore(noopSubscribe, () => true, () => false);
 }
 
 /**

@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   Command,
@@ -317,5 +319,23 @@ describe("CommandDialog width and preview", () => {
     expect(onSelect).not.toHaveBeenCalled();
     fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
     expect(onSelect).toHaveBeenCalledOnce();
+  });
+});
+
+describe("CommandEmpty", () => {
+  it("is not in the page a server sends, and shows once a search finds nothing", async () => {
+    const list = <Command><CommandInput /><CommandList><CommandEmpty>Nothing found</CommandEmpty><CommandItem>Projects</CommandItem></CommandList></Command>;
+    const host = document.body.appendChild(document.createElement("div"));
+    host.innerHTML = renderToString(list);
+    expect(host).toHaveTextContent("Projects");
+    expect(host).not.toHaveTextContent("Nothing found");
+    const onRecoverableError = vi.fn();
+    const root = await act(async () => hydrateRoot(host, list, { onRecoverableError }));
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(host).not.toHaveTextContent("Nothing found");
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "zzz" } });
+    await waitFor(() => expect(host).toHaveTextContent("Nothing found"));
+    act(() => root.unmount());
+    host.remove();
   });
 });

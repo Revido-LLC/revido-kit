@@ -74,7 +74,7 @@ function IdeaWorkspace() {
           {ideas.map(idea => <Button key={idea.label} variant="outline" size="sm" onPress={() => {setPrompt(idea.prompt); field.current?.focus();}}>{idea.label}</Button>)}
         </div>
         <CopyPrompt text={text} />
-        <p className={styles.note}>{error || 'This page writes the text. Your coding agent builds the page in your own project.'}</p>
+        <p role="status" className={styles.note}>{error || 'This page writes the text. Your coding agent builds the page in your own project.'}</p>
       </form>
       <section className={styles.prompt} aria-labelledby="prompt-title">
         <h2 id="prompt-title">What your agent gets</h2>

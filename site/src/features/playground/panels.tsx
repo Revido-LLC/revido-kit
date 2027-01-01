@@ -103,7 +103,7 @@ export function AllSettings({onBack, ...props}: PanelProps & {onBack: () => void
           </div></AccordionContent>
         </AccordionItem>
       </Accordion>
-      <Button variant="ghost" className={styles.flush} disabled={Object.keys(look).length === 0} onPress={() => onChange({}, 'Everything back to the Kit', 'reset')}><Icon as={RotateCcw} size="sm" />Everything back to the Kit look</Button>
+      <Button variant="ghost" className={styles.flush} disabled={Object.keys(look).length === 0} onPress={() => onChange({}, 'Everything back to the Kit', 'reset')}><Icon as={RotateCcw} size="sm" />Everything back to the Kit theme</Button>
     </div>
   </>;
 }
@@ -140,7 +140,7 @@ export function PartPanel({part, onBack, onPart, onMark, ...props}: PanelProps &
         </>} />
       </div>)}
       {values.some(({path}) => valueByPath(path)?.perMode) && <ScopeChoice scope={scope} onScope={onScope} />}
-      <Button variant="ghost" className={styles.flush} disabled={changed.length === 0} onPress={reset}><Icon as={RotateCcw} size="sm" />Back to the Kit look</Button>
+      <Button variant="ghost" className={styles.flush} disabled={changed.length === 0} onPress={reset}><Icon as={RotateCcw} size="sm" />Back to the Kit theme</Button>
       {[{title: 'Part of', parts: part.inside}, {title: 'Inside it', parts: part.holds}].map(({title, parts}) => parts.length > 0 && <div key={title} className={styles.field}><p className={styles.small}>{title}</p><div role="group" aria-label={title} className={styles.chips}>
         {parts.map(({place, name}) => <Button key={place} size="xs" variant="outline" onPress={() => onPart(place)}>{name}</Button>)}
       </div></div>)}

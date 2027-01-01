@@ -2,8 +2,9 @@ import type {Metadata} from 'next';
 import {Button, Icon} from '@revido/kit';
 import {ArrowRight} from 'lucide-react';
 import {SharedPage} from '../../features/docs/shared-page';
+import {SITE_NAME} from '../../features/seo/site';
 
-export const metadata: Metadata = {title: 'Shared page — Revido Kit', robots: {index: false, follow: false}, referrer: 'no-referrer'};
+export const metadata: Metadata = {title: `Shared page | ${SITE_NAME}`, robots: {index: false, follow: false}, referrer: 'no-referrer'};
 
 export default function SharePage() {
   return <main id="main-content" tabIndex={-1} className="document">

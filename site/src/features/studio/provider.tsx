@@ -121,7 +121,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
    const usesLocalStarterEdit = starter === 'projects' && quickProjectEdits.some(edit => edit.prompt === message);
    const instruction = [message, usesLocalStarterEdit ? '' : brandPromptSuffix(brandRef.current)].filter(Boolean).join('\n\n');
    if (Array.from(instruction).length > 2000) {
-     setError('Use at most 2,000 characters, including the brand guide.');
+     setError('Use at most 2,000 characters, including the notes of your theme.');
      return false;
    }
 

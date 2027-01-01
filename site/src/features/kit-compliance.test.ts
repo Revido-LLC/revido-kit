@@ -5,7 +5,7 @@ import {describe, expect, it} from 'vitest';
 
 // The site must be built with the Kit, not raw HTML controls or ad-hoc
 // styling. This sweep fails with obvious file-level errors when a raw
-// element, a router link, a glyph icon or a hardcoded colour sneaks in.
+// element, a router link, a glyph icon or a hardcoded color sneaks in.
 // Brand glyphs used as the logo are allow-listed explicitly.
 
 const SRC = fileURLToPath(new URL('..', import.meta.url));
@@ -66,8 +66,8 @@ function scanSourceFiles(): Violation[] {
 }
 
 const colorFunction = /(?:rgba?|hsla?|hwb|oklab|oklch|lab|lch|color)\(/;
-// color-mix is fine when its first colour is a Kit token; a literal colour
-// smuggled into a mix is not. (The colour regex above does not cover mixes.)
+// color-mix is fine when its first color is a Kit token; a literal color
+// smuggled into a mix is not. (The color regex above does not cover mixes.)
 function usesRawColorMix(source: string): boolean {
   for (const mix of source.matchAll(/color-mix\(\s*(?:in\s+[\w-]+\s*,\s*)?([^,)]+)/g)) {
     if (!/^var\(/.test(mix[1]!.trim())) return true;
@@ -84,8 +84,8 @@ function scanStyles(): Violation[] {
       // The posters behind the pictures keep their color in light and dark, so they are written here once.
       if (file === 'app/globals.css' && /^\s*--poster-\w+: #[0-9a-f]{6}; --poster-\w+-ink: #[0-9a-f]{6};$/.test(line)) return;
       const hex = /#[0-9a-fA-F]{3,8}\b/.exec(line);
-      if (hex) violations.push({file, line: index + 1, message: `hardcodes the colour ${hex[0]} — use a Kit token (var(--…)) so light and dark follow the theme.`});
-      else if (colorFunction.test(line) || usesRawColorMix(line)) violations.push({file, line: index + 1, message: 'uses a colour function — use a Kit token (var(--…)) so light and dark follow the theme.'});
+      if (hex) violations.push({file, line: index + 1, message: `hardcodes the color ${hex[0]} — use a Kit token (var(--…)) so light and dark follow the theme.`});
+      else if (colorFunction.test(line) || usesRawColorMix(line)) violations.push({file, line: index + 1, message: 'uses a color function — use a Kit token (var(--…)) so light and dark follow the theme.'});
       else { const named = namedColor.exec(line); if (named) violations.push({file, line: index + 1, message: `hardcodes ${named[1]} — use a Kit token (var(--…)) so light and dark follow the theme.`}); }
     });
   }
@@ -178,9 +178,9 @@ describe('site is built with the kit', () => {
     expect(violations.map(({file, line, message}) => `${file}:${line} ${message}`), 'Kit compliance violations found').toEqual([]);
   });
 
-  it('never hardcodes colours; styles use Kit tokens', () => {
+  it('never hardcodes colors; styles use Kit tokens', () => {
     const violations = scanStyles();
-    expect(violations.map(({file, line, message}) => `${file}:${line} ${message}`), 'Hardcoded colours found').toEqual([]);
+    expect(violations.map(({file, line, message}) => `${file}:${line} ${message}`), 'Hardcoded colors found').toEqual([]);
   });
 
   it('uses present Kit size tokens for layout', () => {

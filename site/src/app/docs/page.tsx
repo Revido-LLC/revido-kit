@@ -111,7 +111,7 @@ export default function Docs() {
 
         <section id="what-it-did" className={styles.part} aria-labelledby="what-it-did-title">
           <h2 id="what-it-did-title">What it did</h2>
-          <p className={styles.text}>The setup adds a few lines to four files. You can also do it by hand. Does your app have no <code>src</code> folder? Then leave that part out of each path.</p>
+          <p className={styles.text}>The setup adds a few lines to the files below. You can also do it by hand. Does your app have no <code>src</code> folder? Then leave that part out of each path.</p>
           <div className={styles.changes}>
             <div className={styles.change}>
               <div><h3>Styles</h3><p>Colors, sizes and dark mode of the Kit. Tailwind finds the Kit&apos;s classes by itself.</p></div>
@@ -137,7 +137,7 @@ export default function Docs() {
 
         <section id="colors" className={styles.part} aria-labelledby="colors-title">
           <h2 id="colors-title">Choose your colors</h2>
-          <p className={styles.text}>Your brand color is enough. The Kit makes every shade, hover, border and text color from it, for light and dark. Without this step your app has the Kit&apos;s own look.</p>
+          <p className={styles.text}>Your brand color is enough. The Kit makes every shade, hover, border and text color from it, for light and dark. Without this step your app has the Kit&apos;s default theme.</p>
           <ColorStep />
         </section>
 

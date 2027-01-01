@@ -65,7 +65,7 @@ export function componentsIndexMetadata({components, parts}: {components: number
   return buildMeta({
     path: '/components',
     title: `Components — React UI components | ${SITE_NAME}`,
-    description: `Browse ${components} components and ${parts} parts for any kind of app, with live previews, props and copyable examples. Themable and accessible (WCAG 2.2 AA).`,
+    description: `Browse ${components} components and ${parts} parts for any kind of app, with live previews, props and copyable examples. One theme changes them all.`,
     card: 'components',
   });
 }

@@ -4,7 +4,7 @@ import {useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState,
 import {
   Badge, Button, Callout, Card, Checkbox, ColorPicker, Icon, Link, ListRow, ListView, MessageCopyButton, PersonName, RadioCard, RadioCardGroup, StackedBarChart, Switch,
 } from '@revido/kit';
-import {contrastReport, type ContrastResult, type Mode} from '@revido/kit/tokens';
+import {CONTRAST_PAIRS, contrastReport, type ContrastResult, type Mode} from '@revido/kit/tokens';
 import {ArrowRight, Check, TriangleAlert} from 'lucide-react';
 import {CodeBlock} from '../catalog/code-block';
 import {colorOf, GRAYS, withColor} from '../playground/choices';
@@ -14,6 +14,7 @@ import {CATEGORIES, parsePlayground, themeFromLook, type Look} from '../playgrou
 import {ProblemNote} from '../playground/panels';
 import {useProblems} from '../playground/use-problems';
 import {ValueControl} from '../playground/value-controls';
+import {InWords, inWords} from '../in-words';
 import {useStudio} from '../studio/provider';
 import {BrandControl, BrandDots} from './brand-control';
 import {AppPreview, bothModes, ModePreview} from './color-preview';
@@ -28,13 +29,14 @@ const ROLES = [
   ['destructive', 'text', 'destructive-subtle'], ['success', 'text', 'success-subtle'], ['warning', 'text', 'warning-subtle'], ['info', 'text', 'info-subtle'],
   ['background', 'bg'], ['background-raised', 'bg'], ['secondary', 'bg'],
 ] as const;
+const minimumOf = (role: string) => CONTRAST_PAIRS.find(pair => pair.foreground === role && pair.background === 'background')!.minimum;
 const STATUS = {
   'colors.success': {tone: 'success', use: 'Paid, done, on track.', badge: 'Paid', title: 'Invoice paid', text: 'Kestrel Coffee paid today.'},
   'colors.warning': {tone: 'warning', use: 'Due soon, needs a look.', badge: 'Due today', title: 'Due today', text: 'Port & Pine Hotel has until tonight.'},
   'colors.error': {tone: 'danger', use: 'Failed, overdue, delete.', badge: 'Overdue', title: 'Payment failed', text: 'The bank refused it. Try another card.'},
   'colors.info': {tone: 'info', use: 'New, for your information.', badge: 'New', title: 'New bank account', text: 'Savings is connected.'},
 } as const;
-const GROUPS = [['Map', 'Offline maps for a whole region'], ['Routes', 'Share a route with a link'], ['Packing', 'A gear list for winter'], ['Journal', 'Photo upload from the trail'], ['Account', 'Sign in with a passkey'], ['Weather', 'Warn for storms'], ['Shop', 'Pay with iDEAL'], ['Friends', 'See who is on the trail']] as const;
+const GROUPS = [['Map', 'Offline maps for a whole region'], ['Routes', 'Share a route with a link'], ['Packing', 'A gear list for winter'], ['Journal', 'Photo upload from the trail'], ['Account', 'Sign in with a passkey'], ['Weather', 'Warn for storms'], ['Shop', 'Pay by card'], ['Friends', 'See who is on the trail']] as const;
 const PEOPLE = [['Daan Visser', 'Design'], ['Nora Lind', 'Product'], ['Ben Achterberg', 'Engineering'], ['Anna Keller', 'Support'], ['Ines Carvalho', 'Research'], ['Hana Mori', 'Engineering'], ['Sofie Claes', 'Marketing'], ['Emil Novak', 'Finance']] as const;
 const WEEKS = [['W1', 12, 5, 4], ['W2', 15, 6, 5], ['W3', 14, 8, 5], ['W4', 18, 8, 6]].map(([label, app, web, shop]) => ({label: String(label), values: {app: Number(app), web: Number(web), shop: Number(shop)}}));
 
@@ -144,7 +146,7 @@ export function ColorsPage() {
       <ScaleStrip scale={grayScale} large />
     </Part>
 
-    <Part id="status" title="Good, careful, wrong, new" text="Status colors work from the start. Change one if your brand has its own, and its tints and texts follow.">
+    <Part id="status" title="Success, warning, error and info" text="Status colors work from the start. Change one if your brand has its own, and its tints and texts follow.">
       <div className={styles.statuses}>{statuses.map(scale => {
         const {tone, use, badge, title, text} = STATUS[scale.path as keyof typeof STATUS];
         return <div key={scale.path} className={styles.status}>
@@ -155,17 +157,17 @@ export function ColorsPage() {
       })}</div>
     </Part>
 
-    <Part id="more" title="Colors that tell things apart" text="Groups and people get their own colors, so they never look like a button or a warning.">
+    <Part id="more" title="Colors for groups and people" text="Groups and people get their own colors, so nobody takes them for a button or a warning.">
       <div className={styles.halves}>
         <div className={styles.half}>
           <div className={styles.show}><Rows label="Tasks by project">{GROUPS.map(([project, task], index) => <ListRow key={project} id={project} textValue={task} title={task} trailing={<Badge tone={`category-${index + 1}` as 'category-1'}>{project}</Badge>} />)}</Rows></div>
-          <h3>Eight categories</h3>
+          <h3>{InWords(GROUPS.length)} categories</h3>
           <p>For labels, projects and teams. They differ in lightness too, for people who do not see every color.</p>
           <ValueControl path={CATEGORIES} scope="both" look={look} onChange={setLook} note={notes(CATEGORIES)} />
         </div>
         <div className={styles.half}>
           <div className={styles.show}><Rows label="The team">{PEOPLE.map(([name, team]) => <ListRow key={name} id={name} textValue={name} title={<PersonName name={name} color="auto" />} trailing={<span className={styles.small}>{team}</span>} />)}</Rows></div>
-          <h3>Eight colors for people</h3>
+          <h3>{InWords(PEOPLE.length)} colors for people</h3>
           <p>An avatar takes its color from the name, so a person looks the same on every screen. They stay as they are when your brand changes.</p>
           <p><code>{'<PersonName name="Nora Lind" color="auto" />'}</code></p>
         </div>
@@ -176,7 +178,7 @@ export function ColorsPage() {
       <ModePreview modes={laterModes} />
     </Part>
 
-    <Part id="roles" title="You write the job, not the shade" text={<>In your app you write <code>bg-primary</code> or <code>text-foreground-secondary</code>. The Kit picks a shade that reads well, and measures it. Text needs a contrast of 4.5, a focus ring 3.</>}>
+    <Part id="roles" title="You say what a color is for" text={<>In your app you write <code>bg-primary</code> or <code>text-foreground-secondary</code>. The Kit picks a shade that reads well, and measures it. Text needs a contrast of {minimumOf('foreground')}, a focus ring {minimumOf('ring')}.</>}>
       <div role="table" aria-label="Roles, their shades and their contrast" className={styles.roles}>
         <div role="row" className={styles.rolesHead}><span role="columnheader">For</span><span role="columnheader">You write</span><span role="columnheader">Light</span><span role="columnheader">Dark</span></div>
         {ROLES.map(([role, kind, against]) => <div role="row" key={role}>

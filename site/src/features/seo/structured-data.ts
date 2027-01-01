@@ -1,7 +1,7 @@
 import {shareCardPath} from './share-card/cards';
 import {absoluteUrl, PAGE_BUILDER, SITE_NAME, SITE_URL} from './site';
 
-/** A schema.org node. Values are plain JSON so the builders stay trivially testable and serialisable. */
+/** A schema.org node. Values are plain JSON so the builders stay trivially testable and serializable. */
 export type JsonLd = Record<string, unknown>;
 
 const CONTEXT = 'https://schema.org';

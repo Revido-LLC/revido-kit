@@ -28,8 +28,8 @@ describe('appearanceLabel',()=>{
  it('names the matching direction',()=>{
   expect(appearanceLabel(grove)).toBe('Grove');
  });
- it('says Custom style for a guide that matches no direction',()=>{
-  expect(appearanceLabel({...grove,brand:'#112233'})).toBe('Custom style');
+ it('says Custom theme for a guide that matches no direction',()=>{
+  expect(appearanceLabel({...grove,brand:'#112233'})).toBe('Custom theme');
  });
 });
 
@@ -69,7 +69,7 @@ describe('AppearancePanel',()=>{
  });
  it('shows a pressed Custom choice for a style that matches no preset, and opens Fine-tune from it',()=>{
   const props=setup({brand:{...grove,brand:'#112233'}});
-  const custom=screen.getByRole('button',{name:'Custom style'});
+  const custom=screen.getByRole('button',{name:'Custom theme'});
   expect(custom.getAttribute('aria-pressed')).toBe('true');
   for(const option of brandDirections)expect(screen.getByRole('button',{name:option.title}).getAttribute('aria-pressed')).toBe('false');
   expect(screen.getByRole('button',{name:'Kit default'}).getAttribute('aria-pressed')).toBe('false');
@@ -78,12 +78,12 @@ describe('AppearancePanel',()=>{
  });
  it('hides the Custom choice while a preset or the Kit default is showing',()=>{
   setup({brand:grove});
-  expect(screen.queryByRole('button',{name:'Custom style'})).toBeNull();
+  expect(screen.queryByRole('button',{name:'Custom theme'})).toBeNull();
   cleanup();
   setup();
-  expect(screen.queryByRole('button',{name:'Custom style'})).toBeNull();
+  expect(screen.queryByRole('button',{name:'Custom theme'})).toBeNull();
  });
- it('previews each preset in its swatch: accent, stage and neutral colours, drawn at its card radius',()=>{
+ it('previews each preset in its swatch: accent, stage and neutral colors, drawn at its card radius',()=>{
   const {container}=render(createElement(AppearancePanel,{brand:null,setBrand:vi.fn(),theme:'light',toggleTheme:vi.fn(),onFineTune:vi.fn()}));
   for(const option of brandDirections){
    const swatch=container.querySelector<HTMLElement>(`[data-preset="${option.id}"] .appearance-swatch`)!;

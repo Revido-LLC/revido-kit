@@ -18,7 +18,7 @@
 .thumbnail{position:relative;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;block-size:200px;--site-grid-ink:color-mix(in srgb,var(--primary-text) 5%,transparent);overflow:hidden;contain:layout paint;pointer-events:none;background-color:var(--site-stage);border-block-end:1px solid var(--site-brand-border)}
 .components-card[data-size=large] .thumbnail{block-size:260px}
 .thumbnail:not([data-thumbnail=ready]){background-image:none}
-/* The preview keeps its natural size, then shrinks around its centre so it sits in the middle of the frame. */
+/* The preview keeps its natural size, then shrinks around its center so it sits in the middle of the frame. */
 .thumbnail-stage{inline-size:max-content;max-inline-size:220%;padding:20px;transform:scale(var(--thumbnail-scale,.62));transform-origin:center;pointer-events:none}
 .code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
 .thumbnail-stage:has([class*="@container"],[data-slot=map-view],input[type=range],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){min-inline-size:340px}

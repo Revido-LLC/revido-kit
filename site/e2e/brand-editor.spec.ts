@@ -4,14 +4,14 @@ import {expect,test,type Page} from '@playwright/test';
 async function openEditor(page: Page) {
   await page.getByRole('button',{name:'Customize site theme'}).click();
   await page.getByRole('dialog',{name:'Site appearance'}).getByRole('button',{name:'Fine-tune'}).click();
-  return page.getByRole('dialog',{name:'Fine-tune your brand'});
+  return page.getByRole('dialog',{name:'Fine-tune your theme'});
 }
 
 test('heading and body font searches preview different typefaces and apply across routes', async ({page}) => {
   await page.setViewportSize({width:1130,height:960});
   await page.goto('/');
   const editor = await openEditor(page);
-  const preview = editor.getByRole('region',{name:'Brand preview'});
+  const preview = editor.getByRole('region',{name:'Theme preview'});
   const family = {heading: /instrument.?serif/i, body: /dm.?sans/i};
   await expect(editor.getByRole('button',{name:'Accent color'})).toBeVisible();
   await editor.getByRole('tab',{name:'Typography'}).click();
@@ -27,7 +27,7 @@ test('heading and body font searches preview different typefaces and apply acros
   await dmSans.click();
   await expect(body).toHaveValue('DM Sans');
   await expect(preview).toHaveCSS('font-family',family.body);
-  await editor.getByRole('button',{name:'Apply style'}).click();
+  await editor.getByRole('button',{name:'Use theme'}).click();
   await expect(editor).toBeHidden();
   await expect(page.locator('main h1')).toHaveCSS('font-family',family.heading);
   await page.goto('/docs');
@@ -39,7 +39,7 @@ test('the editor opens from the mobile header with a contained preview and font 
   await page.setViewportSize({width:375,height:614});
   await page.goto('/docs');
   const editor = await openEditor(page);
-  await expect(editor.getByRole('region',{name:'Brand preview'})).toBeInViewport();
+  await expect(editor.getByRole('region',{name:'Theme preview'})).toBeInViewport();
   await editor.getByRole('tab',{name:'Typography'}).click();
   const heading = editor.getByRole('combobox',{name:'Heading font'});
   await heading.fill('mono');
@@ -61,10 +61,10 @@ test('a preset and the preview mode change the preview, and cancel leaves the si
   const ground = () => page.locator('body').evaluate(body => getComputedStyle(body).getPropertyValue('--primary'));
   const before = await ground();
   const editor = await openEditor(page);
-  const preview = editor.getByRole('region',{name:'Brand preview'});
+  const preview = editor.getByRole('region',{name:'Theme preview'});
   const primary = () => preview.evaluate(element => getComputedStyle(element).getPropertyValue('--primary'));
   const first = await primary();
-  const preset = editor.getByRole('group',{name:'Brand presets'}).locator('button[aria-pressed=false]').last();
+  const preset = editor.getByRole('group',{name:'Ready themes'}).locator('button[aria-pressed=false]').last();
   await preset.click();
   await expect.poll(primary).not.toBe(first);
   await preview.getByRole('radio',{name:'Dark'}).click();

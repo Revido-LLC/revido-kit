@@ -8,7 +8,7 @@ import {chromium} from '@playwright/test';
 
 const app = new URL('../src/app/', import.meta.url);
 const font = readFileSync(new URL('../public/fonts/InterVariable.woff2', import.meta.url)).toString('base64');
-// Official mark from revido.co: a disc with an "R" cut out in the page colour.
+// Official mark from revido.co: a disc with an "R" cut out in the page color.
 const MARK_PATH = readFileSync(new URL('../src/features/brand/revido-mark.tsx', import.meta.url), 'utf8').match(/'(M848[^']+)'/)[1];
 const BLUE = '#3447cf';
 

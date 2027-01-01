@@ -31,7 +31,7 @@ function Picture({caption, controls, children}: {caption: ReactNode; controls?: 
 }
 
 export function StartPicture() {
-  return <Picture caption="Now you have the Kit's own look. Try it: these are real components."><Sample /></Picture>;
+  return <Picture caption="This is the Kit without a theme. Try it: these are real components."><Sample /></Picture>;
 }
 
 const BRANDS = [

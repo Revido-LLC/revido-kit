@@ -31,8 +31,8 @@ test.describe('pull the edge', () => {
     await expect(section.getByRole('button', {name: 'Filter'})).toBeVisible();
     await expect(section.getByText('The table becomes a list', {exact: true})).toBeVisible();
     // The Kit's table stacks its rows: the values of one row no longer share a line.
-    const row = section.getByRole('row', {name: /Ostrava Steel/});
-    const [name, due] = [await row.getByText('Ostrava Steel').boundingBox(), await row.getByText('20 Jan 2027').boundingBox()];
+    const row = section.getByRole('row', {name: /Nine Oaks Steel/});
+    const [name, due] = [await row.getByText('Nine Oaks Steel').boundingBox(), await row.getByText('20 Jan 2027').boundingBox()];
     expect(due!.y).toBeGreaterThan(name!.y + name!.height / 2);
   });
 

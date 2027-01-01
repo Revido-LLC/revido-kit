@@ -12,7 +12,7 @@ const displayFont = localFont({src:'../features/home/fonts/bricolage-grotesque-l
 const dmSans = localFont({src:'../features/brand/fonts/dm-sans.ttf',weight:'100 1000',variable:'--font-dm-sans',display:'swap',preload:false});
 const instrumentSerif = localFont({src:'../features/brand/fonts/instrument-serif.ttf',weight:'400',variable:'--font-instrument-serif',display:'swap',preload:false});
 export const metadata: Metadata = {metadataBase:new URL('https://kit.revido.co'),title,description,openGraph:{type:'website',siteName:'Revido Kit',title,description,url:'/'},twitter:{card:'summary_large_image',title,description}};
-// Browser chrome colour: the Kit's --background in each theme (gray-25 / gray-950, resolved to sRGB).
+// Browser chrome color: the Kit's --background in each theme (gray-25 / gray-950, resolved to sRGB).
 export const viewport: Viewport = {interactiveWidget:'resizes-content',themeColor:[{media:'(prefers-color-scheme: light)',color:'#fdfcfa'},{media:'(prefers-color-scheme: dark)',color:'#100e0c'}]};
 // Browser extensions can add attributes to <html> before React hydrates.
 // Suppression is limited to the root: descendants still report mismatches.

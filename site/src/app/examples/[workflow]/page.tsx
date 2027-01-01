@@ -10,7 +10,7 @@ import {ExampleCode} from '../../../features/examples/example-code';
 import {ExampleStage} from '../../../features/examples/example-stage';
 import {ownMode} from '../../../features/examples/looks';
 import {SHOWCASE} from '../../../features/examples/showcase';
-import {inspirationOf, workflowExamples} from '../../../features/examples/workflow-examples';
+import {workflowExamples} from '../../../features/examples/workflow-examples';
 import {kitStarterUrl} from '../../../features/home/agent-start';
 import {StructuredData} from '../../../features/seo/json-ld';
 import {pageMetadata, trimDescription} from '../../../features/seo/metadata';
@@ -41,7 +41,6 @@ export default async function WorkflowPage({params}: WorkflowPageProps) {
   const example = workflowExamples[index];
   if (!example) notFound();
 
-  const idea = inspirationOf(example);
   const parts = example.components.flatMap(name => {
     const entry = registry.components.find(component => component.component === name);
     const path = relatedComponentPath(name, registry.components);
@@ -75,9 +74,9 @@ export default async function WorkflowPage({params}: WorkflowPageProps) {
       <ul>{parts.map(({name, path, text}) => <li key={name}><Link href={path}><span className={styles.partName}>{name}</span></Link><span>{text}</span></li>)}</ul>
     </section>
     <section className={styles.start} aria-labelledby="start-title">
-      <div><h2 id="start-title">Make it yours</h2><p>Put your colors and font on this app, or start with an empty project that has the Kit in place.{idea && ` The idea for this example comes from ${idea}; the code is ours.`}</p></div>
+      <div><h2 id="start-title">Make it yours</h2><p>Put your colors and font on this app, or start with an empty project that has the Kit in place.</p></div>
       <div className={styles.startLinks}>
-        <Button size="lg" href={`/playground?show=${example.slug}`}>Try it in your own look</Button>
+        <Button size="lg" href={`/playground?show=${example.slug}`}>Try it with your theme</Button>
         <Button size="lg" variant="outline" href={kitStarterUrl}>Get the Next.js starter</Button>
         <Button size="lg" variant="ghost" href="/docs#coding-agents">Build with your coding agent</Button>
       </div>

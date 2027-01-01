@@ -42,7 +42,7 @@ test.describe('the editor', () => {
     // The other buttons are marked, because the same value changes them.
     await expect.poll(() => stage(page).locator('[data-mark=shared]').count(),{timeout:20_000}).toBeGreaterThan(2);
     await expect(panel(page).getByText(/^Also changes ghost button/)).toBeVisible({timeout:20_000});
-    await panel(page).getByRole('button',{name:'Back to the Kit look'}).click();
+    await panel(page).getByRole('button',{name:'Back to the Kit theme'}).click();
     await expect(page).toHaveURL(/\/playground$/);
   });
 

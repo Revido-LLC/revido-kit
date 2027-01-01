@@ -39,7 +39,7 @@ test("a badge in a card's action slot is centered on the title and does not chan
     const center = (selector: string) => { const box = card.querySelector(selector)!.getBoundingClientRect(); return box.top + box.height / 2; };
     return [(card as HTMLElement).dataset.card, center('[data-slot="card-action"] > *') - center('[data-slot="card-title"]'), card.getBoundingClientRect().height];
   }));
-  expect(found).toEqual([["default-described", 0, 86], ["default-title", 0, 66], ["large-described", 0, 94], ["large-title", 0, 74], ["button", 6, 86]]);
+  expect(found).toEqual([["default-described", 0, 86], ["default-title", 0, 66], ["large-described", 0, 94], ["large-title", 0, 74], ["button", 0, 86]]);
 });
 
 /** The baseline of the text in an element, from its box and the metrics of its font. */

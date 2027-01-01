@@ -68,6 +68,7 @@ formatRecipient({ name: "Visser, Mark", email: "mark@example.com" });
 | `defaultValue` | `Recipient[]` | `NONE` | First recipients when uncontrolled. |
 | `description` | `ReactNode` |  | Help under the field. |
 | `errorMessage` | `string` |  | Error from the form. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `isDisabled` | `boolean` |  | Turns typing and changes off. |
 | `isReadOnly` | `boolean` |  | Shows recipients without letting them change. |
 | `isRequired` | `boolean` |  | At least one recipient. |
@@ -141,6 +142,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "suggestions": {
       "type": "array",
       "items": {

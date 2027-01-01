@@ -292,6 +292,17 @@ describe("SegmentedControl overflow", () => {
     expect(container.firstElementChild).not.toHaveAttribute("data-overflow");
   });
 
+  it("fades its edges as every other scroller of the Kit, also where the browser has no scroll timelines", () => {
+    mockLayout({ scrollWidth: 600, clientWidth: 200, selectedLeft: 100, selectedWidth: 40 });
+    vi.stubGlobal("CSS", { supports: () => false });
+    render(<SegmentedControl aria-label="Job" value="records" onChange={vi.fn()} options={many} />);
+    const track = screen.getByRole("radiogroup", { name: "Job" });
+    expect(track).toHaveClass("data-overflow:scroll-fade-x");
+    expect(track.style.getPropertyValue("--kit-fade-start")).toBe("0px");
+    expect(track.style.getPropertyValue("--kit-fade-end")).toBe("min(400px, 1.5rem)");
+    vi.unstubAllGlobals();
+  });
+
   it("draws focus rings inside the track while it scrolls, so the scroll edge cannot clip them", () => {
     render(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
     expect(screen.getByRole("radio", { name: "All" }).className).toContain("group-data-overflow/segments:focus-visible:ring-inset");

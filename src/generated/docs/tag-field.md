@@ -43,6 +43,7 @@ RecipientField, for choices from a fixed list MultiComboBox, for one value TextF
 | `className` | `string` |  | Classes for the field root. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `description` | `ReactNode` |  | One short sentence of help under the field. |
 | `errorMessage` | `string` |  | Error from the form. Shown instead of the description, and wins over a `validate` message. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `id` | `string` |  | Id of the text input; the label points at it. |
 | `isDisabled` | `boolean` |  | Disables typing and hides the remove buttons. |
 | `isRequired` | `boolean` |  | Marks the label as required with the Kit asterisk. |
@@ -122,6 +123,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "value": {
       "type": "array",
       "items": {

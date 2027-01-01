@@ -186,6 +186,14 @@ const fieldTouchTarget =
   "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:inset-y-[min(0px,calc((100%_-_var(--size-step-11))/2))]";
 
 /**
+ * For the bare `<input>` inside a field frame of the Kit, beside `fieldInputClassName`: on touch screens it is 44px high
+ * to press and reaches over the frame, which keeps its height. That needs a frame of a fixed height, which centers it, or
+ * a line box of its own in one that grows with its content, as in MultiComboBox. A frame of an app may have neither, so
+ * the public classes leave it out.
+ */
+export const fieldInputTouch = "pointer-coarse:relative pointer-coarse:h-(--size-step-11)";
+
+/**
  * Room for the small buttons at the end of a field, so that they are 44px wide on touch screens as well. The row takes it
  * from the text, which keeps its first 96px (`input`): in a narrower field nothing moves. Each button stands in a `cell`
  * that it can be pressed in everywhere, which makes the cell its containing block: give the button `button`.

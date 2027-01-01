@@ -170,7 +170,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
           </Caption>
         ) : (
           <Caption
-            label={view === "month" ? t("Choose year, {year}", { year: start.year }) : `${t("Back to days")}, ${start.year}`}
+            label={view === "month" ? t("Choose year, {year}", { year: start.year }) : t("Back to days, {year}", { year: start.year })}
             expanded={view === "year"}
             onPress={() => setView(view === "month" ? "year" : "day")}
           >

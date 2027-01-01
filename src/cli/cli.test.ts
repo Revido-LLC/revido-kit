@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { pathToFileURL } from "node:url";
 import { registryCandidates } from "./commands/add-recipe";
 import { isEntry, runCli } from "./index";
@@ -18,7 +18,10 @@ function tempDir(prefix = "revido-cli-"): string {
   return dir;
 }
 
+// `pnpm test` names pnpm here, `npx vitest` npm.
+beforeEach(() => { vi.stubEnv("npm_config_user_agent", undefined); });
 afterEach(() => {
+  vi.unstubAllEnvs();
   for (const dir of temps.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
@@ -418,6 +421,38 @@ describe("init in an app without the Kit", () => {
     expect(await runCli(["init", "--yes", "--cwd", dir], run.overrides)).toBe(0);
     expect(run.commands).toEqual([command]);
     expect(run.out[0]).toContain(`+ ${command} `);
+  });
+
+  it.each([
+    ["pnpm dlx", "pnpm/9.15.0 npm/? node/v22.0.0 linux x64", `pnpm add --save-exact ${KIT}`],
+    ["yarn dlx", "yarn/4.5.0 npm/? node/v22.0.0 linux x64", `yarn add --exact ${KIT}`],
+    ["bunx", "bun/1.2.0 npm/? node/v22.0.0 linux x64", `bun add --exact ${KIT}`],
+    ["npx", "npm/10.9.0 node/v22.0.0 linux x64 workspaces/false", `npm install --save-exact ${KIT}`],
+    ["something else", "deno/2.0.0", `npm install --save-exact ${KIT}`],
+  ])("uses the package manager that started it when the app names none: %s", async (_name, agent, command) => {
+    vi.stubEnv("npm_config_user_agent", agent);
+    const dir = appWithout();
+    const run = manager(dir);
+    expect(await runCli(["init", "--yes", "--cwd", dir], run.overrides)).toBe(0);
+    expect(run.commands).toEqual([command]);
+    // What the app itself says comes first.
+    const named = appWithout({ "yarn.lock": "" });
+    const other = manager(named);
+    expect(await runCli(["init", "--yes", "--cwd", named], other.overrides)).toBe(0);
+    expect(other.commands).toEqual([`yarn add --exact ${KIT}`]);
+  });
+
+  it("does not take a package that a folder above the repository lists for its own", async () => {
+    const above = appWithout({ "package.json": '{ "dependencies": { "@revido/kit": "0.1.0" } }' });
+    const files = { ".git/HEAD": "", "package.json": '{ "dependencies": { "next": "16.0.0" } }', "app/globals.css": '@import "tailwindcss";\n' };
+    const dir = join(above, "project");
+    for (const [file, content] of Object.entries(files)) {
+      mkdirSync(join(dir, file, ".."), { recursive: true });
+      writeFileSync(join(dir, file), content);
+    }
+    const run = manager(dir);
+    expect(await runCli(["init", "--yes", "--cwd", dir], run.overrides)).toBe(0);
+    expect(run.commands).toEqual([`npm install --save-exact ${KIT}`]);
   });
 
   it("keeps the package when it adds the script, and does not add it again", async () => {

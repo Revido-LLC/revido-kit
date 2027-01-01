@@ -3,8 +3,8 @@
 import { useEffect, type RefObject } from "react";
 import { observeResize } from "./use-resize-observer";
 
-/** As wide as the fades that `scroll-fade-x` and `scroll-fade-y` draw with a scroll timeline. */
-const FADE = "1.5rem";
+/** Rem. How wide the fades are that `scroll-fade-x` and `scroll-fade-y` draw with a scroll timeline. @internal */
+export const SCROLL_FADE = 1.5;
 
 const hasScrollTimelines = () => typeof CSS === "undefined" || typeof CSS.supports !== "function" || CSS.supports("animation-timeline: scroll()");
 
@@ -24,7 +24,7 @@ export function useScrollFade(ref: RefObject<HTMLElement | null>, axis: "x" | "y
       const after = (axis === "x" ? element.scrollWidth - element.clientWidth : element.scrollHeight - element.clientHeight) - before;
       for (const [edge, hidden] of [["start", before], ["end", after]] as const) {
         // Grows with the first pixels that are hidden, so it does not appear at once.
-        element.style.setProperty(`--kit-fade-${edge}`, hidden > 1 ? `min(${Math.round(hidden)}px, ${FADE})` : "0px");
+        element.style.setProperty(`--kit-fade-${edge}`, hidden > 1 ? `min(${Math.round(hidden)}px, ${SCROLL_FADE}rem)` : "0px");
       }
     };
     update();

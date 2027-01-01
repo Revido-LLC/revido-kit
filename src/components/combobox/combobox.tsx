@@ -16,7 +16,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
-import { controlAffordanceVariants } from "../../lib/control-styles";
+import { controlAffordanceVariants, fieldInputTouch } from "../../lib/control-styles";
 import { optionMatches, optionRank } from "../../lib/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
@@ -62,7 +62,7 @@ function ComboBoxInput({ placeholder, picksFirst }: { placeholder: string | unde
     state.selectionManager.select(first);
   };
   // Without the hint Android offers "Next", which leaves the field instead of picking the option.
-  return <Input placeholder={placeholder} enterKeyHint="done" className={fieldInputClassName} onKeyDownCapture={pickFirst} />;
+  return <Input placeholder={placeholder} enterKeyHint="done" className={cn(fieldInputClassName, fieldInputTouch)} onKeyDownCapture={pickFirst} />;
 }
 
 /**
@@ -183,6 +183,7 @@ export function ComboBox({
   variant = "default",
   shape = "control",
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   isDisabled,
@@ -252,7 +253,7 @@ export function ComboBox({
       data-slot="combobox"
       className={cn(fieldStyles.root, className)}
     >
-      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}

@@ -11,6 +11,7 @@ import {
   useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { fieldInputTouch } from "../../lib/control-styles";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
 import { cachedNumberFormat } from "../../lib/intl-formatters";
 import { findEdit, groupSizesOf, resolveSeparators, type NumberSeparators } from "../../lib/number-text";
@@ -24,6 +25,7 @@ import {
   fieldInputClassName,
   fieldStyles,
   type FieldSize,
+  type FieldChromeProps,
 } from "../field/field";
 import { editCurrencyText, groupCurrencyText, settleCurrencyText, textFromValue, type CurrencyFieldRefusal, type CurrencyText, type CurrencyTextOptions } from "./currency-text";
 
@@ -40,7 +42,7 @@ export interface CurrencyFieldValidation {
   value: number | null;
 }
 
-export interface CurrencyFieldProps {
+export interface CurrencyFieldProps extends Pick<FieldChromeProps, "hideRequiredMark"> {
   /** The text input, so a form library can focus it. */
   ref?: Ref<HTMLInputElement>;
   /** Classes for the root (label + control + help). */
@@ -147,6 +149,7 @@ export function CurrencyField({
   className,
   controlClassName,
   label,
+  hideRequiredMark,
   "aria-label": ariaLabel,
   description,
   errorMessage,
@@ -331,7 +334,7 @@ export function CurrencyField({
       }}
       className={cn(fieldStyles.root, className)}
     >
-      {label != null ? <FieldLabel>{label}</FieldLabel> : null}
+      {label != null ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       <div role="presentation" data-slot="currency-field-control" className={cn(fieldControlVariants({ size, variant, shape }), controlClassName)} data-disabled={isDisabled || undefined} data-readonly={isReadOnly || undefined} data-invalid={shownReason !== null || undefined}>
         {start != null ? <FieldAdornment>{start}</FieldAdornment> : null}
         <AriaInput
@@ -358,7 +361,7 @@ export function CurrencyField({
             const first = Array.from(event.currentTarget.form?.elements ?? []).find((element) => element instanceof HTMLInputElement && !element.validity.valid);
             if (first === event.currentTarget) event.currentTarget.focus();
           }}
-          className={cn(fieldInputClassName, "tabular-nums", align === "end" && "text-end")}
+          className={cn(fieldInputClassName, fieldInputTouch, "tabular-nums", align === "end" && "text-end")}
         />
         {end != null ? <FieldAdornment>{end}</FieldAdornment> : null}
       </div>

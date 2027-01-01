@@ -109,8 +109,16 @@ const stackedSelection =
 // position-exception: the checkbox stands before the text, over the full height of its row
 "stacked:absolute stacked:inset-y-0 stacked:start-0 stacked:z-raised stacked:w-(--size-step-11)! stacked:pt-4 stacked:ps-3.5! stacked:[&>*]:justify-start";
 
-/** The id of a column that holds the actions of its row, such as `actions` or `rowMenu`. */
-const ACTIONS_ID = /(?:actions?|menu|options)$/i;
+/**
+ * Whether the id of a column says that it holds the actions of its row, by its last whole word: `actions`, `rowMenu`,
+ * `row_actions`, and not `transactions`. Options are also things to choose from, so those are the ones of a row or
+ * nothing else: `options`, `moreOptions`, and not `shippingOptions`.
+ */
+function isActionsId(id: string) {
+  const words = id.replace(/(\p{Ll}|\p{N})(\p{Lu})/gu, "$1 $2").replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, "$1 $2").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const last = words.at(-1) ?? "", before = words.at(-2);
+  return /^(?:actions?|menu)$/.test(last) || (last === "options" && (before === undefined || /^(?:row|record|item|more)$/.test(before)));
+}
 /** The id of a column with a checkbox an app draws itself. */
 const SELECTION_ID = /^(?:select|selection|checkbox)$/i;
 
@@ -128,29 +136,63 @@ function HeaderName({ name, onName, children }: { name: string | undefined; onNa
 /** What shows without any text. */
 const DRAWN = "img,svg,video,canvas,input,button";
 
-/** Whether a cell shows nothing: no text, no picture or control, and no element with a size, such as a colored dot. */
-function showsNothing(value: HTMLElement) {
-  if (value.textContent?.trim() || value.querySelector(DRAWN)) return false;
-  const cell = value.parentElement;
+/** Whether a cell with elements but without text or a picture shows something all the same, such as a colored dot. Reads the layout. */
+function hasSize(value: HTMLElement) {
   // Nothing has a size while the table itself is not on screen, so there only `:empty` counts.
-  if (!cell || cell.getClientRects().length === 0) return false;
-  return ![...value.querySelectorAll("*")].some((element) => { const { width, height } = element.getBoundingClientRect(); return width > 0 && height > 0; });
+  if (!value.parentElement || value.parentElement.getClientRects().length === 0) return true;
+  return [...value.querySelectorAll("*")].some((element) => { const { width, height } = element.getBoundingClientRect(); return width > 0 && height > 0; });
 }
 
-/** The value of a cell in a table that can stack. Marks one that shows nothing, so its row has no dot for it. */
-function StackedValue({ children }: { children: ReactNode }) {
+/** Marks the values that show nothing. Everything is read before one is marked, so the page is laid out once however many there are. */
+function markEmpty(values: Iterable<HTMLElement>): HTMLElement[] {
+  const unsure: HTMLElement[] = [];
+  for (const value of values) {
+    // A marked cell is not drawn, so it has no size to read. `:empty` covers a cell without any element.
+    value.removeAttribute("data-empty");
+    if (value.firstElementChild && !value.textContent?.trim() && !value.querySelector(DRAWN)) unsure.push(value);
+  }
+  const empty = unsure.filter((value) => !hasSize(value));
+  for (const value of empty) value.toggleAttribute("data-empty", true);
+  return empty;
+}
+
+/**
+ * Collects the values of a table that are drawn in one update and marks them together, before the browser paints. Only a
+ * table that is narrow uses it: no other shows a dot.
+ */
+function createEmptyMarks() {
+  const drawn = new Set<HTMLElement>();
+  const marked = new Set<HTMLElement>();
+  let observer: MutationObserver | undefined;
+  const mark = (values: readonly HTMLElement[]) => {
+    for (const value of values) marked.delete(value);
+    for (const value of markEmpty(values)) marked.add(value);
+    // A cell can load its value by itself, without a new render of the table.
+    observer?.disconnect();
+    if (!marked.size) return;
+    observer ??= new MutationObserver((records) => {
+      const changed = [...marked].filter((value) => records.some(({ target }) => value.contains(target)));
+      if (changed.length) mark(changed);
+    });
+    for (const value of marked) observer.observe(value, { childList: true, subtree: true, characterData: true });
+  };
+  return {
+    add(value: HTMLElement) {
+      if (!drawn.size) queueMicrotask(() => { const values = [...drawn]; drawn.clear(); mark(values); });
+      drawn.add(value);
+    },
+    remove(value: HTMLElement) { drawn.delete(value); marked.delete(value); },
+  };
+}
+
+/** The value of a cell in a table that can stack. In a narrow one `marks` marks it when it shows nothing, so its row has no dot for it. */
+function StackedValue({ marks, children }: { marks: ReturnType<typeof createEmptyMarks> | undefined; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => { if (ref.current) marks?.add(ref.current); });
   useLayoutEffect(() => {
     const value = ref.current;
-    // `:empty` covers a cell without any element.
-    if (!value?.firstElementChild) return value?.removeAttribute("data-empty");
-    const mark = () => { value.removeAttribute("data-empty"); const empty = showsNothing(value); value.toggleAttribute("data-empty", empty); return empty; };
-    if (!mark()) return;
-    // A cell can load its value by itself, without a new render of the table.
-    const observer = new MutationObserver(() => { if (!mark()) observer.disconnect(); });
-    observer.observe(value, { childList: true, subtree: true, characterData: true });
-    return () => observer.disconnect();
-  });
+    return () => { if (value) marks?.remove(value); };
+  }, [marks]);
   return <div ref={ref} data-slot="data-table-value" className={stackedValue}>{children}</div>;
 }
 
@@ -488,6 +530,7 @@ export function DataTable<TData extends { id: string }>({
   const [scrolled, setScrolled] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const [narrow, setNarrow] = useState<boolean>();
+  const [emptyMarks] = useState(createEmptyMarks);
   const [headerNames, setHeaderNames] = useState<Readonly<Record<string, string>>>({});
   useResizeObserver(rootRef, (root) => { if (root.clientWidth > 0) setNarrow(root.clientWidth < STACK_BELOW * rootRem()); }, [], { measuresFirst: true });
   const [previousPageSize, setPreviousPageSize] = useState(pageSize);
@@ -598,10 +641,10 @@ export function DataTable<TData extends { id: string }>({
   /** A column that shows no value of the row under a name: an icon, a checkbox, an expand button, the row actions. */
   const isBare = (index: number) => headers[index]!.column.accessorFn === undefined && nameOf(index) === "";
   /** A display column that is for actions by its id, wherever it stands. */
-  const isNamedActions = (index: number) => headers[index]!.column.accessorFn === undefined && nameOf(index) !== "" && ACTIONS_ID.test(headers[index]!.column.id);
+  const isNamedActions = (index: number) => headers[index]!.column.accessorFn === undefined && nameOf(index) !== "" && isActionsId(headers[index]!.column.id);
   const chosenTitle = headers.findIndex((header) => narrowColumns?.[header.column.id] === "title");
   const titleIndex = Math.max(0, chosenTitle === -1 ? headers.findIndex((_, index) => !isBare(index) && !isNamedActions(index)) : chosenTitle);
-  const holdsActions = (index: number) => isNamedActions(index) || (isBare(index) && index > titleIndex && ACTIONS_ID.test(headers[index]!.column.id)) || (index === headers.length - 1 && nameOf(index) === "");
+  const holdsActions = (index: number) => isNamedActions(index) || (isBare(index) && index > titleIndex && isActionsId(headers[index]!.column.id)) || (index === headers.length - 1 && nameOf(index) === "");
   const hasEndValue = headers.some((header) => narrowColumns?.[header.column.id] === "end");
   /** Where the value of a column goes in a stacked row, and whether the name of the column stands before it. */
   function narrowPlace(index: number): { place: keyof typeof stackedPlaces; label?: string; isActions?: boolean } {
@@ -702,7 +745,7 @@ export function DataTable<TData extends { id: string }>({
               const headerText = typeof header.column.columnDef.header === "string" ? header.column.columnDef.header : undefined;
               const shownHeader = headerText === undefined ? <HeaderName name={headerNames[header.column.id]} onName={(name) => setHeaderNames((names) => ({ ...names, [header.column.id]: name }))}><table.FlexRender header={header} /></HeaderName> : <table.FlexRender header={header} />;
               // A header that shows nothing still says what the column holds.
-              const unnamed = !header.isPlaceholder && nameOf(index) === "" && (holdsActions(index) || ACTIONS_ID.test(header.column.id) ? t("Actions") : SELECTION_ID.test(header.column.id) ? t("Selection") : undefined);
+              const unnamed = !header.isPlaceholder && nameOf(index) === "" && (holdsActions(index) || isActionsId(header.column.id) ? t("Actions") : SELECTION_ID.test(header.column.id) ? t("Selection") : undefined);
               const hiddenName = unnamed ? <span className="sr-only">{unnamed}</span> : null;
               return (
                 <Column
@@ -831,7 +874,7 @@ export function DataTable<TData extends { id: string }>({
                         <div data-slot="data-table-value" className="truncate stacked:min-w-0 stacked:max-w-none! stacked:whitespace-normal" style={{ maxWidth: `calc(${cap} - 1.5rem)` }} title={typeof value === "string" || typeof value === "number" ? String(value) : undefined}>
                           <table.FlexRender cell={cell} />
                         </div>
-                      ) : stacks ? <StackedValue><table.FlexRender cell={cell} /></StackedValue> : <table.FlexRender cell={cell} />}
+                      ) : stacks ? <StackedValue marks={narrow ? emptyMarks : undefined}><table.FlexRender cell={cell} /></StackedValue> : <table.FlexRender cell={cell} />}
                     </Cell>
                   );
                 })}

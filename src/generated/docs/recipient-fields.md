@@ -44,6 +44,7 @@ Use `variant="plain"` in the header of a composer. For a single list use Recipie
 | `defaultValue` | `RecipientFieldsValue` | `EMPTY` | First people when uncontrolled. |
 | `description` | `ReactNode` |  | Help under the field. |
 | `errorMessage` | `string` |  | Error from the form. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `isCollapsible` | `boolean` |  | Folds to one line such as "Mark, Lisa and 3 more" while not in use. |
 | `isDisabled` | `boolean` |  | Turns typing and changes off. |
 | `isReadOnly` | `boolean` |  | Shows recipients without letting them change. |
@@ -147,6 +148,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "suggestions": {
       "type": "array",
       "items": {

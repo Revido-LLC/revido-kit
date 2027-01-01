@@ -162,6 +162,11 @@ Usage fragment · Supply the application values shown below.
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
     },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "description": {
       "x-kit": "node",
       "description": "One short sentence of help under the control."
@@ -270,11 +275,6 @@ Usage fragment · Supply the application values shown below.
     "endAdornment": {
       "x-kit": "node",
       "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
-    },
-    "hideRequiredMark": {
-      "type": "boolean",
-      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-      "default": false
     },
     "id": {
       "type": "string"

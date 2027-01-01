@@ -1646,6 +1646,7 @@ export const runtimeManifest: RuntimeManifest = {
           "children": {"x-kit":"node"},
           "orientation": {"type":"string","enum":["vertical","horizontal"]},
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "id": {"type":"string"},
@@ -1970,6 +1971,7 @@ export const runtimeManifest: RuntimeManifest = {
           "variant": {"type":"string","enum":["default","subtle","ghost"]},
           "shape": {"type":"string","enum":["control","button","pill"]},
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "id": {"type":"string"},
@@ -2823,6 +2825,7 @@ export const runtimeManifest: RuntimeManifest = {
             "anyOf": [{"type":"object","properties":{},"additionalProperties":{"type":"string"}},{"x-kit-unsupported":"Function or render prop; needs app code."}]
           },
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "id": {"type":"string"},
@@ -2876,7 +2879,8 @@ export const runtimeManifest: RuntimeManifest = {
           "size": {"type":"string","enum":["sm","md","lg"]},
           "variant": {"type":"string","enum":["default","subtle","ghost"]},
           "shape": {"type":"string","enum":["control","button","pill"]},
-          "align": {"type":"string","enum":["start","end"]}
+          "align": {"type":"string","enum":["start","end"]},
+          "hideRequiredMark": {"type":"boolean"}
         },
         "additionalProperties": false,
         "x-kit-aria": true,
@@ -3275,6 +3279,7 @@ export const runtimeManifest: RuntimeManifest = {
           "suffix": {"x-kit":"node"},
           "displayFormat": {"type":"string","enum":["numeric","month-day","day-month"]},
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "id": {"type":"string"},
@@ -3314,6 +3319,7 @@ export const runtimeManifest: RuntimeManifest = {
           "emptyLabel": {"type":"string"},
           "displayFormat": {"type":"string","enum":["numeric","month-day","day-month"]},
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "id": {"type":"string"},
@@ -5910,7 +5916,7 @@ export const runtimeManifest: RuntimeManifest = {
       "import": "@revido/kit",
       "props": {
         "type": "object",
-        "properties": {"children":{"x-kit":"node"},"className":{"type":"string"},"id":{"type":"string"},"form":{"type":"string"}},
+        "properties": {"hideRequiredMark":{"type":"boolean"},"children":{"x-kit":"node"},"className":{"type":"string"},"id":{"type":"string"},"form":{"type":"string"}},
         "additionalProperties": false,
         "x-kit-aria": true
       },
@@ -8263,6 +8269,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "className": {"type":"string"},
@@ -8374,6 +8381,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "separators": {"type":"object","properties":{"decimal":{"type":"string"},"group":{"type":"string"}},"additionalProperties":false},
@@ -8388,7 +8396,6 @@ export const runtimeManifest: RuntimeManifest = {
           "align": {"type":"string","enum":["start","end"]},
           "startAdornment": {"x-kit":"node"},
           "endAdornment": {"x-kit":"node"},
-          "hideRequiredMark": {"type":"boolean"},
           "id": {"type":"string"},
           "name": {"type":"string"},
           "form": {"type":"string"},
@@ -8415,6 +8422,7 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {"type":"boolean"},
           "length": {"type":"number"},
           "groupSize": {"type":"number"},
           "value": {"type":"string"},
@@ -9171,6 +9179,7 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {"type":"boolean"},
           "className": {"type":"string"},
           "label": {"x-kit":"node"},
           "description": {"x-kit":"node"},
@@ -9192,8 +9201,7 @@ export const runtimeManifest: RuntimeManifest = {
           "placeholder": {"type":"string"},
           "autoFocus": {"type":"boolean"},
           "size": {"type":"string","enum":["sm","md","lg"]},
-          "variant": {"type":"string","enum":["default","subtle","ghost"]},
-          "hideRequiredMark": {"type":"boolean"}
+          "variant": {"type":"string","enum":["default","subtle","ghost"]}
         },
         "additionalProperties": false,
         "x-kit-aria": true,
@@ -9857,6 +9865,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "orientation": {"type":"string","enum":["vertical","horizontal"]},
@@ -9889,6 +9898,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "className": {"type":"string"},
@@ -10001,6 +10011,7 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {"type":"boolean"},
           "suggestions": {"type":"array","items":{"$ref":"#/definitions/shared1"}},
           "variant": {"type":"string","enum":["field","plain"]},
           "description": {"x-kit":"node"},
@@ -10039,6 +10050,7 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {"type":"boolean"},
           "suggestions": {"type":"array","items":{"$ref":"#/definitions/shared1"}},
           "variant": {"type":"string","enum":["field","plain"]},
           "description": {"x-kit":"node"},
@@ -11399,6 +11411,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "className": {"type":"string"},
@@ -11592,6 +11605,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "className": {"type":"string"},
@@ -11650,7 +11664,6 @@ export const runtimeManifest: RuntimeManifest = {
           "size": {"type":"string","enum":["sm","md","lg","compact"]},
           "variant": {"type":"string","enum":["default","subtle","ghost"]},
           "shape": {"type":"string","enum":["control","button","pill"]},
-          "hideRequiredMark": {"type":"boolean"},
           "id": {"type":"string"},
           "isRequired": {"type":"boolean"},
           "isDisabled": {"type":"boolean"},
@@ -13307,6 +13320,7 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {"type":"boolean"},
           "value": {"type":"array","items":{"type":"string"}},
           "label": {"x-kit":"node"},
           "description": {"x-kit":"node"},
@@ -13368,8 +13382,8 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"x-kit":"node"},
           "hideRequiredMark": {"type":"boolean"},
+          "label": {"x-kit":"node"},
           "labelAction": {"x-kit":"node"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
@@ -13472,6 +13486,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "errorMessage": {"anyOf":[{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "className": {"type":"string"},
@@ -13710,6 +13725,7 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node"},
+          "hideRequiredMark": {"type":"boolean"},
           "description": {"x-kit":"node"},
           "slots": {
             "type": "array",

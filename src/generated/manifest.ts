@@ -2568,52 +2568,57 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "button/variants#xs",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"size":"xs","children":"Save"}}
         },
         {
           "id": "button/variants#sm",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"size":"sm","children":"Save"}}
         },
         {
           "id": "button/variants#primary",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"children":"Save"}}
         },
         {
           "id": "button/variants#lg",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"size":"lg","children":"Save"}}
         },
         {
           "id": "button/variants#secondary",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"secondary","children":"Cancel"}}
         },
         {
           "id": "button/variants#outline",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"outline","children":"Export"}}
         },
         {
+          "id": "button/variants#primary-outline",
+          "description": "Compare all eight variants across the four text-button sizes.",
+          "element": {"type":"Button","props":{"variant":"primary-outline","children":"Assign"}}
+        },
+        {
           "id": "button/variants#ghost",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"ghost","children":"More"}}
         },
         {
           "id": "button/variants#quiet",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"quiet","children":"Edit"}}
         },
         {
           "id": "button/variants#danger",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"danger","children":"Delete"}}
         },
         {
           "id": "button/variants#link",
-          "description": "Compare all seven variants across the four text-button sizes.",
+          "description": "Compare all eight variants across the four text-button sizes.",
           "element": {"type":"Button","props":{"variant":"link","children":"Learn more"}}
         },
         {
@@ -4685,6 +4690,11 @@ export const manifest: KitManifest = {
           "children": {"x-kit":"node","description":"`Checkbox` elements, each with a `value`."},
           "orientation": {"type":"string","enum":["vertical","horizontal"],"description":"Lay the boxes out in a column (default) or a wrapping row.","default":"vertical"},
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -4903,7 +4913,94 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "leading": {"x-kit":"node","description":"Avatar, tiny picture or icon at the start. Decorative: the text names the chip."},
+          "leading": {
+            "anyOf": [
+              {"x-kit":"node"},
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {"type":"string","const":"icon"},
+                  "icon": {
+                    "type": "string",
+                    "enum": [
+                      "bell",
+                      "check",
+                      "chevron-down",
+                      "chevron-left",
+                      "chevron-right",
+                      "chevron-up",
+                      "circle-help",
+                      "clipboard",
+                      "file-text",
+                      "flag",
+                      "folder-kanban",
+                      "folder-open",
+                      "inbox",
+                      "info",
+                      "mail",
+                      "message-square",
+                      "minus",
+                      "octagon-alert",
+                      "pencil",
+                      "plus",
+                      "search",
+                      "settings",
+                      "sparkles",
+                      "trash-2",
+                      "user",
+                      "users",
+                      "x",
+                      "revido-assistant"
+                    ]
+                  },
+                  "tone": {"type":"string","enum":["danger","default","info","primary","secondary","success","tertiary","warning"]}
+                },
+                "required": ["kind","icon"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {"type":"string","const":"status"},
+                  "category": {"type":"string","enum":["backlog","blocked","cancelled","done","in-progress","in-review","todo"]},
+                  "color": {"type":"string"},
+                  "progress": {"type":"number"}
+                },
+                "required": ["kind","category"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {"type":"string","const":"avatar"},
+                  "name": {"type":"string"},
+                  "src": {"type":"string"},
+                  "shape": {"type":"string","enum":["person","company"]}
+                },
+                "required": ["kind","name"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"kind":{"type":"string","const":"color"},"color":{"type":"string"}},
+                "required": ["kind","color"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"kind":{"type":"string","const":"flag"},"country":{"type":"string"}},
+                "required": ["kind","country"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"kind":{"type":"string","const":"priority"},"level":{"type":"string","enum":["none","low","medium","high","urgent"]}},
+                "required": ["kind","level"],
+                "additionalProperties": false
+              }
+            ],
+            "description": "Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`. Decorative: the text names the chip."
+          },
           "removeLabel": {"type":"string","description":"Name of the remove button. Default \"Remove\" and the text."},
           "isInvalid": {"type":"boolean","description":"Danger ring and icon, e.g. for a wrong address."},
           "isDisabled": {"type":"boolean","description":"Dims the chip and stops its actions."},
@@ -5206,6 +5303,11 @@ export const manifest: KitManifest = {
             "default": "control"
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -5912,7 +6014,8 @@ export const manifest: KitManifest = {
           },
           "description": {"x-kit":"node","description":"Supporting line below the text."},
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -5996,7 +6099,7 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Icon, avatar, status or other visual before the text."
+            "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
           },
           "disabledReason": {"type":"string","description":"Why the option cannot be chosen; shown below the text."},
           "tone": {"type":"string","enum":["default","danger"],"description":"Colour by intent: `danger` for a destructive action."},
@@ -6021,7 +6124,7 @@ export const manifest: KitManifest = {
         "count": 280,
         "note": "standard attributes are accepted but not listed"
       },
-      "slots": ["description","trailing","children"],
+      "slots": ["description","leading","trailing","children"],
       "events": [],
       "actions": [],
       "state": {
@@ -7392,6 +7495,11 @@ export const manifest: KitManifest = {
             "description": "Country names by ISO code, as a record or a function, for a language the browser has no names for. Countries left out keep the browser's name."
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -7536,7 +7644,12 @@ export const manifest: KitManifest = {
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
-          "align": {"type":"string","enum":["start","end"],"description":"Aligns the amount; `end` for columns of amounts.","default":"start"}
+          "align": {"type":"string","enum":["start","end"],"description":"Aligns the amount; `end` for columns of amounts.","default":"start"},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          }
         },
         "additionalProperties": false,
         "x-kit-aria": true,
@@ -8024,6 +8137,12 @@ export const manifest: KitManifest = {
             "description": "Height of a row: `comfortable` is 48px, with room for a second line under the title; `compact` is 36px, for many rows of short values.",
             "default": "comfortable"
           },
+          "verticalAlign": {
+            "type": "string",
+            "enum": ["middle","top"],
+            "description": "Where the values of a row stand when one of them has several lines. `top` puts the first line of every cell, and the\ncheckbox, on one line; a row of one line looks the same as with `middle`.",
+            "default": "middle"
+          },
           "striped": {
             "type": "boolean",
             "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on one surface.",
@@ -8038,7 +8157,7 @@ export const manifest: KitManifest = {
             "type": "object",
             "properties": {},
             "additionalProperties": {"type":"string","enum":["title","meta","labelled","end","hidden"]},
-            "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it, and a last column with row actions stands beside the title.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
+            "description": "Where a value goes in a stacked row, per column id. By default the first column with a name is the title, and an icon\nor expand button in a display column before it stays before it. Text follows the title on its own, an \"end\" aligned\nnumber has the name of its column before it. Row actions (a last column without a header, or any display column with an\nid such as `actions` or `menu`) stand beside the title; buttons with text close the row when there are several, or\nwhen a value is at the `end`.\nUse `end` for the one value people look for, such as an amount.\n\nThe `title` column also names the row for screen readers, at every width and with either `narrowLayout`. When the\nfirst column is a time, a date or a status, name the rows by another one: `narrowColumns={{ client: \"title\" }}`."
           },
           "stickyFirstColumn": {"type":"boolean","description":"Pin the first data column and any selection column during horizontal scroll.","default":false},
           "stickyHeader": {
@@ -8354,6 +8473,11 @@ export const manifest: KitManifest = {
             "default": "numeric"
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -8473,6 +8597,11 @@ export const manifest: KitManifest = {
             "default": "numeric"
           },
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -9905,8 +10034,7 @@ export const manifest: KitManifest = {
           "align": {
             "type": "string",
             "enum": ["center","end","start"],
-            "description": "Keep this alignment in both the displayed title and the editable field.",
-            "default": "start"
+            "description": "Alignment of both the displayed title and the editable field. Without it the title follows the text around it."
           },
           "size": {
             "type": "string",
@@ -9960,7 +10088,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Prop value is not a literal or binding."],
+      "readinessReasons": ["Prop value is not a literal or binding.","Element div is outside the Kit catalog."],
       "unsupported": [
         {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."},
         {"prop":"onBlur","reason":"Event handler; use component events/actions with an app binding."},
@@ -12909,6 +13037,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {"type":"boolean","description":"Leaves out the `*` that the label shows in a required field.","default":false},
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -15847,7 +15976,8 @@ export const manifest: KitManifest = {
           "subtitle": {"x-kit":"node","description":"Secondary meta under the title (id, client, due…)."},
           "trailing": {"x-kit":"node","description":"Trailing property pickers / badges (status, assignee, priority)."},
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -15931,7 +16061,7 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Semantic leading visual (status, priority, avatar, icon)."
+            "description": "Visual before the text: `{ kind: \"avatar\", name }` and the like in the Kit's size, or an element such as `<Avatar size=\"md\" />`, as in `Chip`. Decorative: the title names the row."
           },
           "children": {"x-kit":"node","description":"The row's content."},
           "href": {"type":"string"},
@@ -15949,7 +16079,7 @@ export const manifest: KitManifest = {
         "count": 89,
         "note": "standard attributes are accepted but not listed"
       },
-      "slots": ["title","subtitle","trailing","children"],
+      "slots": ["title","subtitle","trailing","leading","children"],
       "events": [],
       "actions": [],
       "state": {"type":"object","properties":{"value":{"x-kit-unsupported":"object is not a supported JSON type."}},"additionalProperties":false},
@@ -15977,7 +16107,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Element h2 is outside the Kit catalog.","Prop items is not a literal or binding.","Parent example does not contain ListRow."],
+      "readinessReasons": [
+        "Element h2 is outside the Kit catalog.",
+        "Prop selectedKeys is not a literal or binding.",
+        "Prop items is not a literal or binding.",
+        "Parent example does not contain ListRow."
+      ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"value","reason":"object is not a supported JSON type."}
@@ -16133,7 +16268,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Element h2 is outside the Kit catalog.","Parent example does not contain ListRowGroup.","Prop items is not a literal or binding."],
+      "readinessReasons": [
+        "Element h2 is outside the Kit catalog.",
+        "Parent example does not contain ListRowGroup.",
+        "Prop selectedKeys is not a literal or binding.",
+        "Prop items is not a literal or binding."
+      ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."}
@@ -16218,6 +16358,11 @@ export const manifest: KitManifest = {
             "anyOf": [{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
             "description": "The `ListRow`s, or a function that renders one per item."
           },
+          "disallowEmptySelection": {
+            "type": "boolean",
+            "description": "Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list\nbeside the record it opens, where one row is always the open one.",
+            "default": false
+          },
           "density": {"type":"string","enum":["default","compact"],"description":"Dense 36px rows (default) matching DESIGN.md list density.","default":"default"},
           "divided": {
             "type": "boolean",
@@ -16247,8 +16392,8 @@ export const manifest: KitManifest = {
       },
       "aria": true,
       "inherits": {
-        "from": "CollectionBase | GlobalDOMAttributes | GlobalDOMEvents | MultipleSelection | CollectionProps | GridListProps | StyleRenderProps | SlotProps | DOMRenderProps | AriaGridListProps",
-        "count": 93,
+        "from": "CollectionBase | GlobalDOMAttributes | GlobalDOMEvents | CollectionProps | GridListProps | StyleRenderProps | SlotProps | DOMRenderProps | AriaGridListProps",
+        "count": 92,
         "note": "standard attributes are accepted but not listed"
       },
       "slots": ["children"],
@@ -16303,7 +16448,12 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Element h2 is outside the Kit catalog.","Prop items is not a literal or binding.","Parent example does not contain ListView."],
+      "readinessReasons": [
+        "Element h2 is outside the Kit catalog.",
+        "Prop selectedKeys is not a literal or binding.",
+        "Prop items is not a literal or binding.",
+        "Parent example does not contain ListView."
+      ],
       "unsupported": [
         {"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."},
         {"prop":"children","reason":"Function or render prop; needs app code."},
@@ -18333,6 +18483,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -18576,6 +18731,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -18627,11 +18787,6 @@ export const manifest: KitManifest = {
           "align": {"type":"string","enum":["start","end"],"description":"Right-align the number (amount columns).","default":"start"},
           "startAdornment": {"x-kit":"node","description":"Quiet unit inside the start edge of the field, such as `€` or `EUR`. The number stays aligned by `align`."},
           "endAdornment": {"x-kit":"node","description":"Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."},
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-            "default": false
-          },
           "id": {"type":"string"},
           "name": {"type":"string"},
           "form": {"type":"string"},
@@ -18681,6 +18836,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "length": {"type":"number","description":"Number of boxes. Default 6.","default":6},
           "groupSize": {"type":"number","description":"Boxes per visual group (3: `123 456`)."},
           "value": {"type":"string","description":"Controlled code."},
@@ -18884,7 +19044,8 @@ export const manifest: KitManifest = {
           "description": {"x-kit":"node","description":"Supporting line below the text."},
           "meta": {"type":"string","description":"Neutral role/category chip, shown beside the name in lists only."},
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -18968,7 +19129,7 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Icon, avatar, status or other visual before the text."
+            "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
           },
           "shortcut": {"type":"string","description":"Shows a keyboard shortcut; the app registers the shortcut itself."},
           "disabledReason": {"type":"string","description":"Why the option cannot be chosen; shown below the text."},
@@ -18987,7 +19148,7 @@ export const manifest: KitManifest = {
         "additionalProperties": false,
         "required": ["label"]
       },
-      "slots": ["label","description","trailing"],
+      "slots": ["label","description","leading","trailing"],
       "events": [],
       "actions": [],
       "state": {
@@ -19024,7 +19185,8 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "leading": {
-            "oneOf": [
+            "anyOf": [
+              {"x-kit":"node"},
               {
                 "type": "object",
                 "properties": {
@@ -19108,13 +19270,13 @@ export const manifest: KitManifest = {
                 "additionalProperties": false
               }
             ],
-            "description": "Icon, avatar, status or other visual."
+            "description": "Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size."
           },
           "inheritColor": {"type":"boolean","description":"Use the surrounding text colour.","default":false}
         },
         "additionalProperties": false
       },
-      "slots": [],
+      "slots": ["leading"],
       "events": [],
       "actions": [],
       "candidates": [
@@ -20490,6 +20652,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -20538,11 +20705,6 @@ export const manifest: KitManifest = {
             "enum": ["default","subtle","ghost"],
             "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
             "default": "default"
-          },
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-            "default": false
           }
         },
         "additionalProperties": false,
@@ -21125,7 +21287,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "layout",
       "import": "@revido/kit",
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
       "whenToUse": [
         "RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects.",
         "Tracking and metadata groups in a record property rail."
@@ -21134,7 +21296,12 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "columns": {"type":"number","enum":[1,2],"description":"One or two columns; a drawer rail always has one.","default":1},
+          "columns": {
+            "type": "number",
+            "enum": [1,2],
+            "description": "One or two columns. Two become one where they would be too narrow for a name and its value; a drawer rail always has one.",
+            "default": 1
+          },
           "children": {"x-kit":"node","description":"The `PropertyField`s."},
           "className": {
             "type": "string",
@@ -21910,6 +22077,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -21992,6 +22164,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -22278,6 +22455,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "suggestions": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"People to suggest while typing."},
           "variant": {"type":"string","enum":["field","plain"],"description":"`field` has a frame; `plain` is a row without one, for the top of a composer."},
           "description": {"x-kit":"node","description":"Help under the field."},
@@ -22384,6 +22566,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "suggestions": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"People to suggest while typing."},
           "variant": {
             "type": "string",
@@ -25491,6 +25678,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -25823,6 +26015,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -25902,11 +26099,6 @@ export const manifest: KitManifest = {
             "enum": ["control","button","pill"],
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
-          },
-          "hideRequiredMark": {
-            "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-            "default": false
           },
           "id": {"type":"string"},
           "isRequired": {"type":"boolean"},
@@ -31049,6 +31241,11 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "value": {"type":"array","items":{"type":"string"},"description":"The tags, in order."},
           "label": {"x-kit":"node","description":"Visible label. Omit only with an `aria-label`."},
           "description": {"x-kit":"node","description":"One short sentence of help under the field."},
@@ -31188,15 +31385,15 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
           "hideRequiredMark": {
             "type": "boolean",
-            "description": "Leaves out the `*` of a required field, for a form where every field is required, such as one with a single field.\nThe field stays required, for screen readers too. To mark the optional fields instead, give those `labelAction=\"Optional\"`.",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
             "default": false
           },
+          "label": {"x-kit":"node","description":"Visible label. Without one, pass `aria-label`."},
           "labelAction": {
             "x-kit": "node",
-            "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
+            "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\"), or `Optional` in a form that marks its optional fields and has `hideRequiredMark` on the others."
           },
           "description": {"x-kit":"node","description":"Helper text under the field (linked via aria-describedby)."},
           "errorMessage": {
@@ -31450,6 +31647,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "errorMessage": {
             "anyOf": [{"type":"string"},{"x-kit-unsupported":"Function or render prop; needs app code."}],
@@ -31865,6 +32067,11 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "description": {"x-kit":"node","description":"One short sentence of help under the control."},
           "slots": {
             "type": "array",

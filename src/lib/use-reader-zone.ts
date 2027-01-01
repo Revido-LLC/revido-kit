@@ -1,8 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-
-const never = () => () => undefined;
+import { useMounted } from "./use-mounted";
 
 /**
  * The time zone to write a time in: the given one, else the reader's own (undefined, which is what `Intl` takes for it).
@@ -10,6 +8,6 @@ const never = () => () => undefined;
  * @internal
  */
 export function useReaderZone(timeZone?: string): string | undefined {
-  const isHydrated = useSyncExternalStore(never, () => true, () => false);
+  const isHydrated = useMounted();
   return timeZone || (isHydrated ? undefined : "UTC");
 }

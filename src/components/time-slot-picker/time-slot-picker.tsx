@@ -128,6 +128,7 @@ export function TimeSlotPicker({
   isLoading = false,
   emptyState,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   isDisabled,
@@ -189,7 +190,7 @@ export function TimeSlotPicker({
       name={name}
       className={cn(fieldStyles.root, className)}
     >
-      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       {/* Under a label the first part of the day stands as far away as the next one. */}
       <div className={cn("flex flex-col gap-4", isSplit && label && "pt-2.5")} onFocus={(event) => { if (event.target instanceof HTMLInputElement) setTabStop({ id: event.target.value, round: tabStop.round }); }}>
         {isLoading ? (

@@ -152,53 +152,53 @@
 
 /* sm, md, lg, max-sm and max-md that follow the KitViewportScope around an element. Without a scope they follow the window. */
 @custom-variant at-sm {
-  @media (width >= 640px) {
+  @media (width >= 40rem) {
     &:not(:where([data-slot="kit-viewport-scope"] *)) {
       @slot;
     }
   }
-  @container kit-viewport (width >= 640px) {
+  @container kit-viewport (width >= 40rem) {
     @slot;
   }
 }
 @custom-variant at-md {
-  @media (width >= 768px) {
+  @media (width >= 48rem) {
     &:not(:where([data-slot="kit-viewport-scope"] *)) {
       @slot;
     }
   }
-  @container kit-viewport (width >= 768px) {
+  @container kit-viewport (width >= 48rem) {
     @slot;
   }
 }
 @custom-variant at-lg {
-  @media (width >= 1024px) {
+  @media (width >= 64rem) {
     &:not(:where([data-slot="kit-viewport-scope"] *)) {
       @slot;
     }
   }
-  @container kit-viewport (width >= 1024px) {
+  @container kit-viewport (width >= 64rem) {
     @slot;
   }
 }
 @custom-variant below-sm {
-  @media (width < 640px) {
+  @media (width < 40rem) {
     &:not(:where([data-slot="kit-viewport-scope"] *)) {
       @slot;
     }
   }
-  @container kit-viewport (width < 640px) {
+  @container kit-viewport (width < 40rem) {
     @slot;
   }
 }
 
 @custom-variant below-md {
-  @media (width < 768px) {
+  @media (width < 48rem) {
     &:not(:where([data-slot="kit-viewport-scope"] *)) {
       @slot;
     }
   }
-  @container kit-viewport (width < 768px) {
+  @container kit-viewport (width < 48rem) {
     @slot;
   }
 }

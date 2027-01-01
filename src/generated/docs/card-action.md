@@ -1,13 +1,13 @@
 # CardAction
 
-> Top-right slot in a CardHeader for a button or menu.
+> Top-right slot in a CardHeader for a button, menu or status.
 
 - Status: **stable**
 - Category: Layout
 - Import: `import { CardAction } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/card-action
 
-Top-right slot in a CardHeader for a button or menu. Two or more buttons move below the text in a narrow card and share its width.
+Top-right slot in a CardHeader for a button, menu or status. A Badge or Status is centered on the title. Two or more buttons move below the text in a narrow card and share its width.
 
 ## When to use
 

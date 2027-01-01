@@ -4553,8 +4553,8 @@
       "component": "CardAction",
       "category": "layout",
       "status": "stable",
-      "description": "Top-right slot in a CardHeader for a button or menu.",
-      "docs": "Top-right slot in a CardHeader for a button or menu. Two or more buttons move below the text in a narrow card and share its width.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
+      "docs": "Top-right slot in a CardHeader for a button, menu or status. A Badge or Status is centered on the title. Two or more buttons move below the text in a narrow card and share its width.",
       "whenToUse": [
         "Use CardAction when composing Card.",
         "Dashboard widgets, settings sections and summary panels.",
@@ -37745,7 +37745,7 @@
           "name": "size",
           "type": "\"md\" | \"sm\"",
           "required": false,
-          "default": "\"md\"",
+          "default": "\"md\", and for a label \"sm\", the height of a line of text",
           "description": "Height of the badge.",
           "source": "kit"
         },

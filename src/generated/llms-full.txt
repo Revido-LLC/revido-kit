@@ -349,7 +349,7 @@ side.
 - [AppFrame](https://kit.revido.co/components/app-frame.md) [beta]: The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.
 - [AuthLayout](https://kit.revido.co/components/auth-layout.md) [beta]: Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.
 - [Card](https://kit.revido.co/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
-- [CardAction](https://kit.revido.co/components/card-action.md): Top-right slot in a CardHeader for a button or menu.
+- [CardAction](https://kit.revido.co/components/card-action.md): Top-right slot in a CardHeader for a button, menu or status.
 - [CardContent](https://kit.revido.co/components/card-content.md): Main body of a Card.
 - [CardDescription](https://kit.revido.co/components/card-description.md): Secondary line under the CardTitle.
 - [CardFooter](https://kit.revido.co/components/card-footer.md): Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
@@ -8154,14 +8154,14 @@ Usage fragment · Supply the application values shown below.
 
 # CardAction
 
-> Top-right slot in a CardHeader for a button or menu.
+> Top-right slot in a CardHeader for a button, menu or status.
 
 - Status: **stable**
 - Category: Layout
 - Import: `import { CardAction } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/card-action
 
-Top-right slot in a CardHeader for a button or menu. Two or more buttons move below the text in a narrow card and share its width.
+Top-right slot in a CardHeader for a button, menu or status. A Badge or Status is centered on the title. Two or more buttons move below the text in a narrow card and share its width.
 
 ## When to use
 
@@ -72563,7 +72563,7 @@ screen never picks a color by itself. For a kind instead of a state (a tag, a ty
 |---|---|---|---|
 | `of` (required) | `StatusSet<string>` |  | The statuses, from `defineStatuses`. |
 | `value` (required) | `string` |  | The value to show. One the definition does not have reads as its own words, in gray. |
-| `size` | `"md" \| "sm"` | `"md"` | Height of the badge. |
+| `size` | `"md" \| "sm"` | `"md", and for a label "sm", the height of a line of text` | Height of the badge. |
 | `variant` | `"badge" \| "label"` | `` "label" for a workflow (a status with a `category`), otherwise "badge" `` | `badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -72697,8 +72697,7 @@ Usage fragment · Supply the application values shown below.
         "md",
         "sm"
       ],
-      "description": "Height of the badge.",
-      "default": "md"
+      "description": "Height of the badge."
     },
     "className": {
       "type": "string",

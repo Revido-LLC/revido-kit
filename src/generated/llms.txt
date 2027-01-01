@@ -349,7 +349,7 @@ side.
 - [AppFrame](https://kit.revido.co/components/app-frame.md) [beta]: The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.
 - [AuthLayout](https://kit.revido.co/components/auth-layout.md) [beta]: Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.
 - [Card](https://kit.revido.co/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
-- [CardAction](https://kit.revido.co/components/card-action.md): Top-right slot in a CardHeader for a button or menu.
+- [CardAction](https://kit.revido.co/components/card-action.md): Top-right slot in a CardHeader for a button, menu or status.
 - [CardContent](https://kit.revido.co/components/card-content.md): Main body of a Card.
 - [CardDescription](https://kit.revido.co/components/card-description.md): Secondary line under the CardTitle.
 - [CardFooter](https://kit.revido.co/components/card-footer.md): Bottom row of a Card: actions, right-aligned, primary action last (rightmost).

@@ -3,7 +3,7 @@
   "name": "card-action",
   "type": "registry:ui",
   "title": "CardAction",
-  "description": "Top-right slot in a CardHeader for a button or menu.",
+  "description": "Top-right slot in a CardHeader for a button, menu or status.",
   "dependencies": [
     "@revido/kit"
   ],

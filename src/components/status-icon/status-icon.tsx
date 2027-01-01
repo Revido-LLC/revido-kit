@@ -147,7 +147,10 @@ export function StatusLabel({ category, color, progress, children, className, re
       className={cn("inline-flex min-w-0 items-center gap-1.5 text-body text-foreground", className)}
       {...props}
     >
-      <StatusIcon category={category} color={color} progress={progress} />
+      {/* The label sits in a line of text by its first part. An empty character gives the glyph the baseline of the text. */}
+      <span className="inline-flex shrink-0 items-center before:w-0 before:content-['\200b']">
+        <StatusIcon category={category} color={color} progress={progress} />
+      </span>
       <span className="truncate">{children}</span>
     </span>
   );

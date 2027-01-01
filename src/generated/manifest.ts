@@ -3108,7 +3108,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "layout",
       "import": "@revido/kit",
-      "description": "Top-right slot in a CardHeader for a button or menu.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
       "whenToUse": ["Use CardAction in Card."],
       "whenNotToUse": ["Use Card for the full pattern."],
       "props": {
@@ -28577,7 +28577,7 @@ export const manifest: KitManifest = {
             "description": "`badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists.",
             "default": "label"
           },
-          "size": {"type":"string","enum":["md","sm"],"description":"Height of the badge.","default":"md"},
+          "size": {"type":"string","enum":["md","sm"],"description":"Height of the badge."},
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."

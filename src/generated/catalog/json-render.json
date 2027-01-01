@@ -2963,7 +2963,7 @@
       "slots": [
         "default"
       ],
-      "description": "Top-right slot in a CardHeader for a button or menu.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
       "events": []
     },
     "CardContent": {
@@ -30584,8 +30584,7 @@
               "md",
               "sm"
             ],
-            "description": "Height of the badge.",
-            "default": "md"
+            "description": "Height of the badge."
           },
           "className": {
             "type": "string",

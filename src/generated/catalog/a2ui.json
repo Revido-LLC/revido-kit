@@ -2734,7 +2734,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Top-right slot in a CardHeader for a button or menu."
+      "description": "Top-right slot in a CardHeader for a button, menu or status."
     },
     "CardContent": {
       "type": "object",
@@ -28497,8 +28497,7 @@
             "md",
             "sm"
           ],
-          "description": "Height of the badge.",
-          "default": "md"
+          "description": "Height of the badge."
         },
         "className": {
           "type": "string",

@@ -133,7 +133,8 @@ test.describe('texts and props',()=>{
   const uses=page.locator('.use-cases [data-kind=use] li');
   await expect(uses.filter({visible:true})).toHaveCount(5);
   const more=page.getByRole('button',{name:/^Show \d+ more: when to use Editor$/});
-  await expect(async()=>{await more.click({timeout:1500});}).toPass({timeout:15000});
+  // A press on a slow machine can land after its own timeout, so the button may already have done its work.
+  await expect(async()=>{if(await more.count())await more.click({timeout:1500});await expect(more).toHaveCount(0,{timeout:1500});}).toPass({timeout:15000});
   await expect(uses.filter({visible:true})).toHaveCount(registry.components.find(item=>item.slug==='editor')!.whenToUse.length);
  });
 

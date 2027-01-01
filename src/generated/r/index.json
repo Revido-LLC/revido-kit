@@ -349,7 +349,7 @@
       "name": "command-dialog",
       "type": "registry:ui",
       "title": "CommandDialog",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh."
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh."
     },
     {
       "name": "command-empty",

@@ -2082,6 +2082,8 @@ export const runtimeManifest: RuntimeManifest = {
           "defaultOpen": {"type":"boolean"},
           "label": {"type":"string"},
           "size": {"type":"string","enum":["md","lg"]},
+          "width": {"type":"string","enum":["md","lg","xl"]},
+          "preview": {"x-kit":"node"},
           "className": {"type":"string"},
           "id": {"type":"string"},
           "value": {"type":"string"}
@@ -2091,7 +2093,7 @@ export const runtimeManifest: RuntimeManifest = {
       },
       "aria": true,
       "inherits": {"from":"Attributes | RefAttributes | DOMAttributes | AriaAttributes | HTMLAttributes"},
-      "slots": ["children"],
+      "slots": ["children","preview"],
       "events": [{"name":"onOpenChange"},{"name":"onValueChange"}],
       "actions": []
     },

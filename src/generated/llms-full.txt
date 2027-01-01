@@ -295,7 +295,7 @@ added automatically), the second the nested `Menu`.
 
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md): Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu.
 - [Command](https://kit.revido.co/components/command.md): Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
-- [CommandDialog](https://kit.revido.co/components/command-dialog.md): The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+- [CommandDialog](https://kit.revido.co/components/command-dialog.md): The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.
 - [CommandEmpty](https://kit.revido.co/components/command-empty.md): Shown when nothing matches the search.
 - [CommandGroup](https://kit.revido.co/components/command-group.md): A titled group of items (`heading` renders as a small label).
 - [CommandInput](https://kit.revido.co/components/command-input.md): The search field (36px row with a search icon).
@@ -13850,7 +13850,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Palette dialog
 
-Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.
+Medium dialog (`width` makes it wider), top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.
 
 Usage fragment · Supply the application values shown below.
 
@@ -13931,6 +13931,32 @@ Usage fragment · Supply the application values shown below.
 </DialogTrigger>
 ```
 
+### Palette with a preview
+
+`preview` stands beside the list on wide screens and shows more about the marked item, which `value` and `onValueChange` follow. Smaller screens show only the list.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+const [marked, setMarked] = useState("");
+const project = projects.find(({ name }) => name === marked);
+
+<CommandDialog
+  isOpen={open}
+  onOpenChange={setOpen}
+  label="Find a project"
+  value={marked}
+  onValueChange={setMarked}
+  preview={project ? <p>{project.about}</p> : null}
+>
+  <CommandInput placeholder="Search projects…" />
+  <CommandList>
+    <CommandEmpty>No projects match.</CommandEmpty>
+    {projects.map(({ name }) => <CommandItem key={name} value={name}>{name}</CommandItem>)}
+  </CommandList>
+</CommandDialog>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -14004,14 +14030,14 @@ Usage fragment · Supply the application values shown below.
 
 # CommandDialog
 
-> The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+> The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.
 
 - Status: **stable**
 - Category: Navigation
 - Import: `import { CommandDialog } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/command-dialog
 
-The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.
 Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
 put a `CommandInput` (it autofocuses) and a `CommandList` inside. Items
 close the palette when selected (`closeOnSelect`); search resets each time
@@ -14042,7 +14068,9 @@ it opens. It opens and closes without animation.
 | `isOpen` | `boolean` |  | Open state, when the app controls it. |
 | `label` | `string` |  | Accessible name of the dialog and the search. Default "Command palette". |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
+| `preview` | `ReactNode` |  | Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and `onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only the list, so nothing may be found here alone. |
 | `size` | `CommandSize` | `"md"` | Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups. |
+| `width` | `"md" \| "lg" \| "xl"` | `` "md", or "xl" with a `preview` `` | Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
 See [Command](https://kit.revido.co/components/command.md) for the complete composition.
@@ -14093,7 +14121,7 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `children`
+- Slots: `children`, `preview`
 
 ### Props schema
 
@@ -14125,6 +14153,19 @@ useShortcut("mod+k", () => setOpen((o) => !o));
       ],
       "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
       "default": "md"
+    },
+    "width": {
+      "type": "string",
+      "enum": [
+        "md",
+        "lg",
+        "xl"
+      ],
+      "description": "Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800."
+    },
+    "preview": {
+      "x-kit": "node",
+      "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone."
     },
     "className": {
       "type": "string",

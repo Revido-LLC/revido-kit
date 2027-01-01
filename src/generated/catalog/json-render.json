@@ -5411,6 +5411,19 @@
             "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
             "default": "md"
           },
+          "width": {
+            "type": "string",
+            "enum": [
+              "md",
+              "lg",
+              "xl"
+            ],
+            "description": "Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800."
+          },
+          "preview": {
+            "x-kit": "node",
+            "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone."
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -5426,9 +5439,10 @@
         "x-kit-aria": true
       },
       "slots": [
-        "default"
+        "default",
+        "preview"
       ],
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
       "events": [
         "onOpenChange",
         "onValueChange"

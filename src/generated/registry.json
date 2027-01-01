@@ -8033,7 +8033,7 @@
         },
         {
           "name": "Palette dialog",
-          "description": "Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.",
+          "description": "Medium dialog (`width` makes it wider), top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.",
           "code": "const [open, setOpen] = useState(false);\nuseShortcut(\"mod+k\", () => setOpen((o) => !o));\n\n<Button variant=\"outline\" onPress={() => setOpen(true)}>\n  Search <KbdGroup shortcut=\"mod+k\" />\n</Button>\n<CommandDialog isOpen={open} onOpenChange={setOpen} label=\"Search\">\n  <CommandInput placeholder=\"Type a command or search…\" />\n  <CommandList>\n    <CommandEmpty>No results.</CommandEmpty>\n    <CommandGroup heading=\"Navigate\">\n      <CommandItem onSelect={() => router.push(\"/projects\")}>Projects</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</CommandDialog>"
         },
         {
@@ -8050,6 +8050,11 @@
           "name": "Client search dialog",
           "description": "Wrap it in a DialogTrigger when a visible button opens the search.",
           "code": "<DialogTrigger>\n  <Button variant=\"outline\">Find a client</Button>\n  <CommandDialog label=\"Find a client\">\n    <CommandInput />\n    <CommandList>\n      <CommandItem value=\"harbor-studio\">Harbor Studio</CommandItem>\n      <CommandItem value=\"fernwood\">Fernwood</CommandItem>\n    </CommandList>\n  </CommandDialog>\n</DialogTrigger>"
+        },
+        {
+          "name": "Palette with a preview",
+          "description": "`preview` stands beside the list on wide screens and shows more about the marked item, which `value` and `onValueChange` follow. Smaller screens show only the list.",
+          "code": "const [marked, setMarked] = useState(\"\");\nconst project = projects.find(({ name }) => name === marked);\n\n<CommandDialog\n  isOpen={open}\n  onOpenChange={setOpen}\n  label=\"Find a project\"\n  value={marked}\n  onValueChange={setMarked}\n  preview={project ? <p>{project.about}</p> : null}\n>\n  <CommandInput placeholder=\"Search projects…\" />\n  <CommandList>\n    <CommandEmpty>No projects match.</CommandEmpty>\n    {projects.map(({ name }) => <CommandItem key={name} value={name}>{name}</CommandItem>)}\n  </CommandList>\n</CommandDialog>"
         }
       ],
       "props": [
@@ -8073,8 +8078,8 @@
       "component": "CommandDialog",
       "category": "navigation",
       "status": "stable",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
-      "docs": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.\nBind the shortcut in the app (`useShortcut(\"mod+k\", () => setOpen(true))`),\nput a `CommandInput` (it autofocuses) and a `CommandList` inside. Items\nclose the palette when selected (`closeOnSelect`); search resets each time\nit opens. It opens and closes without animation.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
+      "docs": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.\nBind the shortcut in the app (`useShortcut(\"mod+k\", () => setOpen(true))`),\nput a `CommandInput` (it autofocuses) and a `CommandList` inside. Items\nclose the palette when selected (`closeOnSelect`); search resets each time\nit opens. It opens and closes without animation.",
       "whenToUse": [
         "Use CommandDialog when composing Command.",
         "The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).",
@@ -8154,11 +8159,26 @@
           "source": "kit"
         },
         {
+          "name": "preview",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "CommandSize",
           "required": false,
           "default": "\"md\"",
           "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
+          "source": "kit"
+        },
+        {
+          "name": "width",
+          "type": "\"md\" | \"lg\" | \"xl\"",
+          "required": false,
+          "default": "\"md\", or \"xl\" with a `preview`",
+          "description": "Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800.",
           "source": "kit"
         },
         {

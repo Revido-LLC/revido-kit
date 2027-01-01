@@ -295,7 +295,7 @@ added automatically), the second the nested `Menu`.
 
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md): Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu.
 - [Command](https://kit.revido.co/components/command.md): Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
-- [CommandDialog](https://kit.revido.co/components/command-dialog.md): The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+- [CommandDialog](https://kit.revido.co/components/command-dialog.md): The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.
 - [CommandEmpty](https://kit.revido.co/components/command-empty.md): Shown when nothing matches the search.
 - [CommandGroup](https://kit.revido.co/components/command-group.md): A titled group of items (`heading` renders as a small label).
 - [CommandInput](https://kit.revido.co/components/command-input.md): The search field (36px row with a search icon).

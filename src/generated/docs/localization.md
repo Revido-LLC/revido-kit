@@ -110,7 +110,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | color-picker/color-picker | `Hex`; `Hue`; `Preset colors`; `Saturation and brightness`; `Use {color}` |
 | combo-chart/combo-chart | `Combo chart` |
 | combobox/combobox | `Enter`; `Loading`; `Loading…`; `No results` |
-| command/command | `Command palette`; `Loading…` |
+| command/command | `Command palette`; `Enter`; `Loading…` |
 | context-meter/context-meter | `Context used`; `Estimating…` |
 | conversation-empty/conversation-empty | `Suggestions` |
 | conversation-row/conversation-row | `No subject`; `Unread`; `Waiting for a reply` |

@@ -5574,7 +5574,7 @@ export const manifest: KitManifest = {
       "status": "stable",
       "category": "navigation",
       "import": "@revido/kit",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
       "whenToUse": ["Use CommandDialog in Command."],
       "whenNotToUse": ["Use Command for the full pattern."],
       "props": {
@@ -5589,6 +5589,11 @@ export const manifest: KitManifest = {
             "enum": ["md","lg"],
             "description": "Height of the results list. `lg` grows to 60% of the viewport for palettes with many groups.",
             "default": "md"
+          },
+          "width": {"type":"string","enum":["md","lg","xl"],"description":"Width of the palette, like the sizes of `Dialog`: md 520 · lg 640 · xl 800."},
+          "preview": {
+            "x-kit": "node",
+            "description": "Shown beside the list on screens of 768px and wider, such as details of the marked item: follow it with `value` and\n`onValueChange`. Pass `null` while there is nothing to show, so the list keeps its place. Smaller screens show only\nthe list, so nothing may be found here alone."
           },
           "className": {
             "type": "string",
@@ -5606,7 +5611,7 @@ export const manifest: KitManifest = {
         "count": 283,
         "note": "standard attributes are accepted but not listed"
       },
-      "slots": ["children"],
+      "slots": ["children","preview"],
       "events": [{"name":"onOpenChange","payload":{"type":"boolean"}},{"name":"onValueChange","payload":{"type":"string"}}],
       "actions": [],
       "state": {

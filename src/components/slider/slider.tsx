@@ -64,7 +64,7 @@ const toArray = (value: SliderValue) => (Array.isArray(value) ? value : [value])
  * `formatOptions` writes the value as money, a percentage or a unit that `Intl.NumberFormat` knows; `valueFormat`
  * writes it in any other way.
  *
- * Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
+ * Accepts the Radix props of the older wrapper (`value: number[]`, `defaultValue`,
  * `onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so
  * `components/ui/slider` can re-export it.
  */

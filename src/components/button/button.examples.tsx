@@ -268,7 +268,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Toggle (pressed)",
       description:
-        "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).",
+        "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (for example the assistant button in an app header).",
       render: () => <PressedToggleDemo />,
       code: `const [open, setOpen] = useState(false);
 <Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>

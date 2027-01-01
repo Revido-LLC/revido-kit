@@ -42,7 +42,11 @@ export const { meta, examples } = defineExamples(
       name: "Plain text",
       description: "Wrapped monospace text stays readable and signals a truncated response.",
       render: () => <PreviewDemo variants={[{ label: "Text", item: file, content: { kind: "text", text: "Q4 planning notes\nReview open work and next steps.", truncated: true } }]} />,
-      code: '<AttachmentPreview item={file} content={{ kind: "text", text: fileText }} onOpenChange={setOpen} />',
+      code: `import { AttachmentPreview, type AttachmentItem } from "@revido/kit";
+
+const [file, setFile] = useState<AttachmentItem | null>(null);
+<AttachmentPreview item={file} content={{ kind: "text", text: fileText }}
+  onOpenChange={(open) => { if (!open) setFile(null); }} />`,
     },
     {
       name: "Markdown",

@@ -54,7 +54,7 @@ const SIZES = {
   md: "max-w-(--dialog-width-md)",
   lg: "max-w-(--dialog-width-lg)",
   xl: "max-w-(--dialog-width-xl)",
-  /** Near-fullscreen (padded by the overlay). Used by ERP DetailDrawer expand. */
+  /** Near-fullscreen (padded by the overlay). For a record that is opened in full. */
   full: "max-w-none h-full",
 } as const;
 

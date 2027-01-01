@@ -93,7 +93,6 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
  * Use for any numeric value a person types: `{ style: "currency", currency: "EUR" }`
  * for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
  * codes (use a text input) and not for rough values (use Slider).
- * Replaces the ERP's FormattedNumberInput.
  */
 export function NumberField({
   ref,

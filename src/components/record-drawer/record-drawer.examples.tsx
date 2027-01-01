@@ -81,7 +81,7 @@ function FixtureComposer({ onSend, readOnly }: { onSend: (comment: string, inter
   </> : undefined }} />;
 }
 
-/** Shared, local fixture preview for the Kit component page and the ERP design hub. */
+/** Shared, local fixture preview for the Kit component page and an app's own design page. */
 export function RecordDrawerShowcase({ size = "record", mode = "view", withRail = true, withComments = true, readOnly = false, openerLabel = "Open details" }: { size?: RecordDrawerProps["size"]; mode?: RecordDrawerProps["mode"]; withRail?: boolean; withComments?: boolean; readOnly?: boolean; openerLabel?: string }) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);

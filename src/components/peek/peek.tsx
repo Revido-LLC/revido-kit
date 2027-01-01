@@ -453,16 +453,22 @@ export function Peek({
   );
 }
 
+/** Top row of a Peek: the title, the description and the actions beside them. */
 export const PeekHeader = DialogHeader;
+/** Names the record in a Peek, and names the panel for screen readers. */
 export const PeekTitle = DialogTitle;
+/** One line under the title of a Peek, read out as its description. */
 export const PeekDescription = DialogDescription;
+/** The content of a Peek. It scrolls, while the header and the footer stay in view. */
 export const PeekBody = DialogBody;
+/** Actions at the bottom of a Peek, under a line: open the full record, or save. */
 export function PeekFooter({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return <DialogFooter className={cn("border-t border-border-subtle pt-3 pb-3", className)} {...props} />;
 }
+/** A button that closes the Peek, for a Cancel or Done in its footer. */
 export const PeekClose = DialogClose;
 
 /** Read a peek width cookie on the server (for SSR default width). */

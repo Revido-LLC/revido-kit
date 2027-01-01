@@ -11,7 +11,7 @@ import styles from '../../app/examples/examples.module.css';
 function Code({file}: {file: AppFile}) {
   const region = useScrollRegion<HTMLPreElement>(`Code of ${file.path}`, file.code);
   const tokens = useMemo(() => highlight(file.code), [file.code]);
-  return <pre {...region} key={file.path} className={styles.code}><code>{tokens.map(({kind, text}, index) => kind === 'plain' ? text : <span key={index} data-token={kind}>{text}</span>)}</code></pre>;
+  return <pre {...region} key={file.path} className={styles.code} dir="ltr"><code>{tokens.map(({kind, text}, index) => kind === 'plain' ? text : <span key={index} data-token={kind}>{text}</span>)}</code></pre>;
 }
 
 /** All files of an example, to read one by one or to take along at once. */

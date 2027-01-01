@@ -36,9 +36,9 @@ export function ClinicApp() {
     <PageProvider>
       <AppFrame
         contentAs="div"
-        sidebar={<Sidebar aria-label="Willow Clinic">
+        sidebar={<Sidebar role="region" aria-label="Willow Clinic">
           <SidebarHeader><AppLogo icon={HeartPulse} name="Willow" /></SidebarHeader>
-          <SidebarContent><SidebarGroup>
+          <SidebarContent aria-label="Pages of Willow Clinic"><SidebarGroup>
             <SidebarItem icon={<CalendarDays />} aria-current="true">Appointments</SidebarItem>
             <SidebarItem icon={<Users />}>Patients</SidebarItem>
             <SidebarItem icon={<MessageCircle />} count={2}>Messages</SidebarItem>
@@ -46,11 +46,11 @@ export function ClinicApp() {
           </SidebarGroup></SidebarContent>
         </Sidebar>}
       >
-        <PageBar headingLevel={3} titleSize="large" crumbs={[{label: 'Appointments'}]} leading={<SidebarTrigger />} />
+        <PageBar headingLevel={2} titleSize="large" crumbs={[{label: 'Appointments'}]} leading={<SidebarTrigger label="Open the menu of Willow Clinic" />} />
         <PageContent>
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
             <div className="flex min-w-0 flex-col gap-3">
-              <SectionHeading level={4} title="Today" count={VISITS.length} />
+              <SectionHeading level={3} title="Today" count={VISITS.length} />
               <ListView aria-label="Visits today">
                 {VISITS.map(visit => <ListRow key={visit.id} id={visit.id} textValue={visit.name} leading={{kind: 'avatar', name: visit.name}} title={visit.name} subtitle={`${visit.time} · ${visit.reason}`} trailing={<Status size="sm" of={VISIT} value={visit.state} />} />)}
               </ListView>
@@ -58,7 +58,7 @@ export function ClinicApp() {
             <Card padding="lg">
               <div className="flex flex-col gap-5">
                 <div className="flex flex-wrap items-end justify-between gap-3">
-                  <SectionHeading level={4} title="Book a visit" />
+                  <SectionHeading level={3} title="Book a visit" />
                   <Select aria-label="Patient" items={PATIENTS} selectedKey={patient} onSelectionChange={key => setPatient(String(key))} />
                 </div>
                 <div className="flex flex-col gap-6 sm:flex-row">

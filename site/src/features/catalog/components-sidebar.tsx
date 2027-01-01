@@ -49,9 +49,9 @@ function ComponentNames({components, activeSlug, withSearch}: {components: reado
     {withSearch || isMobile ? <SidebarHeader>
       <SearchField className="w-full" aria-label="Search components" value={query} onChange={setQuery} placeholder="Find a component" />
     </SidebarHeader> : null}
-    <SidebarContent>
+    <SidebarContent aria-label="All components">
       {shown.length === 0 ? <p className="catalog-none" role="status">No components found.</p> : null}
-      {shown.map(({job, entries}) => <SidebarGroup key={job.id} label={job.label}>
+      {shown.map(({job, entries}) => <SidebarGroup key={job.id} role="group" label={job.label}>
         {entries.map(entry => matches || entry.slug !== disclosedParent || entry.parts.length === 0
           ? link(entry.slug, entry.component, matches ? 0 : entry.parts.length)
           : <div key={entry.slug} className="catalog-item">

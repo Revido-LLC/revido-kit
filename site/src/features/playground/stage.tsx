@@ -43,11 +43,15 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
   // Two sides of a divider scroll together. A scroll that came from the other side is not sent back.
   useEffect(() => {
     const page = () => document.scrollingElement!;
+    // Until a person uses this side, what scrolls is the content finding its own place: a conversation going to its last message.
+    let used = false;
+    const use = () => { used = true; };
+    const ways = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
     const send = ({target}: Event) => {
       const element = target instanceof Element ? target : page();
       if (placed.current.get(element) === at(element)) return;
       placed.current.delete(element);
-      tell({kit: 'scroll', place: element === page() ? null : placeOf(element), left: element.scrollLeft, top: element.scrollTop});
+      tell({kit: 'scroll', place: element === page() ? null : placeOf(element), left: element.scrollLeft, top: element.scrollTop, ...(used ? {} : {initial: true})});
     };
     const receive = ({data, origin, source}: MessageEvent<EditorMessage>) => {
       if (origin !== window.location.origin || source !== window.parent || data?.kit !== 'scroll') return;
@@ -58,7 +62,9 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
     };
     window.addEventListener('scroll', send, {capture: true, passive: true});
     window.addEventListener('message', receive);
+    for (const way of ways) window.addEventListener(way, use, {capture: true, passive: true});
     return () => {
+      for (const way of ways) window.removeEventListener(way, use, true);
       window.removeEventListener('scroll', send, true);
       window.removeEventListener('message', receive);
     };

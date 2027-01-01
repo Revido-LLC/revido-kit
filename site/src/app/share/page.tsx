@@ -12,7 +12,7 @@ export default function SharePage() {
         <h1>Shared page</h1>
         <p>Somebody made this page with Kit components, and shared it with you.</p>
       </div>
-      <Button size="lg" variant="outline" href="/build">Build your own page<Icon as={ArrowRight} /></Button>
+      <Button size="lg" variant="outline" href="/build">Build your own page<Icon as={ArrowRight} className="rtl:-scale-x-100" /></Button>
     </div>
     <div className="document-body share-body">
       <SharedPage />

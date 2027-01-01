@@ -16,7 +16,7 @@ export function Start({version}: {version: string}) {
           <h3>A React app</h3>
           <p>The second command adds the styles, the lint rules, the provider and a check script. It shows every change and asks before it writes.</p>
           <p className={styles.small}>Needs React 19 and Tailwind CSS v4.</p>
-          <Link href="/docs">Read the quickstart <Icon as={ArrowRight} size="sm" /></Link>
+          <Link href="/docs">Read the quickstart <Icon as={ArrowRight} size="sm" className="rtl:-scale-x-100" /></Link>
         </div>
         <CommandBlock size="lg" label="Copy the setup commands" commands={[`npm install --save-exact @revido/kit@${version}`, 'npx @revido/kit init']} />
       </div>
@@ -31,7 +31,7 @@ export function Start({version}: {version: string}) {
           <h3>A coding agent</h3>
           <p>Paste this prompt in Codex, Claude Code or Cursor. It sets up the Kit, builds a first page and checks it.</p>
           <div><CopyPrompt text={FIRST_PROMPT} variant="outline" /></div>
-          <Link href="/docs#coding-agents">Read the agent guide <Icon as={ArrowRight} size="sm" /></Link>
+          <Link href="/docs#coding-agents">Read the agent guide <Icon as={ArrowRight} size="sm" className="rtl:-scale-x-100" /></Link>
         </div>
       </div>
     </div>

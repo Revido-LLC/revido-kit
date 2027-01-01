@@ -77,6 +77,8 @@
 
 /* The color stays within reach while the rest of the page shows what it does. */
 .dock{position:fixed;inset-block-end:max(16px,env(safe-area-inset-bottom));inset-inline:0;z-index:var(--layer-sticky);display:flex;align-items:center;gap:14px;inline-size:fit-content;padding:8px 14px 8px 8px;border-radius:18px;background:var(--popover);color:var(--popover-foreground);box-shadow:0 0 0 1px var(--border),var(--shadow-dialog);justify-self:center;transition:opacity 200ms var(--ease-standard),translate 260ms cubic-bezier(.23,1,.32,1)}
+/* A control reached with the keyboard stops above the dock, not behind it. */
+.page:has(.dock){--focus-clear-end:96px}
 @starting-style{.dock{opacity:0;translate:0 12px}}
 
 @media(max-width:1023px){

@@ -67,7 +67,7 @@
 .tile{display:flex;flex-direction:column;align-items:center;gap:.375rem;cursor:pointer;outline:none;color:var(--foreground-secondary);font-size:.8125rem;line-height:1.125rem}
 .tile .picture{position:relative;display:grid;place-items:center;inline-size:100%;block-size:3.25rem;overflow:hidden;border-radius:.75rem;background:var(--background-canvas)}
 .tile .picture::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--border-subtle)}
-.tile:hover .picture::after{box-shadow:inset 0 0 0 1px var(--border-strong)}
+@media(hover:hover){.tile:hover .picture::after{box-shadow:inset 0 0 0 1px var(--border-strong)}}
 .tile[aria-checked=true]{color:var(--foreground);font-weight:600}
 .tile[aria-checked=true] .picture::after{box-shadow:inset 0 0 0 2px var(--primary)}
 .tile:focus-visible .picture{outline:2px solid var(--ring);outline-offset:2px}

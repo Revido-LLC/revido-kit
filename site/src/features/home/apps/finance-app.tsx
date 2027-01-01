@@ -12,6 +12,8 @@ const MONTHS = [
   ['Jan', 82, 61], ['Feb', 74, 58], ['Mar', 96, 66], ['Apr', 88, 71], ['May', 109, 69], ['Jun', 121, 78],
   ['Jul', 104, 83], ['Aug', 117, 76], ['Sep', 138, 84], ['Oct', 146, 88], ['Nov', 133, 91], ['Dec', 158, 94],
 ] as const;
+/** An amount stays on one line, also in a narrow card. */
+const AMOUNT = 'whitespace-nowrap max-sm:text-lg';
 const SERIES: ComboChartSeries[] = [
   {id: 'in', label: 'Money in', mark: 'bar', tone: 1},
   {id: 'out', label: 'Money out', mark: 'line', tone: 2},
@@ -43,13 +45,14 @@ const COLUMNS = column.columns([
 export function FinanceApp() {
   const [period, setPeriod] = useState<keyof typeof FACTS>('year');
   const facts = FACTS[period];
+  const periods = <SegmentedControl aria-label="Period" value={period} onChange={setPeriod} options={[{value: 'half', label: '6 months'}, {value: 'year', label: 'Year'}]} />;
   return <SidebarProvider>
     <PageProvider>
       <AppFrame
         contentAs="div"
-        sidebar={<Sidebar aria-label="Tally">
+        sidebar={<Sidebar role="region" aria-label="Tally">
           <SidebarHeader><AppLogo icon={Landmark} name="Tally" /></SidebarHeader>
-          <SidebarContent>
+          <SidebarContent aria-label="Pages of Tally">
             <SidebarGroup label="Money">
               <SidebarItem icon={<ChartNoAxesColumn />} aria-current="true">Overview</SidebarItem>
               <SidebarItem icon={<ArrowLeftRight />}>Payments</SidebarItem>
@@ -64,20 +67,22 @@ export function FinanceApp() {
           </SidebarContent>
         </Sidebar>}
       >
-        <PageBar headingLevel={3} crumbs={[{label: 'Overview'}]} leading={<SidebarTrigger />} trailing={<div className="flex items-center gap-2">
-          <SegmentedControl aria-label="Period" value={period} onChange={setPeriod} options={[{value: 'half', label: '6 months'}, {value: 'year', label: 'Year'}]} />
+        <PageBar headingLevel={2} crumbs={[{label: 'Overview'}]} leading={<SidebarTrigger label="Open the menu of Tally" />} trailing={<div className="flex items-center gap-2">
+          <div className="max-sm:hidden">{periods}</div>
           <Button variant="outline" size="sm"><Icon as={Download} size="sm" />Export</Button>
         </div>} />
         <PageContent>
           <div className="flex flex-col gap-4">
-            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-              <StatCard label="Balance" value={euro(facts.balance)} detail="3 accounts" />
-              <StatCard label="Money in" value={euro(facts.in)} detail="+12%" />
-              <StatCard label="Money out" value={euro(facts.out)} detail="+4%" />
-              <StatCard label="Late" value={euro(facts.late)} detail="4 invoices" valueClassName="text-destructive" />
+            {/* The bar of a phone has no room for it beside the title and the action. */}
+            <div className="sm:hidden">{periods}</div>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <StatCard label="Balance" value={euro(facts.balance)} detail="3 accounts" valueClassName={AMOUNT} />
+              <StatCard label="Money in" value={euro(facts.in)} detail="+12%" valueClassName={AMOUNT} />
+              <StatCard label="Money out" value={euro(facts.out)} detail="+4%" valueClassName={AMOUNT} />
+              <StatCard label="Late" value={euro(facts.late)} detail="4 invoices" valueClassName={`${AMOUNT} text-destructive`} />
             </div>
             <Card padding="md"><ComboChart title="Money in and out" data={MONTHS.slice(facts.from).map(([label, income, spent]) => ({label, values: {in: income * 1000, out: spent * 1000}}))} series={SERIES} valueFormat={euro} highlight="Dec" /></Card>
-            <SectionHeading level={4} title="Latest payments" />
+            <SectionHeading level={3} title="Latest payments" />
             <DataTable aria-label="Latest payments" density="compact" data={PAYMENTS} columns={COLUMNS} columnAlign={{amount: 'end'}} />
           </div>
         </PageContent>

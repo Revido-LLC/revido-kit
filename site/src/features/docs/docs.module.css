@@ -48,7 +48,8 @@ ul.text li::marker{color:var(--foreground-quaternary)}
 .list{display:none}
 .jump{display:grid;justify-items:start}
 /* On a narrow window a bar under the header. Its background reaches the edges of the window. */
-.contents{position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky);padding-block:8px;background:var(--background);box-shadow:0 0 0 48px var(--background);clip-path:inset(0 -48px)}
+.frame{--focus-clear:calc(var(--site-nav-height) + 68px)}
+.contents{--focus-clear:0px;position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky);padding-block:8px;background:var(--background);box-shadow:0 0 0 48px var(--background);clip-path:inset(0 -48px)}
 @media(min-width:1100px){
   .frame{grid-template-columns:minmax(0,58rem) 13rem;justify-content:space-between;column-gap:56px}
   .intro,.parts{grid-column:1}

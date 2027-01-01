@@ -8,6 +8,7 @@ import { Popover, PopoverTrigger } from "../popover/popover";
 import { examples, meta } from "./sidebar.examples";
 import {
   Sidebar,
+  SidebarAccount,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -667,5 +668,13 @@ describe("SidebarItem as a trigger", () => {
     fireEvent.click(item);
     expect(onPress).toHaveBeenCalledOnce();
     expect(document.querySelector("[data-mobile]")).not.toBeInTheDocument();
+  });
+
+  it("names the account by both lines that it shows", () => {
+    const menu = <Menu aria-label="Account"><MenuItem id="out">Sign out</MenuItem></Menu>;
+    const { rerender } = render(<KitProvider><SidebarProvider><SidebarAccount name="Ada Lovelace" description="North Studio" menu={menu} /></SidebarProvider></KitProvider>);
+    expect(screen.getByRole("button", { name: "Ada Lovelace North Studio" })).toBeInTheDocument();
+    rerender(<KitProvider><SidebarProvider><SidebarAccount name="Ada Lovelace" description="North Studio" aria-label="Account of Ada Lovelace, North Studio" menu={menu} /></SidebarProvider></KitProvider>);
+    expect(screen.getByRole("button", { name: "Account of Ada Lovelace, North Studio" })).toBeInTheDocument();
   });
 });

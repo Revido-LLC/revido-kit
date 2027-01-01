@@ -122,7 +122,7 @@
 
 @media (max-width: 840px) {
   .layout { grid-template-columns: minmax(0, 1fr); height: auto; }
-  .chat { height: clamp(260px, calc(100dvh - 170px), 650px); }
+  .chat { height: clamp(260px, calc(100dvh - 254px), 650px); }
   .layout[data-view='chat'] .preview, .layout[data-view='preview'] .chat { display: none; }
   .mobileViews {
     --focus-clear: 0px;

@@ -275,6 +275,7 @@ export function ListRow({
   children,
   ...props
 }: ListRowProps) {
+  const t = useKitMessages();
   const reorder = useContext(ListReorderContext);
   const label = typeof title === "string" ? title : undefined;
   const [rowElement, setRowElement] = useState<HTMLDivElement | null>(null);
@@ -317,6 +318,8 @@ export function ListRow({
             slot="drag"
             data-slot="list-row-drag-handle"
             isDisabled={reorder.isDisabled}
+            // React Aria names the handle, but not while nothing can be dragged.
+            aria-label={reorder.isDisabled ? label ? t("Drag {label}", { label }) : t("Drag") : undefined}
             className="flex size-(--size-step-6) shrink-0 items-center justify-center enabled:cursor-grab rounded-sm text-foreground-tertiary outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover hover:text-foreground active:bg-background-active pressed:bg-background-active focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed data-disabled:cursor-not-allowed disabled:opacity-50"
           >
             <GripVertical aria-hidden className="size-(--size-step-4)" />

@@ -150,6 +150,7 @@ describe("ListView reorder", () => {
       expect(button).toHaveAttribute("aria-disabled", "true");
       expect(button).toHaveAccessibleDescription("Saving…");
     }
+    for (const name of ["Drag A", "Drag B", "Drag C"]) expect(screen.getByRole("button", { name })).toBeDisabled();
     expect(container.querySelector("[data-allows-dragging]")).toBeNull();
     for (const handle of container.querySelectorAll('[data-slot="list-row-drag-handle"]')) expect(handle).toBeDisabled();
   });

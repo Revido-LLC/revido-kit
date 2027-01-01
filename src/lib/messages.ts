@@ -277,6 +277,8 @@ export const kitMessageKeys = [
   "More actions",
   "More options",
   "More page actions",
+  "Drag",
+  "Drag {label}",
   "Move {label} down",
   "Move {label} up",
   "Move down",

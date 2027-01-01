@@ -143,7 +143,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | kanban/kanban | `Add item`; `Drop here`; `Kanban board` |
 | kbd/kbd | `Alt`; `Backspace`; `Ctrl`; `Del`; `Enter`; `Esc`; `Shift`; `Space`; `Tab`; `Win` |
 | link/link | `(opens in a new tab)` |
-| list-view/list-view | `Move down`; `Move up`; `Move {label} down`; `Move {label} up`; `Reordering is unavailable right now` |
+| list-view/list-view | `Drag`; `Drag {label}`; `Move down`; `Move up`; `Move {label} down`; `Move {label} up`; `Reordering is unavailable right now` |
 | menu/menu | `Context menu` |
 | message-preview/message-preview | `Not sent` |
 | message/message-group | `Answer actions`; `Copy answer` |

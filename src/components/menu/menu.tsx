@@ -75,6 +75,11 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
   placement?: PopoverProps["placement"];
   /** Distance from the trigger in px. Default 6. */
   offset?: number;
+  /**
+   * Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take
+   * the focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.
+   */
+  inline?: boolean;
   /** Classes for the popover surface. */
   className?: string;
 }
@@ -90,7 +95,7 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
  * `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
  * navigation lists (use links).
  */
-export function Menu<T extends object>({ placement, offset, size = "auto", className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
+export function Menu<T extends object>({ placement, offset, size = "auto", className, triggerRef, isOpen, onOpenChange, inline = false, ...props }: MenuProps<T>) {
   // A SubmenuTrigger supplies its own placement ("end top") through the
   // popover context; explicit props would override it and stack the submenu
   // on top of its parent. Only root menus get the Kit defaults.
@@ -99,6 +104,14 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
   // React Aria takes the trigger away from what a popover holds. So an open surface without one is already around
   // this menu, and a second popover would have nothing to open from.
   const surface = useContext(OverlayTriggerStateContext);
+  if (inline) {
+    if (isOpen === false) return null;
+    return (
+      <div data-slot="menu-popover" className={cn(popoverSurface, popoverWidths[size], size === "auto" && "w-fit", className)}>
+        <MenuList data-slot="menu" {...props} onClose={() => { props.onClose?.(); onOpenChange?.(false); }} />
+      </div>
+    );
+  }
   if (surface && !trigger && !triggerRef && isOpen === undefined) {
     return <MenuList data-slot="menu" {...props} onClose={() => { props.onClose?.(); surface.close(); }} />;
   }

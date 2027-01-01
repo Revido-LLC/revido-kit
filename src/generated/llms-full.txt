@@ -10357,6 +10357,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 | `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `emojiList` | `readonly ChatEmoji[]` | `chatEmoji` | Optional compact replacement dataset with accessible names in English/Dutch. |
 | `emojis` | `readonly string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | Quick row; defaults to six common reactions. |
+| `inline` | `boolean` |  | Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `preview` | `boolean` |  | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` |  | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `value` | `string` |  | Current reader's reaction; choosing it again calls onChange(null). |
@@ -10489,6 +10490,10 @@ Usage fragment · Supply the application values shown below.
     "preview": {
       "type": "boolean",
       "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
+    },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
     },
     "className": {
       "type": "string",
@@ -21667,6 +21672,7 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
+| `inline` | `boolean` | `false` | Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
@@ -21734,6 +21740,25 @@ Usage fragment · Supply the application values shown below.
     </DialogFooter>
   </Dialog>
 </DialogTrigger>
+```
+
+### Open in the page
+
+`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Dialog inline size="sm">
+  <DialogHeader>
+    <DialogTitle>Archive project?</DialogTitle>
+    <DialogDescription>Its tasks stay available in reports.</DialogDescription>
+  </DialogHeader>
+  <DialogFooter>
+    <DialogClose />
+    <Button>Archive</Button>
+  </DialogFooter>
+</Dialog>
 ```
 
 ## Tokens
@@ -21832,6 +21857,11 @@ Usage fragment · Supply the application values shown below.
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
       "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
     },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -21868,6 +21898,7 @@ Usage fragment · Supply the application values shown below.
 
 - `dialog/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
 - `dialog/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22263,6 +22294,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-close/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-close/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22382,6 +22414,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-description/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-description/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22495,6 +22528,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-footer/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-footer/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22608,6 +22642,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-header/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-header/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -22724,6 +22759,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-title/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-title/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 
@@ -43011,6 +43047,7 @@ navigation lists (use links).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `className` | `string` |  | Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `inline` | `boolean` | `false` | Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`. |
 | `isOpen` | `boolean` |  | Controlled visibility when using a custom trigger instead of MenuTrigger. |
 | `offset` | `number` |  | Distance from the trigger in px. Default 6. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Visibility changes for a custom trigger (Escape, outside press, dismissal). |
@@ -43134,6 +43171,21 @@ Usage fragment · Supply the application values shown below.
 </ContextMenu>
 ```
 
+### Open in the page
+
+`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Menu inline size="xs" aria-label="Task actions">
+  <MenuItem id="open">Open task</MenuItem>
+  <MenuItem id="copy" shortcut="⌘L">Copy link</MenuItem>
+  <MenuSeparator />
+  <MenuItem id="delete" tone="danger">Delete</MenuItem>
+</Menu>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -43217,6 +43269,11 @@ Usage fragment · Supply the application values shown below.
       "type": "number",
       "description": "Distance from the trigger in px. Default 6."
     },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -43297,6 +43354,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `menu/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
+- `menu/open-in-the-page` — `inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ## Unsupported props
 
@@ -43668,6 +43726,7 @@ Usage fragment · Supply the application values shown below.
 
 - `menu-item/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 - `menu-item/menu-at-a-set-position` — Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
+- `menu-item/open-in-the-page` — `inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ## Unsupported props
 
@@ -43961,6 +44020,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `menu-separator/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
+- `menu-separator/open-in-the-page` — `inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ---
 
@@ -51954,6 +52014,7 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | The popover's content. |
 | `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `inline` | `boolean` | `false` | Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `preview` | `boolean` | `false` | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"auto"` | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
@@ -52024,6 +52085,18 @@ Usage fragment · Supply the application values shown below.
 </PopoverTrigger>
 ```
 
+### Open in the page
+
+`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Popover inline size="xs" aria-label="Payment terms">
+  Invoices are due 30 days after they are sent.
+</Popover>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -52080,6 +52153,11 @@ Usage fragment · Supply the application values shown below.
     "preview": {
       "type": "boolean",
       "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+      "default": false
+    },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
       "default": false
     },
     "className": {
@@ -52154,6 +52232,7 @@ Usage fragment · Supply the application values shown below.
 
 - `popover/placements` — Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).
 - `popover/payment-terms` — Tuck a short explanation behind a button when only some people need it.
+- `popover/open-in-the-page` — `inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ## Unsupported props
 
@@ -67556,6 +67635,7 @@ Usage fragment · Supply the application values shown below.
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
+| `inline` | `boolean` | `false` | Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
@@ -67672,6 +67752,26 @@ Usage fragment · Supply the application values shown below.
 <Sheet modal={false} isOpen={open} onOpenChange={setOpen} aria-label="Peek">…</Sheet>
 ```
 
+### Open in the page
+
+`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Sheet inline size="sm">
+  <SheetHeader>
+    <SheetTitle>Website redesign</SheetTitle>
+    <SheetDescription>Deal · Acme Corp</SheetDescription>
+  </SheetHeader>
+  <SheetBody>Stage: Proposal sent</SheetBody>
+  <SheetFooter>
+    <SheetClose />
+    <Button>Save changes</Button>
+  </SheetFooter>
+</Sheet>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -67782,6 +67882,11 @@ Usage fragment · Supply the application values shown below.
       "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
       "default": "95dvh"
     },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -67823,6 +67928,7 @@ Usage fragment · Supply the application values shown below.
 - `sheet/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet/sides` — Right is the default; bottom suits mobile-first flows.
 - `sheet/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -67936,6 +68042,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-body/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-body/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-body/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68228,6 +68335,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-close/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-close/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-close/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68352,6 +68460,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-description/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-description/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-description/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68461,6 +68570,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-footer/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-footer/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-footer/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68570,6 +68680,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-header/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-header/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-header/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 
@@ -68682,6 +68793,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-title/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-title/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-title/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 

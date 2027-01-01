@@ -3636,6 +3636,10 @@
           "type": "boolean",
           "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
         },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
+        },
         "className": {
           "type": "string",
           "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -8196,6 +8200,11 @@
         "finalFocusRef": {
           "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
           "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+          "default": false
         },
         "className": {
           "type": "string",
@@ -17228,6 +17237,11 @@
           "type": "number",
           "description": "Distance from the trigger in px. Default 6."
         },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+          "default": false
+        },
         "className": {
           "type": "string",
           "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -20788,6 +20802,11 @@
         "preview": {
           "type": "boolean",
           "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+          "default": false
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "default": false
         },
         "className": {
@@ -26994,6 +27013,11 @@
           ],
           "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
           "default": "95dvh"
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+          "default": false
         },
         "className": {
           "type": "string",

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server.browser";
 import { Home } from "lucide-react";
-import { Button, ColorPicker, ComboBox, Dialog, DialogTitle, DialogTrigger, Menu, MenuItem, MenuTrigger, MultiComboBox, Popover, PopoverTrigger, ReviewRow, SegmentedControl, Select, Sheet, SheetHeader, SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SubmenuTrigger, Switch, TextField, Tooltip } from "../../src/components";
+import { Button, ColorPicker, ComboBox, Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Menu, MenuItem, MenuTrigger, MultiComboBox, Popover, PopoverTrigger, ReviewRow, SegmentedControl, Select, Sheet, SheetClose, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SubmenuTrigger, Switch, TextField, Tooltip } from "../../src/components";
 import { KitProvider } from "../../src/providers/kit-provider";
 import "./style.css";
 
@@ -41,9 +41,23 @@ function Overlays() {
     <Tooltip content="A hint" placement="end" delay={0}><Button>Tooltip</Button></Tooltip>
   </div>;
 }
+/** The overlays drawn open in the page, between two buttons that stay in use. */
+function Inline() {
+  const [pressed, setPressed] = useState("");
+  return <div className="flex flex-col items-start gap-4">
+    <Button onPress={() => setPressed("before")}>Before</Button>
+    <Popover inline size="xs" aria-label="Panel" onOpenChange={() => setPressed("popover")}><p>Panel text</p><DialogClose>Done</DialogClose></Popover>
+    <Menu inline size="xs" aria-label="Actions" onOpenChange={() => setPressed("menu")}><MenuItem id="a">First</MenuItem><SubmenuTrigger><MenuItem id="b">More</MenuItem><Menu><MenuItem id="c">Inner</MenuItem></Menu></SubmenuTrigger></Menu>
+    <Dialog inline size="sm" onOpenChange={() => setPressed("dialog")}><DialogHeader><DialogTitle>Dialog title</DialogTitle><DialogDescription>More about it</DialogDescription></DialogHeader><DialogFooter><DialogClose>Cancel</DialogClose></DialogFooter></Dialog>
+    <div className="h-(--size-step-60) max-w-full"><Sheet inline size="sm" onOpenChange={() => setPressed("sheet")}><SheetHeader><SheetTitle>Sheet title</SheetTitle></SheetHeader><SheetFooter><SheetClose>Close</SheetClose></SheetFooter></Sheet></div>
+    <Button onPress={() => setPressed("after")}>After</Button>
+    <output>{pressed}</output>
+  </div>;
+}
 const PARTS: Record<string, () => React.ReactNode> = {
   combobox: () => <Scroller smooth={params.has("smooth")} />,
   overlays: () => <div dir={params.get("local") ?? undefined} data-testid="part"><Overlays /></div>,
+  inline: () => <Inline />,
   color: () => <Colors />,
   switch: () => <div className="flex flex-col gap-4"><TextField label="Name" /><Switch>Labelled</Switch><Switch size="sm" description="Help">Small</Switch><Switch description="Help">With help</Switch><div className="flex gap-4">{(["sm", "md", "lg"] as const).map((size) => <Switch key={size} size={size} aria-label={`Bare ${size}`} />)}</div></div>,
   sidebar: () => <SidebarProvider><div className="flex h-(--size-step-96)"><Sidebar className="max-md:block"><SidebarContent><SidebarGroup label="Work"><SidebarItem icon={<Home />} isActive count={12} countTone="quiet">Current</SidebarItem><SidebarItem icon={<Home />} count={48} countTone="quiet">Other</SidebarItem></SidebarGroup></SidebarContent></Sidebar></div></SidebarProvider>,

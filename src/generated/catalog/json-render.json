@@ -3943,6 +3943,10 @@
             "type": "boolean",
             "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
           },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -8865,6 +8869,11 @@
           "finalFocusRef": {
             "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
             "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
+          },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
           },
           "className": {
             "type": "string",
@@ -18403,6 +18412,11 @@
             "type": "number",
             "description": "Distance from the trigger in px. Default 6."
           },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -22269,6 +22283,11 @@
           "preview": {
             "type": "boolean",
             "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+            "default": false
+          },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
             "default": false
           },
           "className": {
@@ -28872,6 +28891,11 @@
             ],
             "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
             "default": "95dvh"
+          },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
           },
           "className": {
             "type": "string",
@@ -41175,6 +41199,66 @@
       }
     },
     {
+      "id": "dialog/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "dialog-body/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
@@ -41323,6 +41407,66 @@
       }
     },
     {
+      "id": "dialog-close/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "dialog-description/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
@@ -41391,6 +41535,66 @@
             "type": "DialogClose",
             "props": {
               "children": "Close"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dialog-description/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
             }
           }
         }
@@ -41471,6 +41675,66 @@
       }
     },
     {
+      "id": "dialog-footer/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "dialog-header/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
@@ -41545,6 +41809,66 @@
       }
     },
     {
+      "id": "dialog-header/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "dialog-title/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
@@ -41613,6 +41937,66 @@
             "type": "DialogClose",
             "props": {
               "children": "Close"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dialog-title/open-in-the-page",
+      "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Dialog",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Archive project?"
+            }
+          },
+          "element-3": {
+            "type": "DialogDescription",
+            "props": {
+              "children": "Its tasks stay available in reports."
+            }
+          },
+          "element-4": {
+            "type": "DialogFooter",
+            "props": {},
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "DialogClose",
+            "props": {}
+          },
+          "element-6": {
+            "type": "Button",
+            "props": {
+              "children": "Archive"
             }
           }
         }
@@ -43635,6 +44019,58 @@
       }
     },
     {
+      "id": "menu/open-in-the-page",
+      "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Menu",
+            "props": {
+              "inline": true,
+              "size": "xs",
+              "aria-label": "Task actions"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "MenuItem",
+            "props": {
+              "id": "open",
+              "children": "Open task"
+            }
+          },
+          "element-2": {
+            "type": "MenuItem",
+            "props": {
+              "id": "copy",
+              "shortcut": "⌘L",
+              "children": "Copy link"
+            }
+          },
+          "element-3": {
+            "type": "MenuSeparator",
+            "props": {}
+          },
+          "element-4": {
+            "type": "MenuItem",
+            "props": {
+              "id": "delete",
+              "tone": "danger",
+              "children": "Delete"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "menu-item/actions-with-a-submenu",
       "description": "Keep everyday actions at the top and move a set of choices into a submenu.",
       "spec": {
@@ -43763,6 +44199,58 @@
             "props": {
               "id": "copy",
               "children": "Copy link"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "menu-item/open-in-the-page",
+      "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Menu",
+            "props": {
+              "inline": true,
+              "size": "xs",
+              "aria-label": "Task actions"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "MenuItem",
+            "props": {
+              "id": "open",
+              "children": "Open task"
+            }
+          },
+          "element-2": {
+            "type": "MenuItem",
+            "props": {
+              "id": "copy",
+              "shortcut": "⌘L",
+              "children": "Copy link"
+            }
+          },
+          "element-3": {
+            "type": "MenuSeparator",
+            "props": {}
+          },
+          "element-4": {
+            "type": "MenuItem",
+            "props": {
+              "id": "delete",
+              "tone": "danger",
+              "children": "Delete"
             }
           }
         }
@@ -43955,6 +44443,58 @@
             "props": {
               "id": "on-hold",
               "children": "On hold"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "menu-separator/open-in-the-page",
+      "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Menu",
+            "props": {
+              "inline": true,
+              "size": "xs",
+              "aria-label": "Task actions"
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "MenuItem",
+            "props": {
+              "id": "open",
+              "children": "Open task"
+            }
+          },
+          "element-2": {
+            "type": "MenuItem",
+            "props": {
+              "id": "copy",
+              "shortcut": "⌘L",
+              "children": "Copy link"
+            }
+          },
+          "element-3": {
+            "type": "MenuSeparator",
+            "props": {}
+          },
+          "element-4": {
+            "type": "MenuItem",
+            "props": {
+              "id": "delete",
+              "tone": "danger",
+              "children": "Delete"
             }
           }
         }
@@ -45825,6 +46365,26 @@
           "element-2": {
             "type": "Popover",
             "props": {
+              "children": "Invoices are due 30 days after they are sent."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "popover/open-in-the-page",
+      "description": "`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Popover",
+            "props": {
+              "inline": true,
+              "size": "xs",
+              "aria-label": "Payment terms",
               "children": "Invoices are due 30 days after they are sent."
             }
           }
@@ -48003,6 +48563,73 @@
       }
     },
     {
+      "id": "sheet/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sheet-body/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
@@ -48161,6 +48788,73 @@
             "props": {}
           },
           "element-9": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheet-body/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
             "type": "Button",
             "props": {
               "children": "Save changes"
@@ -48337,6 +49031,73 @@
       }
     },
     {
+      "id": "sheet-close/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sheet-description/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
@@ -48495,6 +49256,73 @@
             "props": {}
           },
           "element-9": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheet-description/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
             "type": "Button",
             "props": {
               "children": "Save changes"
@@ -48671,6 +49499,73 @@
       }
     },
     {
+      "id": "sheet-footer/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sheet-header/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
@@ -48838,6 +49733,73 @@
       }
     },
     {
+      "id": "sheet-header/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sheet-title/form-drawer",
       "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
@@ -48996,6 +49958,73 @@
             "props": {}
           },
           "element-9": {
+            "type": "Button",
+            "props": {
+              "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheet-title/open-in-the-page",
+      "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Sheet",
+            "props": {
+              "inline": true,
+              "size": "sm"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Website redesign"
+            }
+          },
+          "element-3": {
+            "type": "SheetDescription",
+            "props": {
+              "children": "Deal · Acme Corp"
+            }
+          },
+          "element-4": {
+            "type": "SheetBody",
+            "props": {
+              "children": "Stage: Proposal sent"
+            }
+          },
+          "element-5": {
+            "type": "SheetFooter",
+            "props": {},
+            "children": [
+              "element-6",
+              "element-7"
+            ]
+          },
+          "element-6": {
+            "type": "SheetClose",
+            "props": {}
+          },
+          "element-7": {
             "type": "Button",
             "props": {
               "children": "Save changes"

@@ -1501,6 +1501,7 @@ export const runtimeManifest: RuntimeManifest = {
           },
           "size": {"type":"string","enum":["auto","compact","lg","md","sm","xl","xs"]},
           "preview": {"type":"boolean"},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "isOpen": {"type":"boolean"},
           "defaultOpen": {"type":"boolean"}
@@ -3322,6 +3323,7 @@ export const runtimeManifest: RuntimeManifest = {
           "defaultOpen": {"type":"boolean"},
           "initialFocusRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app."},
           "finalFocusRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app."},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "overlayClassName": {"type":"string"}
         },
@@ -7626,6 +7628,7 @@ export const runtimeManifest: RuntimeManifest = {
             ]
           },
           "offset": {"type":"number"},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "id": {"type":"string"},
           "selectionMode": {"type":"string","enum":["none","single","multiple"]},
@@ -9103,6 +9106,7 @@ export const runtimeManifest: RuntimeManifest = {
           "size": {"type":"string","enum":["auto","compact","lg","md","sm","xl","xs"]},
           "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}]},
           "preview": {"type":"boolean"},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"},
           "offset": {"type":"number"},
           "placement": {
@@ -11881,6 +11885,7 @@ export const runtimeManifest: RuntimeManifest = {
           "initialFocusRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app."},
           "finalFocusRef": {"x-kit-unsupported":"React refs point to mounted objects; wire them in the app."},
           "maxHeight": {"anyOf":[{"type":"string"},{"type":"number"},{"type":"string"}]},
+          "inline": {"type":"boolean"},
           "className": {"type":"string"}
         },
         "additionalProperties": false,

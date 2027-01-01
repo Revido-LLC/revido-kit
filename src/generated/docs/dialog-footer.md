@@ -104,6 +104,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `dialog-footer/invoice-details` — Compose these parts when people read a record and then return to the page.
+- `dialog-footer/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
 ## Unsupported props
 

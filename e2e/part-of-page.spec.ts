@@ -203,3 +203,30 @@ test.describe("segmented control before scripts run", () => {
     }
   });
 });
+
+/* ---- Overlays drawn open in the page ---- */
+
+test("inline overlays cover nothing, take no focus and keep working", async ({ page }) => {
+  await open(page, "part=inline");
+  const said = page.locator("output");
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+  const surfaces = page.locator("[data-slot=popover], [data-slot=menu-popover], [data-slot=dialog], [data-slot=sheet-panel]");
+  await expect(surfaces).toHaveCount(4);
+  const boxes = await surfaces.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().toJSON() as DOMRect));
+  // One under the other, in the order of the page.
+  for (const [index, rect] of boxes.entries()) if (index) expect(rect.top).toBeGreaterThanOrEqual(boxes[index - 1]!.bottom);
+  for (const name of ["Before", "After"]) {
+    await page.getByRole("button", { name }).click();
+    await expect(said).toHaveText(name.toLowerCase());
+  }
+  for (const [name, source] of [["Done", "popover"], ["Cancel", "dialog"], ["Close", "sheet"]] as const) {
+    await page.getByRole("button", { name }).click();
+    await expect(said).toHaveText(source);
+  }
+  await page.getByRole("menuitem", { name: "More" }).click();
+  await expect(page.getByRole("menuitem", { name: "Inner" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("menuitem", { name: "First" }).click();
+  await expect(said).toHaveText("menu");
+  await expect(surfaces).toHaveCount(4);
+});

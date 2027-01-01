@@ -4269,6 +4269,10 @@ export const manifest: KitManifest = {
             "description": "Width from Kit layout tokens; auto follows content up to the wide limit."
           },
           "preview": {"type":"boolean","description":"Non-interactive preview: keep trigger focus and let React Aria label the popover itself."},
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -8743,6 +8747,11 @@ export const manifest: KitManifest = {
             "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
             "description": "Element to restore focus to when the surface closes (e.g., if the trigger unmounted)."
           },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -8796,6 +8805,25 @@ export const manifest: KitManifest = {
                   {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{"children":"Close"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "dialog/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
             ]
           }
         }
@@ -8973,6 +9001,25 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "dialog-close/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -9041,6 +9088,25 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "dialog-description/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -9099,6 +9165,25 @@ export const manifest: KitManifest = {
                   {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{"children":"Close"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "dialog-footer/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
             ]
           }
         }
@@ -9161,6 +9246,25 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "dialog-header/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -9220,6 +9324,25 @@ export const manifest: KitManifest = {
                   {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{"children":"Close"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "dialog-title/open-in-the-page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "element": {
+            "type": "Dialog",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "DialogHeader",
+                "props": {},
+                "children": [
+                  {"type":"DialogTitle","props":{"children":"Archive project?"}},
+                  {"type":"DialogDescription","props":{"children":"Its tasks stay available in reports."}}
+                ]
+              },
+              {"type":"DialogFooter","props":{},"children":[{"type":"DialogClose","props":{}},{"type":"Button","props":{"children":"Archive"}}]}
             ]
           }
         }
@@ -9286,7 +9409,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop isOpen is not a literal or binding.","Parent example does not contain DialogTrigger."],
       "unsupported": [{"prop":"onOpenChange","reason":"Event handler; use component events/actions with an app binding."}]
     },
     {
@@ -16712,6 +16835,11 @@ export const manifest: KitManifest = {
             "description": "Popover placement relative to the trigger. Default `bottom start`."
           },
           "offset": {"type":"number","description":"Distance from the trigger in px. Default 6."},
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -16778,6 +16906,20 @@ export const manifest: KitManifest = {
                   }
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "menu/open-in-the-page",
+          "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "element": {
+            "type": "Menu",
+            "props": {"inline":true,"size":"xs","aria-label":"Task actions"},
+            "children": [
+              {"type":"MenuItem","props":{"id":"open","children":"Open task"}},
+              {"type":"MenuItem","props":{"id":"copy","shortcut":"⌘L","children":"Copy link"}},
+              {"type":"MenuSeparator","props":{}},
+              {"type":"MenuItem","props":{"id":"delete","tone":"danger","children":"Delete"}}
             ]
           }
         }
@@ -16969,6 +17111,20 @@ export const manifest: KitManifest = {
             "props": {"position":{"x":240,"y":160}},
             "children": [{"type":"MenuItem","props":{"id":"open","children":"Open task"}},{"type":"MenuItem","props":{"id":"copy","children":"Copy link"}}]
           }
+        },
+        {
+          "id": "menu-item/open-in-the-page",
+          "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "element": {
+            "type": "Menu",
+            "props": {"inline":true,"size":"xs","aria-label":"Task actions"},
+            "children": [
+              {"type":"MenuItem","props":{"id":"open","children":"Open task"}},
+              {"type":"MenuItem","props":{"id":"copy","shortcut":"⌘L","children":"Copy link"}},
+              {"type":"MenuSeparator","props":{}},
+              {"type":"MenuItem","props":{"id":"delete","tone":"danger","children":"Delete"}}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -17136,6 +17292,20 @@ export const manifest: KitManifest = {
                   }
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "menu-separator/open-in-the-page",
+          "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "element": {
+            "type": "Menu",
+            "props": {"inline":true,"size":"xs","aria-label":"Task actions"},
+            "children": [
+              {"type":"MenuItem","props":{"id":"open","children":"Open task"}},
+              {"type":"MenuItem","props":{"id":"copy","shortcut":"⌘L","children":"Copy link"}},
+              {"type":"MenuSeparator","props":{}},
+              {"type":"MenuItem","props":{"id":"delete","tone":"danger","children":"Delete"}}
             ]
           }
         }
@@ -20349,6 +20519,11 @@ export const manifest: KitManifest = {
           },
           "children": {"anyOf":[{"x-kit":"node"},{"x-kit-unsupported":"Function or render prop; needs app code."}],"description":"The popover's content."},
           "preview": {"type":"boolean","description":"Non-interactive preview: keep trigger focus and let React Aria label the popover itself.","default":false},
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -20417,6 +20592,11 @@ export const manifest: KitManifest = {
               {"type":"Popover","props":{"children":"Invoices are due 30 days after they are sent."}}
             ]
           }
+        },
+        {
+          "id": "popover/open-in-the-page",
+          "description": "`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "element": {"type":"Popover","props":{"inline":true,"size":"xs","aria-label":"Payment terms","children":"Invoices are due 30 days after they are sent."}}
         }
       ],
       "readiness": "composable",
@@ -26131,6 +26311,11 @@ export const manifest: KitManifest = {
             "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
             "default": "95dvh"
           },
+          "inline": {
+            "type": "boolean",
+            "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -26211,6 +26396,23 @@ export const manifest: KitManifest = {
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "sheet/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
             ]
           }
         }
@@ -26309,6 +26511,23 @@ export const manifest: KitManifest = {
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "sheet-body/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
             ]
           }
         }
@@ -26454,6 +26673,23 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "sheet-close/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -26555,6 +26791,23 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "sheet-description/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -26646,6 +26899,23 @@ export const manifest: KitManifest = {
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "sheet-footer/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
             ]
           }
         }
@@ -26741,6 +27011,23 @@ export const manifest: KitManifest = {
               }
             ]
           }
+        },
+        {
+          "id": "sheet-header/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
+            ]
+          }
         }
       ],
       "readiness": "composable",
@@ -26833,6 +27120,23 @@ export const manifest: KitManifest = {
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
                 ]
               }
+            ]
+          }
+        },
+        {
+          "id": "sheet-title/open-in-the-page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "element": {
+            "type": "Sheet",
+            "props": {"inline":true,"size":"sm"},
+            "children": [
+              {
+                "type": "SheetHeader",
+                "props": {},
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+              },
+              {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
+              {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
             ]
           }
         }

@@ -5739,6 +5739,13 @@
           "source": "kit"
         },
         {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+          "source": "kit"
+        },
+        {
           "name": "preview",
           "type": "boolean",
           "required": false,
@@ -12643,6 +12650,11 @@
           "name": "Invoice details",
           "description": "Compose these parts when people read a record and then return to the page.",
           "code": "<DialogTrigger>\n  <Button variant=\"outline\">View invoice</Button>\n  <Dialog>\n    <DialogHeader>\n      <DialogTitle>Invoice INV-204</DialogTitle>\n      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n    </DialogHeader>\n    <DialogBody>Design work, due on October 31.</DialogBody>\n    <DialogFooter>\n      <DialogClose>Close</DialogClose>\n    </DialogFooter>\n  </Dialog>\n</DialogTrigger>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.",
+          "code": "<Dialog inline size=\"sm\">\n  <DialogHeader>\n    <DialogTitle>Archive project?</DialogTitle>\n    <DialogDescription>Its tasks stay available in reports.</DialogDescription>\n  </DialogHeader>\n  <DialogFooter>\n    <DialogClose />\n    <Button>Archive</Button>\n  </DialogFooter>\n</Dialog>"
         }
       ],
       "props": [
@@ -12686,6 +12698,14 @@
           "type": "RefObject<HTMLElement>",
           "required": false,
           "description": "Element to focus when the surface opens instead of the first tabbable element.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the dialog open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -21752,6 +21772,11 @@
           "name": "Menu at a set position",
           "description": "Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.",
           "code": "<ContextMenu position={{ x: 240, y: 160 }}>\n  <MenuItem id=\"open\">Open task</MenuItem>\n  <MenuItem id=\"copy\">Copy link</MenuItem>\n</ContextMenu>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "code": "<Menu inline size=\"xs\" aria-label=\"Task actions\">\n  <MenuItem id=\"open\">Open task</MenuItem>\n  <MenuItem id=\"copy\" shortcut=\"⌘L\">Copy link</MenuItem>\n  <MenuSeparator />\n  <MenuItem id=\"delete\" tone=\"danger\">Delete</MenuItem>\n</Menu>"
         }
       ],
       "props": [
@@ -21760,6 +21785,14 @@
           "type": "string",
           "required": false,
           "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the menu open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and choosing an item calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -27445,6 +27478,11 @@
           "name": "Payment terms",
           "description": "Tuck a short explanation behind a button when only some people need it.",
           "code": "<PopoverTrigger>\n  <Button variant=\"outline\">Payment terms</Button>\n  <Popover>Invoices are due 30 days after they are sent.</Popover>\n</PopoverTrigger>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the popover where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+          "code": "<Popover inline size=\"xs\" aria-label=\"Payment terms\">\n  Invoices are due 30 days after they are sent.\n</Popover>"
         }
       ],
       "props": [
@@ -27467,6 +27505,14 @@
           "type": "string",
           "required": false,
           "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "source": "kit"
         },
         {
@@ -34704,6 +34750,11 @@
           "name": "Non-modal (peek)",
           "description": "modal={false}: no backdrop, the page stays usable; Escape inside closes it.",
           "code": "<Sheet modal={false} isOpen={open} onOpenChange={setOpen} aria-label=\"Peek\">…</Sheet>"
+        },
+        {
+          "name": "Open in the page",
+          "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
+          "code": "<Sheet inline size=\"sm\">\n  <SheetHeader>\n    <SheetTitle>Website redesign</SheetTitle>\n    <SheetDescription>Deal · Acme Corp</SheetDescription>\n  </SheetHeader>\n  <SheetBody>Stage: Proposal sent</SheetBody>\n  <SheetFooter>\n    <SheetClose />\n    <Button>Save changes</Button>\n  </SheetFooter>\n</Sheet>"
         }
       ],
       "props": [
@@ -34747,6 +34798,14 @@
           "type": "RefObject<HTMLElement>",
           "required": false,
           "description": "Element to focus when the surface opens instead of the first tabbable element.",
+          "source": "kit"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
           "source": "kit"
         },
         {

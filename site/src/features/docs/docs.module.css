@@ -1,5 +1,5 @@
 /* The docs: a reading column with wide samples, and the parts of the page beside it. */
-.frame{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px);inline-size:100%;max-inline-size:1360px;padding-inline:clamp(18px,3.4vw,32px);padding-block-start:clamp(36px,4.4vw,64px)}
+.frame{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px);inline-size:100%;max-inline-size:var(--site-frame-width);padding-inline:var(--site-edge);padding-block-start:clamp(36px,4.4vw,64px)}
 .intro{display:grid;justify-items:start;gap:20px}
 .intro h1{font:var(--type-title);letter-spacing:var(--track-title)}
 .intro p{max-inline-size:36ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}

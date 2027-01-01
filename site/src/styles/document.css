@@ -1,7 +1,7 @@
 /* Pages with a title and one thing below it: a shared page, a page that is not there, and a preview in full. The docs
    have their own file, src/features/docs/docs.module.css. */
 .document{align-content:start;min-block-size:calc(100dvh - var(--site-nav-height));padding-block-end:clamp(64px,8vw,120px)}
-.document-head,.document-body{max-inline-size:1360px;padding-inline:clamp(18px,3.4vw,32px)}
+.document-head,.document-body{max-inline-size:var(--site-frame-width);padding-inline:var(--site-edge)}
 .document-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:20px;padding-block:clamp(36px,4.4vw,64px) clamp(24px,3vw,40px)}
 .document-head h1{font:var(--type-title);letter-spacing:var(--track-title);text-wrap:balance}
 .document-head p{max-inline-size:44ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}

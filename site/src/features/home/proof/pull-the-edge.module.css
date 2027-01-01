@@ -3,9 +3,9 @@
 .intro h2{font:var(--type-section);letter-spacing:var(--track-title);text-wrap:balance}
 .intro p{max-inline-size:46ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}
 @media(min-width:1024px){.intro{grid-template-columns:minmax(0,1fr) minmax(0,32rem);align-items:start}}
-.poster{display:grid;overflow:clip;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.6vw,24px);padding:clamp(12px,2vw,28px) clamp(12px,3vw,48px);border-radius:var(--site-round);background:var(--poster-lime);color:var(--poster-lime-ink)}
+.poster{display:grid;overflow:clip;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.6vw,24px);padding:clamp(12px,2vw,28px) calc(var(--inset) - var(--bleed));border-radius:var(--site-round);background:var(--poster-lime);color:var(--poster-lime-ink)}
 .poster{justify-items:center}
-.poster>*{inline-size:100%;max-inline-size:calc(var(--site-frame-width) - 48px)}
+.poster>*{inline-size:100%;max-inline-size:calc(var(--site-frame-width) - 2*var(--inset))}
 .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;color:var(--poster-lime-ink)}
 .switches{display:flex;flex-wrap:wrap;gap:4px 24px}
 .slider{display:none}

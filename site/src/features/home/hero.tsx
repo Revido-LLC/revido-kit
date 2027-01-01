@@ -1,7 +1,7 @@
 'use client';
 
 import {lazy, startTransition, useEffect, useState, type ComponentType, type CSSProperties} from 'react';
-import {Button, Icon, KitThemeScope, PageInset, SegmentedControl} from '@revido/kit';
+import {Button, Icon, KitThemeScope, SegmentedControl} from '@revido/kit';
 import {ArrowRight, CalendarDays, Flower2, Landmark, Rocket, type LucideIcon} from 'lucide-react';
 import '../playground/font-files';
 import {APPS, type AppId} from './apps/looks';
@@ -30,7 +30,7 @@ export function Hero({components}: {components: number}) {
     return () => clearTimeout(timer);
   }, []);
   return <section className={styles.hero} aria-labelledby="home-title">
-    <PageInset className={styles.intro}>
+    <div className={styles.intro}>
       <h1 id="home-title">One kit.<br />Any kind of app.</h1>
       <div className={styles.pitch}>
         <p>{components} React components that fit together. Choose your colors, corners and font once, and every screen follows.</p>
@@ -39,7 +39,7 @@ export function Hero({components}: {components: number}) {
           <Button size="lg" variant="outline" href="/components">Browse components</Button>
         </div>
       </div>
-    </PageInset>
+    </div>
     <div className={styles.bleed}><div className={styles.stage} style={{'--stage': app.stage, '--stage-ink': app.ink} as CSSProperties}>
       <KitThemeScope theme={app.theme} className={styles.scope}>
         <div className={styles.switch}><SegmentedControl aria-label="Sample app" size="lg" value={chosen} onChange={show} options={OPTIONS} /></div>

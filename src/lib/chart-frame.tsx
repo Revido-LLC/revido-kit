@@ -172,7 +172,7 @@ export interface VerticalPlotProps {
   children: ReactNode;
 }
 
-/** Value axis and gridlines around upright marks, which scroll sideways when they do not fit. @internal */
+/** Value axis and gridlines around upright marks, which scroll sideways when they do not fit; the edge that has more then fades. @internal */
 export function VerticalPlot({ slot, ticks, positionOf, format, children }: VerticalPlotProps) {
   const top = (tick: number, indexFromTop: number) => `${positionOf ? positionOf(tick) * 100 : (indexFromTop / (ticks.length - 1)) * 100}%`;
   const hasNegatives = ticks.some((tick) => tick < 0);
@@ -190,7 +190,7 @@ export function VerticalPlot({ slot, ticks, positionOf, format, children }: Vert
           } style={{ top: top(tick, index) }}>{format(tick)}</span>
         ))}
       </div>
-      <div data-slot={`${slot}-scroll`} className="min-w-0 flex-1 overflow-x-auto pb-1">
+      <div data-slot={`${slot}-scroll`} className="min-w-0 flex-1 overflow-x-auto scroll-fade-x pb-1">
         <div className="relative min-w-max">
           <div aria-hidden className={
             // position-exception: chart marks and gridlines overlay the numeric plot

@@ -238,3 +238,14 @@ describe("TextField prefix, suffix, and copyable", () => {
     expect(screen.getByRole("button", { name: "Copiar API Key" })).toBeDisabled();
   });
 });
+
+describe("touch", () => {
+  it("makes a bare field 44px high to press around a frame that looks the same", () => {
+    const { container } = render(<TextField label="Name" />);
+    const area = container.querySelector("[data-slot=field-touch-area]")!;
+    expect(area).toContainElement(screen.getByRole("textbox", { name: "Name" }));
+    expect(area.className).toContain("pointer-coarse:");
+    fireEvent.click(area);
+    expect(screen.getByRole("textbox", { name: "Name" })).toHaveFocus();
+  });
+});

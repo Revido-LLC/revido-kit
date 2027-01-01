@@ -13,6 +13,7 @@ import {
   type ValidationResult,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { FieldTouchArea } from "../../lib/field-touch-area";
 import { controlInputVariants, controlMultilineVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { inputHints, type AutoCapitalizeProps } from "../../lib/input-hints";
 import { useClipboard } from "../../lib/use-clipboard";
@@ -143,7 +144,7 @@ export function TextField({
           isDisabled={isDisabled}
           className={cn(
             fieldControlVariants({ size, variant, shape }),
-            "cursor-text overflow-hidden",
+            "cursor-text overflow-hidden pointer-coarse:overflow-visible",
             prefix != null && "ps-0",
             suffix != null && "pe-0",
           )}
@@ -151,7 +152,7 @@ export function TextField({
           {prefix != null ? (
             <span
               data-slot="field-prefix"
-              className="flex h-full shrink-0 select-none items-center border-e border-input bg-background-sunken px-2.5 text-foreground-tertiary"
+              className="flex h-full shrink-0 select-none items-center rounded-s-[inherit] border-e border-input bg-background-sunken px-2.5 text-foreground-tertiary"
               onMouseDown={focusSiblingInput}
             >
               {prefix}
@@ -181,7 +182,7 @@ export function TextField({
           {suffix != null ? (
             <span
               data-slot="field-suffix"
-              className="flex h-full shrink-0 select-none items-center border-s border-input bg-background-sunken px-2.5 text-foreground-tertiary"
+              className="flex h-full shrink-0 select-none items-center rounded-e-[inherit] border-s border-input bg-background-sunken px-2.5 text-foreground-tertiary"
               onMouseDown={focusSiblingInput}
             >
               {suffix}
@@ -195,7 +196,9 @@ export function TextField({
           className={cn(controlMultilineVariants({ size, variant }), "min-h-(--size-step-20) py-1.5", inputClassName)}
         />
       ) : (
-        <AriaInput data-slot="input" placeholder={placeholder} className={cn(controlInputVariants({ size, variant, shape }), singleLineStyles, inputClassName)} />
+        <FieldTouchArea>
+          <AriaInput data-slot="input" placeholder={placeholder} className={cn(controlInputVariants({ size, variant, shape }), singleLineStyles, inputClassName)} />
+        </FieldTouchArea>
       )}
       {description != null && (
         <Text slot="description" className="text-xs text-foreground-tertiary">

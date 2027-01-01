@@ -139,12 +139,13 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
             </Tag>}
           </TagList>
         </TagGroup>}</ComboBoxValue> : null}
-        <Input ref={inputRef} placeholder={placeholder} enterKeyHint="enter" className={cn(fieldInputClassName, "min-w-(--size-step-16) flex-1 text-ellipsis")}
+        {/* A line box of its own: on touch screens the input is taller than it, and the frame keeps its height. */}
+        <span className="flex h-(--size-step-4) pointer-coarse:h-(--size-step-5) min-w-(--size-step-16) flex-1 items-center"><Input ref={inputRef} placeholder={placeholder} enterKeyHint="enter" className={cn(fieldInputClassName, "text-ellipsis")}
           onKeyDown={(event) => {
             if (event.key === "Backspace" && !query && keys.length && !locked) {
               event.preventDefault(); change(keys.slice(0, -1));
             }
-          }} />
+          }} /></span>
       </div>
       {loading ? <Spinner size="sm" label={t("Loading options")} /> : null}
       <AriaButton aria-label={t("Show options")} className={controlAffordanceVariants({ size, shape })}><ChevronDown aria-hidden /></AriaButton>

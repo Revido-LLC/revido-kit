@@ -2802,7 +2802,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["md","lg"],
-            "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+            "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
             "default": "md"
           },
           "className": {
@@ -21846,7 +21846,7 @@ export const manifest: KitManifest = {
           "size": {
             "type": "string",
             "enum": ["md","lg"],
-            "description": "`md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens.",
+            "description": "On touch screens every button is 44px, and so are the days of one month where the screen has the room. With several months, `md` (default) keeps 36px days and `lg` makes them 44px too.",
             "default": "md"
           },
           "className": {

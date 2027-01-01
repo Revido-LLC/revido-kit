@@ -333,14 +333,20 @@ describe("Calendar in a language the browser does not know", () => {
     expect(document.querySelector("[data-slot=range-calendar]")!.outerHTML).not.toMatch(/November|October/);
   });
 
-  it("gives every target 44px on touch at size lg only", () => {
+  it("gives every target 44px on touch, and days as far as the phone has room", () => {
     const { rerender } = render(<Calendar aria-label="Date" size="lg" />);
     const targets = () => Array.from(document.querySelectorAll("header button, [data-slot=calendar-cell], footer button"));
     const large = (node: Element) => /pointer-coarse:(?:h|size)-\(--size-step-11\)/.test(node.className);
     expect(targets().length).toBeGreaterThan(30);
     expect(targets().every(large)).toBe(true);
     rerender(<Calendar aria-label="Date" />);
-    expect(targets().some(large)).toBe(false);
+    const days = () => Array.from(document.querySelectorAll("[data-slot=calendar-cell]"));
+    expect(targets().filter((node) => !days().includes(node)).every(large)).toBe(true);
+    // Seven columns of 44px are wider than a small phone.
+    expect(days().every((node) => node.className.includes("pointer-coarse:size-[clamp("))).toBe(true);
+    // Two months side by side keep their size, unless the app asks for the large one.
+    rerender(<Calendar aria-label="Date" visibleMonths={2} />);
+    expect(days().some((node) => node.className.includes("pointer-coarse:size-"))).toBe(false);
   });
 
   it("takes today from the given zone, for the mark, the label and the Today button", () => {

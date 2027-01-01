@@ -156,3 +156,10 @@ describe("Breadcrumbs size", () => {
     expect(screen.queryByRole("navigation")).toBeNull();
   });
 });
+
+it("lets a link of the trail be pressed 44px high on touch screens, so nothing cuts that off", () => {
+  render(<Breadcrumbs items={[{ label: "Projects", href: "/projects" }, { label: "Website" }]} />);
+  const link = screen.getByRole("link", { name: "Projects" });
+  expect(link.className).toMatch(/pointer-coarse:(?:after|before):/);
+  expect(link).not.toHaveClass("overflow-hidden", "truncate");
+});

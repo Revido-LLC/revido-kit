@@ -11,6 +11,7 @@ import {
 } from "react-aria-components";
 import { BreadcrumbCurrentActionContext, BreadcrumbParentContext } from "../../lib/breadcrumb-context";
 import { cn } from "../../lib/cn";
+import { touchTargetBlock } from "../../lib/control-styles";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
 import { useFittedTail } from "./use-fitted-tail";
 
@@ -74,7 +75,9 @@ function textOf(item: BreadcrumbItem) {
  */
 /** Ghost-button crumb: hover and press backgrounds like a ghost button; the current page stays plain. */
 const CRUMB = cn(
-  "inline-flex min-w-0 cursor-pointer items-center truncate rounded-button text-foreground-tertiary outline-none",
+  // The label cuts its own text; the crumb cuts only sideways, or it would cut the area to press above and below it too.
+  "relative inline-flex min-w-0 cursor-pointer items-center overflow-x-clip whitespace-nowrap rounded-button text-foreground-tertiary outline-none",
+  touchTargetBlock,
   "transition-[background-color,color] duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active pressed:text-foreground",
   "focus-visible:ring-2 focus-visible:ring-ring",

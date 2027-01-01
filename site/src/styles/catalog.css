@@ -135,6 +135,6 @@
   .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child .gallery-stage{--gallery-room:560px;block-size:220px;padding:16px;border-radius:var(--site-round)}
 }
 /* The longest names still fit on one line of a 320px screen. */
-@container catalog (max-width:350px){.gallery-tile:not([data-part]) .gallery-name{font-size:13px;letter-spacing:-.02em}}
+@container catalog (max-width:350px){.gallery-link{padding-inline:0}.gallery-tile:not([data-part]) .gallery-name{font-size:13px;letter-spacing:-.02em}}
 @container catalog (max-width:440px){.gallery-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.gallery-stage,.gallery-jumps li{transition:none}.gallery-picture{animation:none}}

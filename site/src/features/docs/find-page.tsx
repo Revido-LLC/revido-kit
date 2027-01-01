@@ -4,6 +4,7 @@ import {useEffect, useState} from 'react';
 import {Link, SearchField} from '@revido/kit';
 import {RegistryText} from '../catalog/registry-text';
 import {searchComponents, type SearchComponent} from '../catalog/search';
+import {PAGE_BUILDER} from '../seo/site';
 import {closeNames} from './close-names';
 import styles from './find-page.module.css';
 
@@ -15,7 +16,7 @@ const PAGES: readonly (SearchComponent & {href: string})[] = [
   {slug: 'examples', component: 'Examples', category: 'page', href: '/examples', description: 'Whole pages that you can use and copy.'},
   {slug: 'colors', component: 'Colors', category: 'page', href: '/colors', description: 'Every shade the Kit makes from your colors.'},
   {slug: 'playground', component: 'Theme editor', category: 'page', href: '/playground', description: 'Change colors, corners, depth and font.'},
-  {slug: 'build', component: 'Page builder', category: 'page', href: '/build', description: 'Make a page by chatting.'},
+  {slug: 'build', component: PAGE_BUILDER.title, category: 'page', href: '/build', description: PAGE_BUILDER.description},
 ];
 const LIMIT = 8;
 const target = (entry: SearchComponent & {href?: string}): Target => ({href: entry.href ?? `/components/${entry.slug}`, title: entry.component, text: entry.description});

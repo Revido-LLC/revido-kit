@@ -1,13 +1,14 @@
 import {Icon, Link} from '@revido/kit';
 import {ArrowRight} from 'lucide-react';
+import {SETUP_LINES} from '../../docs/commands';
 import {kitStarterUrl} from '../agent-start';
 import {FIRST_PROMPT} from './agent-sample';
 import {CommandBlock} from './command-block';
 import {CopyPrompt} from './copy-prompt';
 import styles from './start.module.css';
 
-/** The end of the home page. `version` is the released version the docs install. */
-export function Start({version}: {version: string}) {
+/** The end of the home page. */
+export function Start() {
   return <section className={styles.section} aria-labelledby="start-title">
     <h2 id="start-title">Start with what you have.</h2>
     <div className={styles.ways}>
@@ -18,7 +19,7 @@ export function Start({version}: {version: string}) {
           <p className={styles.small}>Needs React 19 and Tailwind CSS v4.</p>
           <Link href="/docs">Read the quickstart <Icon as={ArrowRight} size="sm" className="rtl:-scale-x-100" /></Link>
         </div>
-        <CommandBlock size="lg" label="Copy the setup commands" commands={[`npm install --save-exact @revido/kit@${version}`, 'npx @revido/kit init']} />
+        <CommandBlock size="lg" label="Copy the setup commands" commands={SETUP_LINES} />
       </div>
       <div className={styles.pair}>
         <div className={styles.way}>

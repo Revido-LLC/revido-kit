@@ -68,12 +68,12 @@ export function AgentProof() {
             <MessageCopyButton text={FIRST_PROMPT} label="Copy the request" />
           </blockquote>
         </Step></TabPanel>
-        <TabPanel id="check"><Step title="The Kit reads the code." score={SCORES.draft} side={<InstallCommand command="npx @revido/kit check" />}
+        <TabPanel id="check"><Step title="The Kit reads the code." score={SCORES.draft} side={<InstallCommand commands={['npx @revido/kit check']} />}
           text="It looks fine at first sight. The check finds five mistakes, and every message names the fix. Your agent sees the same in its lint output.">
           <CodeView code={DRAFT} file={FILE} from={FROM} marks={WRONG} />
         </Step></TabPanel>
         <TabPanel id="repair"><Step title="Three repairs need no thought." score={SCORES.repaired} before={SCORES.draft}
-          side={<><InstallCommand command="npx @revido/kit upgrade" /><div className={styles.output}>{UPGRADE_OUTPUT.map(line => <p key={line}>{line}</p>)}</div></>}
+          side={<><InstallCommand commands={['npx @revido/kit upgrade']} /><div className={styles.output}>{UPGRADE_OUTPUT.map(line => <p key={line}>{line}</p>)}</div></>}
           text={`The command makes them and brings the score to ${SCORES.upgraded}. The last two need words, so the agent writes them: a name for the search, and what to say when nothing is found.`}>
           <CodeView code={REPAIRED} file={FILE} from={FROM} marks={FIXED} />
           <p className={styles.legend}><span data-by="upgrade">Repaired by the command</span><span data-by="agent">Written by the agent</span></p>

@@ -3,6 +3,7 @@ import type {JobId} from '../../catalog/component-jobs';
 import {toIndexComponents} from '../../catalog/index-model';
 import {workflowExamples} from '../../examples/workflow-examples';
 import {trimDescription} from '../metadata-text';
+import {PAGE_BUILDER} from '../site';
 import type {PosterName} from './posters';
 
 /** One social share card: the 1200 by 630 image a link preview shows for a page. */
@@ -85,7 +86,7 @@ export function shareCards(): ShareCard[] {
     {id: 'examples', poster: 'coral', title: 'Working examples', kicker: 'Try them, then copy them', description: 'An inbox, an invoice review, an event explorer and more, built with Revido Kit and sample data.'},
     {id: 'docs', poster: 'cobalt', title: 'Quickstart', kicker: 'React 19 and Tailwind CSS v4', description: 'Add the package, load the font and theme, or start from the Next.js starter. Includes a guide for coding agents.'},
     {id: 'colors', poster: 'lime', title: 'Choose a few colors', kicker: 'Get every shade', description: 'Your brand color is enough. Revido Kit makes every shade, hover, border and text color from it, for light and dark.'},
-    {id: 'build', poster: 'mint', title: 'Start with an idea', kicker: 'Your coding agent builds the page', description: 'Describe a page, copy it as a prompt for your own coding agent, or open a working starter.'},
+    {id: 'build', poster: 'mint', title: 'Start with an idea', kicker: 'Your coding agent builds the page', description: PAGE_BUILDER.description},
     ...componentCards(),
     ...exampleCards(),
   ];

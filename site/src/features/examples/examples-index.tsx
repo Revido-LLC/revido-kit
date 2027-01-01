@@ -73,7 +73,7 @@ export function ExamplesIndex() {
       <PosterTile slug="support" layout="end" />
     </section>
     <section className={styles.starters} aria-labelledby="starters-title">
-      <header><h2 id="starters-title">Start with one page</h2><p>Open a page in the builder and change it by writing what you want.</p></header>
+      <header><h2 id="starters-title">Start with one page</h2><p>Open a page in the page builder, try it, and download it as a React project.</p></header>
       <div className={styles.starterList}>{starterGallery.map(example => <article key={example.id} className={styles.starter}>
         <div className={styles.starterPage} aria-hidden inert>
           <StatCard label={example.metric} value={example.value} detail={example.detail} />

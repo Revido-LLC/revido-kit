@@ -1,5 +1,5 @@
 import {shareCardPath} from './share-card/cards';
-import {absoluteUrl, SITE_NAME, SITE_URL} from './site';
+import {absoluteUrl, PAGE_BUILDER, SITE_NAME, SITE_URL} from './site';
 
 /** A schema.org node. Values are plain JSON so the builders stay trivially testable and serialisable. */
 export type JsonLd = Record<string, unknown>;
@@ -9,8 +9,8 @@ export const NPM_PACKAGE_URL = 'https://www.npmjs.com/package/@revido/kit';
 export const GITHUB_REPO_URL = 'https://github.com/Revido-LLC/revido-kit';
 const PUBLISHER = {'@type': 'Organization', name: 'Revido', url: 'https://revido.co', logo: absoluteUrl('/apple-icon.png')} as const;
 
-/** The npm package the whole site documents. Answer engines use it to tie the docs to the thing you install. */
-export function kitPackageJsonLd(version: string): JsonLd {
+/** The npm package the whole site documents, so answer engines tie the docs to the thing you install. `version`: only one that is on npm. */
+export function kitPackageJsonLd(version?: string): JsonLd {
   return {
     '@context': CONTEXT,
     '@type': 'SoftwareSourceCode',
@@ -22,7 +22,7 @@ export function kitPackageJsonLd(version: string): JsonLd {
     programmingLanguage: 'TypeScript',
     runtimePlatform: 'React 19',
     license: 'https://opensource.org/licenses/MIT',
-    version,
+    ...(version ? {version} : {}),
     publisher: PUBLISHER,
   };
 }
@@ -71,18 +71,18 @@ export function examplePageJsonLd({slug, title, description}: {slug: string; tit
   return article({path: `/examples/${slug}`, headline: title, name: `${title} — working React example`, description, card: `examples-${slug}`});
 }
 
-/** The builder is a free web app; WebApplication lets answer engines list it as a tool, not just a page. */
+/** The page builder is a free web app; WebApplication lets answer engines list it as a tool, not just a page. */
 export function builderJsonLd(): JsonLd {
   return {
     '@context': CONTEXT,
     '@type': 'WebApplication',
-    name: 'Revido Kit Builder',
+    name: PAGE_BUILDER.title,
     url: absoluteUrl('/build'),
-    description: 'Describe a page and the builder composes it from Revido Kit components. Adjust it in conversation, then copy the React code or share a link.',
+    description: PAGE_BUILDER.description,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Any (web browser)',
     image: absoluteUrl(shareCardPath('build')),
-    offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+    offers: {'@type': 'Offer', price: '0', priceCurrency: 'EUR'},
     isPartOf: websiteReference(),
     publisher: PUBLISHER,
   };

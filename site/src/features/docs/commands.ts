@@ -28,6 +28,15 @@ export const runKit = (command: string): Commands => ({
   bun: `bunx ${KIT} ${command}`,
 });
 
+/**
+ * The release every install command on the site names: one that is proven to be on npm (see next.config.ts). Without
+ * that proof the commands name no version and install the newest public release.
+ */
+export const RELEASE = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION || undefined;
+
+/** Everything a React app needs, as npm lines: the package first, because the setup adds imports that need it. */
+export const SETUP_LINES = [installKit(RELEASE).npm, runKit('init').npm] as const;
+
 export const addDev = (packages: string): Commands => ({
   npm: `npm install -D ${packages}`,
   pnpm: `pnpm add -D ${packages}`,

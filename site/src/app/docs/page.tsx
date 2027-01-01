@@ -5,7 +5,7 @@ import {ArrowUpRight} from 'lucide-react';
 import {BadgeCode} from '../../features/docs/badge-code';
 import {Code} from '../../features/docs/code';
 import {Command} from '../../features/docs/command';
-import {addDev, inOrder, installKit, KIT, RUN_PROJECT, runKit} from '../../features/docs/commands';
+import {addDev, inOrder, installKit, KIT, RELEASE, RUN_PROJECT, runKit} from '../../features/docs/commands';
 import {asPage} from '../../features/docs/first-screen-code';
 import {OnThisPage, type Part} from '../../features/docs/on-this-page';
 import {ColorStep, DarkPicture, FirstScreenPicture, LanguagePicture, StartPicture} from '../../features/docs/pictures';
@@ -85,7 +85,6 @@ Find a component with "npx ${KIT} find <words>" and read its page with "npx ${KI
 Before you finish, run "npx ${KIT} check", fix each new finding, and look at the result in a browser at desktop and phone widths.`;
 
 export default function Docs() {
-  const version = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION || undefined;
   const firstScreen = asPage(readFileSync(join(process.cwd(), 'src/features/docs/first-screen.tsx'), 'utf8'));
   return <main id="main-content" tabIndex={-1} className="document">
     <StructuredData data={[docsPageJsonLd(), breadcrumbJsonLd([{name: 'Quickstart', path: '/docs'}])]} />
@@ -104,9 +103,9 @@ export default function Docs() {
         <section id="start" className={styles.part} aria-labelledby="start-title">
           <h2 id="start-title">Start</h2>
           <p className={styles.text}>Run this in your app. You need React 19 and Tailwind CSS v4.</p>
-          <Command label="install command" commands={inOrder(installKit(version), runKit('init'))} />
+          <Command label="install command" commands={inOrder(installKit(RELEASE), runKit('init'))} />
           <p className={styles.text}>The first line installs the Kit from the <Link href={`https://www.npmjs.com/package/${KIT}`}>public npm registry</Link>; you need no account. The second sets up your app. It shows every change and asks before it writes.</p>
-          <p className={styles.text}>{version ? 'This is the version used by the component demos on this site.' : 'This installs the newest public release. A component on this site can be newer than that release.'} No app yet? The Next.js starter has all of this done.</p>
+          <p className={styles.text}>{RELEASE ? 'This is the version used by the component demos on this site.' : 'This installs the newest public release. A component on this site can be newer than that release.'} No app yet? The Next.js starter has all of this done.</p>
           <StartPicture />
         </section>
 
@@ -198,10 +197,10 @@ export default function Docs() {
           <h3>Search from the command line</h3>
           <p className={styles.text}>Both read the version that is installed in the project.</p>
           <Command label="search commands" commands={inOrder(runKit('find date range'), runKit('docs DateRangePicker'))} />
-          <h3>Or build a page by chatting</h3>
-          <p className={styles.text}>Describe a page, edit the preview, and choose Download React project. You get a Vite project that runs, made from Kit components and synthetic sample data. Run this in it:</p>
+          <h3>Or start from an idea</h3>
+          <p className={styles.text}>Describe a page in the page builder, and it writes a prompt for your coding agent. Or open a starter there and choose Download React project. You get a Vite project that runs, made from Kit components and synthetic sample data. Run this in it:</p>
           <Command label="project commands" commands={RUN_PROJECT} />
-          <div className={styles.actions}><Button variant="outline" href="/build">Start a chat</Button></div>
+          <div className={styles.actions}><Button variant="outline" href="/build">Open the page builder</Button></div>
         </section>
 
         <section id="without-nextjs" className={styles.part} aria-labelledby="without-nextjs-title">

@@ -24,7 +24,7 @@ export function ChatMessages({sent}: {sent: readonly string[]}) {
     <ChatDaySeparator>Yesterday</ChatDaySeparator>
     <ChatMessageGroup direction="in" sender="Hanna Vos" showSender={false}>
       <ChatBubble messageId="1" sender="Hanna Vos" direction="in" position="first" time="16:20" text="Hello, I would like to join the Ridge loop on Saturday. I have not walked it before." />
-      <ChatBubble messageId="2" sender="Hanna Vos" direction="in" position="last" time="16:21" text="Can I also rent snowshoes for it?" />
+      <ChatBubble messageId="2" sender="Hanna Vos" direction="in" position="last" time="16:21" text="Can I also rent snowshoes for it? I wear size 39, and I have no poles." />
     </ChatMessageGroup>
     <ChatMessageGroup direction="out" sender="Milan Peters" showSender={false}>
       <ChatBubble messageId="3" sender="Milan Peters" direction="out" position="single" time="17:05" status="read" text={'Hi Hanna, I will ask the guide and look for snowshoes in your size. Together it stays below €90.'} />

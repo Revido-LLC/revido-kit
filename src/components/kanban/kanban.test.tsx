@@ -140,3 +140,14 @@ describe("KanbanEmptyState message and action", () => {
     expect(screen.getByRole("button", { name: "Add item" })).toBeInTheDocument();
   });
 });
+
+it("draws the focus ring of a filling board on top of its viewport, where nothing cuts it off", () => {
+  render(<KanbanBoard aria-label="Filling" />);
+  const board = screen.getByRole("region", { name: "Filling" });
+  expect(board).not.toHaveClass("focus-visible:ring-2");
+  const viewport = board.closest("[data-slot=kanban-viewport]")!;
+  expect(viewport.className).toContain("has-[>[data-slot=kanban-board]:focus-visible]:after:ring-2");
+  cleanup();
+  render(<KanbanBoard aria-label="Free" fill={false} />);
+  expect(screen.getByRole("region", { name: "Free" })).toHaveClass("focus-visible:ring-2");
+});

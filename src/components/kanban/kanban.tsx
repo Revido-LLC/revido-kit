@@ -65,7 +65,9 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
       data-gutter={laneGutter ? "edge" : "inset"}
       data-page-edge={breakout ? "" : undefined}
       className={cn(
-        "relative flex min-h-0 min-w-0 flex-1 items-stretch gap-3 overflow-x-auto py-1 scrollbar-subtle snap-x snap-proximity outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "relative flex min-h-0 min-w-0 flex-1 items-stretch gap-3 overflow-x-auto py-1 scrollbar-subtle snap-x snap-proximity outline-none",
+        // The viewport cuts off what sticks out, and the fade of the board what lies at its edge: there the viewport draws the ring.
+        fill ? "forced-colors:focus-visible:-outline-offset-2" : "focus-visible:ring-2 focus-visible:ring-ring",
         laneGutter ? "px-4 md:px-6 scroll-px-4 md:scroll-px-6" : "px-0 scroll-px-0",
         // In a bleeding Page the board breaks out of the page padding and keeps a lane gutter instead.
         // spacing-exception: breakout — padding cannot widen a child
@@ -98,7 +100,11 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
       {children}
     </div>
   );
-  return fill ? <div data-slot="kanban-viewport" className="flex h-0 min-h-0 min-w-0 flex-1 flex-col overflow-hidden">{board}</div> : board;
+  return fill ? <div data-slot="kanban-viewport" className={cn(
+    "relative flex h-0 min-h-0 min-w-0 flex-1 flex-col overflow-hidden",
+    // position-exception: the focus ring of the board, over the lanes that reach its edge
+    "has-[>[data-slot=kanban-board]:focus-visible]:after:pointer-events-none has-[>[data-slot=kanban-board]:focus-visible]:after:absolute has-[>[data-slot=kanban-board]:focus-visible]:after:inset-0 has-[>[data-slot=kanban-board]:focus-visible]:after:z-raised has-[>[data-slot=kanban-board]:focus-visible]:after:ring-2 has-[>[data-slot=kanban-board]:focus-visible]:after:ring-inset has-[>[data-slot=kanban-board]:focus-visible]:after:ring-ring",
+  )}>{board}</div> : board;
 }
 
 /** Header add action; provide a specific accessible label such as Add module to Todo. */

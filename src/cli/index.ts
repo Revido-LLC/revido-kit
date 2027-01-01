@@ -103,7 +103,7 @@ Usage: revido <command> [options]
 Commands:
   init                  Set up an app: stylesheet, lint rules, provider and check script
   check [files]         Score how far the app uses the Kit and list where it does not
-  upgrade               Rewrite legacy Kit import paths
+  upgrade               Rewrite old import paths and repair what the lint rules can
   add-recipe <slug>     Copy a registry recipe into the project
   find <words>          Search the installed components
   docs [Component]      Print a component page, or the full index
@@ -155,7 +155,7 @@ export async function runCli(argv: string[], overrides: Partial<CliIO> = {}): Pr
         return result.passed ? 0 : 1;
       }
       case "upgrade":
-        upgradeProject(
+        await upgradeProject(
           { cwd: parsed.options.cwd, force: parsed.options.force, dryRun: parsed.options.dryRun },
           io,
         );

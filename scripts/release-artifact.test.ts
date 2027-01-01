@@ -34,6 +34,7 @@ describe('verifyReleaseArtifact', () => {
     expect(files).toContain('package/eslint/no-margin.js');
     expect(files).toContain('package/eslint/no-cut-off-button.js');
     expect(files).toContain('package/eslint/no-own-part.js');
+    expect(files).toContain('package/eslint/no-misuse.js');
     expect(files).toContain('package/eslint/kit-import.js');
     expect(files.filter(path => !allowedArtifactPath.test(path))).toEqual([]);
   });

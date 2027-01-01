@@ -2,7 +2,7 @@
 
 import {useState} from 'react';
 import {
-  Amount, Badge, Button, Checkbox, DataTable, NumberField, SearchField, Select,
+  Amount, Badge, Button, Checkbox, DataTable, EmptyState, NumberField, SearchField, Select,
   Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader,
   SheetTitle, TextField, createDataTableColumnHelper,
 } from '@revido/kit';
@@ -49,7 +49,7 @@ function InvoiceReview() {
   const [selected, setSelected] = useState<Invoice | null>(null);
 
   return <>
-    <DataTable aria-label="Invoices" data={rows} columns={invoiceColumns} hidePagination onRowAction={setSelected} />
+    <DataTable aria-label="Invoices" data={rows} columns={invoiceColumns} emptyState={<EmptyState density="compact" icon="inbox" title="No invoices yet" description="New invoices wait here for your review." />} hidePagination onRowAction={setSelected} />
     {selected && <Sheet isOpen onOpenChange={open => {if (!open) setSelected(null);}}>
       {({close}) => <form className="contents" onSubmit={event => {
         event.preventDefault();
@@ -143,7 +143,7 @@ function MonitorSettings() {
   const [selected, setSelected] = useState<Monitor | null>(null);
 
   return <>
-    <DataTable aria-label="Uptime monitors" data={rows} columns={monitorColumns} hidePagination onRowAction={setSelected} />
+    <DataTable aria-label="Uptime monitors" data={rows} columns={monitorColumns} emptyState={<EmptyState density="compact" icon="inbox" title="No monitors yet" description="Add one to watch a service." />} hidePagination onRowAction={setSelected} />
     {selected && <Sheet isOpen onOpenChange={open => {if (!open) setSelected(null);}}>
       {({close}) => <form className="contents" onSubmit={event => {
         event.preventDefault();

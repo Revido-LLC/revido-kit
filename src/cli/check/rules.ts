@@ -10,6 +10,7 @@ export interface CheckFamily {
 export const CHECK_FAMILIES = [
   { id: "components", label: "Kit components", advice: "Use the Kit component instead of a plain element, another library or your own spinner." },
   { id: "parts", label: "Parts written again", advice: "Use the Kit part: SectionHeading, DateText, defineStatuses, useConfirm, PersonName or Icon." },
+  { id: "misuse", label: "Parts that cannot work", advice: "Give the part what it needs: a name, an empty state, its handler or the prop it waits for." },
   { id: "restyling", label: "Restyled components", advice: "Use the prop the message names; className is for placement only." },
   { id: "colors", label: "Colors", advice: "Use token classes, so the theme and dark mode apply." },
   { id: "spacing", label: "Spacing", advice: "Use the parent's gap, then padding. No margins." },
@@ -33,6 +34,7 @@ export interface CheckRule {
 const CLASSES = ["better-tailwindcss/no-restricted-classes"];
 const SYNTAX = ["no-restricted-syntax"];
 const PARTS = ["revido-kit/no-own-part"];
+const MISUSE = ["revido-kit/no-misuse"];
 
 export const CHECK_RULES = [
   { id: "native-element", family: "components", eslint: SYNTAX, message: "Native form/table element." },
@@ -45,6 +47,10 @@ export const CHECK_RULES = [
   { id: "browser-dialog", family: "parts", eslint: PARTS, part: "confirm", message: "Browser dialog:" },
   { id: "own-person", family: "parts", eslint: PARTS, part: "person", message: "Own person:" },
   { id: "own-icon-size", family: "parts", eslint: PARTS, part: "icon-size", message: "Own icon size:" },
+  { id: "missing-name", family: "misuse", eslint: MISUSE, message: "No name:" },
+  { id: "missing-empty-state", family: "misuse", eslint: MISUSE, message: "No empty state:" },
+  { id: "dead-control", family: "misuse", eslint: MISUSE, message: "Dead control:" },
+  { id: "idle-prop", family: "misuse", eslint: MISUSE, message: "No effect:" },
   { id: "restyle", family: "restyling", eslint: ["revido-kit/no-kit-restyle", "revido-kit/no-kit-restyle-strict"] },
   { id: "palette-color", family: "colors", eslint: CLASSES, message: "Raw Tailwind palette color" },
   { id: "raw-scale", family: "colors", eslint: CLASSES, message: "Raw scale step" },

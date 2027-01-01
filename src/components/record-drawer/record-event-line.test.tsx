@@ -43,7 +43,8 @@ describe("EventLine", () => {
     const { container } = render(<KitProvider locale="nl-NL" motion={false}><EventLine item={event({ createdAt })} /></KitProvider>);
     const time = container.querySelector("time")!;
     expect(time).toHaveTextContent("1 uur geleden");
-    expect(time.title).toMatch(/\d{2}:\d{2}/);
+    // Dutch writes one digit before ten in the morning: "1:06".
+    expect(time.title).toMatch(/\d{1,2}:\d{2}$/);
     expect(time.title).not.toMatch(/AM|PM/);
   });
 

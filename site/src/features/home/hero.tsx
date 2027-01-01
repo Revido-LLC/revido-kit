@@ -5,15 +5,24 @@ import {Button, Icon, KitThemeScope, SegmentedControl} from '@revido/kit';
 import {ArrowRight, CalendarDays, Flower2, Landmark, Rocket, type LucideIcon} from 'lucide-react';
 import '../playground/font-files';
 import {APPS, type AppId} from './apps/looks';
-import {ProjectsApp} from './apps/projects-app';
+import type {ProjectsApp as ProjectsAppType} from './apps/projects-app';
+import {atRest} from '../loading/at-rest';
+import {nearPart} from '../loading/near-part';
 import {InstallCommand} from './install-command';
 import styles from './hero.module.css';
 
-// The first app is in the page itself; the others load once the page is at rest, so a switch is instant.
+// The first app is drawn in the page and goes live in a step of its own, so the headline and the switch answer first.
+const ProjectsApp = nearPart(
+  () => import('./apps/projects-app').then(part => part.ProjectsApp),
+  () => typeof window === 'undefined' ? (require('./apps/projects-app') as {ProjectsApp: typeof ProjectsAppType}).ProjectsApp : null,
+  {isFirst: true},
+);
+// The others load once the page is at rest, or when somebody reaches for the switch.
 const loadClinic = () => import('./apps/clinic-app').then(({ClinicApp}) => ({default: ClinicApp}));
 const loadFinance = () => import('./apps/finance-app').then(({FinanceApp}) => ({default: FinanceApp}));
 const loadSupport = () => import('./apps/support-app').then(({SupportApp}) => ({default: SupportApp}));
-const SCREENS: Record<AppId, ComponentType> = {projects: ProjectsApp, clinic: lazy(loadClinic), finance: lazy(loadFinance), support: lazy(loadSupport)};
+const loadAll = () => {for (const load of [loadClinic, loadFinance, loadSupport]) load().catch(() => undefined);};
+const SCREENS: Record<AppId, ComponentType> = {projects: () => <ProjectsApp className={styles.first} />, clinic: lazy(loadClinic), finance: lazy(loadFinance), support: lazy(loadSupport)};
 const ICONS: Record<AppId, LucideIcon> = {projects: Rocket, clinic: CalendarDays, finance: Landmark, support: Flower2};
 const OPTIONS = APPS.map(({id, label}) => ({value: id, label, leading: {kind: 'icon' as const, icon: <Icon as={ICONS[id]} tone="inherit" />}}));
 
@@ -25,10 +34,7 @@ export function Hero({components}: {components: number}) {
   const show = (next: AppId) => {setChosen(next); startTransition(() => setId(next));};
   const app = APPS.find(item => item.id === id)!;
   const Screen = SCREENS[id];
-  useEffect(() => {
-    const timer = setTimeout(() => {for (const load of [loadClinic, loadFinance, loadSupport]) load().catch(() => undefined);}, 1500);
-    return () => clearTimeout(timer);
-  }, []);
+  useEffect(() => atRest(loadAll), []);
   return <section className={styles.hero} aria-labelledby="home-title">
     <div className={styles.intro}>
       <h1 id="home-title">One kit.<br />Any kind of app.</h1>
@@ -42,7 +48,7 @@ export function Hero({components}: {components: number}) {
     </div>
     <div className={styles.bleed}><div className={styles.stage} style={{'--stage': app.stage, '--stage-ink': app.ink} as CSSProperties}>
       <KitThemeScope theme={app.theme} className={styles.scope}>
-        <div className={styles.switch}><SegmentedControl aria-label="Sample app" size="lg" value={chosen} onChange={show} options={OPTIONS} /></div>
+        <div className={styles.switch} onPointerEnter={loadAll} onFocus={loadAll}><SegmentedControl aria-label="Sample app" size="lg" value={chosen} onChange={show} options={OPTIONS} /></div>
         <div key={id} className={styles.window} role="group" aria-label={`${app.label}, a sample app you can use`}><Screen /></div>
       </KitThemeScope>
       <div className={styles.recipe}>

@@ -25459,7 +25459,7 @@
           "type": "1 | 2 | 3 | 4 | 5 | 6",
           "required": false,
           "default": "1",
-          "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+          "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`.",
           "source": "kit"
         },
         {
@@ -35836,6 +35836,14 @@
       ],
       "props": [
         {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "2",
+          "description": "Outline level of the heading, to fit the headings around the sidebar. It does not change the look.",
+          "source": "kit"
+        },
+        {
           "name": "label",
           "type": "ReactNode",
           "required": false,
@@ -40819,6 +40827,14 @@
           "required": false,
           "default": "\"Earlier\"",
           "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "4",
+          "description": "Outline level of the day headings: one below the heading of the section the timeline is in. It does not change the look.",
           "source": "kit"
         },
         {

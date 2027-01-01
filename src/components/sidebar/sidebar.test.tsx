@@ -669,3 +669,11 @@ describe("SidebarItem as a trigger", () => {
     expect(document.querySelector("[data-mobile]")).not.toBeInTheDocument();
   });
 });
+
+it("takes the heading level of a group from the page", () => {
+  const { rerender } = render(<SidebarProvider><SidebarGroup label="Workspace">x</SidebarGroup></SidebarProvider>);
+  expect(screen.getByRole("heading", { name: "Workspace", level: 2 })).toBeVisible();
+  rerender(<SidebarProvider><SidebarGroup label="Workspace" headingLevel={3}>x</SidebarGroup></SidebarProvider>);
+  expect(screen.getByRole("heading", { name: "Workspace", level: 3 })).toBeVisible();
+  expect(screen.getByRole("region", { name: "Workspace" })).toBeVisible();
+});

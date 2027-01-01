@@ -12079,7 +12079,13 @@ export const runtimeManifest: RuntimeManifest = {
       "import": "@revido/kit",
       "props": {
         "type": "object",
-        "properties": {"label":{"x-kit":"node"},"children":{"x-kit":"node"},"className":{"type":"string"},"id":{"type":"string"}},
+        "properties": {
+          "label": {"x-kit":"node"},
+          "headingLevel": {"type":"number","enum":[1,2,3,4,5,6]},
+          "children": {"x-kit":"node"},
+          "className": {"type":"string"},
+          "id": {"type":"string"}
+        },
         "additionalProperties": false,
         "x-kit-aria": true
       },
@@ -13464,6 +13470,7 @@ export const runtimeManifest: RuntimeManifest = {
           "showMoreLabel": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "showLessLabel": {"type":"string"},
           "timeUnavailableLabel": {"type":"string"},
+          "headingLevel": {"type":"number","enum":[1,2,3,4,5,6]},
           "className": {"type":"string"}
         },
         "additionalProperties": false,

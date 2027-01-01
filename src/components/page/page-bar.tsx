@@ -31,7 +31,7 @@ export interface PageBarProps {
   leading?: ReactNode;
   /** After the page actions: app-wide controls (search, notifications, account). */
   trailing?: ReactNode;
-  /** Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark. */
+  /** Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`. */
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /**
    * Type of the page title and of the ancestor trail before it, as one line.
@@ -88,11 +88,11 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
   const Heading = `h${headingLevel}` as const;
 
   return (
-    // Explicit banner: app shells nest the bar inside <main>, where a <header>
-    // would otherwise lose its landmark role.
+    // No role of its own: above <main> a <header> is the page's banner, and inside <main> it is not, as a banner may not
+    // be part of another landmark.
     <header
       ref={barRef}
-      role={headingLevel === 1 ? "banner" : "none"}
+      role={headingLevel === 1 ? undefined : "none"}
       data-slot="page-bar"
       data-title-size={titleSize}
       className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}

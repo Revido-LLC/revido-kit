@@ -34,6 +34,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"compact"` | Row spacing for the timeline; use compact in dense lists and default or comfortable where space allows. |
 | `earlierLabel` | `string` | `"Earlier"` | Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. |
+| `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `4` | Outline level of the day headings: one below the heading of the section the timeline is in. It does not change the look. |
 | `hourCycle` | `12 \| 24` | `what the locale uses` | 12 or 24 hours, for every time of day, also the one in the tooltip. |
 | `limit` | `number` | `5` | Events shown before "Show more". |
 | `now` | `Date` | `new Date()` | Reference time used by timeline for relative labels; provide it for deterministic rendering or tests. |
@@ -376,6 +377,19 @@ Usage fragment · Supply the application values shown below.
       "type": "string",
       "description": "Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item.",
       "default": "Time unavailable"
+    },
+    "headingLevel": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Outline level of the day headings: one below the heading of the section the timeline is in. It does not change the look.",
+      "default": 4
     },
     "className": {
       "type": "string",

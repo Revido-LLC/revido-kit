@@ -18995,7 +18995,7 @@ export const manifest: KitManifest = {
           "headingLevel": {
             "type": "number",
             "enum": [1,2,3,4,5,6],
-            "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark.",
+            "description": "Title level. Use 2–6 when embedding an app shell inside another page. Embedded bars do not add a banner landmark; the page's own bar is one when it stands outside `<main>`.",
             "default": 1
           },
           "titleSize": {
@@ -27169,6 +27169,12 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "label": {"x-kit":"node","description":"Small group heading; a hairline in the rail."},
+          "headingLevel": {
+            "type": "number",
+            "enum": [1,2,3,4,5,6],
+            "description": "Outline level of the heading, to fit the headings around the sidebar. It does not change the look.",
+            "default": 2
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -30922,6 +30928,12 @@ export const manifest: KitManifest = {
             "type": "string",
             "description": "Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item.",
             "default": "Time unavailable"
+          },
+          "headingLevel": {
+            "type": "number",
+            "enum": [1,2,3,4,5,6],
+            "description": "Outline level of the day headings: one below the heading of the section the timeline is in. It does not change the look.",
+            "default": 4
           },
           "className": {
             "type": "string",

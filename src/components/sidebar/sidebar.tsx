@@ -321,11 +321,14 @@ export function SidebarFooter({ className, ...props }: HTMLAttributes<HTMLDivEle
 export interface SidebarGroupProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   /** Small group heading; a hairline in the rail. */
   label?: ReactNode;
+  /** Outline level of the heading, to fit the headings around the sidebar. It does not change the look. @default 2 */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
 /** A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart. */
-export function SidebarGroup({ label, className, children, ...props }: SidebarGroupProps) {
+export function SidebarGroup({ label, headingLevel = 2, className, children, ...props }: SidebarGroupProps) {
   const labelId = useId();
+  const Heading = `h${headingLevel}` as const;
   return (
     <section
       data-slot="sidebar-group"
@@ -337,12 +340,12 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
     >
       {label ? (
         <>
-          <h2
+          <Heading
             id={labelId}
             className="m-0 relative z-raised truncate px-2 label-case text-2xs font-semibold text-foreground-tertiary group-data-rail/sidebar:sr-only"
           >
             {label}
-          </h2>
+          </Heading>
           <div
             aria-hidden
             data-slot="sidebar-group-rule"

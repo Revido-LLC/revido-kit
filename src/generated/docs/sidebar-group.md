@@ -27,6 +27,7 @@ A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Outline level of the heading, to fit the headings around the sidebar. It does not change the look. |
 | `label` | `ReactNode` |  | Small group heading; a hairline in the rail. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
@@ -84,6 +85,19 @@ const [active, setActive] = useState("home");
     "label": {
       "x-kit": "node",
       "description": "Small group heading; a hairline in the rail."
+    },
+    "headingLevel": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Outline level of the heading, to fit the headings around the sidebar. It does not change the look.",
+      "default": 2
     },
     "children": {
       "x-kit": "node"

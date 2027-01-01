@@ -98,7 +98,7 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
 }
 
 /** A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream. */
-export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", hourCycle, "aria-label": labelMessageOverride, earlierLabel: earlierLabelMessageOverride, showMoreLabel: showMoreLabelMessageOverride, showLessLabel: showLessLabelMessageOverride, timeUnavailableLabel, className }: {
+export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", hourCycle, "aria-label": labelMessageOverride, earlierLabel: earlierLabelMessageOverride, showMoreLabel: showMoreLabelMessageOverride, showLessLabel: showLessLabelMessageOverride, timeUnavailableLabel, headingLevel = 4, className }: {
   /** The events, in the order they are shown. */
   items: readonly TimelineEvent[];
   /** Reference time used by timeline for relative labels; provide it for deterministic rendering or tests. */
@@ -123,6 +123,8 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   showLessLabel?: string;
   /** Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item. @default "Time unavailable" */
   timeUnavailableLabel?: string;
+  /** Outline level of the day headings: one below the heading of the section the timeline is in. It does not change the look. @default 4 */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   className?: string;
 }) {
   const t = useKitMessages();
@@ -148,7 +150,7 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   }
   return <div role="group" data-slot="timeline" aria-label={label} className={cn("min-w-0 flex flex-col gap-3", className)}>
     {groups.map((group, index) => <div role="group" key={`${group.key}:${index}`} aria-label={group.title}>
-      <SectionHeading title={group.title} level={4} size="sm" />
+      <SectionHeading title={group.title} level={headingLevel} size="sm" />
       <ol className="m-0" role="list">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} hourCycle={hourCycle} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
     </div>)}
     {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? showLessLabel : showMoreLabel(hidden)}</Button> : null}

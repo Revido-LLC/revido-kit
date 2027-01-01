@@ -46,7 +46,7 @@ export function SiteShell({children}:{children:React.ReactNode}) {
     <div className="site-skip"><Button variant="outline" shape="control" asChild><a href="#main-content">Skip to content</a></Button></div>
     <header className="nav" aria-label="Revido Kit" data-scrolled={scrolled||undefined}>
       <PageInset className="nav-inner">
-        <Link variant="subtle" underline={false} className="brand" href="/" aria-label="Revido Kit home"><RevidoMark size={26} className="brand-mark" tone="brand" /><span>Revido <b>Kit</b></span></Link>
+        <Link variant="subtle" underline={false} href="/" aria-label="Revido Kit home"><span className="brand"><RevidoMark size={26} className="brand-mark" tone="brand" /><span>Revido <b>Kit</b></span></span></Link>
         <div className="nav-content">
           <nav aria-label="Main navigation">{SITE_LINKS.map(({href,label})=><Link variant="subtle" underline={false} key={href} href={href} aria-current={isCurrent(pathname,href)?'page':undefined}>{label}</Link>)}</nav>
           <div className="nav-end">

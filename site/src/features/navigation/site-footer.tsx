@@ -13,15 +13,15 @@ const COLUMNS = [
 export function SiteFooter() {
   return <footer className="site-footer"><div className="site-footer-inner">
     <div className="site-footer-about">
-      <Link variant="subtle" underline={false} href="/" className="brand"><RevidoMark size={26} className="brand-mark" tone="brand" /><span>Revido <b>Kit</b></span></Link>
+      <Link variant="subtle" underline={false} href="/"><span className="brand"><RevidoMark size={26} className="brand-mark" tone="brand" /><span>Revido <b>Kit</b></span></span></Link>
       <p>React components for every kind of app. Free and open source.</p>
     </div>
     <div className="site-footer-columns">
       {COLUMNS.map(({title, links}) => <nav key={title} aria-label={title}>
         <h2>{title}</h2>
-        {links.map(([label, href]) => <Link key={href} variant="subtle" href={href}>{label}</Link>)}
+        {links.map(([label, href]) => <Link key={href} variant="subtle" href={href}><span className="site-footer-link">{label}</span></Link>)}
       </nav>)}
     </div>
-    <p className="site-footer-legal"><span>Version {kitPackage.version}</span><Link variant="subtle" href={`${GITHUB_URL}/blob/main/LICENSE`}>MIT license</Link></p>
+    <p className="site-footer-legal"><span>Version {kitPackage.version}</span><Link variant="subtle" href={`${GITHUB_URL}/blob/main/LICENSE`}><span className="site-footer-link">MIT license</span></Link></p>
   </div></footer>;
 }

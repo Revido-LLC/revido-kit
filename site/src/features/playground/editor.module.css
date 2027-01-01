@@ -2,7 +2,7 @@
    keep one place beside it. Space keeps the parts apart, not lines. */
 .editor{--panel-width:21.5rem;--bar-height:4rem;--edge:.75rem;display:grid;grid-template:var(--bar-height) minmax(0,1fr) / minmax(0,1fr) var(--panel-width);padding-block-end:var(--edge);padding-inline-start:var(--edge);block-size:100dvh;overflow:hidden;background:var(--background);color:var(--foreground);font-size:.875rem;line-height:1.25rem}
 .bar{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.75rem;padding-inline-end:1.25rem}
-.barStart,.barMiddle,.barEnd,.wide{display:flex;align-items:center;gap:.5rem;min-inline-size:0}
+.barStart,.barMiddle,.barEnd,.wide,.wideOnly{display:flex;align-items:center;gap:.5rem;min-inline-size:0}
 .barStart{gap:.25rem}
 .barEnd{justify-content:flex-end}
 .home{display:flex;flex:none;align-items:center;gap:.5rem;min-block-size:2.75rem;padding-inline:.5rem;border-radius:.75rem;font-family:var(--site-display-font);font-size:1.0625rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
@@ -96,7 +96,7 @@
 @media(max-width:1279px){
   .last,.wideOnly,.homeName{display:none}
   .home{padding-inline:.375rem}
-  .slimOnly{display:inline-flex}
+  .slimOnly{display:block}
 }
 /* Between a phone and a small laptop the bar has no room for these; the menu has what matters of them. */
 @media(max-width:899px){.wide{display:none}}

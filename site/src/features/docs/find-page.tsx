@@ -47,7 +47,7 @@ export function FindPage() {
   useEffect(() => setClose(closeNames(location.pathname, all).map(target)), [all]);
   const found = query.trim() ? searchComponents(query, all) : undefined;
   return <div className={styles.find}>
-    <SearchField size="lg" aria-label="Search pages and components" placeholder="Search pages and components" value={query} onChange={setQuery} />
+    <div className={styles.search}><SearchField size="lg" aria-label="Search pages and components" placeholder="Search pages and components" value={query} onChange={setQuery} /></div>
     <p role="status" className="sr-only">{found ? `${found.length} found` : ''}</p>
     {found?.length === 0 && <p className={styles.none}>Nothing found for “{query.trim()}”. Try another word, or one of the pages below.</p>}
     {found?.length ? <Targets title="Found" items={found.slice(0, LIMIT).map(target)} /> : <>

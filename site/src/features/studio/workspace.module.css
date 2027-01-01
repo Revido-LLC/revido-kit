@@ -47,7 +47,7 @@
 .heading h1 { font: var(--type-title); letter-spacing: var(--track-title); }
 .heading p { color: var(--site-muted); font-size: 16px; }
 
-.mobileViews, .chat .viewUpdate { display: none; }
+.mobileViews, .viewUpdate { display: none; }
 
 .layout {
   display: grid;
@@ -103,7 +103,6 @@
   outline: none;
   box-shadow: none;
 }
-.composer .send { min-inline-size: 36px; min-block-size: 36px; }
 .quota { color: var(--foreground-secondary); font-size: 12px; line-height: 1.4; padding-inline: 2px; }
 
 @media (forced-colors: active) {
@@ -133,7 +132,6 @@
     padding-block: 8px;
     background: var(--background);
   }
-  .chat .viewUpdate { display: inline-flex; align-self: start; }
-  .composer .send { min-inline-size: 44px; min-block-size: 44px; }
+  .viewUpdate { display: block; }
   .canvas { min-block-size: 380px; }
 }

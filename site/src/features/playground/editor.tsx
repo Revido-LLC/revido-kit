@@ -180,17 +180,17 @@ export function Editor({entries, state, history, ignored, opened, problemsAtStar
       </div>
       <div className={styles.barMiddle}>
         <ScreenPicker entries={entries} show={show} examples={examples} onShow={next => onPatch({show: next, examples: false})} onExamples={next => onPatch({examples: next})} />
-        <SegmentedControl aria-label="Mode" className={styles.modes} value={mode} onChange={setMode} options={MODES.map(({id, label, icon: Glyph}) => ({value: id, label, leading: {kind: 'icon', icon: <Glyph />}}))} />
+        <div className={styles.modes}><SegmentedControl aria-label="Mode" value={mode} onChange={setMode} options={MODES.map(({id, label, icon: Glyph}) => ({value: id, label, leading: {kind: 'icon', icon: <Glyph />}}))} /></div>
         <div className={styles.wide}>
           <SegmentedControl aria-label="Window" iconOnly value={phone ? 'phone' : 'desktop'} onChange={next => onPatch({phone: next === 'phone'})} options={[{value: 'desktop', label: 'Desktop', leading: {kind: 'icon', icon: <Monitor />}}, {value: 'phone', label: 'Phone', leading: {kind: 'icon', icon: <Smartphone />}}]} />
           <SegmentedControl aria-label="Clicks" iconOnly value={trying ? 'use' : 'choose'} onChange={next => { if ((next === 'use') !== trying) toggleTrying(); }} options={[{value: 'choose', label: 'Click to change a part', leading: {kind: 'icon', icon: <MousePointer2 />}}, {value: 'use', label: 'Use the app', leading: {kind: 'icon', icon: <Pointer />}}]} />
         </div>
       </div>
       <div className={styles.barEnd}>
-        <Button variant="outline" className={styles.wideOnly} aria-pressed={compare && !split} onPress={toggleCompare}>Before and after</Button>
-        <CopyButton text={link} label="Share" done="Link copied" className={styles.wideOnly} />
-        <MenuTrigger>
-          <Button variant="ghost" size="icon" className={styles.slimOnly} aria-label="More"><Icon as={Ellipsis} /></Button>
+        <div className={styles.wideOnly}><Button variant="outline" aria-pressed={compare && !split} onPress={toggleCompare}>Before and after</Button>
+        <CopyButton text={link} label="Share" done="Link copied" /></div>
+        <div className={styles.slimOnly}><MenuTrigger>
+          <Button variant="ghost" size="icon" aria-label="More"><Icon as={Ellipsis} /></Button>
           <Menu onAction={action => { if (action === 'light' || action === 'dark' || action === 'both') setMode(action); else if (action === 'compare') toggleCompare(); else if (action === 'use') toggleTrying(); else void copyLink(); }}>
             {small && <MenuSection title="Mode">
               {MODES.map(({id, label, icon: Glyph}) => <MenuItem key={id} id={id} leading={{kind: 'icon', icon: mode === id ? <Check /> : <Glyph />}}>{label}</MenuItem>)}
@@ -199,7 +199,7 @@ export function Editor({entries, state, history, ignored, opened, problemsAtStar
             <MenuItem id="use">{trying ? 'Click to change a part' : 'Use the app'}</MenuItem>
             <MenuItem id="share">Copy link</MenuItem>
           </Menu>
-        </MenuTrigger>
+        </MenuTrigger></div>
         <Button onPress={() => take.open(() => setDialog('use'))}>Use theme</Button>
       </div>
     </header>

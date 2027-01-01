@@ -93,9 +93,7 @@ export function SpotlightDialog({components, open, setOpen, theme, toggleTheme}:
         {wide && entry && <SearchPreview entry={entry} />}
       </div>
       <div className="spotlight-hints">
-        <span><Kbd>↑</Kbd><Kbd>↓</Kbd> to move</span>
-        <span><Kbd>↵</Kbd> to open</span>
-        <span><Kbd>Esc</Kbd> to close</span>
+        <p><span><Kbd>↑</Kbd><Kbd>↓</Kbd> to move</span><span><Kbd>↵</Kbd> to open</span><span><Kbd>Esc</Kbd> to close</span></p>
         {!searching && recents.length > 0 && <Button variant="ghost" size="xs" onPress={() => {clearRecents(); setRecents([]); setChosen('');}}>Clear recent</Button>}
       </div>
     </Command>

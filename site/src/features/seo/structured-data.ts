@@ -94,7 +94,7 @@ export function webSiteJsonLd(): JsonLd {
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE_URL,
-    description: 'React components, themes, and a builder you can chat with.',
+    description: 'React components that fit together. Choose your colors, corners and font once, and every screen follows.',
     inLanguage: 'en',
     publisher: PUBLISHER,
   };

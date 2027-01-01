@@ -26,6 +26,6 @@ export function Invoices({invoices, onRemind, onPaid}: {invoices: readonly Invoi
       {value: 'late', label: `Late ${count('late')}`}, {value: 'pending', label: `Pending ${count('pending')}`}, {value: 'paid', label: `Paid ${count('paid')}`}, {value: 'all', label: 'All'},
     ]} /></div>
     <DataTable aria-label="Invoices" data={invoices.filter(invoice => show === 'all' || invoice.status === show)} columns={columns} columnAlign={{amount: 'end', actions: 'end'}} narrowColumns={{amount: 'end', actions: 'end'}} hidePagination
-      emptyState={<EmptyState density="compact" icon="check" title={show === 'late' ? 'Nobody is late' : 'Nothing here'} />} />
+      emptyState={<EmptyState headingLevel={2} density="compact" icon="check" title={show === 'late' ? 'Nobody is late' : 'Nothing here'} />} />
   </div>;
 }

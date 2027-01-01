@@ -182,7 +182,7 @@ export function ComponentsIndex({components}: {components: readonly IndexCompone
     <p className="sr-only" role="status" aria-label="Results">{result.total === 0 ? 'No components found' : countLabel(result.total)}</p>
 
     <div ref={body} className="gallery-body">
-      {result.total === 0 ? <EmptyState
+      {result.total === 0 ? <EmptyState headingLevel={2}
         icon="search"
         title={query.trim() ? `Nothing found for “${query.trim()}”` : 'No components with these filters'}
         description="Try another word, or what you want to do with it."

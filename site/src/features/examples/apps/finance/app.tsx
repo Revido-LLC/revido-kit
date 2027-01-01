@@ -36,7 +36,7 @@ export function FinanceApp({status = 'ready', onRetry}: AppProps) {
       <PageContent>
         {status === 'error' ? <LoadError what="Your accounts" onRetry={onRetry} />
           : status === 'loading' ? <div role="status" aria-label="Loading your accounts" className="flex flex-col gap-3"><div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{[1, 2, 3, 4].map(key => <Skeleton key={key} variant="stat" />)}</div><Skeleton className="h-(--size-step-72) w-full" /><Skeleton variant="table" rows={4} /></div>
-            : status === 'empty' ? <div className="grid flex-1 place-items-center"><EmptyState icon={PlugZap} title="Connect your bank" description="Payments appear here a few minutes later." actionLabel="Connect a bank" onAction={() => toast('This is a sample app', TOASTS)} /></div>
+            : status === 'empty' ? <div className="grid flex-1 place-items-center"><EmptyState headingLevel={2} icon={PlugZap} title="Connect your bank" description="Payments appear here a few minutes later." actionLabel="Connect a bank" onAction={() => toast('This is a sample app', TOASTS)} /></div>
               : place === 'Payments' ? <Payments payments={payments} onOpen={setOpenId} />
                 : place === 'Invoices' ? <Invoices invoices={invoices} onRemind={id => {invoice(id, {reminded: true}); toast.success('Reminder sent', TOASTS);}} onPaid={id => {invoice(id, {status: 'paid'}); toast.success(`Invoice ${id} is paid`, TOASTS);}} />
                   : place === 'Cards' ? <Cards cards={cards} onChange={(id, change) => setCards(all => all.map(card => card.id === id ? {...card, ...change} : card))} />

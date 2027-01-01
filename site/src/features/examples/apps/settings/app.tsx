@@ -36,7 +36,7 @@ export function SettingsApp({status = 'ready', onRetry}: AppProps) {
       <PageContent><div className="grid flex-1 grid-cols-[minmax(0,56rem)] content-start justify-center gap-4">
         {status === 'error' ? <LoadError what="Your settings" onRetry={onRetry} />
           : status === 'loading' ? <div role="status" aria-label="Loading settings" className="flex flex-col gap-4"><Skeleton className="h-(--size-step-72) w-full" /><Skeleton className="h-(--size-step-48) w-full" /></div>
-            : status === 'empty' || deleted ? <EmptyState icon={Store} title={deleted ? 'The studio is deleted' : 'You have no studio yet'} description="Start with a name. You can change everything later." actionLabel={deleted ? 'Bring the sample back' : 'Make a studio'} onAction={() => {setDeleted(false); onRetry?.();}} />
+            : status === 'empty' || deleted ? <EmptyState headingLevel={2} icon={Store} title={deleted ? 'The studio is deleted' : 'You have no studio yet'} description="Start with a name. You can change everything later." actionLabel={deleted ? 'Bring the sample back' : 'Make a studio'} onAction={() => {setDeleted(false); onRetry?.();}} />
               : place === 'Studio' ? <StudioForm studio={studio} onSave={setStudio} />
                 : place === 'Team' ? <Team members={members} seats={PLANS.find(({id}) => id === plan)!.seats} onChange={setMembers} />
                   : place === 'Plan' ? <Plan plan={plan} people={members.length} onChange={setPlan} />

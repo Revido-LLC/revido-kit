@@ -46,6 +46,6 @@ export function Payments() {
   return <Card className="overflow-hidden">
     <CardHeader><CardTitle size="large"><h3>Latest payments</h3></CardTitle>
       <CardAction><SegmentedControl aria-label="Payments shown" value={shown} onChange={setShown} options={SHOWN} /></CardAction></CardHeader>
-    <DataTable aria-label="Latest payments" data={PAYMENTS.filter(({status}) => shown === 'all' || status !== 'paid')} columns={COLUMNS} columnAlign={{amount: 'end'}} emptyState={<EmptyState density="compact" icon="inbox" title="No payments yet" description="New payments show here the same day." />} />
+    <DataTable aria-label="Latest payments" data={PAYMENTS.filter(({status}) => shown === 'all' || status !== 'paid')} columns={COLUMNS} columnAlign={{amount: 'end'}} emptyState={<EmptyState headingLevel={4} density="compact" icon="inbox" title="No payments yet" description="New payments show here the same day." />} />
   </Card>;
 }

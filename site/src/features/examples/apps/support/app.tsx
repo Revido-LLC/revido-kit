@@ -34,7 +34,7 @@ export function SupportApp({status = 'ready', onRetry}: AppProps) {
         <PageBar crumbs={[{label: title}]} titleSize="large" leading={<SidebarTrigger />} />
         <PageContent>{status === 'error' ? <LoadError what={title} onRetry={onRetry} />
           : status === 'loading' ? <div role="status" aria-label={`Loading ${title.toLowerCase()}`} className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"><Skeleton variant="conversations" rows={6} /><Skeleton className="h-full min-h-(--size-step-72) w-full" /></div>
-            : <div className="grid flex-1 place-items-center"><EmptyState icon={Flower2} title={place === 'orders' ? 'No orders yet' : 'No messages yet'} description="Put your shop online, and customers can order and ask you things." /></div>}</PageContent>
+            : <div className="grid flex-1 place-items-center"><EmptyState headingLevel={2} icon={Flower2} title={place === 'orders' ? 'No orders yet' : 'No messages yet'} description="Put your shop online, and customers can order and ask you things." /></div>}</PageContent>
       </> : place === 'orders' ? <Orders orders={orders} onOpen={setOrderId} />
         : <Conversations talks={talks} orders={orders} openId={talkId} onOrder={setOrderId}
           onOpen={id => {setTalkId(id); if (id) change(id, () => ({unread: false}));}}

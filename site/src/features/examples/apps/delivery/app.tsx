@@ -38,7 +38,7 @@ export function DeliveryApp({status = 'ready', onRetry}: AppProps) {
       <PageBar titleSize="large" crumbs={[{label: PLACES.find(({id}) => id === place)!.title}]} trailing={<span className="pe-2 text-foreground-secondary">Wed 30 Dec</span>} />
       {status === 'error' ? <LoadError what="Your route" onRetry={onRetry} />
         : status === 'loading' ? <div role="status" aria-label="Loading your route" className="flex flex-1 flex-col gap-6 p-4"><Skeleton className="h-(--size-step-8) w-full" /><Skeleton className="h-(--size-step-64) w-full" /><Skeleton variant="list" rows={4} /></div>
-          : status === 'empty' && place === 'route' ? <div className="grid flex-1 place-items-center"><EmptyState icon={Truck} title="No stops today" description="Ask the office, or enjoy a day off." actionLabel="Write to the office" onAction={() => setPlace('office')} /></div>
+          : status === 'empty' && place === 'route' ? <div className="grid flex-1 place-items-center"><EmptyState headingLevel={2} icon={Truck} title="No stops today" description="Ask the office, or enjoy a day off." actionLabel="Write to the office" onAction={() => setPlace('office')} /></div>
             : place === 'office' ? <>
               <ChatThread variant="direct" aria-label="Messages with the office" messageIds={notes.map(({id}) => id)} className="min-h-0 flex-1">
                 <ChatDaySeparator>Today</ChatDaySeparator>

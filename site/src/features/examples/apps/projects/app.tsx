@@ -78,18 +78,18 @@ export function ProjectsApp({status = 'ready', onRetry}: AppProps) {
       <PageContent>
         {status === 'error' ? <LoadError what="Your tasks" onRetry={onRetry} />
           : status === 'loading' ? <div role="status" aria-label="Loading tasks" className="grid grid-cols-1 gap-4 md:grid-cols-3">{[3, 2, 2].map((rows, lane) => <div key={lane} className="flex flex-col gap-3"><Skeleton className="h-(--size-step-8) w-full" />{Array.from({length: rows}, (_, index) => <Skeleton key={index} className="h-(--size-step-28) w-full" />)}</div>)}</div>
-            : place === 'Inbox' ? news.length === 0 ? <div className="grid flex-1 place-items-center"><EmptyState icon={Inbox} title="You have read everything" description="New questions and reviews appear here." /></div>
+            : place === 'Inbox' ? news.length === 0 ? <div className="grid flex-1 place-items-center"><EmptyState headingLevel={2} icon={Inbox} title="You have read everything" description="New questions and reviews appear here." /></div>
               : <ListView aria-label="Inbox" selectionMode="none" onAction={key => {const item = news.find(({id}) => id === key); if (item) {setOpenId(item.task); setNews(all => all.filter(({id}) => id !== key));}}}>
                 {news.map(item => <ListRow key={item.id} id={item.id} textValue={`${item.who} ${item.text}`} leading={{kind: 'avatar', name: item.who}} title={`${item.who} ${item.text}`} subtitle={`${item.task} · ${item.when}`} />)}
               </ListView>
-              : inPlace.length === 0 && place !== 'Overview' ? <div className="grid flex-1 place-items-center"><EmptyState icon={Rocket} title="Plan your first task" description="Tasks show who does what, and how far it is." actionLabel="New task" onAction={() => setAdding('todo')} /></div>
+              : inPlace.length === 0 && place !== 'Overview' ? <div className="grid flex-1 place-items-center"><EmptyState headingLevel={2} icon={Rocket} title="Plan your first task" description="Tasks show who does what, and how far it is." actionLabel="New task" onAction={() => setAdding('todo')} /></div>
                 : place === 'Overview' ? <Overview tasks={own} onOpen={setOpenId} />
                   : <div className="flex min-h-0 flex-1 flex-col gap-4">
                     <ViewToolbar aria-label="Tasks" filters={<FilterChips fields={FIELDS} value={filters} onChange={setFilters} />} actions={<SegmentedControl aria-label="View" size="sm" value={view} onChange={setView} options={VIEWS} />}>
                       <SearchField size="sm" aria-label="Search tasks" placeholder="Search tasks" value={query} onChange={setQuery} />
                       <FilterButton fields={FIELDS} value={filters} onChange={setFilters} />
                     </ViewToolbar>
-                    {shown.length === 0 ? <div className="grid flex-1 place-items-center"><EmptyState icon={SearchX} title="No task fits" description="Use fewer words or filters." actionLabel="Show all tasks" actionVariant="outline" onAction={() => {setQuery(''); setFilters({});}} /></div>
+                    {shown.length === 0 ? <div className="grid flex-1 place-items-center"><EmptyState headingLevel={2} icon={SearchX} title="No task fits" description="Use fewer words or filters." actionLabel="Show all tasks" actionVariant="outline" onAction={() => {setQuery(''); setFilters({});}} /></div>
                       : view === 'board' ? <Board tasks={shown} openId={openId} onOpen={setOpenId} onMove={(id, lane) => change(id, {lane})} onAdd={setAdding} /> : <TaskList tasks={shown} onOpen={setOpenId} />}
                   </div>}
       </PageContent>

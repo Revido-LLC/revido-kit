@@ -66,7 +66,7 @@ const STATES = [['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done']] a
 /** A few rows to try, of the kind the starter begins with. */
 function Projects() {
   const [states, setStates] = useState<Record<string, string>>({'Winter routes': 'doing', 'Offline maps': 'todo', 'Gear list': 'done', 'Trail photos': 'doing'});
-  return <ListView aria-label="Projects" selectionMode="none" renderEmptyState={() => <EmptyState density="compact" icon="inbox" title="No projects yet" />}>
+  return <ListView aria-label="Projects" selectionMode="none" renderEmptyState={() => <EmptyState headingLevel={4} density="compact" icon="inbox" title="No projects yet" />}>
     {Object.entries(states).map(([name, state]) => <ListRow key={name} id={name} textValue={name} title={name} trailing={
       <Select size="compact" aria-label={`Status of ${name}`} selectedKey={state} onSelectionChange={next => setStates(all => ({...all, [name]: String(next)}))}>
         {STATES.map(([id, label]) => <SelectItem key={id} id={id}>{label}</SelectItem>)}

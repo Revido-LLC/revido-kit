@@ -53,7 +53,7 @@ export function EventExplorerApp({status = 'ready', onRetry}: AppProps) {
     <PageBar crumbs={[{label: 'Events'}]} leading={<div className="flex items-center border-e border-border-subtle pe-4"><AppLogo icon={Activity} name="Trailhead" /></div>} trailing={<Switch isSelected={live} onChange={setLive}>Live</Switch>} />
     <PageContent>
       {status === 'error' ? <LoadError what="The events" onRetry={onRetry} />
-        : status === 'empty' ? <div className="grid flex-1 place-items-center"><EmptyState icon={Radio} title="Waiting for the first event" description="Add the script to your site. Events appear here within a second." actionLabel="Copy the script" onAction={() => toast.success('Script copied', TOASTS)} /></div>
+        : status === 'empty' ? <div className="grid flex-1 place-items-center"><EmptyState headingLevel={2} icon={Radio} title="Waiting for the first event" description="Add the script to your site. Events appear here within a second." actionLabel="Copy the script" onAction={() => toast.success('Script copied', TOASTS)} /></div>
           : <div className="flex flex-col gap-3">
             <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
               <Card>

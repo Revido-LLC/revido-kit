@@ -55,7 +55,7 @@ export function InvoiceReviewApp({status = 'ready', onRetry}: AppProps) {
         </ViewToolbar>
         <DataTable aria-label="Invoices" data={shown} columns={COLUMNS} columnAlign={{amount: 'end'}} narrowColumns={{client: 'title', amount: 'end', status: 'end', reference: 'labelled', due: 'labelled'}} hidePagination loading={status === 'loading'}
           selectable getRowLabel={invoice => invoice.id} rowSelection={selection} onRowSelectionChange={setSelection} hideSelectionSummary onRowAction={invoice => setOpenId(invoice.id)}
-          emptyState={own.length ? <EmptyState density="compact" icon={SearchX} title="No invoice fits" actionLabel="Show all invoices" actionVariant="outline" onAction={() => {setShow('all'); setQuery('');}} /> : <EmptyState icon={FileCheck2} title="Nothing to review" description="New invoices wait here for a second pair of eyes." />} />
+          emptyState={own.length ? <EmptyState headingLevel={2} density="compact" icon={SearchX} title="No invoice fits" actionLabel="Show all invoices" actionVariant="outline" onAction={() => {setShow('all'); setQuery('');}} /> : <EmptyState headingLevel={2} icon={FileCheck2} title="Nothing to review" description="New invoices wait here for a second pair of eyes." />} />
       </div>}
     </PageContent>
     <BulkActionBar count={chosen.length} onClear={() => setSelection({})} actions={<Button size="sm" disabled={sendable.length === 0} disabledReason="Only invoices that are ready can go out" onPress={() => send(sendable)}><Icon as={Send} size="sm" />{sendable.length ? `Send ${sendable.length}` : 'Send'}</Button>} />

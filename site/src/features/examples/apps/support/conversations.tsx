@@ -24,7 +24,7 @@ export function Conversations({talks, orders, openId, onOpen, onSend, onClose, o
       <SegmentedControl aria-label="Conversations to show" size="sm" value={closed} onChange={setClosed} options={[{value: 'open', label: 'Open'}, {value: 'closed', label: 'Closed'}]} />
       <div className="min-h-0 flex-1 overflow-y-auto">
         <ListView aria-label="Conversations" selectionMode="single" selectedKeys={talk ? [talk.id] : []} onAction={key => onOpen(String(key))} onSelectionChange={keys => {const [key] = [...keys as Set<string>]; onOpen(key ?? talk?.id ?? null);}}
-          renderEmptyState={() => <EmptyState density="compact" icon={PartyPopper} title={query ? 'Nothing found' : closed === 'open' ? 'Everybody has an answer' : 'Nothing closed yet'} />}>
+          renderEmptyState={() => <EmptyState headingLevel={2} density="compact" icon={PartyPopper} title={query ? 'Nothing found' : closed === 'open' ? 'Everybody has an answer' : 'Nothing closed yet'} />}>
           {shown.map(item => {
             const last = item.messages.at(-1)!;
             return <ConversationRow key={item.id} id={item.id} textValue={item.name} leading={<Avatar size="xl" name={item.name} />} title={item.name} time={item.time} preview={`${last.out ? 'You: ' : ''}${last.text}`} isUnread={item.unread}
@@ -34,7 +34,7 @@ export function Conversations({talks, orders, openId, onOpen, onSend, onClose, o
       </div>
     </section>
     {talk ? <Conversation key={talk.id} talk={talk} isOpen={openId !== null} onBack={() => onOpen(null)} onSend={text => onSend(talk.id, text)} onClose={() => onClose(talk.id, !talk.closed)} />
-      : <div className="hidden flex-1 place-items-center md:grid"><EmptyState icon={PartyPopper} title="Nothing to answer" /></div>}
+      : <div className="hidden flex-1 place-items-center md:grid"><EmptyState headingLevel={2} icon={PartyPopper} title="Nothing to answer" /></div>}
     {talk && <aside aria-label="Customer" className="hidden w-(--size-step-72) shrink-0 flex-col gap-6 overflow-y-auto border-s border-border-subtle p-4 xl:flex">
       <StatGroup aria-label="Customer" items={[{label: 'Orders', value: talk.orders}, {label: 'Spent', value: talk.spent}]} />
       {order && <section className="flex flex-col gap-3">

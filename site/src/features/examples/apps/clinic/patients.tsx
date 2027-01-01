@@ -14,7 +14,7 @@ export function Patients({patients, openId, onOpen, onNote}: {patients: readonly
     <section aria-label="All patients" className={openId ? 'hidden flex-col gap-3 lg:flex' : 'flex flex-col gap-3'}>
       <SearchField aria-label="Search patients" placeholder="Search by name" value={query} onChange={setQuery} />
       <ListView aria-label="Patients" selectionMode="single" selectedKeys={[open.id]} disallowEmptySelection onAction={key => onOpen(String(key))} onSelectionChange={keys => {const [key] = [...keys as Set<string>]; if (key) onOpen(key);}}
-        renderEmptyState={() => <EmptyState density="compact" icon={UserSearch} title="Nobody with that name" />}>
+        renderEmptyState={() => <EmptyState headingLevel={2} density="compact" icon={UserSearch} title="Nobody with that name" />}>
         {shown.map(patient => <ListRow key={patient.id} id={patient.id} textValue={patient.name} leading={{kind: 'avatar', name: patient.name}} title={patient.name} subtitle={patient.phone} />)}
       </ListView>
     </section>

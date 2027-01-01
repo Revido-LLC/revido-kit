@@ -44,7 +44,7 @@ export function ClinicApp({status = 'ready', onRetry}: AppProps) {
         {status === 'error' ? <LoadError what="The agenda" onRetry={onRetry} />
           : status === 'loading' ? <div role="status" aria-label="Loading the agenda" className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]"><Skeleton variant="list" rows={6} /><Skeleton variant="card" /></div>
             : place === 'Practice' ? <Practice />
-              : status === 'empty' ? <div className="grid flex-1 place-items-center"><EmptyState icon={CalendarPlus} title={place === 'Patients' ? 'No patients yet' : 'The agenda is still empty'} description="Set your opening hours. Then patients can book online." actionLabel="Set opening hours" onAction={() => setPlace('Practice')} /></div>
+              : status === 'empty' ? <div className="grid flex-1 place-items-center"><EmptyState headingLevel={2} icon={CalendarPlus} title={place === 'Patients' ? 'No patients yet' : 'The agenda is still empty'} description="Set your opening hours. Then patients can book online." actionLabel="Set opening hours" onAction={() => setPlace('Practice')} /></div>
                 : place === 'Patients' ? <Patients patients={patients} openId={patient} onOpen={setPatient} onNote={(id, note) => setPatients(all => all.map(item => item.id === id ? {...item, note} : item))} />
                   : <Appointments visits={visits} onOpen={setOpenId} onBook={book} />}
       </PageContent>

@@ -25,6 +25,6 @@ export function AppLogo({icon, name}: {icon: LucideIcon; name: string}) {
 /** The data did not arrive: say so, and let people try again. */
 export function LoadError({what, onRetry}: {what: string; onRetry?: () => void}) {
   return <div role="alert" className="flex flex-1 flex-col items-center justify-center">
-    <EmptyState icon={CloudOff} title={`${what} did not load`} description="Check your connection. Nothing you saved is lost." actionLabel="Try again" actionVariant="outline" onAction={() => onRetry?.()} />
+    <EmptyState headingLevel={2} icon={CloudOff} title={`${what} did not load`} description="Check your connection. Nothing you saved is lost." actionLabel="Try again" actionVariant="outline" onAction={() => onRetry?.()} />
   </div>;
 }

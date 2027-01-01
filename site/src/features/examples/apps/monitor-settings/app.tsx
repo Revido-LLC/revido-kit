@@ -40,7 +40,7 @@ export function MonitorSettingsApp({status = 'ready', onRetry}: AppProps) {
     <PageBar crumbs={[{label: 'Monitors'}]} leading={<div className="flex items-center border-e border-border-subtle pe-4"><AppLogo icon={RadioTower} name="Trailhead" /></div>} trailing={<Button size="sm" onPress={() => setOpenId('new')}><Icon as={Plus} size="sm" />Add monitor</Button>} />
     <PageContent>
       {status === 'error' ? <LoadError what="Your monitors" onRetry={onRetry} />
-        : own.length === 0 ? <div className="grid flex-1 place-items-center"><EmptyState icon={BellRing} title="Know it before your customers do" description="Add the address of your site. We check it every minute." actionLabel="Add monitor" onAction={() => setOpenId('new')} /></div>
+        : own.length === 0 ? <div className="grid flex-1 place-items-center"><EmptyState headingLevel={2} icon={BellRing} title="Know it before your customers do" description="Add the address of your site. We check it every minute." actionLabel="Add monitor" onAction={() => setOpenId('new')} /></div>
           : <div className="flex flex-col gap-4">
             {status === 'ready' && trouble.map(monitor => <Callout key={monitor.id} tone="warning" title={`${monitor.name} is slow`} description="It answers, but it takes more than a second since 10:12." actions={<Button size="sm" variant="outline" onPress={() => setOpenId(monitor.id)}>Open settings</Button>} />)}
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

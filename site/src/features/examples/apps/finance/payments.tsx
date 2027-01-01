@@ -47,7 +47,7 @@ export function Payments({payments, onOpen}: {payments: readonly Payment[]; onOp
     </ViewToolbar>
     <DataTable aria-label="Payments" data={shown} columns={COLUMNS} columnAlign={{amount: 'end'}} narrowColumns={{amount: 'end', account: 'hidden'}} pageSize={10} itemLabel="payments" density="compact"
       selectable getRowLabel={payment => `${payment.who}, ${payment.date}`} rowSelection={selection} onRowSelectionChange={setSelection} hideSelectionSummary onRowAction={payment => onOpen(payment.id)}
-      emptyState={<EmptyState density="compact" icon={SearchX} title="No payment fits" actionLabel="Show all payments" actionVariant="outline" onAction={() => {setQuery(''); setFilters({});}} />} />
+      emptyState={<EmptyState headingLevel={2} density="compact" icon={SearchX} title="No payment fits" actionLabel="Show all payments" actionVariant="outline" onAction={() => {setQuery(''); setFilters({});}} />} />
     <BulkActionBar count={chosen.length} onClear={() => setSelection({})} actions={<Button size="sm" onPress={() => {download(chosen); setSelection({});}}><Icon as={Download} size="sm" />Export</Button>} />
   </div>;
 }

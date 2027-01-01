@@ -26,7 +26,7 @@ export function Orders({orders, onOpen}: {orders: readonly Order[]; onOpen: (id:
     <PageContent><div className="flex flex-col gap-4">
       <SearchField className="w-full max-w-(--size-step-80)" aria-label="Search orders" placeholder="Number or customer" value={query} onChange={setQuery} />
       <DataTable aria-label="Orders" data={shown} columns={COLUMNS} columnAlign={{total: 'end'}} narrowColumns={{customer: 'title', total: 'end'}} hidePagination onRowAction={order => onOpen(order.id)}
-        emptyState={<EmptyState density="compact" icon={SearchX} title="No order found" />} />
+        emptyState={<EmptyState headingLevel={2} density="compact" icon={SearchX} title="No order found" />} />
     </div></PageContent>
   </>;
 }

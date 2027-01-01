@@ -147,6 +147,48 @@
   }
 }
 
+/* sm, md, lg and max-sm that follow the KitViewportScope around an element. Without a scope they follow the window. */
+@custom-variant at-sm {
+  @media (width >= 640px) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width >= 640px) {
+    @slot;
+  }
+}
+@custom-variant at-md {
+  @media (width >= 768px) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width >= 768px) {
+    @slot;
+  }
+}
+@custom-variant at-lg {
+  @media (width >= 1024px) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width >= 1024px) {
+    @slot;
+  }
+}
+@custom-variant below-sm {
+  @media (width < 640px) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width < 640px) {
+    @slot;
+  }
+}
+
 @custom-variant row-actions-idle {
   @media (hover: hover) and (pointer: fine) {
     [data-slot="conversation-row"]:not(:hover, [data-focus-visible], [data-focus-visible-within]):not(:has([aria-expanded="true"])) & {

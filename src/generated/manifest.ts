@@ -15550,6 +15550,42 @@ export const manifest: KitManifest = {
       "unsupported": [{"prop":"theme.variables","reason":"Record<`--${string}`, string> has no expressible JSON fields."}]
     },
     {
+      "name": "KitViewportScope",
+      "slug": "kit-viewport-scope",
+      "status": "beta",
+      "category": "layout",
+      "import": "@revido/kit",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
+      "whenToUse": ["Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window."],
+      "whenNotToUse": ["An app that fills the window: it follows the window by itself.","A theme for one region — use KitThemeScope."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {"x-kit":"node","description":"The app or screen that takes its layout from the width of this region."},
+          "className": {
+            "type": "string",
+            "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "required": ["children"]
+      },
+      "slots": ["children"],
+      "events": [],
+      "actions": [],
+      "candidates": [
+        {
+          "id": "kit-viewport-scope/an-app-in-a-narrow-column",
+          "description": "The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title.",
+          "element": {"type":"KitViewportScope","props":{}},
+          "unsupported": "Prop crumbs is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop crumbs is not a literal or binding."],
+      "unsupported": []
+    },
+    {
       "name": "Label",
       "slug": "label",
       "status": "stable",

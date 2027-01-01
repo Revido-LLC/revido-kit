@@ -75,7 +75,7 @@ export function Popover({
   if (inline) {
     if (props.isOpen === false) return null;
     return (
-      <div data-slot="popover" {...splitDataAttributes(props).data} className={cn(surface, size === "auto" && "w-fit", className)} style={typeof style === "function" ? undefined : style}>
+      <div data-slot="popover" {...splitDataAttributes(props).data} className={cn(surface, className)} style={typeof style === "function" ? undefined : style}>
         <InlineDialog aria-label={ariaLabel} onClose={() => props.onOpenChange?.(false)} className="outline-none">{children}</InlineDialog>
       </div>
     );

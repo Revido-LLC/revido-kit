@@ -852,6 +852,12 @@
         "description": "Apply one Kit theme to a region and the overlays it opens."
       },
       {
+        "name": "kit-viewport-scope",
+        "type": "registry:ui",
+        "title": "KitViewportScope",
+        "description": "Lets an app shown in a part of a page take its layout from the width of that part."
+      },
+      {
         "name": "label",
         "type": "registry:ui",
         "title": "Label",
@@ -5947,6 +5953,34 @@
         "status": "beta",
         "docs": "https://kit.revido.co/components/kit-theme-scope",
         "import": "import { KitThemeScope } from \"@revido/kit\";"
+      }
+    },
+    "kit-viewport-scope": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kit-viewport-scope",
+      "type": "registry:ui",
+      "title": "KitViewportScope",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "kit-theme-scope",
+        "page-bar",
+        "filter-button"
+      ],
+      "files": [
+        {
+          "path": "components/kit-viewport-scope.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kit-viewport-scope\n// Supply your own: crumbs, children\nimport { KitViewportScope, PageProvider, PageBar, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitViewportScope>\n      <PageProvider>\n        <PageBar crumbs={crumbs} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n    </KitViewportScope>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/kit-viewport-scope",
+        "import": "import { KitViewportScope } from \"@revido/kit\";"
       }
     },
     "label": {

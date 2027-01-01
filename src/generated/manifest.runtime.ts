@@ -7086,6 +7086,14 @@ export const runtimeManifest: RuntimeManifest = {
       "actions": []
     },
     {
+      "name": "KitViewportScope",
+      "import": "@revido/kit",
+      "props": {"type":"object","properties":{"children":{"x-kit":"node"},"className":{"type":"string"}},"additionalProperties":false,"required":["children"]},
+      "slots": ["children"],
+      "events": [],
+      "actions": []
+    },
+    {
       "name": "Label",
       "import": "@revido/kit",
       "props": {

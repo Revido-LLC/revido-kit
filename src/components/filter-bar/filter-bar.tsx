@@ -563,7 +563,7 @@ export function FilterButton({
         aria-label={count ? t("{label}, {count} active", { label, count }) : label}
         className={cn(viewControlClass(count > 0), className)}
       >
-        <ListFilter /> <span className="max-sm:sr-only">{label}</span>
+        <ListFilter /> <span className="below-sm:sr-only">{label}</span>
         {count > 0 ? (
           <CountChip count={count} tone="attention" size={size === "lg" ? "md" : "sm"} />
         ) : null}

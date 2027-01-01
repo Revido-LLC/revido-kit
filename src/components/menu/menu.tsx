@@ -107,7 +107,7 @@ export function Menu<T extends object>({ placement, offset, size = "auto", class
   if (inline) {
     if (isOpen === false) return null;
     return (
-      <div data-slot="menu-popover" className={cn(popoverSurface, popoverWidths[size], size === "auto" && "w-fit", className)}>
+      <div data-slot="menu-popover" className={cn(popoverSurface, popoverWidths[size], className)}>
         <MenuList data-slot="menu" {...props} onClose={() => { props.onClose?.(); onOpenChange?.(false); }} />
       </div>
     );

@@ -19480,6 +19480,58 @@
       ]
     },
     {
+      "slug": "kit-viewport-scope",
+      "component": "KitViewportScope",
+      "category": "layout",
+      "status": "beta",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
+      "docs": "Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that\npart. `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`, `FilterButton` and\n`DisplayOptions` inside it follow the region; without it they follow the window. Layers that open over the page\nstill follow the window, because they have all of it. Write `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` for the\nsame in your own classes: they follow the region in a scope, and the window elsewhere.",
+      "whenToUse": [
+        "Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window."
+      ],
+      "whenNotToUse": [
+        "An app that fills the window: it follows the window by itself.",
+        "A theme for one region — use KitThemeScope."
+      ],
+      "keyboard": [
+        "The scope adds no focus stop."
+      ],
+      "tokens": [],
+      "related": [
+        "KitThemeScope",
+        "PageBar",
+        "FilterButton"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/providers/kit-viewport-scope.examples.tsx",
+      "examples": [
+        {
+          "name": "An app in a narrow column",
+          "description": "The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title.",
+          "code": "<KitViewportScope>\n  <PageProvider>\n    <PageBar crumbs={crumbs} />\n    <PageContent>{children}</PageContent>\n  </PageProvider>\n</KitViewportScope>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The app or screen that takes its layout from the width of this region.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "label",
       "component": "Label",
       "category": "forms",
@@ -25442,7 +25494,7 @@
       "category": "layout",
       "status": "stable",
       "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right.",
-      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact\nthemselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).\nIt looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.\nDo not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every\nsmall change on it.",
+      "docs": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's h1 by default), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md. On phones the controls stand closer together and\nto the edge, so more of the title fits.\n\nIn an app shown in a part of a page, put a `KitViewportScope` around it: `md` is then the width of that part.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar` and, while its actions slot has anything in it, `data-has-actions`, so trailing controls can compact\nthemselves with an `md:group-data-has-actions/page-bar:` class (below `md` the actions are not in the bar).\nIt looks at the slot itself, so actions an app portals into `[data-slot=page-bar-actions]` count too.\nDo not ask for the same with `:has()` on the bar: a browser then styles the whole page again for every\nsmall change on it.",
       "whenToUse": [
         "Use PageBar when composing Page.",
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",

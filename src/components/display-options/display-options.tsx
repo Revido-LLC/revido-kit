@@ -172,7 +172,7 @@ export function DisplayOptions({
         aria-label={isCustom ? t("{label}, customised", { label }) : label}
         className={cn(viewControlClass(isCustom), className)}
       >
-        <SlidersHorizontal /> <span className="max-sm:sr-only">{label}</span>
+        <SlidersHorizontal /> <span className="below-sm:sr-only">{label}</span>
         {isCustom ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary" /> : null}
       </Button>
       <Popover aria-label={t("Display options")} size="md" className="p-0">

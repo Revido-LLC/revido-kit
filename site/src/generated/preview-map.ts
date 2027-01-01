@@ -141,6 +141,7 @@ export const previewMap = {
   "kbd-group": () => import('@revido/kit/examples/kbd-group'),
   "kit-provider": () => import('@revido/kit/examples/kit-provider'),
   "kit-theme-scope": () => import('@revido/kit/examples/kit-theme-scope'),
+  "kit-viewport-scope": () => import('@revido/kit/examples/kit-viewport-scope'),
   "label": () => import('@revido/kit/examples/label'),
   "launcher-button": () => import('@revido/kit/examples/launcher-button'),
   "link": () => import('@revido/kit/examples/link'),

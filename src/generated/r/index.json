@@ -850,6 +850,12 @@
       "description": "Apply one Kit theme to a region and the overlays it opens."
     },
     {
+      "name": "kit-viewport-scope",
+      "type": "registry:ui",
+      "title": "KitViewportScope",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part."
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",

@@ -171,6 +171,7 @@ import { ViewToolbar } from "../components/view-toolbar/view-toolbar";
 import { WorkItemList, WorkItemRow } from "../components/work-item/work-item";
 import { KitProvider } from "../providers/kit-provider";
 import { KitThemeScope } from "../providers/kit-theme-scope";
+import { KitViewportScope } from "../providers/kit-viewport-scope";
 import { OverlayHost } from "../providers/overlay-host";
 import { Slot } from "../lib/slot";
 
@@ -221,5 +222,5 @@ export const componentMap: ComponentMap = Object.freeze({
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
   Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RecipientField, RecipientFields, RadioCard, RadioCardGroup,
-  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableTitle, KitProvider, KitThemeScope, OverlayHost, Slot,
+  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableTitle, KitProvider, KitThemeScope, KitViewportScope, OverlayHost, Slot,
 });

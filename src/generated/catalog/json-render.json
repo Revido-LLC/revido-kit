@@ -16966,6 +16966,30 @@
       "description": "Apply one Kit theme to a region and the overlays it opens.",
       "events": []
     },
+    "KitViewportScope": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "x-kit": "node",
+            "description": "The app or screen that takes its layout from the width of this region."
+          },
+          "className": {
+            "type": "string",
+            "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "children"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
+      "events": []
+    },
     "Label": {
       "props": {
         "type": "object",

@@ -230,3 +230,42 @@ test("inline overlays cover nothing, take no focus and keep working", async ({ p
   await expect(said).toHaveText("menu");
   await expect(surfaces).toHaveCount(4);
 });
+
+/* ---- An app in a part of a page ---- */
+
+/** What the app shows, and where its parts are. */
+const layout = async (page: Page) => page.evaluate(() => {
+  const shown = (selector: string) => { const element = document.querySelector<HTMLElement>(selector); return !!element && element.getBoundingClientRect().width > 1; };
+  const column = document.querySelector("[data-testid=column]")!.getBoundingClientRect();
+  const filter = [...document.querySelectorAll("button")].find((button) => button.textContent?.includes("Filter"))!;
+  const content = document.querySelector("[data-slot=page-content]")!;
+  return {
+    back: shown("[data-slot=page-bar] a[aria-label]"),
+    trail: shown("[data-slot=page-bar] nav"),
+    actions: shown("[data-slot=page-bar-actions] button"),
+    label: filter.querySelector("span:not([data-slot])")!.getBoundingClientRect().width > 1,
+    barInset: parseFloat(getComputedStyle(document.querySelector("[data-slot=page-bar] > div")!).paddingInlineStart),
+    contentInset: parseFloat(getComputedStyle(content).paddingInlineStart),
+    fits: [...document.querySelectorAll("[data-slot=page-bar] button, [data-slot=page-bar] a")].every((element) => element.getBoundingClientRect().right <= column.right + 1),
+  };
+});
+const PHONE = { back: true, trail: false, actions: false, label: false, barInset: 16, contentInset: 16, fits: true };
+const TABLET = { ...PHONE, label: true };
+const DESKTOP = { back: false, trail: true, actions: true, label: true, barInset: 24, contentInset: 24, fits: true };
+
+for (const dir of ["ltr", "rtl"]) test.describe(`an app in a column: ${dir}`, () => {
+  for (const [width, expected] of [[360, PHONE], [700, TABLET], [800, DESKTOP]] as const) {
+    test(`in a KitViewportScope of ${width}px it follows the column`, async ({ page }) => {
+      for (const window of [1280, 390]) {
+        await page.setViewportSize({ width: window, height: 700 });
+        await open(page, `part=column&dir=${dir}&scope&width=${width}`);
+        await expect.poll(() => layout(page)).toEqual(expected);
+      }
+    });
+    test(`without a scope it follows a window of ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await open(page, `part=column&dir=${dir}&width=${width}`);
+      await expect.poll(() => layout(page)).toEqual(expected);
+    });
+  }
+});

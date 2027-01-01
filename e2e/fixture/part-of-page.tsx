@@ -2,8 +2,9 @@ import { useState } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server.browser";
 import { Home } from "lucide-react";
-import { Button, ColorPicker, ComboBox, Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Menu, MenuItem, MenuTrigger, MultiComboBox, Popover, PopoverTrigger, ReviewRow, SegmentedControl, Select, Sheet, SheetClose, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SubmenuTrigger, Switch, TextField, Tooltip } from "../../src/components";
+import { Button, ColorPicker, ComboBox, Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, FilterButton, type FilterValue, Menu, MenuItem, MenuTrigger, MultiComboBox, Page, PageBar, PageContent, PageHeader, PageProvider, Popover, PopoverTrigger, ReviewRow, SegmentedControl, Select, Sheet, SheetClose, SheetFooter, SheetHeader, SheetTitle, Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider, SubmenuTrigger, Switch, TextField, Tooltip } from "../../src/components";
 import { KitProvider } from "../../src/providers/kit-provider";
+import { KitViewportScope } from "../../src/providers/kit-viewport-scope";
 import "./style.css";
 
 declare global { interface Window { hydrate: () => void } }
@@ -54,10 +55,20 @@ function Inline() {
     <output>{pressed}</output>
   </div>;
 }
+/** An app in a column of `?width=`, in a scope with `&scope`. */
+function Column() {
+  const [filters, setFilters] = useState<FilterValue>({});
+  const app = <PageProvider>
+    <PageBar crumbs={[{ label: "Sales", href: "#sales" }, { label: "Deals" }]} trailing={<Button variant="ghost" size="sm">Help</Button>} />
+    <PageContent><Page><PageHeader title="Deals" primaryAction={{ label: "New deal", onPress: () => {} }} secondaryActions={[{ label: "Export", onPress: () => {} }]} /><FilterButton fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={filters} onChange={setFilters} /></Page></PageContent>
+  </PageProvider>;
+  return <div data-testid="column" style={{ width: Number(params.get("width")) }}>{params.has("scope") ? <KitViewportScope>{app}</KitViewportScope> : app}</div>;
+}
 const PARTS: Record<string, () => React.ReactNode> = {
   combobox: () => <Scroller smooth={params.has("smooth")} />,
   overlays: () => <div dir={params.get("local") ?? undefined} data-testid="part"><Overlays /></div>,
   inline: () => <Inline />,
+  column: () => <Column />,
   color: () => <Colors />,
   switch: () => <div className="flex flex-col gap-4"><TextField label="Name" /><Switch>Labelled</Switch><Switch size="sm" description="Help">Small</Switch><Switch description="Help">With help</Switch><div className="flex gap-4">{(["sm", "md", "lg"] as const).map((size) => <Switch key={size} size={size} aria-label={`Bare ${size}`} />)}</div></div>,
   sidebar: () => <SidebarProvider><div className="flex h-(--size-step-96)"><Sidebar className="max-md:block"><SidebarContent><SidebarGroup label="Work"><SidebarItem icon={<Home />} isActive count={12} countTone="quiet">Current</SidebarItem><SidebarItem icon={<Home />} count={48} countTone="quiet">Other</SidebarItem></SidebarGroup></SidebarContent></Sidebar></div></SidebarProvider>,

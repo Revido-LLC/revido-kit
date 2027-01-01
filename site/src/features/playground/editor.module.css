@@ -16,8 +16,9 @@
 .work{grid-area:2 / 1;position:relative;display:flex;min-inline-size:0;min-block-size:0;border-radius:1.75rem;background:var(--background-canvas);outline:none}
 :global(.dark) .work{background:var(--background-raised)}
 .stage{position:absolute;inset:1rem;display:grid;place-items:center;overflow:hidden;overflow:clip;overflow-clip-margin:2rem}
-.device{position:relative;overflow:hidden;border-radius:.75rem;background:var(--background);box-shadow:0 0 0 1px var(--border-subtle),var(--shadow-dialog)}
+.device{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:.75rem;background:var(--background);box-shadow:0 0 0 1px var(--border-subtle),var(--shadow-dialog)}
 .frame{position:absolute;inset-block-start:0;left:0;border:0;transform-origin:0 0;color-scheme:auto}
+.frame:not([data-drawn]){opacity:0}
 .sideName{position:absolute;inset-block-start:.625rem;padding:.125rem .5rem;border-radius:.375rem;background:var(--foreground);color:var(--background);font-size:.75rem;font-weight:500;pointer-events:none}
 .divider{position:absolute;inset-block:0;inline-size:2.75rem;translate:-50%;display:grid;place-items:center;cursor:ew-resize;touch-action:none;outline:none}
 .divider::before{content:"";position:absolute;inset-block:0;inline-size:2px;background:var(--primary)}

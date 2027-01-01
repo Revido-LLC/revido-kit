@@ -1,7 +1,7 @@
 'use client';
 
 import {useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
-import {Icon} from '@revido/kit';
+import {Icon, Spinner} from '@revido/kit';
 import {ChevronsLeftRight} from 'lucide-react';
 import {type EditorMessage, type ScrollMessage, type StageMessage, type StageView} from './stage-protocol';
 import styles from './editor.module.css';
@@ -18,6 +18,7 @@ interface Scrolled {/** The content these places are in. */ key: string | null; 
 
 function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** How far each place on the page has scrolled, for a side that comes later. */ scrolled: Scrolled; title: string; size: {width: number; height: number; scale: number}; clip?: string; onMessage: (side: string, message: StageMessage) => void}) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const [isDrawn, setDrawn] = useState(false);
   const {view, id} = side;
   const latest = useRef(view);
   const send = useCallback(() => {
@@ -34,6 +35,7 @@ function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** 
       // It may have loaded before this listener was there, or load again later.
       if (data.kit === 'loaded') send();
       if (data.kit === 'settled' && data.key !== null) {
+        setDrawn(true);
         // Places belong to one content; a side that only now shows the same content goes to where the other one is.
         if (data.key !== scrolled.key) {
           scrolled.key = data.key;
@@ -54,7 +56,7 @@ function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** 
     send();
     return () => window.removeEventListener('message', receive);
   }, [id, onMessage, scrolled, send]);
-  return <iframe ref={frame} title={title} src="/playground/stage" data-side={id} className={styles.frame} style={{width: size.width, height: size.height, transform: `scale(${size.scale})`, clipPath: clip}} />;
+  return <iframe ref={frame} title={title} src="/playground/stage" data-side={id} data-drawn={isDrawn || undefined} className={styles.frame} style={{width: size.width, height: size.height, transform: `scale(${size.scale})`, clipPath: clip}} />;
 }
 
 /** One frame, or two on top of each other with a divider: the first side is on the left of it. */
@@ -96,6 +98,8 @@ export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: re
 
   return <div ref={area} className={styles.stage}>
     {room.width > 0 && <div data-device className={styles.device} data-narrow={narrow || undefined} style={shown}>
+      {/* Behind the app, until the app is there. */}
+      <Spinner size="lg" label="" />
       {/* The right side comes first and stays the same frame when the left one comes and goes. */}
       {[...sides].reverse().map((side, index) => <Frame key={index === 0 ? 'main' : 'other'} side={side} title={split ? `${app}, ${side.label.toLowerCase()}` : app} size={size} scrolled={scrolled} onMessage={onMessage} clip={index === 1 ? `inset(0 ${100 - divider}% 0 0)` : undefined} />)}
       {split && <>

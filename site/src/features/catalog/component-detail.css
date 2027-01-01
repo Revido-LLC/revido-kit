@@ -68,7 +68,7 @@
 .example-code>.code-block:first-child{padding-block-start:18px}
 .code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
 
-.example-code-start{display:flex;flex:1;justify-content:flex-end}
+.example-code-start{display:flex;flex:1;justify-content:flex-end;white-space:nowrap}
 
 /* The rest of the page: the list of sections in a column of its own once there is room, before the content otherwise. */
 .component-body{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-block-start:clamp(8px,2vw,32px)}

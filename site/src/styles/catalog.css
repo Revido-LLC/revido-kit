@@ -116,7 +116,7 @@
 @container catalog (max-width:720px){
   .gallery-body{gap:56px}
   .gallery-group{gap:20px}
-  .gallery-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+  .gallery-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px}
   .gallery-row{display:contents}
   .gallery-rest{display:none}
   .gallery-tile{gap:8px}

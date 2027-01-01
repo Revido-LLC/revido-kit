@@ -12,6 +12,7 @@ const STAGE_ROOM: Record<string, readonly [wide: number, phone: number]> = {
   'accordion-trigger': [764, 740],
   'address-fields': [448, 424],
   'app-frame': [448, 424],
+  'attachment-preview': [132, 124],
   'auth-layout': [440, 544],
   'bar-chart': [0, 248],
   'calendar': [432, 408],

@@ -11,6 +11,7 @@ import {MobileMenu} from './mobile-menu';
 import {RevidoMark} from '../brand/revido-mark';
 import {GitHubMark} from '../brand/github-mark';
 import {SiteFooter} from './site-footer';
+import {LoadNotice} from '../loading/load-notice';
 import {GITHUB_URL, isCurrent, movedSection, SITE_LINKS} from './site-links';
 
 // Noted after a frame and on scroll. Reading scrollY while React takes over the page makes the browser lay it all out first.
@@ -61,5 +62,6 @@ export function SiteShell({children}:{children:React.ReactNode}) {
     </header>
     {children}
     <SiteFooter />
+    <LoadNotice />
   </div>;
 }

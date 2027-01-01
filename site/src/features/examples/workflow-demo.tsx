@@ -1,21 +1,22 @@
 'use client';
 
-import {lazy, Suspense, useEffect, type ComponentType} from 'react';
+import {Suspense, useEffect, type ComponentType} from 'react';
+import {lazyPart} from '../loading/lazy-part';
 import type {AppProps} from './apps/shared';
 import type {WorkflowSlug} from './workflow-examples';
 
 // Each app loads on its own, so a page pays only for the one it shows.
 const APPS: Record<WorkflowSlug, ComponentType<AppProps>> = {
-  projects: lazy(() => import('./apps/projects/app').then(({ProjectsApp}) => ({default: ProjectsApp}))),
-  delivery: lazy(() => import('./apps/delivery/app').then(({DeliveryApp}) => ({default: DeliveryApp}))),
-  inbox: lazy(() => import('./apps/inbox/app').then(({InboxApp}) => ({default: InboxApp}))),
-  clinic: lazy(() => import('./apps/clinic/app').then(({ClinicApp}) => ({default: ClinicApp}))),
-  'invoice-review': lazy(() => import('./apps/invoice-review/app').then(({InvoiceReviewApp}) => ({default: InvoiceReviewApp}))),
-  settings: lazy(() => import('./apps/settings/app').then(({SettingsApp}) => ({default: SettingsApp}))),
-  finance: lazy(() => import('./apps/finance/app').then(({FinanceApp}) => ({default: FinanceApp}))),
-  'event-explorer': lazy(() => import('./apps/event-explorer/app').then(({EventExplorerApp}) => ({default: EventExplorerApp}))),
-  'monitor-settings': lazy(() => import('./apps/monitor-settings/app').then(({MonitorSettingsApp}) => ({default: MonitorSettingsApp}))),
-  support: lazy(() => import('./apps/support/app').then(({SupportApp}) => ({default: SupportApp}))),
+  projects: lazyPart(() => import('./apps/projects/app').then(part => part.ProjectsApp)),
+  delivery: lazyPart(() => import('./apps/delivery/app').then(part => part.DeliveryApp)),
+  inbox: lazyPart(() => import('./apps/inbox/app').then(part => part.InboxApp)),
+  clinic: lazyPart(() => import('./apps/clinic/app').then(part => part.ClinicApp)),
+  'invoice-review': lazyPart(() => import('./apps/invoice-review/app').then(part => part.InvoiceReviewApp)),
+  settings: lazyPart(() => import('./apps/settings/app').then(part => part.SettingsApp)),
+  finance: lazyPart(() => import('./apps/finance/app').then(part => part.FinanceApp)),
+  'event-explorer': lazyPart(() => import('./apps/event-explorer/app').then(part => part.EventExplorerApp)),
+  'monitor-settings': lazyPart(() => import('./apps/monitor-settings/app').then(part => part.MonitorSettingsApp)),
+  support: lazyPart(() => import('./apps/support/app').then(part => part.SupportApp)),
 };
 
 function Ready({onReady}: {onReady?: () => void}) {

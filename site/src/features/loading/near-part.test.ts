@@ -4,6 +4,7 @@ import {act, cleanup, fireEvent, waitFor} from '@testing-library/react';
 import {hydrateRoot, type Root} from 'react-dom/client';
 import {renderToString} from 'react-dom/server';
 import {afterEach, beforeEach, expect, it, vi} from 'vitest';
+import {clearNotLoaded, LoadNotice} from './load-notice';
 import {nearPart, Turn} from './near-part';
 
 function Counter() {
@@ -17,6 +18,8 @@ function Counter() {
     createElement('label', null, createElement('input', {type: 'checkbox', checked: isOn, onChange: () => setOn(now => !now)}), 'On'));
 }
 
+vi.mock('next/navigation', () => ({usePathname: () => '/'}));
+
 let root: Root | undefined;
 beforeEach(() => {
   // Nothing is near and the page is never at rest, so only a person can ask for the code.
@@ -24,7 +27,8 @@ beforeEach(() => {
   vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading');
 });
 afterEach(() => {
-  act(() => root?.unmount());
+  act(() => {root?.unmount(); clearNotLoaded();});
+  vi.useRealTimers();
   document.body.replaceChildren();
   cleanup();
   vi.unstubAllGlobals();
@@ -113,4 +117,71 @@ it('leaves the focus where it was when the live part takes over', async () => {
   await arrive();
   await waitFor(() => expect(box.querySelector('input')).not.toBe(drawn));
   expect(document.activeElement).toBe(box.querySelector('input'));
+});
+
+/** A list as in the gallery of files: every row has a button with the same words. */
+function Files() {
+  const [files, setFiles] = useState(['a', 'b', 'c']);
+  return createElement('ul', null, files.map(file => createElement('li', {key: file, 'data-file': file}, createElement('button', {type: 'button', onClick: () => setFiles(now => now.filter(each => each !== file))}, 'Remove'))));
+}
+const filesIn = (box: Element) => [...box.querySelectorAll<HTMLElement>('[data-file]')].map(element => element.dataset.file);
+const settle = () => act(() => new Promise(resolve => setTimeout(resolve, 60)));
+
+it.each([['alone', Files], ['in a piece with its own turn', () => createElement(Turn, {name: 'files', children: createElement(Files)})]])('removes one file after two impatient presses on its button, %s', async (_, Part) => {
+  const {box, arrive} = await serverDrawn(Part);
+  const remove = box.querySelector('button')!;
+  fireEvent.click(remove);
+  fireEvent.click(remove);
+  await arrive();
+  await waitFor(() => expect(filesIn(box)).not.toContain('a'));
+  await settle();
+  expect(filesIn(box)).toEqual(['b', 'c']);
+});
+
+it('does every press in a piece with its own turn', async () => {
+  const {box, arrive} = await serverDrawn(InTurns);
+  for (let press = 0; press < 3; press += 1) fireEvent.click(box.querySelector('button')!);
+  await arrive();
+  await waitFor(() => expect(box.querySelector('button')!.textContent).toBe('Pressed 3'));
+});
+
+it('leaves a press out when the live part has other controls with that name', async () => {
+  const {box, arrive} = await serverDrawn(Files);
+  box.querySelector('li')!.remove();
+  fireEvent.click(box.querySelector('button')!);
+  await arrive();
+  await waitFor(() => expect(filesIn(box)).toHaveLength(3));
+  await settle();
+  expect(filesIn(box)).toEqual(['a', 'b', 'c']);
+});
+
+it('forgets a press that is too old, and presses beyond a few', async () => {
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(1000);
+  const {box, arrive} = await serverDrawn();
+  fireEvent.click(box.querySelector('button')!);
+  clock.mockReturnValue(12_000);
+  for (let press = 0; press < 20; press += 1) fireEvent.click(box.querySelector('button')!);
+  await arrive();
+  await waitFor(() => expect(box.querySelector('button')!.textContent).toBe('Pressed 9'));
+  await settle();
+  expect(box.querySelector('button')!.textContent).toBe('Pressed 9');
+});
+
+it('says when the code does not come, and works after another try', async () => {
+  let isBroken = true;
+  const load = vi.fn(() => isBroken ? Promise.reject(new Error('Failed to load')) : Promise.resolve(Counter as ComponentType));
+  const Drawn = nearPart(load, () => Counter);
+  const InBrowser = nearPart(load, () => null);
+  const box = document.createElement('div');
+  document.body.append(box);
+  const page = (Part: ComponentType) => createElement('div', null, createElement(Part), createElement(LoadNotice));
+  box.innerHTML = renderToString(page(Drawn));
+  await act(async () => {root = hydrateRoot(box, page(InBrowser));});
+  await act(async () => {fireEvent.click(box.querySelector('button')!);});
+  await waitFor(() => expect(box.querySelector('.load-notice')!.textContent).toContain('could not be loaded'));
+  isBroken = false;
+  const again = [...box.querySelectorAll('button')].find(button => button.textContent === 'Try again')!;
+  await act(async () => {fireEvent.click(again);});
+  await waitFor(() => expect(box.querySelector('button')!.textContent).toBe('Pressed 1'));
+  expect(box.querySelector('.load-notice')!.textContent).toBe('');
 });

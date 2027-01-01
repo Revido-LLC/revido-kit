@@ -148,6 +148,7 @@ const LINES: Readonly<Record<string, string>> = {
   'disclosure': 'One line that opens to show more',
   'property-grid': 'Puts the properties of a record in tidy rows',
   'kit-theme-scope': 'Gives one part of a page a theme of its own',
+  'kit-viewport-scope': 'Lets an app in a part of a page take its layout from the width of that part',
   'section-heading': 'The heading of a section, with a count and actions',
   'separator': 'A thin line between two parts',
   'responsive-panel': 'A panel on a wide screen, and a sheet on a phone',
@@ -338,15 +339,9 @@ const EMPTY_WORDS = [
 ];
 export const saysNothing = (text: string) => EMPTY_WORDS.some(pattern => pattern.test(text));
 
-/** Descriptions the registry has wrong, with the words this site shows instead. A test fails as soon as the registry changes. */
-export const CORRECTED: Readonly<Record<string, string>> = {
-  'Compare all seven variants across the four text-button sizes.': 'Every variant, in the four sizes of a button with text.',
-};
-
 /** The description of an example, when it says something its name does not. */
 export function exampleWords(description: string | undefined): string | undefined {
-  if (!description || saysNothing(description)) return undefined;
-  return CORRECTED[description] ?? description;
+  return description && !saysNothing(description) ? description : undefined;
 }
 
 /**

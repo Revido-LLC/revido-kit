@@ -33,7 +33,7 @@ test('"Pull the edge" names no device before it knows the width', async ({page})
   expect(group).not.toContain('aria-checked="true"');
   await page.setViewportSize({width: 1440, height: 900});
   await page.goto('/');
-  await expect(page.getByRole('radiogroup', {name: 'Width of the screen'}).getByRole('radio', {name: 'Computer'})).toBeChecked();
+  await expect(page.getByRole('radiogroup', {name: 'Width of the screen'}).getByRole('radio', {name: 'Desktop'})).toBeChecked();
 });
 
 for (const [from, to] of [['/#get-started', '/docs'], ['/#coding-agent-walkthrough', '/docs#coding-agents']] as const) {

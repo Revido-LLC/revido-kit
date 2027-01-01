@@ -34,7 +34,7 @@ const EXAMPLE_SOURCES = ['site/src/features/examples/workflow-demo.tsx', 'site/s
 const COMPONENT_SOURCES = ['site/src/app/components/[slug]/', 'site/src/features/examples/component-preview.tsx',
   ...['plain-words.ts', 'stage-code.ts', 'site-stages.ts', 'site-examples.ts', 'stage-pictures.ts', 'example-blocks.tsx', 'use-cases.tsx', 'component-doc-helpers.ts', 'showcase/'].map(file => `site/src/features/catalog/${file}`)];
 export const PAGE_SOURCES: Record<string, string[]> = {
-  '/': ['site/src/app/page.tsx', 'site/src/features/home/'],
+  '/': ['site/src/app/page.tsx', 'site/src/features/home/', 'site/src/features/docs/commands.ts'],
   '/components': ['src/components/', 'site/src/app/components/page.tsx', ...['components-index.tsx', 'component-jobs.ts', 'gallery-layout.ts', 'index-card.tsx', 'index-model.ts', 'plain-words.ts', 'showcase/'].map(file => `site/src/features/catalog/${file}`)],
   '/examples': ['site/src/app/examples/page.tsx', 'site/src/features/examples/', 'site/src/features/studio/starters.ts'],
   '/colors': ['site/src/app/colors/', 'site/src/features/colors/'],

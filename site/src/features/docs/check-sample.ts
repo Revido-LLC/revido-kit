@@ -44,7 +44,7 @@ Restyled components       1
 Colors                    1
 
 Restyled components. Use the prop the message names; className is for placement only.
-  src/app/page.tsx:11:15  restyle  \`Button\` owns shape: rounded-none. Placement classes (width, position, order) are fine; space with the parent's \`gap-*\`. If no prop fits, keep it with \`// eslint-disable-next-line revido-kit/no-kit-restyle -- reason\`.
+  src/app/page.tsx:11:15  restyle  \`Button\` owns shape: \`rounded-none\`. Placement classes (width, position, order) are fine; space with the parent's \`gap-*\`. If no prop fits, keep it with \`// eslint-disable-next-line revido-kit/no-kit-restyle -- reason\`.
 
 Colors. Use token classes, so the theme and dark mode apply.
   src/app/page.tsx:7:21  palette-color  Raw Tailwind palette color 'text-…'. Use a semantic token class instead (bg-background, bg-card, text-foreground, text-muted-foreground, border-border, bg-primary, text-destructive, status-* tokens). See the Revido Kit docs (README › Theming, tokens.json).

@@ -99,8 +99,9 @@ const ROWS: Record<JobId, readonly Row[]> = {
     {height: 260, tiles: [['resizable-group', 6, 'Panes people can resize', {width: 500}], ['page', 6, 'The frame of every page', {width: 500}]]},
     {height: 160, tiles: [['page-header', 6, 'The title and its actions', {width: 500}], ['view-toolbar', 6, 'Search, filter and display', {width: 500}]]},
     {height: 220, tiles: [['record-section', 4, 'A list inside a record', {width: 300}], ['disclosure', 4, 'One line that opens', {width: 300}], ['property-grid', 4, 'Properties on one track', {width: 320}]]},
-    {height: 200, tiles: [['kit-theme-scope', 5, 'Another theme inside your page'], ['section-heading', 4, 'A heading with count and action', {width: 320}], ['separator', 3, 'A thin line between parts']]},
-    {height: 180, tiles: [['responsive-panel', 4, 'A panel here, a sheet on a phone', {width: 300}], ['kit-provider', 4, 'Theme, language and links for all'], ['slot', 4, 'Kit looks on your own element']]},
+    {height: 240, tiles: [['kit-viewport-scope', 6, 'An app that fits its place on the page', {width: 380}], ['kit-theme-scope', 6, 'Another theme inside your page']]},
+    {height: 180, tiles: [['section-heading', 5, 'A heading with count and action', {width: 380}], ['responsive-panel', 4, 'A panel here, a sheet on a phone', {width: 300}], ['separator', 3, 'A thin line between parts']]},
+    {height: 180, tiles: [['kit-provider', 7, 'Theme, language and links for all'], ['slot', 5, 'Kit looks on your own element']]},
   ],
   'feedback-and-status': [
     {height: 420, tiles: [['callout', 7, 'Something people should know', {width: 520}], ['setup-checklist', 5, 'What is left to set up', {width: 400}]]},
@@ -140,10 +141,9 @@ const ON_PHONE: Record<OnPhone, readonly string[]> = {
   ],
   low: ['tabs', 'color-picker', 'description-list', 'date-range-picker', 'phone-field', 'property-field', 'property-editor', 'work-item-row', 'project-card', 'progress-ring', 'thread-header', 'steps', 'breadcrumbs', 'property-grid', 'kit-provider', 'tier-stepper', 'page-header'],
   window: ['app-frame'],
-  start: ['stat-card', 'record-preview', 'card', 'collapsible-card', 'accordion', 'resizable-group', 'page', 'peek', 'hover-card', 'overlay-host', 'email-message', 'toaster'],
+  start: ['stat-card', 'record-preview', 'card', 'collapsible-card', 'accordion', 'resizable-group', 'page', 'kit-viewport-scope', 'peek', 'hover-card', 'overlay-host', 'email-message', 'toaster'],
 };
 const onPhone = new Map(Object.entries(ON_PHONE).flatMap(([how, slugs]) => slugs.map(slug => [slug, how as OnPhone] as const)));
-export const phoneSlugs = (): string[] => Object.values(ON_PHONE).flat();
 
 export const placedSlugs = (): string[] => [...PLACES.keys()];
 

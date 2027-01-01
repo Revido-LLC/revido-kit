@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import registry from '@revido/kit/registry.json';
 import {toIndexComponents} from './index-model';
-import {CORRECTED, exampleWords, hintKeys, lineSlugs, noteSlugs, plainLine, plainNotes, propHint, saysNothing} from './plain-words';
+import {exampleWords, hintKeys, lineSlugs, noteSlugs, plainLine, plainNotes, propHint, saysNothing} from './plain-words';
 
 const all = toIndexComponents(registry.components as never);
 
@@ -54,9 +54,5 @@ describe('exampleWords', () => {
   it('shows none of the text a script wrote', () => {
     const shown = registry.components.flatMap(component => component.examples.map(example => exampleWords(example.description) ?? ''));
     expect(shown.filter(text => saysNothing(text))).toEqual([]);
-  });
-  it('corrects only text the registry still has', () => {
-    const said = new Set(registry.components.flatMap(component => component.examples.map(example => example.description as string)));
-    expect(Object.keys(CORRECTED).filter(text => !said.has(text)), 'The registry changed: remove the correction').toEqual([]);
   });
 });

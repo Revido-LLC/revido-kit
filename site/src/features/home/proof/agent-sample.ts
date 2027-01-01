@@ -71,7 +71,7 @@ export interface Finding {line: number; rule: string; message: string}
 export const FINDINGS: Finding[] = [
   {line: 14, rule: 'missing-name', message: 'No name: `SearchField` has nothing a screen reader can say. A placeholder is gone as soon as people type. Add `label`, or `aria-label` with the same words.'},
   {line: 16, rule: 'missing-name', message: 'No name: `Button` has nothing a screen reader can say. A tooltip only describes it. Add `aria-label="Download invoices"`.'},
-  {line: 16, rule: 'restyle', message: "`Button` owns shape: rounded-full. Use shape=\"pill\". Placement classes (width, position, order) are fine; space with the parent's `gap-*`. If no prop fits, keep it with `// eslint-disable-next-line revido-kit/no-kit-restyle -- reason`."},
+  {line: 16, rule: 'restyle', message: "`Button` owns shape: `rounded-full`. Use `shape=\"pill\"`. Placement classes (width, position, order) are fine; space with the parent's `gap-*`. If no prop fits, keep it with `// eslint-disable-next-line revido-kit/no-kit-restyle -- reason`."},
   {line: 17, rule: 'own-icon-size', message: "Own icon size: 'size-4' gives a Lucide icon a size. Use `<Icon as={Download} size=\"md\" />` (xs 12, sm 14, md 16, lg 20, xl 24px); in a Kit component leave the size out."},
   {line: 21, rule: 'missing-empty-state', message: 'No empty state: `DataTable` says only "No rows" when there are no rows. Say what belongs here and how to add it: `emptyState={<EmptyState density="compact" icon="inbox" title="No invoices yet" description="Create one to get paid." />}`.'},
 ];

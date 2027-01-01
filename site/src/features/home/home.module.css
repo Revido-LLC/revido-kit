@@ -1,11 +1,12 @@
-/* The home page: one space between its parts, and one left edge. --inset is that edge, the same as the header's;
+/* The home page: one space between its parts, also before the footer, which brings its own, and one left edge. --inset is that edge, the same as the header's;
    --bleed is the smaller one of the colored stages. */
-.home{--inset:var(--site-edge);--bleed:clamp(8px,1.1vw,16px);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--site-section-gap);padding-block-end:var(--site-section-gap)}
+.home{--inset:var(--site-edge);--bleed:clamp(8px,1.1vw,16px);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--site-section-gap)}
 /* The parts below the first screen cost the browser nothing until they are near. Their height until then, as good as it
    can be known before, so that the scrollbar tells the truth. */
 .wall,.edge,.proof,.start{content-visibility:auto;contain-intrinsic-block-size:auto var(--room)}
-.wall{--room:5000px}.edge{--room:1200px}.proof{--room:1400px}.start{--room:1130px}
-@media(min-width:600px){.wall{--room:5100px}.edge{--room:1040px}.proof{--room:1040px}.start{--room:950px}}
-@media(min-width:1024px){.edge{--room:880px}.proof{--room:760px}.start{--room:740px}}
+.wall{--room:5000px}.edge{--room:1200px}.proof{--room:1400px}.start{--room:2080px}
+@media(min-width:600px){.wall{--room:5100px}.edge{--room:1040px}.proof{--room:1040px}.start{--room:1790px}}
+@media(min-width:1024px){.edge{--room:880px}.proof{--room:760px}}
+@media(min-width:1100px){.start{--room:850px}}
 @media(min-width:1240px){.wall{--room:2800px}}
 @media(min-width:1760px){.wall{--room:2440px}}

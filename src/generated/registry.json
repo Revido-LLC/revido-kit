@@ -40701,6 +40701,11 @@
           "name": "Date and time per row",
           "description": "Each item shows its full date and time, for logs where a row is read on its own rather than under its day heading.",
           "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"dateTime\" />"
+        },
+        {
+          "name": "24-hour clock",
+          "description": "`hourCycle` sets 12 or 24 hours for every time, also in the tooltip, when the app does not follow the language.",
+          "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"time\" hourCycle={24} />"
         }
       ],
       "props": [
@@ -40739,6 +40744,14 @@
           "required": false,
           "default": "\"Earlier\"",
           "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "default": "what the locale uses",
+          "description": "12 or 24 hours, for every time of day, also the one in the tooltip.",
           "source": "kit"
         },
         {
@@ -40871,6 +40884,14 @@
           "required": false,
           "default": "\"compact\"",
           "description": "Row spacing for the timeline item; use compact in dense lists and default or comfortable where space allows.",
+          "source": "kit"
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "default": "what the locale uses",
+          "description": "12 or 24 hours, for every time of day, also the one in the tooltip.",
           "source": "kit"
         },
         {

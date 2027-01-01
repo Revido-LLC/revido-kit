@@ -30857,6 +30857,7 @@ export const manifest: KitManifest = {
             "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact) or \"dateTime\" (date and time of day on each item, for logs where an item is read on its own).",
             "default": "relative"
           },
+          "hourCycle": {"type":"number","enum":[12,24],"description":"12 or 24 hours, for every time of day, also the one in the tooltip."},
           "earlierLabel": {
             "type": "string",
             "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
@@ -31037,6 +31038,7 @@ export const manifest: KitManifest = {
             "description": "\"relative\" (\"3 hours ago\"), \"time\" (time of day; the day heading carries the date) or \"dateTime\" (date and time of day, for logs read item by item; no tooltip, since the text is already complete).",
             "default": "relative"
           },
+          "hourCycle": {"type":"number","enum":[12,24],"description":"12 or 24 hours, for every time of day, also the one in the tooltip."},
           "timeUnavailableLabel": {
             "type": "string",
             "description": "Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs.",

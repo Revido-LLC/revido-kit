@@ -13448,6 +13448,7 @@ export const runtimeManifest: RuntimeManifest = {
           "density": {"type":"string","enum":["default","compact"]},
           "timeZone": {"type":"string"},
           "timeFormat": {"type":"string","enum":["relative","time","dateTime"]},
+          "hourCycle": {"type":"number","enum":[12,24]},
           "earlierLabel": {"type":"string"},
           "showMoreLabel": {"x-kit-unsupported":"Function or render prop; needs app code."},
           "showLessLabel": {"type":"string"},
@@ -13550,6 +13551,7 @@ export const runtimeManifest: RuntimeManifest = {
           "density": {"type":"string","enum":["default","compact"]},
           "timeZone": {"type":"string"},
           "timeFormat": {"type":"string","enum":["relative","time","dateTime"]},
+          "hourCycle": {"type":"number","enum":[12,24]},
           "timeUnavailableLabel": {"type":"string"}
         },
         "additionalProperties": false,

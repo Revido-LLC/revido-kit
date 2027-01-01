@@ -83,4 +83,5 @@ export const { meta, examples } = defineExamples({
   timeUnavailableLabel="Tijd onbekend" />`,
   },
   { name: "Date and time per row", description: "Each item shows its full date and time, for logs where a row is read on its own rather than under its day heading.", render: () => <Timeline items={entries} limit={entries.length} now={entriesNow} timeZone="Europe/Amsterdam" timeFormat="dateTime" />, code: '<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="dateTime" />' },
+  { name: "24-hour clock", description: "`hourCycle` sets 12 or 24 hours for every time, also in the tooltip, when the app does not follow the language.", render: () => <Timeline items={entries} limit={entries.length} now={entriesNow} timeZone="Europe/Amsterdam" timeFormat="time" hourCycle={24} />, code: '<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" hourCycle={24} />' },
 ]);

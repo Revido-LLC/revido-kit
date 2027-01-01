@@ -18,7 +18,22 @@ function placeOf(target: Element, root: Element): Place {
   const [tag, name] = [element.localName, nameOf(element)];
   return {tag, name, index: alike(root, tag, name).indexOf(element as HTMLElement), order: [...root.querySelectorAll(tag)].indexOf(element)};
 }
-const elementAt = (root: Element, {tag, name, index, order}: Place) => alike(root, tag, name)[index] ?? root.querySelectorAll<HTMLElement>(tag)[order];
+const exactlyAt = (root: Element, {tag, name, index}: Place): HTMLElement | undefined => alike(root, tag, name)[index];
+const elementAt = (root: Element, place: Place): HTMLElement | undefined => exactlyAt(root, place) ?? root.querySelectorAll<HTMLElement>(place.tag)[place.order];
+
+/** A table measures its room first and draws its rows after that, so a control can arrive later than the part it is in. */
+const PATIENCE = 1000;
+function whenThere(root: Element, place: Place, then: (element: HTMLElement | undefined) => void) {
+  const since = performance.now();
+  const look = () => {
+    const element = exactlyAt(root, place);
+    if (element) then(element);
+    else if (!root.isConnected) then(undefined);
+    else if (performance.now() - since > PATIENCE) then(elementAt(root, place));
+    else requestAnimationFrame(look);
+  };
+  look();
+}
 
 /** A press, or with `value` what somebody typed. */
 interface Act {place: Place; value?: string}
@@ -31,8 +46,9 @@ function type(field: HTMLInputElement | HTMLTextAreaElement, value: string) {
 }
 
 /**
- * Somebody can use something that is drawn but not yet live. `listen` notes it and asks for the code; `handOver`, called
- * when the live part has taken the same place, does it there: every press and every text, in the same order.
+ * Somebody can use something that is drawn but not yet live. `listen` notes it and asks for the code. When the live part
+ * takes the same place, `handOverFocus` moves the focus in the same moment, so no key press falls in between, and `handOver`
+ * does the rest there: every press and every text, in the same order.
  */
 function useHandOver(box: RefObject<HTMLElement | null>) {
   const acts = useRef<Act[]>([]);
@@ -71,7 +87,10 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
     };
     const hold = ({target}: Event) => {if (target instanceof Element && !target.closest('a[href]')) held.current = placeOf(target, element);};
     const release = () => {held.current = null;};
-    if (document.activeElement && element.contains(document.activeElement)) focused.current = placeOf(document.activeElement, element);
+    if (document.activeElement && element.contains(document.activeElement)) {
+      focused.current = placeOf(document.activeElement, element);
+      bring();
+    }
     const listeners = [['click', press], ['input', write], ['focusin', focus], ['focusout', leave], ['pointerdown', hold]] as [string, EventListener][];
     for (const [name, listener] of listeners) element.addEventListener(name, listener);
     window.addEventListener('pointerup', release);
@@ -82,22 +101,30 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
       window.removeEventListener('pointercancel', release);
     };
   }, [box]);
+  const handOverFocus = useCallback(() => {
+    const element = box.current;
+    const place = focused.current;
+    focused.current = null;
+    if (!element || !place) return;
+    whenThere(element, place, target => {
+      // Somebody who went on meanwhile is not called back.
+      if (!document.activeElement || document.activeElement === document.body) target?.focus({preventScroll: true});
+    });
+  }, [box]);
   const handOver = useCallback(() => {
     const element = box.current;
     if (!element) return;
-    const focus = focused.current && elementAt(element, focused.current);
-    focused.current = null;
-    focus?.focus({preventScroll: true});
-    const next = () => {
-      const act = acts.current.shift();
-      if (!act) return;
-      const target = elementAt(element, act.place);
-      if (act.value === undefined) target?.click();
-      else if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) type(target, act.value);
-      // What one act changed is on the page before the next one.
-      if (acts.current.length > 0) setTimeout(next);
+    const act = ({value}: Act, target: HTMLElement | undefined) => {
+      if (value === undefined) target?.click();
+      else if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) type(target, value);
+      // What one act changed is on the page before the next one. It can have changed the name of the control too.
+      if (acts.current.length > 0) setTimeout(() => {
+        const next = acts.current.shift();
+        if (next) act(next, elementAt(element, next.place));
+      });
     };
-    next();
+    const first = acts.current.shift();
+    if (first) whenThere(element, first.place, target => act(first, target));
     // The browser makes no click of a press that began on an element that is gone by now.
     const begun = held.current;
     held.current = null;
@@ -111,7 +138,7 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
     window.addEventListener('pointerup', end);
     window.addEventListener('pointercancel', end);
   }, [box]);
-  return {listen, handOver};
+  return {listen, handOverFocus, handOver};
 }
 
 /** What the server drew for each `Turn` inside a near part, so it can stay on screen until the turn comes. */
@@ -142,14 +169,18 @@ export function Turn({name, className, children}: {/** Unique inside the near pa
   const box = useRef<HTMLDivElement>(null);
   const drawing = useContext(Drawings)?.get(name);
   const [isLive, setLive] = useState(drawing === undefined);
-  const {listen, handOver} = useHandOver(box);
+  const {listen, handOverFocus, handOver} = useHandOver(box);
   useEffect(() => {
     if (isLive) return;
     const stopListening = listen(() => setLive(true));
     const leaveQueue = queueTurn(() => startTransition(() => setLive(true)));
     return () => {stopListening(); leaveQueue();};
   }, [isLive, listen]);
-  useLayoutEffect(() => {if (isLive) handOver();}, [isLive, handOver]);
+  useLayoutEffect(() => {
+    if (!isLive) return;
+    handOverFocus();
+    handOver();
+  }, [isLive, handOverFocus, handOver]);
   return isLive
     ? <div key="live" ref={box} className={className} data-turn={name}>{children}</div>
     : <div key="drawn" ref={box} className={className} data-turn={name} dangerouslySetInnerHTML={{__html: drawing!}} />;
@@ -179,7 +210,7 @@ export function nearPart<Props extends object>(load: () => Promise<ComponentType
     const isTakingOver = useSyncExternalStore(never, () => false, () => true);
     const [isDrawn] = useState(isTakingOver);
     const [part, setPart] = useState<{Part: ComponentType<Props>; drawings: ReadonlyMap<string, string>} | null>(null);
-    const {listen, handOver} = useHandOver(box);
+    const {listen, handOverFocus, handOver} = useHandOver(box);
     const isLive = part !== null;
 
     useEffect(() => {
@@ -205,6 +236,7 @@ export function nearPart<Props extends object>(load: () => Promise<ComponentType
         stopListening();
       };
     }, [isLive, isDrawn, listen]);
+    useLayoutEffect(() => {if (isLive) handOverFocus();}, [isLive, handOverFocus]);
     // After the effects of the turns inside, which pass it on to the piece it was meant for.
     useEffect(() => {if (isLive) handOver();}, [isLive, handOver]);
 

@@ -3,7 +3,7 @@ import type { RuntimeManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const runtimeManifest: RuntimeManifest = {
-  "kitVersion": "0.41.0",
+  "kitVersion": "0.42.0",
   "schemaVersion": 1,
   "components": [
     {
@@ -994,6 +994,7 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "timeZone": {"type":"string"},
           "size": {"type":"string","enum":["md","lg"]},
           "className": {"type":"string"},
           "errorMessage": {"type":"string"},
@@ -9822,6 +9823,7 @@ export const runtimeManifest: RuntimeManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "timeZone": {"type":"string"},
           "size": {"type":"string","enum":["md","lg"]},
           "className": {"type":"string"},
           "errorMessage": {"type":"string"},
@@ -13558,6 +13560,52 @@ export const runtimeManifest: RuntimeManifest = {
       "actions": []
     },
     {
+      "name": "TimeSlotPicker",
+      "import": "@revido/kit",
+      "props": {
+        "type": "object",
+        "properties": {
+          "label": {"x-kit":"node"},
+          "description": {"x-kit":"node"},
+          "slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {"anyOf":[{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"string"},{"type":"number"}]},
+                "id": {"type":"string"},
+                "description": {"x-kit":"node"},
+                "isDisabled": {"type":"boolean"}
+              },
+              "required": ["start"],
+              "additionalProperties": false
+            }
+          },
+          "value": {"anyOf":[{"type":"string"},{"type":"null"}]},
+          "defaultValue": {"anyOf":[{"type":"string"},{"type":"null"}]},
+          "timeZone": {"type":"string"},
+          "hourCycle": {"type":"number","enum":[12,24]},
+          "isGrouped": {"type":"boolean"},
+          "isLoading": {"type":"boolean"},
+          "emptyState": {"x-kit":"node"},
+          "isDisabled": {"type":"boolean"},
+          "isRequired": {"type":"boolean"},
+          "isInvalid": {"type":"boolean"},
+          "errorMessage": {"type":"string"},
+          "name": {"type":"string"},
+          "className": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {"^aria-(label|labelledby)$":{"type":"string"}},
+        "required": ["slots"]
+      },
+      "aria": true,
+      "slots": ["label","description","emptyState"],
+      "events": [{"name":"onChange"}],
+      "actions": []
+    },
+    {
       "name": "Toaster",
       "import": "@revido/kit",
       "props": {
@@ -13703,6 +13751,49 @@ export const runtimeManifest: RuntimeManifest = {
       "aria": true,
       "slots": ["children","display","actions","filters"],
       "events": [],
+      "actions": []
+    },
+    {
+      "name": "WeeklyHoursEditor",
+      "import": "@revido/kit",
+      "props": {
+        "type": "object",
+        "properties": {
+          "value": {"type":"array","items":{"$ref":"#/definitions/shared1"}},
+          "defaultValue": {"type":"array","items":{"$ref":"#/definitions/shared1"}},
+          "label": {"x-kit":"node"},
+          "description": {"x-kit":"node"},
+          "errorMessage": {"x-kit":"node"},
+          "defaultHours": {
+            "type": "object",
+            "properties": {"start":{"$ref":"#/definitions/shared2"},"end":{"$ref":"#/definitions/shared3"}},
+            "required": ["start","end"],
+            "additionalProperties": false
+          },
+          "closedLabel": {"type":"string"},
+          "hourCycle": {"type":"number","enum":[12,24]},
+          "firstDayOfWeek": {"type":"string","enum":["sun","mon","tue","wed","thu","fri","sat"]},
+          "isReadOnly": {"type":"boolean"},
+          "isDisabled": {"type":"boolean"},
+          "className": {"type":"string"}
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {"^aria-(label|labelledby)$":{"type":"string"}},
+        "definitions": {
+          "shared2": {"type":"string"},
+          "shared3": {"type":"string"},
+          "shared1": {
+            "type": "object",
+            "properties": {"weekday":{"type":"number","enum":[1,2,3,4,5,6,7]},"start":{"$ref":"#/definitions/shared2"},"end":{"$ref":"#/definitions/shared3"}},
+            "required": ["weekday","start","end"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "aria": true,
+      "slots": ["label","description","errorMessage"],
+      "events": [{"name":"onChange"}],
       "actions": []
     },
     {

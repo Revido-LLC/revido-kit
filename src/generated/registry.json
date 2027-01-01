@@ -4083,6 +4083,14 @@
           "source": "kit"
         },
         {
+          "name": "timeZone",
+          "type": "string",
+          "required": false,
+          "default": "the zone of the value, else of the browser",
+          "description": "IANA zone that decides which day is today, for example the one of the shop being booked.",
+          "source": "kit"
+        },
+        {
           "name": "visibleMonths",
           "type": "1 | 2 | 3",
           "required": false,
@@ -30365,6 +30373,14 @@
           "source": "kit"
         },
         {
+          "name": "timeZone",
+          "type": "string",
+          "required": false,
+          "default": "the zone of the value, else of the browser",
+          "description": "IANA zone that decides which day is today, for example the one of the shop being booked.",
+          "source": "kit"
+        },
+        {
           "name": "visibleMonths",
           "type": "1 | 2 | 3",
           "required": false,
@@ -40884,6 +40900,224 @@
       "composedWith": "Timeline"
     },
     {
+      "slug": "time-slot-picker",
+      "component": "TimeSlotPicker",
+      "category": "forms",
+      "status": "beta",
+      "description": "Choose one free time of a day from a grid of times.",
+      "docs": "Choose one free time of a day: a grid of times that fills the width it gets, for bookings and appointments. Put it\nbeside or under a Calendar and give it the free times of the chosen day. Arrow keys move and choose, like any radio\ngroup.\n\nThe app decides which times are free and how long they last; the picker writes them in `timeZone`. For any time of day\nuse TimeField; for a date with a time in a form use DatePicker.",
+      "whenToUse": [
+        "Booking an appointment, a call or a delivery at one of the free times.",
+        "Beside or under a Calendar, for the chosen day."
+      ],
+      "whenNotToUse": [
+        "Any time of day — use TimeField.",
+        "A date with a time in a form — use DatePicker with `granularity`.",
+        "Setting when somebody can be booked — use WeeklyHoursEditor."
+      ],
+      "keyboard": [
+        "Tab — go to the chosen time, or the first one",
+        "Arrow keys — move and choose"
+      ],
+      "tokens": [
+        "primary",
+        "primary-foreground",
+        "input",
+        "background-control",
+        "radius-control",
+        "control-height-md"
+      ],
+      "related": [
+        "Calendar",
+        "TimeField",
+        "WeeklyHoursEditor"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "hourCycle": {
+          "type": "select",
+          "options": [
+            "12",
+            "24"
+          ],
+          "default": "24"
+        },
+        "isGrouped": {
+          "type": "boolean",
+          "default": true
+        },
+        "isLoading": {
+          "type": "boolean",
+          "default": false
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/time-slot-picker/time-slot-picker.examples.tsx",
+      "examples": [
+        {
+          "name": "Beside a calendar",
+          "description": "The app gives the free times of the chosen day. From nine times on they are split in morning, afternoon and evening. A day without times says so and leads to the next one.",
+          "code": "<Calendar aria-label=\"Day\" timeZone=\"Europe/Amsterdam\" value={day} onChange={setDay} showFooter={false} />\n<TimeSlotPicker\n  label=\"Time\"\n  description=\"Times are in Amsterdam time.\"\n  timeZone=\"Europe/Amsterdam\"\n  slots={freeTimes.map((start) => ({ start }))}\n  value={slot}\n  onChange={setSlot}\n  emptyState={<EmptyState density=\"compact\" icon={CalendarX} title=\"No times this day\" actionLabel=\"Next free day\" onAction={goToNextFreeDay} />}\n/>"
+        },
+        {
+          "name": "A line under the time",
+          "description": "`description` says what is different about a time. `isDisabled` keeps a full one in sight.",
+          "code": "<TimeSlotPicker\n  label=\"Workshop\"\n  slots={sessions.map(({ id, start, places }) => ({ id, start, description: places ? `${places} places left` : \"Full\", isDisabled: places === 0 }))}\n  value={sessionId}\n  onChange={setSessionId}\n/>"
+        },
+        {
+          "name": "Loading, none and an error",
+          "description": "While the times load it keeps their place. Without `emptyState` one line says there are none.",
+          "code": "<TimeSlotPicker label=\"Time\" slots={data ?? []} isLoading={isLoading} />\n<TimeSlotPicker label=\"Time\" slots={slots} isRequired isInvalid={showErrors && !slot} errorMessage=\"Choose a time.\" value={slot} onChange={setSlot} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "slots",
+          "type": "readonly TimeSlot[]",
+          "required": true,
+          "description": "The free times of one day, in order. Leave out the ones that are taken, or set `isDisabled` to keep them in sight.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name when there is no `label`.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "Id of the element that names the picker, for example the heading with the day.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "default": "null",
+          "description": "The slot chosen at the start (uncontrolled).",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One short sentence of help under the control.",
+          "source": "kit"
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"No times available\"",
+          "description": "Shown when there are no times, for example an EmptyState with a button to the next free day.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "required": false,
+          "description": "What is wrong, while `isInvalid`.",
+          "source": "kit"
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "default": "what the locale uses",
+          "description": "12 or 24 hours.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Makes every slot unavailable, while saving for example.",
+          "source": "kit"
+        },
+        {
+          "name": "isGrouped",
+          "type": "boolean",
+          "required": false,
+          "default": "from 9 times on",
+          "description": "Puts Morning, Afternoon and Evening above the times.",
+          "source": "kit"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows `errorMessage`.",
+          "source": "kit"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows gray boxes while the times are on their way.",
+          "source": "kit"
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the field as required.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label. Omit only when an `aria-label` names the field.",
+          "source": "kit"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Name of the field in a form.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string, slot: TimeSlot) => void)",
+          "required": false,
+          "description": "Called with the `id` of the chosen slot, and the slot itself.",
+          "source": "kit"
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "required": false,
+          "default": "the zone of the browser",
+          "description": "IANA zone the times are written in. Say in `description` which one it is when it can differ from the reader's.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "toaster",
       "component": "Toaster",
       "category": "feedback",
@@ -41613,6 +41847,192 @@
           "type": "ReactNode",
           "required": false,
           "description": "Active filters (`FilterChips`): their own line under the toolbar, across\nits whole width. Renders nothing when empty.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "weekly-hours-editor",
+      "component": "WeeklyHoursEditor",
+      "category": "forms",
+      "status": "beta",
+      "description": "Set the hours of a normal week: days on or off, breaks, and one day copied to others.",
+      "docs": "The hours of a normal week, for opening hours or when somebody can be booked: switch a day on or off, add hours for a\nday with a break, and copy a day to others. It fills the width of its parent and stacks on a phone.\n\nIt only knows a normal week. Holidays and single days belong in a list of their own. For one time use TimeField.\n\nWith Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`, as with TimeField.",
+      "whenToUse": [
+        "Opening hours of a shop or office.",
+        "When a person, room or vehicle can be booked."
+      ],
+      "whenNotToUse": [
+        "One time — use TimeField.",
+        "Holidays and other single days — keep those in a list of their own.",
+        "Choosing a free time — use TimeSlotPicker."
+      ],
+      "keyboard": [
+        "Tab — through the switch, times and buttons of each day",
+        "Space — switch a day on or off",
+        "↑ / ↓ or digits — change an hour or minute"
+      ],
+      "tokens": [
+        "primary",
+        "border-subtle",
+        "destructive",
+        "foreground-tertiary",
+        "control-height-md"
+      ],
+      "related": [
+        "TimeField",
+        "TimeSlotPicker",
+        "Switch"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "hourCycle": {
+          "type": "select",
+          "options": [
+            "12",
+            "24"
+          ],
+          "default": "24"
+        },
+        "isReadOnly": {
+          "type": "boolean",
+          "default": false
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/weekly-hours/weekly-hours-editor.examples.tsx",
+      "examples": [
+        {
+          "name": "In a settings card",
+          "description": "Plus adds hours after a break; the copy button puts a day's hours on others. `weeklyHoursProblems` tells whether the hours can be saved.",
+          "code": "const [hours, setHours] = useState<WeeklyHours[]>([{ weekday: 1, start: \"09:00\", end: \"17:00\" }]);\n\n<WeeklyHoursEditor label=\"When can people book you?\" value={hours} onChange={setHours} />\n<Button disabled={weeklyHoursProblems(hours).length > 0}>Save hours</Button>"
+        },
+        {
+          "name": "Until midnight, as text",
+          "description": "`isReadOnly` shows the hours without controls. Hours until the end of the day end at `24:00`.",
+          "code": "<WeeklyHoursEditor label=\"Opening hours\" value={[{ weekday: 5, start: \"16:00\", end: \"24:00\" }]} isReadOnly />"
+        },
+        {
+          "name": "Hours that cannot be right",
+          "description": "The editor points out an end before its start and hours that overlap, once somebody is done with the day.",
+          "code": "<WeeklyHoursEditor label=\"Opening hours\" value={hours} onChange={setHours} firstDayOfWeek=\"mon\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name when there is no `label`.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "Id of the element that names the editor.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "closedLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Closed\"",
+          "description": "Shown beside a day without hours.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultHours",
+          "type": "Pick<WeeklyHours, \"start\" | \"end\">",
+          "required": false,
+          "default": "{ start: \"09:00\", end: \"17:00\" }",
+          "description": "Hours for a day that is switched on for the first time.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultValue",
+          "type": "readonly WeeklyHours[]",
+          "required": false,
+          "default": "[]",
+          "description": "The hours at the start (uncontrolled).",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One short sentence of help, for example the time zone the hours are in.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "ReactNode",
+          "required": false,
+          "description": "What is wrong, for example when saving failed.",
+          "source": "kit"
+        },
+        {
+          "name": "firstDayOfWeek",
+          "type": "\"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
+          "required": false,
+          "default": "what the locale uses",
+          "description": "The first day of the list, as in Calendar.",
+          "source": "kit"
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "default": "what the locale uses",
+          "description": "12 or 24 hours.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Nothing can be changed, while saving for example.",
+          "source": "kit"
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the hours as text.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible name of the editor.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((value: WeeklyHours[]) => void)",
+          "required": false,
+          "description": "Called with all hours of the week after every change. They can overlap while somebody is typing: ask `weeklyHoursProblems` before saving.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "readonly WeeklyHours[]",
+          "required": false,
+          "description": "The open hours of a week (controlled). A day without hours is closed.",
           "source": "kit"
         }
       ]

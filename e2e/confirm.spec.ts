@@ -7,7 +7,12 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
       test(`asks from a ${from} on the ${where} and goes back there, motion ${reducedMotion}`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion });
         await page.goto("/confirm.html");
-        if (where === "sheet") await page.getByRole("button", { name: "Open sheet" }).click();
+        if (where === "sheet") {
+          await page.getByRole("button", { name: "Open sheet" }).click();
+          await expect(page.getByRole("dialog", { name: "Task" })).toBeVisible();
+          // React Aria focuses a new dialog again after 500ms. A question closed in that very moment leaves focus on the sheet.
+          await page.waitForTimeout(700);
+        }
         const opener = page.getByRole("button", { name: from === "button" ? `Delete on the ${where}` : `Actions on the ${where}` });
         const question = page.getByRole("alertdialog", { name: "Delete the task?" });
         const ask = async () => {

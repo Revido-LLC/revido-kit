@@ -308,6 +308,7 @@
 - **TimeField — documented:** No valid candidate tree: Prop value is not a literal or binding.
 - **Timeline — composable:** No declared agent action or target adapter.
 - **TimelineItem — composable:** No declared agent action or target adapter.
+- **TimeSlotPicker — documented:** No valid candidate tree: Prop value is not a literal or binding.; Prop slots is not a literal or binding.
 - **Toaster — composable:** No declared agent action or target adapter.
 - **Toolbar — composable:** No declared agent action or target adapter.
 - **ToolbarSeparator — composable:** No declared agent action or target adapter.
@@ -315,6 +316,7 @@
 - **TopProgressBar — composable:** No declared agent action or target adapter.
 - **TypingIndicator — composable:** No declared agent action or target adapter.
 - **ViewToolbar — composable:** No declared agent action or target adapter.
+- **WeeklyHoursEditor — composable:** No declared agent action or target adapter.
 - **WorkItemKanbanCard — composable:** No declared agent action or target adapter.
 - **WorkItemList — documented:** No valid candidate tree: Prop item is not a literal or binding.
 - **WorkItemRow — documented:** No valid candidate tree: Prop item is not a literal or binding.

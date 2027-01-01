@@ -342,4 +342,21 @@ describe("Calendar in a language the browser does not know", () => {
     rerender(<Calendar aria-label="Date" />);
     expect(targets().some(large)).toBe(false);
   });
+
+  it("takes today from the given zone, for the mark, the label and the Today button", () => {
+    vi.useFakeTimers({ now: new Date("2026-01-31T12:00:00Z"), toFake: ["Date"] });
+    try {
+      const onChange = vi.fn();
+      // It is already 1 February on Kiritimati (UTC+14), so the calendar opens there.
+      const { unmount } = render(<Calendar aria-label="Date" timeZone="Pacific/Kiritimati" onChange={onChange} />);
+      expect(screen.getByRole("button", { name: /^Today, .*February 1, 2026/ })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Today" }));
+      expect(onChange).toHaveBeenLastCalledWith(parseDate("2026-02-01"));
+      unmount();
+      render(<RangeCalendar aria-label="Dates" timeZone="Pacific/Niue" />);
+      expect(screen.getByRole("button", { name: /^Today, .*January 31, 2026/ })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

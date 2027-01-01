@@ -84,7 +84,8 @@
 .choices{display:flex;align-items:center;gap:.5rem}
 .choices>[role=radiogroup]{flex:1;min-inline-size:0}
 .dots{display:flex;flex-wrap:wrap;gap:.625rem;padding:.125rem}
-.bigDots{--dot:2rem;display:flex;flex-wrap:wrap;gap:.75rem;padding:.125rem}
+/* One line on every phone: six of them with .75rem between them, and closer together where there is less room. */
+.bigDots{--dot:2rem;display:flex;justify-content:space-between;gap:.25rem;max-inline-size:16rem;padding:.125rem}
 /* The room around a dot belongs to it, so a finger that is a little off still takes the nearest one. */
 .bigDots .dot{position:relative}
 .bigDots .dot::after{content:"";position:absolute;inset:-.375rem}

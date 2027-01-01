@@ -77,9 +77,8 @@
 
 /* The color stays within reach in a strip that belongs to the header: the page passes under both, and nothing floats over it. */
 .dock{position:fixed;inset-block-start:var(--site-nav-height);inset-inline:0;z-index:var(--layer-sticky);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;border-block-end:1px solid var(--border-subtle);background:var(--background);transition:opacity 200ms var(--ease-standard)}
+.dockInside>:last-child{flex:1;min-inline-size:0}
 .dockInside{display:flex;align-items:center;gap:14px;inline-size:100%;max-inline-size:var(--site-frame-width);block-size:var(--dock);padding-inline:var(--site-edge)}
-/* On the smallest phones the colors scroll along the strip: a second line would be cut off. */
-@media(max-width:359px){.dockInside [role=radiogroup]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:8px;padding-inline-end:8px}}
 /* A control reached with the keyboard, and a heading reached with a link, stop below the strip. */
 .page{--dock:60px}
 .page:has(.dock){--focus-clear:calc(var(--site-nav-height) + var(--dock) + 16px)}

@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useState, type CSSProperties} from 'react';
 import {
   AppFrame, Avatar, KanbanBoard, KanbanCardMenuButton, KanbanCardTag, KanbanColumn, Menu, MenuItem, MenuTrigger, PageBar, PageContent,
   PageProvider, SearchField, SegmentedControl, Sidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarGroup,
@@ -9,6 +9,8 @@ import {
 import {BookOpen, CircleDot, Columns3, Inbox, LayoutList, Plus, Rocket, Route, Target} from 'lucide-react';
 import {AppLogo} from './app-logo';
 
+/** On the smallest phones a lane is narrower than usual, so the right side of its cards is in view, and a bit of the next lane. */
+const LANE_WIDTH = {'--kanban-column-width': 'min(20rem, calc(100% - 1.5rem))'} as CSSProperties;
 const LANES = [
   {id: 'todo', name: 'To do', icon: 'todo'},
   {id: 'doing', name: 'In progress', icon: 'in-progress'},
@@ -73,7 +75,7 @@ export function ProjectsApp() {
               <SearchField className="w-(--size-step-60) max-w-full" aria-label="Search tasks" placeholder="Search tasks" value={query} onChange={setQuery} />
               <SegmentedControl aria-label="View" value={view} onChange={setView} options={VIEWS} />
             </div>
-            {view === 'board' ? <KanbanBoard aria-label="Tasks by status">
+            {view === 'board' ? <KanbanBoard aria-label="Tasks by status" style={LANE_WIDTH}>
               {LANES.map(lane => {
                 const inLane = shown.filter(task => task.lane === lane.id);
                 return <KanbanColumn key={lane.id} name={lane.name} count={inLane.length} statusIcon={lane.icon} addAction={{label: `Add to ${lane.name}`, onPress: () => add(lane.id)}}>

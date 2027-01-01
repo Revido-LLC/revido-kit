@@ -1,6 +1,6 @@
 'use client';
 
-import {useState, type MouseEvent} from 'react';
+import {useState, type CSSProperties, type MouseEvent} from 'react';
 import {
   Avatar, KanbanBoard, KanbanCardMenuButton, KanbanCardTag, KanbanColumn, KanbanEmptyState, ListRow, ListRowGroup, ListView, Menu, MenuItem, MenuTrigger,
   Status, WorkItemKanbanCard,
@@ -11,6 +11,9 @@ interface BoardProps {tasks: readonly Task[]; openId: string | null; onOpen: (id
 
 const progress = (task: Task) => task.steps.length ? `${task.steps.filter(step => step.done).length}/${task.steps.length}` : undefined;
 
+/** On the smallest phones a lane is narrower than usual, so the right side of its cards is in view, and a bit of the next lane. */
+const LANE_WIDTH = {'--kanban-column-width': 'min(20rem, calc(100% - 1.5rem))'} as CSSProperties;
+
 /** A press on the menu button, or in its menu, is not a press on the card around it. */
 const isOnCard = ({target, currentTarget}: MouseEvent) => target instanceof Element && currentTarget.contains(target) && !target.closest('button');
 
@@ -18,7 +21,7 @@ const isOnCard = ({target, currentTarget}: MouseEvent) => target instanceof Elem
 export function Board({tasks, openId, onOpen, onMove, onAdd}: BoardProps) {
   const [dragged, setDragged] = useState<string | null>(null);
   const [over, setOver] = useState<Lane | null>(null);
-  return <KanbanBoard aria-label="Tasks by status">
+  return <KanbanBoard aria-label="Tasks by status" style={LANE_WIDTH}>
     {LANES.map(lane => {
       const inLane = tasks.filter(task => task.lane === lane.id);
       return <KanbanColumn key={lane.id} name={lane.name} count={inLane.length} statusIcon={lane.icon} isOver={over === lane.id && dragged !== null}

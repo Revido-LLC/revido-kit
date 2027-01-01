@@ -127,3 +127,20 @@ describe("Switch", () => {
     expect(container.querySelector('[data-slot="switch-track"]')).toHaveClass("h-(--size-step-4-5)");
   });
 });
+
+describe("Switch thumb", () => {
+  it.each(["sm", "md"] as const)("moves to the other end in right-to-left text at size %s", (size) => {
+    const { container } = render(<Switch size={size} aria-label="Active" defaultSelected />);
+    const thumb = container.querySelector('[data-slot="switch-thumb"]')!;
+    const step = size === "sm" ? "translate-x-3" : "translate-x-3.5";
+    expect(thumb).toHaveClass(step, `rtl:-${step}`);
+  });
+
+  it("takes the text color of the brand only on the brand fill", () => {
+    const { container } = render(<Switch aria-label="Active" />);
+    const thumb = container.querySelector('[data-slot="switch-thumb"]')!;
+    expect(thumb).not.toHaveClass("bg-primary-foreground");
+    fireEvent.click(screen.getByRole("switch"));
+    expect(thumb).toHaveClass("bg-primary-foreground");
+  });
+});

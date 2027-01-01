@@ -42,10 +42,12 @@ function SwitchThumb({ isSelected, size }: Pick<SwitchRenderProps, "isSelected">
       data-slot="switch-thumb"
       data-state={isSelected ? "checked" : "unchecked"}
       className={cn(
-        "pointer-events-none block rounded-pill bg-primary-foreground",
+        "pointer-events-none block rounded-pill",
+        // The text color of the brand belongs on the brand fill only: on a light brand it is nearly black.
+        isSelected ? "bg-primary-foreground" : "bg-(--gray-0)",
         size === "sm" ? "size-(--size-step-3)" : "size-(--size-step-3-5)",
-        "transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-        isSelected ? (size === "sm" ? "translate-x-3" : "translate-x-3.5") : "translate-x-0",
+        "transition-[translate,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+        isSelected ? (size === "sm" ? "translate-x-3 rtl:-translate-x-3" : "translate-x-3.5 rtl:-translate-x-3.5") : "translate-x-0",
       )}
     />
   );

@@ -15,7 +15,7 @@ export const showcase: Showcase = {
     <DialogBody><TextField label="Link" defaultValue="trailhead.example/ridge-loop" copyable isReadOnly /><Select label="They can" items={[{id: 'view', label: 'Only look'}, {id: 'edit', label: 'Change it'}]} selectedKey="view" onSelectionChange={nothing} /></DialogBody>
     <DialogFooter><Button variant="outline">Cancel</Button><Button>Send invite</Button></DialogFooter>
   </Dialog>,
-  menu: () => <div className="flex flex-col items-end gap-1.5"><Button variant="outline" size="icon" aria-label="More"><Icon as={Ellipsis} /></Button><Menu inline size="compact" aria-label="Ridge loop">
+  menu: () => <div className="flex flex-col items-end-safe gap-1.5"><Button variant="outline" size="icon" aria-label="More"><Icon as={Ellipsis} /></Button><Menu inline size="compact" aria-label="Ridge loop">
     <MenuItem leading={{kind: 'icon', icon: <Icon as={Pencil} />}} shortcut="E">Edit</MenuItem><MenuItem leading={{kind: 'icon', icon: <Icon as={Copy} />}} shortcut="D">Duplicate</MenuItem><MenuItem leading={{kind: 'icon', icon: <Icon as={Link2} />}}>Copy link</MenuItem><MenuItem leading={{kind: 'icon', icon: <Icon as={Archive} />}}>Archive</MenuItem>
     <MenuSeparator /><MenuItem tone="danger" leading={{kind: 'icon', icon: <Icon as={Trash2} tone="inherit" />}}>Delete</MenuItem>
   </Menu></div>,

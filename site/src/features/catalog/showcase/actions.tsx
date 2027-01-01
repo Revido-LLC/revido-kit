@@ -19,7 +19,7 @@ export const showcase: Showcase = {
     <SplitButton label="Send invoice" onPress={nothing}><MenuItem>Send later</MenuItem></SplitButton>
     <SplitButton label="Export" variant="outline" onPress={nothing}><MenuItem>Export PDF</MenuItem></SplitButton>
   </div>,
-  'button-group': () => <div className="flex flex-col items-center gap-3">
+  'button-group': () => <div className="flex flex-col items-center-safe gap-3">
     <ButtonGroup aria-label="Period" isAttached>
       <Button variant="outline">Day</Button><Button variant="outline">Week</Button><Button variant="outline">Month</Button>
     </ButtonGroup>

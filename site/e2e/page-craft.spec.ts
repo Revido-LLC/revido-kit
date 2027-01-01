@@ -141,7 +141,7 @@ test('the names of two sides stand above the app, not on it', async ({page}) => 
 test('the brand color further down /colors is part of the header, and links land under it', async ({page}) => {
   await page.goto('/colors');
   await expect(page.locator('main[data-ready=true]')).toBeVisible();
-  for (const width of [1440, 390]) {
+  for (const width of [1440, 390, 320]) {
     await page.setViewportSize({width, height: 844});
     await page.locator('#status').evaluate(heading => heading.scrollIntoView());
     const strip = page.getByRole('group', {name: 'Your brand color, always at hand'});
@@ -150,6 +150,11 @@ test('the brand color further down /colors is part of the header, and links land
     const header = (await page.locator('header.nav').boundingBox())!;
     expect(Math.round(box.y)).toBe(Math.round(header.y + header.height));
     expect(box.width).toBeGreaterThanOrEqual(width - 20);
+    for (const color of await strip.getByRole('radio').all()) {
+      const dot = (await color.boundingBox())!;
+      expect(dot.y, `${width}px`).toBeGreaterThanOrEqual(box.y);
+      expect(dot.y + dot.height, `${width}px`).toBeLessThanOrEqual(box.y + box.height);
+    }
     await expect.poll(async () => (await page.locator('#status').boundingBox())!.y).toBeGreaterThanOrEqual(box.y + box.height);
   }
 });

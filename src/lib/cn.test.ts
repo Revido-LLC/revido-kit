@@ -3,6 +3,7 @@ import type { VariantProps } from "class-variance-authority";
 import { describe, expect, it } from "vitest";
 import { buttonVariants } from "../components/button/button";
 import { cn, cvaMerged } from "./cn";
+import { touchTarget, touchTargetBlock, touchTargetCell } from "./control-styles";
 
 describe("cn", () => {
   it.each([
@@ -81,5 +82,14 @@ describe("buttonVariants merging", () => {
     expect(buttonVariants({ variant: "danger" })).toContain("bg-destructive-subtle");
     expect(buttonVariants({ shape: "control" })).toContain("rounded-control");
     expect(buttonVariants({ shape: "control" })).not.toContain("rounded-button");
+  });
+});
+
+describe("press areas", () => {
+  it("lets a caller replace how far a press area reaches", () => {
+    expect(cn(touchTarget, touchTargetCell)).not.toContain("touch-area");
+    expect(cn(touchTarget, "pointer-coarse:after:inset-0")).toBe("pointer-coarse:after:absolute pointer-coarse:after:inset-0");
+    expect(cn(touchTargetBlock, "pointer-coarse:before:h-2")).not.toContain("pointer-coarse:before:touch-strip");
+    expect(cn(touchTargetBlock)).toBe(touchTargetBlock);
   });
 });

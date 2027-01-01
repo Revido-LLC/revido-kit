@@ -3,7 +3,7 @@ import type { RuntimeManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const runtimeManifest: RuntimeManifest = {
-  "kitVersion": "0.43.1",
+  "kitVersion": "0.44.0",
   "schemaVersion": 1,
   "components": [
     {

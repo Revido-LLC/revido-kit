@@ -14,7 +14,8 @@ import {
   type CalendarDate,
 } from "@internationalized/date";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { m, useAnimationControls, useReducedMotion } from "motion/react";
+import { useAnimationControls, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from "react";
 import {
   Button as AriaButton,

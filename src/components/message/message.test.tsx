@@ -2,7 +2,8 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Message, MessageCopyButton, MessageEditButton, MessageMark } from "./message";
+import { Message, MessageMark } from "./message";
+import { MessageCopyButton, MessageEditButton } from "./message-actions";
 
 const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, "clipboard");
 afterEach(() => {

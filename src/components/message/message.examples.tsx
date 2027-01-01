@@ -6,7 +6,8 @@ import { EditorComposer } from "../../editor/composer";
 import { fromMarkdown } from "../../editor/codec/from-markdown";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
-import { Message, MessageEditButton, MessageMark } from "./message";
+import { Message, MessageMark } from "./message";
+import { MessageEditButton } from "./message-actions";
 import { MessageGroup } from "./message-group";
 import { Conversation } from "../conversation/conversation";
 

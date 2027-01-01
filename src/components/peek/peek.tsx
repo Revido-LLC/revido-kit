@@ -1,7 +1,8 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import {
   useCallback,
   useEffect,

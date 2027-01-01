@@ -7,7 +7,8 @@ import { sentTime } from "../../lib/format-date";
 import { useLocale } from "react-aria";
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChatSystemNotice } from "../chat/chat";
-import { Message, MessageCopyButton, type MessageProps } from "./message";
+import { Message, type MessageProps } from "./message";
+import { MessageCopyButton } from "./message-actions";
 
 export interface ConversationTurnMessage {
   id: string;

@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, m, useIsPresent, useReducedMotion } from "motion/react";
+import { AnimatePresence, useIsPresent, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import {
   useEffect,
   useRef,

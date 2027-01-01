@@ -302,3 +302,10 @@ it("has options of 44px high to press on touch screens, none wider than it is dr
   render(<SegmentedControl aria-label="View" value="a" onChange={() => {}} options={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} />);
   for (const option of screen.getAllByRole("radio")) expect(option).toHaveClass("relative", "pointer-coarse:before:bottom-full", "pointer-coarse:after:top-full", "pointer-coarse:after:inset-x-0");
 });
+
+it("does not change its own layout to measure it when it starts in the browser", () => {
+  const remove = vi.spyOn(Element.prototype, "removeAttribute");
+  render(<SegmentedControl aria-label="View" value="a" onChange={() => {}} options={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} />);
+  expect(remove.mock.calls.filter(([name]) => name === "data-overflow")).toEqual([]);
+  remove.mockRestore();
+});

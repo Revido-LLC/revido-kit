@@ -26,6 +26,11 @@ function Limited() {
 export const { meta, examples } = defineExamples(
   {
     component: "TagField",
+    samples: {
+      TagField: `const [tags, setTags] = useState(["Urgent", "Website"]);
+
+<TagField label="Tags" value={tags} onChange={setTags} />`,
+    },
     category: "forms",
     status: "beta",
     description: "Free-text list of short values: Enter, comma, Tab or paste turn text into removable tags.",

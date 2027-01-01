@@ -15,7 +15,7 @@
     {
       "path": "components/review-summary-button.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-summary-button\nimport { ReviewSummaryButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-summary-button\nimport { ReviewSummaryButton, ReviewRow, ReviewValues } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n      <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n    </ReviewRow>\n  );\n}\n"
     }
   ],
   "meta": {

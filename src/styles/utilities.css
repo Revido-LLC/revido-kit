@@ -150,7 +150,7 @@
   }
 }
 
-/* sm, md, lg and max-sm that follow the KitViewportScope around an element. Without a scope they follow the window. */
+/* sm, md, lg, max-sm and max-md that follow the KitViewportScope around an element. Without a scope they follow the window. */
 @custom-variant at-sm {
   @media (width >= 640px) {
     &:not(:where([data-slot="kit-viewport-scope"] *)) {
@@ -188,6 +188,17 @@
     }
   }
   @container kit-viewport (width < 640px) {
+    @slot;
+  }
+}
+
+@custom-variant below-md {
+  @media (width < 768px) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width < 768px) {
     @slot;
   }
 }

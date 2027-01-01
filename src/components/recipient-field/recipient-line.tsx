@@ -21,7 +21,7 @@ import { useRemoteOptions } from "../../lib/use-remote-options";
 import { renderSelectItems } from "../select/select";
 import { listBoxClassName, listBoxPopoverClassName } from "../../lib/list-box-styles";
 import { Spinner } from "../spinner/spinner";
-import { AnchoredTooltip } from "../tooltip/tooltip";
+import { AnchoredTooltip } from "../../lib/layer-tooltip";
 import { RecipientChip } from "./recipient-chip";
 import {
   formatRecipient, isEmailAddress, isFinishedEntry, mergeRecipients, parseRecipients, pastedEntries, recipientKey, recipientName, type Recipient,

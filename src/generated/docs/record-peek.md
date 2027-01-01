@@ -37,6 +37,26 @@ Read-only record panel on RecordDrawer; host drawer handover uses returnToWorksp
 | `onOpenWorkspaceIssue` | `((summary: RecordSummary, back: () => void) => boolean)` |  | Older name for `onOpenRelated`. |
 | `returnToWorkspace` | `{ title: string; onBack: () => void; }` |  | Goes back to the editable drawer this panel replaced. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { RecordPeek, type RecordSummary } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const summary: RecordSummary = { type: "project", id: "p1", title: "Website redesign", leading: { kind: "status", category: "todo" }, fields: [] };
+  const [open, setOpen] = useState<RecordSummary | null>(summary);
+
+  return (
+    <RecordPeek summary={open} loadDetail={async () => ({ status: "ok", detail: { sections: [] } })} onClose={() => setOpen(null)} />
+  );
+}
+```
+
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
@@ -48,7 +68,10 @@ Shows RecordPeek in the RecordRow pattern. Use it when composing that part of Re
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />
+const summary: RecordSummary = { type: "project", id: "p1", title: "Website redesign", leading: { kind: "status", category: "todo" }, fields: [] };
+const [open, setOpen] = useState<RecordSummary | null>(summary);
+
+<RecordPeek summary={open} loadDetail={async () => ({ status: "ok", detail: { sections: [] } })} onClose={() => setOpen(null)} />
 ```
 
 ## Tokens

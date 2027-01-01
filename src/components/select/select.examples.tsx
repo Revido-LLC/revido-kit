@@ -97,7 +97,12 @@ export const { meta, examples } = defineExamples(
             ? <Select className="w-(--size-step-44)" aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />
             : <Select className="w-(--size-step-52)" label="Owner" isRequired isInvalid errorMessage="Pick an owner." items={[{ id: "a", label: "Anna" }]} />} />
       ),
-      code: `<Select aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />`,
+      code: `<Select aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />
+
+<Select label="Owner" isRequired isInvalid errorMessage="Pick an owner." items={owners} />
+
+// Every field of this form is required, so none has a star.
+<Select label="Owner" isRequired hideRequiredMark items={owners} />`,
     },
     {
       name: "Hand-written sections",

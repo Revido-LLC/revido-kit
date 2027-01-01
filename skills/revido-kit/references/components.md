@@ -27,7 +27,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **DatePicker**: Dates in forms and filters (due date, invoice date). Not for: An always-visible month — use Calendar.
 - **EditableTitle**: Record names in peek / sheet headers. Not for: Ordinary form fields — use TextField.
 - **Editor** (`@revido/kit/editor`): Record descriptions, documents, and comment composers. Not for: Showing an email someone received or sent: use EmailMessage. The email profile is for writing one.
-- **FieldLabel**: Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields. Not for: Section titles or headings — use a heading.
+- **FieldLabel**: Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields. Not for: Section titles or headings — use a heading.
 - **FileDropZone**: Collect attachments or import files before application-owned upload. Not for: Upload progress and existing attachments need a separate file list.
 - **Input**: New forms: TextField (label, description, error wired by React Aria). Not for: Numbers with steppers or currency — use NumberField.
 - **Label**: Naming a form control — every input needs a visible label or an aria-label. Not for: Section titles or headings — use heading text styles.

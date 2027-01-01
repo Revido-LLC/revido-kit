@@ -36,6 +36,20 @@ application can supply the exact text to copy; do not use it for an unfinished r
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MessageCopyButton } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessageCopyButton text="Orders leave the same day." />
+  );
+}
+```
+
 See [Message](https://kit.revido.co/components/message.md) for the complete composition.
 
 ## Examples
@@ -47,7 +61,7 @@ Shows MessageCopyButton in the Message pattern. Use it when composing that part 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessageCopyButton text="The assistant answer" />
+<MessageCopyButton text="Orders leave the same day." />
 ```
 
 ## Tokens
@@ -76,7 +90,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -152,7 +166,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-copy-button/text-with-two-files` — The user text stays in its bubble; sent file cards follow below it. (documented: Prop attachments is not a literal or binding.)
+- `message-copy-button/sample` — A short, complete MessageCopyButton.
 
 ## Unsupported props
 

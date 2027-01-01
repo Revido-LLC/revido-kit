@@ -17,7 +17,7 @@
     {
       "path": "components/field-error.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+      "content": "\"use client\";\n\nimport { ColorField, Input } from \"react-aria-components\";\nimport { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvalidColor() {\n  return (\n  <ColorField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} isInvalid>\n    <FieldLabel>Brand color</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} placeholder=\"#4460E6\" />\n    </div>\n    <FieldDescription>Shown on your invoices.</FieldDescription>\n    <FieldError>Enter a full color code.</FieldError>\n  </ColorField>\n  );\n}"
     }
   ],
   "meta": {

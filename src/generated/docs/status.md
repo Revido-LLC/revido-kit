@@ -34,6 +34,25 @@ screen never picks a color by itself. For a kind instead of a state (a tag, a ty
 | `variant` | `"badge" \| "label"` | `` "label" for a workflow (a status with a `category`), otherwise "badge" `` | `badge` is a tinted chip, `label` a glyph or dot with plain text for dense lists. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Status, defineStatuses } from "@revido/kit";
+
+export function Example() {
+  const invoiceStatuses = defineStatuses({
+    draft: { label: "Draft", tone: "neutral" },
+    paid: { label: "Paid", tone: "success" },
+  });
+
+  return (
+    <Status of={invoiceStatuses} value="paid" />
+  );
+}
+```
+
 ## Examples
 
 ### One definition

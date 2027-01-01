@@ -12,7 +12,12 @@ function Demo({ readOnly = false }: { readOnly?: boolean }) {
 }
 
 export const { meta, examples } = defineExamples({
-  component: "PropertyEditor", category: "forms", status: "stable",
+  component: "PropertyEditor",
+  samples: {
+    PropertyEditor: `<PropertyEditor>
+  <Textarea aria-label="Notes" variant="ghost" defaultValue="Call the supplier on Monday." />
+</PropertyEditor>`,
+  }, category: "forms", status: "stable",
   description: "A compact rich-text rail value that expands on focus while keeping the editor and draft mounted.",
   preview: () => <Demo />,
   whenToUse: ["Steps or short rich-text notes in a PropertyField row.", "Keep the full editor optional by importing it from the Kit /editor entry."],

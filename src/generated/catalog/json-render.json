@@ -665,6 +665,7 @@
       "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.",
       "events": [
         "onConfirm",
+        "onError",
         "onCancel",
         "onOpenChange"
       ]
@@ -2686,7 +2687,7 @@
               2,
               3
             ],
-            "description": "Months shown side by side (1–3). Default 1.",
+            "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
             "default": 1
           },
           "showFooter": {
@@ -16392,6 +16393,11 @@
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
           },
+          "hasTouchArea": {
+            "type": "boolean",
+            "description": "Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around\nthe input, which then fills that element: set a width on the parent, not with `className`.",
+            "default": false
+          },
           "children": {
             "x-kit": "node"
           },
@@ -20465,6 +20471,11 @@
             "x-kit": "node",
             "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
           },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
+          },
           "id": {
             "type": "string"
           },
@@ -22496,6 +22507,11 @@
             ],
             "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
             "default": "default"
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -24372,7 +24388,7 @@
               2,
               3
             ],
-            "description": "Months shown side by side (1–3). Default 1.",
+            "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
             "default": 1
           },
           "showFooter": {
@@ -28288,6 +28304,11 @@
             ],
             "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
             "default": "control"
+          },
+          "hideRequiredMark": {
+            "type": "boolean",
+            "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+            "default": false
           },
           "id": {
             "type": "string"
@@ -36891,6 +36912,266 @@
   },
   "candidates": [
     {
+      "id": "accordion/sample",
+      "description": "A short, complete Accordion.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Accordion",
+            "props": {
+              "variant": "bordered"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "AccordionItem",
+            "props": {
+              "id": "delivery"
+            },
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "AccordionTrigger",
+            "props": {
+              "children": "Delivery"
+            }
+          },
+          "element-3": {
+            "type": "AccordionContent",
+            "props": {
+              "children": "Orders leave the same day."
+            }
+          },
+          "element-4": {
+            "type": "AccordionItem",
+            "props": {
+              "id": "returns"
+            },
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "AccordionTrigger",
+            "props": {
+              "children": "Returns"
+            }
+          },
+          "element-6": {
+            "type": "AccordionContent",
+            "props": {
+              "children": "Send items back within 30 days."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "accordion-content/sample",
+      "description": "A short, complete AccordionContent.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Accordion",
+            "props": {
+              "variant": "bordered"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "AccordionItem",
+            "props": {
+              "id": "delivery"
+            },
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "AccordionTrigger",
+            "props": {
+              "children": "Delivery"
+            }
+          },
+          "element-3": {
+            "type": "AccordionContent",
+            "props": {
+              "children": "Orders leave the same day."
+            }
+          },
+          "element-4": {
+            "type": "AccordionItem",
+            "props": {
+              "id": "returns"
+            },
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "AccordionTrigger",
+            "props": {
+              "children": "Returns"
+            }
+          },
+          "element-6": {
+            "type": "AccordionContent",
+            "props": {
+              "children": "Send items back within 30 days."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "accordion-item/sample",
+      "description": "A short, complete AccordionItem.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Accordion",
+            "props": {
+              "variant": "bordered"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "AccordionItem",
+            "props": {
+              "id": "delivery"
+            },
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "AccordionTrigger",
+            "props": {
+              "children": "Delivery"
+            }
+          },
+          "element-3": {
+            "type": "AccordionContent",
+            "props": {
+              "children": "Orders leave the same day."
+            }
+          },
+          "element-4": {
+            "type": "AccordionItem",
+            "props": {
+              "id": "returns"
+            },
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "AccordionTrigger",
+            "props": {
+              "children": "Returns"
+            }
+          },
+          "element-6": {
+            "type": "AccordionContent",
+            "props": {
+              "children": "Send items back within 30 days."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "accordion-trigger/sample",
+      "description": "A short, complete AccordionTrigger.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Accordion",
+            "props": {
+              "variant": "bordered"
+            },
+            "children": [
+              "element-1",
+              "element-4"
+            ]
+          },
+          "element-1": {
+            "type": "AccordionItem",
+            "props": {
+              "id": "delivery"
+            },
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "AccordionTrigger",
+            "props": {
+              "children": "Delivery"
+            }
+          },
+          "element-3": {
+            "type": "AccordionContent",
+            "props": {
+              "children": "Orders leave the same day."
+            }
+          },
+          "element-4": {
+            "type": "AccordionItem",
+            "props": {
+              "id": "returns"
+            },
+            "children": [
+              "element-5",
+              "element-6"
+            ]
+          },
+          "element-5": {
+            "type": "AccordionTrigger",
+            "props": {
+              "children": "Returns"
+            }
+          },
+          "element-6": {
+            "type": "AccordionContent",
+            "props": {
+              "children": "Send items back within 30 days."
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "address-fields/follows-the-country",
       "description": "The same component in four countries: NL splits house number and addition off the street, GB asks for a post town, the US adds a state list and ZIP code, JP a prefecture. Placeholders are real postcodes.",
       "spec": {
@@ -37058,6 +37339,36 @@
       }
     },
     {
+      "id": "amount/in-a-stat-and-a-table-cell#balance",
+      "description": "Shows in a stat and a table cell with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StatCard",
+            "props": {
+              "label": "Balance"
+            },
+            "slots": {
+              "value": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "Amount",
+            "props": {
+              "value": 1234.5,
+              "format": {
+                "style": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "amount/missing-value",
       "description": "Shows missing value with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
       "spec": {
@@ -37154,6 +37465,78 @@
       }
     },
     {
+      "id": "app-frame/sample",
+      "description": "A short, complete AppFrame.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "SidebarProvider",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "AppFrame",
+            "props": {},
+            "children": [
+              "element-2"
+            ],
+            "slots": {
+              "sidebar": "element-5"
+            }
+          },
+          "element-2": {
+            "type": "PageContent",
+            "props": {},
+            "children": [
+              "element-3"
+            ]
+          },
+          "element-3": {
+            "type": "Page",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "PageHeader",
+            "props": {
+              "title": "Projects"
+            }
+          },
+          "element-5": {
+            "type": "Sidebar",
+            "props": {
+              "aria-label": "Main"
+            },
+            "children": [
+              "element-6"
+            ]
+          },
+          "element-6": {
+            "type": "SidebarContent",
+            "props": {},
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
+            "type": "SidebarItem",
+            "props": {
+              "href": "/projects",
+              "isActive": true,
+              "children": "Projects"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "attachment-card/pdf-link",
       "description": "A type tile, middle-truncated name, and size form one accessible download link.",
       "spec": {
@@ -37222,6 +37605,84 @@
       }
     },
     {
+      "id": "attachment-chip/sample",
+      "description": "A short, complete AttachmentChip.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AttachmentChip",
+            "props": {
+              "item": {
+                "id": "report",
+                "name": "report.pdf",
+                "type": "application/pdf",
+                "size": 248000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "attachment-list/sample",
+      "description": "A short, complete AttachmentList.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AttachmentList",
+            "props": {
+              "items": [
+                {
+                  "id": "report",
+                  "name": "report.pdf",
+                  "type": "application/pdf",
+                  "size": 248000
+                },
+                {
+                  "id": "notes",
+                  "name": "notes.txt",
+                  "type": "text/plain",
+                  "size": 1200
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "attachment-preview/sample",
+      "description": "A short, complete AttachmentPreview.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AttachmentPreview",
+            "props": {
+              "item": {
+                "id": "notes",
+                "name": "notes.txt",
+                "type": "text/plain",
+                "size": 1200
+              },
+              "content": {
+                "kind": "text",
+                "text": "Call the supplier on Monday."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "audio-player/with-and-without-a-waveform",
       "description": "Peaks draw the real waveform. Without them the track is even.",
       "spec": {
@@ -37263,6 +37724,43 @@
             "props": {
               "label": "Expired recording",
               "downloadHref": "/recordings/voice-message.ogg"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "auth-layout/sample",
+      "description": "A short, complete AuthLayout.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "AuthLayout",
+            "props": {
+              "title": "Sign in",
+              "description": "Use your work email.",
+              "layout": "centered"
+            },
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "TextField",
+            "props": {
+              "label": "Email",
+              "type": "email"
+            }
+          },
+          "element-2": {
+            "type": "Button",
+            "props": {
+              "type": "submit",
+              "children": "Continue"
             }
           }
         }
@@ -37695,6 +38193,68 @@
                   "label": "REV-128"
                 }
               ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "breakdown/sample",
+      "description": "A short, complete Breakdown.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Breakdown",
+            "props": {
+              "aria-label": "Order total",
+              "lines": [
+                {
+                  "id": "price",
+                  "label": "Price",
+                  "value": "€ 100.00"
+                },
+                {
+                  "id": "vat",
+                  "label": "VAT",
+                  "value": "€ 21.00",
+                  "operator": "plus"
+                }
+              ],
+              "result": {
+                "id": "total",
+                "label": "Total",
+                "value": "€ 121.00"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bulk-action-bar/sample",
+      "description": "A short, complete BulkActionBar.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "BulkActionBar",
+            "props": {
+              "count": 3
+            },
+            "slots": {
+              "actions": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "size": "sm",
+              "children": "Archive"
             }
           }
         }
@@ -39667,6 +40227,108 @@
       }
     },
     {
+      "id": "chat-composer-shell/sample",
+      "description": "A short, complete ChatComposerShell.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ChatComposerShell",
+            "props": {},
+            "slots": {
+              "editor": "element-1",
+              "trailing": "element-2"
+            }
+          },
+          "element-1": {
+            "type": "Textarea",
+            "props": {
+              "aria-label": "Message"
+            }
+          },
+          "element-2": {
+            "type": "Button",
+            "props": {
+              "size": "sm",
+              "children": "Send"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-day-separator/sample",
+      "description": "A short, complete ChatDaySeparator.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ChatDaySeparator",
+            "props": {
+              "children": "Today"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-message-actions/sample",
+      "description": "A short, complete ChatMessageActions.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ChatMessageActions",
+            "props": {
+              "items": [
+                {
+                  "id": "copy",
+                  "label": "Copy"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-message-actions/disabled-actions",
+      "description": "Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ChatBubble",
+            "props": {
+              "messageId": "locked",
+              "sender": "Jan",
+              "time": "17:57",
+              "direction": "in",
+              "text": "A locked message"
+            },
+            "slots": {
+              "actions": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "ChatMessageActions",
+            "props": {
+              "replyDisabled": true,
+              "replyDisabledReason": "Conversation is archived"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "chat-message-group/email-message/email-and-chat-in-one-timeline#chat-message-group",
       "description": "The bubble is a chat message, the full-width layout is an email.",
       "spec": {
@@ -39698,6 +40360,24 @@
       }
     },
     {
+      "id": "chat-reaction-picker/sample",
+      "description": "A short, complete ChatReactionPicker.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ChatReactionPicker",
+            "props": {
+              "value": "👍",
+              "inline": true
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "chat-reply-preview/reply-and-media",
       "description": "Shows reply and media with ChatReplyPreview. Use it to place in ChatComposerShell.top while replying or editing.",
       "spec": {
@@ -39711,6 +40391,23 @@
               "sender": "Jan",
               "text": "The welcome screen preview",
               "media": "image"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-system-notice/sample",
+      "description": "A short, complete ChatSystemNotice.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ChatSystemNotice",
+            "props": {
+              "children": "Alex joined the conversation."
             }
           }
         }
@@ -39745,6 +40442,24 @@
               "time": "17:57",
               "text": "Your order is on its way.",
               "status": "read"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-unread-divider/sample",
+      "description": "A short, complete ChatUnreadDivider.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ChatUnreadDivider",
+            "props": {
+              "count": 3,
+              "children": "Unread messages"
             }
           }
         }
@@ -39996,6 +40711,53 @@
             "props": {
               "done": 2,
               "total": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chip/sample",
+      "description": "A short, complete Chip.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Chip",
+            "props": {
+              "children": "Alex"
+            },
+            "slots": {
+              "leading": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "Avatar",
+            "props": {
+              "name": "Alex",
+              "size": "xs"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "citation-marker/sample",
+      "description": "A short, complete CitationMarker.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "CitationMarker",
+            "props": {
+              "number": 1,
+              "title": "Delivery terms",
+              "passage": "Orders leave the same day.",
+              "locator": "Page 2"
             }
           }
         }
@@ -40942,6 +41704,24 @@
       }
     },
     {
+      "id": "command-trigger/sample",
+      "description": "A short, complete CommandTrigger.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "CommandTrigger",
+            "props": {
+              "label": "Search",
+              "shortcut": "⌘ K"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "comment-visibility-badge/comment-visibility#comment-visibility-badge",
       "description": "One warning-tinted lock badge. Authors pass onPress to toggle a root comment; inherited replies remain static with the same size and tone.",
       "spec": {
@@ -40971,6 +41751,33 @@
             "props": {
               "isInternal": true,
               "inherited": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "composer-surface/sample",
+      "description": "A short, complete ComposerSurface.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ComposerSurface",
+            "props": {
+              "header": "New message"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "Textarea",
+            "props": {
+              "aria-label": "Message",
+              "variant": "ghost"
             }
           }
         }
@@ -41205,6 +42012,107 @@
       }
     },
     {
+      "id": "conversation-row/sample",
+      "description": "A short, complete ConversationRow.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ListView",
+            "props": {
+              "aria-label": "Inbox"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "ConversationRow",
+            "props": {
+              "id": "alex",
+              "title": "Alex",
+              "preview": "Can we meet on Monday?",
+              "time": "10:24",
+              "isUnread": true
+            },
+            "slots": {
+              "leading": "element-2"
+            }
+          },
+          "element-2": {
+            "type": "Avatar",
+            "props": {
+              "name": "Alex"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "conversation-row/two-preview-lines",
+      "description": "`comfortable` shows more of the message where the list has room.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ListView",
+            "props": {
+              "aria-label": "Tickets",
+              "className": "w-full max-w-sm"
+            },
+            "children": [
+              "element-1",
+              "element-3"
+            ]
+          },
+          "element-1": {
+            "type": "ConversationRow",
+            "props": {
+              "id": "tom",
+              "density": "comfortable",
+              "title": "Tom Okafor",
+              "time": "09:15",
+              "preview": "The rear wheel makes a clicking noise when I ride uphill, and it gets louder in the lowest gear.",
+              "isWaiting": true
+            },
+            "slots": {
+              "leading": "element-2"
+            }
+          },
+          "element-2": {
+            "type": "Avatar",
+            "props": {
+              "size": "xl",
+              "name": "Tom Okafor"
+            }
+          },
+          "element-3": {
+            "type": "ConversationRow",
+            "props": {
+              "id": "ana",
+              "density": "comfortable",
+              "title": "Ana Lima",
+              "time": "Mon"
+            },
+            "slots": {
+              "leading": "element-4"
+            }
+          },
+          "element-4": {
+            "type": "Avatar",
+            "props": {
+              "size": "xl",
+              "name": "Ana Lima"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "count-chip/tones#count-chip",
       "description": "Neutral for a total, attention for what needs action, quiet for a total as plain text.",
       "spec": {
@@ -41310,6 +42218,25 @@
               "currency": "EUR",
               "isInvalid": true,
               "errorMessage": "Higher than the budget."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cursor-pagination/sample",
+      "description": "A short, complete CursorPagination.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "CursorPagination",
+            "props": {
+              "hasPrevious": true,
+              "hasNext": true,
+              "summary": "21–40 of 96"
             }
           }
         }
@@ -41461,6 +42388,51 @@
               "aria-label": "Dates",
               "variant": "ghost",
               "size": "compact"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "date-text/sample",
+      "description": "A short, complete DateText.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "DateText",
+            "props": {
+              "value": "2026-10-12T09:30:00Z",
+              "format": "dateTime",
+              "timeZone": "Europe/Amsterdam"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "description-list/sample",
+      "description": "A short, complete DescriptionList.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "DescriptionList",
+            "props": {
+              "items": [
+                {
+                  "term": "Status",
+                  "details": "Paid"
+                },
+                {
+                  "term": "Due date",
+                  "details": "12 October"
+                }
+              ]
             }
           }
         }
@@ -42710,6 +43682,43 @@
       }
     },
     {
+      "id": "editor-provider/sample",
+      "description": "A short, complete EditorProvider.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "EditorProvider",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "EditorReadOnly",
+            "props": {
+              "value": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Call the supplier."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "editor-read-only/portable-read-only-document",
       "description": "Shows portable read-only document with Editor. Use it for record descriptions, documents, and comment composers.",
       "spec": {
@@ -42918,7 +43927,7 @@
           "element-0": {
             "type": "FieldError",
             "props": {
-              "children": "Choose a billing contact before you send the invoice."
+              "children": "Choose a brand color before you send the invoice."
             }
           }
         }
@@ -42954,6 +43963,47 @@
             "props": {
               "label": "Attachments",
               "isDisabled": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "file-preview/sample",
+      "description": "A short, complete FilePreview.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "FilePreview",
+            "props": {
+              "src": "/files/report.pdf",
+              "name": "report.pdf",
+              "type": "application/pdf",
+              "maxPages": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "file-preview-dialog/sample",
+      "description": "A short, complete FilePreviewDialog.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "FilePreviewDialog",
+            "props": {
+              "isOpen": true,
+              "title": "Report",
+              "name": "report.pdf",
+              "src": "/files/report.pdf",
+              "type": "application/pdf"
             }
           }
         }
@@ -43179,6 +44229,33 @@
       }
     },
     {
+      "id": "hover-card/sample",
+      "description": "A short, complete HoverCard.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "HoverCard",
+            "props": {
+              "children": "Designer in the web team"
+            },
+            "slots": {
+              "trigger": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "Link",
+            "props": {
+              "href": "/people/alex",
+              "children": "Alex"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "icon/sizes-tones#xl",
       "description": "12 / 14 / 16 / 20 / 24px glyphs use non-scaling 1.25 / 1.5 / 1.75px strokes.",
       "spec": {
@@ -43274,6 +44351,126 @@
       }
     },
     {
+      "id": "image-viewer/sample",
+      "description": "A short, complete ImageViewer.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ImageViewer",
+            "props": {
+              "items": [
+                {
+                  "src": "/images/front.jpg",
+                  "alt": "Front of the house"
+                },
+                {
+                  "src": "/images/garden.jpg",
+                  "alt": "Garden"
+                }
+              ]
+            },
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "ImageViewerTrigger",
+            "props": {
+              "children": "View photos"
+            }
+          },
+          "element-2": {
+            "type": "ImageViewerCounter",
+            "props": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "image-viewer-counter/sample",
+      "description": "A short, complete ImageViewerCounter.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ImageViewer",
+            "props": {
+              "items": [
+                {
+                  "src": "/images/front.jpg",
+                  "alt": "Front of the house"
+                },
+                {
+                  "src": "/images/garden.jpg",
+                  "alt": "Garden"
+                }
+              ]
+            },
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "ImageViewerTrigger",
+            "props": {
+              "children": "View photos"
+            }
+          },
+          "element-2": {
+            "type": "ImageViewerCounter",
+            "props": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "image-viewer-trigger/sample",
+      "description": "A short, complete ImageViewerTrigger.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ImageViewer",
+            "props": {
+              "items": [
+                {
+                  "src": "/images/front.jpg",
+                  "alt": "Front of the house"
+                },
+                {
+                  "src": "/images/garden.jpg",
+                  "alt": "Garden"
+                }
+              ]
+            },
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "ImageViewerTrigger",
+            "props": {
+              "children": "View photos"
+            }
+          },
+          "element-2": {
+            "type": "ImageViewerCounter",
+            "props": {}
+          }
+        }
+      }
+    },
+    {
       "id": "inline-add-row/full-form-only",
       "description": "Shows full form only with InlineAddRow. Use it to create several child records using only their names.",
       "spec": {
@@ -43337,6 +44534,38 @@
             "props": {
               "tone": "success",
               "children": "Measurements complete"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "inline-status/meter-caption",
+      "description": "Shows meter caption with InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Meter",
+            "props": {
+              "label": "Planned progress",
+              "value": 11,
+              "size": "sm",
+              "showHeader": false,
+              "details": "11% of items complete"
+            },
+            "slots": {
+              "trailing": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "InlineStatus",
+            "props": {
+              "tone": "warning",
+              "tooltip": "Eight items are missing measurements.",
+              "children": "Partial · 8 missing"
             }
           }
         }
@@ -43975,6 +45204,44 @@
       }
     },
     {
+      "id": "kit-viewport-scope/sample",
+      "description": "A short, complete KitViewportScope.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "KitViewportScope",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "PageContent",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "Page",
+            "props": {},
+            "children": [
+              "element-3"
+            ]
+          },
+          "element-3": {
+            "type": "PageHeader",
+            "props": {
+              "title": "Projects"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "label/tone-and-size#default-label",
       "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
       "spec": {
@@ -44209,6 +45476,41 @@
       }
     },
     {
+      "id": "list-row-button/sample",
+      "description": "A short, complete ListRowButton.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ListRows",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "ListRowButton",
+            "props": {
+              "title": "Website redesign",
+              "description": "Waiting for review",
+              "meta": "Today"
+            }
+          },
+          "element-2": {
+            "type": "ListRowButton",
+            "props": {
+              "title": "Price list",
+              "description": "Updated by Alex",
+              "meta": "Monday"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "list-row-group/grouped#in-progress",
       "description": "Shows grouped with ListView. Use it for issue / task / lead lists with inline status and assignee.",
       "spec": {
@@ -44221,6 +45523,41 @@
             "props": {
               "label": "In progress",
               "count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "list-rows/sample",
+      "description": "A short, complete ListRows.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ListRows",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "ListRowButton",
+            "props": {
+              "title": "Website redesign",
+              "description": "Waiting for review",
+              "meta": "Today"
+            }
+          },
+          "element-2": {
+            "type": "ListRowButton",
+            "props": {
+              "title": "Price list",
+              "description": "Updated by Alex",
+              "meta": "Monday"
             }
           }
         }
@@ -44292,6 +45629,381 @@
               "title": "Fernwood",
               "subtitle": "INV-207",
               "trailing": "Due November 4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "map-area/sample",
+      "description": "A short, complete MapArea.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MapProvider",
+            "props": {
+              "apiKey": "your-maps-key",
+              "mapId": "your-map-id"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "MapView",
+            "props": {
+              "label": "Delivery stops",
+              "defaultCenter": {
+                "lat": 52.37,
+                "lng": 4.9
+              },
+              "defaultZoom": 12
+            },
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "MapArea",
+            "props": {
+              "label": "Centre",
+              "points": [
+                {
+                  "lat": 52.38,
+                  "lng": 4.88
+                },
+                {
+                  "lat": 52.38,
+                  "lng": 4.92
+                },
+                {
+                  "lat": 52.36,
+                  "lng": 4.9
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "map-area-editor/sample",
+      "description": "A short, complete MapAreaEditor.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MapProvider",
+            "props": {
+              "apiKey": "your-maps-key",
+              "mapId": "your-map-id"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "MapAreaEditor",
+            "props": {
+              "label": "Delivery area",
+              "value": [
+                {
+                  "lat": 52.38,
+                  "lng": 4.88
+                },
+                {
+                  "lat": 52.38,
+                  "lng": 4.92
+                },
+                {
+                  "lat": 52.36,
+                  "lng": 4.9
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "map-marker/sample",
+      "description": "A short, complete MapMarker.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MapProvider",
+            "props": {
+              "apiKey": "your-maps-key",
+              "mapId": "your-map-id"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "MapView",
+            "props": {
+              "label": "Delivery stops",
+              "defaultCenter": {
+                "lat": 52.37,
+                "lng": 4.9
+              },
+              "defaultZoom": 12
+            },
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "MapMarker",
+            "props": {
+              "position": {
+                "lat": 52.37,
+                "lng": 4.9
+              },
+              "label": "Warehouse",
+              "number": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "map-pin-picker/sample",
+      "description": "A short, complete MapPinPicker.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MapProvider",
+            "props": {
+              "apiKey": "your-maps-key",
+              "mapId": "your-map-id"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "MapPinPicker",
+            "props": {
+              "label": "Entrance",
+              "value": {
+                "lat": 52.37,
+                "lng": 4.9
+              },
+              "defaultCenter": {
+                "lat": 52.37,
+                "lng": 4.9
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "map-provider/sample",
+      "description": "A short, complete MapProvider.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MapProvider",
+            "props": {
+              "apiKey": "your-maps-key",
+              "mapId": "your-map-id"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "MapView",
+            "props": {
+              "label": "Delivery stops",
+              "defaultCenter": {
+                "lat": 52.37,
+                "lng": 4.9
+              },
+              "defaultZoom": 12
+            },
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "MapMarker",
+            "props": {
+              "position": {
+                "lat": 52.37,
+                "lng": 4.9
+              },
+              "label": "Warehouse",
+              "number": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "map-route/sample",
+      "description": "A short, complete MapRoute.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MapProvider",
+            "props": {
+              "apiKey": "your-maps-key",
+              "mapId": "your-map-id"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "MapView",
+            "props": {
+              "label": "Delivery stops",
+              "defaultCenter": {
+                "lat": 52.37,
+                "lng": 4.9
+              },
+              "defaultZoom": 12
+            },
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "MapRoute",
+            "props": {
+              "path": [
+                {
+                  "lat": 52.37,
+                  "lng": 4.9
+                },
+                {
+                  "lat": 52.38,
+                  "lng": 4.92
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "map-split/sample",
+      "description": "A short, complete MapSplit.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MapSplit",
+            "props": {
+              "listLabel": "Stops",
+              "mapLabel": "Map"
+            },
+            "slots": {
+              "list": "element-1",
+              "map": "element-3"
+            }
+          },
+          "element-1": {
+            "type": "ListRows",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "ListRowButton",
+            "props": {
+              "title": "Warehouse",
+              "description": "Station Road 12"
+            }
+          },
+          "element-3": {
+            "type": "MapProvider",
+            "props": {
+              "apiKey": "your-maps-key",
+              "mapId": "your-map-id"
+            },
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "MapView",
+            "props": {
+              "label": "Stops",
+              "defaultCenter": {
+                "lat": 52.37,
+                "lng": 4.9
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "map-view/sample",
+      "description": "A short, complete MapView.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MapProvider",
+            "props": {
+              "apiKey": "your-maps-key",
+              "mapId": "your-map-id"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "MapView",
+            "props": {
+              "label": "Delivery stops",
+              "defaultCenter": {
+                "lat": 52.37,
+                "lng": 4.9
+              },
+              "defaultZoom": 12
+            },
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "MapMarker",
+            "props": {
+              "position": {
+                "lat": 52.37,
+                "lng": 4.9
+              },
+              "label": "Warehouse",
+              "number": 1
             }
           }
         }
@@ -45026,6 +46738,105 @@
       }
     },
     {
+      "id": "message-copy-button/sample",
+      "description": "A short, complete MessageCopyButton.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MessageCopyButton",
+            "props": {
+              "text": "Orders leave the same day."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "message-edit-button/sample",
+      "description": "A short, complete MessageEditButton.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MessageEditButton",
+            "props": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "message-group/sample",
+      "description": "A short, complete MessageGroup.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MessageGroup",
+            "props": {
+              "copyText": "Orders leave the same day.",
+              "model": "Assistant",
+              "sentAt": "2026-10-12T09:30:00Z",
+              "timeZone": "UTC"
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "Message",
+            "props": {
+              "from": "assistant",
+              "author": "Assistant",
+              "children": "Orders leave the same day."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "message-mark/sample",
+      "description": "A short, complete MessageMark.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MessageMark",
+            "props": {
+              "tone": "brand"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "message-preview/sample",
+      "description": "A short, complete MessagePreview.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "MessagePreview",
+            "props": {
+              "heading": "Alex",
+              "text": "Can we meet on Monday?",
+              "supporting": "10:24"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "meter/threshold-with-a-percentage-scale",
       "description": "Shows threshold with a percentage scale with Meter. Use it for known progress against a positive maximum.",
       "spec": {
@@ -45291,6 +47102,37 @@
               "label": "Complete",
               "value": 100,
               "max": 100
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "model-picker/sample",
+      "description": "A short, complete ModelPicker.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ModelPicker",
+            "props": {
+              "value": "fast",
+              "models": [
+                {
+                  "id": "fast",
+                  "label": "Fast",
+                  "vendor": "Example",
+                  "description": "Short questions"
+                },
+                {
+                  "id": "thorough",
+                  "label": "Thorough",
+                  "vendor": "Example",
+                  "description": "Long documents"
+                }
+              ]
             }
           }
         }
@@ -45790,6 +47632,51 @@
             "props": {
               "title": "Clients",
               "count": 18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "page-edge/sample",
+      "description": "A short, complete PageEdge.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "PageContent",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "Page",
+            "props": {},
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "PageHeader",
+            "props": {
+              "title": "Hours"
+            }
+          },
+          "element-3": {
+            "type": "PageEdge",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "Callout",
+            "props": {
+              "title": "Hours are due on Friday"
             }
           }
         }
@@ -46648,6 +48535,24 @@
       }
     },
     {
+      "id": "person-name/sample",
+      "description": "A short, complete PersonName.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "PersonName",
+            "props": {
+              "name": "Alex",
+              "description": "Designer"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "phone-field/dutch-default-foreign-numbers-welcome",
       "description": "NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958` switches the picker to GB. Neighbours are pinned on top.",
       "spec": {
@@ -47010,6 +48915,61 @@
       }
     },
     {
+      "id": "project-card/project-context",
+      "description": "Shows project context with ProjectCard. Use it to show project summaries or metrics in a grid.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ProjectCard",
+            "props": {
+              "title": "Website",
+              "subtitle": "Revido",
+              "children": "Delivery team: 4 people"
+            },
+            "slots": {
+              "status": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "Badge",
+            "props": {
+              "tone": "success",
+              "children": "On track"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "property-editor/sample",
+      "description": "A short, complete PropertyEditor.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "PropertyEditor",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "Textarea",
+            "props": {
+              "aria-label": "Notes",
+              "variant": "ghost",
+              "defaultValue": "Call the supplier on Monday."
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "property-field/editable-text-property",
       "description": "Put any Kit input inside PropertyField to line it up with the other properties in a rail. Match htmlFor to the input's id so the label names it.",
       "spec": {
@@ -47200,6 +49160,23 @@
             "type": "PropertyValue",
             "props": {
               "children": "Harbor Studio"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "prose/sample",
+      "description": "A short, complete Prose.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Prose",
+            "props": {
+              "children": "Orders leave the same day."
             }
           }
         }
@@ -47602,6 +49579,96 @@
       }
     },
     {
+      "id": "recipient-field/sample",
+      "description": "A short, complete RecipientField.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RecipientField",
+            "props": {
+              "label": "To",
+              "defaultValue": [
+                {
+                  "email": "alex@example.com",
+                  "name": "Alex"
+                }
+              ],
+              "suggestions": [
+                {
+                  "email": "sam@example.com",
+                  "name": "Sam"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "recipient-fields/sample",
+      "description": "A short, complete RecipientFields.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RecipientFields",
+            "props": {
+              "defaultValue": {
+                "to": [
+                  {
+                    "email": "alex@example.com",
+                    "name": "Alex"
+                  }
+                ]
+              },
+              "suggestions": [
+                {
+                  "email": "sam@example.com",
+                  "name": "Sam"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "record-card/sample",
+      "description": "A short, complete RecordCard.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RecordCard",
+            "props": {
+              "summary": {
+                "type": "project",
+                "id": "p1",
+                "title": "Website redesign",
+                "identifier": "WEB-1",
+                "leading": {
+                  "kind": "status",
+                  "category": "in-progress"
+                },
+                "status": {
+                  "label": "In progress",
+                  "category": "in-progress"
+                },
+                "fields": []
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "record-chip/every-record-type",
       "description": "Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.",
       "spec": {
@@ -47615,6 +49682,34 @@
               "type": "feature",
               "displayId": "HBR-WEB-1",
               "label": "Navigation"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "record-chip/preview-and-loading",
+      "description": "Shows preview and loading with RecordChip. Use it for name a known, available record or person inside a message.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RecordChip",
+            "props": {
+              "type": "feature",
+              "label": "Navigation"
+            },
+            "slots": {
+              "preview": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "RecordPreview",
+            "props": {
+              "type": "feature",
+              "title": "Navigation"
             }
           }
         }
@@ -47907,6 +50002,77 @@
       }
     },
     {
+      "id": "record-list/sample",
+      "description": "A short, complete RecordList.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RecordList",
+            "props": {
+              "refs": [
+                {
+                  "type": "project",
+                  "id": "p1"
+                }
+              ],
+              "results": [
+                {
+                  "status": "ok",
+                  "summary": {
+                    "type": "project",
+                    "id": "p1",
+                    "title": "Website redesign",
+                    "identifier": "WEB-1",
+                    "leading": {
+                      "kind": "status",
+                      "category": "in-progress"
+                    },
+                    "status": {
+                      "label": "In progress",
+                      "category": "in-progress"
+                    },
+                    "fields": []
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "record-preview/sample",
+      "description": "A short, complete RecordPreview.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RecordPreview",
+            "props": {
+              "type": "Project",
+              "displayId": "WEB-1",
+              "title": "Website redesign",
+              "status": {
+                "label": "In progress",
+                "tone": "info"
+              },
+              "properties": [
+                {
+                  "label": "Owner",
+                  "value": "Alex"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "record-property-bar-end/record-inside-another-panel",
       "description": "Set embedded when the surface around it already owns focus and closing.",
       "spec": {
@@ -47962,6 +50128,37 @@
             "props": {
               "primary": {
                 "label": "Start build"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "record-row/sample",
+      "description": "A short, complete RecordRow.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "RecordRow",
+            "props": {
+              "summary": {
+                "type": "project",
+                "id": "p1",
+                "title": "Website redesign",
+                "identifier": "WEB-1",
+                "leading": {
+                  "kind": "status",
+                  "category": "in-progress"
+                },
+                "status": {
+                  "label": "In progress",
+                  "category": "in-progress"
+                },
+                "fields": []
               }
             }
           }
@@ -48277,6 +50474,248 @@
             "type": "CardContent",
             "props": {
               "children": "Launches in November."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "responsive-panel/sample",
+      "description": "A short, complete ResponsivePanel.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ResponsivePanel",
+            "props": {
+              "label": "Details",
+              "active": true
+            },
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "DescriptionList",
+            "props": {
+              "items": [
+                {
+                  "term": "Status",
+                  "details": "Paid"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "reveal/sample",
+      "description": "A short, complete Reveal.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Reveal",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "Callout",
+            "props": {
+              "title": "Your report is ready"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "review-row/sample",
+      "description": "A short, complete ReviewRow.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ReviewRow",
+            "props": {
+              "context": "Update the address"
+            },
+            "children": [
+              "element-1"
+            ],
+            "slots": {
+              "summary": "element-2"
+            }
+          },
+          "element-1": {
+            "type": "ReviewValues",
+            "props": {
+              "items": [
+                {
+                  "label": "Street",
+                  "value": "Station Road 12"
+                },
+                {
+                  "label": "City",
+                  "value": "Utrecht"
+                }
+              ]
+            }
+          },
+          "element-2": {
+            "type": "ReviewSummaryButton",
+            "props": {
+              "children": "New office address"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "review-row/rows-in-a-list",
+      "description": "Rows that share the frame of a Card have a line between them and no frame of their own.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Card",
+            "props": {
+              "padding": "none"
+            },
+            "children": [
+              "element-1",
+              "element-3"
+            ]
+          },
+          "element-1": {
+            "type": "ReviewRow",
+            "props": {
+              "selected": true,
+              "context": "Customer request",
+              "summary": "Prepared reply"
+            },
+            "slots": {
+              "review": "element-2"
+            }
+          },
+          "element-2": {
+            "type": "Button",
+            "props": {
+              "children": "Send reply"
+            }
+          },
+          "element-3": {
+            "type": "ReviewRow",
+            "props": {
+              "context": "Order change",
+              "summary": "Prepared order"
+            },
+            "slots": {
+              "review": "element-4"
+            }
+          },
+          "element-4": {
+            "type": "Button",
+            "props": {
+              "children": "Confirm order"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "review-summary-button/sample",
+      "description": "A short, complete ReviewSummaryButton.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ReviewRow",
+            "props": {
+              "context": "Update the address"
+            },
+            "children": [
+              "element-1"
+            ],
+            "slots": {
+              "summary": "element-2"
+            }
+          },
+          "element-1": {
+            "type": "ReviewValues",
+            "props": {
+              "items": [
+                {
+                  "label": "Street",
+                  "value": "Station Road 12"
+                },
+                {
+                  "label": "City",
+                  "value": "Utrecht"
+                }
+              ]
+            }
+          },
+          "element-2": {
+            "type": "ReviewSummaryButton",
+            "props": {
+              "children": "New office address"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "review-values/sample",
+      "description": "A short, complete ReviewValues.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ReviewRow",
+            "props": {
+              "context": "Update the address"
+            },
+            "children": [
+              "element-1"
+            ],
+            "slots": {
+              "summary": "element-2"
+            }
+          },
+          "element-1": {
+            "type": "ReviewValues",
+            "props": {
+              "items": [
+                {
+                  "label": "Street",
+                  "value": "Station Road 12"
+                },
+                {
+                  "label": "City",
+                  "value": "Utrecht"
+                }
+              ]
+            }
+          },
+          "element-2": {
+            "type": "ReviewSummaryButton",
+            "props": {
+              "children": "New office address"
             }
           }
         }
@@ -50492,6 +52931,160 @@
       }
     },
     {
+      "id": "sidebar-account/sample",
+      "description": "A short, complete SidebarAccount.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "SidebarProvider",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "Sidebar",
+            "props": {
+              "aria-label": "Main"
+            },
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "SidebarFooter",
+            "props": {},
+            "children": [
+              "element-3"
+            ]
+          },
+          "element-3": {
+            "type": "SidebarAccount",
+            "props": {
+              "name": "Alex",
+              "description": "alex@example.com"
+            },
+            "slots": {
+              "menu": "element-4"
+            }
+          },
+          "element-4": {
+            "type": "Menu",
+            "props": {
+              "aria-label": "Account"
+            },
+            "children": [
+              "element-5"
+            ]
+          },
+          "element-5": {
+            "type": "MenuItem",
+            "props": {
+              "id": "sign-out",
+              "children": "Sign out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sidebar-account/account-menu",
+      "description": "The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "SidebarFooter",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "SidebarAccount",
+            "props": {
+              "name": "Ada Lovelace",
+              "description": "Acme Logistics",
+              "aria-label": "Account menu for Ada Lovelace"
+            },
+            "slots": {
+              "menu": "element-2"
+            }
+          },
+          "element-2": {
+            "type": "Menu",
+            "props": {},
+            "children": [
+              "element-3"
+            ]
+          },
+          "element-3": {
+            "type": "MenuItem",
+            "props": {
+              "id": "logout",
+              "tone": "danger",
+              "children": "Log out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sidebar-action/sample",
+      "description": "A short, complete SidebarAction.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "SidebarProvider",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "Sidebar",
+            "props": {
+              "aria-label": "Main"
+            },
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "SidebarContent",
+            "props": {},
+            "children": [
+              "element-3"
+            ]
+          },
+          "element-3": {
+            "type": "SidebarAction",
+            "props": {
+              "href": "/invoices/new",
+              "children": "New invoice"
+            },
+            "slots": {
+              "icon": "element-4"
+            }
+          },
+          "element-4": {
+            "type": "Icon",
+            "props": {
+              "name": "plus"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sidebar-content/row-states",
       "description": "Pinned and disabled rows.",
       "spec": {
@@ -50570,6 +53163,50 @@
           "element-9": {
             "type": "SidebarToggle",
             "props": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "sidebar-footer/account-menu",
+      "description": "The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "SidebarFooter",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "SidebarAccount",
+            "props": {
+              "name": "Ada Lovelace",
+              "description": "Acme Logistics",
+              "aria-label": "Account menu for Ada Lovelace"
+            },
+            "slots": {
+              "menu": "element-2"
+            }
+          },
+          "element-2": {
+            "type": "Menu",
+            "props": {},
+            "children": [
+              "element-3"
+            ]
+          },
+          "element-3": {
+            "type": "MenuItem",
+            "props": {
+              "id": "logout",
+              "tone": "danger",
+              "children": "Log out"
+            }
           }
         }
       }
@@ -51602,6 +54239,35 @@
       }
     },
     {
+      "id": "stat-card/pressable-cards",
+      "description": "With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StatCard",
+            "props": {
+              "pressable": true,
+              "label": "Orders to process",
+              "value": "13"
+            },
+            "slots": {
+              "action": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "StatCardAction",
+            "props": {
+              "href": "/orders",
+              "children": "Process orders"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "stat-card/metrics-row#pipeline",
       "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       "spec": {
@@ -51653,6 +54319,63 @@
             "props": {
               "label": "Revenue",
               "value": "€1.284.500,00"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stat-card-action/sample",
+      "description": "A short, complete StatCardAction.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StatCard",
+            "props": {
+              "label": "Open invoices",
+              "value": "12"
+            },
+            "slots": {
+              "action": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "StatCardAction",
+            "props": {
+              "href": "/invoices",
+              "children": "View all"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stat-card-action/pressable-cards",
+      "description": "With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StatCard",
+            "props": {
+              "pressable": true,
+              "label": "Orders to process",
+              "value": "13"
+            },
+            "slots": {
+              "action": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "StatCardAction",
+            "props": {
+              "href": "/orders",
+              "children": "Process orders"
             }
           }
         }
@@ -51999,6 +54722,34 @@
                 "Configure webhooks",
                 "Verify events"
               ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "steps/sample",
+      "description": "A short, complete Steps.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Steps",
+            "props": {
+              "aria-label": "Order",
+              "steps": [
+                {
+                  "id": "address",
+                  "label": "Address"
+                },
+                {
+                  "id": "payment",
+                  "label": "Payment"
+                }
+              ],
+              "currentStep": "payment"
             }
           }
         }
@@ -52812,6 +55563,117 @@
       }
     },
     {
+      "id": "table-footer/sample",
+      "description": "A short, complete TableFooter.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Table",
+            "props": {
+              "aria-label": "Hours"
+            },
+            "children": [
+              "element-1",
+              "element-5",
+              "element-10"
+            ]
+          },
+          "element-1": {
+            "type": "TableHeader",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-3",
+              "element-4"
+            ]
+          },
+          "element-3": {
+            "type": "TableHead",
+            "props": {
+              "children": "Task"
+            }
+          },
+          "element-4": {
+            "type": "TableHead",
+            "props": {
+              "children": "Hours"
+            }
+          },
+          "element-5": {
+            "type": "TableBody",
+            "props": {},
+            "children": [
+              "element-6"
+            ]
+          },
+          "element-6": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-7",
+              "element-9"
+            ]
+          },
+          "element-7": {
+            "type": "TableCell",
+            "props": {},
+            "children": [
+              "element-8"
+            ]
+          },
+          "element-8": {
+            "type": "TableTitle",
+            "props": {
+              "detail": "Website redesign",
+              "children": "Design"
+            }
+          },
+          "element-9": {
+            "type": "TableCell",
+            "props": {
+              "children": "12"
+            }
+          },
+          "element-10": {
+            "type": "TableFooter",
+            "props": {},
+            "children": [
+              "element-11"
+            ]
+          },
+          "element-11": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-12",
+              "element-13"
+            ]
+          },
+          "element-12": {
+            "type": "TableCell",
+            "props": {
+              "children": "Total"
+            }
+          },
+          "element-13": {
+            "type": "TableCell",
+            "props": {
+              "children": "12"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "table-head/numeric-columns#total",
       "description": "Right-align numeric columns with align=\"end\" on both the heading and the cells; digits use tabular figures so they line up.",
       "spec": {
@@ -53274,6 +56136,117 @@
             "props": {
               "align": "end",
               "children": "12,50"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "table-title/sample",
+      "description": "A short, complete TableTitle.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Table",
+            "props": {
+              "aria-label": "Hours"
+            },
+            "children": [
+              "element-1",
+              "element-5",
+              "element-10"
+            ]
+          },
+          "element-1": {
+            "type": "TableHeader",
+            "props": {},
+            "children": [
+              "element-2"
+            ]
+          },
+          "element-2": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-3",
+              "element-4"
+            ]
+          },
+          "element-3": {
+            "type": "TableHead",
+            "props": {
+              "children": "Task"
+            }
+          },
+          "element-4": {
+            "type": "TableHead",
+            "props": {
+              "children": "Hours"
+            }
+          },
+          "element-5": {
+            "type": "TableBody",
+            "props": {},
+            "children": [
+              "element-6"
+            ]
+          },
+          "element-6": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-7",
+              "element-9"
+            ]
+          },
+          "element-7": {
+            "type": "TableCell",
+            "props": {},
+            "children": [
+              "element-8"
+            ]
+          },
+          "element-8": {
+            "type": "TableTitle",
+            "props": {
+              "detail": "Website redesign",
+              "children": "Design"
+            }
+          },
+          "element-9": {
+            "type": "TableCell",
+            "props": {
+              "children": "12"
+            }
+          },
+          "element-10": {
+            "type": "TableFooter",
+            "props": {},
+            "children": [
+              "element-11"
+            ]
+          },
+          "element-11": {
+            "type": "TableRow",
+            "props": {},
+            "children": [
+              "element-12",
+              "element-13"
+            ]
+          },
+          "element-12": {
+            "type": "TableCell",
+            "props": {
+              "children": "Total"
+            }
+          },
+          "element-13": {
+            "type": "TableCell",
+            "props": {
+              "children": "12"
             }
           }
         }
@@ -53796,6 +56769,27 @@
       }
     },
     {
+      "id": "tag-field/sample",
+      "description": "A short, complete TagField.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TagField",
+            "props": {
+              "label": "Tags",
+              "value": [
+                "Urgent",
+                "Website"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "textarea/rows#short-reply",
       "description": "`rows` sets how many lines the empty field has room for. Without it the field starts at one line. Both grow with their text.",
       "spec": {
@@ -53903,6 +56897,35 @@
       }
     },
     {
+      "id": "text-field/label-action",
+      "description": "`labelAction` sits at the end of the label row, for a secondary action such as a password reset link.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TextField",
+            "props": {
+              "label": "Password",
+              "type": "password"
+            },
+            "slots": {
+              "labelAction": "element-1"
+            }
+          },
+          "element-1": {
+            "type": "Link",
+            "props": {
+              "size": "label",
+              "href": "/forgot-password",
+              "children": "Forgot password?"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "text-field/units-inside-the-field",
       "description": "`startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName=\"text-end\"`. Single-line only. For parsed money use NumberField.",
       "spec": {
@@ -53964,6 +56987,93 @@
       }
     },
     {
+      "id": "thread-header/sample",
+      "description": "A short, complete ThreadHeader.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ThreadHeader",
+            "props": {
+              "title": "Alex",
+              "description": "Last seen today"
+            },
+            "slots": {
+              "leading": "element-1",
+              "actions": "element-2"
+            }
+          },
+          "element-1": {
+            "type": "Avatar",
+            "props": {
+              "name": "Alex"
+            }
+          },
+          "element-2": {
+            "type": "Button",
+            "props": {
+              "size": "sm",
+              "children": "Assign"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tier-stepper/sample",
+      "description": "A short, complete TierStepper.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TierStepper",
+            "props": {
+              "label": "Seats",
+              "value": 10,
+              "options": [
+                {
+                  "value": 5,
+                  "label": "5 seats"
+                },
+                {
+                  "value": 10,
+                  "label": "10 seats"
+                },
+                {
+                  "value": 25,
+                  "label": "25 seats"
+                }
+              ],
+              "minReason": "5 seats is the smallest plan",
+              "maxReason": "Contact us for more than 25 seats"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "time-field/sample",
+      "description": "A short, complete TimeField.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TimeField",
+            "props": {
+              "label": "Start time",
+              "description": "In your own time zone"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "timeline/invoice-history",
       "description": "Pass plain event objects with a date; each row shows who did what and how long ago.",
       "spec": {
@@ -54019,6 +57129,32 @@
                 "action": "moved this task to review",
                 "createdAt": "2026-10-12T10:00:00Z"
               }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "time-slot-picker/sample",
+      "description": "A short, complete TimeSlotPicker.",
+      "spec": {
+        "kitVersion": "0.43.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TimeSlotPicker",
+            "props": {
+              "label": "Choose a time",
+              "slots": [
+                {
+                  "start": "2026-10-12T09:00:00Z"
+                },
+                {
+                  "start": "2026-10-12T14:30:00Z"
+                }
+              ],
+              "timeZone": "Europe/Amsterdam"
             }
           }
         }

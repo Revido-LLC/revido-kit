@@ -9,6 +9,15 @@ const report: AttachmentItem = { id: "report", name: "quarterly-financial-report
 export const { meta, examples } = defineExamples(
   {
     component: "AttachmentChip",
+    samples: {
+      AttachmentChip: `<AttachmentChip item={{ id: "report", name: "report.pdf", type: "application/pdf", size: 248000 }} />`,
+      AttachmentList: `<AttachmentList
+  items={[
+    { id: "report", name: "report.pdf", type: "application/pdf", size: 248000 },
+    { id: "notes", name: "notes.txt", type: "text/plain", size: 1200 },
+  ]}
+/>`,
+    },
     category: "data-display",
     status: "beta",
     description: "Compact draft chips and sent file cards with type and size.",

@@ -18,6 +18,7 @@ import {
   type ListBoxItemProps,
   type SelectProps as AriaSelectProps,
 } from "react-aria-components";
+import { unmarkedLabel, type RequiredMarkProps } from "../../lib/required-mark";
 import { cn } from "../../lib/cn";
 import { touchTarget, type ControlShape, type ControlVariant } from "../../lib/control-styles";
 import { listBoxClassName, listBoxPopoverClassName } from "../../lib/list-box-styles";
@@ -180,7 +181,7 @@ export interface SelectProps
       | "selectedKey" | "defaultSelectedKey" | "onSelectionChange"
       | "className" | "children" | "style" | "value" | "defaultValue" | "onChange" | "selectionMode" | "placeholder"
     >,
-    FieldChromeProps {
+    FieldChromeProps, RequiredMarkProps {
   ref?: Ref<HTMLDivElement>;
   /** Classes for the root (label + trigger + help). */
   className?: string;
@@ -230,6 +231,7 @@ export function Select({
   variant = "default",
   shape = "control",
   label,
+  hideRequiredMark = false,
   description,
   errorMessage,
   ...props
@@ -247,7 +249,7 @@ export function Select({
       data-slot="select"
       className={cn("group/select", fieldStyles.root, className)}
     >
-      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {label ? <FieldLabel className={hideRequiredMark ? unmarkedLabel : undefined}>{label}</FieldLabel> : null}
       <AriaButton
         data-slot="select-trigger"
         className={cn(

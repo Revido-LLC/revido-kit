@@ -41,6 +41,26 @@ navigation: that is `SidebarItem`.
 | `description` | `ReactNode` |  | Optional second line under the name (company, role, email). |
 | `isPending` | `boolean` | `false` | A menu action such as sign-out is running: shows a spinner. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { SidebarAccount, SidebarProvider, Sidebar, SidebarFooter, Menu, MenuItem } from "@revido/kit";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <Sidebar aria-label="Main">
+        <SidebarFooter>
+          <SidebarAccount name="Alex" description="alex@example.com" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
+        </SidebarFooter>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+```
+
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
@@ -82,7 +102,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -143,4 +163,5 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-account/expanded` — 32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows. (documented: Example requires local variables, functions or state.)
+- `sidebar-account/sample` — A short, complete SidebarAccount.
+- `sidebar-account/account-menu` — The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.

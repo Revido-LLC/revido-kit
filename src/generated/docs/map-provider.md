@@ -32,6 +32,24 @@ in the language of the Kit locale; pages without a map download nothing.
 | `children` (required) | `ReactNode` |  | The part of the app that shows maps. Wrapping the whole app costs nothing: Google's code loads with the first map. |
 | `mapId` (required) | `string` |  | Map ID from the Google Cloud console. Markers need one; its style may follow light and dark mode. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapProvider, MapView, MapMarker } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapMarker position={{ lat: 52.37, lng: 4.9 }} label="Warehouse" number={1} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Without a key
@@ -67,7 +85,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -103,4 +121,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-provider/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+- `map-provider/sample` — A short, complete MapProvider.

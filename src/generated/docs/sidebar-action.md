@@ -37,6 +37,24 @@ button with the name in a tooltip. Use at most one. Not for navigation to a list
 | `href` | `string` |  | Navigate through the Kit router. |
 | `onPress` | `(() => void)` |  | Run an in-app action instead of navigating. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { SidebarAction, SidebarProvider, Sidebar, SidebarContent, Icon } from "@revido/kit";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <Sidebar aria-label="Main">
+        <SidebarContent><SidebarAction href="/invoices/new" icon={<Icon name="plus" />}>New invoice</SidebarAction></SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+```
+
 See [Sidebar](https://kit.revido.co/components/sidebar.md) for the complete composition.
 
 ## Examples
@@ -74,7 +92,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -128,7 +146,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `sidebar-action/expanded` — 32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows. (documented: Example requires local variables, functions or state.)
+- `sidebar-action/sample` — A short, complete SidebarAction.
 
 ## Unsupported props
 

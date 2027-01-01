@@ -44,6 +44,22 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
 | `replyShortcut` | `boolean` |  | Opt in to R on the focused bubble. Never intercepts nested controls/editors. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { ChatMessageActions, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ChatMessageActions onReply={() => toast("Reply")} items={[{ id: "copy", label: "Copy", onPress: () => toast("Copied") }]} />
+  );
+}
+```
+
 ## Examples
 
 ### Message actions
@@ -75,7 +91,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -381,7 +397,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-message-actions/message-actions` — Shows message actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow. (documented: Prop actions is not a literal or binding.)
+- `chat-message-actions/sample` — A short, complete ChatMessageActions.
+- `chat-message-actions/disabled-actions` — Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.
 
 ## Unsupported props
 

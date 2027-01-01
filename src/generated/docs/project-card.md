@@ -152,6 +152,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `project-card/project-metrics` — Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.
+- `project-card/project-context` — Shows project context with ProjectCard. Use it to show project summaries or metrics in a grid.
 
 ## Unsupported props
 

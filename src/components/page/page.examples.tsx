@@ -150,6 +150,14 @@ export const { meta, examples } = defineExamples(
       </div>
     ),
     component: "Page",
+    samples: {
+      PageEdge: `<PageContent>
+  <Page>
+    <PageHeader title="Hours" />
+    <PageEdge><Callout title="Hours are due on Friday" /></PageEdge>
+  </Page>
+</PageContent>`,
+    },
     keyboard: ["The layout adds no focus stop; Tab follows links and controls supplied in its slots."],
     subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageEdge", "PageInset", "PageSummary", "PageCount"],
     category: "layout",

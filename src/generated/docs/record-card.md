@@ -32,6 +32,20 @@ Single-record answer with up to three summary fields. Boards should keep KanbanC
 | `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record card; use compact in dense lists and default or comfortable where space allows. |
 | `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when the card is pressed. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordCard } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecordCard summary={{ type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] }} />
+  );
+}
+```
+
 See [RecordRow](https://kit.revido.co/components/record-row.md) for the complete composition.
 
 ## Examples
@@ -43,7 +57,7 @@ Shows RecordCard in the RecordRow pattern. Use it when composing that part of Re
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordCard summary={recordSummary} />
+<RecordCard summary={{ type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] }} />
 ```
 
 ## Tokens
@@ -66,7 +80,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -446,7 +460,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `record-card/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-card/sample` — A short, complete RecordCard.
 
 ## Unsupported props
 

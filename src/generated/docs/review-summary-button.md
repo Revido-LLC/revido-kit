@@ -41,6 +41,22 @@ Multiline prepared content opener. A control-shaped focus/hover surface, separat
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ReviewSummaryButton, ReviewRow, ReviewValues } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+      <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+    </ReviewRow>
+  );
+}
+```
+
 See [ReviewRow](https://kit.revido.co/components/review-row.md) for the complete composition.
 
 ## Examples
@@ -52,7 +68,9 @@ Shows ReviewSummaryButton in the ReviewRow pattern. Use it when composing that p
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>
+<ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+  <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+</ReviewRow>
 ```
 
 ## Tokens
@@ -68,7 +86,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -258,7 +276,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `review-summary-button/wide-and-narrow` — Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values. (documented: Prop context is not a literal or binding.)
+- `review-summary-button/sample` — A short, complete ReviewSummaryButton.
 
 ## Unsupported props
 

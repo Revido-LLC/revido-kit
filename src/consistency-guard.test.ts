@@ -89,7 +89,6 @@ describe("surface tier contract", () => {
     "sheet/sheet": ["overlay"],
     "record-drawer/record-drawer": ["overlay"],
     "peek/peek": ["overlay"],
-    "tooltip/tooltip": ["popover"],
     "command/command": ["popover"],
     "data-table/data-table": ["header", "row", "groupHeader", "footer"],
     "data-grid/data-grid": ["header", "row"],
@@ -105,6 +104,9 @@ describe("surface tier contract", () => {
     // Select, ComboBox, MultiComboBox and RecipientField share one list surface.
     expect(source("lib/list-box-styles.ts")).toContain("surfaceTier.popover");
     for (const path of ["select/select", "combobox/combobox", "multi-combobox/multi-combobox", "recipient-field/recipient-line"]) expect(source(`components/${path}.tsx`), path).toContain("className={listBoxPopoverClassName}");
+    // Every tooltip shares one surface.
+    expect(source("lib/layer-tooltip.tsx")).toContain("surfaceTier.popover");
+    expect(source("components/tooltip/tooltip.tsx")).toContain("className={cn(tooltipSurface(size), className)}");
     expect(surfaceTier.control).toBe("bg-background-control");
     expect(surfaceTier.overlay).toBe("bg-background-dialog");
     expect(tableStyle.header).toBe("bg-background-input-subtle text-xs font-medium text-foreground-tertiary");

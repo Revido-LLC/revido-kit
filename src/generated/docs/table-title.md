@@ -30,6 +30,24 @@ First cell of a row that carries two lines: the title, a Link or text, over a qu
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { TableTitle, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableFooter } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Table aria-label="Hours">
+      <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>
+      <TableBody><TableRow><TableCell><TableTitle detail="Website redesign">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>
+      <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>
+    </Table>
+  );
+}
+```
+
 See [Table](https://kit.revido.co/components/table.md) for the complete composition.
 
 ## Examples
@@ -74,7 +92,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -112,7 +130,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `table-title/in-a-card-with-two-lines-per-row` — Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar. (documented: Mixed text and element children need explicit slots.)
+- `table-title/sample` — A short, complete TableTitle.
 
 ## Unsupported props
 

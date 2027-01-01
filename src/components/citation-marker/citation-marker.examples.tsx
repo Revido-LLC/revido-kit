@@ -14,6 +14,9 @@ function CitationExample() {
 
 export const { meta, examples } = defineExamples({
   component: "CitationMarker",
+  samples: {
+    CitationMarker: `<CitationMarker number={1} title="Delivery terms" passage="Orders leave the same day." locator="Page 2" onOpen={() => toast("Source opened")} />`,
+  },
   category: "data-display",
   status: "beta",
   description: "A numbered source button with a quoted HoverCard preview and an open action.",

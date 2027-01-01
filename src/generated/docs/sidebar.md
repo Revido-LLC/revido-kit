@@ -12,7 +12,8 @@ rail (`--sidebar-width-collapsed`) where every item keeps its label as a
 tooltip. A collapsed sidebar can *peek* — open at full width over the
 content — from a section icon; it closes on Escape, on leaving it or after
 navigating.
-Below the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.
+Below the md breakpoint (of the window, or of the `KitViewportScope` around it) it renders as an off-canvas sheet
+opened by `SidebarTrigger`; items close it after navigating.
 
 Compose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /
 `SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a

@@ -16,6 +16,9 @@ export const { meta, examples } = defineExamples(
       />
     ),
     component: "StatCard",
+    samples: {
+      StatCardAction: `<StatCard label="Open invoices" value="12" action={<StatCardAction href="/invoices">View all</StatCardAction>} />`,
+    },
     keyboard: ["The metric card itself is not a focus stop. Tab reaches StatCardAction when present; Enter or Space activates its button, and Enter follows its link."],
     subcomponents: ["StatCardAction"],
     category: "data-display",

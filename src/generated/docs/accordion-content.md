@@ -39,6 +39,29 @@ wired by React Aria from the surrounding Disclosure.
 | `render` | `DOMRenderFunction<"div", DisclosurePanelRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `role` | `"group" \| "region"` | `'group'` | The accessibility role for the disclosure's panel. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AccordionContent, Accordion, AccordionItem, AccordionTrigger } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Accordion variant="bordered">
+      <AccordionItem id="delivery">
+        <AccordionTrigger>Delivery</AccordionTrigger>
+        <AccordionContent>Orders leave the same day.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem id="returns">
+        <AccordionTrigger>Returns</AccordionTrigger>
+        <AccordionContent>Send items back within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
 See [Accordion](https://kit.revido.co/components/accordion.md) for the complete composition.
 
 ## Examples
@@ -81,7 +104,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -115,7 +138,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `accordion-content/variants` — Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content. (documented: Element props require an app binding or do not satisfy the exported props schema.)
+- `accordion-content/sample` — A short, complete AccordionContent.
 
 ## Unsupported props
 

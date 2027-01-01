@@ -1,9 +1,8 @@
 "use client";
 
-import { parseTime } from "@internationalized/date";
 import { I18nProvider } from "react-aria-components";
 import { defineExamples } from "../../lib/examples";
-import { TimeField } from "./time-field";
+import { parseTime, TimeField } from "./index";
 
 const GRANULARITIES = ["hour", "minute", "second"] as const;
 const HOUR_CYCLES = ["12", "24"] as const;
@@ -12,6 +11,9 @@ const SIZES = ["sm", "md", "lg"] as const;
 export const { meta, examples } = defineExamples(
   {
     component: "TimeField",
+    samples: {
+      TimeField: `<TimeField label="Start time" description="In your own time zone" />`,
+    },
     category: "forms",
     status: "beta",
     description: "A labelled time-of-day field with editable hour, minute and second segments.",
@@ -55,13 +57,15 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Labelled time",
-      description: "A visible label, an optional description and the editable segments.",
+      description: "A visible label, an optional description and the editable segments. `parseTime`, also from `@revido/kit`, makes the value from a text such as `09:30`.",
       render: () => (
         <I18nProvider locale="en-US">
           <TimeField label="Starts at" description="Local time with a hint under the field." defaultValue={parseTime("09:30")} />
         </I18nProvider>
       ),
-      code: `<TimeField label="Starts at" description="Local time" value={time} onChange={setTime} />`,
+      code: `const [time, setTime] = useState<Time | null>(parseTime("09:30"));
+
+<TimeField label="Starts at" description="Local time" value={time} onChange={setTime} />`,
     },
     {
       name: "Granularity",

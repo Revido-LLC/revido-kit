@@ -25,6 +25,13 @@ function PreviewDemo({ variants }: { variants: Array<{ label: string; item: Atta
 export const { meta, examples } = defineExamples(
   {
     component: "AttachmentPreview",
+    samples: {
+      AttachmentPreview: `<AttachmentPreview
+  item={{ id: "notes", name: "notes.txt", type: "text/plain", size: 1200 }}
+  content={{ kind: "text", text: "Call the supplier on Monday." }}
+  onOpenChange={() => {}}
+/>`,
+    },
     category: "overlays",
     status: "beta",
     description: "A focused dialog that previews app-supplied file content from a conversation attachment.",

@@ -69,6 +69,8 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const pathOf = (name: string) => name === component.component ? undefined : relatedComponentPath(name, registry.components);
 
   const recipe = component.examples.find(example => 'recipe' in example && typeof example.recipe === 'string');
+  // Code that is complete as it is, where no example of the registry is.
+  const sample = 'sample' in component && typeof component.sample === 'string' ? { name: 'Complete code', description: 'Paste it into your app as it is.', code: component.sample.trim() } : undefined;
   const examples = component.examples.map((example, index): ExampleItem => ({
     name: example.name,
     description: exampleWords(example.description),
@@ -80,7 +82,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const controls = isDrawnOnly(slug) ? {} : component.controls as unknown as PreviewControls;
   const hasControls = Object.keys(controls).length > 0;
   // "ChatSystemNotice part" is the part without the thing it belongs to. The stage shows it in place.
-  const shown = [...(hasControls ? examples : ownStage ? examples.filter(example => !example.name.endsWith(' part')) : examples.slice(1)), ...(SITE_EXAMPLES[slug] ? [SITE_EXAMPLES[slug]] : [])];
+  const shown = [...(hasControls ? examples : ownStage ? examples.filter(example => !example.name.endsWith(' part')) : examples.slice(1)), ...(SITE_EXAMPLES[slug] ? [SITE_EXAMPLES[slug]] : []), ...(sample ? [sample] : [])];
   const halves = halfWidth(slug, shown.map(example => example.name));
   const listed = shown.map((example, index): ExampleItem => ({ ...example, isHalf: halves[index] }));
 
@@ -126,7 +128,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       <ComponentHeader
         component={current}
         line={line}
-        actions={<AgentMenu slug={slug} name={component.component} description={component.description} importLine={importLine} example={recipe && 'recipe' in recipe ? {name: recipe.name, code: String(recipe.recipe)} : undefined} />}
+        actions={<AgentMenu slug={slug} name={component.component} description={component.description} importLine={importLine} example={recipe && 'recipe' in recipe ? {name: recipe.name, code: String(recipe.recipe)} : sample} />}
       />
       <ComponentPreview
         slug={slug}

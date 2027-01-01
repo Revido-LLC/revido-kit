@@ -35,6 +35,20 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
 | `mention` | `boolean` | `false` | Treat the trigger as a mention when its loaded preview describes the linked entity. |
 | `triggerOpensDialog` | `boolean` | `true` | Whether activating a mention trigger opens a dialog; set false for a hover-only preview. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { HoverCard, Link } from "@revido/kit";
+
+export function Example() {
+  return (
+    <HoverCard trigger={<Link href="/people/alex">Alex</Link>}>Designer in the web team</HoverCard>
+  );
+}
+```
+
 ## Examples
 
 ### Mention preview
@@ -71,7 +85,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -126,4 +140,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `hover-card/mention-preview` — Shows mention preview with HoverCard. Use it to show a read-only record preview from a mention or row. (documented: Prop trigger is not a literal or binding.)
+- `hover-card/sample` — A short, complete HoverCard.

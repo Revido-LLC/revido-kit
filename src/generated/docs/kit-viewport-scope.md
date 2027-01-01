@@ -8,9 +8,10 @@
 - Live docs: https://kit.revido.co/components/kit-viewport-scope
 
 Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that
-part. `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`, `FilterButton` and
-`DisplayOptions` inside it follow the region; without it they follow the window. Layers that open over the page
-still follow the window, because they have all of it. Write `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` for the
+part. `AppFrame`, `Sidebar`, `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`,
+`ResponsivePanel`, `FilterButton` and `DisplayOptions` inside it follow the region; without it they follow the window.
+A `Sheet` slides in over the region instead of over the window. Other layers (Dialog, Popover, Menu) still have the
+whole window. What is `fixed` inside stays in the region as well. Write `at-sm:`, `at-md:`, `at-lg:`, `below-sm:` and `below-md:` for the
 same in your own classes: they follow the region in a scope, and the window elsewhere.
 
 ## When to use
@@ -32,6 +33,22 @@ same in your own classes: they follow the region in a scope, and the window else
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The app or screen that takes its layout from the width of this region. |
 | `className` | `string` |  | Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { KitViewportScope, PageContent, Page, PageHeader } from "@revido/kit";
+
+export function Example() {
+  return (
+    <KitViewportScope>
+      <PageContent><Page><PageHeader title="Projects" /></Page></PageContent>
+    </KitViewportScope>
+  );
+}
+```
 
 ## Examples
 
@@ -58,7 +75,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -88,4 +105,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `kit-viewport-scope/an-app-in-a-narrow-column` — The bar shows its phone layout on a wide screen too: a link back, and the actions as icons beside the title. (documented: Prop crumbs is not a literal or binding.)
+- `kit-viewport-scope/sample` — A short, complete KitViewportScope.

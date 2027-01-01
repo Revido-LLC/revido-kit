@@ -39,6 +39,14 @@ function ChooseStatus() {
 export const { meta, examples } = defineExamples(
   {
     component: "Status",
+    samples: {
+      Status: `const invoiceStatuses = defineStatuses({
+  draft: { label: "Draft", tone: "neutral" },
+  paid: { label: "Paid", tone: "success" },
+});
+
+<Status of={invoiceStatuses} value="paid" />`,
+    },
     category: "data-display",
     status: "stable",
     description: "Shows a status from one defineStatuses, so its words and color are the same on every screen.",

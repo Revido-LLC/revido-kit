@@ -66,6 +66,34 @@ label/empty-state props still take precedence. The complete catalog is in
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { DataGrid, EmptyState } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [rows, setRows] = useState([{ id: "1", name: "Design", hours: 12 }, { id: "2", name: "Build", hours: 30 }]);
+
+  return (
+    <DataGrid
+      aria-label="Hours"
+      data={rows}
+      columns={[
+        { id: "name", header: "Task", kind: "text", getValue: (row) => row.name },
+        { id: "hours", header: "Hours", kind: "number", getValue: (row) => row.hours },
+      ]}
+      emptyState={<EmptyState density="compact" icon="inbox" title="No tasks yet" description="Add a task to plan hours." />}
+      onCellCommit={async ({ rowId, columnId, value }) => setRows(rows.map((row) => (row.id === rowId ? { ...row, [columnId]: value } : row)))}
+    />
+  );
+}
+```
+
 ## Examples
 
 ### All column kinds

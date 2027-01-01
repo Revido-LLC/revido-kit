@@ -143,7 +143,6 @@ const PRIVATE_IMPORTS = [
   "radio-card > radio-group/radio-group: radioCircleClassName",
   "radio-group > field/field: FieldHelp",
   "recipient-field > select/select: renderSelectItems",
-  "recipient-field > tooltip/tooltip: AnchoredTooltip",
   "search-field > field/field: FieldHelp",
   "search-field > filter-bar/view-controls.demo: DEMO_FIELDS",
   "select > field/field: FieldHelp",

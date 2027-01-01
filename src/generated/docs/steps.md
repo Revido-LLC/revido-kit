@@ -45,6 +45,20 @@ page's location (use `Breadcrumbs`) or sibling views (use `Tabs`).
 | `onStepPress` | `((id: string) => void)` |  | Makes done steps pressable, to go back and change them. Next steps never are: the wizard decides when the person may continue. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Steps } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Steps aria-label="Order" steps={[{ id: "address", label: "Address" }, { id: "payment", label: "Payment" }]} currentStep="payment" />
+  );
+}
+```
+
 ## Examples
 
 ### States
@@ -104,7 +118,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -177,7 +191,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `steps/states` — Done steps show a check, the current step is highlighted and next steps are muted. (documented: Prop steps is not a literal or binding.)
+- `steps/sample` — A short, complete Steps.
 
 ## Unsupported props
 

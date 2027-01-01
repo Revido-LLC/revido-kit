@@ -146,4 +146,17 @@ describe("AlertDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
     await waitFor(() => expect(screen.getByRole("heading", { name: "Files" })).toHaveFocus());
   });
+
+  for (const [kind, fail] of [["rejects", () => Promise.reject(new Error("offline"))], ["throws", () => { throw new Error("offline"); }]] as const) it(`gives the app the error when onConfirm ${kind}, and stays open to try again`, async () => {
+    const onError = vi.fn(), onOpenChange = vi.fn(), onConfirm = vi.fn<() => void | Promise<unknown>>(fail);
+    render(<AlertDialog defaultOpen title="Send?" description="By email." onConfirm={onConfirm} onError={onError} onOpenChange={onOpenChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    await waitFor(() => expect(onError).toHaveBeenCalledExactlyOnceWith(new Error("offline")));
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    onConfirm.mockImplementation(() => {});
+    await waitFor(() => expect(screen.getByRole("button", { name: "Confirm" })).not.toBeDisabled());
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+  });
 });

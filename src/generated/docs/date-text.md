@@ -35,6 +35,20 @@ ago" keeps counting. To choose a date use DatePicker; for text outside a compone
 | `timeZone` | `string` | `the zone of the browser` | IANA zone, for example the one of the project. **Throws:** RangeError for an unknown zone: a wrong time would go unseen. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { DateText } from "@revido/kit";
+
+export function Example() {
+  return (
+    <DateText value="2026-10-12T09:30:00Z" format="dateTime" timeZone="Europe/Amsterdam" />
+  );
+}
+```
+
 ## Examples
 
 ### Formats
@@ -71,7 +85,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -150,7 +164,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `date-text/formats#date-text` — `auto` counts within the last week and then writes the date. The other formats never switch. (documented: Prop value is not a literal or binding.)
+- `date-text/sample` — A short, complete DateText.
 
 ## Unsupported props
 

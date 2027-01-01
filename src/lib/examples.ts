@@ -75,6 +75,13 @@ export interface ExamplesMeta<C extends Controls = Controls> {
   subcomponents?: string[];
   /** Named live examples for child component detail pages. Keys use the exported component name. */
   subcomponentPreviews?: Readonly<Record<string, string>>;
+  /**
+   * One short, complete use of the component and of each part that needs it, by exported name. It stands on its own, with
+   * plain data instead of names the reader has to supply, so people paste it and agents compose from it. Write JSX with
+   * literal props; a prop that takes content may hold a Kit element. `useState` with a literal start and event handlers
+   * are fine. Write other code only where a required prop takes a function.
+   */
+  samples?: Readonly<Record<string, string>>;
   /** Parent composition when a public child has no dedicated preview. */
   composedWith?: string;
   /** For status "deprecated": what to use instead. */
@@ -115,6 +122,9 @@ export function defineExamples<C extends Controls>(meta: ExamplesMeta<C>, exampl
     if (!meta.subcomponents?.includes(component) || examples.filter(example => example.name === name).length !== 1) {
       throw new TypeError(`${meta.component} must provide exactly one ${name} example for ${component}`);
     }
+  }
+  for (const name of Object.keys(meta.samples ?? {})) {
+    if (name !== meta.component && !meta.subcomponents?.includes(name)) throw new TypeError(`${meta.component} has a sample for ${name}, which it does not document`);
   }
   return { meta, examples };
 }

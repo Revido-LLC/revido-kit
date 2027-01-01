@@ -8,7 +8,10 @@ function PreviewFrame({ children }: { children: ReactNode }) {
 }
 
 export const { meta, examples } = defineExamples({
-  component: "RecordPreview", category: "data-display", status: "beta", description: "A read-only record summary body; its parent chooses the width.",
+  component: "RecordPreview",
+  samples: {
+    RecordPreview: `<RecordPreview type="Project" displayId="WEB-1" title="Website redesign" status={{ label: "In progress", tone: "info" }} properties={[{ label: "Owner", value: "Alex" }]} />`,
+  }, category: "data-display", status: "beta", description: "A read-only record summary body; its parent chooses the width.",
   whenToUse: ["Give an inline record chip a short, non-interactive preview."], whenNotToUse: ["Use RecordPeek for full record detail and actions."],
   keyboard: ["The containing HoverCard opens on focus and closes on Escape."], tokens: ["foreground", "foreground-secondary", "border-subtle", "muted"], related: ["RecordChip", "HoverCard", "PropertyGrid"],
   preview: () => <PreviewFrame><RecordPreview type="feature" displayId="HBR-WEB-1" title="Navigation" status={{ label: "In review", tone: "info" }} properties={[{ label: "Project", value: "Harbor Web" }]} /></PreviewFrame>,

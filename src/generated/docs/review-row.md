@@ -33,6 +33,22 @@ Review a prepared action beside its source. Container width, not device width, d
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ReviewRow, ReviewSummaryButton, ReviewValues } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ReviewRow context="Update the address" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>
+      <ReviewValues items={[{ label: "Street", value: "Station Road 12" }, { label: "City", value: "Utrecht" }]} />
+    </ReviewRow>
+  );
+}
+```
+
 ## Examples
 
 ### Wide and narrow
@@ -71,7 +87,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -124,7 +140,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `review-row/wide-and-narrow` — Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values. (documented: Prop context is not a literal or binding.)
+- `review-row/sample` — A short, complete ReviewRow.
+- `review-row/rows-in-a-list` — Rows that share the frame of a Card have a line between them and no frame of their own.
 
 ## Unsupported props
 

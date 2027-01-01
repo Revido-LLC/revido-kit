@@ -32,6 +32,25 @@ wrapper. Kanban boards break out on their own; use PageInset inside for a readab
 | `children` (required) | `ReactNode` |  | Content that runs to the page's edges. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { PageEdge, PageContent, Page, PageHeader, Callout } from "@revido/kit";
+
+export function Example() {
+  return (
+    <PageContent>
+      <Page>
+        <PageHeader title="Hours" />
+        <PageEdge><Callout title="Hours are due on Friday" /></PageEdge>
+      </Page>
+    </PageContent>
+  );
+}
+```
+
 See [Page](https://kit.revido.co/components/page.md) for the complete composition.
 
 ## Examples
@@ -68,7 +87,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -98,4 +117,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `page-edge/list-page#page-provider` — PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a far-end ⋯ menu after app controls on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary. (documented: Prop crumbs is not a literal or binding.)
+- `page-edge/sample` — A short, complete PageEdge.

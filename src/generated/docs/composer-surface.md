@@ -36,6 +36,22 @@ The composer's sheet without an editor: a prepared reply as plain text, with Edi
 | `minHeight` | `number` | `64` | Minimum text height in CSS pixels. Give EditorComposer the same. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ComposerSurface, Textarea } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ComposerSurface header="New message">
+      <Textarea aria-label="Message" variant="ghost" />
+    </ComposerSurface>
+  );
+}
+```
+
 ## Examples
 
 ### Prepared reply
@@ -66,7 +82,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -143,7 +159,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `composer-surface/prepared-reply#reply` — Edit puts an EditorComposer with the same elevation and header in its place; the text does not move. (documented: Prop header is not a literal or binding.)
+- `composer-surface/sample` — A short, complete ComposerSurface.
 
 ## Unsupported props
 

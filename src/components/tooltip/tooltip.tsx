@@ -1,20 +1,10 @@
 "use client";
 
-import { cloneElement, isValidElement, useContext, useMemo, useRef, type ReactElement, type ReactNode, type Ref } from "react";
+import { cloneElement, isValidElement, useRef, type ReactElement, type ReactNode, type Ref } from "react";
 import { mergeProps, mergeRefs, useFocusable } from "react-aria";
-import {
-  Tooltip as AriaTooltip,
-  TooltipContext,
-  TooltipTrigger,
-  TooltipTriggerStateContext,
-  useSlottedContext,
-  type TooltipProps as AriaTooltipProps,
-} from "react-aria-components";
-import { useTooltipTriggerState } from "react-stately";
+import { TooltipTrigger, type TooltipProps as AriaTooltipProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { surfaceTier } from "../../lib/surface-styles";
-import { useLocalDirection } from "../../lib/local-direction";
-import { kitLayerStyle, popoverMotion, useOverlayPlacement } from "../../lib/overlay";
+import { LayerTooltip, tooltipSurface } from "../../lib/layer-tooltip";
 
 export interface TooltipProps {
   /** One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. */
@@ -43,13 +33,6 @@ export interface TooltipProps {
   onOpenChange?: (isOpen: boolean) => void;
   className?: string;
 }
-
-const tooltipSurface = (size: "compact" | "wide") => cn(
-  `z-tooltip flex items-center gap-1.5 rounded-control ${surfaceTier.popover} border border-border px-2 py-1 text-xs text-popover-foreground shadow-popover`,
-  size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
-  popoverMotion,
-  "duration-(--duration-fast)",
-);
 
 /**
  * A short text hint for an icon-only or truncated control, optionally with its
@@ -109,33 +92,6 @@ export function Tooltip({
       </LayerTooltip>
     </TooltipTrigger>
   );
-}
-
-/**
- * An open tooltip on an element that cannot be wrapped, such as a chip that React Aria renders from a collection. The
- * owner decides when it shows; `onClose` runs when the page scrolls away under it.
- * @internal
- */
-export function AnchoredTooltip({ anchor, onClose, children }: { anchor: Element; onClose: () => void; children: ReactNode }) {
-  const state = useTooltipTriggerState({ isOpen: true, onOpenChange: (open) => { if (!open) onClose(); } });
-  const trigger = useMemo(() => ({ current: anchor }), [anchor]);
-  return (
-    // React Aria's Tooltip reads its state from here, also without a trigger.
-    <TooltipTriggerStateContext.Provider value={state}>
-      <LayerTooltip isOpen triggerRef={trigger} placement="top" className={tooltipSurface("wide")}>
-        <span className="min-w-0 break-all">{children}</span>
-      </LayerTooltip>
-    </TooltipTriggerStateContext.Provider>
-  );
-}
-
-/** React Aria's Tooltip in the Kit's layer, reading in the direction of the part of the page its trigger is in. */
-function LayerTooltip({ placement, ...props }: AriaTooltipProps) {
-  const placementProps = useOverlayPlacement();
-  const trigger = useSlottedContext(TooltipContext);
-  const state = useContext(TooltipTriggerStateContext);
-  const { dir, place } = useLocalDirection(props.triggerRef ?? trigger?.triggerRef, state?.isOpen ?? false);
-  return <AriaTooltip {...placementProps} offset={6} data-slot="tooltip" style={kitLayerStyle} dir={dir} {...props} placement={place(placement)} />;
 }
 
 function TooltipTarget({ children }: { children: ReactElement<{ className?: string; ref?: Ref<HTMLElement> }> }) {

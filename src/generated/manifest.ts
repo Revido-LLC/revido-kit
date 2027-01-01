@@ -27183,7 +27183,10 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
-          "label": {"x-kit":"node","description":"Small group heading; a hairline in the rail."},
+          "label": {
+            "x-kit": "node",
+            "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`."
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -27350,7 +27353,7 @@ export const manifest: KitManifest = {
             "type": "number",
             "description": "What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as \"8 ready\"."
           },
-          "countTone": {"type":"string","enum":["attention","quiet"],"description":"`quiet` is a plain total: text, solid on the current row, not in the rail."},
+          "countTone": {"type":"string","enum":["attention","quiet"],"description":"`quiet` is a plain total: text, on the current row too, and not in the rail."},
           "tooltip": {"type":"string","description":"Rail tooltip when `children` isn't text."},
           "asChild": {
             "type": "boolean",

@@ -151,3 +151,12 @@ test.describe("switch on touch screens", () => {
     }
   });
 });
+
+/* ---- Sidebar ---- */
+
+for (const theme of ["light", "dark"]) test(`a quiet count stays quiet on the current row: ${theme}`, async ({ page }) => {
+  await open(page, `part=sidebar&theme=${theme}`);
+  const looks = await page.locator("[data-slot=count-chip]").evaluateAll((chips) => chips.map((chip) => [getComputedStyle(chip).backgroundColor, getComputedStyle(chip).color]));
+  expect(looks).toHaveLength(2);
+  expect(looks[0]).toEqual(looks[1]);
+});

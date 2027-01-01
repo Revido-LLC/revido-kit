@@ -543,9 +543,9 @@ describe("SidebarItem counts and icon", () => {
     </SidebarProvider>
   );
 
-  it("shows a total as quiet text and as a solid chip on the current row; a needs-attention count stays solid everywhere", () => {
+  it("shows a total as quiet text, on the current row too; a needs-attention count is solid everywhere", () => {
     render(<Counts />);
-    expect(chip(/Orders/)).toHaveAttribute("data-tone", "attention");
+    expect(chip(/Orders/)).toHaveAttribute("data-tone", "quiet");
     expect(chip(/Drafts/)).toHaveAttribute("data-tone", "quiet");
     expect(chip(/Issues/)).toHaveAttribute("data-tone", "attention");
     // A total says something the label does not, so it is read with it.
@@ -668,4 +668,11 @@ describe("SidebarItem as a trigger", () => {
     expect(onPress).toHaveBeenCalledOnce();
     expect(document.querySelector("[data-mobile]")).not.toBeInTheDocument();
   });
+});
+
+it("leaves the capitals of a group label to the theme", () => {
+  render(<SidebarProvider><Sidebar><SidebarContent><SidebarGroup label="Your work">{null}</SidebarGroup></SidebarContent></Sidebar></SidebarProvider>);
+  const label = screen.getByRole("heading", { name: "Your work" });
+  expect(label).toHaveClass("label-case");
+  expect(label).not.toHaveClass("uppercase");
 });

@@ -27,7 +27,7 @@ A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` | `ReactNode` |  | Small group heading; a hairline in the rail. |
+| `label` | `ReactNode` |  | Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: "sentence" }` in `createTheme`. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -83,7 +83,7 @@ const [active, setActive] = useState("home");
   "properties": {
     "label": {
       "x-kit": "node",
-      "description": "Small group heading; a hairline in the rail."
+      "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`."
     },
     "children": {
       "x-kit": "node"

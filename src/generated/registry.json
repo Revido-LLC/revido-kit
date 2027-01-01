@@ -35410,7 +35410,7 @@
         },
         {
           "name": "Totals and attention",
-          "description": "A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.",
+          "description": "A quiet total is plain text, on the current row too. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.",
           "code": "<SidebarItem icon={<Inbox />} count={12} countTone=\"quiet\" isActive>New</SidebarItem>\n<SidebarItem icon={<Shield />} count={3}>On hold</SidebarItem>\n<PopoverTrigger>\n  <SidebarItem icon={<Bell />} count={2} badgeLabel=\"2 unread\">Notifications</SidebarItem>\n  <Popover aria-label=\"Notifications\">…</Popover>\n</PopoverTrigger>"
         },
         {
@@ -35840,7 +35840,7 @@
           "name": "label",
           "type": "ReactNode",
           "required": false,
-          "description": "Small group heading; a hairline in the rail.",
+          "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`.",
           "source": "kit"
         },
         {
@@ -36030,7 +36030,7 @@
           "name": "countTone",
           "type": "\"attention\" | \"quiet\"",
           "required": false,
-          "description": "`quiet` is a plain total: text, solid on the current row, not in the rail.",
+          "description": "`quiet` is a plain total: text, on the current row too, and not in the rail.",
           "source": "kit"
         },
         {

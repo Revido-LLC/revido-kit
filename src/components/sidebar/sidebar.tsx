@@ -319,7 +319,7 @@ export function SidebarFooter({ className, ...props }: HTMLAttributes<HTMLDivEle
 }
 
 export interface SidebarGroupProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
-  /** Small group heading; a hairline in the rail. */
+  /** Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: "sentence" }` in `createTheme`. */
   label?: ReactNode;
 }
 
@@ -406,7 +406,7 @@ function ItemContent({
         </span>
       ) : null}
       <span className={cn("min-w-0 flex-1 group-data-rail/sidebar:sr-only", wrapLabel ? "break-words" : "truncate")}>{label}</span>
-      {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal && !isActive ? "quiet" : "attention"} overlay={isRail} announce={isTotal}
+      {count != null && !(isTotal && isRail) ? <CountChip count={count} tone={isTotal ? "quiet" : "attention"} overlay={isRail} announce={isTotal}
         // The fill of the current item is see-through: its ring lies on an opaque one, or the icon would show through.
         className={isRail ? (isActive ? "ring-0 [box-shadow:0_0_0_2px_var(--sidebar-accent),0_0_0_2px_var(--sidebar)]" : "ring-sidebar") : undefined} /> : null}
       {badge != null ? (
@@ -458,7 +458,7 @@ export interface SidebarItemProps {
   disabledReason?: string;
   /** What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as "8 ready". */
   count?: number;
-  /** `quiet` is a plain total: text, solid on the current row, not in the rail. */
+  /** `quiet` is a plain total: text, on the current row too, and not in the rail. */
   countTone?: "attention" | "quiet";
   /** Rail tooltip when `children` isn't text. */
   tooltip?: string;

@@ -27392,7 +27392,7 @@
       "properties": {
         "label": {
           "x-kit": "node",
-          "description": "Small group heading; a hairline in the rail."
+          "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`."
         },
         "children": {
           "x-kit": "node"
@@ -27481,7 +27481,7 @@
             "attention",
             "quiet"
           ],
-          "description": "`quiet` is a plain total: text, solid on the current row, not in the rail."
+          "description": "`quiet` is a plain total: text, on the current row too, and not in the rail."
         },
         "tooltip": {
           "type": "string",

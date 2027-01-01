@@ -68792,7 +68792,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Totals and attention
 
-A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
+A quiet total is plain text, on the current row too. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
 
 Usage fragment · Supply the application values shown below.
 
@@ -69464,7 +69464,7 @@ A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` | `ReactNode` |  | Small group heading; a hairline in the rail. |
+| `label` | `ReactNode` |  | Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: "sentence" }` in `createTheme`. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -69520,7 +69520,7 @@ const [active, setActive] = useState("home");
   "properties": {
     "label": {
       "x-kit": "node",
-      "description": "Small group heading; a hairline in the rail."
+      "description": "Small group heading; a hairline in the rail. Write it as it reads: the theme shows it in capitals, or as written with `font: { labels: \"sentence\" }` in `createTheme`."
     },
     "children": {
       "x-kit": "node"
@@ -69693,7 +69693,7 @@ Also works as the button of a `PopoverTrigger` or `MenuTrigger`: it opens that a
 | `children` | `ReactNode` |  | The label; with `asChild`, the child element's own children. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | What needs action, as a solid chip; on the icon in the rail. A screen reader skips it: say it in the label or in `badgeLabel`, such as "8 ready". |
-| `countTone` | `"attention" \| "quiet"` |  | `quiet` is a plain total: text, solid on the current row, not in the rail. |
+| `countTone` | `"attention" \| "quiet"` |  | `quiet` is a plain total: text, on the current row too, and not in the rail. |
 | `disabledReason` | `string` |  | With `isDisabled`, why the item cannot be used; it stays focusable and shows this in a tooltip. |
 | `href` | `string` |  | Destination (routed through KitProvider's navigate). |
 | `icon` | `ReactNode` |  | Leading 16px icon (required for a readable rail). |
@@ -69805,7 +69805,7 @@ const [active, setActive] = useState("home");
         "attention",
         "quiet"
       ],
-      "description": "`quiet` is a plain total: text, solid on the current row, not in the rail."
+      "description": "`quiet` is a plain total: text, on the current row too, and not in the rail."
     },
     "tooltip": {
       "type": "string",

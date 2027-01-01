@@ -119,7 +119,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Totals and attention
 
-A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
+A quiet total is plain text, on the current row too. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
 
 Usage fragment · Supply the application values shown below.
 

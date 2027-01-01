@@ -1842,6 +1842,12 @@
         "description": "Shared activity row for Timeline and interleaved RecordCommentStream events; use as=\"div\" outside a list."
       },
       {
+        "name": "time-slot-picker",
+        "type": "registry:ui",
+        "title": "TimeSlotPicker",
+        "description": "Choose one free time of a day from a grid of times."
+      },
+      {
         "name": "toaster",
         "type": "registry:ui",
         "title": "Toaster",
@@ -1882,6 +1888,12 @@
         "type": "registry:ui",
         "title": "ViewToolbar",
         "description": "The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right."
+      },
+      {
+        "name": "weekly-hours-editor",
+        "type": "registry:ui",
+        "title": "WeeklyHoursEditor",
+        "description": "Set the hours of a normal week: days on or off, breaks, and one day copied to others."
       },
       {
         "name": "work-item-kanban-card",
@@ -10596,6 +10608,34 @@
         "import": "import { TimelineItem } from \"@revido/kit\";"
       }
     },
+    "time-slot-picker": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "time-slot-picker",
+      "type": "registry:ui",
+      "title": "TimeSlotPicker",
+      "description": "Choose one free time of a day from a grid of times.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "calendar",
+        "time-field",
+        "weekly-hours-editor"
+      ],
+      "files": [
+        {
+          "path": "components/time-slot-picker.tsx",
+          "type": "registry:ui",
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-slot-picker\n// Supply your own: day, setDay, freeTimes, slot, setSlot, goToNextFreeDay\nimport { TimeSlotPicker, Calendar, EmptyState } from \"@revido/kit\";\nimport { CalendarX } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      <Calendar aria-label=\"Day\" timeZone=\"Europe/Amsterdam\" value={day} onChange={setDay} showFooter={false} />\n      <TimeSlotPicker\n        label=\"Time\"\n        description=\"Times are in Amsterdam time.\"\n        timeZone=\"Europe/Amsterdam\"\n        slots={freeTimes.map((start) => ({ start }))}\n        value={slot}\n        onChange={setSlot}\n        emptyState={<EmptyState density=\"compact\" icon={CalendarX} title=\"No times this day\" actionLabel=\"Next free day\" onAction={goToNextFreeDay} />}\n      />\n    </>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/time-slot-picker",
+        "import": "import { TimeSlotPicker } from \"@revido/kit\";"
+      }
+    },
     "toaster": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "toaster",
@@ -10790,6 +10830,34 @@
         "status": "stable",
         "docs": "https://kit.revido.co/components/view-toolbar",
         "import": "import { ViewToolbar } from \"@revido/kit\";"
+      }
+    },
+    "weekly-hours-editor": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "weekly-hours-editor",
+      "type": "registry:ui",
+      "title": "WeeklyHoursEditor",
+      "description": "Set the hours of a normal week: days on or off, breaks, and one day copied to others.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "time-field",
+        "time-slot-picker",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "components/weekly-hours-editor.tsx",
+          "type": "registry:ui",
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/weekly-hours-editor\nimport { WeeklyHoursEditor, WeeklyHours, Button, weeklyHoursProblems } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [hours, setHours] = useState<WeeklyHours[]>([{ weekday: 1, start: \"09:00\", end: \"17:00\" }]);\n\n  return (\n    <>\n      <WeeklyHoursEditor label=\"When can people book you?\" value={hours} onChange={setHours} />\n      <Button disabled={weeklyHoursProblems(hours).length > 0}>Save hours</Button>\n    </>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/weekly-hours-editor",
+        "import": "import { WeeklyHoursEditor } from \"@revido/kit\";"
       }
     },
     "work-item-kanban-card": {

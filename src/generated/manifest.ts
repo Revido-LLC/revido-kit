@@ -3,7 +3,7 @@ import type { KitManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const manifest: KitManifest = {
-  "kitVersion": "0.41.0",
+  "kitVersion": "0.42.0",
   "schemaVersion": 1,
   "components": [
     {
@@ -2798,6 +2798,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "timeZone": {"type":"string","description":"IANA zone that decides which day is today, for example the one of the shop being booked."},
           "size": {
             "type": "string",
             "enum": ["md","lg"],
@@ -21812,6 +21813,7 @@ export const manifest: KitManifest = {
       "props": {
         "type": "object",
         "properties": {
+          "timeZone": {"type":"string","description":"IANA zone that decides which day is today, for example the one of the shop being booked."},
           "size": {
             "type": "string",
             "enum": ["md","lg"],
@@ -31058,6 +31060,128 @@ export const manifest: KitManifest = {
       "unsupported": [{"prop":"event.leading.icon","reason":"Function or render prop; needs app code."},{"prop":"now","reason":"Date is a runtime object, not a JSON object."}]
     },
     {
+      "name": "TimeSlotPicker",
+      "slug": "time-slot-picker",
+      "status": "beta",
+      "category": "forms",
+      "import": "@revido/kit",
+      "description": "Choose one free time of a day from a grid of times.",
+      "whenToUse": ["Booking an appointment, a call or a delivery at one of the free times.","Beside or under a Calendar, for the chosen day."],
+      "whenNotToUse": [
+        "Any time of day — use TimeField.",
+        "A date with a time in a form — use DatePicker with `granularity`.",
+        "Setting when somebody can be booked — use WeeklyHoursEditor."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "label": {"x-kit":"node","description":"Visible label. Omit only when an `aria-label` names the field."},
+          "description": {"x-kit":"node","description":"One short sentence of help under the control."},
+          "slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "anyOf": [{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"string"},{"type":"number"}],
+                  "description": "The moment it starts: a `Date`, milliseconds, or ISO text that ends in `Z` or an offset (\"2026-01-12T09:00:00+01:00\")."
+                },
+                "id": {"type":"string","description":"What `value` and `onChange` use. Needed when two slots start at the same moment."},
+                "description": {"x-kit":"node","description":"One short line under the time: \"2 places left\"."},
+                "isDisabled": {"type":"boolean","description":"Shows the time but nobody can choose it."}
+              },
+              "required": ["start"],
+              "additionalProperties": false
+            },
+            "description": "The free times of one day, in order. Leave out the ones that are taken, or set `isDisabled` to keep them in sight."
+          },
+          "value": {
+            "anyOf": [{"type":"string"},{"type":"null"}],
+            "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes."
+          },
+          "defaultValue": {"anyOf":[{"type":"string"},{"type":"null"}],"description":"The slot chosen at the start (uncontrolled).","default":null},
+          "timeZone": {"type":"string","description":"IANA zone the times are written in. Say in `description` which one it is when it can differ from the reader's."},
+          "hourCycle": {"type":"number","enum":[12,24],"description":"12 or 24 hours."},
+          "isGrouped": {"type":"boolean","description":"Puts Morning, Afternoon and Evening above the times."},
+          "isLoading": {"type":"boolean","description":"Shows gray boxes while the times are on their way.","default":false},
+          "emptyState": {
+            "x-kit": "node",
+            "description": "Shown when there are no times, for example an EmptyState with a button to the next free day.",
+            "default": "No times available"
+          },
+          "isDisabled": {"type":"boolean","description":"Makes every slot unavailable, while saving for example."},
+          "isRequired": {"type":"boolean","description":"Marks the field as required."},
+          "isInvalid": {"type":"boolean","description":"Shows `errorMessage`."},
+          "errorMessage": {"type":"string","description":"What is wrong, while `isInvalid`."},
+          "name": {"type":"string","description":"Name of the field in a form."},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {"^aria-(label|labelledby)$":{"type":"string"}},
+        "required": ["slots"]
+      },
+      "aria": true,
+      "slots": ["label","description","emptyState"],
+      "events": [
+        {
+          "name": "onChange",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "value": {"type":"string"},
+              "slot": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "anyOf": [{"x-kit-unsupported":"Date is a runtime object, not a JSON object."},{"type":"string"},{"type":"number"}],
+                    "description": "The moment it starts: a `Date`, milliseconds, or ISO text that ends in `Z` or an offset (\"2026-01-12T09:00:00+01:00\")."
+                  },
+                  "id": {"type":"string","description":"What `value` and `onChange` use. Needed when two slots start at the same moment."},
+                  "description": {"x-kit":"node","description":"One short line under the time: \"2 places left\"."},
+                  "isDisabled": {"type":"boolean","description":"Shows the time but nobody can choose it."}
+                },
+                "required": ["start"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["value","slot"],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "actions": [],
+      "state": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [{"type":"string"},{"type":"null"}],
+            "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes."
+          }
+        },
+        "additionalProperties": false
+      },
+      "candidates": [
+        {
+          "id": "time-slot-picker/beside-a-calendar#day",
+          "description": "The app gives the free times of the chosen day. From nine times on they are split in morning, afternoon and evening. A day without times says so and leads to the next one.",
+          "element": {"type":"TimeSlotPicker","props":{"hourCycle":"24","isGrouped":true,"isLoading":false,"isDisabled":false}},
+          "unsupported": "Prop value is not a literal or binding."
+        }
+      ],
+      "readiness": "documented",
+      "readinessReasons": ["Prop value is not a literal or binding.","Prop slots is not a literal or binding."],
+      "unsupported": [
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"slots[].start","reason":"Date is a runtime object, not a JSON object."},
+        {"prop":"onChange.slot.start","reason":"Date is a runtime object, not a JSON object."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}
+      ]
+    },
+    {
       "name": "Toaster",
       "slug": "toaster",
       "status": "stable",
@@ -31442,6 +31566,110 @@ export const manifest: KitManifest = {
       "readiness": "composable",
       "readinessReasons": ["Prop filters is not a literal or binding.","Prop display is not a literal or binding."],
       "unsupported": []
+    },
+    {
+      "name": "WeeklyHoursEditor",
+      "slug": "weekly-hours-editor",
+      "status": "beta",
+      "category": "forms",
+      "import": "@revido/kit",
+      "description": "Set the hours of a normal week: days on or off, breaks, and one day copied to others.",
+      "whenToUse": ["Opening hours of a shop or office.","When a person, room or vehicle can be booked."],
+      "whenNotToUse": ["One time — use TimeField.","Holidays and other single days — keep those in a list of their own.","Choosing a free time — use TimeSlotPicker."],
+      "props": {
+        "type": "object",
+        "properties": {
+          "value": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"The open hours of a week (controlled). A day without hours is closed."},
+          "defaultValue": {"type":"array","items":{"$ref":"#/definitions/shared1"},"description":"The hours at the start (uncontrolled).","default":[]},
+          "label": {"x-kit":"node","description":"Visible name of the editor."},
+          "description": {"x-kit":"node","description":"One short sentence of help, for example the time zone the hours are in."},
+          "errorMessage": {"x-kit":"node","description":"What is wrong, for example when saving failed."},
+          "defaultHours": {
+            "type": "object",
+            "properties": {"start":{"$ref":"#/definitions/shared2"},"end":{"$ref":"#/definitions/shared3"}},
+            "required": ["start","end"],
+            "additionalProperties": false,
+            "description": "Hours for a day that is switched on for the first time.",
+            "default": {"start":"09:00","end":"17:00"}
+          },
+          "closedLabel": {"type":"string","description":"Shown beside a day without hours.","default":"Closed"},
+          "hourCycle": {"type":"number","enum":[12,24],"description":"12 or 24 hours."},
+          "firstDayOfWeek": {"type":"string","enum":["sun","mon","tue","wed","thu","fri","sat"],"description":"The first day of the list, as in Calendar."},
+          "isReadOnly": {"type":"boolean","description":"Shows the hours as text."},
+          "isDisabled": {"type":"boolean","description":"Nothing can be changed, while saving for example.","default":false},
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {"^aria-(label|labelledby)$":{"type":"string"}},
+        "definitions": {
+          "shared2": {"type":"string","description":"\"09:00\", from \"00:00\" to \"23:59\"."},
+          "shared3": {"type":"string","description":"\"17:00\". The end of the day is \"24:00\"; hours never run into the next day."},
+          "shared1": {
+            "type": "object",
+            "properties": {"weekday":{"type":"number","enum":[1,2,3,4,5,6,7]},"start":{"$ref":"#/definitions/shared2"},"end":{"$ref":"#/definitions/shared3"}},
+            "required": ["weekday","start","end"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "aria": true,
+      "slots": ["label","description","errorMessage"],
+      "events": [
+        {
+          "name": "onChange",
+          "payload": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "weekday": {"type":"number","enum":[1,2,3,4,5,6,7]},
+                "start": {"type":"string","description":"\"09:00\", from \"00:00\" to \"23:59\"."},
+                "end": {"type":"string","description":"\"17:00\". The end of the day is \"24:00\"; hours never run into the next day."}
+              },
+              "required": ["weekday","start","end"],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "state": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "weekday": {"type":"number","enum":[1,2,3,4,5,6,7]},
+                "start": {"type":"string","description":"\"09:00\", from \"00:00\" to \"23:59\"."},
+                "end": {"type":"string","description":"\"17:00\". The end of the day is \"24:00\"; hours never run into the next day."}
+              },
+              "required": ["weekday","start","end"],
+              "additionalProperties": false
+            },
+            "description": "The open hours of a week (controlled). A day without hours is closed."
+          }
+        },
+        "additionalProperties": false
+      },
+      "candidates": [
+        {
+          "id": "weekly-hours-editor/until-midnight-as-text",
+          "description": "`isReadOnly` shows the hours without controls. Hours until the end of the day end at `24:00`.",
+          "element": {"type":"WeeklyHoursEditor","props":{"label":"Opening hours","value":[{"weekday":5,"start":"16:00","end":"24:00"}],"isReadOnly":true}}
+        }
+      ],
+      "readiness": "composable",
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop value is not a literal or binding."],
+      "unsupported": [
+        {"prop":"ref","reason":"DOM escape hatch or mounted reference; not settable."},
+        {"prop":"onChange","reason":"Event handler; use component events/actions with an app binding."}
+      ]
     },
     {
       "name": "WorkItemKanbanCard",

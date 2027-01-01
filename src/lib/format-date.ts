@@ -89,7 +89,12 @@ export function shortDate(date: Date, { locale, timeZone, names, withYear = true
 }
 
 /** @internal */
-export const timeOfDay = (date: Date, locale: string, timeZone?: string): string => cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date);
+export const timeOfDay = (date: Date, locale: string, timeZone?: string): string => clock(locale, { timeZone }).format(date);
+
+/** How a clock reads in a language ("09:00", "9:00 AM"), or with the hours the app wants. @internal */
+export const clock = (locale: string, { timeZone, hourCycle }: { timeZone?: string; hourCycle?: 12 | 24 }): Intl.DateTimeFormat =>
+  // "2:00 pm" in every language: a short time keeps the two digits of a 24-hour clock.
+  cachedDateTimeFormat(locale, hourCycle === 12 ? { timeZone, hour: "numeric", minute: "2-digit", hourCycle: "h12" } : { timeZone, timeStyle: "short", ...(hourCycle ? { hourCycle: "h23" } : {}) });
 
 /** "30 Dec 2026, 14:05"; another language joins the two its own way. @internal */
 export function shortDateTime(date: Date, options: Parameters<typeof shortDate>[1]): string {

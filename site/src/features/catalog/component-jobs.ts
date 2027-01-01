@@ -84,6 +84,8 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   steps: 'navigate',
   'tag-field': 'collect-input',
   'time-field': 'collect-input',
+  'time-slot-picker': 'collect-input',
+  'weekly-hours-editor': 'collect-input',
   'search-field': 'collect-input',
   select: 'collect-input',
   slider: 'collect-input',

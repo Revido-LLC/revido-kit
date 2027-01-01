@@ -194,9 +194,11 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | tag-field/tag-field | `Remove {tag}` |
 | thread-header/thread-header | `Back` |
 | tier-stepper/tier-stepper | `Decrease {label}`; `Increase {label}` |
+| time-slot-picker/time-slot-picker | `Afternoon`; `Evening`; `Loading times…`; `Morning`; `No times available` |
 | timeline/timeline | `Activity`; `Earlier`; `Show less`; `Show {count} more`; `Time unavailable` |
 | top-progress-bar/top-progress-bar | `Loading` |
 | typing-indicator/typing-indicator | `Assistant is responding` |
+| weekly-hours/weekly-hours-editor | `Add hours on {day}`; `Closed`; `Copy the hours of {day}`; `Copy to`; `Enter a start and an end.`; `Every day`; `Hours of {day} copied: {days}`; `One day`; `Remove {hours} on {day}`; `The end must be after the start.`; `These hours overlap.`; `This day is full`; `Working days`; `{day}, end`; `{day}, end {number}`; `{day}, start`; `{day}, start {number}` |
 | work-item/work-item-columns | `0 SP`; `Estimate: 0 story points`; `Priority: {label}`; `Progress`; `Progress · {progress}%` |
 | work-item/work-item | `Could not save the name. Try again.`; `Enter`; `Rename {name}` |
 | work-steps/work-steps | `1 step`; `Assistant is responding`; `Thinking`; `Worked for {duration} · {steps}`; `Writing the answer`; `{count} not completed`; `{count} steps` |

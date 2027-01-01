@@ -579,6 +579,7 @@ function useOwnHiddenText(bodyRef: RefObject<HTMLDivElement | null>, name: strin
 function CalendarBody({
   name,
   range,
+  timeZone,
   size,
   visibleMonths,
   showFooter,
@@ -587,6 +588,7 @@ function CalendarBody({
 }: {
   name: string | undefined;
   range: boolean;
+  timeZone: string | undefined;
   size: CalendarSize;
   visibleMonths: number;
   showFooter: boolean;
@@ -595,6 +597,9 @@ function CalendarBody({
 }) {
   const [view, setView] = useState<View>("day");
   const { state } = useCalendarState();
+  // React Aria has no prop for this and finds its own data by this very object, which is new on every render: a copy
+  // would not do. Every day, picker and label under here asks it which day is today.
+  if (timeZone) (state as { timeZone: string }).timeZone = timeZone;
   const { locale, direction } = useLocale();
   const controls = useAnimationControls();
   const reducedMotion = useReducedMotion();
@@ -666,11 +671,17 @@ function CalendarBody({
   );
 }
 
+/** Without a value the calendar opens on today, which is another day in another zone. */
+const openOn = (timeZone: string | undefined, props: { value?: unknown; defaultValue?: unknown; focusedValue?: unknown; defaultFocusedValue?: unknown }) =>
+  timeZone && !props.value && !props.defaultValue && !props.focusedValue && !props.defaultFocusedValue ? { defaultFocusedValue: today(timeZone) } : {};
+
 // ── Public components ───────────────────────────────────────────────────────
 
 export type CalendarSize = "md" | "lg";
 
 interface CalendarExtras {
+  /** IANA zone that decides which day is today, for example the one of the shop being booked. @default the zone of the value, else of the browser */
+  timeZone?: string;
   /** `md` (default) has 36px days; `lg` makes days, arrows and every other button at least 44px on touch screens. */
   size?: CalendarSize;
   ref?: Ref<HTMLDivElement>;
@@ -712,17 +723,19 @@ export function Calendar<T extends DateValue>({
   errorMessage,
   visibleMonths = 1,
   showFooter = true,
+  timeZone,
   ...props
 }: CalendarProps<T>) {
   return (
     <AriaCalendar<T>
+      {...openOn(timeZone, props)}
       {...props}
       ref={ref}
       visibleDuration={{ months: visibleMonths }}
       data-slot="calendar"
       className={cn("inline-block", className)}
     >
-      <CalendarBody name={props["aria-label"]} range={false} size={size} visibleMonths={visibleMonths} showFooter={showFooter} errorMessage={errorMessage} />
+      <CalendarBody name={props["aria-label"]} range={false} timeZone={timeZone} size={size} visibleMonths={visibleMonths} showFooter={showFooter} errorMessage={errorMessage} />
     </AriaCalendar>
   );
 }
@@ -755,6 +768,7 @@ export function RangeCalendar<T extends DateValue>({
   errorMessage,
   visibleMonths = 1,
   showFooter = true,
+  timeZone,
   presets,
   ...props
 }: RangeCalendarProps<T>) {
@@ -762,6 +776,7 @@ export function RangeCalendar<T extends DateValue>({
   const presetList = presets === true ? defaultRangePresets.map((preset) => ({ ...preset, label: t(preset.label as KitMessageKey) })) : presets || undefined;
   return (
     <AriaRangeCalendar<T>
+      {...openOn(timeZone, props)}
       {...props}
       ref={ref}
       visibleDuration={{ months: visibleMonths }}
@@ -771,6 +786,7 @@ export function RangeCalendar<T extends DateValue>({
       <CalendarBody
         name={props["aria-label"]}
         range
+        timeZone={timeZone}
         size={size}
         visibleMonths={visibleMonths}
         showFooter={showFooter}

@@ -7,7 +7,7 @@ import { useDateText } from "../../lib/date-names";
 import { useKitTranslation } from "../../providers/kit-messages";
 
 const segmentClassName = cn(
-  "rounded-sm px-0.5 tabular-nums text-foreground outline-none caret-transparent",
+  "rounded-sm px-0.5 py-0.5 tabular-nums text-foreground outline-none caret-transparent",
   "type-literal:px-0 type-literal:text-foreground-tertiary",
   "placeholder-shown:text-foreground-tertiary",
   "focus:bg-primary focus:text-primary-foreground",

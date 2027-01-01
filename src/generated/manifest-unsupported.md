@@ -1767,6 +1767,13 @@ Runtime export gaps: none.
 - `event.leading.icon` — Function or render prop; needs app code.
 - `now` — Date is a runtime object, not a JSON object.
 
+## TimeSlotPicker
+
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `slots[].start` — Date is a runtime object, not a JSON object.
+- `onChange.slot.start` — Date is a runtime object, not a JSON object.
+- `onChange` — Event handler; use component events/actions with an app binding.
+
 ## Toaster
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
@@ -1784,6 +1791,11 @@ Runtime export gaps: none.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 - `ref` — DOM escape hatch or mounted reference; not settable.
+
+## WeeklyHoursEditor
+
+- `ref` — DOM escape hatch or mounted reference; not settable.
+- `onChange` — Event handler; use component events/actions with an app binding.
 
 ## WorkItemKanbanCard
 

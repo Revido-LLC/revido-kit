@@ -2,10 +2,11 @@ import type {CSSProperties} from 'react';
 
 /**
  * Height in px, without the padding around it, of each live preview taller than the box every preview gets. A preview
- * loads after the page, so the page keeps this much room free and what stands below does not move.
+ * loads after the page, so the page keeps this much room free and what stands below does not move. Two numbers are the
+ * height on a wide screen and on a phone, for a preview that stacks its parts there.
  * `site/e2e/component-preview.spec.ts` names a component whose preview has outgrown its room, with the height it needs.
  */
-const PREVIEW_HEIGHTS: Record<string, number> = {
+const PREVIEW_HEIGHTS: Record<string, number | readonly [wide: number, phone: number]> = {
   accordion: 148,
   'address-fields': 252,
   'app-frame': 384,
@@ -44,10 +45,14 @@ const PREVIEW_HEIGHTS: Record<string, number> = {
   'setup-checklist': 398,
   'stacked-bar-chart': 241,
   'stat-card': 147,
+  'time-slot-picker': 190,
+  'weekly-hours-editor': [382, 582],
 };
 
 /** The style that keeps the room free. */
 export function previewHeight(slug: string): CSSProperties | undefined {
   const height = PREVIEW_HEIGHTS[slug];
-  return height ? {'--preview-height': `${height}px`} as CSSProperties : undefined;
+  if (!height) return undefined;
+  const [wide, phone] = typeof height === 'number' ? [height, height] : height;
+  return {'--preview-height-wide': `${wide}px`, '--preview-height-phone': `${phone}px`} as CSSProperties;
 }

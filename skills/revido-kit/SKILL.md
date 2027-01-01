@@ -82,7 +82,7 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 ```json
 {
-  "kitVersion": "0.41.0",
+  "kitVersion": "0.42.0",
   "schemaVersion": 1,
   "root": "root",
   "elements": {

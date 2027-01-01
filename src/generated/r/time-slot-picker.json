@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-slot-picker",
+  "type": "registry:ui",
+  "title": "TimeSlotPicker",
+  "description": "Choose one free time of a day from a grid of times.",
+  "dependencies": [
+    "@revido/kit"
+  ],
+  "registryDependencies": [
+    "calendar",
+    "time-field",
+    "weekly-hours-editor"
+  ],
+  "files": [
+    {
+      "path": "components/time-slot-picker.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-slot-picker\n// Supply your own: day, setDay, freeTimes, slot, setSlot, goToNextFreeDay\nimport { TimeSlotPicker, Calendar, EmptyState } from \"@revido/kit\";\nimport { CalendarX } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <>\n      <Calendar aria-label=\"Day\" timeZone=\"Europe/Amsterdam\" value={day} onChange={setDay} showFooter={false} />\n      <TimeSlotPicker\n        label=\"Time\"\n        description=\"Times are in Amsterdam time.\"\n        timeZone=\"Europe/Amsterdam\"\n        slots={freeTimes.map((start) => ({ start }))}\n        value={slot}\n        onChange={setSlot}\n        emptyState={<EmptyState density=\"compact\" icon={CalendarX} title=\"No times this day\" actionLabel=\"Next free day\" onAction={goToNextFreeDay} />}\n      />\n    </>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "https://kit.revido.co/components/time-slot-picker",
+    "import": "import { TimeSlotPicker } from \"@revido/kit\";"
+  }
+}

@@ -109,6 +109,8 @@ by a soft cobalt band (previewed while you hover after the first click).
 FieldError, wired for accessibility and validation by React Aria.
 - [TierStepper](https://kit.revido.co/components/tier-stepper.md) [beta]: A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits.
 - [TimeField](https://kit.revido.co/components/time-field.md) [beta]: A labelled time-of-day field with editable hour, minute and second segments.
+- [TimeSlotPicker](https://kit.revido.co/components/time-slot-picker.md) [beta]: Choose one free time of a day from a grid of times.
+- [WeeklyHoursEditor](https://kit.revido.co/components/weekly-hours-editor.md) [beta]: Set the hours of a normal week: days on or off, breaks, and one day copied to others.
 
 ### Data display
 

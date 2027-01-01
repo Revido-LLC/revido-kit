@@ -13,16 +13,29 @@ import {GitHubMark} from '../brand/github-mark';
 import {SiteFooter} from './site-footer';
 import {GITHUB_URL, isCurrent, movedSection, SITE_LINKS} from './site-links';
 
+// Noted after a frame and on scroll. Reading scrollY while React takes over the page makes the browser lay it all out first.
+let isScrolled = false;
 const subscribeScroll = (onChange: () => void) => {
-  addEventListener('scroll', onChange, {passive: true});
-  return () => removeEventListener('scroll', onChange);
+  const note = () => {
+    if (isScrolled === scrollY > 4) return;
+    isScrolled = !isScrolled;
+    onChange();
+  };
+  let second = 0;
+  const first = requestAnimationFrame(() => {second = requestAnimationFrame(note);});
+  addEventListener('scroll', note, {passive: true});
+  return () => {
+    cancelAnimationFrame(first);
+    cancelAnimationFrame(second);
+    removeEventListener('scroll', note);
+  };
 };
 
 export function SiteShell({children}:{children:React.ReactNode}) {
   const {theme,toggleTheme}=useStudio();
   const pathname=usePathname();
   const router=useRouter();
-  const scrolled=useSyncExternalStore(subscribeScroll,()=>scrollY>4,()=>false);
+  const scrolled=useSyncExternalStore(subscribeScroll,()=>isScrolled,()=>false);
   const catalog=pathname==='/components'||pathname.startsWith('/components/');
   useEffect(()=>{
     const target=movedSection(pathname,location.hash);

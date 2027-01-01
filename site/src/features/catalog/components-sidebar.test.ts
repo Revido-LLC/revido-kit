@@ -15,7 +15,7 @@ const real=all.filter(item=>!item.isPart);
 const avatar=all.find(item=>item.slug==='avatar')!;
 const shell=()=>render(createElement(ComponentsShell,{components:all,children:createElement('p',null,'page')}));
 const rail=()=>document.querySelector<HTMLElement>('aside[aria-label="Components"]')!;
-const headings=()=>within(rail()).queryAllByRole('heading').map(heading=>heading.textContent!.trim());
+const groups=()=>[...rail().querySelectorAll('[role="group"][aria-labelledby]')].map(group=>document.getElementById(group.getAttribute('aria-labelledby')!)!.textContent!.trim());
 const search=()=>screen.getByRole('searchbox',{name:'Search components'}) as HTMLInputElement;
 const links=(container:HTMLElement)=>[...container.querySelectorAll<HTMLAnchorElement>('a[href^="/components/"]')];
 
@@ -31,9 +31,10 @@ afterEach(async()=>{
 });
 
 describe('ComponentsShell rail',()=>{
- it('has one plain heading per group, in order, nothing to open, and no second search next to the gallery\'s',()=>{
+ it('has one named group per job, in order, and no heading before the one of the page, nothing to open, and no second search next to the gallery\'s',()=>{
   shell();
-  expect(headings()).toEqual(JOBS.map(job=>job.label));
+  expect(groups()).toEqual(JOBS.map(job=>job.label));
+  expect(within(rail()).queryAllByRole('heading')).toEqual([]);
   expect(rail().querySelector('[aria-expanded]')).toBeNull();
   expect(screen.queryByRole('searchbox')).toBeNull();
  });
@@ -52,10 +53,10 @@ describe('ComponentsShell rail',()=>{
    cleanup();
   }
  });
- it('stands each name under the heading of its group',()=>{
+ it('stands each name in the group of its job',()=>{
   const {container}=shell();
   for(const job of JOBS){
-   const group=[...container.querySelectorAll('[data-slot="sidebar-group"]')].find(node=>within(node as HTMLElement).queryByRole('heading',{name:job.label}))!;
+   const group=within(container).getByRole('group',{name:job.label});
    expect(group.querySelectorAll('a')).toHaveLength(real.filter(item=>item.job===job.id).length);
   }
  });
@@ -88,10 +89,10 @@ describe('ComponentsShell rail',()=>{
   fireEvent.change(search(),{target:{value:'avatar'}});
   expect(links(container).map(link=>link.getAttribute('href'))).toContain('/components/avatar-fallback');
   for(const link of links(container))expect(link.textContent!.toLowerCase()).toContain('avatar');
-  expect(headings()).toEqual([JOBS.find(job=>job.id===avatar.job)!.label]);
+  expect(groups()).toEqual([JOBS.find(job=>job.id===avatar.job)!.label]);
   fireEvent.change(search(),{target:{value:'zzzz nothing'}});
   expect(screen.getByText('No components found.')).toBeTruthy();
-  expect(headings()).toEqual([]);
+  expect(groups()).toEqual([]);
   fireEvent.change(search(),{target:{value:''}});
   expect(links(container)).toHaveLength(before);
  });
@@ -122,7 +123,7 @@ describe('ComponentsShell rail',()=>{
  it('has the menu button on a detail page, where the gallery\'s toolbar does not offer it',()=>{
   route.pathname='/components/avatar';
   shell();
-  expect(within(screen.getByRole('navigation',{name:'Browse components'})).getByRole('button',{name:'Open components menu'})).toBeTruthy();
+  expect(within(screen.getByRole('navigation',{name:'Browse components'})).getByRole('button',{name:'All components'})).toBeTruthy();
   cleanup();
   route.pathname='/components';
   shell();

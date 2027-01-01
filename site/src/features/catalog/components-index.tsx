@@ -1,7 +1,8 @@
 'use client';
 import {useEffect, useMemo, useRef, useState, type CSSProperties} from 'react';
-import {Button, EmptyState, Icon, Link, Menu, MenuItem, MenuSection, MenuTrigger, SearchField, SidebarTrigger} from '@revido/kit';
+import {Button, EmptyState, Icon, Link, Menu, MenuItem, MenuSection, MenuTrigger, SearchField} from '@revido/kit';
 import {ListFilter} from 'lucide-react';
+import {AllComponentsButton} from './components-sidebar';
 import {useCatalogQuery} from './catalog-query';
 import {JOBS, START_HERE} from './component-jobs';
 import {packRows, resultRows, type GalleryRow} from './gallery-layout';
@@ -171,7 +172,7 @@ export function ComponentsIndex({components}: {components: readonly IndexCompone
       <ul>{startHere.map(item => <li key={item.slug}><Link href={`/components/${item.slug}`}>{item.component}</Link></li>)}</ul>
     </nav>
     <div className="gallery-toolbar" data-searching={isSearching || undefined}>
-      <div className="gallery-menu"><SidebarTrigger label="Open components menu" /></div>
+      <div className="gallery-menu"><AllComponentsButton size="lg" /></div>
       <div className="gallery-search" data-components-search>
         <SearchField size="lg" aria-label="Filter components" placeholder="Search" value={query} onChange={setQuery} maxLength={80} />
       </div>

@@ -260,7 +260,7 @@ test.describe('components index',()=>{
   test('the groups stay under the header while the search row scrolls away',async({page})=>{
    await page.goto('/components');
    await firstPreview(page);
-   for(const item of [toolbar(page).getByRole('button',{name:'Open components menu'}),search(page),toolbar(page).getByRole('button',{name:'Filter'})])await expect(item).toBeInViewport();
+   for(const item of [toolbar(page).getByRole('button',{name:'All components'}),search(page),toolbar(page).getByRole('button',{name:'Filter'})])await expect(item).toBeInViewport();
    const links=groups(page).getByRole('link');
    await expect(links).toHaveCount(9);
    for(const link of await links.all())expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);

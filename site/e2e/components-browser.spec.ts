@@ -5,7 +5,7 @@ import {jobNeighbors,railOrder,toIndexComponents} from '../src/features/catalog/
 const SECTIONS=['Take actions','Collect input','Show records','Chart and measure','Chat and assistants','Navigate','Structure a page','Give feedback and status','Layer on top'];
 const items=toIndexComponents(registry.components);
 const rail=(page:Page)=>page.locator('aside[data-slot="sidebar"]');
-const section=(page:Page,name:string)=>rail(page).getByRole('heading',{name,exact:true});
+const section=(page:Page,name:string)=>rail(page).getByRole('group',{name,exact:true});
 // A component with parts is announced as "Button, 1 part", so rail links are found by destination, not by exact name.
 const railLink=(page:Page,slug:string)=>rail(page).locator(`a[href="/components/${slug}"]`);
 const search=(page:Page)=>rail(page).getByRole('searchbox',{name:'Search components'});
@@ -34,7 +34,7 @@ test.describe('components browser sidebar',()=>{
   const brand=await rail(page).evaluate(el=>{const probe=el.appendChild(document.createElement('i'));probe.style.color='var(--primary-text)';const color=getComputedStyle(probe).color;probe.remove();return color});
   await expect(railLink(page,'calendar')).toHaveCSS('color',brand);
   await expect(railLink(page,'button')).not.toHaveCSS('color',brand);
-  // Plain sentence-case headings, not small capitals.
+  // Plain sentence-case names, not small capitals.
   await expect(section(page,'Collect input')).toHaveCSS('text-transform','none');
  });
 
@@ -134,10 +134,10 @@ test.describe('components browser on a phone',()=>{
  test('opens from a menu button, closes after choosing, and fits the screen',async({page})=>{
   await page.goto('/components');
   await expect(rail(page)).toBeHidden();
-  await page.getByRole('button',{name:'Open components menu'}).click();
+  await page.getByRole('button',{name:'All components'}).click();
   const sheet=page.getByRole('dialog');
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByRole('heading',{name:'Take actions',exact:true})).toBeVisible();
+  await expect(sheet.getByRole('group',{name:'Take actions',exact:true})).toBeVisible();
   for(const link of (await sheet.locator('a').all()).slice(0,5))expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await sheet.getByRole('searchbox',{name:'Search components'}).fill('butt');
   await expect(sheet.locator('a[href="/components/calendar"]')).toHaveCount(0);
@@ -150,7 +150,7 @@ test.describe('components browser on a phone',()=>{
   await page.emulateMedia({colorScheme:'dark'});
   await page.goto('/components/button');
   const background=await page.locator('.site').evaluate(el=>getComputedStyle(el).backgroundColor);
-  const open=page.getByRole('button',{name:'Open components menu'});
+  const open=page.getByRole('button',{name:'All components'});
   const sheet=page.getByRole('dialog',{name:'Components'});
   await expect(async()=>{
    if(!await sheet.isVisible())await open.click();

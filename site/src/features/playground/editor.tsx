@@ -3,7 +3,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent} from 'react';
 import {Button, Callout, EditableTitle, Icon, Link, Menu, MenuItem, MenuSection, MenuTrigger, Popover, PopoverTrigger, SegmentedControl, Tooltip} from '@revido/kit';
 import type {Mode} from '@revido/kit/tokens';
-import {Check, Columns2, Ellipsis, Monitor, Moon, MousePointer2, Pointer, Redo2, Smartphone, Sun, TriangleAlert, Undo2} from 'lucide-react';
+import {ArrowLeft, Check, Columns2, Ellipsis, Monitor, Moon, MousePointer2, Pointer, Redo2, Smartphone, Sun, TriangleAlert, Undo2} from 'lucide-react';
 import {RevidoMark} from '../brand/revido-mark';
 import type {PlaygroundEntry} from './entries';
 import {BRANDS, withColor} from './choices';
@@ -161,7 +161,7 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
     <h1 className="sr-only">Theme editor</h1>
     <header className={styles.bar}>
       <div className={styles.barStart}>
-        <Tooltip content="Revido Kit home"><Link href="/" variant="subtle" underline={false} aria-label="Revido Kit home" className={styles.home}><RevidoMark size={22} tone="brand" /></Link></Tooltip>
+        <Link href="/" variant="subtle" underline={false} aria-label="Back to Revido Kit" className={styles.homeLink}><span className={styles.home}><Icon as={ArrowLeft} size="sm" /><RevidoMark size={24} tone="brand" /><span className={styles.homeName}>Revido <b>Kit</b></span></span></Link>
         <div className={styles.name}><EditableTitle mode="clickToEdit" size="sm" value={name} onChange={next => onPatch({name: cleanName(next)})} placeholder="My theme" aria-label="Theme name" commitMode="blur" truncate /></div>
         <Tooltip content={step ? `Undo ${step.toLowerCase()}` : 'Undo'} shortcut={['Ctrl', 'Z']}><Button variant="ghost" size="icon" aria-label="Undo" disabled={history.past.length === 0} onPress={onUndo}><Icon as={Undo2} /></Button></Tooltip>
         <Tooltip content={history.future[0] ? `Redo ${history.future[0].label.toLowerCase()}` : 'Redo'} shortcut={['Ctrl', 'Shift', 'Z']}><Button variant="ghost" size="icon" aria-label="Redo" disabled={history.future.length === 0} onPress={onRedo}><Icon as={Redo2} /></Button></Tooltip>

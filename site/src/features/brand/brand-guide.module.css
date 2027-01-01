@@ -2,17 +2,16 @@
   flex-direction: row;
   align-items: start;
   justify-content: space-between;
-  gap: 16px;
-  border-block-end: 1px solid var(--site-brand-border);
+  gap: 1rem;
 }
 
-.title { display: grid; gap: 5px; }
+.title { display: grid; gap: .375rem; }
 .title h2 {
-  font: 720 clamp(21px, 2.8vw, 32px)/1.08 var(--site-display-font);
-  letter-spacing: -.04em;
+  font: 700 clamp(1.375rem, 2.4vw, 1.75rem)/1.15 var(--site-display-font);
+  letter-spacing: var(--track-title);
 }
 
-.body { overflow-y: auto; padding-block-start: 16px; }
+.body { overflow-y: auto; padding-block-start: .5rem; }
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -26,9 +25,8 @@
   position: sticky;
   inset-block-start: 0;
   min-inline-size: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-dialog);
-  background: var(--background-raised);
+  border-radius: 1.25rem;
+  background: var(--background-canvas);
   color: var(--foreground);
   font-family: var(--font-sans);
   font-feature-settings: var(--font-features);
@@ -41,63 +39,50 @@
 }
 .previewBar {
   justify-content: space-between;
-  padding: 8px 12px;
-  font-size: 12px;
-  font-weight: 650;
+  padding: .75rem .75rem 0 1.25rem;
+  font-size: .875rem;
+  font-weight: 600;
 }
 
-.stage {
-  --grid-line: color-mix(in srgb, var(--primary-text) 15%, transparent);
-  display: grid;
-  padding: clamp(12px, 2.7vw, 32px);
-  border-block-start: 1px solid var(--border);
-  border-end-start-radius: inherit;
-  border-end-end-radius: inherit;
-  background-color: color-mix(in srgb, var(--primary) 18%, var(--background-sunken));
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
+/* The stage is one quiet ground, so the sample card is the only thing to look at. */
+.stage { display: grid; padding: clamp(.75rem, 2.4vw, 1.75rem); }
 
 .specimenHeader {
-  padding: 8px 12px;
-  border-block-end: 1px solid var(--border-subtle);
-  font-size: 12px;
-  font-weight: 650;
+  padding: .875rem 1.25rem 0;
+  font-size: .875rem;
+  font-weight: 600;
 }
 .specimenHeader span:nth-child(2) { flex: 1; }
-.specimenBody { display: grid; gap: 10px; padding: clamp(12px, 2vw, 22px); }
-.specimenBody h3 { font: 700 clamp(23px, 4vw, 42px)/.98 var(--draft-heading); font-synthesis: none; letter-spacing: -.03em; }
-.specimenBody p { color: var(--foreground-secondary); font-size: 13px; line-height: 1.45; }
-.progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; font-size: 11px; }
+.specimenBody { display: grid; gap: .75rem; padding: 1.25rem; }
+.specimenBody h3 { font: 700 clamp(1.75rem, 3.4vw, 2.5rem)/1.05 var(--draft-heading); font-synthesis: none; letter-spacing: var(--track-title); }
+.specimenBody p { color: var(--foreground-secondary); font-size: .9375rem; line-height: 1.5; }
+.progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .375rem .5rem; font-size: .875rem; }
 .progress meter { grid-column: 1 / -1; inline-size: 100%; block-size: 8px; appearance: none; background: var(--background-sunken); border-radius: var(--radius-pill); }
 .progress meter::-webkit-meter-bar { block-size: 8px; border: 0; background: var(--background-sunken); border-radius: var(--radius-pill); }
 .progress meter::-webkit-meter-optimum-value { background: var(--primary); border-radius: var(--radius-pill); }
 .progress meter::-moz-meter-bar { background: var(--primary); border-radius: var(--radius-pill); }
 
-.controls { gap: 14px; }
-.presets { display: flex; flex-wrap: wrap; gap: 6px; }
-.swatch { inline-size: 10px; block-size: 10px; flex: none; border-radius: var(--radius-sm); background: var(--swatch); }
+.controls { gap: 1.25rem; }
+.presets { display: flex; flex-wrap: wrap; gap: .5rem; }
+.swatch { inline-size: .875rem; block-size: .875rem; flex: none; border-radius: 50%; background: var(--swatch); }
 .palette, .radii { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .paletteCell {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 5px 8px;
-  padding: 7px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-control);
+  padding-block: .25rem;
 }
-.paletteCell > span { display: grid; gap: 2px; font-size: 12px; }
-.paletteCell code { color: var(--foreground-secondary); font-size: 10px; }
+.paletteCell > span { display: grid; font-size: .875rem; line-height: 1.25rem; }
+.paletteCell code { color: var(--foreground-secondary); font-size: .75rem; line-height: 1rem; }
 .description { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
-.help { color: var(--foreground-secondary); font-size: 12px; line-height: 1.4; }
+.help { color: var(--foreground-secondary); font-size: .875rem; line-height: 1.5; }
 .fontSample { font-size: 14px; }
 
 @media (max-width: 690px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .preview { position: static; }
-  .specimenBody h3 { font-size: clamp(23px, 6vw, 34px); }
-  .specimenBody p { font-size: 12px; }
+  .specimenBody h3 { font-size: clamp(1.5rem, 6vw, 2rem); }
 }
 
 @media (max-width: 690px) and (max-height: 700px) {
@@ -106,5 +91,6 @@
   .stage { padding: 8px; }
   .specimenHeader { padding-block: 5px; }
   .specimenBody { gap: 6px; padding-block: 10px; }
-  .progress { display: none; }
+  /* Both font fields stay above the footer: a field that scrolls into view on focus closes its own list. */
+  .specimenBody p, .progress { display: none; }
 }

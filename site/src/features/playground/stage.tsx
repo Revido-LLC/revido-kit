@@ -103,7 +103,7 @@ export function Stage({entries}: {entries: readonly StageEntry[]}) {
     <KitThemeScope theme={theme}><div data-slot="stage-page" className="min-h-dvh bg-background text-body text-foreground [--screen-height:100dvh]"><KitProvider>
       {wholeScreen
         ? <PreviewBoundary fallback={<span data-problem>This screen could not be drawn.</span>}>{wholeScreen.render()}</PreviewBoundary>
-        : <div className="flex flex-col gap-10 p-6 sm:p-10">
+        : <div className="flex min-h-dvh flex-col justify-center gap-10 p-6 sm:p-10">
           {content.loaded.length === 0 && <p className="text-body text-foreground-tertiary">Choose something to see it in this theme.</p>}
           {content.loaded.map(({slug, name, loaded}) => <section key={slug} data-specimen={slug} aria-label={name} className="flex min-w-0 flex-col gap-4">
             {content.loaded.length > 1 && <SectionHeading title={name} size="sm" />}

@@ -184,9 +184,9 @@
 
 .component-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 /* Half a phone is too narrow for the longest names. */
-@media(max-width:599px){.component-pager{grid-template-columns:minmax(0,1fr)}.component-pager a[data-next]{grid-column:1}}
 .component-pager a{display:grid;gap:4px;min-inline-size:0;padding:18px 20px;border-radius:20px;background:var(--site-stage);transition:background-color var(--duration-fast) var(--ease-standard)}
 @media(hover:hover){.component-pager a:hover{background:var(--background-active)}}
 .component-pager a[data-next]{grid-column:2;justify-items:end;text-align:end}
+@media(max-width:599px){.component-pager{grid-template-columns:minmax(0,1fr)}.component-pager a[data-next]{grid-column:1}}
 .component-pager span{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--foreground-secondary)}
 .component-pager strong{color:var(--foreground);max-inline-size:100%;font:600 17px/1.3 var(--font-sans),sans-serif;overflow-wrap:anywhere}

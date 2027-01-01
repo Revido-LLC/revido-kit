@@ -47,6 +47,7 @@ const STAGE_ROOM: Record<string, readonly [wide: number, phone: number]> = {
   'data-table': [0, 276],
   'date-range-picker': [168, 140],
   'dialog-trigger': [344, 320],
+  'editor': [392, 490],
   'editor-provider': [0, 236],
   'email-thread': [0, 236],
   'empty-state': [0, 332],

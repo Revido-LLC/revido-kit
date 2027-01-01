@@ -20,7 +20,8 @@ test('the gallery draws every app as a live picture that keyboard and screen rea
 });
 
 test('a click on a picture opens the app, like its button', async ({page}) => {
-  await page.goto('/examples');
+  // The built site, so a dev server that compiles a page for the first time cannot stall it.
+  await page.goto('http://localhost:3188/examples');
   await expect(page.locator('[data-picture="projects"]').getByText('Trail conditions on the map')).toBeVisible({timeout: 20_000});
   const box = (await page.locator('[data-picture="projects"]').boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + 60);

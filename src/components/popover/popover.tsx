@@ -3,7 +3,6 @@
 import { useMemo, type ReactNode } from "react";
 import {
   Dialog as AriaDialog,
-  Popover as AriaPopover,
   PopoverContext,
   type DialogProps,
   type DialogRenderProps,
@@ -13,7 +12,8 @@ import {
 import { mergeRefs } from "react-aria/mergeRefs";
 import { cn } from "../../lib/cn";
 import { useRememberOpeners } from "../../lib/openers";
-import { kitLayerStyle, popoverSurface, popoverWidths, useOverlayPlacement } from "../../lib/overlay";
+import { LayerPopover } from "../../lib/layer-popover";
+import { kitLayerStyle, popoverSurface, popoverWidths } from "../../lib/overlay";
 import { useReopenFocus } from "../../lib/use-reopen-focus";
 import { DialogTrigger, type DialogTriggerProps } from "../dialog/dialog";
 
@@ -60,13 +60,11 @@ export function Popover({
   style,
   ...props
 }: PopoverProps) {
-  const placementProps = useOverlayPlacement();
   const context = useSlottedContext(PopoverContext);
   // A MenuTrigger names the menu and not the dialog around it.
   const labelledBy = !ariaLabel && context?.trigger === "MenuTrigger" ? context["aria-labelledby"] : undefined;
   return (
-    <AriaPopover
-      {...placementProps}
+    <LayerPopover
       offset={offset}
       placement={placement}
       data-slot="popover"
@@ -77,7 +75,7 @@ export function Popover({
       trigger={preview ? "PreviewTrigger" : trigger}
     >
       {preview ? <div className="outline-none">{typeof children === "function" ? children({ close: () => props.onOpenChange?.(false) }) : children}</div> : <PopoverDialog aria-label={ariaLabel} aria-labelledby={labelledBy}>{children}</PopoverDialog>}
-    </AriaPopover>
+    </LayerPopover>
   );
 }
 

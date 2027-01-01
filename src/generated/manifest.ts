@@ -6541,7 +6541,23 @@ export const manifest: KitManifest = {
         "type": "object",
         "properties": {
           "position": {
-            "anyOf": [{"type":"object","properties":{"x":{"type":"number"},"y":{"type":"number"}},"required":["x","y"],"additionalProperties":false},{"type":"null"}],
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "x": {"type":"number"},
+                  "y": {"type":"number"},
+                  "dir": {
+                    "type": "string",
+                    "enum": ["ltr","rtl"],
+                    "description": "Reading direction of what was right-clicked; the menu follows it. Without it the menu follows the page."
+                  }
+                },
+                "required": ["x","y"],
+                "additionalProperties": false
+              },
+              {"type":"null"}
+            ],
             "description": "Where to open (from `useContextMenu().menuProps`); `null` = closed."
           },
           "className": {

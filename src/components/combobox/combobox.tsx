@@ -10,7 +10,6 @@ import {
   Group,
   Input,
   ListBox,
-  Popover,
   useFilter,
   type ComboBoxProps as AriaComboBoxProps,
   type Key,
@@ -21,7 +20,7 @@ import { controlAffordanceVariants } from "../../lib/control-styles";
 import { optionMatches, optionRank } from "../../lib/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
-import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { LayerPopover } from "../../lib/layer-popover";
 import {
   FieldHelp,
   FieldLabel,
@@ -192,7 +191,6 @@ export function ComboBox({
   onOpenChange,
   ...props
 }: ComboBoxProps) {
-  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
@@ -268,7 +266,7 @@ export function ComboBox({
         </AriaButton>
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <LayerPopover offset={4} className={listBoxPopoverClassName}>
         <ListBox<Entry>
           className={listBoxClassName}
           renderEmptyState={() => (
@@ -279,7 +277,7 @@ export function ComboBox({
         >
           {renderSelectItems}
         </ListBox>
-      </Popover>
+      </LayerPopover>
     </AriaComboBox>
   );
 }

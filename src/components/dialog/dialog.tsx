@@ -11,7 +11,6 @@ import {
   type RefObject,
 } from "react";
 import {
-  Dialog as AriaDialog,
   DialogTrigger as AriaDialogTrigger,
   Heading,
   Modal,
@@ -26,6 +25,7 @@ import { surfaceTier } from "../../lib/surface-styles";
 import { shouldCloseModalOnInteractOutside, stillUntilReady } from "../../lib/overlay";
 import { DialogDescriptionContext, DialogDescriptionProvider, useDescriptionWiring } from "../../lib/dialog-description";
 import { FocusTargets } from "../../lib/focus-targets";
+import { LayerDialog } from "../../lib/layer-dialog";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { Button, type ButtonProps } from "../button/button";
 
@@ -156,7 +156,7 @@ export function Dialog({
         <FocusTargets initialFocusRef={initialFocusRef} finalFocusRef={finalFocusRef} panel={portalHost} />
         <ModalPortalProvider panel={portalHost}>
         <DialogDescriptionProvider value={value}>
-          <AriaDialog
+          <LayerDialog
             role={role}
             aria-label={ariaLabel}
             aria-describedby={describedBy}
@@ -169,7 +169,7 @@ export function Dialog({
             )}
           >
             {children}
-          </AriaDialog>
+          </LayerDialog>
         </DialogDescriptionProvider>
         </ModalPortalProvider>
       </Modal>

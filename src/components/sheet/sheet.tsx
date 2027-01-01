@@ -14,7 +14,6 @@ import {
 import { createPortal } from "react-dom";
 import { useUNSAFE_PortalContext } from "react-aria/PortalProvider";
 import {
-  Dialog as AriaDialog,
   Modal,
   ModalOverlay,
   OverlayTriggerStateContext,
@@ -38,6 +37,7 @@ import {
 } from "../dialog/dialog";
 import { DialogDescriptionProvider, useDescriptionWiring } from "../../lib/dialog-description";
 import { FocusTargets } from "../../lib/focus-targets";
+import { LayerDialog } from "../../lib/layer-dialog";
 
 const MotionModalOverlay = m.create(ModalOverlay);
 const MotionModal = m.create(Modal);
@@ -170,7 +170,7 @@ export function Sheet({
   const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top)))` } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
   const content = (
     <DialogDescriptionProvider value={value}>
-      <AriaDialog
+      <LayerDialog
         aria-label={ariaLabel}
         aria-describedby={describedBy}
         // A modal sheet says so to assistive tech (React Aria hides the page behind it but
@@ -185,7 +185,7 @@ export function Sheet({
           {side === "bottom" ? <SheetGrabber {...grabberProps} /> : null}
           {typeof children === "function" ? children(opts) : children}
         </>}
-      </AriaDialog>
+      </LayerDialog>
     </DialogDescriptionProvider>
   );
 

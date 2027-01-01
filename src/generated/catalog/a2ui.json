@@ -5675,6 +5675,14 @@
                 },
                 "y": {
                   "type": "number"
+                },
+                "dir": {
+                  "type": "string",
+                  "enum": [
+                    "ltr",
+                    "rtl"
+                  ],
+                  "description": "Reading direction of what was right-clicked; the menu follows it. Without it the menu follows the page."
                 }
               },
               "required": [

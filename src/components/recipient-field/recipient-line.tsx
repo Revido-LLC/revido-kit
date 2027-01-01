@@ -3,13 +3,13 @@
 import { useContext, useEffect, useId, useMemo, useReducer, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { mergeProps, mergeRefs, useDrop, useFilter, useLocale } from "react-aria";
 import {
-  ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, Popover, TagGroup, TagList, Text, type Key,
+  ComboBox as AriaComboBox, ComboBoxStateContext, Input, ListBox, TagGroup, TagList, Text, type Key,
 } from "react-aria-components";
 import { useAfterPress } from "../../hooks/use-after-press";
 import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants, touchText } from "../../lib/control-styles";
-import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { LayerPopover } from "../../lib/layer-popover";
 import { useClipboard } from "../../lib/use-clipboard";
 import { useKitMessages } from "../../providers/kit-messages";
 import { FieldLabel, fieldStyles } from "../field/field";
@@ -76,7 +76,6 @@ export function RecipientLine({
   const t = useKitMessages();
   const { direction } = useLocale();
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
-  const placementProps = useOverlayPlacement();
   const { copy } = useClipboard();
   const id = useId();
   const frameRef = useRef<HTMLDivElement>(null);
@@ -433,10 +432,10 @@ export function RecipientLine({
               // that the chips fill. The indent keeps the caret and the text off the last chip.
               items.length > 0 && !draft && "[margin-inline-start:calc(-1px_-_var(--spacing))] indent-[calc(1px_+_var(--spacing))]")}
           />
-          <Popover {...placementProps} offset={4} triggerRef={frameRef} style={kitLayerStyle} className={listBoxPopoverClassName}>
+          <LayerPopover offset={4} triggerRef={frameRef} className={listBoxPopoverClassName}>
             {/* No tick boxes: a choice becomes a chip and leaves the list. */}
             <ListBox<Option> className={cn(listBoxClassName, "[&_[data-slot=option-selection]]:hidden")}>{renderSelectItems}</ListBox>
-          </Popover>
+          </LayerPopover>
         </AriaComboBox>
       </div>
       {remote.isPending && query ? <EndOfRow className={rowPadding}><Spinner size="sm" label={t("Loading options")} className="text-foreground-tertiary" /></EndOfRow> : null}

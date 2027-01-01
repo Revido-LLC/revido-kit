@@ -2398,7 +2398,15 @@ export const runtimeManifest: RuntimeManifest = {
         "type": "object",
         "properties": {
           "position": {
-            "anyOf": [{"type":"object","properties":{"x":{"type":"number"},"y":{"type":"number"}},"required":["x","y"],"additionalProperties":false},{"type":"null"}]
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {"x":{"type":"number"},"y":{"type":"number"},"dir":{"type":"string","enum":["ltr","rtl"]}},
+                "required": ["x","y"],
+                "additionalProperties": false
+              },
+              {"type":"null"}
+            ]
           },
           "className": {"type":"string"},
           "id": {"type":"string"},

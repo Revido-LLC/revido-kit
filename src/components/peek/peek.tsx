@@ -12,9 +12,10 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { Dialog as AriaDialog, OverlayTriggerStateContext } from "react-aria-components";
+import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
+import { LayerDialog } from "../../lib/layer-dialog";
 import { ModalPortalProvider } from "../../lib/modal-portal";
 import { springs } from "../../motion";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
@@ -428,13 +429,13 @@ export function Peek({
                 />
               ) : null}
               <ModalPortalProvider panel={portalHost}>
-              <AriaDialog
+              <LayerDialog
                 aria-label={ariaLabel}
                 aria-describedby={describedBy}
                 className="flex h-full min-h-0 flex-col outline-none"
               >
                 {children}
-              </AriaDialog>
+              </LayerDialog>
               </ModalPortalProvider>
             </m.div>
           ) : null}

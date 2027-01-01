@@ -19,7 +19,9 @@
 .device{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:.75rem;background:var(--background);box-shadow:0 0 0 1px var(--border-subtle),var(--shadow-dialog)}
 .frame{position:absolute;inset-block-start:0;left:0;border:0;transform-origin:0 0;color-scheme:auto}
 .frame:not([data-drawn]){opacity:0}
-.sideName{position:absolute;inset-block-start:.625rem;padding:.125rem .5rem;border-radius:.375rem;background:var(--foreground);color:var(--background);font-size:.75rem;font-weight:500;pointer-events:none}
+.named{display:grid;justify-items:center}
+/* The names of the two sides stand above the app, each over its own side. */
+.names{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding-inline:.25rem;color:var(--foreground-secondary);font-size:.875rem;font-weight:500}
 .divider{position:absolute;inset-block:0;inline-size:2.75rem;translate:-50%;display:grid;place-items:center;cursor:ew-resize;touch-action:none;outline:none}
 .divider::before{content:"";position:absolute;inset-block:0;inline-size:2px;background:var(--primary)}
 .divider span{position:relative;display:grid;place-items:center;inline-size:1.75rem;block-size:1.75rem;border-radius:99px;background:var(--primary);color:var(--primary-foreground);box-shadow:var(--shadow-popover)}
@@ -115,6 +117,7 @@
   .barStart{gap:0}.barMiddle{justify-content:center;gap:.25rem}.barEnd{gap:0}
   .modes{display:none}
   .stage{inset:0}
+  .names{align-items:center;padding-inline:1rem}
   .device[data-narrow]{border-radius:0;box-shadow:none}
   .panel{position:fixed;inset-inline:0;inset-block-end:0;z-index:var(--layer-sticky);block-size:max(var(--sheet-closed),calc(var(--sheet) - var(--sheet-drag,0px)));max-block-size:calc(100dvh - 4rem);padding-block-end:env(safe-area-inset-bottom);border:0;border-start-start-radius:1.25rem;border-start-end-radius:1.25rem;background:var(--background-raised);box-shadow:0 0 0 1px var(--border),var(--shadow-dialog);transition:block-size 260ms cubic-bezier(.32,.72,0,1)}
   .panel[style*="--sheet-drag"]{transition:none}

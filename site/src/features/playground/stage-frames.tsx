@@ -12,6 +12,9 @@ const PHONE = {width: 390, height: 844};
 /** Below this a stage is itself a phone, so the app simply fills it. */
 export const PHONE_STAGE = 640;
 
+/** The room above the app for the names of two sides, so they cover nothing of it. */
+const NAMES = 32;
+
 export interface Side {id: string; label: string; view: StageView}
 
 interface Scrolled {/** The content these places are in. */ key: string | null; places: Map<string | null, ScrollMessage>}
@@ -62,14 +65,14 @@ function Frame({side, title, size, clip, scrolled, onMessage}: {side: Side; /** 
 /** One frame, or two on top of each other with a divider: the first side is on the left of it. */
 export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: readonly Side[]; phone: boolean; app: string; onMessage: (side: string, message: StageMessage) => void; /** Tells when the stage itself is as narrow as a phone. */ onNarrow: (narrow: boolean) => void}) {
   const area = useRef<HTMLDivElement>(null);
-  const [room, setRoom] = useState({width: 0, height: 0});
+  const [stage, setStage] = useState({width: 0, height: 0});
   const [divider, setDivider] = useState(50);
   const [scrolled] = useState((): Scrolled => ({key: null, places: new Map()}));
   useLayoutEffect(() => {
     const element = area.current!;
     const measure = () => {
       const {clientWidth: width, clientHeight: height} = element;
-      setRoom(last => last.width === width && last.height === height ? last : {width, height});
+      setStage(last => last.width === width && last.height === height ? last : {width, height});
       onNarrow(width < PHONE_STAGE);
     };
     measure();
@@ -78,11 +81,12 @@ export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: re
     return () => observer.disconnect();
   }, [onNarrow]);
 
+  const split = sides.length > 1;
+  const room = split ? {width: stage.width, height: Math.max(0, stage.height - NAMES)} : stage;
   const narrow = room.width < PHONE_STAGE;
   const scale = narrow ? 1 : phone ? Math.min(1, room.height / PHONE.height) : Math.min(1, room.width / DESKTOP);
   const size = narrow ? {...room, scale} : phone ? {...PHONE, scale} : {width: Math.round(room.width / scale), height: Math.round(room.height / scale), scale};
   const shown = {width: size.width * scale, height: size.height * scale};
-  const split = sides.length > 1;
 
   const drag = (event: PointerEvent<HTMLDivElement>) => {
     if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
@@ -97,20 +101,18 @@ export function StageFrames({sides, phone, app, onMessage, onNarrow}: {sides: re
   };
 
   return <div ref={area} className={styles.stage}>
-    {room.width > 0 && <div data-device className={styles.device} data-narrow={narrow || undefined} style={shown}>
+    {room.width > 0 && <div className={styles.named}>{split && <div className={styles.names} style={{inlineSize: shown.width, blockSize: NAMES}}><span>{sides[0]!.label}</span><span>{sides[1]!.label}</span></div>}<div data-device className={styles.device} data-narrow={narrow || undefined} style={shown}>
       {/* Behind the app, until the app is there. */}
       <Spinner size="lg" label="" />
       {/* The right side comes first and stays the same frame when the left one comes and goes. */}
       {[...sides].reverse().map((side, index) => <Frame key={index === 0 ? 'main' : 'other'} side={side} title={split ? `${app}, ${side.label.toLowerCase()}` : app} size={size} scrolled={scrolled} onMessage={onMessage} clip={index === 1 ? `inset(0 ${100 - divider}% 0 0)` : undefined} />)}
       {split && <>
-        <span className={styles.sideName} style={{insetInlineEnd: `calc(${100 - divider}% + 10px)`}}>{sides[0]!.label}</span>
-        <span className={styles.sideName} style={{insetInlineStart: `calc(${divider}% + 10px)`}}>{sides[1]!.label}</span>
         <div role="slider" tabIndex={0} aria-label={`${sides[0]!.label} and ${sides[1]!.label.toLowerCase()}`} aria-valuemin={2} aria-valuemax={98} aria-valuenow={Math.round(divider)} aria-valuetext={`${Math.round(divider)}% ${sides[0]!.label.toLowerCase()}`}
           className={styles.divider} style={{insetInlineStart: `${divider}%`}} onKeyDown={step} onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)} onPointerMove={drag}>
           <span><Icon as={ChevronsLeftRight} size="sm" tone="inherit" /></span>
         </div>
       </>}
-    </div>}
+    </div></div>}
   </div>;
 }
 

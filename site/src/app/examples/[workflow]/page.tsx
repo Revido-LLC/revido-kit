@@ -4,6 +4,7 @@ import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {notFound} from 'next/navigation';
 import {KIT_BASE_URL} from '../../../features/catalog/agent-prompt';
 import {relatedComponentPath} from '../../../features/catalog/documentation';
+import {plainLine} from '../../../features/catalog/plain-words';
 import {appFiles} from '../../../features/examples/app-files';
 import {AppPicture} from '../../../features/examples/app-picture';
 import {ExampleCode} from '../../../features/examples/example-code';
@@ -13,17 +14,11 @@ import {SHOWCASE} from '../../../features/examples/showcase';
 import {inspirationOf, workflowExamples} from '../../../features/examples/workflow-examples';
 import {kitStarterUrl} from '../../../features/home/agent-start';
 import {StructuredData} from '../../../features/seo/json-ld';
-import {pageMetadata, trimDescription} from '../../../features/seo/metadata';
+import {pageMetadata} from '../../../features/seo/metadata';
 import {breadcrumbJsonLd, examplePageJsonLd} from '../../../features/seo/structured-data';
 import styles from '../examples.module.css';
 
 type WorkflowPageProps = {params: Promise<{workflow: string}>};
-
-/** A component's catalog summary, cut to its first sentence so the list stays scannable. */
-function summary(description: string): string {
-  const flat = description.replace(/[`*]/g, '').replace(/\s+/g, ' ').trim();
-  return trimDescription(flat.match(/^.+?[.:](?=\s|$)/)?.[0].replace(/:$/, '.') ?? flat, 120);
-}
 
 export function generateStaticParams() {
   return workflowExamples.map(example => ({workflow: example.slug}));
@@ -45,7 +40,7 @@ export default async function WorkflowPage({params}: WorkflowPageProps) {
   const parts = example.components.flatMap(name => {
     const entry = registry.components.find(component => component.component === name);
     const path = relatedComponentPath(name, registry.components);
-    return entry && path ? [{name, path, text: summary(entry.description)}] : [];
+    return entry && path ? [{name, path, text: plainLine({slug: entry.slug, description: entry.description, isPart: 'composedWith' in entry})}] : [];
   });
   const prompt = [
     `Add the "${example.title}" example of Revido Kit to my project as a page, then adapt it to my data. ${example.description}`,
@@ -66,7 +61,7 @@ export default async function WorkflowPage({params}: WorkflowPageProps) {
     <ExampleStage slug={example.slug} title={example.title} dark={ownMode(example.slug) === 'dark'} />
     <section className={styles.tries} aria-labelledby="try-title">
       <h2 id="try-title">Try this</h2>
-      <ul>{SHOWCASE[example.slug].tries.map(text => <li key={text}>{text}</li>)}</ul>
+      <ol>{SHOWCASE[example.slug].tries.map((text, step) => <li key={text}><span aria-hidden>{step + 1}</span>{text}</li>)}</ol>
     </section>
     </div>
     <ExampleCode files={appFiles(example.slug)} prompt={prompt} />

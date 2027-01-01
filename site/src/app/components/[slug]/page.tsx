@@ -1,4 +1,4 @@
-import {Link, Page} from '@revido/kit';
+import {Disclosure, Link, Page} from '@revido/kit';
 import { notFound } from 'next/navigation';
 import registry from '@revido/kit/registry.json';
 import '../../../features/catalog/component-detail.css';
@@ -21,7 +21,7 @@ import type { PreviewControls } from '../../../features/catalog/prop-controls';
 import type { PreviewPolicy } from '../../../features/catalog/preview-policy';
 import { CodeBlock, CopyCode } from '../../../features/catalog/code-block';
 import { KeyboardTable } from '../../../features/catalog/keyboard-table';
-import { exampleWords, plainLine, saysNothing } from '../../../features/catalog/plain-words';
+import { exampleWords, plainLine, plainNotes, propHint, saysNothing } from '../../../features/catalog/plain-words';
 import { OnThisPage, type PageSection } from '../../../features/catalog/on-this-page';
 import { PropsTable } from '../../../features/catalog/props-table';
 import { RegistryText } from '../../../features/catalog/registry-text';
@@ -96,10 +96,15 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     .map(name => ({ name, entry: registry.components.find(item => item.component === name) }));
   const importAll = importStatement([component.component, ...parts.map(part => part.name)], importPaths[component.component] ?? '@revido/kit');
   const line = plainLine(current);
+  // A few plain points for people. What the registry says stays in the page, folded, for who builds with it every day.
+  const points = plainNotes(slug);
+  const notesTitle = points.length > 0 ? 'Good to know' : 'Details';
+  const controlNotes = Object.entries(controls).flatMap(([name, { description }]) => description && description !== propHint(slug, name) ? [{ name, description }] : []);
   const notes = goodToKnow(component.description, 'docs' in component ? component.docs : undefined, line).filter(note => !saysNothing(note));
+  const hasNotes = points.length > 0 || notes.length > 0 || controlNotes.length > 0 || hasStateAttributes;
   const related = component.related.flatMap((name): RelatedComponent[] => {
     const item = items.find(candidate => candidate.component === name);
-    return item ? [{ slug: item.slug, name: item.component, summary: plainLine(item), hasPreview: registry.components.some(entry => entry.slug === item.slug && entry.hasPreview), previewPolicy: item.previewPolicy, job: item.job }] : [];
+    return item ? [{ slug: item.slug, name: item.component, summary: plainLine(item), hasPreview: registry.components.some(entry => entry.slug === item.slug && entry.hasPreview), previewPolicy: item.previewPolicy, job: item.job, isPart: item.isPart }] : [];
   });
   const usedIn = examplesUsing(component.component);
   const sections: PageSection[] = [
@@ -108,7 +113,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     ...(component.keyboard.length > 0 ? [{ id: 'keyboard', label: 'Keyboard' }] : []),
     ...(parts.length > 0 ? [{ id: 'anatomy', label: 'Anatomy' }] : []),
     ...(propSections.length > 0 ? [{ id: 'props', label: 'Props', items: propSections.length > 1 ? propSections.map(({ id, label }) => ({ id, label })) : undefined }] : []),
-    ...(notes.length > 0 || hasStateAttributes ? [{ id: 'good-to-know', label: 'Good to know' }] : []),
+    ...(hasNotes ? [{ id: 'good-to-know', label: notesTitle }] : []),
     ...(related.length > 0 || usedIn.length > 0 ? [{ id: 'related', label: 'Related' }] : []),
   ];
 
@@ -166,16 +171,18 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
               <PropsTable label={propSections.length > 1 ? `Props ${section.label.toLowerCase().replace('kit', 'Kit').replace('react aria', 'React Aria')}` : 'Component props'} rows={section.rows} />
             </section>)}
           </section>}
-          {(notes.length > 0 || hasStateAttributes) && <section id="good-to-know" aria-labelledby="good-to-know-heading" className="doc-section">
-            <h2 id="good-to-know-heading">Good to know</h2>
-            <div className="doc-notes">
+          {hasNotes && <section id="good-to-know" aria-labelledby="good-to-know-heading" className="doc-section">
+            <h2 id="good-to-know-heading">{notesTitle}</h2>
+            {points.length > 0 && <ul className="doc-points">{points.map(point => <li key={point}><RegistryText pathOf={pathOf}>{point}</RegistryText></li>)}</ul>}
+            {(notes.length > 0 || controlNotes.length > 0 || hasStateAttributes) && <Disclosure title="Details for coding agents" defaultExpanded={false} inset="none"><div className="doc-notes">
               {notes.map(note => {
                 // "Navigation: …" names its subject first, so a reader can skip to it.
                 const subject = /^[A-Z][\w ]{2,32}(?=: )/.exec(note)?.[0] ?? '';
                 return <p key={note}>{subject && <strong>{subject}</strong>}<RegistryText pathOf={pathOf}>{note.slice(subject.length)}</RegistryText></p>;
               })}
+              {controlNotes.map(({ name, description }) => <p key={name}><code>{name}</code>: <RegistryText pathOf={pathOf}>{description}</RegistryText></p>)}
               {hasStateAttributes && <p>To style a state, use the attributes on the element: <code>data-hovered</code>, <code>data-pressed</code>, <code>data-focus-visible</code>, <code>data-disabled</code>, <code>data-selected</code> and <code>data-open</code>. Each part also has a <code>data-slot</code>.</p>}
-            </div>
+            </div></Disclosure>}
           </section>}
           {(related.length > 0 || usedIn.length > 0) && <section id="related" aria-labelledby="related-heading" className="doc-section">
             <h2 id="related-heading">Related</h2>

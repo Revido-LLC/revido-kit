@@ -3,14 +3,16 @@
 .component-detail{--tray-round:clamp(18px,1.8vw,26px);--tray-pad:8px;--inner-round:calc(var(--tray-round) - var(--tray-pad))}
 .component-detail>[data-slot=page]>[data-slot=page-body]{gap:clamp(20px,2vw,28px)}
 .component-detail :is(h1,h2,h3,p,ul,dl,dd){margin:0} /* spacing-exception: the browser's own margins go; the gaps below space everything */
-.component-detail :is(.component-header,.example-block-head,.example-more,.use-cases,.keyboard-notes,.anatomy-parts,.prop-description,.doc-notes,.related-tiles,.prop-control-note) code{padding:1px 5px;border-radius:5px;background:var(--background-hover);font-family:var(--font-mono);font-size:.88em;overflow-wrap:anywhere}
+.component-detail :is(.component-header,.example-block-head,.example-more,.use-cases,.keyboard-notes,.anatomy-parts,.prop-description,.doc-notes,.doc-points,.related-tiles,.prop-control-note) code{padding:1px 5px;border-radius:5px;background:var(--background-hover);font-family:var(--font-mono);font-size:.88em;overflow-wrap:anywhere}
 
 /* Name, one sentence, and the copy for an agent. */
 .component-header{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:clamp(12px,1.4vw,18px)}
 .component-header-main{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
 .component-header-words{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-inline-size:0;flex:1 1 24rem}
 .component-header-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.component-header-title h1{min-inline-size:0;font:var(--type-title);letter-spacing:var(--track-title)}
+/* A name is one long word: it gets a little smaller where the line is too short for it, and never breaks. */
+.component-header{container:component-header / inline-size}
+.component-header-title h1{min-inline-size:0;font:var(--type-title);font-size:min(clamp(36px,4.4vw,60px),calc(100cqi / var(--letters) / .56));letter-spacing:var(--track-title)}
 /* Pixels, not ch: a ch is as wide as the 0 of the font in use, so the limit would move when the web font arrives. */
 .component-header p{max-inline-size:660px;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}
 .agent-menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -38,7 +40,7 @@
 .stage-note{font-size:15px;color:var(--foreground-secondary)}
 .stage-start{display:grid;justify-items:center;gap:14px;text-align:center}
 @media(min-width:1024px){
-  .doc-preview[data-controls]{grid-template-columns:minmax(0,1fr) 296px}
+  .doc-preview[data-controls=beside]{grid-template-columns:minmax(0,1fr) 296px}
   .doc-preview>.example-code{grid-column:1 / -1}
   .preview-content{--stage-room:var(--stage-room-wide,0px);min-block-size:max(348px,var(--stage-room))}
 }
@@ -54,21 +56,32 @@
 .prop-controls{display:grid;align-content:start;gap:2px;min-inline-size:0;padding:12px 16px 16px;border-radius:var(--inner-round);background:var(--background)}
 .prop-controls-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block-end:4px}
 .prop-controls-head h2{font:600 15px/1.4 var(--font-sans),sans-serif}
+.prop-controls-list{display:grid;gap:2px}
 .prop-control{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:2px 12px;min-block-size:40px}
 .prop-control-name{overflow:hidden;font:500 13px/1.4 var(--font-mono);text-overflow:ellipsis}
 .prop-control[data-control=boolean]{grid-template-columns:minmax(0,1fr) auto}
 .prop-control-note{grid-column:1 / -1;padding-block-end:6px;font-size:13px;line-height:1.45;color:var(--foreground-secondary)}
 @media(pointer:coarse){.prop-control{min-block-size:48px}}
+/* A few props stand in one line under the stage, which then has the whole width. */
+@media(min-width:768px){
+  [data-controls=below]>.prop-controls{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 40px;padding-block:10px}
+  [data-controls=below] .prop-controls-head{padding-block:0}
+  [data-controls=below] .prop-controls-list{display:flex;flex-wrap:wrap;gap:4px 40px}
+  [data-controls=below] .prop-control{grid-template-columns:auto minmax(0,auto)}
+  [data-controls=below] .prop-control:not([data-control=boolean])>:nth-child(2){inline-size:180px}
+}
 
 /* Code. */
 .example-code{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-inline-size:0;border-radius:var(--inner-round);background:var(--background)}
 .example-code-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;min-inline-size:0;padding:6px 6px 0 18px;font-size:14px;color:var(--foreground-secondary)}
-.example-code-tools>span:first-child{min-inline-size:0;overflow-wrap:anywhere}
+.example-code-tools>span:first-child{min-inline-size:0;overflow-wrap:break-word}
 .component-detail .code-block{max-block-size:26rem;padding:8px 18px 18px;border-radius:var(--inner-round);overflow:auto;font:13.5px/1.7 var(--font-mono);tab-size:2}
 .example-code>.code-block:first-child{padding-block-start:18px}
 .code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
 
 .example-code-start{display:flex;flex:1;justify-content:flex-end;white-space:nowrap}
+/* Beside the name of the code and the copy button a phone has no room for it. */
+@media(max-width:599px){.example-code-start{display:none}}
 
 /* The rest of the page: the list of sections in a column of its own once there is room, before the content otherwise. */
 .component-body{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-block-start:clamp(8px,2vw,32px)}
@@ -150,13 +163,14 @@
 .prop-description{font-size:14px;line-height:1.5;white-space:normal;color:var(--foreground-secondary)}
 .prop-description strong{font-weight:400;color:var(--foreground)}
 
+.doc-points{display:grid;gap:10px;max-inline-size:72ch;padding-inline-start:20px;list-style:disc;font-size:16px;line-height:1.55;text-wrap:pretty}
+.doc-points li::marker{color:var(--foreground-tertiary)}
 .doc-notes strong{font-weight:600;color:var(--foreground)}
 .doc-notes{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:14px;max-inline-size:72ch;font-size:15px;line-height:1.65;color:var(--foreground-secondary)}
 
-.related-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:20px 12px;list-style:none;padding:0}
-.related-tiles>li{position:relative;display:grid;align-content:start;gap:12px}
-.related-tiles .gallery-stage{--row-height:200px;border-radius:20px}
-.related-tiles .gallery-picture{padding:16px}
+.related-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;list-style:none;padding:0}
+.related-tiles>li{min-inline-size:0;position:relative;display:grid;align-content:start;gap:12px}
+.related-tiles .gallery-stage{border-radius:20px}
 @media(hover:hover){.related-tiles>li:hover .gallery-stage{box-shadow:0 0 0 2px var(--primary)}}
 .related-tiles>li>div:last-child{display:grid;gap:2px;padding-inline:4px}
 .related-tiles>li>div:last-child a{font-size:15px;font-weight:600;color:var(--foreground)}
@@ -169,6 +183,8 @@
 .used-in li{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--foreground-secondary)}
 
 .component-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* Half a phone is too narrow for the longest names. */
+@media(max-width:599px){.component-pager{grid-template-columns:minmax(0,1fr)}.component-pager a[data-next]{grid-column:1}}
 .component-pager a{display:grid;gap:4px;min-inline-size:0;padding:18px 20px;border-radius:20px;background:var(--site-stage);transition:background-color var(--duration-fast) var(--ease-standard)}
 @media(hover:hover){.component-pager a:hover{background:var(--background-active)}}
 .component-pager a[data-next]{grid-column:2;justify-items:end;text-align:end}

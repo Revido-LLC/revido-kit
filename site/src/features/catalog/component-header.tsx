@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import type {CSSProperties, ReactNode} from 'react';
 import {Breadcrumbs, Icon, Link, Status, defineStatuses} from '@revido/kit';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {JOBS} from './component-jobs';
@@ -11,15 +11,16 @@ const componentStatuses = defineStatuses({stable: {label: 'Stable', tone: 'succe
 export function ComponentHeader({component, line, actions}: {component: IndexComponent; line: string; actions?: ReactNode}) {
   const job = JOBS.find(candidate => candidate.id === component.job);
   return <header data-component-header className="component-header">
-    <Breadcrumbs items={[
+    {/* Where the whole trail does not fit, the Kit puts its start in a menu instead of cutting every name. */}
+    <div data-breadcrumb-fit className="component-trail"><Breadcrumbs items={[
       {label: 'Components', href: '/components'},
       ...(job ? [{label: job.label, href: `/components?job=${job.id}`}] : []),
       ...(component.parent ? [{label: component.parent.name, href: `/components/${component.parent.slug}`}] : []),
       {label: component.component},
-    ]} />
+    ]} /></div>
     <div className="component-header-main">
       <div className="component-header-words">
-        <div className="component-header-title"><h1>{component.component}</h1><Status of={componentStatuses} value={component.status} /></div>
+        <div className="component-header-title"><h1 style={{'--letters': component.component.length} as CSSProperties}>{component.component}</h1><Status of={componentStatuses} value={component.status} /></div>
         <p><RegistryText>{line}</RegistryText></p>
       </div>
       {actions}

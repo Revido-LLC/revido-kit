@@ -28,7 +28,7 @@ describe('sitemap lastmod', () => {
     const sources = pageSources({componentSources: {button: 'src/components/button/button.examples.tsx'}});
     expect(sources('/components/button')).toEqual(['src/components/button/']);
     expect(sources('/examples/invoice-review')).toEqual(expect.arrayContaining(['site/src/features/examples/workflow-demo.tsx', 'site/src/features/examples/workflow-examples.ts']));
-    expect(sources('/docs')).toEqual(['site/src/app/docs/']);
+    expect(sources('/docs')).toEqual(['site/src/app/docs/', 'site/src/features/docs/']);
     expect(sources('/components/unknown')).toEqual([]);
   });
 

@@ -90,7 +90,7 @@ export const MAIN_COLORS = [
   {path: 'colors.success', label: 'Success', base: '#137738'},
   {path: 'colors.warning', label: 'Warning', base: '#8A5600'},
   {path: 'colors.error', label: 'Error', base: '#BE2323'},
-  {path: 'colors.info', label: 'Info', base: '#006EAE'},
+  {path: 'colors.info', label: 'Info', base: '#006AA8'},
 ] as const;
 const COLORS: readonly string[] = [...MAIN_COLORS.map(color => color.path), CATEGORIES];
 

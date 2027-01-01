@@ -9,28 +9,57 @@ const shades = (page: Page, name: string) => page.getByRole('toolbar',{name:`${n
 /** #0F766E as the Kit writes it. */
 const BRAND = 'oklch(0.5109 0.0861 186.39)';
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+const field = (page: Page) => page.getByRole('textbox',{name:'Brand color',exact:true});
 
 test.describe('the colors page', () => {
-  test('one color changes its shades, the examples, the code and the address', async ({page}) => {
+  test('one color changes its shades, the app, both modes, the code and the address', async ({page}) => {
+    await page.setViewportSize({width:1440,height:900});
     await open(page);
+    await expect(page.getByRole('heading',{level:1})).toHaveText(/Pick one color/);
+    // The control, the app and the shades are there before anyone scrolls.
+    await expect(field(page)).toBeInViewport();
+    await expect(shades(page,'Brand')).toBeInViewport();
     await expect(shades(page,'Brand').getByRole('button')).toHaveCount(12);
     await expect(shades(page,'Grays').getByRole('button')).toHaveCount(20);
-    const field = page.getByRole('textbox',{name:/Brand color/});
-    await field.fill('#0F766E');
-    await field.press('Enter');
+    for (const name of ['Success','Warning','Error','Info']) await expect(shades(page,name).getByRole('button')).toHaveCount(12);
+    await field(page).fill('#0F766E');
+    await field(page).press('Enter');
     await expect(shades(page,'Brand').getByRole('button',{name:'brand-500, #0F766E, your color'})).toBeVisible();
     await expect(page.locator('pre',{hasText:'writeFileSync'})).toContainText('brand: "#0F766E"');
     await expect(page).toHaveURL(/\?colors\.brand=(%23)?0F766E$/i);
-    await expect(page.getByRole('region',{name:'Light mode',exact:true}).getByRole('button',{name:'Finish repair'})).toHaveCSS('background-color',BRAND);
-    await expect(page.getByRole('region',{name:'Your brand in light mode'}).getByRole('button',{name:'Save'})).toHaveCSS('background-color',BRAND);
+    for (const [region, button] of [['Trailhead, a sample app in your colors','Publish'],['Light mode','Save changes']] as const)
+      await expect(page.getByRole('region',{name:region,exact:true}).getByRole('button',{name:button})).toHaveCSS('background-color',BRAND);
+    // The page wears it too.
+    await expect(page.getByRole('button',{name:'Copy for your agent'})).toHaveCSS('background-color',BRAND);
     // The theme editor opens with the same colors.
     await expect(page.getByRole('link',{name:'Open in the theme editor'})).toHaveAttribute('href',/^\/playground\?colors\.brand=(%23)?0F766E$/i);
   });
 
+  test('half a color is not a change, and a quick pick and the hue are', async ({page}) => {
+    await open(page);
+    await field(page).fill('#0F7');
+    await expect(field(page)).toHaveValue('#0F7');
+    await expect(shades(page,'Brand').locator('[data-shade=brand-500]')).toHaveAttribute('aria-label',/#4460E6/);
+    await page.getByRole('radiogroup',{name:'Brand color quick picks'}).getByRole('radio',{name:'Teal'}).click();
+    await expect(field(page)).toHaveValue('#0F766E');
+    const hue = page.getByRole('slider',{name:'Hue'});
+    await hue.press('ArrowRight');
+    await expect(field(page)).not.toHaveValue('#0F766E');
+    // All the way around and back is the same color again, not a weaker one.
+    await hue.press('Home');
+    await hue.press('End');
+    const around = await field(page).inputValue();
+    await hue.press('Home');
+    await expect(field(page)).toHaveValue(around);
+  });
+
   test('a shade says where it is used and copies its class, by mouse and by keyboard', async ({page,context}) => {
     await context.grantPermissions(['clipboard-read','clipboard-write']);
+    await page.setViewportSize({width:1440,height:900});
     await open(page,'?colors.brand=%230F766E');
     const brand = shades(page,'Brand');
+    await expect(brand.locator('[data-shade=brand-500]')).toContainText('Buttons');
+    await expect(brand.locator('[data-shade=brand-600]')).toContainText('Links');
     await brand.locator('[data-shade=brand-500]').click();
     const details = page.getByRole('dialog',{name:'brand-500'});
     await expect(details.getByText('Your color, exactly as you chose it')).toBeVisible();
@@ -69,9 +98,39 @@ test.describe('the colors page', () => {
     await expect(page.getByText('Text and controls are readable in light and dark.')).toBeVisible({timeout:20_000});
   });
 
+  test('the grays take a little of the brand, and every role shows its contrast', async ({page}) => {
+    await open(page,'?colors.brand=%23BE2363');
+    const like = page.getByRole('button',{name:'Like your color'});
+    await expect(like).toHaveAttribute('aria-pressed','false');
+    await like.click();
+    await expect(like).toHaveAttribute('aria-pressed','true');
+    await expect(page).toHaveURL(/colors\.gray=/);
+    // The header is on the same surface as the page under it.
+    const ground = (selector: string) => page.locator(selector).evaluate(element => getComputedStyle(element).getPropertyValue('--background'));
+    expect(await ground('header.nav')).toBe(await ground('main'));
+    const text = page.getByRole('table',{name:/contrast/}).getByRole('row',{name:/text-foreground-tertiary/});
+    await expect(text).toContainText('gray-600');
+    await expect(text.getByRole('img',{name:'enough contrast'})).toHaveCount(2);
+    // Another page gets the site's own colors back.
+    await page.locator('header.nav').getByRole('link',{name:'Revido Kit home'}).click();
+    await expect(page).toHaveURL(/\/$/);
+    expect(await page.locator('.site').evaluate(element => (element as HTMLElement).style.length)).toBe(0);
+  });
+
+  test('the color stays at hand further down the page', async ({page}) => {
+    await page.setViewportSize({width:1440,height:900});
+    await open(page);
+    const dock = page.getByRole('group',{name:'Your brand color, always at hand'});
+    await expect(dock).toHaveCount(0);
+    await page.locator('#light-and-dark').scrollIntoViewIfNeeded();
+    await dock.getByRole('radio',{name:'Teal'}).click();
+    await expect(page.getByRole('region',{name:'Dark mode',exact:true}).getByRole('button',{name:'Save changes'})).not.toHaveCSS('background-color','oklch(0.548 0.205 269.41)');
+    await expect(page).toHaveURL(/0F766E/);
+  });
+
   test('nothing sticks out of the page at any width', async ({page}) => {
     await open(page);
-    for (const width of [320,390,620,768,800,1024,1100,1280,1440]) {
+    for (const width of [320,390,620,768,800,1024,1100,1280,1440,1920]) {
       await page.setViewportSize({width,height:900});
       await expect.poll(() => sideways(page),{message:`at ${width}`}).toBe(0);
     }
@@ -83,8 +142,8 @@ test('the header keeps every control in view at any width', async ({page}) => {
     await page.goto(path);
     for (const width of [320,767,768,1024,1119,1120,1279,1280]) {
       await page.setViewportSize({width,height:900});
-      const start = page.locator('header.nav').getByRole('link',{name:'Start building'});
-      await expect.poll(async () => { const box = (await start.boundingBox())!; return box.x + box.width; },{message:`${path} at ${width}`}).toBeLessThanOrEqual(width);
+      const last = page.locator('header.nav').getByRole('link',{name:'Revido Kit on GitHub'});
+      await expect.poll(async () => { const box = (await last.boundingBox())!; return box.x + box.width; },{message:`${path} at ${width}`}).toBeLessThanOrEqual(width);
     }
   }
 });
@@ -99,13 +158,15 @@ test('the theme editor starts with the colors and their shades', async ({page}) 
   await panel.locator('[data-shade=error-300]').click();
   await expect(page.getByRole('dialog',{name:'error-300'}).getByText('Error text and delete buttons')).toBeVisible();
   await page.keyboard.press('Escape');
-  await panel.getByRole('radio',{name:'Teal'}).or(panel.getByRole('button',{name:'Teal'})).first().click();
+  await panel.getByRole('radio',{name:'Teal'}).click();
   await expect(panel.locator('[data-shade=brand-500]')).toHaveAttribute('aria-label',/#0F766E/i);
   await expect(panel.getByRole('link',{name:'See them all'})).toHaveAttribute('href',/^\/colors\?colors\.brand=/);
 });
 
-test('home leads to the colors', async ({page}) => {
+test('the header leads to the colors from any page', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Choose a few colors. Get everything.'})).toBeVisible();
-  await expect(page.getByRole('link',{name:'Choose your colors'})).toHaveAttribute('href',/^\/colors/);
+  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Colors'}).click();
+  await expect(page).toHaveURL(/\/colors$/);
+  await expect(page.getByRole('heading',{level:1,name:/Pick one color/})).toBeVisible();
 });

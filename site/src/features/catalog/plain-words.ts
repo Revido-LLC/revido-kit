@@ -4,7 +4,7 @@ import {tileOf} from './gallery-layout';
 
 /**
  * What a component is for, in one sentence a first-time reader understands. The registry describes it for the people who
- * build with it every day; that text stays on the page, under "Good to know". First the components whose line in the
+ * build with it every day; that text stays on the page, folded under "Details for coding agents". First the components whose line in the
  * gallery is too short to stand alone, then the parts.
  */
 const LINES: Readonly<Record<string, string>> = {
@@ -348,3 +348,174 @@ export function exampleWords(description: string | undefined): string | undefine
   if (!description || saysNothing(description)) return undefined;
   return CORRECTED[description] ?? description;
 }
+
+/**
+ * The few things a person wants to know before they use a component, in plain words. Each one is true in the registry's
+ * own text, which stays on the page under "Details for coding agents". Short components need none.
+ */
+const NOTES: Readonly<Record<string, readonly string[]>> = {
+  'button': [
+    'For an action, pass `onPress`. To go to another page, pass `href`.',
+    'Say why a button is off: `disabledReason` shows the reason, also to people who use a keyboard.',
+    'Under a finger every size reacts on at least 44 by 44 pixels. Leave room between small buttons.',
+  ],
+  'disclosure': [
+    'What people typed inside stays there when the section closes.',
+    'With a `count` of 0 the section starts closed.',
+    'To switch between views, use Tabs.',
+  ],
+  'property-select': [
+    'With more than seven options it gets a search field.',
+    'In an ordinary form, use Select.',
+  ],
+  'peek': [
+    'People can make the panel wider, and it remembers its width.',
+    'The rest of the page stays usable beside it. On a small screen it covers the page.',
+    'Escape closes it, and the focus goes back to where it was.',
+  ],
+  'work-item-row': [
+    'Every row has the same columns, also where a value is missing, so the list stays easy to scan.',
+    'Enter opens the record. F2 changes its name.',
+  ],
+  'page': [
+    'It sets the space around and between everything on the page. Add none of your own.',
+    'For forms and text, use `width="narrow"`.',
+  ],
+  'calendar': [
+    'Press the month to jump to another month or year.',
+    'Names of days and months follow the language of your app.',
+    'In a form, use DatePicker: it opens this calendar when somebody needs it.',
+  ],
+  'date-picker': [
+    'The order of day, month and year follows the language of your app.',
+    'Limits work for typing and for the calendar alike.',
+    'For a first and a last day, use DateRangePicker.',
+  ],
+  'display-options': [
+    'Pass only the settings your list has. The others do not show.',
+    'A dot on the button tells people that the view is not the standard one, and they can go back to it.',
+  ],
+  'currency-field': [
+    'People can type or paste an amount the way they write it in their country.',
+    'It never guesses. An amount it cannot read stays as typed, with an error.',
+    'To show an amount, use Amount. For numbers with plus and minus buttons, use NumberField.',
+  ],
+  'card': [
+    'A Card without parts has no space inside, so a table can fill it. For a simple box, set `padding`.',
+    'Do not put a card in a card.',
+  ],
+  'description-list': [
+    'It has one column where there is little room, and two where there is more.',
+    'An empty value shows a dash, which screen readers say as “None”.',
+  ],
+  'address-fields': [
+    'The fields, their order and the postcode rule change with the country.',
+    'Check the address on your server too, with `validateAddress`.',
+  ],
+  'number-field': [
+    'Both 3,80 and 3.80 work: it reads the number in the language of the person.',
+    'The step is only for the arrows and buttons. People can type any number between the limits.',
+    'For phone numbers and codes, use a text field.',
+  ],
+  'view-toolbar': [
+    'Use it on every list page, so search and filters are always in the same place.',
+    'The main action of the page, such as “New order”, belongs in the top bar.',
+  ],
+  'sidebar': [
+    'It can fold to a narrow strip of icons. Each icon still tells its name.',
+    'On a phone it opens as a sheet, from SidebarTrigger.',
+  ],
+  'steps': [
+    'Where there is little room, only the current step shows its name.',
+    'People can go back to a step they finished when you pass `onStepPress`.',
+  ],
+  'recipient-fields': [
+    'Cc and Bcc wait as quiet buttons until somebody needs them.',
+    'People can paste a whole list of addresses, and correct the ones that are wrong.',
+  ],
+  'tabs': [
+    'Arrow keys move between the tabs.',
+    'To show the same data in another way, use SegmentedControl.',
+  ],
+  'audio-player': [
+    'Nothing loads before somebody presses play.',
+    'Only one sound plays at a time.',
+  ],
+  'page-header': [
+    'On a phone the main action becomes a plus button and the others move into a menu.',
+  ],
+  'phone-field': [
+    'People can paste a whole number. The country follows.',
+    'The number is checked against the rules of its country when somebody leaves the field.',
+  ],
+  'checkbox': [
+    'For a setting that works at once, use Switch. To pick one of several options, use RadioGroup.',
+  ],
+  'data-grid': [
+    'Enter starts to edit, Escape stops, and Tab goes to the next cell.',
+    'To only read and sort records, use DataTable.',
+  ],
+  'data-table': [
+    'Every row needs an `id` that stays the same.',
+    'Arrow keys move through the table.',
+  ],
+  'filter-bar': [
+    'You keep the filters and use them on your data. In the address of the page, a filtered list can be shared.',
+  ],
+  'time-field': [
+    'For a date with a time, use DatePicker. For how long something takes, use NumberField.',
+  ],
+  'dialog': [
+    'For a yes or no question, use AlertDialog. To edit beside the page, use Sheet.',
+    'Put it in a DialogTrigger next to its button, or open it yourself with `isOpen`.',
+  ],
+  'toaster': [
+    'Put it in your app once. Then call `toast()` from anywhere.',
+    'An “Undo” in the message is often better than a question before.',
+    'For an error that needs an answer, use a message on the page.',
+  ],
+  'editor': [
+    'Select text to format it. Type / for lists, images and more.',
+    'You choose what people can mention with @.',
+    'Only to show a text, use EditorReadOnly.',
+  ],
+  'segmented-control': [
+    'With more than about five choices, use Select.',
+    'For on and off, use Switch.',
+  ],
+};
+export const plainNotes = (slug: string): readonly string[] => Object.hasOwn(NOTES, slug) ? NOTES[slug]! : [];
+export const noteSlugs = Object.keys(NOTES);
+
+/** What a control in the props panel does, where the name of the prop does not say it. Keys are `component.prop`. */
+const HINTS: Readonly<Record<string, string>> = {
+  'alert-dialog.holdToConfirm': 'People must press and hold to confirm',
+  'alert-dialog.holdDurationMs': 'How long, in milliseconds',
+  'alert-dialog.isConfirmDisabled': 'Nobody can confirm yet',
+  'button.icon': 'Where the icon stands',
+  'button.pending': 'Busy, and the focus stays on the button',
+  'button-group.attached': 'No space between the buttons',
+  'calendar.visibleMonths': 'How many months side by side',
+  'calendar.presets': 'Quick choices, such as last week',
+  'calendar.showFooter': 'The chosen day and a Today button',
+  'date-text.value': 'A day, such as 2026-12-30',
+  'description-list.empty': 'The last value is missing',
+  'description-list.long': 'A long value without spaces',
+  'display-options.custom': 'Start with changed settings',
+  'filter-bar.withFilters': 'Start with filters on',
+  'filter-bar.isDisabled': 'Off while the list loads',
+  'icon.label': 'Only for an icon without text beside it',
+  'kbd.shortcut': 'Such as mod+shift+p, esc or enter',
+  'property-select.kind': 'What the property is',
+  'property-select.showPropertyIcon': 'The icon when nothing is chosen',
+  'property-select.searchable': 'A search field, also for a short list',
+  'sidebar.collapsed': 'Only the icons',
+  'sort-menu.custom': 'Start with another order',
+  'spinner.label': 'What screen readers say',
+  'split-button.icon': 'An icon before the text',
+  'split-button.menuItems': 'How many choices in the menu',
+  'status-icon.color': 'Leave it empty for the usual color',
+  'toolbar.itemCount': 'How many buttons',
+};
+export const propHint = (slug: string, prop: string): string | undefined => Object.hasOwn(HINTS, `${slug}.${prop}`) ? HINTS[`${slug}.${prop}`] : undefined;
+export const hintKeys = Object.keys(HINTS);

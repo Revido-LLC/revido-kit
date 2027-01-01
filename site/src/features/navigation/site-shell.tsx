@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useSyncExternalStore} from 'react';
+import {useEffect} from 'react';
 import {Button, Icon, Link, PageInset} from '@revido/kit';
 import {Moon, Sun} from 'lucide-react';
 import {usePathname, useRouter} from 'next/navigation';
@@ -13,29 +13,10 @@ import {GitHubMark} from '../brand/github-mark';
 import {SiteFooter} from './site-footer';
 import {GITHUB_URL, isCurrent, movedSection, SITE_LINKS} from './site-links';
 
-// Noted after a frame and on scroll. Reading scrollY while React takes over the page makes the browser lay it all out first.
-let isScrolled = false;
-const subscribeScroll = (onChange: () => void) => {
-  const note = () => {
-    if (isScrolled === scrollY > 4) return;
-    isScrolled = !isScrolled;
-    onChange();
-  };
-  let second = 0;
-  const first = requestAnimationFrame(() => {second = requestAnimationFrame(note);});
-  addEventListener('scroll', note, {passive: true});
-  return () => {
-    cancelAnimationFrame(first);
-    cancelAnimationFrame(second);
-    removeEventListener('scroll', note);
-  };
-};
-
 export function SiteShell({children}:{children:React.ReactNode}) {
   const {theme,toggleTheme}=useStudio();
   const pathname=usePathname();
   const router=useRouter();
-  const scrolled=useSyncExternalStore(subscribeScroll,()=>isScrolled,()=>false);
   const catalog=pathname==='/components'||pathname.startsWith('/components/');
   useEffect(()=>{
     const target=movedSection(pathname,location.hash);
@@ -43,7 +24,7 @@ export function SiteShell({children}:{children:React.ReactNode}) {
   },[pathname,router]);
   return <div className="site" data-theme={theme} data-catalog={catalog||undefined}>
     <div className="site-skip"><Button variant="outline" shape="control" asChild><a href="#main-content">Skip to content</a></Button></div>
-    <header className="nav" aria-label="Revido Kit" data-scrolled={scrolled||undefined}>
+    <header className="nav" aria-label="Revido Kit">
       <PageInset className="nav-inner">
         <Link variant="subtle" underline={false} className="brand" href="/" aria-label="Revido Kit home"><RevidoMark size={26} className="brand-mark" tone="brand" /><span>Revido <b>Kit</b></span></Link>
         <div className="nav-content">

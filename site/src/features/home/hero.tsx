@@ -24,6 +24,7 @@ const loadSupport = () => import('./apps/support-app').then(({SupportApp}) => ({
 const loadAll = () => {for (const load of [loadClinic, loadFinance, loadSupport]) load().catch(() => undefined);};
 const SCREENS: Record<AppId, ComponentType> = {projects: () => <ProjectsApp className={styles.first} />, clinic: lazy(loadClinic), finance: lazy(loadFinance), support: lazy(loadSupport)};
 const ICONS: Record<AppId, LucideIcon> = {projects: Rocket, clinic: CalendarDays, finance: Landmark, support: Flower2};
+const NAMES = APPS.map(({id, label}) => ({value: id, label}));
 const OPTIONS = APPS.map(({id, label}) => ({value: id, label, leading: {kind: 'icon' as const, icon: <Icon as={ICONS[id]} tone="inherit" />}}));
 
 export function Hero({components}: {components: number}) {
@@ -48,7 +49,12 @@ export function Hero({components}: {components: number}) {
     </div>
     <div className={styles.bleed}><div className={styles.stage} style={{'--stage': app.stage, '--stage-ink': app.ink} as CSSProperties}>
       <KitThemeScope theme={app.theme} className={styles.scope}>
-        <div className={styles.switch} onPointerEnter={loadAll} onFocus={loadAll}><SegmentedControl aria-label="Sample app" size="lg" value={chosen} onChange={show} options={OPTIONS} /></div>
+        <div className={styles.switch} onPointerEnter={loadAll} onFocus={loadAll}>
+          <div className={styles.wide}><SegmentedControl aria-label="Sample app" size="lg" value={chosen} onChange={show} options={OPTIONS} /></div>
+          {/* A phone has no room for the icons: without them all four names are in view. */}
+          <div className={styles.narrow}><SegmentedControl aria-label="Sample app" size="lg" value={chosen} onChange={show} options={NAMES} /></div>
+          <div className={styles.tiny}><SegmentedControl aria-label="Sample app" size="sm" value={chosen} onChange={show} options={NAMES} /></div>
+        </div>
         <div key={id} className={styles.window} role="group" aria-label={`${app.label}, a sample app you can use`}><Screen /></div>
       </KitThemeScope>
       <div className={styles.recipe}>

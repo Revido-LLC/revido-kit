@@ -10,7 +10,7 @@ test('searches components with an accessible empty state', async ({ page }) => {
   await expect(page.getByText('No components found.')).toBeVisible();
   await search.fill('');
   // Clearing brings the job sections back.
-  await expect(page.locator('aside[data-slot="sidebar"]').getByRole('heading', { name: 'Take actions', exact: true })).toBeVisible();
+  await expect(page.locator('aside[data-slot="sidebar"]').getByRole('group', { name: 'Take actions', exact: true })).toBeVisible();
 });
 
 test('mobile navigation exposes component, example and documentation links', async ({ page }) => {

@@ -205,10 +205,10 @@ export function ColorsPage() {
       </div>
     </Part>
 
-    {away && <div role="group" aria-label="Your brand color, always at hand" className={styles.dock}>
+    {away && <div role="group" aria-label="Your brand color, always at hand" className={styles.dock}><div className={styles.dockInside}>
       <ColorPicker size="lg" aria-label="Change your brand color" value={brand} onChange={hex => setLook(withColor(look, 'colors.brand', hex))} />
       <BrandDots look={look} onChange={setLook} label="Other brand colors" />
-    </div>}
+    </div></div>}
   </main>;
 }
 

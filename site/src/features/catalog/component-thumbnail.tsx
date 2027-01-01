@@ -31,7 +31,7 @@ async function loadPicture(slug: string, job: JobId | undefined, previewPolicy: 
 }
 
 /**
- * The real component at its real size, or made smaller to fit the small tiles of a phone. It mounts when its turn comes,
+ * The real component at its real size; the small tiles of a phone show a part of a big one (gallery-fit.ts). It mounts when its turn comes,
  * the tiles near the screen first, is inert and hidden from assistive tech (the tile's link carries the name), and never
  * throws. The box has its height from the start and contains fixed-position children, so nothing moves when a preview
  * arrives and none can cover the page.

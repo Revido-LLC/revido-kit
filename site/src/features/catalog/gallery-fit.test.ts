@@ -4,16 +4,19 @@ import {fitPreview} from './gallery-fit';
 const room={width:150,height:100};
 describe('a preview in a small tile',()=>{
  it('keeps its real size where it fits',()=>{
-  expect(fitPreview({width:120,height:40},room)).toEqual({scale:1,isCropped:false});
+  expect(fitPreview({width:120,height:40},room)).toEqual({scale:1,isTall:false,isBroad:false});
  });
- it('gets smaller until all of it is there',()=>{
-  expect(fitPreview({width:300,height:100},room)).toEqual({scale:.5,isCropped:false});
-  expect(fitPreview({width:150,height:200},room)).toEqual({scale:.5,isCropped:false});
+ it('gets a little smaller when that is enough to show all of it',()=>{
+  expect(fitPreview({width:170,height:60},room)).toEqual({scale:150/170,isTall:false,isBroad:false});
  });
- it('fills the width and runs off the lower edge when it is too tall to stay readable',()=>{
-  expect(fitPreview({width:300,height:500},room)).toEqual({scale:.5,isCropped:true});
+ it('is never a miniature: what is much broader keeps its real size and is cut',()=>{
+  expect(fitPreview({width:300,height:100},room)).toEqual({scale:1,isTall:false,isBroad:true});
+  for(let width=10;width<900;width+=10)expect(fitPreview({width,height:50},room).scale,`${width}`).toBeGreaterThanOrEqual(.8);
+ });
+ it('runs off the lower edge when it is too tall, at its real size',()=>{
+  expect(fitPreview({width:150,height:200},room)).toEqual({scale:1,isTall:true,isBroad:false});
  });
  it('leaves a preview alone that has no size yet',()=>{
-  expect(fitPreview({width:0,height:0},room)).toEqual({scale:1,isCropped:false});
+  expect(fitPreview({width:0,height:0},room)).toEqual({scale:1,isTall:false,isBroad:false});
  });
 });

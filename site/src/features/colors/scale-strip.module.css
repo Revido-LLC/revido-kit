@@ -78,3 +78,5 @@
 .copies dt{color:var(--foreground-tertiary);font-size:.75rem}
 .copies dd{display:flex;align-items:center;gap:.25rem}
 .copies code{font-size:.75rem}
+/* Three digits need the whole of a narrow shade. */
+@media(max-width:374px){.strip .shade{align-items:center;padding-inline:0}}

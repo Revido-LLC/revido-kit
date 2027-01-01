@@ -1,7 +1,8 @@
 'use client';
-import {useEffect, useMemo, useRef, type ReactNode} from 'react';
+import {useEffect, useId, useMemo, useRef, type ReactNode} from 'react';
 import {usePathname} from 'next/navigation';
-import {PageContent, SearchField, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, useSidebar} from '@revido/kit';
+import {Button, Icon, PageContent, SearchField, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, useSidebar} from '@revido/kit';
+import {LayoutList} from 'lucide-react';
 import {CatalogQueryProvider, useCatalogQuery} from './catalog-query';
 import {namesMatching, railOrder, type IndexComponent} from './index-model';
 
@@ -19,11 +20,18 @@ function revealCurrent(list: HTMLElement | null) {
   box.scrollTop += itemBox.top - areaBox.top - areaBox.height / 3;
 }
 
+/** Opens the list of names on a phone. It says so in words: the three lines beside the logo are the menu of the site. */
+export function AllComponentsButton({size = 'md'}: {size?: 'md' | 'lg'}) {
+  const {mobileOpen, toggleMobile} = useSidebar();
+  return <Button variant="outline" size={size} aria-haspopup="dialog" aria-expanded={mobileOpen} onPress={toggleMobile}><Icon as={LayoutList} />All components</Button>;
+}
+
 /** Every component by name under its group. All of it is always there: nothing to open, and the browser's own find works. */
 function ComponentNames({components, activeSlug, withSearch}: {components: readonly IndexComponent[]; activeSlug: string | null; withSearch: boolean}) {
   const [query, setQuery] = useCatalogQuery();
   const {isMobile} = useSidebar();
   const list = useRef<HTMLDivElement>(null);
+  const id = useId();
   const active = components.find(item => item.slug === activeSlug) ?? null;
   // A component's parts show beneath it only while it, or one of those parts, is the current page.
   const disclosedParent = active ? active.parent?.slug ?? active.slug : null;
@@ -51,7 +59,9 @@ function ComponentNames({components, activeSlug, withSearch}: {components: reado
     </SidebarHeader> : null}
     <SidebarContent aria-label="All components">
       {shown.length === 0 ? <p className="catalog-none" role="status">No components found.</p> : null}
-      {shown.map(({job, entries}) => <SidebarGroup key={job.id} role="group" label={job.label}>
+      {/* Named groups, not headings: the list comes before the page's own title, and the outline of the page starts there. */}
+      {shown.map(({job, entries}) => <SidebarGroup key={job.id} role="group" aria-labelledby={`${id}-${job.id}`}>
+        <p id={`${id}-${job.id}`} className="catalog-group-name">{job.label}</p>
         {entries.map(entry => matches || entry.slug !== disclosedParent || entry.parts.length === 0
           ? link(entry.slug, entry.component, matches ? 0 : entry.parts.length)
           : <div key={entry.slug} className="catalog-item">
@@ -68,7 +78,6 @@ export function ComponentsShell({components, children}: {components: readonly In
   const pathname = usePathname();
   const onIndex = INDEX_PATH.test(pathname);
   const activeSlug = /^\/components\/([^/]+)\/?$/.exec(pathname)?.[1] ?? null;
-  const active = components.find(item => item.slug === activeSlug) ?? null;
 
   return <CatalogQueryProvider><SidebarProvider>
     <div className="components-frame"><div className="components-shell">
@@ -79,7 +88,7 @@ export function ComponentsShell({components, children}: {components: readonly In
       <div className="components-main">
         <PageContent className="catalog-content">
           {/* The gallery has this button in its own toolbar. */}
-          {onIndex ? null : <nav aria-label="Browse components" className="components-mobilebar"><SidebarTrigger label="Open components menu" /><span>{active?.component ?? 'Components'}</span></nav>}
+          {onIndex ? null : <nav aria-label="Browse components" className="components-mobilebar"><AllComponentsButton /></nav>}
           {children}
         </PageContent>
       </div>

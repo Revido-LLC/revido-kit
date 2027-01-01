@@ -12,7 +12,7 @@ const pager=(page:Page)=>page.getByRole('navigation',{name:'Previous and next co
 test.describe('components rail by job',()=>{
  test('offers no search on the index but one on every detail page',async({page})=>{
   await page.goto('/components');
-  await expect(rail(page).getByRole('heading',{name:'Take actions',exact:true})).toBeVisible();
+  await expect(rail(page).getByRole('group',{name:'Take actions',exact:true})).toBeVisible();
   await expect(rail(page).getByRole('searchbox')).toHaveCount(0);
   for(const slug of ['button','avatar','avatar-fallback']){
    await page.goto(`/components/${slug}`);
@@ -22,7 +22,8 @@ test.describe('components rail by job',()=>{
 
  test('lists the real components only, parts being disclosed on their own pages',async({page})=>{
   await page.goto('/components');
-  await expect(rail(page).getByRole('heading')).toHaveCount(9);
+  await expect(rail(page).locator('[role=group][aria-labelledby]')).toHaveCount(9);
+  await expect(rail(page).getByRole('heading')).toHaveCount(0);
   await expect(rail(page).locator('a[data-slot="sidebar-item"]')).toHaveCount(real.length);
   await expect(rail(page).locator('a[href="/components/avatar-fallback"]')).toHaveCount(0);
   // A parent with parts says how many.

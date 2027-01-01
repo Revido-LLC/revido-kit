@@ -7,6 +7,7 @@ import {
 } from '@revido/kit';
 import {Check, Flower2, Play} from 'lucide-react';
 
+const PLAN = [['Wall slides', '3 sets of 10'], ['Band rows', '3 sets of 12'], ['Doorway stretch', '2 times, 30 s']] as const;
 /** The one card in the full brand color, so a new color shows at once. */
 export function NextVisit() {
   const [isStarted, setStarted] = useState(false);
@@ -15,6 +16,12 @@ export function NextVisit() {
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-2"><CardTitle size="large"><h3>Hana Mori</h3></CardTitle><p className="text-body">10:15, shoulder exercises</p></div>
         <Avatar name="Hana Mori" size="xl" isDecorative />
+      </div>
+      <div className="flex flex-col gap-1">
+        <p className="text-sm font-semibold">Visit 4 of 6</p>
+        <ul className="flex flex-col">{PLAN.map(([name, times]) => <li key={name} className="flex items-center justify-between gap-3 border-t border-current/25 py-2.5 text-body">
+          <span>{name}</span><span className="tabular-nums">{times}</span>
+        </li>)}</ul>
       </div>
       <Button variant="outline" onPress={() => setStarted(now => !now)}><Icon as={isStarted ? Check : Play} size="sm" />{isStarted ? 'Visit started' : 'Start the visit'}</Button>
     </div>
@@ -120,8 +127,12 @@ export function GiftCard() {
       <CardAction><ColorPicker aria-label="Paper color" value={paper} onChange={setPaper} presets={PAPERS} /></CardAction></CardHeader>
     <CardContent className="flex flex-1 flex-col">
       <div className="flex min-h-(--size-step-32) flex-1 flex-col justify-between gap-4 rounded-card bg-(--paper) p-4 text-(--ink)" style={{'--paper': paper, '--ink': inkOn(paper)} as CSSProperties}>
-        <Icon as={Flower2} size="lg" tone="inherit" />
-        <p className="text-lg font-semibold">Happy birthday, Aiko</p>
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-lg font-semibold">Happy birthday, Aiko</p>
+          <Icon as={Flower2} size="lg" tone="inherit" />
+        </div>
+        <p className="text-body">The peonies are from the garden you like so much. Give them fresh water on Friday, and call us when they open.</p>
+        <p className="text-body font-medium">Maya and Leo</p>
       </div>
     </CardContent>
   </Card>;

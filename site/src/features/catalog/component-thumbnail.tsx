@@ -42,19 +42,21 @@ export function ComponentThumbnail({slug, job, fallback, previewPolicy, width, c
   const fit = useGalleryFit();
   const [state, setState] = useState<ThumbnailState>('pending');
   const [picture, setPicture] = useState<ReactNode>(null);
+  /** Counts, because the next picture can leave the state as it was. The queue waits for each one. */
+  const [drawings, setDrawings] = useState(0);
 
   useEffect(() => {
     const leave = waitForTurn(box.current!, {
       load: () => loadPicture(slug, job, previewPolicy),
       draw: next => new Promise(resolve => {
         isDrawn.current = resolve;
-        startTransition(() => { setPicture(next); setState(next === null ? 'static' : 'ready'); });
+        startTransition(() => { setPicture(next); setState(next === null ? 'static' : 'ready'); setDrawings(count => count + 1); });
       }),
       fail: () => setState('failed'),
     });
     return () => { leave(); isDrawn.current?.(); };
   }, [slug, job, previewPolicy]);
-  useEffect(() => { if (state !== 'pending') isDrawn.current?.(); }, [state]);
+  useEffect(() => { if (drawings > 0) isDrawn.current?.(); }, [drawings]);
 
   const words = fallback ? <span className="gallery-words"><RegistryText links={false}>{fallback}</RegistryText></span> : null;
   return <div

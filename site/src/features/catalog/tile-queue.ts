@@ -76,7 +76,8 @@ function start({entry, element}: {entry: Entry; element: Element}) {
     if (tiles.get(element) !== entry) return;
     tiles.delete(element);
     entry.fail();
-    plan();
+    if (tiles.size > 0) plan();
+    else rest();
   });
 }
 
@@ -93,7 +94,8 @@ function step() {
     isDrawing = true;
     void Promise.all(next.filter(({element}) => tiles.delete(element)).map(({entry}) => entry.draw(entry.picture))).then(() => {
       isDrawing = false;
-      plan();
+      if (tiles.size > 0) plan();
+      else rest();
     });
   };
   if (next[0]!.distance <= SOON || typeof requestIdleCallback === 'undefined') return draw();
@@ -138,6 +140,13 @@ function watch(): () => void {
   };
 }
 let stopWatching: (() => void) | undefined;
+/** Nothing waits any more, so the page does not have to tell about every scroll. */
+function rest() {
+  cancel?.();
+  cancel = undefined;
+  stopWatching?.();
+  stopWatching = undefined;
+}
 
 /** Puts a tile in the queue. Call the result when the tile goes away. */
 export function waitForTurn(element: Element, tile: WaitingTile): () => void {
@@ -148,8 +157,7 @@ export function waitForTurn(element: Element, tile: WaitingTile): () => void {
     tiles.delete(element);
     places.delete(element);
     if (tiles.size > 0) return;
-    stopWatching?.();
-    stopWatching = undefined;
+    rest();
     isReading = false;
   };
 }

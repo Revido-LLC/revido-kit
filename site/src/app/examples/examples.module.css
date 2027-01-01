@@ -47,6 +47,8 @@
 /* The real app, drawn at its own width and then made smaller */
 .window,.phone{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .window>*,.phone>*{grid-area:1/1;min-inline-size:0}
+/* Behind the app's own frame: seen only while the app is on its way. */
+.wait{display:grid;place-items:center;color:var(--foreground-secondary)}
 .over{isolation:isolate;cursor:pointer}
 .picture{inline-size:100%;block-size:100%;overflow:hidden}
 .pictureApp{--screen-height:var(--h);inline-size:var(--w);block-size:var(--h);transform:scale(var(--scale));transform-origin:0 0;font-family:var(--font-sans),sans-serif;animation:arrive 240ms cubic-bezier(.23,1,.32,1)}
@@ -63,6 +65,8 @@
 .starterPage ul{display:grid;gap:14px}
 .starterPage li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
 .more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.more>div{display:grid;gap:12px;max-inline-size:640px}
+.more p{font:var(--type-lead);color:var(--foreground-secondary)}
 
 /* One example */
 .exampleHead{display:grid;gap:14px;justify-items:start}
@@ -114,8 +118,8 @@
 .next{display:grid;gap:28px}
 .next ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px clamp(20px,2.4vw,36px)}
 .next li{display:grid;gap:10px;justify-items:start}
-.nextPicture{display:grid;justify-items:center;inline-size:100%;block-size:280px;overflow:hidden;border-radius:var(--site-round);background:var(--site-stage)}
-.nextPicture[data-phone]{padding-block-start:24px}
+.nextPicture{display:grid;justify-items:center;inline-size:100%;block-size:280px;padding:24px 24px 0;overflow:hidden;border-radius:var(--site-round);background:var(--site-stage)}
+.nextPicture>*{border-start-start-radius:12px;border-start-end-radius:12px;box-shadow:var(--shadow-popover)}
 .nextPicture[data-phone]>*{inline-size:240px;border-start-start-radius:24px;border-start-end-radius:24px}
 
 /* The app alone in the window */

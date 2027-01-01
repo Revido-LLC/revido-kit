@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
-import {Button, Icon, SegmentedControl, Select} from '@revido/kit';
+import {Button, Icon, SegmentedControl, Select, Spinner} from '@revido/kit';
 import {Expand, Monitor, RotateCcw, Smartphone} from 'lucide-react';
 import {appPath, type AppView, type FromApp, type ToApp} from './app-view';
 import type {Look} from './looks';
@@ -50,7 +50,7 @@ export function ExampleStage({slug, title, dark}: {slug: WorkflowSlug; title: st
       </div>
     </div>
     <div className={styles.demoStage} data-size={size} style={{'--stage': `var(--poster-${poster})`, '--stage-ink': `var(--poster-${poster}-ink)`} as CSSProperties}>
-      <div className={size === 'phone' ? styles.phone : styles.window}><iframe key={run} ref={frame} src={appPath(slug)} title={`${title} app`} /></div>
+      <div className={size === 'phone' ? styles.phone : styles.window}><span className={styles.wait}><Spinner size="lg" label="" /></span><iframe key={run} ref={frame} src={appPath(slug)} title={`${title} app`} /></div>
       <p>{view.look === 'own' ? facts.join(', ') : view.look === 'kit' ? 'The Kit without a theme' : `The same theme in ${dark ? 'light' : 'dark'}`}</p>
     </div>
   </section>;

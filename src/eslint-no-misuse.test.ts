@@ -9,7 +9,7 @@ RuleTester.it = it;
 RuleTester.itOnly = it.only;
 
 const languageOptions = { ecmaVersion: "latest", sourceType: "module", parserOptions: { ecmaFeatures: { jsx: true } } } as const;
-const kit = 'import { Button, Checkbox, DataGrid, DataTable, Dialog, DialogBody, DialogHeader, DialogTitle, DialogTrigger, EmptyState, Icon, Input, Label, ListRow, ListView, Radio, RadioGroup, SearchField, Select, SelectItem, Sheet, Switch, Tab, TabList, Tabs, TextField, TextField as Field, Tooltip } from "@revido/kit";\nimport { Trash2 } from "lucide-react";\nimport { Row } from "./row";\nimport { COUNTRIES } from "./countries";\n';
+const kit = 'import { Button, Checkbox, ComboBox, DataGrid, DataTable, Dialog, DialogBody, DialogHeader, DialogTitle, DialogTrigger, EmptyState, Icon, Input, Label, ListRow, ListView, Radio, RadioGroup, SearchField, Select, SelectItem, SelectSection, Sheet, Switch, Tab, TabList, Tabs, TextField, TextField as Field, Tooltip } from "@revido/kit";\nimport { Trash2 } from "lucide-react";\nimport { Row } from "./row";\nimport { COUNTRIES } from "./countries";\n';
 
 new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
   valid: [
@@ -47,6 +47,11 @@ new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
     // State.
     '<Tabs selectedKey={path}><TabList aria-label="Views"><Tab id="/a" href="/a">A</Tab></TabList></Tabs>',
     "<Tabs selectedKey={path}><TabList aria-label=\"Views\">{views.map((view) => <Tab key={view.id} {...view} />)}</TabList></Tabs>",
+    '<Select label="Period" selectedKey={period}><SelectItem id="week" href="/week">Week</SelectItem></Select>',
+    '<Select label="Period" selectedKey={period}><SelectSection title="Past">{periods.map((each) => <SelectItem key={each.id} id={each.id} href={each.href}>{each.name}</SelectItem>)}</SelectSection></Select>',
+    // The options are not to be seen here, so nothing is said.
+    '<Select label="Period" selectedKey={period}>{options}</Select>',
+    '<ComboBox label="Client" selectedKey={client}><SelectItem id="a" href="/clients/a">Anna</SelectItem></ComboBox>',
     "const Passed = (props) => <TextField label=\"Name\" value={props.value} defaultValue={props.defaultValue} onChange={props.onChange} />;",
     '<TextField label="Name" value={name} onChange={setName} />',
     '<TextField label="Name" value={name} isReadOnly />',
@@ -87,6 +92,8 @@ new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
     { code: '<ListView aria-label="Tasks">{tasks.map((task) => <ListRow key={task.id} title={task.title} />)}</ListView>', messageId: "empty" },
     { code: '<TextField label="Name" value={name} />', messageId: "dead" },
     { code: "<Switch isSelected={on}>Mail</Switch>", messageId: "dead" },
+    { code: '<Select label="Period" selectedKey={period}><SelectItem id="week">Week</SelectItem></Select>', messageId: "dead" },
+    { code: '<Select label="Period" selectedKey={period} items={periods} />', messageId: "dead" },
     { code: '<Tabs selectedKey={tab}><TabList aria-label="Views"><Tab id="a">A</Tab></TabList></Tabs>', messageId: "dead" },
     { code: "<Sheet isOpen={open}><Row /></Sheet>", messageId: "dead" },
     { code: '<TextField label="Name" value={name} defaultValue="Ada" onChange={setName} />', messageId: "both" },

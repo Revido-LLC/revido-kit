@@ -47,11 +47,11 @@ const sameTrail = (a: PageRegistration["ancestors"], b: PageRegistration["ancest
   a === b || (!!a && !!b && a.length === b.length && a.every((item, i) => item.label === b[i]!.label && item.href === b[i]!.href));
 
 /** Labelled page actions in the bar from this width (Tailwind `md` — where the sidebar shows). */
-const DESKTOP_BAR_PX = 768;
+const DESKTOP_BAR_REM = 48;
 
 /** True from `md` up, of the window or of the `KitViewportScope` around it (false on the server and before hydration). */
 export function useIsDesktopBar() {
-  return useIsAtLeast(DESKTOP_BAR_PX);
+  return useIsAtLeast(DESKTOP_BAR_REM);
 }
 
 /**

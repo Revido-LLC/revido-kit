@@ -204,12 +204,18 @@ function hasDependency(pkg: PackageJson | null, name: string): boolean {
   return Boolean(pkg?.dependencies?.[name] ?? pkg?.devDependencies?.[name]);
 }
 
+/** The folder of the app and those above it, up to the root of its repository, which is also where a workspace ends. */
+function foldersOfRepository(cwd: string): string[] {
+  const folders: string[] = [];
+  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
+    folders.push(dir);
+    if (existsSync(join(dir, ".git")) || dir === dirname(dir)) return folders;
+  }
+}
+
 /** A package is listed by the app, or by a package.json above it (a workspace root). */
 function isInstalled(cwd: string, name: string): boolean {
-  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
-    if (hasDependency(readPackageJson(dir), name)) return true;
-    if (dir === dirname(dir)) return false;
-  }
+  return foldersOfRepository(cwd).some((dir) => hasDependency(readPackageJson(dir), name));
 }
 
 const TAILWIND_PACKAGES: Record<Framework, string> = {
@@ -237,15 +243,16 @@ const LOCKFILES: ReadonlyArray<readonly [string, PackageManager]> = [
 ];
 
 export function detectPackageManager(cwd: string): PackageManager {
-  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
+  for (const dir of foldersOfRepository(cwd)) {
     const found = LOCKFILES.find(([file]) => existsSync(join(dir, file)));
     if (found) return found[1];
     // A new app may name its package manager before it has a lockfile.
     const named = LOCKFILES.find(([, manager]) => String(readPackageJson(dir)?.packageManager).startsWith(`${manager}@`));
     if (named) return named[1];
-    // The lockfile of a workspace sits at the repository's root.
-    if (existsSync(join(dir, ".git")) || dir === dirname(dir)) return "npm";
   }
+  // An app that says nothing yet has the one that runs this: `pnpm dlx`, `yarn dlx` and `bunx` set `pnpm/9.15.0 npm/? …`.
+  const runner = process.env.npm_config_user_agent?.split("/")[0];
+  return LOCKFILES.find(([, manager]) => manager === runner)?.[1] ?? "npm";
 }
 
 const INSTALL: Record<PackageManager, string> = { pnpm: "pnpm add -D", npm: "npm install -D", yarn: "yarn add -D", bun: "bun add -d" };

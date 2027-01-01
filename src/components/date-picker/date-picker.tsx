@@ -244,6 +244,7 @@ export function DatePicker<T extends DateValue>({
   suffix,
   onCommit,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   ...props
@@ -261,7 +262,7 @@ export function DatePicker<T extends DateValue>({
         return (
           <>
             {variant === "ghost" ? <GhostDateCommit isOpen={state.isOpen} value={state.value} isInvalid={state.isInvalid} onCommit={onCommit} /> : null}
-            {label ? <FieldLabel>{label}</FieldLabel> : null}
+            {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value == null} onOpen={() => state.setOpen(true)} className={controlClassName} suffix={suffix} size={size}>
               {state.value ? formatDisplayDate(state.value, displayFormat === "numeric" ? "day-month" : displayFormat, locale, dateText) : <span className="text-foreground-tertiary">{emptyLabel}</span>}
             </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, shape, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
@@ -331,6 +332,7 @@ export function DateRangePicker<T extends DateValue>({
   shape = "control",
   emptyLabel: emptyLabelMessageOverride,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   ...props
@@ -342,11 +344,11 @@ export function DateRangePicker<T extends DateValue>({
   const { locale } = useLocale();
   const dateText = useDateText();
   const calendarSize = size === "lg" ? "lg" : "md";
-  const viewportNarrow = useMediaQuery("(max-width: 639px)");
+  const viewportNarrow = useMediaQuery("(width < 40rem)");
   // Two months and the quick ranges need a wide popover: a narrow drawer gets one month instead of a clipped pair.
   const modalWidth = useModalWidth();
   // With 44px days two months need more than a portrait tablet.
-  const touchNarrow = useMediaQuery("(max-width: 863px) and (pointer: coarse)") && size === "lg";
+  const touchNarrow = useMediaQuery("(width < 54rem) and (pointer: coarse)") && size === "lg";
   const narrow = viewportNarrow || touchNarrow || (modalWidth !== undefined && modalWidth < TWO_MONTH_MIN_WIDTH);
   return (
     <AriaDateRangePicker<T>
@@ -359,7 +361,7 @@ export function DateRangePicker<T extends DateValue>({
       {({ state }) => {
         return (
           <>
-            {label ? <FieldLabel>{label}</FieldLabel> : null}
+            {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value?.start == null || state.value.end == null} onOpen={() => state.setOpen(true)} className={controlClassName} size={size}>
               {state.value?.start && state.value.end ? <>{formatDisplayDate(state.value.start, displayFormat === "numeric" ? "day-month" : displayFormat, locale, dateText)} – {formatDisplayDate(state.value.end, displayFormat === "numeric" ? "day-month" : displayFormat, locale, dateText)}</> : <span className="text-foreground-tertiary">{emptyLabel}</span>}
             </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, shape, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>

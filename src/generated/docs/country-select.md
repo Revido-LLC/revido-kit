@@ -40,6 +40,7 @@ code use PhoneField.
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `emptyState` | `ReactNode` | `"No results"` | Shown in the popover when nothing matches. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `isLoading` | `boolean` |  | Shows a spinner in the input while async results load. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onChange` | `((country: string) => void)` |  | Called with the new ISO alpha-2 code (upper case), or `null` when cleared. |
@@ -218,6 +219,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "description": {
       "x-kit": "node",

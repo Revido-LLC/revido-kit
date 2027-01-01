@@ -118,13 +118,14 @@ export function SidebarProvider({
     [controlledMobileOpen, onMobileOpenChange],
   );
 
-  // The phone sheet closes when its place becomes wide, not because it is.
-  const isDesktop = useIsAtLeast(768);
+  // The phone sheet closes when its place becomes wide, not because it is. To a page from the server every place becomes
+  // wide while hydrating, so a sheet that is closed says nothing.
+  const isDesktop = useIsAtLeast(48);
   const wasDesktop = useRef<boolean>(undefined);
   useEffect(() => {
-    if (isDesktop && wasDesktop.current === false) setMobileOpen(false);
+    if (isDesktop && wasDesktop.current === false && mobileOpen) setMobileOpen(false);
     wasDesktop.current = isDesktop;
-  }, [isDesktop, setMobileOpen]);
+  }, [isDesktop, mobileOpen, setMobileOpen]);
 
   const value = useMemo<SidebarContextValue>(
     () => ({

@@ -96,7 +96,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | bulk-action-bar/bulk-action-bar | `Bulk actions`; `Clear`; `Clear selection`; `More actions`; `{count} selected` |
 | button/button | `(opens in a new tab)`; `Enter` |
 | button/hold-to-confirm-button | `Press and hold for {seconds} seconds to confirm.` |
-| calendar/calendar | `Back to days`; `Choose month, {month}`; `Choose year, {year}`; `Earlier years`; `First available date`; `Last 30 days`; `Last 7 days`; `Last available date`; `Last month`; `Later years`; `Next`; `Next year`; `Pick an end date`; `Previous`; `Previous year`; `Quick ranges`; `This month`; `This quarter`; `Today`; `Today, {date}`; `Today, {date} selected`; `Year to date`; `{count} day`; `{count} days`; `{date} selected` |
+| calendar/calendar | `Back to days`; `Back to days, {year}`; `Choose month, {month}`; `Choose year, {year}`; `Earlier years`; `First available date`; `Last 30 days`; `Last 7 days`; `Last available date`; `Last month`; `Later years`; `Next`; `Next year`; `Pick an end date`; `Previous`; `Previous year`; `Quick ranges`; `This month`; `This quarter`; `Today`; `Today, {date}`; `Today, {date} selected`; `Year to date`; `{count} day`; `{count} days`; `{date} selected` |
 | callout/callout | `Dismiss message`; `Hide details`; `Show details` |
 | callout/checklist | `Add`; `Blocked`; `Done`; `Missing`; `Open`; `Optional`; `Requirements`; `Requirements ready`; `Show {count} more requirements`; `To do`; `{action} {label}`; `{count} done` |
 | card/collapsible-card | `Hide details`; `Show details` |

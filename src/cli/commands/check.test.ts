@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BASELINE_FILE } from "../check/baseline";
 import { runCli } from "../index";
 import type { CheckResult } from "./check";
@@ -9,7 +9,10 @@ import type { CheckResult } from "./check";
 const KIT = resolve(import.meta.dirname, "../../..");
 const temps: string[] = [];
 
+// What is missing is installed with the package manager that runs the command; here that is always npm.
+beforeEach(() => { vi.stubEnv("npm_config_user_agent", undefined); });
 afterEach(() => {
+  vi.unstubAllEnvs();
   for (const dir of temps.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 

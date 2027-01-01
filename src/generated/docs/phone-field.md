@@ -136,6 +136,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -252,11 +257,6 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
       "default": "default"
-    },
-    "hideRequiredMark": {
-      "type": "boolean",
-      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
-      "default": false
     }
   },
   "additionalProperties": false,

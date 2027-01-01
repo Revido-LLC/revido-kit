@@ -44,6 +44,7 @@ current date while rendering, which stops `next build`. See "Next.js Cache Compo
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `granularity` | `"hour" \| "minute" \| "second"` |  | Which segments show: hour only, hour and minute (default), or hour, minute and second. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `shouldForceLeadingZeros` | `boolean` |  | Always show two digits for the hour (`09:30`, not `9:30`). By default the locale decides. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default), `sm`/`compact` 28px or `lg` 40px. On touch screens every segment of `lg` is at least 44px wide and high. |
@@ -152,6 +153,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "description": {
       "x-kit": "node",

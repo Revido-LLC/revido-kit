@@ -15,7 +15,8 @@ const stateSizedRoots = new Set(["sidebar"]);
 // Roots with a prop that is a size, as on the native element: only a height made from that prop, with the same comment.
 const propSizedRoots = new Map([["textarea", "min-h-[calc(var(--textarea-rows)*1lh"]]);
 // A native table is only as wide as its content, whatever its parent says: it has to ask for the full width itself.
-const fillingRoots = new Set(["table"]);
+// The box around an input stands in for it, and an input of the Kit is as wide as its place, also in a field that lines up at the start.
+const fillingRoots = new Set(["table", "field-touch-area"]);
 const readingSurfaces = new Set(["conversation-empty", "prose"]);
 const dimension = /(?:^|:)(?:!?-?)(?:w|h|min-w|max-w|min-h|max-h|size)-(.+)$/;
 const rawFixed = /(?:^|:)(?:!?-?)(?:w|h|min-w|max-w|min-h|max-h|size)-(?:\d+(?:\.\d+)?|\[\d+(?:\.\d+)?(?:px|rem|em|%)\])(?:!|$)/;

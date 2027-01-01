@@ -212,10 +212,10 @@ const noMisuse = {
     /** A wrapper hands on both props, and its user gives one of them. */
     const isPassedOn = (value) => (value?.type === "MemberExpression" ? isPassedOn(value.object) : value?.type === "Identifier" && findVariable(sourceCode, value, value.name)?.defs[0]?.type === "Parameter");
 
-    /** Tabs that are links: the address changes them, not a handler. */
+    /** Tabs or options that are links: a choice opens a page, and no handler is missing. Options from `items` have no `href`. */
     function areLinks(node) {
       const inside = elementsIn(node.children);
-      return !inside || inside.some((each) => kit(each) === "Tab" && (hasSpread(each.openingElement) || attribute(each.openingElement, "href")));
+      return !inside || inside.some((each) => /^(?:Tab|SelectItem)$/.test(kit(each) ?? "") && (hasSpread(each.openingElement) || attribute(each.openingElement, "href")));
     }
 
     function checkState(node, component) {
@@ -227,7 +227,7 @@ const noMisuse = {
         if (opening.attributes.some((attr) => CHANGES.test(attr.name.name)) || has(opening, AT_REST)) continue;
         // `value={undefined}` holds nothing, and a hidden or a button input is not typed in.
         if (valueOf(held)?.name === "undefined" || (component === "Input" && /^(?:hidden|submit|reset|button|radio|checkbox)$/.test(valueOf(attribute(opening, "type"))?.value))) continue;
-        if (component === "Tabs" && areLinks(node)) continue;
+        if (/^(?:Tabs|Select|ComboBox)$/.test(component) && areLinks(node)) continue;
         if (state === "isOpen") {
           // A trigger around it holds the state; a surface that cannot be dismissed is closed by what is in it.
           if ([...ancestors(node)].some((parent) => parent.type === "JSXElement" && /Trigger$/.test(kit(parent) ?? ""))) continue;

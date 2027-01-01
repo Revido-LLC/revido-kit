@@ -9,6 +9,7 @@ import { SelectItem } from "../components/select/select";
 import { kitLayerStyle, popoverSurface } from "../lib/overlay";
 import { choice, choiceButton } from "../lib/chip-styles";
 import { cn } from "../lib/cn";
+import { directionOf } from "../lib/local-direction";
 import { useResizeObserver } from "../lib/use-resize-observer";
 import type { SuggestionMenuState } from "./extensions/suggestions";
 
@@ -37,7 +38,7 @@ const MORE_FILTERS_WIDTH = 56;
 /** The filter row measured along the reading direction: a right-to-left row starts at its right edge and reports a negative `scrollLeft`. */
 function measureFilterRow(row: HTMLElement) {
   const bounds = row.getBoundingClientRect();
-  const isRtl = getComputedStyle(row).direction === "rtl";
+  const isRtl = directionOf(row) === "rtl";
   const scrolled = Math.abs(row.scrollLeft);
   return {
     scrolled,

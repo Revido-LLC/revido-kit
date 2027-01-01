@@ -2,11 +2,12 @@
 
 import type { ReactNode, Ref } from "react";
 import { useControllableState } from "../../hooks/use-controllable-state";
+import type { FieldChromeProps } from "../field/field";
 import { RecipientLine } from "./recipient-line";
 import type { Recipient } from "./recipients";
 
 /** Props that RecipientField and RecipientFields share. */
-export interface RecipientFieldBaseProps {
+export interface RecipientFieldBaseProps extends Pick<FieldChromeProps, "hideRequiredMark"> {
   /** People to suggest while typing. */
   suggestions?: Recipient[];
   /** Looks people up while typing. `signal` aborts an outdated search. */

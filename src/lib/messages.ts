@@ -126,6 +126,7 @@ export const kitMessageKeys = [
   "Awaiting reviewer",
   "Back",
   "Back to days",
+  "Back to days, {year}",
   "Back to {label}",
   "Backspace",
   "Basic blocks",

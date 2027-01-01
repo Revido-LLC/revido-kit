@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
@@ -727,19 +727,57 @@ describe("DataTable", () => {
       expect(places()).toEqual([["title", null], ["end", null], ["meta", null]]);
     });
 
-    it("marks a value that shows nothing, so no dot stands for it, and not one that shows something without text", () => {
+    it.each([
+      ["transactions", false], ["reactions", false], ["shippingOptions", false], ["submenu", false],
+      ["actions", true], ["action", true], ["Options", true], ["rowMenu", true], ["row_actions", true], ["row-menu", true], ["rowOptions", true], ["more options", true], ["CRMActions", true],
+    ])("reads the id %s by its whole words", (id, isActions) => {
+      const more = work.columns([work.accessor("title", { header: "Title" }), work.display({ id, header: "Shown", cell: () => <Button aria-label="More">…</Button> }), work.accessor("kind", { header: "Type" })]);
+      render(<DataTable aria-label="Work" data={WORK} columns={more} />);
+      expect(places()[1]![0]).toBe(isActions ? "end" : "meta");
+    });
+
+    it("measures its cells only while it is narrow, and reads all of them before it marks one", async () => {
+      const log: string[] = [];
+      let width = 1000;
+      let resize: () => void = () => {};
+      vi.stubGlobal("ResizeObserver", class { constructor(report: ResizeObserverCallback) { resize = () => report([], this as never); } observe() {} unobserve() {} disconnect() {} });
+      const spies = [
+        vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(() => width),
+        vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList),
+        vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) { if (this.closest("tbody [data-slot=data-table-value]")) log.push("read"); return { width: 0, height: 0 } as DOMRect; }),
+        vi.spyOn(Element.prototype, "toggleAttribute").mockImplementation(function (this: Element, name: string) { log.push("write"); this.setAttribute(name, ""); return true; }),
+      ];
+      const columns = work.columns([work.accessor("title", { header: "Title" }), work.display({ id: "a", header: "A", cell: () => <span><i /></span> }), work.display({ id: "b", header: "B", cell: () => <span><i /></span> })]);
+      const { rerender } = render(<DataTable aria-label="Work" data={WORK} columns={columns} />);
+      rerender(<DataTable aria-label="Work" data={WORK} columns={columns} />);
+      await act(async () => {});
+      expect(log).toEqual([]);
+      width = 400;
+      await act(async () => resize());
+      expect(log.filter((entry) => entry === "write")).toHaveLength(WORK.length * 2);
+      expect(log.lastIndexOf("read")).toBeLessThan(log.indexOf("write"));
+      expect(document.querySelectorAll("tbody [data-empty]")).toHaveLength(WORK.length * 2);
+      for (const spy of spies) spy.mockRestore();
+      vi.unstubAllGlobals();
+    });
+
+    it("marks a value that shows nothing, so no dot stands for it, and not one that shows something without text", async () => {
       const onScreen = vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
       const size = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) { return { width: this.classList.contains("dot") ? 8 : 0, height: 8 } as DOMRect; });
+      const width = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(400);
       const columns = work.columns([
         work.accessor("title", { header: "Title" }), work.display({ id: "none", header: "None", cell: () => <span><i /></span> }),
         work.display({ id: "icon", header: "Icon", cell: () => <span><svg /></span> }), work.display({ id: "dot", header: "Dot", cell: () => <span className="dot" /> }),
       ]);
       const { rerender } = render(<DataTable aria-label="Work" data={WORK.slice(0, 1)} columns={columns} />);
       const marked = () => [...document.querySelectorAll("tbody [data-slot=data-table-value]")].map((value) => value.hasAttribute("data-empty"));
+      await act(async () => {});
       expect(marked()).toEqual([false, true, false, false]);
       rerender(<DataTable aria-label="Work" data={WORK.slice(0, 1)} columns={columns.map((column, index) => index === 1 ? { ...column, cell: () => <span>Now a value</span> } : column) as typeof columns} />);
+      await act(async () => {});
       expect(marked()).toEqual([false, false, false, false]);
       onScreen.mockRestore();
+      width.mockRestore();
       size.mockRestore();
     });
 

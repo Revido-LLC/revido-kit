@@ -41,6 +41,7 @@ label/empty-state props still take precedence. The complete catalog is in
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `emptyState` | `string` | `"No results"` | Text without results. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `inputValue` | `string` |  | Search text, when the app controls it. |
 | `isLoading` | `boolean` | `false` | Shows the loading state. |
 | `items` | `MultiComboBoxOption[]` | `[]` | Include selected options here to preserve their labels across remote searches. |
@@ -133,6 +134,11 @@ Usage fragment · Supply the application values shown below.
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "description": {
       "x-kit": "node",

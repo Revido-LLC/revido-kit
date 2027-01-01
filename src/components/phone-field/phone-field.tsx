@@ -7,7 +7,6 @@ import {
   useLocale,
   type Key,
 } from "react-aria-components";
-import { unmarkedLabel, type RequiredMarkProps } from "../../lib/required-mark";
 import { cn } from "../../lib/cn";
 import { FieldTouchArea } from "../../lib/field-touch-area";
 import { useCountryName, type CountryNames } from "../../lib/country-names";
@@ -15,7 +14,7 @@ import { controlInputVariants, type ControlVariant } from "../../lib/control-sty
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { useKitMessages } from "../../providers/kit-messages";
 import { ComboBox } from "../combobox/combobox";
-import { FieldDescription, FieldError, FieldLabel, fieldStyles, type FieldSize } from "../field/field";
+import { FieldDescription, FieldError, FieldLabel, fieldStyles, type FieldSize, type FieldChromeProps } from "../field/field";
 import { singleLineStyles } from "../input/input";
 import type { OptionSection } from "../option/option";
 import {
@@ -53,7 +52,7 @@ export interface PhoneFieldChangeDetails {
   isValid: boolean;
 }
 
-export interface PhoneFieldProps extends RequiredMarkProps {
+export interface PhoneFieldProps extends Pick<FieldChromeProps, "hideRequiredMark"> {
   ref?: Ref<HTMLDivElement>;
   /** Classes for the root (label + controls + help). */
   className?: string;
@@ -161,7 +160,7 @@ export function PhoneField({
   ref,
   className,
   label,
-  hideRequiredMark = false,
+  hideRequiredMark,
   "aria-label": ariaLabel,
   description,
   errorMessage,
@@ -329,7 +328,7 @@ export function PhoneField({
       aria-label={label == null ? ariaLabel : undefined}
       className={cn(fieldStyles.root, className)}
     >
-      {label != null ? <FieldLabel className={hideRequiredMark ? unmarkedLabel : undefined}>{label}</FieldLabel> : null}
+      {label != null ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       <div
         data-slot="phone-field-controls"
         className="flex min-w-0 items-start gap-1.5"

@@ -49,6 +49,7 @@ show an amount use Amount. Works in native forms (`name`) and with React Hook Fo
 | `endAdornment` | `ReactNode` |  | A unit after the amount, such as `Lekë`. Replaces the currency symbol. |
 | `errorMessage` | `string \| ((validation: CurrencyFieldValidation) => ReactNode)` |  | Error text while invalid. A string replaces every message; a function receives the reason. Defaults come from the Kit's messages. |
 | `form` | `string` |  | Id of the form the field belongs to when it is outside of it. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `id` | `string` |  | Id of the text input. |
 | `inputMode` | `"numeric" \| "decimal" \| "text"` |  | Software keyboard on touch devices. Default: `numeric` for whole amounts, `decimal` with decimals, and `text` when a minus is allowed, because number keypads have no minus key. |
 | `isDisabled` | `boolean` |  | Disables the input and leaves it out of its form. |
@@ -325,6 +326,11 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Aligns the amount; `end` for columns of amounts.",
       "default": "start"
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     }
   },
   "additionalProperties": false,

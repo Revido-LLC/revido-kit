@@ -3,7 +3,8 @@ import registry from '@revido/kit/registry.json';
 import {withImports} from './component-doc-helpers';
 import {SITE_STAGES} from './site-stages';
 import {stageCode, stageCodeSlugs, stageSamples} from './stage-code';
-import {isDrawnOnly, loadStagePicture, stagePicture, stagePictureSlugs} from './stage-pictures';
+import {loadStagePicture} from './load-stage-picture';
+import {isDrawnOnly, stagePicture, stagePictureSlugs} from './stage-pictures';
 import {stages} from './showcase/stages';
 
 const bySlug = new Map(registry.components.map(component => [component.slug, component]));

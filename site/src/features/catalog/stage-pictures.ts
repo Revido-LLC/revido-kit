@@ -1,4 +1,3 @@
-import type {ReactNode} from 'react';
 import type {JobId} from './component-jobs';
 
 /** A still picture on the stage of a component page, for what the live component cannot show there. */
@@ -61,8 +60,3 @@ export const stagePicture = (slug: string): StagePicture | undefined => Object.h
 /** A component that can only be drawn here: its props and examples have nothing live to change. */
 export const isDrawnOnly = (slug: string) => stagePicture(slug)?.kind === 'drawing';
 export const stagePictureSlugs = Object.keys(PICTURES);
-
-export async function loadStagePicture({from: [group, name]}: StagePicture): Promise<(() => ReactNode) | null> {
-  if (group === 'open') return (await import('./showcase/open')).showcase[name] ?? null;
-  return (await import('./showcase')).loadShowcase(group, name);
-}

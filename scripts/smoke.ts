@@ -82,7 +82,7 @@ function checkLint(nextDir: string) {
   }
   const problems: string[] = [];
   if (status === 0) problems.push("bad Next.js lint fixture unexpectedly passed");
-  for (const expected of ["Raw Tailwind palette color", "Arbitrary colour", "text-primary-text", "Native form/table element", "`Card` owns spacing: p-4", "revido-kit/no-kit-restyle"]) {
+  for (const expected of ["Raw Tailwind palette color", "Arbitrary colour", "text-primary-text", "Native form/table element", "`Card` owns spacing: `p-4`", "revido-kit/no-kit-restyle"]) {
     if (!result.includes(expected)) problems.push(`lint output is missing ${JSON.stringify(expected)}`);
   }
   if (problems.length) fail([...problems, `lint output:\n${result}`]);

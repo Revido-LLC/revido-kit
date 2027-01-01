@@ -6774,7 +6774,7 @@ export const manifest: KitManifest = {
             "props": {"width":"full","density":"compact"},
             "children": [
               {"type":"Message","props":{"from":"user","children":"Any blockers?"}},
-              {"type":"Message","props":{"from":"assistant","author":"Rev","avatar":null,"children":"Waiting on one document from the client."}}
+              {"type":"Message","props":{"from":"assistant","author":"Assistant","avatar":null,"children":"Waiting on one document from the client."}}
             ]
           }
         }

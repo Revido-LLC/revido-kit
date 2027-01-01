@@ -109,6 +109,8 @@ function SelectedLeading() {
 export interface ComboBoxProps
   extends Omit<
       AriaComboBoxProps<Entry, "single">,
+      // React Aria deprecates its key props for `value`; the Kit keeps them, as in Select, so they are declared below without that mark.
+      | "selectedKey" | "defaultSelectedKey" | "onSelectionChange"
       | "className"
       | "children"
       | "style"

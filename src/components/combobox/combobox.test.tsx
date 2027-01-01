@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SelectOption } from "../select/select";
@@ -325,4 +326,10 @@ describe("ComboBox shape", () => {
     expect(container.querySelector("[role=group]")).toHaveClass("rounded-pill");
     expect(container.querySelector("[role=group] button")).toHaveClass("rounded-pill");
   });
+});
+
+it("documents its key props as the ones to use, not as deprecated", () => {
+  const props = readFileSync("src/generated/docs/combo-box.md", "utf8").split("\n").filter((line) => /^\| `(selectedKey|defaultSelectedKey|onSelectionChange)`/.test(line));
+  expect(props).toHaveLength(3);
+  for (const line of props) expect(line).not.toContain("Deprecated");
 });

@@ -12800,16 +12800,16 @@ projects). For short fixed lists use Select; for free text use TextField.
 | `items` (required) | `SelectItems` |  | Options and/or sections (same shape as Select). |
 | `className` | `string` |  | Classes for the root (label + input + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
-| `defaultSelectedKey` | `Key` |  | **Deprecated:** yes. The initially selected option id (uncontrolled). |
+| `defaultSelectedKey` | `Key` |  | The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `emptyState` | `ReactNode` | `"No results"` | Shown in the popover when nothing matches. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `filter` | `"contains" \| "startsWith" \| "none"` | `"contains"` | `"contains"` (default) / `"startsWith"` filter `items` as the user types. Options whose label or keyword is what was typed come first, then those that start with it ("usa" puts United States first), and Enter picks the first. `"none"` shows `items` as given — filter them yourself (e.g. server-side from `onInputChange`) for async search. |
 | `isLoading` | `boolean` | `false` | Shows a spinner in the input while async results load. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
-| `onSelectionChange` | `((key: Key) => void)` |  | **Deprecated:** yes. Called with the newly selected id (`null` when cleared). |
+| `onSelectionChange` | `((key: Key) => void)` |  | Called with the newly selected id (`null` when cleared). |
 | `placeholder` | `string` |  | Hint shown while the field is empty. |
-| `selectedKey` | `Key` |  | **Deprecated:** yes. The selected option id (controlled). |
+| `selectedKey` | `Key` |  | The selected option id (controlled). |
 | `shape` | `ControlShape` | `"control"` | Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the combo box; choose the variant that matches its context and emphasis. |

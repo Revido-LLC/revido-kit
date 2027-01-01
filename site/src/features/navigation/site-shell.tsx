@@ -5,7 +5,6 @@ import {Button, Icon, Link, PageInset} from '@revido/kit';
 import {Moon, Sun} from 'lucide-react';
 import {usePathname, useRouter} from 'next/navigation';
 import {useStudio} from '../studio/provider';
-import type {SearchComponent} from '../catalog/search';
 import {SpotlightSearch} from './spotlight-search';
 import {SiteAppearance} from './site-appearance';
 import {MobileMenu} from './mobile-menu';
@@ -19,7 +18,7 @@ const subscribeScroll = (onChange: () => void) => {
   return () => removeEventListener('scroll', onChange);
 };
 
-export function SiteShell({children,searchIndex}:{children:React.ReactNode;searchIndex:readonly SearchComponent[]}) {
+export function SiteShell({children}:{children:React.ReactNode}) {
   const {theme,toggleTheme}=useStudio();
   const pathname=usePathname();
   const router=useRouter();
@@ -37,7 +36,7 @@ export function SiteShell({children,searchIndex}:{children:React.ReactNode;searc
         <div className="nav-content">
           <nav aria-label="Main navigation">{SITE_LINKS.map(({href,label})=><Link variant="subtle" underline={false} key={href} href={href} aria-current={isCurrent(pathname,href)?'page':undefined}>{label}</Link>)}</nav>
           <div className="nav-end">
-            <SpotlightSearch components={searchIndex} theme={theme} toggleTheme={toggleTheme} />
+            <SpotlightSearch theme={theme} toggleTheme={toggleTheme} />
             <SiteAppearance />
             {/* Both icons are in the page and the stylesheet shows one, so a saved dark theme never swaps them while loading. */}
             <Button variant="ghost" size="icon" className="theme-toggle" onPress={toggleTheme} aria-label="Toggle theme"><span className="theme-toggle-light"><Icon as={Moon} /></span><span className="theme-toggle-dark"><Icon as={Sun} /></span></Button>

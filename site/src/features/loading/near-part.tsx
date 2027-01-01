@@ -36,7 +36,7 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
     const leave = ({relatedTarget}: FocusEvent) => {
       if (waiting.current?.kind === 'focus' && !(relatedTarget instanceof Node && element.contains(relatedTarget))) waiting.current = null;
     };
-    if (document.activeElement && element.contains(document.activeElement)) waiting.current = {path: pathTo(document.activeElement, element), kind: 'focus'};
+    if (waiting.current?.kind !== 'press' && document.activeElement && element.contains(document.activeElement)) waiting.current = {path: pathTo(document.activeElement, element), kind: 'focus'};
     element.addEventListener('click', press);
     element.addEventListener('focusin', focus);
     element.addEventListener('focusout', leave);

@@ -148,7 +148,8 @@ export function nearPart<Props extends object>(load: () => Promise<ComponentType
         stopListening();
       };
     }, [isLive, isDrawn, listen]);
-    useLayoutEffect(() => {if (isLive) handOver();}, [isLive, handOver]);
+    // After the effects of the turns inside, which pass it on to the piece it was meant for.
+    useEffect(() => {if (isLive) handOver();}, [isLive, handOver]);
 
     if (Drawn) return <div className={className}><Drawn {...props} /></div>;
     if (isFirst && !isDrawn) return <div className={className}>{createElement(Awaited, props)}</div>;

@@ -132,15 +132,19 @@ test('the brand color further down /colors is part of the header, and links land
   }
 });
 
-test('a related tile shows the whole window, also in a narrow column', async ({page}) => {
-  await page.setViewportSize({width: 1440, height: 900});
-  await page.goto('/components/dialog');
-  const tile = page.locator('.related-tiles a[href="/components/alert-dialog"]').locator('xpath=ancestor::*[.//*[contains(@class,"gallery-stage")]][1]');
-  await tile.scrollIntoViewIfNeeded();
-  await expect(tile.locator('[data-thumbnail=ready]')).toBeVisible();
-  const [stage, button] = [await tile.locator('.gallery-stage').boundingBox(), await tile.getByText('Delete route', {exact: true}).boundingBox()];
-  expect(button!.y + button!.height).toBeLessThanOrEqual(stage!.y + stage!.height);
-});
+for (const width of [390, 820, 1440]) {
+  test(`related tiles show a small window whole at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width, height: 900});
+    await page.goto('/components/dialog');
+    for (const [slug, last] of [['alert-dialog', 'Delete route'], ['popover', 'Save']] as const) {
+      const tile = page.locator('.related-tiles>li').filter({has: page.locator(`a[href="/components/${slug}"]`)});
+      await tile.scrollIntoViewIfNeeded();
+      await expect(tile.locator('[data-thumbnail=ready]')).toBeVisible();
+      const [stage, button] = [await tile.locator('.gallery-stage').boundingBox(), await tile.getByText(last, {exact: true}).boundingBox()];
+      expect(button!.y + button!.height, slug).toBeLessThanOrEqual(stage!.y + stage!.height);
+    }
+  });
+}
 
 test('the stages of Toaster and Editor show what they are for', async ({page}) => {
   await page.goto('/components/toaster');

@@ -28,7 +28,8 @@
 .room{display:grid;block-size:100%;min-block-size:var(--room-phone)}
 @media(max-width:699px){
   .tile[data-desktop]{display:none}
-  .bar{position:static;display:grid;grid-template-columns:minmax(0,1fr)}
+  .bar{position:static;display:grid;grid-template-columns:minmax(0,1fr);inline-size:calc(100% - 2*var(--bleed));padding:8px}
+  .colors{flex-wrap:wrap;gap:4px;overflow:clip;overflow-clip-margin:6px}
   .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   :is(.select,.wide){inline-size:100%}
   .tools{flex-wrap:wrap;justify-content:space-between}

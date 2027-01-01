@@ -142,7 +142,8 @@ test('the header keeps every control in view at any width', async ({page}) => {
     await page.goto(path);
     for (const width of [320,767,768,1024,1119,1120,1279,1280]) {
       await page.setViewportSize({width,height:900});
-      const last = page.locator('header.nav').getByRole('link',{name:'Revido Kit on GitHub'});
+      // On a phone the menu is the last control, and GitHub is inside it.
+      const last = page.locator('header.nav .nav-end').locator('a:visible,button:visible').last();
       await expect.poll(async () => { const box = (await last.boundingBox())!; return box.x + box.width; },{message:`${path} at ${width}`}).toBeLessThanOrEqual(width);
     }
   }

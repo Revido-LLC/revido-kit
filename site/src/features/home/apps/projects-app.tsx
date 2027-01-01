@@ -2,9 +2,9 @@
 
 import {useState} from 'react';
 import {
-  AppFrame, Avatar, Badge, KanbanBoard, KanbanCardMenuButton, KanbanCardTag, KanbanColumn, Menu, MenuItem, MenuTrigger, PageBar, PageContent,
+  AppFrame, Avatar, KanbanBoard, KanbanCardMenuButton, KanbanCardTag, KanbanColumn, Menu, MenuItem, MenuTrigger, PageBar, PageContent,
   PageProvider, Popover, SearchField, SegmentedControl, Sidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarGroup,
-  SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, WorkItemKanbanCard, Button, Icon, ListRow, ListView,
+  SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, WorkItemKanbanCard, Button, Icon, ListRow, ListView, Status, defineStatuses,
 } from '@revido/kit';
 import {BookOpen, CircleDot, Columns3, Inbox, LayoutList, Plus, Rocket, Route, Target} from 'lucide-react';
 import {AppLogo} from './app-logo';
@@ -16,6 +16,7 @@ const LANES = [
   {id: 'done', name: 'Done', icon: 'done'},
 ] as const;
 type Lane = typeof LANES[number]['id'];
+const PRIORITY = defineStatuses({Urgent: {label: 'Urgent', tone: 'danger'}, High: {label: 'High', tone: 'warning'}});
 const VIEWS = [
   {value: 'board', label: 'Board', leading: {kind: 'icon', icon: <Columns3 />}},
   {value: 'list', label: 'List', leading: {kind: 'icon', icon: <LayoutList />}},
@@ -82,7 +83,7 @@ export function ProjectsApp() {
                     title={task.title}
                     client={task.project}
                     points={`${task.points} pts`}
-                    priority={task.priority ? <Badge size="sm" tone={task.priority === 'Urgent' ? 'danger' : 'warning'}>{task.priority}</Badge> : undefined}
+                    priority={task.priority ? <Status size="sm" of={PRIORITY} value={task.priority} /> : undefined}
                     tags={task.tag ? <KanbanCardTag>{task.tag}</KanbanCardTag> : undefined}
                     assignee={<Avatar size="sm" name={task.who} />}
                     menu={<MenuTrigger>

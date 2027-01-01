@@ -2,13 +2,15 @@
 
 import {useState} from 'react';
 import {
-  Avatar, Badge, Button, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatThread, ConversationRow, Icon, Input, ListView, SearchField,
-  StatGroup, Timeline,
+  Avatar, Button, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatThread, ConversationRow, Icon, Input, ListView, SearchField,
+  SectionHeading, StatGroup, Status, Timeline, defineStatuses,
 } from '@revido/kit';
 import {ArrowUp, Flower2, PencilLine} from 'lucide-react';
 import {AppLogo} from './app-logo';
 
 const NOW = new Date('2026-10-14T10:45:00+02:00');
+
+const TOPICS = defineStatuses({Delivery: {label: 'Delivery', tone: 'primary'}, Damaged: {label: 'Damaged', tone: 'danger'}, Wedding: {label: 'Wedding', tone: 'primary'}});
 
 interface Message {id: string; out?: boolean; time: string; text: string}
 interface Talk {id: string; name: string; time: string; about: string; draft: string; messages: Message[]; orders: number; spent: string; since: string; unread?: boolean; label?: string}
@@ -47,13 +49,13 @@ export function SupportApp() {
       <SearchField aria-label="Search conversations" placeholder="Search" />
       <ListView aria-label="Conversations" selectedKeys={[openId]} disallowEmptySelection selectionMode="single" onSelectionChange={keys => {const [key] = [...keys as Set<string>]; if (key) {setOpenId(key); setDraft('');}}}>
         {TALKS.map(item => <ConversationRow key={item.id} id={item.id} leading={<Avatar size="xl" name={item.name} />} title={item.name} time={item.time} preview={item.about}
-          labels={item.label ? <Badge size="sm" tone={item.id === 'jonas' ? 'danger' : 'primary'}>{item.label}</Badge> : undefined} isUnread={item.unread && !used.includes(item.id)} />)}
+          labels={item.label ? <Status size="sm" of={TOPICS} value={item.label} /> : undefined} isUnread={item.unread && !used.includes(item.id)} />)}
       </ListView>
     </div>
     <div className="flex min-w-0 flex-1 flex-col">
       <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3">
         <Avatar name={talk.name} size="lg" />
-        <div className="flex min-w-0 flex-1 flex-col"><h3 className="truncate text-body font-semibold">{talk.name}</h3><span className="text-xs text-foreground-secondary">Customer since {talk.since}</span></div>
+        <SectionHeading className="flex-1" level={3} title={talk.name} description={`Customer since ${talk.since}`} />
         <Button variant="outline" size="sm">Close</Button>
       </div>
       <ChatThread key={openId} variant="direct" aria-label={`Conversation with ${talk.name}`} messageIds={messages.map(({id}) => id)} className="min-h-0 flex-1">

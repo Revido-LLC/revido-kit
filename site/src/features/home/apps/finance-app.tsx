@@ -2,8 +2,8 @@
 
 import {useState} from 'react';
 import {
-  Amount, AppFrame, Badge, Button, Card, ComboChart, DataTable, Icon, PageBar, PageContent, PageProvider, SectionHeading, SegmentedControl, Sidebar,
-  SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, StatCard, createDataTableColumnHelper, type ComboChartSeries,
+  Amount, AppFrame, Button, Card, ComboChart, DataTable, Icon, PageBar, PageContent, PageProvider, SectionHeading, SegmentedControl, Sidebar,
+  SidebarContent, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger, StatCard, Status, createDataTableColumnHelper, defineStatuses, type ComboChartSeries,
 } from '@revido/kit';
 import {ArrowLeftRight, ChartNoAxesColumn, CreditCard, Download, FileText, Landmark, Wallet} from 'lucide-react';
 import {AppLogo} from './app-logo';
@@ -14,7 +14,7 @@ const MONTHS = [
 ] as const;
 const SERIES: ComboChartSeries[] = [
   {id: 'in', label: 'Money in', mark: 'bar', tone: 1},
-  {id: 'out', label: 'Money out', mark: 'line', tone: 3},
+  {id: 'out', label: 'Money out', mark: 'line', tone: 2},
 ];
 const euro = (value: number) => new Intl.NumberFormat('en-IE', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0}).format(value);
 const FACTS = {
@@ -30,13 +30,13 @@ const PAYMENTS: Payment[] = [
   {id: '4', who: 'Payroll December', date: '22 Dec 2026', account: 'Operations', amount: -41_250, status: 'Paid'},
   {id: '5', who: 'Ostrava Steel', date: '21 Dec 2026', account: 'Sales', amount: 26_480, status: 'Pending'},
 ];
-const TONES = {Paid: 'success', Pending: 'neutral', Late: 'danger'} as const;
+const PAYMENT = defineStatuses({Paid: {label: 'Paid', tone: 'success'}, Pending: {label: 'Pending'}, Late: {label: 'Late', tone: 'danger'}});
 const column = createDataTableColumnHelper<Payment>();
 const COLUMNS = column.columns([
   column.accessor('who', {header: 'From or to'}),
   column.accessor('date', {header: 'Date', enableSorting: false}),
   column.accessor('account', {header: 'Account'}),
-  column.accessor('status', {header: 'Status', cell: ({getValue}) => <Badge size="sm" variant="dot" tone={TONES[getValue()]}>{getValue()}</Badge>}),
+  column.accessor('status', {header: 'Status', cell: ({getValue}) => <Status size="sm" of={PAYMENT} value={getValue()} />}),
   column.accessor('amount', {header: 'Amount', cell: ({getValue}) => <Amount value={getValue()} format={{style: 'currency', currency: 'EUR'}} />}),
 ]);
 

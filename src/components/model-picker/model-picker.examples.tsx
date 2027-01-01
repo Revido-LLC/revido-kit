@@ -36,7 +36,19 @@ function ComposerDemo() {
 
 export const { meta, examples } = defineExamples(
   {
-    component: "ModelPicker", category: "forms", status: "beta",
+    component: "ModelPicker",
+    samples: {
+      ModelPicker: `const [model, setModel] = useState("fast");
+
+<ModelPicker
+  value={model}
+  onChange={setModel}
+  models={[
+    { id: "fast", label: "Fast", vendor: "Example", description: "Short questions" },
+    { id: "thorough", label: "Thorough", vendor: "Example", description: "Long documents" },
+  ]}
+/>`,
+    }, category: "forms", status: "beta",
     description: "A compact model choice with vendor groups, search and keyboard selection.",
     whenToUse: ["A conversation can switch between available AI models.", "Draft P6: use server catalog shortLabel values after inline chips and reasoning UI receive approval."],
     whenNotToUse: ["Only one model is available; show its name as text."],

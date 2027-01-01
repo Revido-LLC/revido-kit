@@ -105,15 +105,15 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Bare input",
-      description: "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.",
+      description: "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border. With `hasTouchArea` it is 44px high to press on touch screens, as TextField is; then set a width on the element around it.",
       render: () => (
         <div className="flex w-(--size-step-72) max-w-full flex-col gap-1.5">
           <Label htmlFor="example-client">Client</Label>
-          <Input id="example-client" placeholder="Acme B.V." />
+          <Input id="example-client" hasTouchArea placeholder="Acme B.V." />
         </div>
       ),
       code: `<Label htmlFor="client">Client</Label>
-<Input id="client" {...register("client")} />`,
+<Input id="client" hasTouchArea {...register("client")} />`,
     },
     {
       name: "Compact",

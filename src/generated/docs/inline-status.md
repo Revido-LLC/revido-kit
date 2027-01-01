@@ -124,6 +124,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `inline-status/tones` — Compares the semantic tones of InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.
+- `inline-status/meter-caption` — Shows meter caption with InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.
 
 ## Unsupported props
 

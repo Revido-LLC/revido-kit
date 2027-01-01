@@ -301,3 +301,158 @@ for (const dir of ["ltr", "rtl"]) test.describe(`an app in a column: ${dir}`, ()
     });
   }
 });
+
+/* ---- Submenu keys and the image viewer go the way the part reads ---- */
+
+for (const [dir, local] of [["ltr", "ltr"], ["rtl", "rtl"], ["ltr", "rtl"], ["rtl", "ltr"]] as const) {
+  const forward = local === "ltr" ? "ArrowRight" : "ArrowLeft", back = local === "ltr" ? "ArrowLeft" : "ArrowRight";
+
+  test(`the arrow that points to a submenu opens it: ${local} part of a ${dir} page`, async ({ page }) => {
+    await open(page, `part=overlays&dir=${dir}&local=${local}`);
+    await page.getByRole("button", { name: "Menu", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("menuitem", { name: "First" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    const more = page.getByRole("menuitem", { name: "More" }), inner = page.getByRole("menuitem", { name: "Inner" });
+    await expect(more).toBeFocused();
+    await expect(more.locator("svg")).toHaveCSS("rotate", local === "rtl" ? "180deg" : /^(0deg|none)$/);
+    await page.keyboard.press(back);
+    await page.waitForTimeout(100);
+    await expect(inner).toHaveCount(0);
+    await expect(more).toBeFocused();
+    await page.keyboard.press(forward);
+    await expect(inner).toBeFocused();
+    await page.keyboard.press(back);
+    await expect(inner).toHaveCount(0);
+    await expect(more).toBeFocused();
+  });
+
+  test(`the image viewer reads as the part it opens from: ${local} part of a ${dir} page`, async ({ page }) => {
+    await open(page, `part=images&dir=${dir}&local=${local}`);
+    await page.getByRole("button", { name: "Photos" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toHaveCSS("direction", local);
+    const next = page.getByRole("button", { name: "Next", exact: true }), previous = page.getByRole("button", { name: "Previous", exact: true });
+    const isNextRight = (await box(next)).x > (await box(previous)).x;
+    expect(isNextRight).toBe(local === "ltr");
+    await expect(next.locator("svg")).toHaveCSS("rotate", local === "rtl" ? "180deg" : /^(0deg|none)$/);
+    await page.keyboard.press(forward);
+    await expect(dialog.getByRole("img", { name: "Two" })).toBeVisible();
+    await page.keyboard.press(back);
+    await expect(dialog.getByRole("img", { name: "One" })).toBeVisible();
+  });
+}
+
+/* ---- The frame of an app, its navigation and its panels stay in a viewport scope ---- */
+
+test.describe("an app in a region", () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  const inside = (outer: { x: number; y: number; width: number; height: number }, inner: typeof outer) => {
+    expect(inner.x).toBeGreaterThanOrEqual(outer.x - 1);
+    expect(inner.y).toBeGreaterThanOrEqual(outer.y - 1);
+    expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width + 1);
+    expect(inner.y + inner.height).toBeLessThanOrEqual(outer.y + outer.height + 1);
+  };
+
+  for (const dir of ["ltr", "rtl"]) test(`narrow: the navigation opens as a sheet inside it, ${dir}`, async ({ page }) => {
+    await open(page, `part=app&scope&width=390&dir=${dir}`);
+    await expect(page.locator("[data-slot=sidebar]")).toBeHidden();
+    await page.getByRole("button", { name: "Open navigation" }).click();
+    const panel = page.locator("[data-slot=sheet-panel]");
+    await expect(panel.getByText("Orders")).toBeVisible();
+    await page.waitForTimeout(600);
+    const region = await box(page.getByTestId("region"));
+    inside(region, await box(panel));
+    inside(region, await box(page.locator("[data-slot=sheet-overlay]")));
+    // The layer is on top and takes the pointer; a press beside the panel closes it.
+    const place = await box(panel);
+    const startsLeft = place.x - region.x < 30;
+    await page.mouse.click(startsLeft ? region.x + region.width - 5 : region.x + 5, region.y + region.height / 2);
+    await expect(panel).toHaveCount(0);
+  });
+
+  test("wide: the navigation stands beside the page, in a narrow window too", async ({ page }) => {
+    await page.setViewportSize({ width: 700, height: 800 });
+    await open(page, "part=app&scope&width=900");
+    await expect(page.locator("[data-slot=sidebar]")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Open navigation" })).toBeHidden();
+  });
+
+  for (const query of ["", "&side=bottom", "&nonmodal", "&open"]) test(`a sheet opens inside it${query}`, async ({ page }) => {
+    await open(page, `part=app&scope&width=390${query}`);
+    if (query !== "&open") await page.getByRole("button", { name: "Sheet" }).click();
+    const panel = page.locator("[data-slot=sheet-panel]");
+    await expect(panel.getByText("Sheet title")).toBeVisible();
+    await page.waitForTimeout(600);
+    inside(await box(page.getByTestId("region")), await box(panel));
+    await panel.getByRole("button", { name: "Done" }).click();
+    await expect(panel).toHaveCount(0);
+  });
+
+  test("a responsive panel covers it, not the window", async ({ page }) => {
+    await open(page, "part=app&scope&width=390");
+    await page.getByRole("button", { name: "Panel", exact: true }).click();
+    const panel = page.getByRole("dialog", { name: "Details" });
+    await expect(panel).toBeVisible();
+    expect(await box(panel)).toEqual(await box(page.getByTestId("region")));
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  });
+
+  test("without a scope all of it follows the window", async ({ page }) => {
+    await open(page, "part=app&width=390");
+    await expect(page.locator("[data-slot=sidebar]")).toBeVisible();
+    await page.getByRole("button", { name: "Sheet" }).click();
+    await page.waitForTimeout(600);
+    const panel = await box(page.locator("[data-slot=sheet-panel]"));
+    expect(panel.x + panel.width).toBeGreaterThan(1200);
+  });
+});
+
+/* ---- Two months, a long accessory and a bare input in little room ---- */
+
+for (const width of [320, 390, 600, 700, 1000]) for (const presets of ["", "&presets"]) test(`two months fit a ${width}px screen${presets}`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 });
+  await open(page, `part=range${presets}`);
+  const calendar = await box(page.locator("[data-slot=range-calendar]"));
+  expect(calendar.x + calendar.width).toBeLessThanOrEqual(width - 16);
+  if (width < 640) expect(calendar.width).toBe((await box(page.getByTestId("place"))).width - 32);
+  const grids = await page.getByRole("grid").evaluateAll((all) => all.map((grid) => { const { left, right, top } = grid.getBoundingClientRect(); return { left, right, top }; }));
+  expect(grids).toHaveLength(2);
+  for (const grid of grids) { expect(grid.left).toBeGreaterThanOrEqual(15); expect(grid.right).toBeLessThanOrEqual(width - 15); }
+  expect(grids[0]!.top === grids[1]!.top).toBe(width >= 600 && !(presets && width === 700));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+});
+
+for (const dir of ["ltr", "rtl"]) for (const width of [390, 900, 1400]) test(`a long accessory does not cover the buttons of the page bar: ${dir} ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 700 });
+  await open(page, `part=accessory&dir=${dir}`);
+  const bar = page.locator("[data-slot=page-bar]");
+  await expect(bar.getByRole("button", { name: "New deal" })).toBeVisible();
+  const accessory = await box(page.locator("[data-slot=page-bar-accessory]"));
+  for (const name of ["New deal", "Help"]) {
+    const button = bar.getByRole("button", { name });
+    const place = await box(button);
+    const isApart = accessory.x + accessory.width <= place.x || place.x + place.width <= accessory.x || accessory.y + accessory.height <= place.y || place.y + place.height <= accessory.y;
+    expect(isApart, name).toBe(true);
+    await button.click({ trial: true });
+  }
+  if (width === 1400) await expect(bar.getByRole("button", { name: "Refresh" })).toBeInViewport();
+});
+
+test.describe("on touch screens", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 700 } });
+  test("a bare input takes a press 44px high with hasTouchArea, and looks the same", async ({ page }) => {
+    await open(page, "part=input");
+    const plain = page.getByLabel("Plain"), roomy = page.getByLabel("Roomy");
+    const place = await box(roomy);
+    expect({ width: place.width, height: place.height }).toEqual({ width: (await box(plain)).width, height: (await box(plain)).height });
+    expect(place.height).toBe(32);
+    for (const y of [place.y - 5, place.y + place.height + 5]) {
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      // A tap would be moved to the nearest field by the browser itself.
+      await page.mouse.click(place.x + 50, y);
+      await expect(roomy).toBeFocused();
+    }
+  });
+});

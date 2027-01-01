@@ -4,6 +4,9 @@ import { Prose } from "./prose";
 export const { meta, examples } = defineExamples(
   {
     component: "Prose",
+    samples: {
+      Prose: `<Prose>Orders leave the same day.</Prose>`,
+    },
     keyboard: ["Prose is read in document order; embedded links retain standard Tab and Enter behavior."],
     category: "data-display",
     status: "beta",

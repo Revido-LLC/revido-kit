@@ -2484,7 +2484,7 @@
             2,
             3
           ],
-          "description": "Months shown side by side (1–3). Default 1.",
+          "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
           "default": 1
         },
         "showFooter": {
@@ -15431,6 +15431,11 @@
           "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
           "default": "control"
         },
+        "hasTouchArea": {
+          "type": "boolean",
+          "description": "Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around\nthe input, which then fills that element: set a width on the parent, not with `className`.",
+          "default": false
+        },
         "children": {
           "x-kit": "node"
         },
@@ -19156,6 +19161,11 @@
           "x-kit": "node",
           "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
         },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
+        },
         "id": {
           "type": "string"
         },
@@ -21014,6 +21024,11 @@
           ],
           "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
           "default": "default"
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         }
       },
       "additionalProperties": false,
@@ -22731,7 +22746,7 @@
             2,
             3
           ],
-          "description": "Months shown side by side (1–3). Default 1.",
+          "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
           "default": 1
         },
         "showFooter": {
@@ -26437,6 +26452,11 @@
           ],
           "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
           "default": "control"
+        },
+        "hideRequiredMark": {
+          "type": "boolean",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+          "default": false
         },
         "id": {
           "type": "string"

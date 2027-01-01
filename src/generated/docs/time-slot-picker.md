@@ -54,6 +54,20 @@ use TimeField; for a date with a time in a form use DatePicker.
 | `timeZone` | `string` | `the zone of the browser` | IANA zone the times are written in. Say in `description` which one it is when it can differ from the reader's. |
 | `value` | `string` |  | The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { TimeSlotPicker } from "@revido/kit";
+
+export function Example() {
+  return (
+    <TimeSlotPicker label="Choose a time" slots={[{ start: "2026-10-12T09:00:00Z" }, { start: "2026-10-12T14:30:00Z" }]} timeZone="Europe/Amsterdam" />
+  );
+}
+```
+
 ## Examples
 
 ### Beside a calendar
@@ -118,7 +132,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -324,7 +338,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `time-slot-picker/beside-a-calendar#day` — The app gives the free times of the chosen day. From nine times on they are split in morning, afternoon and evening. A day without times says so and leads to the next one. (documented: Prop value is not a literal or binding.)
+- `time-slot-picker/sample` — A short, complete TimeSlotPicker.
 
 ## Unsupported props
 

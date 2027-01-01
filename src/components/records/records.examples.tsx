@@ -44,7 +44,24 @@ function OwnTypes() {
   </RecordProvider>;
 }
 export const { meta, examples } = defineExamples({
-  component: "RecordRow", category: "data-display", status: "beta", description: "A two-line record opener with a visible type word and full accessible name.",
+  component: "RecordRow",
+  samples: {
+    RecordRow: `<RecordRow summary={{ type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] }} />`,
+    RecordCard: `<RecordCard summary={{ type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] }} />`,
+    RecordList: `<RecordList refs={[{ type: "project", id: "p1" }]} results={[{ status: "ok", summary: { type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] } }]} />`,
+    RecordPeek: `const summary: RecordSummary = { type: "project", id: "p1", title: "Website redesign", leading: { kind: "status", category: "todo" }, fields: [] };
+const [open, setOpen] = useState<RecordSummary | null>(summary);
+
+<RecordPeek summary={open} loadDetail={async () => ({ status: "ok", detail: { sections: [] } })} onClose={() => setOpen(null)} />`,
+    RecordProvider: `const summary: RecordSummary = { type: "project", id: "p1", title: "Website redesign", leading: { kind: "status", category: "todo" }, fields: [] };
+
+<RecordProvider
+  loadSummaries={async (refs) => refs.map(() => ({ status: "ok", summary }))}
+  loadDetail={async () => ({ status: "ok", detail: { sections: [] } })}
+>
+  <RecordList refs={[{ type: "project", id: "p1" }]} />
+</RecordProvider>`,
+  }, category: "data-display", status: "beta", description: "A two-line record opener with a visible type word and full accessible name.",
   whenToUse: ["Show mixed record summaries in a Rev reply or read-only record section.", "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."], whenNotToUse: ["Use ListRow for selectable work lists and KanbanCard for board lanes."],
   keyboard: ["Enter opens the record panel.", "Cmd/Ctrl+Enter follows a real page link.", "Arrow keys move through a RecordList."],
   tokens: ["background-hover", "background-active", "foreground", "foreground-secondary", "foreground-tertiary", "ring", "radius-control"], related: ["ListRow", "WorkItemRow", "KanbanCard", "RecordDrawer", "HoverCard"],

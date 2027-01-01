@@ -46,6 +46,7 @@ codes (use a text input) and not for rough values (use Slider).
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `inputMode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
@@ -269,6 +270,11 @@ Usage fragment · Supply the application values shown below.
     "endAdornment": {
       "x-kit": "node",
       "description": "Quiet unit inside the end edge of the field, such as `EUR`, `%` or `kg`. Sits before the stepper."
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "id": {
       "type": "string"

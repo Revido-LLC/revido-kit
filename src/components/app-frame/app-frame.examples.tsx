@@ -57,6 +57,13 @@ const SHEET = createKitThemeSnapshot(createTheme({ name: "sheet", surface: { pag
 export const { meta, examples } = defineExamples(
   {
     component: "AppFrame",
+    samples: {
+      AppFrame: `<SidebarProvider>
+  <AppFrame sidebar={<Sidebar aria-label="Main"><SidebarContent><SidebarItem href="/projects" isActive>Projects</SidebarItem></SidebarContent></Sidebar>}>
+    <PageContent><Page><PageHeader title="Projects" /></Page></PageContent>
+  </AppFrame>
+</SidebarProvider>`,
+    },
     category: "layout",
     status: "beta",
     description: "The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.",

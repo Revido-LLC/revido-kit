@@ -180,7 +180,8 @@
           "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "sample": "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\">\n      <AccordionItem id=\"delivery\">\n        <AccordionTrigger>Delivery</AccordionTrigger>\n        <AccordionContent>Orders leave the same day.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"returns\">\n        <AccordionTrigger>Returns</AccordionTrigger>\n        <AccordionContent>Send items back within 30 days.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
     },
     {
       "slug": "accordion-content",
@@ -280,7 +281,8 @@
           "source": "react-aria"
         }
       ],
-      "composedWith": "Accordion"
+      "composedWith": "Accordion",
+      "sample": "import { AccordionContent, Accordion, AccordionItem, AccordionTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\">\n      <AccordionItem id=\"delivery\">\n        <AccordionTrigger>Delivery</AccordionTrigger>\n        <AccordionContent>Orders leave the same day.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"returns\">\n        <AccordionTrigger>Returns</AccordionTrigger>\n        <AccordionContent>Send items back within 30 days.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
     },
     {
       "slug": "accordion-item",
@@ -392,7 +394,8 @@
           "source": "react-aria"
         }
       ],
-      "composedWith": "Accordion"
+      "composedWith": "Accordion",
+      "sample": "import { AccordionItem, Accordion, AccordionTrigger, AccordionContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\">\n      <AccordionItem id=\"delivery\">\n        <AccordionTrigger>Delivery</AccordionTrigger>\n        <AccordionContent>Orders leave the same day.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"returns\">\n        <AccordionTrigger>Returns</AccordionTrigger>\n        <AccordionContent>Send items back within 30 days.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
     },
     {
       "slug": "accordion-trigger",
@@ -526,7 +529,8 @@
           "source": "react-aria"
         }
       ],
-      "composedWith": "Accordion"
+      "composedWith": "Accordion",
+      "sample": "import { AccordionTrigger, Accordion, AccordionItem, AccordionContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Accordion variant=\"bordered\">\n      <AccordionItem id=\"delivery\">\n        <AccordionTrigger>Delivery</AccordionTrigger>\n        <AccordionContent>Orders leave the same day.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem id=\"returns\">\n        <AccordionTrigger>Returns</AccordionTrigger>\n        <AccordionContent>Send items back within 30 days.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
     },
     {
       "slug": "address-fields",
@@ -934,8 +938,8 @@
         },
         {
           "name": "Async confirm",
-          "description": "Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves.",
-          "code": "<AlertDialog\n  title=\"Send proposal to Acme?\"\n  description=\"The client gets an email with a link to review and sign.\"\n  confirmLabel=\"Send\"\n  onConfirm={() => sendProposal(id)}\n/>"
+          "description": "Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves. When it fails the dialog stays open and `onError` takes the error, for a message of your own.",
+          "code": "<AlertDialog\n  title=\"Send proposal to Acme?\"\n  description=\"The client gets an email with a link to review and sign.\"\n  confirmLabel=\"Send\"\n  onConfirm={() => sendProposal(id)}\n  onError={() => toast.error(\"Couldn't send the proposal. Try again.\")}\n/>"
         },
         {
           "name": "Leave without saving",
@@ -1071,7 +1075,14 @@
           "name": "onConfirm",
           "type": "(() => void | Promise<unknown>)",
           "required": false,
-          "description": "Runs on confirm. Return a promise to keep the dialog open with a loading\nbutton until it settles; it closes on success and stays open on rejection\n(show the error yourself — the rejection is not swallowed).",
+          "description": "Runs on confirm. Return a promise to keep the dialog open with a loading\nbutton until it settles; it closes on success. When it throws or rejects the\ndialog stays open; take the error with `onError`, or it stays an unhandled rejection.",
+          "source": "kit"
+        },
+        {
+          "name": "onError",
+          "type": "((error: unknown) => void)",
+          "required": false,
+          "description": "Takes the error of a failed `onConfirm`, to show your own message: in `children`, or as a toast. The dialog stays\nopen, so the person can try again.",
           "source": "kit"
         },
         {
@@ -1405,7 +1416,7 @@
       "category": "layout",
       "status": "beta",
       "description": "The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.",
-      "docs": "The outer layout of an app: navigation beside the content. The theme's `frame` value sets the look. By default\nthe content is edge to edge; with an `inset` it is one raised sheet on the frame background, with its own\ncorners, a soft ring and a shadow. Below `md` the content always fills the screen.\n\nIt fills a flex parent that has a height (`<div className=\"flex h-dvh\">`), inside `SidebarProvider`. It adds no\nheader or padding of its own. The content scrolls inside the sheet, so sticky headers stick to its top. Use it once per app; not for a panel inside a page (use Card).",
+      "docs": "The outer layout of an app: navigation beside the content. The theme's `frame` value sets the look. By default\nthe content is edge to edge; with an `inset` it is one raised sheet on the frame background, with its own\ncorners, a soft ring and a shadow. Below `md` the content always fills the screen. Inside a `KitViewportScope` `md` is\nthe width of that region.\n\nIt fills a flex parent that has a height (`<div className=\"flex h-dvh\">`), inside `SidebarProvider`. It adds no\nheader or padding of its own. The content scrolls inside the sheet, so sticky headers stick to its top. Use it once per app; not for a panel inside a page (use Card).",
       "whenToUse": [
         "Once per app, around every signed-in page."
       ],
@@ -1494,7 +1505,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { AppFrame, SidebarProvider, Sidebar, SidebarContent, SidebarItem, PageContent, Page, PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <AppFrame sidebar={<Sidebar aria-label=\"Main\"><SidebarContent><SidebarItem href=\"/projects\" isActive>Projects</SidebarItem></SidebarContent></Sidebar>}>\n        <PageContent><Page><PageHeader title=\"Projects\" /></Page></PageContent>\n      </AppFrame>\n    </SidebarProvider>\n  );\n}\n"
     },
     {
       "slug": "attachment-card",
@@ -1755,7 +1767,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { AttachmentChip } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentChip item={{ id: \"report\", name: \"report.pdf\", type: \"application/pdf\", size: 248000 }} />\n  );\n}\n"
     },
     {
       "slug": "attachment-list",
@@ -1894,7 +1907,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "AttachmentChip"
+      "composedWith": "AttachmentChip",
+      "sample": "import { AttachmentList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentList\n      items={[\n        { id: \"report\", name: \"report.pdf\", type: \"application/pdf\", size: 248000 },\n        { id: \"notes\", name: \"notes.txt\", type: \"text/plain\", size: 1200 },\n      ]}\n    />\n  );\n}\n"
     },
     {
       "slug": "attachment-preview",
@@ -2140,7 +2154,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { AttachmentPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentPreview\n      item={{ id: \"notes\", name: \"notes.txt\", type: \"text/plain\", size: 1200 }}\n      content={{ kind: \"text\", text: \"Call the supplier on Monday.\" }}\n      onOpenChange={() => {}}\n    />\n  );\n}\n"
     },
     {
       "slug": "audio-player",
@@ -2440,7 +2455,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { AuthLayout, TextField, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AuthLayout title=\"Sign in\" description=\"Use your work email.\" layout=\"centered\">\n      <TextField label=\"Email\" type=\"email\" />\n      <Button type=\"submit\">Continue</Button>\n    </AuthLayout>\n  );\n}\n"
     },
     {
       "slug": "avatar",
@@ -3378,7 +3394,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { Breakdown } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Breakdown\n      aria-label=\"Order total\"\n      lines={[\n        { id: \"price\", label: \"Price\", value: \"€ 100.00\" },\n        { id: \"vat\", label: \"VAT\", value: \"€ 21.00\", operator: \"plus\" },\n      ]}\n      result={{ id: \"total\", label: \"Total\", value: \"€ 121.00\" }}\n    />\n  );\n}\n"
     },
     {
       "slug": "bulk-action-bar",
@@ -3472,7 +3489,8 @@
           "description": "`MenuItem`s for the ⋯ menu. The menu button only shows when this is set.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { BulkActionBar, Button } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [count, setCount] = useState(3);\n\n  return (\n    <BulkActionBar count={count} onClear={() => setCount(0)} actions={<Button size=\"sm\">Archive</Button>} />\n  );\n}\n"
     },
     {
       "slug": "button",
@@ -4115,7 +4133,7 @@
           "type": "1 | 2 | 3",
           "required": false,
           "default": "1",
-          "description": "Months shown side by side (1–3). Default 1.",
+          "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
           "source": "kit"
         },
         {
@@ -5343,7 +5361,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "ChatThread"
+      "composedWith": "ChatThread",
+      "sample": "import { ChatComposerShell, Textarea, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell editor={<Textarea aria-label=\"Message\" />} trailing={<Button size=\"sm\">Send</Button>} />\n  );\n}\n"
     },
     {
       "slug": "chat-day-separator",
@@ -5421,7 +5440,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "ChatThread"
+      "composedWith": "ChatThread",
+      "sample": "import { ChatDaySeparator } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatDaySeparator>Today</ChatDaySeparator>\n  );\n}\n"
     },
     {
       "slug": "chat-message-actions",
@@ -5561,7 +5581,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { ChatMessageActions, toast } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatMessageActions onReply={() => toast(\"Reply\")} items={[{ id: \"copy\", label: \"Copy\", onPress: () => toast(\"Copied\") }]} />\n  );\n}\n"
     },
     {
       "slug": "chat-message-group",
@@ -5953,7 +5974,8 @@
           "deprecated": "- Use a parent UNSAFE_PortalProvider to set your portal container instead.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { ChatReactionPicker } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [emoji, setEmoji] = useState(\"👍\");\n\n  return (\n    <ChatReactionPicker value={emoji} onChange={(next) => setEmoji(next ?? \"\")} inline />\n  );\n}\n"
     },
     {
       "slug": "chat-reply-preview",
@@ -6138,7 +6160,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "ChatThread"
+      "composedWith": "ChatThread",
+      "sample": "import { ChatSystemNotice } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>\n  );\n}\n"
     },
     {
       "slug": "chat-thread",
@@ -6370,7 +6393,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "ChatThread"
+      "composedWith": "ChatThread",
+      "sample": "import { ChatUnreadDivider } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>\n  );\n}\n"
     },
     {
       "slug": "checkbox",
@@ -7171,7 +7195,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { Chip, Avatar, toast } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Chip leading={<Avatar name=\"Alex\" size=\"xs\" />} onRemove={() => toast(\"Alex removed\")}>Alex</Chip>\n  );\n}\n"
     },
     {
       "slug": "citation-marker",
@@ -7256,7 +7281,8 @@
           "description": "Optional source location included in the accessible name.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { CitationMarker, toast } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CitationMarker number={1} title=\"Delivery terms\" passage=\"Orders leave the same day.\" locator=\"Page 2\" onOpen={() => toast(\"Source opened\")} />\n  );\n}\n"
     },
     {
       "slug": "collapsible-card",
@@ -8925,7 +8951,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { CommandTrigger, toast } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CommandTrigger label=\"Search\" shortcut=\"⌘ K\" onPress={() => toast(\"Search opened\")} />\n  );\n}\n"
     },
     {
       "slug": "comment-visibility-badge",
@@ -9107,7 +9134,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { ComposerSurface, Textarea } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ComposerSurface header=\"New message\">\n      <Textarea aria-label=\"Message\" variant=\"ghost\" />\n    </ComposerSurface>\n  );\n}\n"
     },
     {
       "slug": "context-menu",
@@ -10243,7 +10271,8 @@
           "description": "The object value that this item represents. When using dynamic collections, this is set\nautomatically.",
           "source": "react-aria"
         }
-      ]
+      ],
+      "sample": "import { ConversationRow, ListView, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Inbox\">\n      <ConversationRow id=\"alex\" title=\"Alex\" preview=\"Can we meet on Monday?\" time=\"10:24\" leading={<Avatar name=\"Alex\" />} isUnread />\n    </ListView>\n  );\n}\n"
     },
     {
       "slug": "count-chip",
@@ -11168,7 +11197,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "Pagination"
+      "composedWith": "Pagination",
+      "sample": "\"use client\";\n\nimport { CursorPagination, toast } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CursorPagination hasPrevious hasNext summary=\"21–40 of 96\" onPrevious={() => toast(\"Previous page\")} onNext={() => toast(\"Next page\")} />\n  );\n}\n"
     },
     {
       "slug": "data-grid",
@@ -11433,7 +11463,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { DataGrid, EmptyState } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [rows, setRows] = useState([{ id: \"1\", name: \"Design\", hours: 12 }, { id: \"2\", name: \"Build\", hours: 30 }]);\n\n  return (\n    <DataGrid\n      aria-label=\"Hours\"\n      data={rows}\n      columns={[\n        { id: \"name\", header: \"Task\", kind: \"text\", getValue: (row) => row.name },\n        { id: \"hours\", header: \"Hours\", kind: \"number\", getValue: (row) => row.hours },\n      ]}\n      emptyState={<EmptyState density=\"compact\" icon=\"inbox\" title=\"No tasks yet\" description=\"Add a task to plan hours.\" />}\n      onCellCommit={async ({ rowId, columnId, value }) => setRows(rows.map((row) => (row.id === rowId ? { ...row, [columnId]: value } : row)))}\n    />\n  );\n}\n"
     },
     {
       "slug": "data-table",
@@ -12500,7 +12531,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { DateText } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DateText value=\"2026-10-12T09:30:00Z\" format=\"dateTime\" timeZone=\"Europe/Amsterdam\" />\n  );\n}\n"
     },
     {
       "slug": "description-list",
@@ -12602,7 +12634,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { DescriptionList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DescriptionList items={[{ term: \"Status\", details: \"Paid\" }, { term: \"Due date\", details: \"12 October\" }]} />\n  );\n}\n"
     },
     {
       "slug": "dialog",
@@ -15017,7 +15050,8 @@
           "description": "Sources that find and resolve mentions and linked records.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { EditorProvider, EditorReadOnly } from \"@revido/kit/editor\";\n\nexport function Example() {\n  return (\n    <EditorProvider>\n      <EditorReadOnly value={{ type: \"doc\", content: [{ type: \"paragraph\", content: [{ type: \"text\", text: \"Call the supplier.\" }] }] }} />\n    </EditorProvider>\n  );\n}\n"
     },
     {
       "slug": "editor-read-only",
@@ -15828,8 +15862,8 @@
       "docs": "Help text under a field (12px, tertiary). Linked via `aria-describedby`\nwhen rendered inside a React Aria field. Keep it to one short sentence.",
       "whenToUse": [
         "Use FieldDescription when composing FieldLabel.",
-        "Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields.",
-        "Most of the time you don't: Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
+        "Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields.",
+        "Most of the time you don't: TextField, Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
       ],
       "whenNotToUse": [
         "Use FieldLabel for the complete pattern rather than FieldDescription alone.",
@@ -15861,9 +15895,9 @@
       "examples": [
         {
           "name": "Help text",
-          "description": "Connect a visible instruction to its field so it is announced when the input receives focus.",
-          "code": "<TextField className={fieldStyles.root}>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "description": "Connect a visible instruction to a bare Input so it is announced when the input receives focus. TextField does this itself with `label` and `description`.",
+          "code": "<div className={fieldStyles.root}>\n  <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n  <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n  <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n</div>",
+          "recipe": "\"use client\";\n\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n    <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n    <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         }
       ],
       "props": [
@@ -15904,8 +15938,8 @@
       "docs": "Validation message for a field (12px, destructive). Only renders while the\nfield is invalid; the text comes from `children` or native/`validate` errors.",
       "whenToUse": [
         "Use FieldError when composing FieldLabel.",
-        "Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields.",
-        "Most of the time you don't: Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
+        "Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields.",
+        "Most of the time you don't: TextField, Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
       ],
       "whenNotToUse": [
         "Use FieldLabel for the complete pattern rather than FieldError alone.",
@@ -15937,9 +15971,9 @@
       "examples": [
         {
           "name": "Field anatomy",
-          "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
-          "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "description": "A field the Kit has none for: label, control, description and error, wired by the React Aria field around them.",
+          "code": "import { ColorField, Input } from \"react-aria-components\";\n\n<ColorField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Brand color</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on your invoices.</FieldDescription>\n  <FieldError>Enter a full color code.</FieldError>\n</ColorField>",
+          "recipe": "\"use client\";\n\nimport { ColorField, Input } from \"react-aria-components\";\nimport { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvalidColor() {\n  return (\n  <ColorField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} isInvalid>\n    <FieldLabel>Brand color</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} placeholder=\"#4460E6\" />\n    </div>\n    <FieldDescription>Shown on your invoices.</FieldDescription>\n    <FieldError>Enter a full color code.</FieldError>\n  </ColorField>\n  );\n}"
         }
       ],
       "props": [
@@ -15983,8 +16017,8 @@
       "description": "The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.",
       "docs": "The visible label of a Kit form field (12px, medium). Inside a React Aria\nfield (TextField, Select, …) it is wired to the control automatically.\nStandalone, pass `htmlFor`. Not for headings or section titles.",
       "whenToUse": [
-        "Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields.",
-        "Most of the time you don't: Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
+        "Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields.",
+        "Most of the time you don't: TextField, Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props."
       ],
       "whenNotToUse": [
         "Section titles or headings — use a heading.",
@@ -16035,20 +16069,20 @@
       "examples": [
         {
           "name": "Help text",
-          "description": "Connect a visible instruction to its field so it is announced when the input receives focus.",
-          "code": "<TextField className={fieldStyles.root}>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "description": "Connect a visible instruction to a bare Input so it is announced when the input receives focus. TextField does this itself with `label` and `description`.",
+          "code": "<div className={fieldStyles.root}>\n  <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n  <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n  <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n</div>",
+          "recipe": "\"use client\";\n\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor=\"invoice-reference\">Invoice reference</FieldLabel>\n    <Input id=\"invoice-reference\" aria-describedby=\"invoice-reference-help\" defaultValue=\"INV-26\" />\n    <FieldDescription id=\"invoice-reference-help\">Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         },
         {
           "name": "Field anatomy",
-          "description": "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
-          "code": "<TextField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Invoice reference</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on the PDF.</FieldDescription>\n  <FieldError>Enter a full reference.</FieldError>\n</TextField>",
-          "recipe": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "description": "A field the Kit has none for: label, control, description and error, wired by the React Aria field around them.",
+          "code": "import { ColorField, Input } from \"react-aria-components\";\n\n<ColorField className={fieldStyles.root} isInvalid>\n  <FieldLabel>Brand color</FieldLabel>\n  <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n  <FieldDescription>Shown on your invoices.</FieldDescription>\n  <FieldError>Enter a full color code.</FieldError>\n</ColorField>",
+          "recipe": "\"use client\";\n\nimport { ColorField, Input } from \"react-aria-components\";\nimport { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvalidColor() {\n  return (\n  <ColorField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} isInvalid>\n    <FieldLabel>Brand color</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} placeholder=\"#4460E6\" />\n    </div>\n    <FieldDescription>Shown on your invoices.</FieldDescription>\n    <FieldError>Enter a full color code.</FieldError>\n  </ColorField>\n  );\n}"
         },
         {
           "name": "Compact control",
           "description": "28px frame for filters and table cells.",
-          "code": "<div className={fieldControlVariants({ size: \"compact\" })}>…</div>"
+          "code": "<div className={fieldControlVariants({ size: \"compact\" })}>\n  <input aria-label=\"Filter\" className={fieldInputClassName} placeholder=\"Filter…\" />\n</div>"
         },
         {
           "name": "Label for a custom control",
@@ -16063,7 +16097,7 @@
         {
           "name": "Message for a missing value",
           "description": "Place FieldError inside a field; it stays hidden until that field is invalid.",
-          "code": "// Inside a field with isInvalid; on its own it shows nothing.\n<FieldError>Choose a billing contact before you send the invoice.</FieldError>"
+          "code": "// Inside a field with isInvalid; on its own it shows nothing.\n<FieldError>Choose a brand color before you send the invoice.</FieldError>"
         }
       ],
       "props": [
@@ -16330,7 +16364,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { FilePreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <FilePreview src=\"/files/report.pdf\" name=\"report.pdf\" type=\"application/pdf\" maxPages={3} />\n  );\n}\n"
     },
     {
       "slug": "file-preview-dialog",
@@ -16543,7 +16578,8 @@
           "description": "Optional explicit type badge label (e.g. `\"Signed PDF\"`). Defaults to `filePreviewTypeLabel(type, name)`.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { FilePreviewDialog } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [isOpen, setIsOpen] = useState(true);\n\n  return (\n    <FilePreviewDialog isOpen={isOpen} onOpenChange={setIsOpen} title=\"Report\" name=\"report.pdf\" src=\"/files/report.pdf\" type=\"application/pdf\" />\n  );\n}\n"
     },
     {
       "slug": "filter-bar",
@@ -17261,7 +17297,8 @@
           "description": "Whether activating a mention trigger opens a dialog; set false for a hover-only preview.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { HoverCard, Link } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <HoverCard trigger={<Link href=\"/people/alex\">Alex</Link>}>Designer in the web team</HoverCard>\n  );\n}\n"
     },
     {
       "slug": "icon",
@@ -17593,7 +17630,7 @@
       "category": "overlays",
       "status": "beta",
       "description": "A full-screen image lightbox with keyboard navigation, captions and a position counter.",
-      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around, Escape or the\nclose button dismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use AttachmentList.",
+      "docs": "Full-screen image lightbox for a set of images. Trigger buttons open it at a\nchosen image; ← and → move between images with wrap-around (in right-to-left\ntext ← is the next one, as on the buttons), Escape or the close button\ndismisses it, and focus returns to the trigger.\n\nUse for photo galleries, attachment previews and evidence in a review. For a\nsingle file of any type use FilePreview; for a thumbnail row use AttachmentList.",
       "whenToUse": [
         "Photo galleries and attachment previews that need a closer look.",
         "Evidence images in a review, with the position visible."
@@ -17707,7 +17744,8 @@
           "description": "Called when the lightbox opens or closes.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { ImageViewer, ImageViewerTrigger, ImageViewerCounter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ImageViewer items={[{ src: \"/images/front.jpg\", alt: \"Front of the house\" }, { src: \"/images/garden.jpg\", alt: \"Garden\" }]}>\n      <ImageViewerTrigger>View photos</ImageViewerTrigger>\n      <ImageViewerCounter />\n    </ImageViewer>\n  );\n}\n"
     },
     {
       "slug": "image-viewer-counter",
@@ -17750,7 +17788,7 @@
         {
           "name": "ImageViewerCounter part",
           "description": "Shows ImageViewerCounter in the ImageViewer pattern. Use it when composing that part of ImageViewer.",
-          "code": "<ImageViewerCounter />"
+          "code": "<ImageViewer items={[{ src: \"/images/front.jpg\", alt: \"Front of the house\" }, { src: \"/images/garden.jpg\", alt: \"Garden\" }]}>\n  <ImageViewerTrigger>View photos</ImageViewerTrigger>\n  <ImageViewerCounter />\n</ImageViewer>"
         }
       ],
       "props": [
@@ -17768,7 +17806,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "ImageViewer"
+      "composedWith": "ImageViewer",
+      "sample": "import { ImageViewerCounter, ImageViewer, ImageViewerTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ImageViewer items={[{ src: \"/images/front.jpg\", alt: \"Front of the house\" }, { src: \"/images/garden.jpg\", alt: \"Garden\" }]}>\n      <ImageViewerTrigger>View photos</ImageViewerTrigger>\n      <ImageViewerCounter />\n    </ImageViewer>\n  );\n}\n"
     },
     {
       "slug": "image-viewer-trigger",
@@ -17837,7 +17876,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "ImageViewer"
+      "composedWith": "ImageViewer",
+      "sample": "import { ImageViewerTrigger, ImageViewer, ImageViewerCounter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ImageViewer items={[{ src: \"/images/front.jpg\", alt: \"Front of the house\" }, { src: \"/images/garden.jpg\", alt: \"Garden\" }]}>\n      <ImageViewerTrigger>View photos</ImageViewerTrigger>\n      <ImageViewerCounter />\n    </ImageViewer>\n  );\n}\n"
     },
     {
       "slug": "inline-add-row",
@@ -18159,7 +18199,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.",
-      "docs": "Single-line text input: a native `<input>` with every input prop and `ref`,\nso it works with react-hook-form `register`, `name`/form posts and Radix\nwrappers. 32px tall (`size=\"compact\"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for\nthe error border.\n\nPair it with Label (`htmlFor`) in existing forms. New forms should prefer\nTextField (label, description and validation wired by React Aria).",
+      "docs": "Single-line text input: a native `<input>` with every input prop and `ref`,\nso it works with react-hook-form `register`, `name`/form posts and Radix\nwrappers. 32px tall (`size=\"compact\"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for\nthe error border. On touch screens it is 32px to press too, unless you set `hasTouchArea`.\n\nPair it with Label (`htmlFor`) in existing forms. New forms should prefer\nTextField (label, description and validation wired by React Aria).",
       "whenToUse": [
         "New forms: TextField (label, description, error wired by React Aria).",
         "Existing react-hook-form / native forms: bare Input + Label with `htmlFor`."
@@ -18240,8 +18280,8 @@
         },
         {
           "name": "Bare input",
-          "description": "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.",
-          "code": "<Label htmlFor=\"client\">Client</Label>\n<Input id=\"client\" {...register(\"client\")} />"
+          "description": "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border. With `hasTouchArea` it is 44px high to press on touch screens, as TextField is; then set a width on the element around it.",
+          "code": "<Label htmlFor=\"client\">Client</Label>\n<Input id=\"client\" hasTouchArea {...register(\"client\")} />"
         },
         {
           "name": "Compact",
@@ -18260,6 +18300,14 @@
         }
       ],
       "props": [
+        {
+          "name": "hasTouchArea",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around\nthe input, which then fills that element: set a width on the parent, not with `className`.",
+          "source": "kit"
+        },
         {
           "name": "shape",
           "type": "ControlShape",
@@ -19539,7 +19587,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { KitThemeScope, Button } from \"@revido/kit\";\nimport { createKitThemeSnapshot, createTheme } from \"@revido/kit/tokens\";\n\nexport function Example() {\n  const theme = createKitThemeSnapshot(createTheme({ name: \"forest\", colors: { brand: \"#136F53\" } }), \"light\");\n\n  return (\n    <KitThemeScope theme={theme}>\n      <Button>Save</Button>\n    </KitThemeScope>\n  );\n}\n"
     },
     {
       "slug": "kit-viewport-scope",
@@ -19547,7 +19596,7 @@
       "category": "layout",
       "status": "beta",
       "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
-      "docs": "Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that\npart. `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`, `FilterButton` and\n`DisplayOptions` inside it follow the region; without it they follow the window. Layers that open over the page\nstill follow the window, because they have all of it. Write `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` for the\nsame in your own classes: they follow the region in a scope, and the window elsewhere.",
+      "docs": "Lets an app shown in a part of a page, such as a preview or a split screen, take its layout from the width of that\npart. `AppFrame`, `Sidebar`, `PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`,\n`ResponsivePanel`, `FilterButton` and `DisplayOptions` inside it follow the region; without it they follow the window.\nA `Sheet` slides in over the region instead of over the window. Other layers (Dialog, Popover, Menu) still have the\nwhole window. What is `fixed` inside stays in the region as well. Write `at-sm:`, `at-md:`, `at-lg:`, `below-sm:` and `below-md:` for the\nsame in your own classes: they follow the region in a scope, and the window elsewhere.",
       "whenToUse": [
         "Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window."
       ],
@@ -19591,7 +19640,8 @@
           "description": "Classes for the region. It is as wide as its place; give it a height for an app that fills one, such as `h-full`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { KitViewportScope, PageContent, Page, PageHeader } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitViewportScope>\n      <PageContent><Page><PageHeader title=\"Projects\" /></Page></PageContent>\n    </KitViewportScope>\n  );\n}\n"
     },
     {
       "slug": "label",
@@ -20492,7 +20542,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { ListRowButton, ListRows } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRows>\n      <ListRowButton title=\"Website redesign\" description=\"Waiting for review\" meta=\"Today\" />\n      <ListRowButton title=\"Price list\" description=\"Updated by Alex\" meta=\"Monday\" />\n    </ListRows>\n  );\n}\n"
     },
     {
       "slug": "list-row-group",
@@ -20649,7 +20700,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "ListRowButton"
+      "composedWith": "ListRowButton",
+      "sample": "import { ListRows, ListRowButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ListRows>\n      <ListRowButton title=\"Website redesign\" description=\"Waiting for review\" meta=\"Today\" />\n      <ListRowButton title=\"Price list\" description=\"Updated by Alex\" meta=\"Monday\" />\n    </ListRows>\n  );\n}\n"
     },
     {
       "slug": "list-view",
@@ -21056,7 +21108,8 @@
           "description": "Colour from 1 to 8. Say the meaning in `label` too: colour alone is not enough.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { MapArea, MapProvider, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey=\"your-maps-key\" mapId=\"your-map-id\">\n      <MapView label=\"Delivery stops\" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>\n        <MapArea label=\"Centre\" points={[{ lat: 52.38, lng: 4.88 }, { lat: 52.38, lng: 4.92 }, { lat: 52.36, lng: 4.9 }]} />\n      </MapView>\n    </MapProvider>\n  );\n}\n"
     },
     {
       "slug": "map-area-editor",
@@ -21191,7 +21244,8 @@
           "description": "Colour of the area, from 1 to 8.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { MapAreaEditor, MapProvider } from \"@revido/kit/map\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [points, setPoints] = useState([{ lat: 52.38, lng: 4.88 }, { lat: 52.38, lng: 4.92 }, { lat: 52.36, lng: 4.9 }]);\n\n  return (\n    <MapProvider apiKey=\"your-maps-key\" mapId=\"your-map-id\">\n      <MapAreaEditor label=\"Delivery area\" value={points} onChange={setPoints} />\n    </MapProvider>\n  );\n}\n"
     },
     {
       "slug": "map-marker",
@@ -21297,7 +21351,8 @@
           "description": "Colour of the pin. Say the meaning in `label` too: colour alone is not enough.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { MapMarker, MapProvider, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey=\"your-maps-key\" mapId=\"your-map-id\">\n      <MapView label=\"Delivery stops\" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>\n        <MapMarker position={{ lat: 52.37, lng: 4.9 }} label=\"Warehouse\" number={1} />\n      </MapView>\n    </MapProvider>\n  );\n}\n"
     },
     {
       "slug": "map-pin-picker",
@@ -21425,7 +21480,8 @@
           "description": "Adds a \"Use my location\" button. Resolve with the device's position; reject when it is unavailable.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { MapPinPicker, MapProvider } from \"@revido/kit/map\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [place, setPlace] = useState({ lat: 52.37, lng: 4.9 });\n\n  return (\n    <MapProvider apiKey=\"your-maps-key\" mapId=\"your-map-id\">\n      <MapPinPicker label=\"Entrance\" value={place} onChange={setPlace} defaultCenter={{ lat: 52.37, lng: 4.9 }} />\n    </MapProvider>\n  );\n}\n"
     },
     {
       "slug": "map-provider",
@@ -21501,7 +21557,8 @@
           "description": "Map ID from the Google Cloud console. Markers need one; its style may follow light and dark mode.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { MapProvider, MapView, MapMarker } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey=\"your-maps-key\" mapId=\"your-map-id\">\n      <MapView label=\"Delivery stops\" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>\n        <MapMarker position={{ lat: 52.37, lng: 4.9 }} label=\"Warehouse\" number={1} />\n      </MapView>\n    </MapProvider>\n  );\n}\n"
     },
     {
       "slug": "map-route",
@@ -21571,7 +21628,8 @@
           "description": "`primary` for the route in use, `neutral` for one that is done or only offered.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { MapRoute, MapProvider, MapView } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey=\"your-maps-key\" mapId=\"your-map-id\">\n      <MapView label=\"Delivery stops\" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>\n        <MapRoute path={[{ lat: 52.37, lng: 4.9 }, { lat: 52.38, lng: 4.92 }]} />\n      </MapView>\n    </MapProvider>\n  );\n}\n"
     },
     {
       "slug": "map-split",
@@ -21665,7 +21723,8 @@
           "description": "Which side small screens show. Leave it out to let the component remember it.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { MapSplit, MapProvider, MapView } from \"@revido/kit/map\";\nimport { ListRows, ListRowButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MapSplit\n      listLabel=\"Stops\"\n      mapLabel=\"Map\"\n      list={<ListRows><ListRowButton title=\"Warehouse\" description=\"Station Road 12\" /></ListRows>}\n      map={<MapProvider apiKey=\"your-maps-key\" mapId=\"your-map-id\"><MapView label=\"Stops\" defaultCenter={{ lat: 52.37, lng: 4.9 }} /></MapProvider>}\n    />\n  );\n}\n"
     },
     {
       "slug": "map-view",
@@ -21798,7 +21857,8 @@
           "description": "Draw live traffic on the roads.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { MapView, MapProvider, MapMarker } from \"@revido/kit/map\";\n\nexport function Example() {\n  return (\n    <MapProvider apiKey=\"your-maps-key\" mapId=\"your-map-id\">\n      <MapView label=\"Delivery stops\" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>\n        <MapMarker position={{ lat: 52.37, lng: 4.9 }} label=\"Warehouse\" number={1} />\n      </MapView>\n    </MapProvider>\n  );\n}\n"
     },
     {
       "slug": "menu",
@@ -22923,7 +22983,7 @@
         {
           "name": "MessageCopyButton part",
           "description": "Shows MessageCopyButton in the Message pattern. Use it when composing that part of Message.",
-          "code": "<MessageCopyButton text=\"The assistant answer\" />"
+          "code": "<MessageCopyButton text=\"Orders leave the same day.\" />"
         }
       ],
       "props": [
@@ -22979,7 +23039,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "Message"
+      "composedWith": "Message",
+      "sample": "import { MessageCopyButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageCopyButton text=\"Orders leave the same day.\" />\n  );\n}\n"
     },
     {
       "slug": "message-edit-button",
@@ -23074,7 +23135,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "Message"
+      "composedWith": "Message",
+      "sample": "\"use client\";\n\nimport { MessageEditButton, toast } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageEditButton onPress={() => toast(\"Edit\")} />\n  );\n}\n"
     },
     {
       "slug": "message-group",
@@ -23214,7 +23276,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "Message"
+      "composedWith": "Message",
+      "sample": "import { MessageGroup, Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageGroup copyText=\"Orders leave the same day.\" model=\"Assistant\" sentAt=\"2026-10-12T09:30:00Z\" timeZone=\"UTC\">\n      <Message from=\"assistant\" author=\"Assistant\">Orders leave the same day.</Message>\n    </MessageGroup>\n  );\n}\n"
     },
     {
       "slug": "message-mark",
@@ -23318,7 +23381,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "Message"
+      "composedWith": "Message",
+      "sample": "import { MessageMark } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageMark tone=\"brand\" />\n  );\n}\n"
     },
     {
       "slug": "message-preview",
@@ -23456,7 +23520,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { MessagePreview, toast } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessagePreview heading=\"Alex\" text=\"Can we meet on Monday?\" supporting=\"10:24\" onOpen={() => toast(\"Message opened\")} />\n  );\n}\n"
     },
     {
       "slug": "meter",
@@ -23949,7 +24014,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { ModelPicker } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [model, setModel] = useState(\"fast\");\n\n  return (\n    <ModelPicker\n      value={model}\n      onChange={setModel}\n      models={[\n        { id: \"fast\", label: \"Fast\", vendor: \"Example\", description: \"Short questions\" },\n        { id: \"thorough\", label: \"Thorough\", vendor: \"Example\", description: \"Long documents\" },\n      ]}\n    />\n  );\n}\n"
     },
     {
       "slug": "multi-combo-box",
@@ -24528,6 +24594,14 @@
           "type": "string | ((validation: ValidationResult) => string)",
           "required": false,
           "description": "Error text shown while the field is invalid (or a function of the validation result).",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -25840,7 +25914,8 @@
           "source": "kit"
         }
       ],
-      "composedWith": "Page"
+      "composedWith": "Page",
+      "sample": "import { PageEdge, PageContent, Page, PageHeader, Callout } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PageContent>\n      <Page>\n        <PageHeader title=\"Hours\" />\n        <PageEdge><Callout title=\"Hours are due on Friday\" /></PageEdge>\n      </Page>\n    </PageContent>\n  );\n}\n"
     },
     {
       "slug": "page-header",
@@ -27264,7 +27339,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { PersonName } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PersonName name=\"Alex\" description=\"Designer\" />\n  );\n}\n"
     },
     {
       "slug": "phone-field",
@@ -27427,6 +27503,14 @@
           "type": "string | ((validation: PhoneFieldValidation) => ReactNode)",
           "required": false,
           "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -28436,7 +28520,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { PropertyEditor, Textarea } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <PropertyEditor>\n      <Textarea aria-label=\"Notes\" variant=\"ghost\" defaultValue=\"Call the supplier on Monday.\" />\n    </PropertyEditor>\n  );\n}\n"
     },
     {
       "slug": "property-field",
@@ -29714,7 +29799,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { Prose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Prose>Orders leave the same day.</Prose>\n  );\n}\n"
     },
     {
       "slug": "radio",
@@ -30610,7 +30696,7 @@
           "type": "1 | 2 | 3",
           "required": false,
           "default": "1",
-          "description": "Months shown side by side (1–3). Default 1.",
+          "description": "Months shown side by side (1–3), or below each other where the place is too narrow, such as on a phone. Default 1.",
           "source": "kit"
         },
         {
@@ -30827,7 +30913,8 @@
           "source": "kit"
         }
       ],
-      "composedWith": "RecipientFields"
+      "composedWith": "RecipientFields",
+      "sample": "import { RecipientField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecipientField label=\"To\" defaultValue={[{ email: \"alex@example.com\", name: \"Alex\" }]} suggestions={[{ email: \"sam@example.com\", name: \"Sam\" }]} />\n  );\n}\n"
     },
     {
       "slug": "recipient-fields",
@@ -31026,7 +31113,8 @@
           "description": "`field` has a frame; `plain` is a row without one, for the top of a composer.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { RecipientFields } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecipientFields defaultValue={{ to: [{ email: \"alex@example.com\", name: \"Alex\" }] }} suggestions={[{ email: \"sam@example.com\", name: \"Sam\" }]} />\n  );\n}\n"
     },
     {
       "slug": "record-card",
@@ -31074,7 +31162,7 @@
         {
           "name": "RecordCard part",
           "description": "Shows RecordCard in the RecordRow pattern. Use it when composing that part of RecordRow.",
-          "code": "<RecordCard summary={recordSummary} />"
+          "code": "<RecordCard summary={{ type: \"project\", id: \"p1\", title: \"Website redesign\", identifier: \"WEB-1\", leading: { kind: \"status\", category: \"in-progress\" }, status: { label: \"In progress\", category: \"in-progress\" }, fields: [] }} />"
         }
       ],
       "props": [
@@ -31108,7 +31196,8 @@
           "source": "kit"
         }
       ],
-      "composedWith": "RecordRow"
+      "composedWith": "RecordRow",
+      "sample": "import { RecordCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={{ type: \"project\", id: \"p1\", title: \"Website redesign\", identifier: \"WEB-1\", leading: { kind: \"status\", category: \"in-progress\" }, status: { label: \"In progress\", category: \"in-progress\" }, fields: [] }} />\n  );\n}\n"
     },
     {
       "slug": "record-chip",
@@ -31940,7 +32029,8 @@
           "source": "kit"
         }
       ],
-      "composedWith": "RecordRow"
+      "composedWith": "RecordRow",
+      "sample": "import { RecordList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordList refs={[{ type: \"project\", id: \"p1\" }]} results={[{ status: \"ok\", summary: { type: \"project\", id: \"p1\", title: \"Website redesign\", identifier: \"WEB-1\", leading: { kind: \"status\", category: \"in-progress\" }, status: { label: \"In progress\", category: \"in-progress\" }, fields: [] } }]} />\n  );\n}\n"
     },
     {
       "slug": "record-peek",
@@ -31988,7 +32078,7 @@
         {
           "name": "RecordPeek part",
           "description": "Shows RecordPeek in the RecordRow pattern. Use it when composing that part of RecordRow.",
-          "code": "<RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />"
+          "code": "const summary: RecordSummary = { type: \"project\", id: \"p1\", title: \"Website redesign\", leading: { kind: \"status\", category: \"todo\" }, fields: [] };\nconst [open, setOpen] = useState<RecordSummary | null>(summary);\n\n<RecordPeek summary={open} loadDetail={async () => ({ status: \"ok\", detail: { sections: [] } })} onClose={() => setOpen(null)} />"
         }
       ],
       "props": [
@@ -32057,7 +32147,8 @@
           "source": "kit"
         }
       ],
-      "composedWith": "RecordRow"
+      "composedWith": "RecordRow",
+      "sample": "\"use client\";\n\nimport { RecordPeek, type RecordSummary } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const summary: RecordSummary = { type: \"project\", id: \"p1\", title: \"Website redesign\", leading: { kind: \"status\", category: \"todo\" }, fields: [] };\n  const [open, setOpen] = useState<RecordSummary | null>(summary);\n\n  return (\n    <RecordPeek summary={open} loadDetail={async () => ({ status: \"ok\", detail: { sections: [] } })} onClose={() => setOpen(null)} />\n  );\n}\n"
     },
     {
       "slug": "record-preview",
@@ -32186,7 +32277,8 @@
           "description": "Record or file type used by record preview; provide it so the correct preview and label can be chosen.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordPreview type=\"Project\" displayId=\"WEB-1\" title=\"Website redesign\" status={{ label: \"In progress\", tone: \"info\" }} properties={[{ label: \"Owner\", value: \"Alex\" }]} />\n  );\n}\n"
     },
     {
       "slug": "record-property-bar-end",
@@ -32385,7 +32477,8 @@
           "source": "kit"
         }
       ],
-      "composedWith": "RecordRow"
+      "composedWith": "RecordRow",
+      "sample": "import { RecordProvider, type RecordSummary, RecordList } from \"@revido/kit\";\n\nexport function Example() {\n  const summary: RecordSummary = { type: \"project\", id: \"p1\", title: \"Website redesign\", leading: { kind: \"status\", category: \"todo\" }, fields: [] };\n\n  return (\n    <RecordProvider\n      loadSummaries={async (refs) => refs.map(() => ({ status: \"ok\", summary }))}\n      loadDetail={async () => ({ status: \"ok\", detail: { sections: [] } })}\n    >\n      <RecordList refs={[{ type: \"project\", id: \"p1\" }]} />\n    </RecordProvider>\n  );\n}\n"
     },
     {
       "slug": "record-row",
@@ -32499,7 +32592,8 @@
           "description": "Called with the record when the row is pressed.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { RecordRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordRow summary={{ type: \"project\", id: \"p1\", title: \"Website redesign\", identifier: \"WEB-1\", leading: { kind: \"status\", category: \"in-progress\" }, status: { label: \"In progress\", category: \"in-progress\" }, fields: [] }} />\n  );\n}\n"
     },
     {
       "slug": "record-section",
@@ -32904,7 +32998,7 @@
       "category": "layout",
       "status": "beta",
       "description": "An inline detail or composer panel that becomes a focus-contained phone dialog.",
-      "docs": "Responsive presentation and focus containment, without owning data or save policy.",
+      "docs": "Responsive presentation and focus containment, without owning data or save policy. In a `KitViewportScope` it follows that region, and covers it while it is a modal.",
       "whenToUse": [
         "Keep the same editor or detail content on desktop and phone"
       ],
@@ -32980,7 +33074,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { ResponsivePanel, DescriptionList } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [active, setActive] = useState(true);\n\n  return (\n    <ResponsivePanel label=\"Details\" active={active} onDismiss={() => setActive(false)}>\n      <DescriptionList items={[{ term: \"Status\", details: \"Paid\" }]} />\n    </ResponsivePanel>\n  );\n}\n"
     },
     {
       "slug": "reveal",
@@ -33052,7 +33147,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { Reveal, Callout } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Reveal><Callout title=\"Your report is ready\" /></Reveal>\n  );\n}\n"
     },
     {
       "slug": "review-row",
@@ -33148,7 +33244,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { ReviewRow, ReviewSummaryButton, ReviewValues } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n      <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n    </ReviewRow>\n  );\n}\n"
     },
     {
       "slug": "review-summary-button",
@@ -33186,7 +33283,7 @@
         {
           "name": "ReviewSummaryButton part",
           "description": "Shows ReviewSummaryButton in the ReviewRow pattern. Use it when composing that part of ReviewRow.",
-          "code": "<ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>"
+          "code": "<ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n  <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n</ReviewRow>"
         }
       ],
       "props": [
@@ -33295,7 +33392,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "ReviewRow"
+      "composedWith": "ReviewRow",
+      "sample": "import { ReviewSummaryButton, ReviewRow, ReviewValues } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n      <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n    </ReviewRow>\n  );\n}\n"
     },
     {
       "slug": "review-values",
@@ -33333,7 +33431,7 @@
         {
           "name": "ReviewValues part",
           "description": "Shows ReviewValues in the ReviewRow pattern. Use it when composing that part of ReviewRow.",
-          "code": "<ReviewValues items={[{ label: \"Status\", value: \"Ready\" }]} />"
+          "code": "<ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n  <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n</ReviewRow>"
         }
       ],
       "props": [
@@ -33358,7 +33456,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "ReviewRow"
+      "composedWith": "ReviewRow",
+      "sample": "import { ReviewValues, ReviewRow, ReviewSummaryButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n      <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n    </ReviewRow>\n  );\n}\n"
     },
     {
       "slug": "search-field",
@@ -34041,7 +34140,7 @@
         {
           "name": "Compact, placeholder and error",
           "description": "Shows compact, placeholder and error with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
-          "code": "<Select aria-label=\"Priority\" size=\"compact\" placeholder=\"Priority\" items={priorityOptions()} />"
+          "code": "<Select aria-label=\"Priority\" size=\"compact\" placeholder=\"Priority\" items={priorityOptions()} />\n\n<Select label=\"Owner\" isRequired isInvalid errorMessage=\"Pick an owner.\" items={owners} />\n\n// Every field of this form is required, so none has a star.\n<Select label=\"Owner\" isRequired hideRequiredMark items={owners} />"
         },
         {
           "name": "Hand-written sections",
@@ -34088,6 +34187,14 @@
           "type": "string | ((validation: ValidationResult) => string)",
           "required": false,
           "description": "Error text shown while the field is invalid (or a function of the validation result).",
+          "source": "kit"
+        },
+        {
+          "name": "hideRequiredMark",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
           "source": "kit"
         },
         {
@@ -35534,7 +35641,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",
-      "docs": "App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon\nrail (`--sidebar-width-collapsed`) where every item keeps its label as a\ntooltip. A collapsed sidebar can *peek* — open at full width over the\ncontent — from a section icon; it closes on Escape, on leaving it or after\nnavigating.\nBelow the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.\n\nCompose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /\n`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a\n`SidebarProvider`. Place it in a flex row (it stretches to the row's\nheight); the app positions that row (fixed full-height frame, sticky, or a\ngrid column). Not for in-page section\nnavigation — use Tabs or a list.",
+      "docs": "App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon\nrail (`--sidebar-width-collapsed`) where every item keeps its label as a\ntooltip. A collapsed sidebar can *peek* — open at full width over the\ncontent — from a section icon; it closes on Escape, on leaving it or after\nnavigating.\nBelow the md breakpoint (of the window, or of the `KitViewportScope` around it) it renders as an off-canvas sheet\nopened by `SidebarTrigger`; items close it after navigating.\n\nCompose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /\n`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a\n`SidebarProvider`. Place it in a flex row (it stretches to the row's\nheight); the app positions that row (fixed full-height frame, sticky, or a\ngrid column). Not for in-page section\nnavigation — use Tabs or a list.",
       "whenToUse": [
         "The primary navigation of an app shell (one per app).",
         "Let people collapse it to the rail, and keep their choice in a cookie."
@@ -35766,7 +35873,8 @@
           "source": "kit"
         }
       ],
-      "composedWith": "Sidebar"
+      "composedWith": "Sidebar",
+      "sample": "import { SidebarAccount, SidebarProvider, Sidebar, SidebarFooter, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <Sidebar aria-label=\"Main\">\n        <SidebarFooter>\n          <SidebarAccount name=\"Alex\" description=\"alex@example.com\" menu={<Menu aria-label=\"Account\"><MenuItem id=\"sign-out\">Sign out</MenuItem></Menu>} />\n        </SidebarFooter>\n      </Sidebar>\n    </SidebarProvider>\n  );\n}\n"
     },
     {
       "slug": "sidebar-action",
@@ -35855,7 +35963,8 @@
           "source": "kit"
         }
       ],
-      "composedWith": "Sidebar"
+      "composedWith": "Sidebar",
+      "sample": "import { SidebarAction, SidebarProvider, Sidebar, SidebarContent, Icon } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <Sidebar aria-label=\"Main\">\n        <SidebarContent><SidebarAction href=\"/invoices/new\" icon={<Icon name=\"plus\" />}>New invoice</SidebarAction></SidebarContent>\n      </Sidebar>\n    </SidebarProvider>\n  );\n}\n"
     },
     {
       "slug": "sidebar-content",
@@ -37840,7 +37949,8 @@
           "source": "kit"
         }
       ],
-      "composedWith": "StatCard"
+      "composedWith": "StatCard",
+      "sample": "import { StatCardAction, StatCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <StatCard label=\"Open invoices\" value=\"12\" action={<StatCardAction href=\"/invoices\">View all</StatCardAction>} />\n  );\n}\n"
     },
     {
       "slug": "stat-group",
@@ -38059,7 +38169,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { Status, defineStatuses } from \"@revido/kit\";\n\nexport function Example() {\n  const invoiceStatuses = defineStatuses({\n    draft: { label: \"Draft\", tone: \"neutral\" },\n    paid: { label: \"Paid\", tone: \"success\" },\n  });\n\n  return (\n    <Status of={invoiceStatuses} value=\"paid\" />\n  );\n}\n"
     },
     {
       "slug": "status-icon",
@@ -38561,7 +38672,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { Steps } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Steps aria-label=\"Order\" steps={[{ id: \"address\", label: \"Address\" }, { id: \"payment\", label: \"Payment\" }]} currentStep=\"payment\" />\n  );\n}\n"
     },
     {
       "slug": "submenu-trigger",
@@ -39257,7 +39369,7 @@
         {
           "name": "TableFooter part",
           "description": "Shows TableFooter in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>"
+          "code": "<Table aria-label=\"Hours\">\n  <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>\n  <TableBody><TableRow><TableCell><TableTitle detail=\"Website redesign\">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>\n  <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>\n</Table>"
         }
       ],
       "props": [
@@ -39275,7 +39387,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "Table"
+      "composedWith": "Table",
+      "sample": "import { TableFooter, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table aria-label=\"Hours\">\n      <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>\n      <TableBody><TableRow><TableCell><TableTitle detail=\"Website redesign\">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>\n      <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>\n    </Table>\n  );\n}\n"
     },
     {
       "slug": "table-head",
@@ -39529,7 +39642,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "Table"
+      "composedWith": "Table",
+      "sample": "import { TableTitle, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table aria-label=\"Hours\">\n      <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>\n      <TableBody><TableRow><TableCell><TableTitle detail=\"Website redesign\">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>\n      <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>\n    </Table>\n  );\n}\n"
     },
     {
       "slug": "tab-list",
@@ -40012,7 +40126,8 @@
           "description": "Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { TagField } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [tags, setTags] = useState([\"Urgent\", \"Website\"]);\n\n  return (\n    <TagField label=\"Tags\" value={tags} onChange={setTags} />\n  );\n}\n"
     },
     {
       "slug": "textarea",
@@ -40574,7 +40689,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { ThreadHeader, Avatar, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ThreadHeader title=\"Alex\" description=\"Last seen today\" leading={<Avatar name=\"Alex\" />} actions={<Button size=\"sm\">Assign</Button>} />\n  );\n}\n"
     },
     {
       "slug": "tier-stepper",
@@ -40694,7 +40810,8 @@
           "description": "The decision-page control size.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "\"use client\";\n\nimport { TierStepper } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [seats, setSeats] = useState(10);\n\n  return (\n    <TierStepper\n      label=\"Seats\"\n      value={seats}\n      onChange={setSeats}\n      options={[{ value: 5, label: \"5 seats\" }, { value: 10, label: \"10 seats\" }, { value: 25, label: \"25 seats\" }]}\n      minReason=\"5 seats is the smallest plan\"\n      maxReason=\"Contact us for more than 25 seats\"\n    />\n  );\n}\n"
     },
     {
       "slug": "time-field",
@@ -40762,8 +40879,8 @@
       "examples": [
         {
           "name": "Labelled time",
-          "description": "A visible label, an optional description and the editable segments.",
-          "code": "<TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />"
+          "description": "A visible label, an optional description and the editable segments. `parseTime`, also from `@revido/kit`, makes the value from a text such as `09:30`.",
+          "code": "const [time, setTime] = useState<Time | null>(parseTime(\"09:30\"));\n\n<TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />"
         },
         {
           "name": "Granularity",
@@ -40931,7 +41048,8 @@
           "description": "The current value (controlled).",
           "source": "react-aria"
         }
-      ]
+      ],
+      "sample": "import { TimeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimeField label=\"Start time\" description=\"In your own time zone\" />\n  );\n}\n"
     },
     {
       "slug": "timeline",
@@ -41463,7 +41581,8 @@
           "description": "The `id` of the chosen slot, or null for none (controlled). A slot that is no longer in `slots` shows as none: set it to null when the day changes.",
           "source": "kit"
         }
-      ]
+      ],
+      "sample": "import { TimeSlotPicker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimeSlotPicker label=\"Choose a time\" slots={[{ start: \"2026-10-12T09:00:00Z\" }, { start: \"2026-10-12T14:30:00Z\" }]} timeZone=\"Europe/Amsterdam\" />\n  );\n}\n"
     },
     {
       "slug": "toaster",
@@ -42636,7 +42755,8 @@
           "source": "dom"
         }
       ],
-      "composedWith": "WorkItemRow"
+      "composedWith": "WorkItemRow",
+      "sample": "import { WorkItemList, WorkItemRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkItemList aria-label=\"Tasks\">\n      <WorkItemRow item={{ id: \"1\", name: \"Write the release notes\" }} identifier=\"WEB-1\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n    </WorkItemList>\n  );\n}\n"
     },
     {
       "slug": "work-item-row",
@@ -42791,7 +42911,8 @@
           "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
-      ]
+      ],
+      "sample": "import { WorkItemRow, WorkItemList } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <WorkItemList aria-label=\"Tasks\">\n      <WorkItemRow item={{ id: \"1\", name: \"Write the release notes\" }} identifier=\"WEB-1\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n    </WorkItemList>\n  );\n}\n"
     },
     {
       "slug": "work-steps",

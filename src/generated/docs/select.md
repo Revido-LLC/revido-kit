@@ -42,6 +42,7 @@ searchable lists (ComboBox), and not for actions (Menu).
 | `defaultSelectedKey` | `Key` |  | The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `items` | `SelectItems` |  | Options and/or sections. Omit to pass `SelectItem` children instead. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onSelectionChange` | `((key: Key) => void)` |  | Called with the newly selected id. |
@@ -97,6 +98,11 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Select aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />
+
+<Select label="Owner" isRequired isInvalid errorMessage="Pick an owner." items={owners} />
+
+// Every field of this form is required, so none has a star.
+<Select label="Owner" isRequired hideRequiredMark items={owners} />
 ```
 
 ### Hand-written sections
@@ -357,6 +363,11 @@ Usage fragment · Supply the application values shown below.
       ],
       "description": "Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round.",
       "default": "control"
+    },
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
     },
     "id": {
       "type": "string"

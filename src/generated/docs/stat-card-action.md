@@ -34,6 +34,20 @@ Prefer this over `Button variant="link"` inside metric cards.
 | `isDisabled` | `boolean` |  | Turns the action off. |
 | `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { StatCardAction, StatCard } from "@revido/kit";
+
+export function Example() {
+  return (
+    <StatCard label="Open invoices" value="12" action={<StatCardAction href="/invoices">View all</StatCardAction>} />
+  );
+}
+```
+
 See [StatCard](https://kit.revido.co/components/stat-card.md) for the complete composition.
 
 ## Examples
@@ -72,7 +86,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -131,7 +145,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `stat-card-action/pressable-cards` — With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list. (documented: Prop action is not a literal or binding.)
+- `stat-card-action/sample` — A short, complete StatCardAction.
+- `stat-card-action/pressable-cards` — With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.
 
 ## Unsupported props
 

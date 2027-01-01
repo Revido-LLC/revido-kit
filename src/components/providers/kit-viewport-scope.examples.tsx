@@ -32,6 +32,11 @@ function SmallApp() {
 
 export const { meta, examples } = defineExamples({
   component: "KitViewportScope",
+  samples: {
+    KitViewportScope: `<KitViewportScope>
+  <PageContent><Page><PageHeader title="Projects" /></Page></PageContent>
+</KitViewportScope>`,
+  },
   category: "layout",
   status: "beta",
   description: "Lets an app shown in a part of a page take its layout from the width of that part.",

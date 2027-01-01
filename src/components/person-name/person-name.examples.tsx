@@ -7,6 +7,9 @@ import { PERSON_NAME_SIZES, PersonName, type PersonNameSize } from "./person-nam
 export const { meta, examples } = defineExamples(
   {
     component: "PersonName",
+    samples: {
+      PersonName: `<PersonName name="Alex" description="Designer" />`,
+    },
     category: "data-display",
     status: "stable",
     description: "A person or company with their picture and name, and a second line for a role or email.",

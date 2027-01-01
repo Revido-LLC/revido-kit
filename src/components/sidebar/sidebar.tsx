@@ -30,6 +30,8 @@ import { CountChip } from "../count-chip/count-chip";
 import { Sheet } from "../sheet/sheet";
 import { SegmentIndicator, useSegmentIndicator } from "../../lib/segment-indicator";
 import { Tooltip } from "../tooltip/tooltip";
+import { DelegatedTooltip } from "../../lib/layer-tooltip";
+import { useIsAtLeast, useViewportClass } from "../../lib/viewport-scope";
 
 /* ------------------------------------------------------------------------- */
 /* State                                                                      */
@@ -116,15 +118,13 @@ export function SidebarProvider({
     [controlledMobileOpen, onMobileOpenChange],
   );
 
+  // The phone sheet closes when its place becomes wide, not because it is.
+  const isDesktop = useIsAtLeast(768);
+  const wasDesktop = useRef<boolean>(undefined);
   useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const desktop = window.matchMedia("(min-width: 768px)");
-    const onChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setMobileOpen(false);
-    };
-    desktop.addEventListener("change", onChange);
-    return () => desktop.removeEventListener("change", onChange);
-  }, [setMobileOpen]);
+    if (isDesktop && wasDesktop.current === false) setMobileOpen(false);
+    wasDesktop.current = isDesktop;
+  }, [isDesktop, setMobileOpen]);
 
   const value = useMemo<SidebarContextValue>(
     () => ({
@@ -160,7 +160,8 @@ export interface SidebarProps extends HTMLAttributes<HTMLElement> {
  * tooltip. A collapsed sidebar can *peek* — open at full width over the
  * content — from a section icon; it closes on Escape, on leaving it or after
  * navigating.
- * Below the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.
+ * Below the md breakpoint (of the window, or of the `KitViewportScope` around it) it renders as an off-canvas sheet
+ * opened by `SidebarTrigger`; items close it after navigating.
  *
  * Compose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /
  * `SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a
@@ -172,6 +173,7 @@ export interface SidebarProps extends HTMLAttributes<HTMLElement> {
 export function Sidebar({ itemSize = "md", className, children, ...props }: SidebarProps) {
   const value = useSidebar();
   const { collapsed, peeking, isRail, setPeeking, mobileOpen, setMobileOpen } = value;
+  const phoneClass = useViewportClass("max-md:hidden", "below-md:hidden");
   const panelRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancelClose = () => {
@@ -227,9 +229,10 @@ export function Sidebar({ itemSize = "md", className, children, ...props }: Side
       data-state={collapsed ? "collapsed" : "expanded"}
       data-peeking={peeking || undefined}
       className={cn(
-        "relative max-md:hidden min-w-0 shrink-0 self-stretch transition-[width] duration-(--duration-base) ease-standard motion-reduce:transition-none",
+        "relative min-w-0 shrink-0 self-stretch transition-[width] duration-(--duration-base) ease-standard motion-reduce:transition-none",
         // size-exception: rail vs full width is the Sidebar's own collapsed state, which a parent can't see.
         collapsed ? "w-(--sidebar-width-collapsed)" : "w-(--sidebar-width)",
+        phoneClass,
         className,
       )}
       {...props}
@@ -256,6 +259,7 @@ export function Sidebar({ itemSize = "md", className, children, ...props }: Side
         )}
       >
         {children}
+        {isRail ? <DelegatedTooltip container={panelRef} attribute={RAIL_LABEL} placement="end" delay={300} /> : null}
       </div>
     </aside>
     <Sheet side="left" size="xs" isOpen={mobileOpen} onOpenChange={setMobileOpen} aria-label={props["aria-label"]}>
@@ -361,6 +365,9 @@ export function SidebarGroup({ label, headingLevel = 2, className, children, ...
 /* ------------------------------------------------------------------------- */
 /* Items                                                                      */
 /* ------------------------------------------------------------------------- */
+
+/** What the rail shows beside an icon: one tooltip for all rows, because one each makes a long list slow. */
+const RAIL_LABEL = "data-rail-label";
 
 const itemClass = (isActive: boolean | undefined) =>
   cn(
@@ -495,7 +502,10 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
     setPeeking(false);
     if (isMobile) setMobileOpen(false);
   };
+  const text = child ? child.props.children : children;
   const shared = {
+    // A disabled row with a reason has a tooltip of its own.
+    [RAIL_LABEL]: isRail && !(isDisabled && disabledReason) ? tooltip ?? (typeof text === "string" ? text : undefined) : undefined,
     "data-slot": "sidebar-item",
     "data-active": active || undefined,
     "data-selected": active ? "true" : undefined,
@@ -528,7 +538,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
           children: <ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} />,
         } as Record<string, unknown>) as ComponentProps<typeof Focusable>["children"];
     trigger = <Focusable>{linkElement}</Focusable>;
-    return withRailTooltip(trigger, tooltip ?? (typeof label === "string" ? label : undefined), isRail, isDisabled ? disabledReason : undefined);
+    return trigger;
   }
 
   const content = <ItemContent icon={icon} label={children} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} countTone={countTone} isActive={active} />;
@@ -551,16 +561,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
       {content}
     </AriaButton>
   );
-  return withRailTooltip(trigger, tooltip ?? (typeof children === "string" ? children : undefined), isRail, isDisabled ? disabledReason : undefined);
-}
-
-function withRailTooltip(trigger: ReactElement, label: string | undefined, isRail: boolean, disabledReason?: string) {
-  if (!label && !disabledReason) return trigger;
-  return (
-    <Tooltip content={disabledReason ?? label} placement="end" delay={300} isDisabled={!isRail && !disabledReason}>
-      {trigger}
-    </Tooltip>
-  );
+  return trigger;
 }
 
 export interface SidebarSectionProps {
@@ -624,24 +625,21 @@ export function SidebarSection({
   if (isRail) {
     return (
       <div data-slot="sidebar-section" className={className}>
-        {withRailTooltip(
-          <AriaButton
-            ref={railRef}
-            data-slot="sidebar-item"
-            data-active={isActive || undefined}
-            aria-label={label}
-            onPress={() => {
-              focusHeader.current = true;
-              setExpanded(true);
-              setPeeking(true);
-            }}
-            className={itemClass(isActive)}
-          >
-            <ItemContent icon={icon} label={label} isActive={isActive} />
-          </AriaButton>,
-          label,
-          true,
-        )}
+        <AriaButton
+          ref={railRef}
+          data-slot="sidebar-item"
+          data-active={isActive || undefined}
+          aria-label={label}
+          {...{ [RAIL_LABEL]: label }}
+          onPress={() => {
+            focusHeader.current = true;
+            setExpanded(true);
+            setPeeking(true);
+          }}
+          className={itemClass(isActive)}
+        >
+          <ItemContent icon={icon} label={label} isActive={isActive} />
+        </AriaButton>
       </div>
     );
   }
@@ -723,8 +721,9 @@ export function SidebarTrigger({ className, label: labelMessageOverride }: { cla
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Open navigation") : labelMessageOverride;
   const { mobileOpen, toggleMobile } = useSidebar();
+  const phoneOnly = useViewportClass("md:hidden", "at-md:hidden");
   return (
-    <Button variant="ghost" size="icon-sm" aria-label={label} aria-expanded={mobileOpen} onPress={toggleMobile} className={cn("md:hidden", className)}>
+    <Button variant="ghost" size="icon-sm" aria-label={label} aria-expanded={mobileOpen} onPress={toggleMobile} className={cn(phoneOnly, className)}>
       <Menu />
     </Button>
   );

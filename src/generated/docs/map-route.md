@@ -31,6 +31,24 @@ It says nothing to screen readers; give the distance, time and stops as text nex
 | `path` (required) | `string \| readonly LatLng[]` |  | The line to draw: points in order, or the encoded polyline that Google's routing services return. |
 | `tone` | `"primary" \| "neutral"` | `"primary"` | `primary` for the route in use, `neutral` for one that is done or only offered. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapRoute, MapProvider, MapView } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapRoute path={[{ lat: 52.37, lng: 4.9 }, { lat: 52.38, lng: 4.92 }]} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Delivery day
@@ -80,7 +98,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -138,4 +156,4 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-route/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+- `map-route/sample` — A short, complete MapRoute.

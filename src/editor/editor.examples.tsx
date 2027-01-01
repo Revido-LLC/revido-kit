@@ -266,6 +266,11 @@ function ChannelReplyExample({ email = false }: { email?: boolean }) {
 const editorExamples = defineExamples(
   {
     component: "Editor",
+    samples: {
+      EditorProvider: `<EditorProvider>
+  <EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "Call the supplier." }] }] }} />
+</EditorProvider>`,
+    },
     category: "forms",
     status: "beta",
     description:

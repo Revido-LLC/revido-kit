@@ -40,6 +40,22 @@ pages; this footer intentionally shows no page numbers or size picker.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { CursorPagination, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <CursorPagination hasPrevious hasNext summary="21–40 of 96" onPrevious={() => toast("Previous page")} onNext={() => toast("Next page")} />
+  );
+}
+```
+
 See [Pagination](https://kit.revido.co/components/pagination.md) for the complete composition.
 
 ## Examples
@@ -69,7 +85,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -153,7 +169,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `cursor-pagination/numbered-pages` — Shows numbered pages with Pagination. Use it for finite result sets in tables and lists. (documented: Prop page is not a literal or binding.)
+- `cursor-pagination/sample` — A short, complete CursorPagination.
 
 ## Unsupported props
 

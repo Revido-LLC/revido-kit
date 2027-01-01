@@ -81,6 +81,14 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <ReorderStops count={4} />,
     component: "MapSplit",
+    samples: {
+      MapSplit: `<MapSplit
+  listLabel="Stops"
+  mapLabel="Map"
+  list={<ListRows><ListRowButton title="Warehouse" description="Station Road 12" /></ListRows>}
+  map={<MapProvider apiKey="your-maps-key" mapId="your-map-id"><MapView label="Stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} /></MapProvider>}
+/>`,
+    },
     category: "layout",
     status: "beta",
     description: "A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do.",

@@ -35,18 +35,34 @@ FilterBar. To let people type or pick the values use TagField or MultiComboBox.
 | `isDisabled` | `boolean` |  | Dims the chip and stops its actions. |
 | `isInvalid` | `boolean` |  | Danger ring and icon, e.g. for a wrong address. |
 | `isSelected` | `boolean` |  | Brand fill. With `onPress` the chip is a toggle. |
-| `leading` | `LeadingVisual` |  | Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: "avatar", name }`, as in `ListRow`. Decorative: the text names the chip. |
+| `leading` | `ReactNode` |  | Avatar, tiny picture or icon at the start. Decorative: the text names the chip. |
 | `onPress` | `(() => void)` |  | Makes the chip a button, e.g. to open the person. |
 | `onRemove` | `(() => void)` |  | Shows a remove button. Delete and Backspace on the chip do the same. |
 | `removeLabel` | `string` |  | Name of the remove button. Default "Remove" and the text. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { Chip, Avatar, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Chip leading={<Avatar name="Alex" size="xs" />} onRemove={() => toast("Alex removed")}>Alex</Chip>
+  );
+}
+```
+
 ## Examples
 
 ### People
 
-An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: "avatar", name }`, as in `ListRow`.
+An avatar at the start, a remove button at the end.
 
 Usage fragment · Supply the application values shown below.
 
@@ -86,7 +102,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -99,189 +115,8 @@ Usage fragment · Supply the application values shown below.
   "type": "object",
   "properties": {
     "leading": {
-      "anyOf": [
-        {
-          "x-kit": "node"
-        },
-        {
-          "type": "object",
-          "properties": {
-            "kind": {
-              "type": "string",
-              "const": "icon"
-            },
-            "icon": {
-              "type": "string",
-              "enum": [
-                "bell",
-                "check",
-                "chevron-down",
-                "chevron-left",
-                "chevron-right",
-                "chevron-up",
-                "circle-help",
-                "clipboard",
-                "file-text",
-                "flag",
-                "folder-kanban",
-                "folder-open",
-                "inbox",
-                "info",
-                "mail",
-                "message-square",
-                "minus",
-                "octagon-alert",
-                "pencil",
-                "plus",
-                "search",
-                "settings",
-                "sparkles",
-                "trash-2",
-                "user",
-                "users",
-                "x",
-                "revido-assistant"
-              ]
-            },
-            "tone": {
-              "type": "string",
-              "enum": [
-                "danger",
-                "default",
-                "info",
-                "primary",
-                "secondary",
-                "success",
-                "tertiary",
-                "warning"
-              ]
-            }
-          },
-          "required": [
-            "kind",
-            "icon"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "kind": {
-              "type": "string",
-              "const": "status"
-            },
-            "category": {
-              "type": "string",
-              "enum": [
-                "backlog",
-                "blocked",
-                "cancelled",
-                "done",
-                "in-progress",
-                "in-review",
-                "todo"
-              ]
-            },
-            "color": {
-              "type": "string"
-            },
-            "progress": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "kind",
-            "category"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "kind": {
-              "type": "string",
-              "const": "avatar"
-            },
-            "name": {
-              "type": "string"
-            },
-            "src": {
-              "type": "string"
-            },
-            "shape": {
-              "type": "string",
-              "enum": [
-                "person",
-                "company"
-              ]
-            }
-          },
-          "required": [
-            "kind",
-            "name"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "kind": {
-              "type": "string",
-              "const": "color"
-            },
-            "color": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "kind",
-            "color"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "kind": {
-              "type": "string",
-              "const": "flag"
-            },
-            "country": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "kind",
-            "country"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "kind": {
-              "type": "string",
-              "const": "priority"
-            },
-            "level": {
-              "type": "string",
-              "enum": [
-                "none",
-                "low",
-                "medium",
-                "high",
-                "urgent"
-              ]
-            }
-          },
-          "required": [
-            "kind",
-            "level"
-          ],
-          "additionalProperties": false
-        }
-      ],
-      "description": "Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`. Decorative: the text names the chip."
+      "x-kit": "node",
+      "description": "Avatar, tiny picture or icon at the start. Decorative: the text names the chip."
     },
     "removeLabel": {
       "type": "string",
@@ -340,7 +175,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chip/people` — An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: "avatar", name }`, as in `ListRow`. (documented: Prop leading is not a literal or binding.)
+- `chip/sample` — A short, complete Chip.
 
 ## Unsupported props
 

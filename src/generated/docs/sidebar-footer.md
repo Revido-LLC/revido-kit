@@ -101,6 +101,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `sidebar-footer/account-menu` — The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.
 - `sidebar-footer/row-states` — Pinned and disabled rows.
 
 ## Unsupported props

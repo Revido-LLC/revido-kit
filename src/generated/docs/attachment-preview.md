@@ -50,6 +50,26 @@
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { AttachmentPreview } from "@revido/kit";
+
+export function Example() {
+  return (
+    <AttachmentPreview
+      item={{ id: "notes", name: "notes.txt", type: "text/plain", size: 1200 }}
+      content={{ kind: "text", text: "Call the supplier on Monday." }}
+      onOpenChange={() => {}}
+    />
+  );
+}
+```
+
 ## Examples
 
 ### Plain text
@@ -125,7 +145,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -538,7 +558,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `attachment-preview/plain-text` — Wrapped monospace text stays readable and signals a truncated response. (documented: Example requires local variables, functions or state.)
+- `attachment-preview/sample` — A short, complete AttachmentPreview.
 
 ## Unsupported props
 

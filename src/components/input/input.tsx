@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { controlInputVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { FieldTouchArea } from "../../lib/field-touch-area";
 import { inputHints } from "../../lib/input-hints";
 import type { FieldSize } from "../field/field";
 
@@ -28,20 +29,26 @@ export type InputProps = Omit<ComponentProps<"input">, "size"> & {
   variant?: ControlVariant;
   /** Frame corners: `control` (default) for forms, `button` to match Buttons in a toolbar, `pill` always round. */
   shape?: ControlShape;
+  /**
+   * Makes the input 44px high to press on touch screens, as in `TextField`; it looks the same. It puts an element around
+   * the input, which then fills that element: set a width on the parent, not with `className`.
+   * @default false
+   */
+  hasTouchArea?: boolean;
 };
 
 /**
  * Single-line text input: a native `<input>` with every input prop and `ref`,
  * so it works with react-hook-form `register`, `name`/form posts and Radix
  * wrappers. 32px tall (`size="compact"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for
- * the error border.
+ * the error border. On touch screens it is 32px to press too, unless you set `hasTouchArea`.
  *
  * Pair it with Label (`htmlFor`) in existing forms. New forms should prefer
  * TextField (label, description and validation wired by React Aria).
  */
-export function Input({ className, type, size = "md", variant = "default", shape = "control", ...props }: InputProps) {
+export function Input({ className, type, size = "md", variant = "default", shape = "control", hasTouchArea = false, ...props }: InputProps) {
   const fieldSize: ControlSize = typeof size === "number" ? "md" : size;
-  return (
+  const input = (
     <input
       type={type}
       size={typeof size === "number" ? size : undefined}
@@ -52,4 +59,5 @@ export function Input({ className, type, size = "md", variant = "default", shape
       {...props}
     />
   );
+  return hasTouchArea ? <FieldTouchArea>{input}</FieldTouchArea> : input;
 }

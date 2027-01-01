@@ -57,7 +57,7 @@ function transpile(source: string, fileName: string): string {
 
 type Controls = Record<string, { default: unknown }>;
 interface ExamplesModule {
-  meta: { component: string; controls?: Controls; playgroundCode?: (values: never) => string };
+  meta: { component: string; samples?: Record<string, string>; controls?: Controls; playgroundCode?: (values: never) => string };
   examples: { name: string; code: string }[];
 }
 
@@ -66,11 +66,12 @@ const MODULES = (import.meta as unknown as { glob: (pattern: string, options: { 
 /**
  * The evaluated copyable strings of every examples module: each example's
  * `code` (computed ones included, e.g. `snippet(...)` or `${…}` templates) and
- * the `playgroundCode` output for the control defaults.
+ * `samples`, and the `playgroundCode` output for the control defaults.
  */
 function codeSnippets(): { file: string; name: string; code: string }[] {
   return Object.entries(MODULES).flatMap(([file, mod]) => {
     const out = mod.examples.map((example) => ({ file, name: example.name, code: example.code }));
+    for (const [name, code] of Object.entries(mod.meta.samples ?? {})) out.push({ file, name: `${name} sample`, code });
     const { controls, playgroundCode } = mod.meta;
     if (playgroundCode) {
       const defaults = Object.fromEntries(Object.entries(controls ?? {}).map(([key, control]) => [key, control.default]));

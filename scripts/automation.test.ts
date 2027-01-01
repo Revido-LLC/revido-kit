@@ -73,6 +73,15 @@ describe("when the site may ship", () => {
       [{ health: { status: "degraded", generationEnabled: false } }, "generation is off"],
     ] as const) expect(siteProblems({ ...healthy, ...change }).join(" "), text).toContain(text);
   });
+
+  it("notices a public starter that installs an older Kit than npm does", () => {
+    const healthy = { pages: [], release: { version: "1.0.0", docsHash: "h" }, latest: "1.0.0", manifest: { kitVersion: "1.0.0", kitDocsHash: "h" }, health: { status: "ok", generationEnabled: true } };
+    const starter = (version: string) => ({ dependencies: { "@revido/kit": version } });
+    expect(siteProblems({ ...healthy, starter: starter("1.0.0") })).toEqual([]);
+    expect(siteProblems({ ...healthy, starter: starter("0.14.1") })).toEqual(["The public starter installs Kit 0.14.1, but npm installs 1.0.0."]);
+    expect(siteProblems({ ...healthy, starter: null })).toEqual(["The public starter installs Kit unknown, but npm installs 1.0.0."]);
+    expect(readFileSync(resolve(root, "scripts/automation/site-monitor.mjs"), "utf8")).toMatch(/siteProblems\(\{[^}]*\bstarter\b/);
+  });
 });
 
 describe("keeping older tabs working", () => {

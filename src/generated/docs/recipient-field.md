@@ -81,6 +81,20 @@ formatRecipient({ name: "Visser, Mark", email: "mark@example.com" });
 | `value` | `Recipient[]` |  | The recipients. Wrong addresses stay in the list; check them with `isEmailAddress`. |
 | `variant` | `"field" \| "plain"` |  | `field` has a frame; `plain` is a row without one, for the top of a composer. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecipientField } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecipientField label="To" defaultValue={[{ email: "alex@example.com", name: "Alex" }]} suggestions={[{ email: "sam@example.com", name: "Sam" }]} />
+  );
+}
+```
+
 See [RecipientFields](https://kit.revido.co/components/recipient-fields.md) for the complete composition.
 
 ## Examples
@@ -115,7 +129,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -285,7 +299,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `recipient-field/composer-rows` — `variant="plain"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc. (documented: Example requires local variables, functions or state.)
+- `recipient-field/sample` — A short, complete RecipientField.
 
 ## Unsupported props
 

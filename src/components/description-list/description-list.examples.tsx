@@ -17,6 +17,9 @@ const CONNECTION = [
 export const { meta, examples } = defineExamples(
   {
     component: "DescriptionList",
+    samples: {
+      DescriptionList: `<DescriptionList items={[{ term: "Status", details: "Paid" }, { term: "Due date", details: "12 October" }]} />`,
+    },
     category: "data-display",
     status: "beta",
     description: "Read-only terms and details as a semantic definition list: one column in a narrow container, two from the container's md width. Long values wrap and empty details show a dash that screen readers announce as None.",

@@ -28,9 +28,20 @@ function ControlledGallery() {
   );
 }
 
+/** One tree that shows all of them. */
+const IMAGE_VIEWER_SAMPLE = `<ImageViewer items={[{ src: "/images/front.jpg", alt: "Front of the house" }, { src: "/images/garden.jpg", alt: "Garden" }]}>
+  <ImageViewerTrigger>View photos</ImageViewerTrigger>
+  <ImageViewerCounter />
+</ImageViewer>`;
+
 export const { meta, examples } = defineExamples(
   {
     component: "ImageViewer",
+    samples: {
+      ImageViewer: IMAGE_VIEWER_SAMPLE,
+      ImageViewerTrigger: IMAGE_VIEWER_SAMPLE,
+      ImageViewerCounter: IMAGE_VIEWER_SAMPLE,
+    },
     subcomponents: ["ImageViewerTrigger", "ImageViewerCounter"],
     category: "overlays",
     status: "beta",

@@ -59,6 +59,22 @@ Use `ListRow` for tasks and records with properties, and `ListRowButton` outside
 | `textValue` | `string` |  | A string representation of the item's contents, used for features like typeahead. |
 | `value` | `object` |  | The object value that this item represents. When using dynamic collections, this is set automatically. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ConversationRow, ListView, Avatar } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ListView aria-label="Inbox">
+      <ConversationRow id="alex" title="Alex" preview="Can we meet on Monday?" time="10:24" leading={<Avatar name="Alex" />} isUnread />
+    </ListView>
+  );
+}
+```
+
 ## Examples
 
 ### Inbox
@@ -110,7 +126,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -261,7 +277,8 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `conversation-row/inbox` — Unread, prepared and answered conversations. Point at a row, or select it, to see its actions. (documented: Prop items is not a literal or binding.)
+- `conversation-row/sample` — A short, complete ConversationRow.
+- `conversation-row/two-preview-lines` — `comfortable` shows more of the message where the list has room.
 
 ## Unsupported props
 

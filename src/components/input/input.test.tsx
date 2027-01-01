@@ -257,3 +257,18 @@ describe("touch", () => {
     expect(screen.getByRole("textbox", { name: "Name" })).toHaveFocus();
   });
 });
+
+it("gives a bare input a taller area to press only when asked, with the same input inside", () => {
+  const ref = { current: null as HTMLInputElement | null };
+  const { container, rerender } = render(<Input aria-label="Client" ref={ref} />);
+  expect(container.firstElementChild).toBe(screen.getByRole("textbox"));
+  const classes = screen.getByRole("textbox").className;
+  rerender(<Input aria-label="Client" ref={ref} hasTouchArea />);
+  const input = screen.getByRole("textbox", { name: "Client" });
+  expect(ref.current).toBe(input);
+  expect(input.className).toBe(classes);
+  expect(input).not.toHaveAttribute("hastoucharea");
+  const area = input.closest('[data-slot="field-touch-area"]')!;
+  fireEvent.click(area);
+  expect(input).toHaveFocus();
+});

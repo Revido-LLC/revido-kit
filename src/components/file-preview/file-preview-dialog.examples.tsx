@@ -61,6 +61,11 @@ function PreviewTriggerExample({
 export const { meta, examples } = defineExamples(
   {
     component: "FilePreviewDialog",
+    samples: {
+      FilePreviewDialog: `const [isOpen, setIsOpen] = useState(true);
+
+<FilePreviewDialog isOpen={isOpen} onOpenChange={setIsOpen} title="Report" name="report.pdf" src="/files/report.pdf" type="application/pdf" />`,
+    },
     category: "overlays",
     status: "beta",
     description:

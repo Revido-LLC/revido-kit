@@ -53,6 +53,25 @@ RecipientField, for choices from a fixed list MultiComboBox, for one value TextF
 | `size` | `ControlSize` | `"md"` | Control size, like TextField. |
 | `validate` | `((tag: string) => string)` |  | Checks one trimmed tag before it is added. Return the message to show under the field, or `null` when it is fine. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { TagField } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [tags, setTags] = useState(["Urgent", "Website"]);
+
+  return (
+    <TagField label="Tags" value={tags} onChange={setTags} />
+  );
+}
+```
+
 ## Examples
 
 ### Keywords
@@ -91,7 +110,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -197,7 +216,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `tag-field/keywords` — Type a keyword and press Enter or a comma; paste a list to add several; Backspace removes the last one. (documented: Prop value is not a literal or binding.)
+- `tag-field/sample` — A short, complete TagField.
 
 ## Unsupported props
 

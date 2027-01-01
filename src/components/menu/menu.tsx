@@ -20,6 +20,7 @@ import {
   type MenuTriggerProps as AriaMenuTriggerProps,
   type PopoverProps,
   type SubmenuTriggerProps as AriaSubmenuTriggerProps,
+  useLocale,
   useSlottedContext,
 } from "react-aria-components";
 import { mergeRefs } from "react-aria/mergeRefs";
@@ -28,6 +29,7 @@ import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
 import { useRememberOpeners } from "../../lib/openers";
 import { directionOf } from "../../lib/local-direction";
+import { mirrorSubmenuKeys } from "./submenu-keys";
 import { LayerPopover } from "../../lib/layer-popover";
 import { popoverSurface, popoverWidths } from "../../lib/overlay";
 import { useReopenFocus } from "../../lib/use-reopen-focus";
@@ -331,6 +333,7 @@ export function ContextMenu<T extends object>({
 function MenuList<T extends object>({ ref, isSubmenu, ...props }: AriaMenuProps<T> & { ref?: Ref<HTMLDivElement>; isSubmenu?: boolean }) {
   const remember = useRememberOpeners();
   const reopened = useReopenFocus<HTMLDivElement>(!isSubmenu);
-  const refs = useMemo(() => mergeRefs<HTMLDivElement>(remember, reopened, ref), [remember, reopened, ref]);
+  const { direction } = useLocale();
+  const refs = useMemo(() => mergeRefs<HTMLDivElement>(remember, reopened, (list) => list ? mirrorSubmenuKeys(list, direction) : undefined, ref), [remember, reopened, direction, ref]);
   return <AriaMenu ref={refs} className={menuListClass} {...props} />;
 }

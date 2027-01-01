@@ -706,11 +706,13 @@ import { KitViewportScope } from "@revido/kit";
 <KitViewportScope className="h-full"><Workspace /></KitViewportScope>
 ```
 
-`PageProvider`, `PageBar`, `PageHeader`, `PageContent`, `PageInset`, `PageEdge`,
-`FilterButton` and `DisplayOptions` then take their layout from the width of that
-region. For your own parts use `at-sm:`, `at-md:`, `at-lg:` and `below-sm:` in
-place of `sm:`, `md:`, `lg:` and `max-sm:`; without a scope they mean the same.
-`Sidebar`, `AppFrame`, `ResponsivePanel` and `Sheet` still follow the window.
+`AppFrame`, `Sidebar`, `PageProvider`, `PageBar`, `PageHeader`, `PageContent`,
+`PageInset`, `PageEdge`, `ResponsivePanel`, `FilterButton` and `DisplayOptions`
+then take their layout from the width of that region, and a `Sheet` opens inside
+it. Dialogs, popovers and menus still have the whole window. For your own parts
+use `at-sm:`, `at-md:`, `at-lg:`, `below-sm:` and `below-md:` in place of `sm:`,
+`md:`, `lg:`, `max-sm:` and `max-md:`; without a scope they mean the same. What is
+`fixed` inside the region stays in it.
 
 ## Utilities
 

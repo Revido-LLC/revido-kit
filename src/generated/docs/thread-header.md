@@ -37,6 +37,20 @@ It names a pane, not the page: a `PageHeader` puts its title and actions in the 
 | `onBack` | `(() => void)` |  | Shows a back button at the start, for screens where the list is hidden. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ThreadHeader, Avatar, Button } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ThreadHeader title="Alex" description="Last seen today" leading={<Avatar name="Alex" />} actions={<Button size="sm">Assign</Button>} />
+  );
+}
+```
+
 ## Examples
 
 ### Owner and more
@@ -77,7 +91,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -168,7 +182,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `thread-header/owner-and-more` — An owner picker and one menu keep the header calm; everything else goes in the menu. (documented: Prop leading is not a literal or binding.)
+- `thread-header/sample` — A short, complete ThreadHeader.
 
 ## Unsupported props
 

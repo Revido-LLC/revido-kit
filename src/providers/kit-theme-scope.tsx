@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { UNSAFE_PortalProvider, useUNSAFE_PortalContext } from "react-aria/PortalProvider";
 import { cn } from "../lib/cn";
 import { useModalPortalContainer } from "../lib/overlay";
+import { ViewportScopeContext } from "../lib/viewport-scope";
 import { CATEGORY_COUNT, categoryColors } from "../tokens/categories";
 import { AVATAR_COLORS, avatarShades } from "../tokens/avatar-colors";
 import { clampToSrgb } from "../tokens/color";
@@ -64,6 +65,10 @@ function withLaterVariables({ mode, variables }: KitThemeSnapshot): KitThemeSnap
 export function KitThemeScope({ theme, children, className }: KitThemeScopeProps) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const [mounted, setMounted] = useState(false);
+  const viewport = useContext(ViewportScopeContext);
+  const [viewportHost, setViewportHost] = useState<HTMLElement | null>(null);
+  // Layers that stay in a KitViewportScope around this theme get the theme there.
+  const themedViewport = useMemo(() => viewport && { ...viewport, host: viewportHost }, [viewport, viewportHost]);
   const { getContainer: parentPortal } = useUNSAFE_PortalContext();
   const modal = useModalPortalContainer();
   const getContainer = useCallback(() => host, [host]);
@@ -74,8 +79,9 @@ export function KitThemeScope({ theme, children, className }: KitThemeScopeProps
   return (
     <UNSAFE_PortalProvider getContainer={getContainer}>
       <div data-slot="kit-theme-scope" data-theme={theme.mode} className={cn(dark, className)} style={style}>
-        {children}
+        <ViewportScopeContext.Provider value={themedViewport}>{children}</ViewportScopeContext.Provider>
       </div>
+      {viewport?.host && createPortal(<div data-slot="kit-theme-portals" data-theme={theme.mode} ref={setViewportHost} className={dark} style={style} />, viewport.host)}
       {mounted && createPortal(
         <div data-slot="kit-theme-portals" data-theme={theme.mode} ref={setHost} className={dark} style={style} />,
         modal ?? parentPortal?.() ?? document.body,

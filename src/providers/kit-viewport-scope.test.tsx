@@ -3,8 +3,12 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Dialog, DialogTitle } from "../components/dialog/dialog";
+import { ResponsivePanel } from "../components/responsive-panel/responsive-panel";
+import { Sheet } from "../components/sheet/sheet";
 import { PageContent, PageInset } from "../components/page";
 import { useIsAtLeast } from "../lib/viewport-scope";
+import { createKitThemeSnapshot } from "../tokens/theme-snapshot";
+import { KitThemeScope } from "./kit-theme-scope";
 import { KitViewportScope } from "./kit-viewport-scope";
 
 let width = 400;
@@ -52,5 +56,24 @@ describe("KitViewportScope", () => {
     rerender(<KitViewportScope><PageContent>a</PageContent></KitViewportScope>);
     expect(container.querySelector("[data-slot=page-content]")).toHaveClass("p-4", "at-md:p-6");
     expect(container.querySelector("[data-slot=page-content]")).not.toHaveClass("md:p-6");
+  });
+
+  it("keeps a sheet, its content and a narrow panel in the region", () => {
+    const parts = <><Sheet defaultOpen aria-label="Details"><Size /></Sheet><ResponsivePanel label="Panel">Text</ResponsivePanel></>;
+    const { container, unmount } = render(<KitViewportScope>{parts}</KitViewportScope>);
+    const scope = container.querySelector("[data-slot=kit-viewport-scope]")!;
+    expect(scope).toContainElement(screen.getByRole("dialog", { name: "Details" }));
+    expect(screen.getByText("narrow")).toBeInTheDocument();
+    expect(scope.querySelector("[data-slot=responsive-panel]")).toHaveAttribute("data-modal", "true");
+    unmount();
+    const outside = render(parts);
+    expect(outside.container).not.toContainElement(screen.getByRole("dialog", { name: "Details" }));
+    expect(screen.getByText("wide")).toBeInTheDocument();
+    expect(outside.container.querySelector("[data-slot=responsive-panel]")).not.toHaveAttribute("data-modal");
+  });
+
+  it("takes the theme around a sheet with it", () => {
+    render(<KitViewportScope><KitThemeScope theme={createKitThemeSnapshot(undefined, "dark")}><Sheet defaultOpen aria-label="Details">Text</Sheet></KitThemeScope></KitViewportScope>);
+    expect(screen.getByRole("dialog", { name: "Details" }).closest("[data-slot=kit-theme-portals]")).not.toBeNull();
   });
 });

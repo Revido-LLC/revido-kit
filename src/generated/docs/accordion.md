@@ -51,6 +51,29 @@ every part through the Accordion style context.
 | `variant` | `"default" \| "bordered" \| "flush"` | `"default"` | Frame treatment. `default` separates items with hairlines, `bordered` adds a card frame, `flush` removes both for accordions nested in padded content. |
 | `render` | `DOMRenderFunction<"div", DisclosureGroupRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Accordion variant="bordered">
+      <AccordionItem id="delivery">
+        <AccordionTrigger>Delivery</AccordionTrigger>
+        <AccordionContent>Orders leave the same day.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem id="returns">
+        <AccordionTrigger>Returns</AccordionTrigger>
+        <AccordionContent>Send items back within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
 ## Examples
 
 ### Variants
@@ -157,7 +180,7 @@ const [keys, setKeys] = useState<Set<string>>(new Set(["general"]));
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -244,7 +267,7 @@ const [keys, setKeys] = useState<Set<string>>(new Set(["general"]));
 
 ## Candidates
 
-- `accordion/variants` — Default separates items with hairlines, bordered adds a card frame, flush removes both for nested content. (documented: Element props require an app binding or do not satisfy the exported props schema.)
+- `accordion/sample` — A short, complete Accordion.
 
 ## Unsupported props
 

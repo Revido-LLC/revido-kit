@@ -130,7 +130,13 @@ function ChannelsExample() {
 }
 
 export const { meta, examples } = defineExamples({
-  component: "ChatThread", category: "data-display", status: "beta",
+  component: "ChatThread",
+  samples: {
+    ChatComposerShell: `<ChatComposerShell editor={<Textarea aria-label="Message" />} trailing={<Button size="sm">Send</Button>} />`,
+    ChatDaySeparator: `<ChatDaySeparator>Today</ChatDaySeparator>`,
+    ChatSystemNotice: `<ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>`,
+    ChatUnreadDivider: `<ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>`,
+  }, category: "data-display", status: "beta",
   description: "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
   subcomponents: ["ChatBubble", "ChatMessageGroup", "ChatDaySeparator", "ChatUnreadDivider", "ChatSystemNotice", "ChatComposerShell"],
   whenToUse: ["Messaging conversations with distinct incoming/outgoing messages. Bubbles look the same on every channel; your header names it.", "Unsent reply: ChatBubble status=\"draft\" (header, draftLabel, onOpen, footer); outside a conversation MessagePreview.", "Look: theme.chat; outgoing \"brand\" is a soft tint.", "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.", "Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.", "Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.", "Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.", "All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.", "Loaded messages stay mounted, also above 300: media heights, quote jumps and a browsable screen-reader log need stable DOM anchors. Load history in pages with onLoadOlder; do not use fixed-row virtualization.", "The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages."],

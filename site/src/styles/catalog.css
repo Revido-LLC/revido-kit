@@ -133,8 +133,8 @@
   /* From this window width an app keeps its sidebar open, and needs the room beside it. */
   @media(min-width:768px){.gallery-stage[data-fill]:has([data-slot=sidebar]) .gallery-picture{inline-size:400%;block-size:400%}}
   .gallery-words{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;padding:0;font-size:12px}
-  /* The name alone, on one line: "Beta" drops out where a long name needs the room. */
-  .gallery-name{flex-wrap:wrap;gap:0 6px;block-size:20px;overflow:hidden;font-size:14px}
+  /* The name alone. "Beta" moves under a long name, and is never left out. */
+  .gallery-name{flex-wrap:wrap;gap:0 6px;font-size:14px}
   .gallery-tile:not([data-part]) .gallery-line{display:none}
   .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child:not([data-part]){grid-column:1/-1}
   .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child .gallery-stage{--gallery-room:560px;block-size:220px;padding:16px;border-radius:var(--site-round)}

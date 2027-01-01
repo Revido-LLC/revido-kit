@@ -40762,7 +40762,7 @@
             "type": "Message",
             "props": {
               "from": "assistant",
-              "author": "Rev",
+              "author": "Assistant",
               "avatar": null,
               "children": "Waiting on one document from the client."
             }

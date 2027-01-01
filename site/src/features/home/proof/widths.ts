@@ -5,9 +5,9 @@ export const REST = 16;
 export const MIN_WIDTH = 320;
 /** As far as the slider on a small screen goes: the width where all parts stand side by side. */
 export const SLIDER_MAX = 1200;
-export type Device = 'phone' | 'tablet' | 'computer';
+export type Device = 'phone' | 'tablet' | 'desktop';
 export const WIDTHS = {phone: 390, tablet: 820} as const;
-export const deviceAt = (width: number): Device => width < 600 ? 'phone' : width < 1000 ? 'tablet' : 'computer';
+export const deviceAt = (width: number): Device => width < 600 ? 'phone' : width < 1000 ? 'tablet' : 'desktop';
 
 /** What changes, and below which width: the breakpoints of `InvoicesApp`, and the 32rem of `DataTable` with the page's padding. */
 export const CHANGES = [

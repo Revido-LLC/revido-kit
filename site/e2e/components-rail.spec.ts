@@ -104,7 +104,7 @@ test.describe('components rail by job',()=>{
   await page.getByRole('button',{name:'Customize site theme'}).click();
   await page.getByRole('dialog',{name:'Site appearance'}).getByText('Grove',{exact:true}).click();
   await expect.poll(primary).not.toBe(before);
-  // A Kit button fades between colours, so compare the settled value after a reload with the default, not a mid-fade read.
+  // A Kit button fades between colors, so compare the settled value after a reload with the default, not a mid-fade read.
   await page.reload();
   await expect(page.locator('main [data-slot="button"][data-variant="primary"]').first()).toBeVisible();
   await expect.poll(primary).not.toBe(before);

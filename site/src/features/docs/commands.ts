@@ -28,6 +28,23 @@ export const runKit = (command: string): Commands => ({
   bun: `bunx ${KIT} ${command}`,
 });
 
+/**
+ * The release every install command on the site names: one that is proven to be on npm (see next.config.ts). Without
+ * that proof the commands name no version and install the newest public release.
+ */
+export const RELEASE = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION || undefined;
+
+/**
+ * All a React app needs, before the Kit is in it: from 0.44.0 on, `init` installs the package too. It finds the app's
+ * own package manager. Yarn 1 cannot run a package that is not installed, so Yarn uses npx here.
+ */
+export const SET_UP: Commands = {
+  npm: `npx ${KIT} init`,
+  pnpm: `pnpm dlx ${KIT} init`,
+  yarn: `npx ${KIT} init`,
+  bun: `bunx ${KIT} init`,
+};
+
 export const addDev = (packages: string): Commands => ({
   npm: `npm install -D ${packages}`,
   pnpm: `pnpm add -D ${packages}`,

@@ -9436,12 +9436,12 @@
         {
           "name": "Assistant reply with a table",
           "description": "A full reply: finished work steps, prose, a table with linked records, and quiet actions.",
-          "code": "<Conversation>\n  <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n  <Message from=\"assistant\" author=\"Rev\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n    <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n    <Prose density=\"compact\"><p>One of ten projects reports a health status.</p></Prose>\n    <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n  </Message>\n</Conversation>"
+          "code": "<Conversation>\n  <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n  <Message from=\"assistant\" author=\"Assistant\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n    <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n    <Prose density=\"compact\"><p>One of ten projects reports a health status.</p></Prose>\n    <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n  </Message>\n</Conversation>"
         },
         {
           "name": "While a reply is running",
           "description": "The log is busy; the running work steps report what the assistant is doing.",
-          "code": "<Conversation isBusy>\n  <Message from=\"user\">Which deals need me this week?</Message>\n  <Message from=\"assistant\" author=\"Rev\" status=\"streaming\">\n    <WorkSteps state=\"running\" startedAt={startedAt} steps={steps} />\n  </Message>\n</Conversation>"
+          "code": "<Conversation isBusy>\n  <Message from=\"user\">Which deals need me this week?</Message>\n  <Message from=\"assistant\" author=\"Assistant\" status=\"streaming\">\n    <WorkSteps state=\"running\" startedAt={startedAt} steps={steps} />\n  </Message>\n</Conversation>"
         },
         {
           "name": "With an outline",
@@ -9451,7 +9451,7 @@
         {
           "name": "Side panel",
           "description": "Full-width messages and compact spacing inside a narrow panel.",
-          "code": "<Conversation width=\"full\" density=\"compact\">\n  <Message from=\"user\">Any blockers?</Message>\n  <Message from=\"assistant\" author=\"Rev\" avatar={null}>Waiting on one document from the client.</Message>\n</Conversation>"
+          "code": "<Conversation width=\"full\" density=\"compact\">\n  <Message from=\"user\">Any blockers?</Message>\n  <Message from=\"assistant\" author=\"Assistant\" avatar={null}>Waiting on one document from the client.</Message>\n</Conversation>"
         },
         {
           "name": "Scrolled up",

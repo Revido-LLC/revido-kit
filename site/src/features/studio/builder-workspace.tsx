@@ -6,6 +6,7 @@ import {Badge, Button, Card, ChatComposerShell, Conversation, Icon, InlineStatus
 import {createKitThemeSnapshot} from '@revido/kit/tokens';
 import {StudioSlot, useStudio} from './provider';
 import {themeFromGuide} from '../brand/brand-model';
+import {PAGE_BUILDER} from '../seo/site';
 import {AssistantMark} from '../brand/assistant-mark';
 import {ProjectWorkspace} from '../home/project-workspace';
 import {kitStarterUrl} from '../home/agent-start';
@@ -180,7 +181,7 @@ function ChatWorkspace() {
             }
           >
             {turns.length === 0 && <div className={styles.welcome}>
-              <Message from="assistant" author="Revido Builder" identity="inline" avatar={<AssistantMark size="lg" />}>
+              <Message from="assistant" author={PAGE_BUILDER.title} identity="inline" avatar={<AssistantMark size="lg" />}>
                 {starter ? 'What would you change about this screen?' : 'Describe a page to get started. Once it’s ready, tell me what you’d like to change.'}
               </Message>
               <div className={styles.ideas}>
@@ -189,7 +190,7 @@ function ChatWorkspace() {
             </div>}
             {turns.map(turn => <Fragment key={turn.id}>
               <Message from="user" className={styles.message}>{turn.prompt}</Message>
-              {turn.reply && <Message from="assistant" author="Revido Builder" identity="inline" avatar={<AssistantMark size="lg" />}
+              {turn.reply && <Message from="assistant" author={PAGE_BUILDER.title} identity="inline" avatar={<AssistantMark size="lg" />}
                 actions={turn.reply.failed && !prompt && !submitting
                   ? <Button size="xs" variant="ghost" onPress={() => fillComposer(turn.prompt)}>Edit and retry</Button>
                   : undefined}

@@ -28,7 +28,6 @@ export const workflowExamples = [
   {
     slug: 'invoice-review',
     title: 'Invoice review',
-    inspiration: 'Midday',
     description: 'Review an invoice, adjust its billing reference, and mark it ready to send.',
     components: ['DataTable', 'Sheet', 'ViewToolbar', 'BulkActionBar', 'Breakdown', 'NumberField', 'Select', 'SegmentedControl', 'StatCard', 'Amount', 'Status', 'Button'],
   },
@@ -47,14 +46,12 @@ export const workflowExamples = [
   {
     slug: 'event-explorer',
     title: 'Event explorer',
-    inspiration: 'OpenPanel',
     description: 'Find an analytics event by name or path and inspect its properties.',
     components: ['DataTable', 'SearchField', 'Sheet', 'BarChart', 'SegmentedControl', 'DescriptionList', 'Meter', 'StatCard', 'Switch', 'Badge'],
   },
   {
     slug: 'monitor-settings',
     title: 'Monitor settings',
-    inspiration: 'OpenStatus',
     description: 'Edit a check interval or pause a monitor from its settings drawer.',
     components: ['DataTable', 'Sheet', 'NumberField', 'Checkbox', 'Callout', 'BarChart', 'Timeline', 'StatCard', 'AlertDialog', 'Status', 'Button'],
   },
@@ -64,12 +61,10 @@ export const workflowExamples = [
     description: 'Answer customers of a shop with their orders in view, and give money back without leaving the chat.',
     components: ['AppFrame', 'Sidebar', 'ConversationRow', 'ThreadHeader', 'ChatThread', 'Conversation', 'DataTable', 'Sheet', 'Breakdown', 'StatGroup', 'Timeline', 'AlertDialog', 'Status'],
   },
-] as const satisfies readonly {slug: string; title: string; inspiration?: string; description: string; components: readonly string[]}[];
+] as const satisfies readonly {slug: string; title: string; description: string; components: readonly string[]}[];
 
 export type WorkflowExample = typeof workflowExamples[number];
 
-/** Who gave the idea, for the examples that follow another product. */
-export const inspirationOf = (example: WorkflowExample) => 'inspiration' in example ? example.inspiration : undefined;
 export type WorkflowSlug = WorkflowExample['slug'];
 
 /** The examples built with a component, in gallery order. */

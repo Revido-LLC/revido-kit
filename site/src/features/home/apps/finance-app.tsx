@@ -26,11 +26,11 @@ const FACTS = {
 
 interface Payment {id: string; who: string; date: string; account: string; amount: number; status: 'Paid' | 'Pending' | 'Late'}
 const PAYMENTS: Payment[] = [
-  {id: '1', who: 'Lumen Energy', date: '28 Dec 2026', account: 'Operations', amount: -2_148.6, status: 'Paid'},
+  {id: '1', who: 'Fern Hill Energy', date: '28 Dec 2026', account: 'Operations', amount: -2_148.6, status: 'Paid'},
   {id: '2', who: 'Kestrel Coffee', date: '27 Dec 2026', account: 'Sales', amount: 18_900, status: 'Paid'},
   {id: '3', who: 'Port & Pine Hotel', date: '23 Dec 2026', account: 'Sales', amount: 7_320.5, status: 'Late'},
   {id: '4', who: 'Payroll December', date: '22 Dec 2026', account: 'Operations', amount: -41_250, status: 'Paid'},
-  {id: '5', who: 'Ostrava Steel', date: '21 Dec 2026', account: 'Sales', amount: 26_480, status: 'Pending'},
+  {id: '5', who: 'Nine Oaks Steel', date: '21 Dec 2026', account: 'Sales', amount: 26_480, status: 'Pending'},
 ];
 const PAYMENT = defineStatuses({Paid: {label: 'Paid', tone: 'success'}, Pending: {label: 'Pending'}, Late: {label: 'Late', tone: 'danger'}});
 const column = createDataTableColumnHelper<Payment>();

@@ -1,6 +1,6 @@
 /**
  * What a visitor wants to do, as the components index groups it. The registry's seven categories describe how the Kit
- * is organised; jobs describe why someone opens the page. Categories stay in the registry; the
+ * is organized; jobs describe why someone opens the page. Categories stay in the registry; the
  * gallery and the side navigation both follow the jobs.
  */
 export type JobId = 'take-actions' | 'collect-input' | 'show-records' | 'chart-and-measure' | 'chat-and-assistants' | 'navigate' | 'structure-a-page' | 'feedback-and-status' | 'layer-on-top';
@@ -31,7 +31,7 @@ export const CATEGORY_JOB: Record<string, JobId> = {
 };
 
 /**
- * Every primary component's job, placed by hand: the registry's categories describe how the Kit is organised, and
+ * Every primary component's job, placed by hand: the registry's categories describe how the Kit is organized, and
  * several of them mix jobs (`data-display` holds tables, charts and chat pieces; the chat and assistant components sit
  * in six categories). A test keeps this table equal to the registry's primary components, so a Kit release that adds one
  * fails there until it is placed, instead of landing in whatever its category implies.

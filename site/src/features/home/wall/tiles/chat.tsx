@@ -6,12 +6,12 @@ import {ArrowUp, PencilLine} from 'lucide-react';
 
 interface Message {id: string; out?: boolean; time: string; text: string}
 const START: Message[] = [
-  {id: 'm1', time: '10:38', text: 'Hi! I ordered the peonies for my mother this morning.'},
+  {id: 'm1', time: '10:38', text: 'Hi, I ordered the peonies for my mother this morning.'},
   {id: 'm2', out: true, time: '10:40', text: 'Hi Maya, what a lovely choice. How can I help?'},
   {id: 'm3', time: '10:42', text: 'She is at my sister’s place this week. Can I still change the address? It’s Rue des Lilas 12.'},
 ];
-const PREPARED = 'Of course! I changed it to Rue des Lilas 12. Your peonies arrive tomorrow between 09:00 and 11:00.';
-const ANSWER = 'Perfect, thank you so much!';
+const PREPARED = 'Of course. I changed it to Rue des Lilas 12. Your peonies arrive tomorrow between 09:00 and 11:00.';
+const ANSWER = 'Perfect, thank you so much.';
 
 export default function Chat() {
   const [messages, setMessages] = useState(START);

@@ -48,7 +48,7 @@ export function ReviewSheet({invoice, onSave, onClose}: {invoice: Invoice; onSav
 function Paper({invoice, reference, lines}: {invoice: Invoice; reference: string; lines: readonly Line[]}) {
   const net = netOf(lines);
   return <section aria-label="Preview for the client" className="flex min-w-0 flex-col gap-8 self-start rounded-card border border-border bg-background-raised p-6">
-    <div className="flex justify-between gap-4"><strong className="text-lg">Ledgerline</strong><span className="text-foreground-secondary">{invoice.id}</span></div>
+    <div className="flex justify-between gap-4"><strong className="text-lg">Tally</strong><span className="text-foreground-secondary">{invoice.id}</span></div>
     <div className="grid grid-cols-2 gap-4">
       <div className="flex flex-col gap-0.5"><span className="text-xs text-foreground-secondary">To</span><span>{invoice.client}</span><span>{invoice.city}</span></div>
       <div className="flex flex-col gap-0.5"><span className="text-xs text-foreground-secondary">Due</span><DateText value={invoice.due} format="date" /><span className="truncate">{reference || 'No reference'}</span></div>

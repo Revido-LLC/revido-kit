@@ -138,8 +138,8 @@
   .gallery-stage[data-fill]{padding:0}
   .gallery-stage[data-fill] .gallery-picture{inline-size:100%;block-size:100%}
   .gallery-words{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;padding:0;font-size:12px}
-  /* The name alone, on one line: "Beta" drops out where a long name needs the room. */
-  .gallery-name{flex-wrap:wrap;gap:0 6px;block-size:20px;overflow:hidden;font-size:14px}
+  /* The name alone. "Beta" moves under a long name, and is never left out. */
+  .gallery-name{flex-wrap:wrap;gap:0 6px;font-size:14px}
   .gallery-tile:not([data-part]) .gallery-line{display:none}
   .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child:not([data-part]){grid-column:1/-1}
   .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child .gallery-stage{block-size:220px;padding:16px;border-radius:var(--site-round)}

@@ -50,7 +50,7 @@ export function EventExplorerApp({status = 'ready', onRetry}: AppProps) {
   const others = own.filter(event => event.path === selected?.path && event.id !== selected.id);
 
   return <Screen><PageProvider><AppFrame contentAs="div">
-    <PageBar crumbs={[{label: 'Events'}]} leading={<div className="flex items-center border-e border-border-subtle pe-4"><AppLogo icon={Activity} name="Pulse" /></div>} trailing={<Switch isSelected={live} onChange={setLive}>Live</Switch>} />
+    <PageBar crumbs={[{label: 'Events'}]} leading={<div className="flex items-center border-e border-border-subtle pe-4"><AppLogo icon={Activity} name="Trailhead" /></div>} trailing={<Switch isSelected={live} onChange={setLive}>Live</Switch>} />
     <PageContent>
       {status === 'error' ? <LoadError what="The events" onRetry={onRetry} />
         : status === 'empty' ? <div className="grid flex-1 place-items-center"><EmptyState icon={Radio} title="Waiting for the first event" description="Add the script to your site. Events appear here within a second." actionLabel="Copy the script" onAction={() => toast.success('Script copied', TOASTS)} /></div>

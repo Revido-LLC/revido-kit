@@ -6,6 +6,7 @@ import {ArrowRight, CalendarDays, Flower2, Landmark, Rocket, type LucideIcon} fr
 import '../playground/font-files';
 import {APPS, type AppId} from './apps/looks';
 import type {ProjectsApp as ProjectsAppType} from './apps/projects-app';
+import {SET_UP} from '../docs/commands';
 import {atRest} from '../loading/at-rest';
 import {lazyPart} from '../loading/lazy-part';
 import {LoadBoundary} from '../loading/load-boundary';
@@ -61,7 +62,7 @@ export function Hero({components}: {components: number}) {
       </KitThemeScope>
       <div className={styles.recipe}>
         <p>Same components, another theme: <strong>{app.facts.join(', ')}</strong></p>
-        <InstallCommand command="npx @revido/kit init" />
+        <InstallCommand commands={[SET_UP.npm]} label="Copy the setup command" />
       </div>
     </div></div>
   </section>;

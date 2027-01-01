@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import { expectCopied } from './clipboard';
+import {RELEASE_TAG} from './release';
 
 test('navigation and theme persist across the public site',async({page})=>{
   await page.goto('/');
@@ -110,12 +111,11 @@ test('quickstart shows and copies the install command of each package manager fo
   await page.goto('/docs');
   await expect(page.getByRole('heading',{name:'Quickstart',level:1})).toBeVisible();
   const install=page.getByRole('figure',{name:'install command',exact:true});
-  const version=(await install.locator('code').textContent())!.match(/^npm install --save-exact @revido\/kit(@\d+\.\d+\.\d+)?\n/)![1]??'';
   for (const [manager,command] of [
-    ['npm',`npm install --save-exact @revido/kit${version}\nnpx @revido/kit init`],
-    ['pnpm',`pnpm add --save-exact @revido/kit${version}\npnpm exec revido init`],
-    ['yarn',`yarn add --exact @revido/kit${version} lucide-react motion\nyarn revido init`],
-    ['bun',`bun add --exact @revido/kit${version}\nbunx @revido/kit init`],
+    ['npm',`npm install --save-exact @revido/kit${RELEASE_TAG}\nnpx @revido/kit init`],
+    ['pnpm',`pnpm add --save-exact @revido/kit${RELEASE_TAG}\npnpm exec revido init`],
+    ['yarn',`yarn add --exact @revido/kit${RELEASE_TAG} lucide-react motion\nyarn revido init`],
+    ['bun',`bun add --exact @revido/kit${RELEASE_TAG}\nbunx @revido/kit init`],
   ]) {
     await install.getByText(manager!,{exact:true}).first().click();
     await expect(install.locator('code')).toHaveText(command!);

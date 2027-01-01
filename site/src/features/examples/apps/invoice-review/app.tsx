@@ -45,7 +45,7 @@ export function InvoiceReviewApp({status = 'ready', onRetry}: AppProps) {
   const ready = own.filter(invoice => invoice.status === 'ready');
 
   return <Screen><PageProvider><div className="flex min-w-0 flex-1 flex-col">
-    <PageBar crumbs={[{label: 'Invoice review'}]} leading={<div className="flex items-center border-e border-border-subtle pe-4"><AppLogo icon={ReceiptText} name="Ledgerline" /></div>}
+    <PageBar crumbs={[{label: 'Invoice review'}]} leading={<div className="flex items-center border-e border-border-subtle pe-4"><AppLogo icon={ReceiptText} name="Tally" /></div>}
       trailing={<Button size="sm" disabled={ready.length === 0} onPress={() => send(ready)}><Icon as={Send} size="sm" />Send {ready.length} ready</Button>} />
     <PageContent>
       {status === 'error' ? <LoadError what="Your invoices" onRetry={onRetry} /> : <div className="flex flex-col gap-5">

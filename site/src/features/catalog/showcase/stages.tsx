@@ -37,7 +37,7 @@ export const stages: Showcase = {
   'chat-unread-divider': () => <ChatThread messageIds={['1', '2']}>
     <ChatBubble messageId="1" sender="You" direction="out" time="17:57" text="It arrives today." status="read" />
     <ChatUnreadDivider count={1}>1 new message</ChatUnreadDivider>
-    <ChatBubble messageId="2" sender="Hanna Vos" direction="in" time="17:58" text="Lovely, thank you!" />
+    <ChatBubble messageId="2" sender="Hanna Vos" direction="in" time="17:58" text="Lovely, thank you." />
   </ChatThread>,
   'message-copy-button': () => <div className="flex items-center gap-2"><p>{ANSWER}</p><MessageCopyButton text={ANSWER} /></div>,
   'message-mark': () => <Message from="assistant" author="Assistant" avatar={<MessageMark tone="brand" />}>{ANSWER}</Message>,
@@ -55,7 +55,7 @@ export const stages: Showcase = {
   'conversation-outline-button': () => <Outline at="button" />,
   'conversation-outline-menu': () => <Outline at="menu" />,
   reveal: () => <div className="animate-enter-stagger flex flex-wrap gap-3">{['Draw the route', 'Check the bridge', 'Invite the group'].map(text => <Reveal key={text}><Card padding="md">{text}</Card></Reveal>)}</div>,
-  'review-summary-button': () => <ReviewRow context={<p>Hanna asks if her bike is ready.</p>} summary={<ReviewSummaryButton onPress={nothing}>“Yes, you can pick it up from 14:00.”</ReviewSummaryButton>} review={<Button>Send reply</Button>} />,
+  'review-summary-button': () => <ReviewRow context={<p>Hanna asks if her bouquet is ready.</p>} summary={<ReviewSummaryButton onPress={nothing}>“Yes, you can pick it up from 14:00.”</ReviewSummaryButton>} review={<Button>Send reply</Button>} />,
   'review-values': () => <ReviewRow context={<p>Change the delivery of order 48213.</p>} summary={<ReviewValues items={[{label: 'Day', value: 'Friday', emphasis: true}, {label: 'Address', value: 'Damrak 12'}]} />} review={<Button>Approve</Button>} />,
   'checkbox-indicator': () => <div className="flex gap-3"><span className={check}><CheckboxIndicator isSelected isIndeterminate={false} /></span><span className={check}><CheckboxIndicator isSelected={false} isIndeterminate /></span></div>,
   'chat-composer-shell': () => <ChatComposerShell
@@ -69,7 +69,7 @@ export const stages: Showcase = {
     {id: 'notes', name: 'delivery-notes.md', type: 'text/markdown', size: 2048},
   ]} />,
   'kit-provider': () => <div className="flex flex-wrap gap-x-10 gap-y-4">
-    <KitProvider locale="en-US"><div className="flex flex-col gap-1"><DateText value="2026-12-30" format="date" /><Amount value={1895.5} format={{style: 'currency', currency: 'USD'}} /></div></KitProvider>
+    <KitProvider locale="en-US"><div className="flex flex-col gap-1"><DateText value="2026-12-30" format="date" /><Amount value={1895.5} format={{style: 'currency', currency: 'EUR'}} /></div></KitProvider>
     <KitProvider locale="nl-NL"><div className="flex flex-col gap-1"><DateText value="2026-12-30" format="date" /><Amount value={1895.5} format={{style: 'currency', currency: 'EUR'}} /></div></KitProvider>
   </div>,
   // eslint-disable-next-line revido-kit/no-kit-restyle -- a Slot has no look of its own; passing these on is its whole job

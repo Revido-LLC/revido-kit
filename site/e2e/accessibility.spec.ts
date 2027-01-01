@@ -37,21 +37,29 @@ async function readAll(page: Page) {
   await quiet(page);
 }
 
-async function axe(page: Page) {
+/** What axe may find, each for one rule, on one kind of element and one page, because the Kit draws it and not this site. */
+const KNOWN: {rule: string; on: string; page: string}[] = [
+  // A bar is as high as its number, so a small number is under 24px. The same numbers are in the table of the chart.
+  {rule: 'target-size', on: '[data-slot=stacked-bar-chart-target]', page: '/colors'},
+  // The Kit's PageBar is a banner, and a whole app has its bar inside the main part.
+  {rule: 'landmark-banner-is-top-level', on: 'main [data-slot=page-bar]', page: '/examples/projects/app'},
+  // The blank corner of the tables in the Kit's own button examples.
+  {rule: 'empty-table-header', on: '[role=table] > [role=row]:first-child > [role=columnheader]:first-child:empty', page: '/components/button'},
+];
+
+async function axe(page: Page, path: string) {
   await page.addScriptTag({path: axePath});
-  return page.evaluate(async () => {
+  return page.evaluate(async known => {
     const run = (window as unknown as {axe: {run: (context: object, options: object) => Promise<{violations: Violation[]}>}}).axe.run;
     const {violations} = await run(
-      // Bars of this Kit chart are as high as their number, so a small one is under 24px.
-      {exclude: [['[data-slot=stacked-bar-chart-target]']]},
-      {
-        runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']},
-        // The Kit's PageBar is a banner, also inside the main part of an app; its blank table corners are in the Kit's own examples.
-        rules: {'landmark-banner-is-top-level': {enabled: false}, 'empty-table-header': {enabled: false}},
-      },
+      document,
+      {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']}},
     );
-    return violations.flatMap(({id, nodes}) => nodes.map(({target, html}) => `${id}: ${JSON.stringify(target)} ${html.slice(0, 160)}`));
-  });
+    // A target with more than one step is inside a frame or a shadow root, and nothing there is known.
+    const isKnown = (id: string, target: unknown) => Array.isArray(target) && target.length === 1
+      && known.some(({rule, on}) => rule === id && document.querySelector(target[0] as string)?.matches(on));
+    return violations.flatMap(({id, nodes}) => nodes.filter(({target}) => !isKnown(id, target)).map(({target, html}) => `${id}: ${JSON.stringify(target)} ${html.slice(0, 160)}`));
+  }, KNOWN.filter(each => each.page === path));
 }
 
 for (const mode of ['light', 'dark'] as const) {
@@ -60,7 +68,7 @@ for (const mode of ['light', 'dark'] as const) {
       await page.addInitScript(value => localStorage.setItem('revido-kit-theme', value), mode);
       await page.goto(path);
       await readAll(page);
-      expect(await axe(page)).toEqual([]);
+      expect(await axe(page, path)).toEqual([]);
       await expect(page.getByRole('heading', {level: 1})).toHaveCount(1);
       await expect(page.getByRole('main')).toHaveCount(1);
     });

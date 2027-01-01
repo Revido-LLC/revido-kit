@@ -2,8 +2,8 @@
 // wherever a "Revido" label sits next to it; pass `title` when it stands alone.
 //
 // tone="brand" is the identity: a Revido-blue disc with a white R, the same in every
-// theme and colour scheme, matching the favicon and app icons. The site chrome uses it.
-// tone="theme" (default) lets the disc follow the text colour and the R the page
+// theme and color scheme, matching the favicon and app icons. The site chrome uses it.
+// tone="theme" (default) lets the disc follow the text color and the R the page
 // background, for in-product demos that show off theming.
 export const REVIDO_BLUE = '#3447cf';
 

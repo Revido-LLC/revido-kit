@@ -15,11 +15,11 @@ export const CATEGORIES = ['Customers', 'People', 'Energy', 'Travel', 'Software'
 export interface Payment {id: string; who: string; date: string; account: string; category: string; amount: number; status: PaymentStatus; reference: string}
 const pay = (id: number, who: string, date: string, account: string, category: string, amount: number, status: PaymentStatus = 'paid'): Payment => ({id: `P-${id}`, who, date, account, category, amount, status, reference: `TAL-${id * 7}`});
 export const PAYMENTS: Payment[] = [
-  pay(918, 'Lumen Energy', '2026-12-28', 'Operations', 'Energy', -2_148.6),
+  pay(918, 'Fern Hill Energy', '2026-12-28', 'Operations', 'Energy', -2_148.6),
   pay(917, 'Kestrel Coffee', '2026-12-27', 'Sales', 'Customers', 18_900),
   pay(916, 'Port & Pine Hotel', '2026-12-23', 'Sales', 'Customers', 7_320.5, 'late'),
   pay(915, 'Payroll December', '2026-12-22', 'Operations', 'People', -41_250),
-  pay(914, 'Ostrava Steel', '2026-12-21', 'Sales', 'Customers', 26_480, 'pending'),
+  pay(914, 'Nine Oaks Steel', '2026-12-21', 'Sales', 'Customers', 26_480, 'pending'),
   pay(913, 'Night train Vienna', '2026-12-18', 'Operations', 'Travel', -384.2),
   pay(912, 'Marrow Studio', '2026-12-17', 'Sales', 'Customers', 5_640, 'late'),
   pay(911, 'Cloud servers', '2026-12-15', 'Operations', 'Software', -3_912.75),
@@ -35,7 +35,7 @@ export interface Invoice {id: string; client: string; due: string; amount: numbe
 export const INVOICES: Invoice[] = [
   {id: '2026-118', client: 'Port & Pine Hotel', due: '2026-12-16', amount: 7_320.5, status: 'late'},
   {id: '2026-117', client: 'Marrow Studio', due: '2026-12-10', amount: 5_640, status: 'late'},
-  {id: '2026-121', client: 'Ostrava Steel', due: '2027-01-08', amount: 26_480, status: 'pending'},
+  {id: '2026-121', client: 'Nine Oaks Steel', due: '2027-01-08', amount: 26_480, status: 'pending'},
   {id: '2026-122', client: 'Fjord Ferries', due: '2027-01-15', amount: 14_750, status: 'pending'},
   {id: '2026-116', client: 'Kestrel Coffee', due: '2026-12-27', amount: 18_900, status: 'paid'},
 ];

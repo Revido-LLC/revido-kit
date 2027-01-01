@@ -31,8 +31,8 @@ test.describe('pull the edge', () => {
     await expect(section.getByRole('button', {name: 'Filter'})).toBeVisible();
     await expect(section.getByText('The table becomes a list', {exact: true})).toBeVisible();
     // The Kit's table stacks its rows: the values of one row no longer share a line.
-    const row = section.getByRole('row', {name: /Ostrava Steel/});
-    const [name, due] = [await row.getByText('Ostrava Steel').boundingBox(), await row.getByText('20 Jan 2027').boundingBox()];
+    const row = section.getByRole('row', {name: /Nine Oaks Steel/});
+    const [name, due] = [await row.getByText('Nine Oaks Steel').boundingBox(), await row.getByText('20 Jan 2027').boundingBox()];
     expect(due!.y).toBeGreaterThan(name!.y + name!.height / 2);
   });
 
@@ -128,7 +128,7 @@ test('the end of the page copies exact commands and fits a phone', async ({page,
   await page.setViewportSize({width: 390, height: 844});
   await page.goto(PAGE);
   const start = page.getByRole('region', {name: 'Start with what you have.'});
-  await expectCopied(page, () => start.locator('button').first().click(), text => expect(text).toMatch(/^npm install --save-exact @revido\/kit@\d+\.\d+\.\d+\nnpx @revido\/kit init$/));
+  await expectCopied(page, () => start.locator('button').first().click(), text => expect(text).toBe('npx @revido/kit init'));
   await expect(start.getByRole('link', {name: 'Read the quickstart'})).toHaveAttribute('href', '/docs');
   await noSidewaysScroll(page);
 });

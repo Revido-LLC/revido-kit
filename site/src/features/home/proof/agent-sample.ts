@@ -60,9 +60,11 @@ export function Invoices({invoices}: {invoices: Invoice[]}) {
 `;
 
 export const SCORES = {draft: 42, upgraded: 71, repaired: 100};
+/** How many mistakes the command repairs, and how many it leaves for the agent. */
+export const PLACES = {upgrade: 3, agent: 2};
 export const UPGRADE_OUTPUT = [
-  'Repaired 3 places in 1 file(s): missing-name 1, restyle 1, own-icon-size 1.',
-  'Left for you: 2 places that need words or a choice: missing-name 1, missing-empty-state 1.',
+  `Repaired ${PLACES.upgrade} places in 1 file(s): missing-name 1, restyle 1, own-icon-size 1.`,
+  `Left for you: ${PLACES.agent} places that need words or a choice: missing-name 1, missing-empty-state 1.`,
 ];
 
 export interface Finding {line: number; rule: string; message: string}
@@ -81,7 +83,7 @@ export const REPAIRS: {line: number; by: 'upgrade' | 'agent'}[] = [
 
 export const FIRST_PROMPT = `Build an invoices page with Revido Kit (@revido/kit).
 
-If the Kit is not set up here yet, install it and run: npx @revido/kit init --yes
+If the Kit is not set up here yet, run: npx @revido/kit init --yes
 Read https://kit.revido.co/llms.txt first. Before you use a component, read its docs, for example: npx @revido/kit docs DataTable
 
 The page has a search field, a table with customer, due date, status and amount, and a button that downloads the list. Use sample data for now.

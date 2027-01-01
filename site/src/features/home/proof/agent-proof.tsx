@@ -3,10 +3,11 @@
 import {useRef, useState, type ReactNode} from 'react';
 import {Button, Icon, Link, MessageCopyButton, Tab, TabList, TabPanel, Tabs} from '@revido/kit';
 import {ArrowRight, RotateCcw} from 'lucide-react';
+import {InWords, inWords} from '../../in-words';
 import {InstallCommand} from '../install-command';
 import {CodeView, ToolText, type CodeMark} from './code-view';
 import {CopyPrompt} from './copy-prompt';
-import {DRAFT, FILE, FINDINGS, FIRST_PROMPT, REPAIRED, REPAIRS, SCORES, UPGRADE_OUTPUT} from './agent-sample';
+import {DRAFT, FILE, FINDINGS, FIRST_PROMPT, PLACES, REPAIRED, REPAIRS, SCORES, UPGRADE_OUTPUT} from './agent-sample';
 import {Invoices} from './sample/invoices';
 import type {Invoice} from './sample/invoice';
 import styles from './agent-proof.module.css';
@@ -18,8 +19,8 @@ const FROM = 11;
 const INVOICES: Invoice[] = [
   {id: 'INV-2041', customer: 'Kestrel Coffee', due: '2027-01-26', status: 'open', amount: 18_900},
   {id: 'INV-2040', customer: 'Port & Pine Hotel', due: '2026-12-23', status: 'late', amount: 7_320.5},
-  {id: 'INV-2039', customer: 'Ostrava Steel', due: '2027-01-20', status: 'open', amount: 26_480},
-  {id: 'INV-2038', customer: 'Lumen Energy', due: '2027-01-17', status: 'paid', amount: 4_215},
+  {id: 'INV-2039', customer: 'Nine Oaks Steel', due: '2027-01-20', status: 'open', amount: 26_480},
+  {id: 'INV-2038', customer: 'Fern Hill Energy', due: '2027-01-17', status: 'paid', amount: 4_215},
   {id: 'INV-2037', customer: 'Fjord Bikes', due: '2027-01-13', status: 'paid', amount: 12_640},
   {id: 'INV-2036', customer: 'Marlow Print', due: '2026-12-16', status: 'late', amount: 960},
 ];
@@ -68,13 +69,13 @@ export function AgentProof() {
             <MessageCopyButton text={FIRST_PROMPT} label="Copy the request" />
           </blockquote>
         </Step></TabPanel>
-        <TabPanel id="check"><Step title="The Kit reads the code." score={SCORES.draft} side={<InstallCommand command="npx @revido/kit check" />}
-          text="It looks fine at first sight. The check finds five mistakes, and every message names the fix. Your agent sees the same in its lint output.">
+        <TabPanel id="check"><Step title="The Kit reads the code." score={SCORES.draft} side={<InstallCommand commands={['npx @revido/kit check']} />}
+          text={`It looks fine at first sight. The check finds ${inWords(FINDINGS.length)} mistakes, and every message names the fix. Your agent sees the same in its lint output.`}>
           <CodeView code={DRAFT} file={FILE} from={FROM} marks={WRONG} />
         </Step></TabPanel>
-        <TabPanel id="repair"><Step title="Three repairs need no thought." score={SCORES.repaired} before={SCORES.draft}
-          side={<><InstallCommand command="npx @revido/kit upgrade" /><div className={styles.output}>{UPGRADE_OUTPUT.map(line => <p key={line}>{line}</p>)}</div></>}
-          text={`The command makes them and brings the score to ${SCORES.upgraded}. The last two need words, so the agent writes them: a name for the search, and what to say when nothing is found.`}>
+        <TabPanel id="repair"><Step title={`One command repairs ${inWords(PLACES.upgrade)} of them.`} score={SCORES.repaired} before={SCORES.draft}
+          side={<><InstallCommand commands={['npx @revido/kit upgrade']} /><div className={styles.output}>{UPGRADE_OUTPUT.map(line => <p key={line}>{line}</p>)}</div></>}
+          text={`That brings the score to ${SCORES.upgraded}. ${InWords(PLACES.agent)} more need words, so the agent writes them: a name for the search, and what to say when nothing is found.`}>
           <CodeView code={REPAIRED} file={FILE} from={FROM} marks={FIXED} />
           <p className={styles.legend}><span data-by="upgrade">Repaired by the command</span><span data-by="agent">Written by the agent</span></p>
         </Step></TabPanel>

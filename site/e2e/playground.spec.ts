@@ -42,13 +42,13 @@ test.describe('the editor', () => {
     // The other buttons are marked, because the same value changes them.
     await expect.poll(() => stage(page).locator('[data-mark=shared]').count(),{timeout:20_000}).toBeGreaterThan(2);
     await expect(panel(page).getByText(/^Also changes ghost button/)).toBeVisible({timeout:20_000});
-    await panel(page).getByRole('button',{name:'Back to the Kit look'}).click();
+    await panel(page).getByRole('button',{name:'Back to the Kit theme'}).click();
     await expect(page).toHaveURL(/\/playground$/);
   });
 
   test('every part answers with its own name and values', async ({page}) => {
     await open(page,'?avatar.color=auto');
-    await choose(page,stage(page).getByText('And the front brake'),'Received message');
+    await choose(page,stage(page).getByText('Can I also rent snowshoes for it?'),'Received message');
     await expect(panel(page).getByRole('slider',{name:/Corners/})).toBeVisible();
     await choose(page,stage(page).locator('[data-slot=avatar]').first(),'Avatar');
     await expect(panel(page).getByRole('button',{name:/Initials/})).toBeVisible();
@@ -291,11 +291,11 @@ test.describe('the editor', () => {
     const thread = (side: string) => stage(page,side).locator('[data-slot=conversation-log]').evaluate(element => Math.round(element.scrollTop));
     // It starts at the last message.
     await expect.poll(() => thread('theme')).toBeGreaterThan(60);
-    await stage(page).getByText('And the front brake').hover();
+    await stage(page).getByText('Can I also rent snowshoes for it?').hover();
     await page.mouse.wheel(0,-2000);
     await expect.poll(() => thread('theme')).toBe(0);
     await page.getByRole('radiogroup',{name:'Mode'}).getByRole('radio',{name:'Split'}).click();
-    await expect(stage(page,'dark').getByText('And the front brake')).toBeVisible({timeout:30_000});
+    await expect(stage(page,'dark').getByText('Can I also rent snowshoes for it?')).toBeVisible({timeout:30_000});
     await expect.poll(() => thread('dark')).toBe(0);
     await page.waitForTimeout(500);
     expect([await thread('theme'), await thread('dark')]).toEqual([0,0]);
@@ -457,7 +457,7 @@ test.describe('the editor on a phone', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
     const height = async () => (await panel(page).boundingBox())!.height;
     expect(await height()).toBeLessThan(120);
-    await stage(page).getByText('Riverside Cycling Club').tap();
+    await stage(page).getByText('Riverside Hiking Club').tap();
     await expect(panel(page).getByRole('heading',{name:'Conversation'})).toBeAttached({timeout:20_000});
     await expect.poll(height).toBeGreaterThan(300);
     // The click of a tap must not reach the app that comes free under the sheet, which would open it again.

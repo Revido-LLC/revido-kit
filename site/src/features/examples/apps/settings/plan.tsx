@@ -24,7 +24,7 @@ export function Plan({plan, people, onChange}: {plan: PlanId; people: number; on
     <div className="flex flex-col gap-4">
       <Card padding="lg"><div className="flex flex-col gap-5"><SectionHeading title="In use" />
         <Meter label="People" value={people} max={current.seats} valueText={`${people} of ${current.seats}`} showLegend={false} />
-        <Meter label="Kilns" value={4} max={6} valueText="4 of 6" showLegend={false} />
+        <Meter label="Coolers" value={4} max={6} valueText="4 of 6" showLegend={false} />
       </div></Card>
       <Card padding="lg"><div className="flex flex-col gap-4"><SectionHeading title="Next invoice" description="On 1 Jan 2027" />
         <Breakdown aria-label="Next invoice" lines={[{id: 'plan', label: next.name, value: <Amount value={next.price * months} format={EUR} />}, {id: 'tax', label: 'Tax 21%', operator: 'plus', value: <Amount value={next.price * months * 0.21} format={EUR} />}]} result={{id: 'total', label: 'Total', value: <Amount value={next.price * months * 1.21} format={EUR} />}} />

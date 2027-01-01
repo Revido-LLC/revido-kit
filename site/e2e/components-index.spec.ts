@@ -192,8 +192,6 @@ test.describe('components index',()=>{
    await page.setViewportSize({width,height:900});
    await page.goto('/components');
    await loadEveryPreview(page);
-   // Stages far away skip their layout; ask for all of it before measuring.
-   await page.addStyleTag({content:'.gallery-stage{content-visibility:visible!important}'});
    expect(await page.evaluate(scanStages)).toEqual([]);
    const wrong=await page.locator('section[data-job] .gallery-tile').evaluateAll(nodes=>nodes.flatMap(node=>{
     const slug=node.querySelector('a')!.getAttribute('href')!.replace('/components/','');
@@ -205,6 +203,23 @@ test.describe('components index',()=>{
    }));
    expect(wrong.filter(item=>width===1440||!CROPPED.has(item.replace(': cut off','')))).toEqual([]);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  });
+ }
+
+ for(const width of [320,390,820,1440]){
+  test(`every beta component says so in full at ${width}px`,async({page})=>{
+   await page.setViewportSize({width,height:900});
+   await page.goto('/components');
+   const beta=registry.components.filter(component=>component.status==='beta'&&component.hasPreview).map(component=>component.component);
+   const marks=page.locator('section[data-job] .gallery-name',{has:page.locator('.gallery-beta')});
+   const shown=await marks.evaluateAll(names=>names.map(name=>{
+    const [row,mark,word]=[name,name.querySelector('.gallery-beta')!,name.querySelector('strong')!];
+    const [outer,inner]=[row.getBoundingClientRect(),mark.getBoundingClientRect()];
+    return {name:word.textContent,seen:inner.width>0&&inner.top>=outer.top-1&&inner.bottom<=outer.bottom+1&&inner.left>=outer.left-1&&inner.right<=outer.right+1,quiet:getComputedStyle(mark).color!==getComputedStyle(word).color};
+   }));
+   expect(beta.length).toBeGreaterThan(0);
+   expect(shown.map(({name})=>name)).toEqual(expect.arrayContaining(beta));
+   expect(shown.filter(({seen,quiet})=>!seen||!quiet)).toEqual([]);
   });
  }
 
@@ -300,7 +315,6 @@ test.describe('components index',()=>{
     await loadEveryPreview(page);
     expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBeLessThanOrEqual(most);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-    await page.addStyleTag({content:'.gallery-stage{content-visibility:visible!important}'});
     const tiles=await page.locator('section[data-job] .gallery-tile').evaluateAll(nodes=>nodes.map(node=>{
      const box=(selector:string)=>node.querySelector(selector)!.getBoundingClientRect();
      const [stage,preview,name]=[box('.gallery-stage'),box('.preview-stage'),node.querySelector<HTMLElement>('.gallery-name strong')!];

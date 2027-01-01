@@ -28,7 +28,7 @@ export function ThemeBar({look, onLook, mode, onMode, onCode}: {look: WallLook; 
     <div className={styles.tools}>
       <SegmentedControl aria-label="Corners" iconOnly size="lg" value={look.corners} onChange={corners => set({corners})} options={CORNER_OPTIONS} />
       <SegmentedControl aria-label="Light or dark" iconOnly size="lg" value={mode} onChange={onMode} options={MODES} />
-      <Tooltip content="Try another look"><Button variant="outline" size="icon-lg" aria-label="Try another look" onPress={() => onLook(nextSample(look))}><Icon as={Shuffle} /></Button></Tooltip>
+      <Tooltip content="Try another theme"><Button variant="outline" size="icon-lg" aria-label="Try another theme" onPress={() => onLook(nextSample(look))}><Icon as={Shuffle} /></Button></Tooltip>
     </div>
     <div className={styles.choices}>
       <Select className={styles.select} size="lg" aria-label="Gray tone" items={GRAY_OPTIONS} selectedKey={look.gray} onSelectionChange={gray => set({gray: String(gray)})} />

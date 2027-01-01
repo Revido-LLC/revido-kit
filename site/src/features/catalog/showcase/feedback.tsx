@@ -9,7 +9,7 @@ const nothing = () => {};
 export const showcase: Showcase = {
   callout: () => <div className="flex flex-col gap-3">
     <Callout tone="info" title="The clinic is closed on 1 January">Patients can still book for the week after.</Callout>
-    <Callout tone="warning" title="Two invoices are late" actions={<Button size="sm" variant="outline">Send reminders</Button>}>Port &amp; Pine Hotel and Ostrava Steel.</Callout>
+    <Callout tone="warning" title="Two invoices are late" actions={<Button size="sm" variant="outline">Send reminders</Button>}>Port &amp; Pine Hotel and Nine Oaks Steel.</Callout>
     <Callout tone="danger" title="The payment failed">Check the card number and try again.</Callout>
   </div>,
   'empty-state': () => <EmptyState density="compact" icon={Route} title="No routes yet" description="Draw your first one on the map." actionLabel="New route" onAction={nothing} />,

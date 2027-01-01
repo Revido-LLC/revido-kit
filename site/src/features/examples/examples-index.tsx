@@ -59,7 +59,7 @@ export function ExamplesIndex() {
   const start = (seed: StudioSeed) => {startFresh(seed); router.push('/build');};
   return <main id="main-content" tabIndex={-1} className={styles.page}>
     <header className={styles.intro}>
-      <h1>Whole apps, ready to take apart</h1>
+      <h1>Whole apps, with all their code</h1>
       <p>Every screen here is a small working app. Use it, switch its theme, then copy the files into your project.</p>
     </header>
     <section className={styles.gallery} aria-labelledby="apps-title">
@@ -73,7 +73,7 @@ export function ExamplesIndex() {
       <PosterTile slug="support" layout="end" />
     </section>
     <section className={styles.starters} aria-labelledby="starters-title">
-      <header><h2 id="starters-title">Start with one page</h2><p>Open a page in the builder and change it by writing what you want.</p></header>
+      <header><h2 id="starters-title">Start with one page</h2><p>Open a page in the page builder, try it, and download it as a React project.</p></header>
       <div className={styles.starterList}>{starterGallery.map(example => <article key={example.id} className={styles.starter}>
         <div className={styles.starterPage} aria-hidden inert>
           <StatCard label={example.metric} value={example.value} detail={example.detail} />

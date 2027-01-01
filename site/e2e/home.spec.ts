@@ -1,4 +1,5 @@
 import {test, expect, type Page} from '@playwright/test';
+import {expectCopied} from './clipboard';
 
 const choose = (page: Page, name: string) => page.getByRole('radiogroup', {name: 'Sample app'}).getByText(name).click();
 const app = (page: Page, name: string) => page.getByRole('group', {name: `${name}, a sample app you can use`});
@@ -42,7 +43,7 @@ test('people can use the sample apps: move a task, book a visit, send a reply', 
 
   await choose(page, 'Clinic');
   const clinic = app(page, 'Clinic');
-  await clinic.getByRole('radio', {name: /\d\d:\d\d/}).first().click({timeout: 30_000, force: true});
+  await clinic.getByText(/^\d\d:\d\d$/).first().click({timeout: 30_000});
   await clinic.getByRole('button', {name: 'Book Hana'}).click();
   await expect(clinic.getByText(/^Hana Mori is booked for 14 Oct 2026/)).toBeVisible();
 
@@ -64,3 +65,13 @@ for (const width of [320, 390, 820]) {
     }
   });
 }
+
+test('the top and the end of the page, and the docs, offer the same one line to set up an app', async ({page, context}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  const copies = page.getByRole('button', {name: 'Copy the setup command'});
+  await expect(copies).toHaveCount(2);
+  for (const copy of await copies.all()) await expectCopied(page, () => copy.click(), text => expect(text).toBe('npx @revido/kit init'));
+  await page.goto('/docs');
+  await expect(page.getByRole('figure', {name: 'setup command', exact: true}).locator('code')).toHaveText('npx @revido/kit init');
+});

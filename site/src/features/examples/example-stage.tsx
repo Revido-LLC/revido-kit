@@ -44,7 +44,7 @@ export function ExampleStage({slug, title, dark}: {slug: WorkflowSlug; title: st
   }, [run]);
   return <section aria-label={`${title}, a working app`} className={styles.demo}>
     <div className={styles.controls}>
-      <SegmentedControl aria-label="Theme" size="lg" value={view.look} onChange={look => setView(now => ({...now, look: look as Look}))} options={[{value: 'own', label: 'Own look'}, {value: 'kit', label: 'Kit default'}, {value: 'other', label: dark ? 'Light' : 'Dark'}]} />
+      <SegmentedControl aria-label="Theme" size="lg" value={view.look} onChange={look => setView(now => ({...now, look: look as Look}))} options={[{value: 'own', label: 'Own theme'}, {value: 'kit', label: 'Kit default'}, {value: 'other', label: dark ? 'Light' : 'Dark'}]} />
       <div className={styles.controlsEnd}>
         <span className={styles.onlyWide}><SegmentedControl aria-label="Size" size="lg" value={size} onChange={setSize} options={SIZES} /></span>
         <Select size="lg" aria-label="State of the data" items={STATES} selectedKey={view.status} onSelectionChange={status => setView(now => ({...now, status: status as AppView['status']}))} />

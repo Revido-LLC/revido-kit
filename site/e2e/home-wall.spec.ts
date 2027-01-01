@@ -35,7 +35,7 @@ test('each control changes the whole wall', async ({page}) => {
   await expect(scope(page)).toHaveClass(/dark/);
 });
 
-test('takes any color, and another look', async ({page}) => {
+test('takes any color, and another theme', async ({page}) => {
   await open(page);
   const primary = await value(page, '--primary');
   await bar(page).getByRole('button', {name: 'Your own brand color'}).click();
@@ -44,7 +44,7 @@ test('takes any color, and another look', async ({page}) => {
   await hex.press('Enter');
   await expect.poll(() => value(page, '--primary')).not.toBe(primary);
   await page.keyboard.press('Escape');
-  await bar(page).getByRole('button', {name: 'Try another look'}).click();
+  await bar(page).getByRole('button', {name: 'Try another theme'}).click();
   await expect.poll(() => value(page, '--primary')).toBe(primary);
 });
 
@@ -67,7 +67,7 @@ test('the parts work', async ({page}) => {
 
   const chat = live.getByRole('group', {name: 'Conversation with a customer'});
   await chat.getByRole('button', {name: 'Send', exact: true}).click();
-  await expect(chat.getByText('Perfect, thank you so much!')).toBeVisible();
+  await expect(chat.getByText('Perfect, thank you so much.')).toBeVisible();
 
   const invoice = live.getByRole('group', {name: 'Invoice', exact: true});
   await expect(invoice).toContainText('4,537.50');

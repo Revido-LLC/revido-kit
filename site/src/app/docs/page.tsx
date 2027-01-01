@@ -3,9 +3,10 @@ import {join} from 'node:path';
 import {Button, Icon, Link} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
 import {BadgeCode} from '../../features/docs/badge-code';
+import {CHECK_RESULT} from '../../features/docs/check-sample';
 import {Code} from '../../features/docs/code';
 import {Command} from '../../features/docs/command';
-import {addDev, inOrder, installKit, KIT, RUN_PROJECT, runKit} from '../../features/docs/commands';
+import {addDev, inOrder, installKit, KIT, RELEASE, RUN_PROJECT, runKit, SET_UP} from '../../features/docs/commands';
 import {asPage} from '../../features/docs/first-screen-code';
 import {OnThisPage, type Part} from '../../features/docs/on-this-page';
 import {ColorStep, DarkPicture, FirstScreenPicture, LanguagePicture, StartPicture} from '../../features/docs/pictures';
@@ -68,24 +69,12 @@ const messages = {
 
 <NextKitProvider locale="nl-NL" messages={messages}>{children}</NextKitProvider>`;
 
-const CHECK_RESULT = `Score 77 of 100: 9 elements in 2 files, 2 findings.
-
-                      Found
-Restyled components       1
-Colors                    1
-
-Restyled components. Use the prop the message names; className is for placement only.
-  app/page.tsx:4:96  restyle  \`Button\` owns shape: rounded-none. Placement classes (width, position, order) are fine; space with the parent's \`gap-*\`.
-
-…`;
-
 const AGENT_PROMPT = `Use ${KIT} for the interface of this project.
 Read https://kit.revido.co/llms.txt first. If the Kit is not set up yet, follow https://kit.revido.co/docs.
 Find a component with "npx ${KIT} find <words>" and read its page with "npx ${KIT} docs <Component>" before you use it.
 Before you finish, run "npx ${KIT} check", fix each new finding, and look at the result in a browser at desktop and phone widths.`;
 
 export default function Docs() {
-  const version = process.env.NEXT_PUBLIC_KIT_VERIFIED_VERSION || undefined;
   const firstScreen = asPage(readFileSync(join(process.cwd(), 'src/features/docs/first-screen.tsx'), 'utf8'));
   return <main id="main-content" tabIndex={-1} className="document">
     <StructuredData data={[docsPageJsonLd(), breadcrumbJsonLd([{name: 'Quickstart', path: '/docs'}])]} />
@@ -104,15 +93,17 @@ export default function Docs() {
         <section id="start" className={styles.part} aria-labelledby="start-title">
           <h2 id="start-title">Start</h2>
           <p className={styles.text}>Run this in your app. You need React 19 and Tailwind CSS v4.</p>
-          <Command label="install command" commands={inOrder(installKit(version), runKit('init'))} />
-          <p className={styles.text}>The first line installs the Kit from the <Link href={`https://www.npmjs.com/package/${KIT}`}>public npm registry</Link>; you need no account. The second sets up your app. It shows every change and asks before it writes.</p>
-          <p className={styles.text}>{version ? 'This is the version used by the component demos on this site.' : 'This installs the newest public release. A component on this site can be newer than that release.'} No app yet? The Next.js starter has all of this done.</p>
+          <Command label="setup command" commands={SET_UP} />
+          <p className={styles.text}>It installs the Kit from the <Link href={`https://www.npmjs.com/package/${KIT}`}>public npm registry</Link> and sets up your app. You need no account. It shows every change and asks before it writes.</p>
+          <p className={styles.text}>You can also install the package yourself, and run the setup after it:</p>
+          <Command label="install command" commands={inOrder(installKit(RELEASE), runKit('init'))} />
+          <p className={styles.text}>{RELEASE ? 'This is the version used by the component demos on this site.' : 'This installs the newest public release. A component on this site can be newer than that release.'} No app yet? The Next.js starter has all of this done.</p>
           <StartPicture />
         </section>
 
         <section id="what-it-did" className={styles.part} aria-labelledby="what-it-did-title">
           <h2 id="what-it-did-title">What it did</h2>
-          <p className={styles.text}>The setup adds a few lines to four files. You can also do it by hand. Does your app have no <code>src</code> folder? Then leave that part out of each path.</p>
+          <p className={styles.text}>The setup adds a few lines to the files below. You can also do it by hand. Does your app have no <code>src</code> folder? Then leave that part out of each path.</p>
           <div className={styles.changes}>
             <div className={styles.change}>
               <div><h3>Styles</h3><p>Colors, sizes and dark mode of the Kit. Tailwind finds the Kit&apos;s classes by itself.</p></div>
@@ -138,7 +129,7 @@ export default function Docs() {
 
         <section id="colors" className={styles.part} aria-labelledby="colors-title">
           <h2 id="colors-title">Choose your colors</h2>
-          <p className={styles.text}>Your brand color is enough. The Kit makes every shade, hover, border and text color from it, for light and dark. Without this step your app has the Kit&apos;s own look.</p>
+          <p className={styles.text}>Your brand color is enough. The Kit makes every shade, hover, border and text color from it, for light and dark. Without this step your app has the Kit&apos;s default theme.</p>
           <ColorStep />
         </section>
 
@@ -198,10 +189,10 @@ export default function Docs() {
           <h3>Search from the command line</h3>
           <p className={styles.text}>Both read the version that is installed in the project.</p>
           <Command label="search commands" commands={inOrder(runKit('find date range'), runKit('docs DateRangePicker'))} />
-          <h3>Or build a page by chatting</h3>
-          <p className={styles.text}>Describe a page, edit the preview, and choose Download React project. You get a Vite project that runs, made from Kit components and synthetic sample data. Run this in it:</p>
+          <h3>Or start from an idea</h3>
+          <p className={styles.text}>Describe a page in the page builder, and it writes a prompt for your coding agent. Or open a starter there and choose Download React project. You get a Vite project that runs, made from Kit components and synthetic sample data. Run this in it:</p>
           <Command label="project commands" commands={RUN_PROJECT} />
-          <div className={styles.actions}><Button variant="outline" href="/build">Start a chat</Button></div>
+          <div className={styles.actions}><Button variant="outline" href="/build">Open the page builder</Button></div>
         </section>
 
         <section id="without-nextjs" className={styles.part} aria-labelledby="without-nextjs-title">

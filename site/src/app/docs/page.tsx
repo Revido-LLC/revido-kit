@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {Button, Icon, Link} from '@revido/kit';
 import {ArrowUpRight} from 'lucide-react';
 import {BadgeCode} from '../../features/docs/badge-code';
+import {CHECK_RESULT} from '../../features/docs/check-sample';
 import {Code} from '../../features/docs/code';
 import {Command} from '../../features/docs/command';
 import {addDev, inOrder, installKit, KIT, RELEASE, RUN_PROJECT, runKit} from '../../features/docs/commands';
@@ -67,17 +68,6 @@ const messages = {
 } satisfies KitMessages;
 
 <NextKitProvider locale="nl-NL" messages={messages}>{children}</NextKitProvider>`;
-
-const CHECK_RESULT = `Score 77 of 100: 9 elements in 2 files, 2 findings.
-
-                      Found
-Restyled components       1
-Colors                    1
-
-Restyled components. Use the prop the message names; className is for placement only.
-  app/page.tsx:4:96  restyle  \`Button\` owns shape: rounded-none. Placement classes (width, position, order) are fine; space with the parent's \`gap-*\`.
-
-…`;
 
 const AGENT_PROMPT = `Use ${KIT} for the interface of this project.
 Read https://kit.revido.co/llms.txt first. If the Kit is not set up yet, follow https://kit.revido.co/docs.

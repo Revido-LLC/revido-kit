@@ -48,8 +48,17 @@ test.describe('every component page, as shipped',()=>{
       await tab.setViewportSize({width,height:900});
       for(const problem of await tab.evaluate(scanStages))problems.push(`${slug} at ${width}px: ${problem}`);
       // The page keeps room free for a preview that is still loading, so nothing below moves when it arrives.
-      const outgrown=await tab.evaluate(()=>{const box=document.querySelector<HTMLElement>('.preview-content');return box&&box.offsetHeight-parseFloat(getComputedStyle(box).minBlockSize)>8?box.querySelector<HTMLElement>('.preview-stage')!.offsetHeight:0;});
-      if(outgrown)problems.push(`${slug} at ${width}px: the preview is ${outgrown}px high and has no room kept for it; set it in preview-heights.ts`);
+      const outgrown=await tab.evaluate(()=>{
+       const box=document.querySelector<HTMLElement>('.preview-content');
+       if(!box)return 0;
+       const canvas=getComputedStyle(box.querySelector('.example-canvas')!);
+       // The height the preview asks for by itself: beside a long list of controls the stage is taller than that.
+       const needed=Math.ceil(box.querySelector('.preview-stage')!.getBoundingClientRect().height+parseFloat(canvas.paddingBlockStart)+parseFloat(canvas.paddingBlockEnd));
+       return needed-parseFloat(getComputedStyle(box).minBlockSize)>8?needed:0;
+      });
+      if(outgrown)problems.push(`${slug} at ${width}px: the stage needs ${outgrown}px and has no room kept for it; set it in stage-room.ts`);
+      // Two small examples share a row; one that scrolls there has grown and must leave compact-examples.ts.
+      for(const name of await tab.evaluate(()=>innerWidth<1024?[]:[...document.querySelectorAll<HTMLElement>('[data-half]')].filter(example=>{const canvas=example.querySelector('.example-canvas')!;return canvas.scrollWidth>canvas.clientWidth;}).map(example=>example.getAttribute('aria-label'))))problems.push(`${slug} at ${width}px: "${name}" no longer fits half a row; take it out of compact-examples.ts`);
       const extra=await overflow(tab);
       if(extra>0)problems.push(`${slug} at ${width}px: the page scrolls sideways by ${extra}px`);
      }
@@ -111,9 +120,10 @@ test.describe('every component page, as shipped',()=>{
  });
 
  test('a code sample that is rewritten after the page loads still scrolls with the keyboard',async({page})=>{
-  // The DataTable sample becomes one long line once its demo has loaded, while its panel keeps the same size.
+  // The DataTable sample is replaced once its demo has loaded, while its panel keeps the same width.
+  await page.setViewportSize({width:375,height:812});
   await page.goto('/components/data-table');
-  const code=page.getByRole('region',{name:'Try the props'}).locator('.example-code pre');
+  const code=page.locator('.doc-preview .example-code pre');
   await expect(code).toContainText('Team members',{timeout:30000});
   expect(await code.evaluate(element=>element.scrollWidth>element.clientWidth)).toBe(true);
   await expect(code).toHaveAttribute('tabindex','0');

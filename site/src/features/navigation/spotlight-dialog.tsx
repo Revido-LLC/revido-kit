@@ -60,7 +60,7 @@ export function SpotlightDialog({components, open, setOpen, theme, toggleTheme}:
   }
 
   const nextMode = theme === 'light' ? 'dark' : 'light';
-  // It opens many times a day, so it is there at once, without a fade.
+  // It opens many times a day, so it is there at once, without a fade. The Kit's Dialog has no option for that.
   return <Dialog aria-label="Search site" size={wide ? 'xl' : 'md'} placement="top" isOpen={open} onOpenChange={setOpen} overlayClassName="transition-none! *:transition-none!">
     <Command label="Search site" className="site-spotlight" shouldFilter={false} vimBindings={false} value={highlighted} onValueChange={setChosen}>
       <div className="spotlight-field">

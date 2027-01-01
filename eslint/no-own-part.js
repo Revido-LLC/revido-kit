@@ -96,11 +96,16 @@ function iconSize(opening) {
 const SHARED = /^(?:className|size|key|ref|id|aria-hidden|data-.+)$/;
 /** In the Kit's Icon already. */
 const ICON_CLASSES = new Set(["shrink-0", "inline-block"]);
+const DISPLAY = /^(?:block|inline|hidden|contents|flex|grid|table|inline-(?:block|flex|grid))$/;
 
 /** `<Inbox className="size-4 text-success" />` as Icon, when it says everything the icon says now. */
 function asIcon(opening, name) {
   const own = attribute(opening, "className") ? plainClasses(opening) : [];
   if (!own || hasSpread(opening) || !opening.selfClosing || !opening.attributes.every((attr) => SHARED.test(attr.name.name))) return undefined;
+  const isHidden = attribute(opening, "aria-hidden");
+  if (isHidden?.value && String(valueOf(isHidden).value) !== "true") return undefined;
+  // A spinner is no icon: `Spinner` is the part for it.
+  if (name.startsWith("Loader") || own.some((each) => bare(each) === "animate-spin")) return undefined;
   const sizes = own.filter((each) => ICON_SIZE.test(bare(each)));
   const steps = sizes.map((each) => /^(?:size|w|h)-(\d+(?:\.\d+)?)$/.exec(each)?.[1]);
   const written = attribute(opening, "size")?.value;
@@ -109,11 +114,21 @@ function asIcon(opening, name) {
   const exact = ICON_SIZES.find(([, each]) => each === (sizes.length ? isSquare && Number(steps[0]) * 4 : Number(pixels)));
   if (!exact) return undefined;
   const rest = own.filter((each) => !sizes.includes(each) && !ICON_CLASSES.has(each));
+  // Only a single color that is a tone by itself can go; two, or one for hover or dark, say more than a tone.
   const color = rest.filter((each) => classifyClass(each) === "color");
-  const tone = color.length === 1 ? EXACT_PROPS.find((each) => each.component === "Icon" && each.class === color[0])?.prop : 'tone="inherit"';
+  if (color.length > 1) return undefined;
+  const tone = color.length ? EXACT_PROPS.find((each) => each.component === "Icon" && each.class === color[0])?.prop : 'tone="inherit"';
   if (!tone || rest.some((each) => !color.includes(each) && ![null, "placement"].includes(classifyClass(each)))) return undefined;
   const others = opening.attributes.filter((attr) => !/^(?:className|size|aria-hidden)$/.test(attr.name.name));
-  return { props: [`as={${name}}`, `size="${exact[0]}"`, tone], others, rest: rest.filter((each) => !color.includes(each)) };
+  return { props: [`as={${name}}`, `size="${exact[0]}"`, tone], others, rest: rest.filter((each) => !color.includes(each)), hasDisplay: own.some((each) => DISPLAY.test(bare(each))) };
+}
+
+/** A bare svg is a block, and Icon stands in the line of the text. In a flex or grid parent that is the same. */
+function isLaidOut(node, kit) {
+  let parent = node.parent.parent;
+  while (/^(?:JSXExpressionContainer|JSXFragment|LogicalExpression|ConditionalExpression)$/.test(parent?.type)) parent = parent.parent;
+  if (parent?.type === "Property") return true;
+  return parent?.type === "JSXElement" && (kit(parent.openingElement) === "Button" || classes(parent.openingElement).some((each) => /^(?:inline-)?(?:flex|grid)$/.test(each)));
 }
 
 /** Parts that give an icon their own size unless it has a size class: for `size={14}` they do not look. */
@@ -190,7 +205,10 @@ const noOwnPart = {
       if (known) return findVariable(sourceCode, node, known.local.name)?.defs[0]?.node === known ? { name: known.local.name } : undefined;
       if (findVariable(sourceCode, node, "Icon")) return undefined;
       const last = fromKit.flatMap((each) => each.specifiers).findLast((each) => each.type === "ImportSpecifier");
-      const write = (fixer) => (last ? fixer.insertTextAfter(last, ", Icon") : fixer.insertTextAfter(imports.at(-1), '\nimport { Icon } from "@revido/kit";'));
+      const before = imports.at(-1);
+      const quote = before.source.raw[0];
+      const line = `${sourceCode.text.includes("\r\n") ? "\r\n" : "\n"}import { Icon } from ${quote}@revido/kit${quote}${sourceCode.getText(before).endsWith(";") ? ";" : ""}`;
+      const write = (fixer) => (last ? fixer.insertTextAfter(last, ", Icon") : fixer.insertTextAfter(before, line));
       return { name: "Icon", write };
     }
 
@@ -199,11 +217,14 @@ const noOwnPart = {
       const icon = sourceCode.getCommentsInside(node).length ? undefined : asIcon(node, name);
       if (!icon) return {};
       const size = attribute(node, "size");
-      const fate = size && !classes(node).some((each) => ICON_SIZE.test(bare(each))) ? sizeFate(node, (opening) => kitComponent(sourceCode, opening, importSources)) : "kept";
+      const kit = (opening) => kitComponent(sourceCode, opening, importSources);
+      // Only a `size-*` class is stronger than the size a part gives its icons.
+      const fate = classes(node).some((each) => bare(each).startsWith("size-")) ? "kept" : sizeFate(node, kit);
       // The Button sizes it already, so the prop can go and nothing moves.
-      if (fate === "ignored") return { fix: (fixer) => fixer.removeRange([sourceCode.getTokenBefore(size).range[1], size.range[1]]) };
+      if (fate === "ignored" && size && !classes(node).some((each) => ICON_SIZE.test(bare(each)))) return { fix: (fixer) => fixer.removeRange([sourceCode.getTokenBefore(size).range[1], size.range[1]]) };
       const part = fate === "kept" ? kitIcon(node) : undefined;
       if (!part) return {};
+      if (!icon.hasDisplay && !isLaidOut(node, kit)) icon.rest.unshift("block");
       const text = [part.name, ...icon.props, ...icon.others.map((attr) => sourceCode.getText(attr)), ...(icon.rest.length ? [`className="${icon.rest.join(" ")}"`] : [])].join(" ");
       return remedy(context, "useIcon", {}, (fixer) => [...(part.write ? [part.write(fixer)] : []), fixer.replaceText(node, `<${text} />`)]);
     }

@@ -74,9 +74,9 @@ new RuleTester({ languageOptions }).run("no-own-part", noOwnPart as never, {
     { code: "<div><Avatar name={person.name} src={person.src} /><span className=\"truncate\">{person.name}</span></div>", messageId: "person" },
     { code: "<div>\n  <Avatar name={task.owner?.name} />\n  {task.owner.name}\n</div>", messageId: "person" },
     { code: '<div><Avatar name="Ada" /><p><b>Ada</b></p></div>', messageId: "person" },
-    { code: '<Inbox className="size-4" />', messageId: "iconSize", icon: '<Icon as={Inbox} size="md" tone="inherit" />' },
+    { code: '<Inbox className="size-4" />', messageId: "iconSize", icon: '<Icon as={Inbox} size="md" tone="inherit" className="block" />' },
     { code: '<Inbox className={cn("md:h-5", muted)} />', messageId: "iconSize" },
-    { code: "<Inbox size={20} />", messageId: "iconSize", icon: '<Icon as={Inbox} size="lg" tone="inherit" />' },
+    { code: "<Inbox size={20} />", messageId: "iconSize", icon: '<Icon as={Inbox} size="lg" tone="inherit" className="block" />' },
   ].map(({ code, messageId, icon }) => ({ code: kit + code, errors: [{ messageId, ...(icon ? { suggestions: [{ messageId: "useIcon", output: kit + icon }] } : {}) }] })),
 });
 
@@ -92,32 +92,37 @@ describe("no-own-part", () => {
   const upgraded = (code: string) => new Linter().verifyAndFix(code, { plugins: { kit: { rules: { own: noOwnPart as never } } }, rules: { "kit/own": "error" }, settings: { "revido-kit/upgrade": true }, languageOptions }).output;
 
   it.each([
-    ['<Inbox className="size-4 shrink-0 text-muted-foreground order-1" aria-hidden />', '<Icon as={Inbox} size="md" tone="tertiary" className="order-1" />'],
-    ['<Inbox key="a" className="h-5 w-5 animate-pulse" data-x="1" />', '<Icon as={Inbox} size="lg" tone="inherit" key="a" data-x="1" className="animate-pulse" />'],
-    ['<Inbox size="12" className="text-success" />', '<Icon as={Inbox} size="xs" tone="success" />'],
+    ['<Inbox className="size-4 shrink-0 text-muted-foreground order-1" aria-hidden />', '<Icon as={Inbox} size="md" tone="tertiary" className="block order-1" />'],
+    ['<Inbox key="a" className="h-5 w-5 animate-pulse" data-x="1" />', '<Icon as={Inbox} size="lg" tone="inherit" key="a" data-x="1" className="block animate-pulse" />'],
+    ['<Inbox size="12" className="text-success" />', '<Icon as={Inbox} size="xs" tone="success" className="block" />'],
+    ['<p className="flex gap-2"><Inbox className="size-4" /> New</p>', '<p className="flex gap-2"><Icon as={Inbox} size="md" tone="inherit" /> New</p>'],
+    ['<Inbox className="hidden size-4 md:block" />', '<Icon as={Inbox} size="md" tone="inherit" className="hidden md:block" />'],
     ['<Button size="icon"><Inbox size={16} /></Button>', '<Button size="icon"><Icon as={Inbox} size="md" tone="inherit" /></Button>'],
     ['<Button size="sm"><Inbox className="size-4" /></Button>', '<Button size="sm"><Icon as={Inbox} size="md" tone="inherit" /></Button>'],
     // The Button gives it 16px whatever the prop says.
     ["<Button>{on && <Inbox size={14} aria-hidden />} Save</Button>", "<Button>{on && <Inbox aria-hidden />} Save</Button>"],
     ['x = { kind: "icon", icon: <Inbox size={16} /> }', 'x = { kind: "icon", icon: <Icon as={Inbox} size="md" tone="inherit" /> }'],
-    ["<ul>{rows.map((row) => <li><Inbox size={16} /></li>)}</ul>", '<ul>{rows.map((row) => <li><Icon as={Inbox} size="md" tone="inherit" /></li>)}</ul>'],
+    ["<ul>{rows.map((row) => <li><Inbox size={16} /></li>)}</ul>", '<ul>{rows.map((row) => <li><Icon as={Inbox} size="md" tone="inherit" className="block" /></li>)}</ul>'],
   ])("turns %s into Icon during an upgrade", (code, icon) => expect(upgraded(kit + code)).toBe(kit + icon));
 
   it.each([
     '<Inbox className="size-[18px]" />', '<Inbox className="size-7" />', '<Inbox className="size-4 md:size-5" />', '<Inbox className="w-4" />', '<Inbox className="size-4 text-orange-500" />',
     '<Inbox className="size-4 opacity-50" />', '<Inbox className={cn("size-4", muted)} />', '<Inbox className="size-4" strokeWidth={2} />', '<Inbox className="size-4" {...rest} />', '<Inbox className="size-4" /* why */ />',
+    '<Inbox className="size-4 fill-warning text-warning" />', '<Inbox className="size-4 text-muted-foreground hover:text-foreground" />', '<Inbox className="size-4 text-success dark:text-warning" />',
+    '<Inbox className="size-4 animate-spin" />', "<Inbox size={16} aria-hidden={false} />", '<Button size="sm"><Inbox className="w-4 h-4" /></Button>',
     "<Button size={size}><Inbox size={14} /></Button>", "<Row><Inbox size={14} /></Row>", "<Badge icon={<Inbox size={14} />} />", "x = { icon: <Inbox size={14} /> }",
   ])("leaves %s to a person", (code) => expect(upgraded(kit + code)).toBe(kit + code));
 
   it("imports Icon once, and not over another Icon", () => {
     const lucide = 'import { Inbox } from "lucide-react";\n';
-    const two = '<><Inbox className="size-4" /><Inbox className="size-5" /></>';
-    const icons = '<><Icon as={Inbox} size="md" tone="inherit" /><Icon as={Inbox} size="lg" tone="inherit" /></>';
+    const two = '<div className="flex"><Inbox className="size-4" /><Inbox className="size-5" /></div>';
+    const icons = '<div className="flex"><Icon as={Inbox} size="md" tone="inherit" /><Icon as={Inbox} size="lg" tone="inherit" /></div>';
     expect(upgraded(`import { Button } from "@revido/kit";\n${lucide}${two}`)).toBe(`import { Button, Icon } from "@revido/kit";\n${lucide}${icons}`);
     expect(upgraded(lucide + two)).toBe(`${lucide}import { Icon } from "@revido/kit";\n${icons}`);
+    expect(upgraded("import { Inbox } from 'lucide-react'\r\nexport const A = () => <Inbox className=\"block size-4\" />")).toBe("import { Inbox } from 'lucide-react'\r\nimport { Icon } from '@revido/kit'\r\nexport const A = () => <Icon as={Inbox} size=\"md\" tone=\"inherit\" className=\"block\" />");
     const taken = `${lucide}import { Icon } from "./icon";\n${two}`;
     expect(upgraded(taken)).toBe(taken);
     const renamed = `import { Icon as KitIcon } from "@revido/kit";\n${lucide}<Inbox className="size-4" />`;
-    expect(upgraded(renamed)).toContain('<KitIcon as={Inbox} size="md" tone="inherit" />');
+    expect(upgraded(renamed)).toContain('<KitIcon as={Inbox} size="md" tone="inherit" className="block" />');
   });
 });

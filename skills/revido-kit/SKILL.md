@@ -55,7 +55,7 @@ Use the Kit primitive and semantic props directly instead of custom wrappers, SV
 | An icon with a size | `<Icon as={Check} size="sm" />`: xs 12, sm 14, md 16, lg 20, xl 24px; inside a Button or MenuItem leave the size out | `<Check className="size-4" />`, `<Check size={16} />` |
 | A list that can be empty | `DataTable` / `DataGrid` with `emptyState={<EmptyState density="compact" icon="inbox" title="No invoices yet" description="…" />}`, `ListView` with `renderEmptyState` | The bare "No rows" |
 | A field or icon button without visible words | `aria-label="Search orders"`; a placeholder or a tooltip is no name | `<TextField placeholder="Search" />` |
-| An error under a field | `errorMessage={errors.name}` with `isInvalid={Boolean(errors.name)}` | `errorMessage` alone: it never shows |
+| An error under a field | `errorMessage={errors.name}` with `isInvalid={Boolean(errors.name)}` | `errorMessage` alone: it never shows. Clear the error when the value changes, or the form cannot be sent |
 | A link that opens a new tab or downloads | `<Button href="…" reloadDocument target="_blank">` | `target` without `reloadDocument`: it does nothing |
 | Spacing between siblings | Parent `flex` / `grid` with `gap-*`; let `Card` / `Page` own padding | `mt-*`, `mb-*`, `mx-*`, `space-y-*`, or `p-0` resets on `CardHeader` / `CardContent` |
 

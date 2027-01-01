@@ -157,7 +157,7 @@ export const RESTYLE_HINTS = [
 ];
 
 /**
- * Classes with a prop that looks exactly the same. `isVisible` marks a prop that brings a little more, such as the
+ * Classes with a prop that looks exactly the same. Card is not among them: its `padding` also spaces and reshapes what is inside. `isVisible` marks a prop that brings a little more, such as the
  * stroke of an icon size: `revido upgrade` and the editor offer that one, `eslint --fix` does not make it unasked.
  */
 export const EXACT_PROPS = [
@@ -165,8 +165,6 @@ export const EXACT_PROPS = [
   { component: "Label", class: "text-body", prop: 'size="md"' },
   { component: "Label", class: "text-muted-foreground", prop: 'tone="muted"' },
   { component: "Label", class: "text-foreground-tertiary", prop: 'tone="muted"' },
-  { component: "Card", class: "p-3", prop: 'padding="sm"', gap: "gap-3" },
-  { component: "Card", class: "p-4", prop: 'padding="md"', gap: "gap-4" },
   ...[["3", "xs"], ["3.5", "sm"], ["4", "md"], ["5", "lg"], ["6", "xl"]].map(([step, size]) => ({ component: "Icon", class: `size-${step}`, prop: `size="${size}"`, isVisible: true })),
   ...[["foreground-secondary", "secondary"], ["foreground-tertiary", "tertiary"], ["muted-foreground", "tertiary"], ["primary-text", "primary"], ["success", "success"], ["warning", "warning"], ["destructive", "danger"], ["info", "info"]]
     .map(([token, tone]) => ({ component: "Icon", class: `text-${token}`, prop: `tone="${tone}"` })),

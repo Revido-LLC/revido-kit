@@ -9,7 +9,7 @@ RuleTester.it = it;
 RuleTester.itOnly = it.only;
 
 const languageOptions = { ecmaVersion: "latest", sourceType: "module", parserOptions: { ecmaFeatures: { jsx: true } } } as const;
-const kit = 'import { Button, Checkbox, DataGrid, DataTable, Dialog, DialogBody, DialogHeader, DialogTitle, DialogTrigger, EmptyState, Icon, Input, Label, ListRow, ListView, Radio, RadioGroup, SearchField, Select, SelectItem, Sheet, Switch, Tabs, TextField, TextField as Field, Tooltip } from "@revido/kit";\nimport { Trash2 } from "lucide-react";\nimport { Row } from "./row";\n';
+const kit = 'import { Button, Checkbox, DataGrid, DataTable, Dialog, DialogBody, DialogHeader, DialogTitle, DialogTrigger, EmptyState, Icon, Input, Label, ListRow, ListView, Radio, RadioGroup, SearchField, Select, SelectItem, Sheet, Switch, Tab, TabList, Tabs, TextField, TextField as Field, Tooltip } from "@revido/kit";\nimport { Trash2 } from "lucide-react";\nimport { Row } from "./row";\nimport { COUNTRIES } from "./countries";\n';
 
 new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
   valid: [
@@ -20,7 +20,6 @@ new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
     "<label>Name <TextField /></label>",
     "<TextField {...field} />",
     '<Row label="Name"><TextField /></Row>',
-    "<RadioGroup><Label>Plan</Label><Radio value=\"a\">A</Radio></RadioGroup>",
     "<RadioGroup>{children}</RadioGroup>",
     "<RadioGroup><Row /></RadioGroup>",
     "<Checkbox>Send a copy</Checkbox>",
@@ -43,7 +42,12 @@ new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
     "function List({ rows }) { if (none) return <EmptyState title=\"None\" />; return <DataTable data={rows} />; }",
     '<ListView aria-label="Settings"><ListRow title="Name" /><ListRow title="Email" /></ListView>',
     'const SECTIONS = ["a", "b"]; <ListView aria-label="Sections">{SECTIONS.map((each) => <ListRow key={each} title={each} />)}</ListView>',
+    "<DataTable data={COUNTRIES} />",
+    "const List = ({ rows, total }) => total === 0 ? <NoResults /> : <DataTable data={rows} />;",
     // State.
+    '<Tabs selectedKey={path}><TabList aria-label="Views"><Tab id="/a" href="/a">A</Tab></TabList></Tabs>',
+    "<Tabs selectedKey={path}><TabList aria-label=\"Views\">{views.map((view) => <Tab key={view.id} {...view} />)}</TabList></Tabs>",
+    "const Passed = (props) => <TextField label=\"Name\" value={props.value} defaultValue={props.defaultValue} onChange={props.onChange} />;",
     '<TextField label="Name" value={name} onChange={setName} />',
     '<TextField label="Name" value={name} isReadOnly />',
     '<TextField label="Name" value={undefined} />',
@@ -58,12 +62,14 @@ new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
     '<TextField label="Name" name="name" errorMessage={errors.name} />',
     '<Button disabled={!ready} disabledReason="Fill in the name first">Save</Button>',
     '<Button href="/file.pdf" reloadDocument target="_blank">Open</Button>',
+    '<Button href="/a" target="_self">Open</Button>',
     '<Button asChild target="_blank"><a href="/">Home</a></Button>',
   ].map((code) => kit + code).concat(["<TextField />", '<DataTable data={rows} />']),
   invalid: [
     { code: '<TextField placeholder="Name" />', messageId: "name" },
     { code: "<Field />", messageId: "name" },
     { code: "<div><p>Plan</p><RadioGroup>{plans.map((plan) => <Radio key={plan} value={plan}>{plan}</Radio>)}</RadioGroup></div>", messageId: "name" },
+    { code: "<RadioGroup><Label>Plan</Label><Radio value=\"a\">A</Radio></RadioGroup>", messageId: "name" },
     { code: "<Select><SelectItem id=\"a\">A</SelectItem></Select>", messageId: "name" },
     { code: "<Checkbox isSelected={on} onChange={setOn} />", messageId: "name" },
     { code: "<Switch />", messageId: "name" },
@@ -74,15 +80,18 @@ new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
     { code: "<Dialog isOpen={open} onOpenChange={setOpen}><DialogBody><p>Text</p></DialogBody></Dialog>", messageId: "name" },
     { code: "const List = ({ rows }) => <DataTable data={rows} />;", messageId: "empty" },
     { code: "<DataGrid data={rows} />", messageId: "empty" },
+    { code: "const List = ({ rows, isLoading }) => isLoading ? <Row /> : <DataTable data={rows} />;", messageId: "empty" },
     { code: '<ListView aria-label="Tasks" items={tasks}>{(task) => <ListRow title={task.title} />}</ListView>', messageId: "empty" },
     { code: '<ListView aria-label="Tasks">{tasks.map((task) => <ListRow key={task.id} title={task.title} />)}</ListView>', messageId: "empty" },
     { code: '<TextField label="Name" value={name} />', messageId: "dead" },
     { code: "<Switch isSelected={on}>Mail</Switch>", messageId: "dead" },
-    { code: "<Tabs selectedKey={tab} />", messageId: "dead" },
+    { code: '<Tabs selectedKey={tab}><TabList aria-label="Views"><Tab id="a">A</Tab></TabList></Tabs>', messageId: "dead" },
     { code: "<Sheet isOpen={open}><Row /></Sheet>", messageId: "dead" },
     { code: '<TextField label="Name" value={name} defaultValue="Ada" onChange={setName} />', messageId: "both" },
     { code: '<TextField label="Name" errorMessage="Enter a name." />', messageId: "error" },
     { code: '<TextField label="Name" errorMessage={NAME_ERROR} />', messageId: "error" },
+    { code: '<TextField label="Name" errorMessage={formatError} />', messageId: "error" },
+    { code: '<Button href="/a.pdf" target={target}>Open</Button>', messageId: "link" },
     { code: '<TextField label="Name" errorMessage={errors.name} />', messageId: "error", suggestion: ["addInvalid", '<TextField label="Name" errorMessage={errors.name} isInvalid={Boolean(errors.name)} />'] },
     { code: '<TextField label="Name" errorMessage={bad ? "Enter a name." : undefined} />', messageId: "error", suggestion: ["addInvalid", '<TextField label="Name" errorMessage={bad ? "Enter a name." : undefined} isInvalid={Boolean(bad)} />'] },
     { code: '<Button disabledReason="Not yet">Save</Button>', messageId: "reason" },
@@ -96,13 +105,13 @@ new RuleTester({ languageOptions }).run("no-misuse", noMisuse as never, {
 });
 
 describe("no-misuse", () => {
-  it("gives every repair as a fix during an upgrade", () => {
+  it("fixes a link during an upgrade, and never makes a field invalid by itself", () => {
     const code = `${kit}<Button href="/a.pdf" target="_blank">Open</Button>;<TextField label="Name" errorMessage={error} />;`;
     const config = { plugins: { kit: { rules: { misuse: noMisuse as never } } }, rules: { "kit/misuse": "error" as const }, languageOptions };
     expect(new Linter().verifyAndFix(code, config).fixed).toBe(false);
     const { output } = new Linter().verifyAndFix(code, { ...config, settings: { "revido-kit/upgrade": true } });
     expect(output).toContain('target="_blank" reloadDocument>');
-    expect(output).toContain("isInvalid={Boolean(error)}");
+    expect(output).not.toContain("isInvalid");
   });
 });
 

@@ -27,11 +27,12 @@ export function importSource(sourceCode, node, name) {
   return def?.type === "ImportBinding" ? { source: def.parent.source.value, imported: def.node.imported?.name ?? def.node.imported?.value ?? "default" } : undefined;
 }
 
-/** The classes of a plain `className="…"`, or undefined when a part of them is worked out somewhere else. */
+/** The classes of a plain `className="…"` that can be written again between double quotes, or undefined. */
 export const plainClasses = (opening) => {
-  const value = attribute(opening, "className")?.value;
-  const literal = value?.type === "JSXExpressionContainer" ? value.expression : value;
-  return literal?.type === "Literal" && typeof literal.value === "string" ? classTokens(literal) : undefined;
+  const literal = valueOf(attribute(opening, "className"));
+  if (literal?.type !== "Literal" || typeof literal.value !== "string") return undefined;
+  const isSame = literal.raw.slice(1, -1) === literal.value && !/["\\]|&\w+;/.test(literal.value);
+  return isSame ? classTokens(literal) : undefined;
 };
 
 /** Writes these props in place of an attribute, with what is left of its classes. */

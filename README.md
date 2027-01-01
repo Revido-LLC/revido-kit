@@ -262,11 +262,13 @@ Run it in CI next to your tests; it exits with 1 when something new came in:
 After an update of the Kit, `npx @revido/kit upgrade` does the work that has one answer. It rewrites old import paths, and
 repairs what the [lint rules](#lint) find and can repair without a choice: a size on a Lucide icon becomes `Icon`, a class
 with an equal prop becomes that prop, an icon button gets the words of its tooltip as its name, and `w-[320px]` becomes
-`w-80`. It needs a clean git tree (`--force` skips that), `--dry-run` only shows what it would do, and it respects rules
-your app turned off. What needs words or a decision is counted, and `check --all` lists it.
+`w-80`, the same size at the usual root of 16px. It needs a clean git tree (`--force` skips that), `--dry-run` only shows what
+it would do, and it respects the rules and lines your app turned off. What needs words or a decision is counted, and
+`check --all` lists it.
 
-Read the changes before you commit them. Three kinds can be seen: an `Icon` has the line weight of the Kit, a little thinner than
-Lucide's own, an `errorMessage` that never showed now shows when there is an error, and a `Button` with `target="_blank"` really opens a new tab.
+Read the changes before you commit them. Three kinds can be seen: an `Icon` has the line weight of the Kit, a little thinner
+than Lucide's own; text in `text-primary` gets the text shade of that color, which is easier to read; and a `Button` with
+`target="_blank"` really opens a new tab.
 
 ## Lint
 
@@ -345,7 +347,8 @@ sure: an element with `{...props}`, or a part of your own around it, is left alo
 | A prop that does nothing where it stands: `errorMessage` without `isInvalid`, `disabledReason` without `disabled`, `target` without `reloadDocument`, `value` beside `defaultValue` | The prop it waits for |
 
 `eslint --fix` makes the repairs that change nothing people see. The others are suggestions in your editor, and
-[`revido upgrade`](#upgrade) makes them all at once.
+[`revido upgrade`](#upgrade) makes those with one answer. `isInvalid` stays a suggestion: an invalid field also stops its form
+from being sent, so clear the error when people change the value.
 
 ## For coding agents
 

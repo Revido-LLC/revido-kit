@@ -4,7 +4,7 @@
 // their own rule, `revido-kit/no-margin`. Only static strings are checked.
 
 import { classStrings, classTokens } from "./class-strings.js";
-import { attribute, hasSpread, inPlaceOf, plainClasses, shown } from "./jsx.js";
+import { attribute, hasSpread, inPlaceOf, plainClasses } from "./jsx.js";
 import { kitComponent } from "./kit-import.js";
 import { remedy } from "./remedy.js";
 import { DEFAULT_KIT_SOURCES, EXACT_PROPS, findRestyle, restyleGroup } from "./restyle.js";
@@ -24,15 +24,6 @@ function exactProps(component, opening) {
   if (!found.length || new Set(found.map(({ prop }) => prop.split("=")[0])).size !== found.length) return undefined;
   if (component === "Button" && attribute(opening, "variant")?.value?.value === "link") return undefined;
   const gone = found.map((each) => each.class);
-  if (component === "Card") {
-    // The padding of a Card comes with a gap between its children, and takes the padding of its own parts away.
-    const gaps = all.filter((each) => /^gap-/.test(each));
-    const [only, ...more] = shown(opening.parent.children);
-    const isAlone = only?.type === "JSXElement" && !more.length && /^[a-z]/.test(only.openingElement.name.name ?? "");
-    if (all.some((each) => /(?:^|:)p[trblxyse]?-/.test(each) && !gone.includes(each)) || /^Card[A-Z]/.test(only?.openingElement?.name.name ?? "")) return undefined;
-    if (!(gaps.length ? gaps.length === 1 && gaps[0] === found[0].gap && opening.parent.children.every((child) => !/^Card[A-Z]/.test(child.openingElement?.name.name ?? "")) : isAlone)) return undefined;
-    gone.push(...gaps);
-  }
   return { props: found.map(({ prop }) => prop), rest: all.filter((each) => !gone.includes(each)), isVisible: found.some((each) => each.isVisible) };
 }
 
@@ -83,7 +74,8 @@ const noKitRestyle = {
             const group = restyleGroup(component, cls, all);
             if (group && group !== "placement" && !groups.includes(group)) groups.push(group);
           }
-          const exact = exactProps(component, node);
+          // A comment beside the classes would be lost.
+          const exact = sourceCode.getCommentsInside(attr).length ? undefined : exactProps(component, node);
           const fix = exact && inPlaceOf(attr, exact.props, exact.rest);
           context.report({
             node: attr,

@@ -9,7 +9,6 @@ import { findKitStylesheet, installCommand } from "../commands/init";
 import type { Counts } from "./baseline";
 import { UPGRADE_SETTING } from "../../../eslint/remedy.js";
 import { CHECK_RULES, ESLINT_RULES, kitRule, type CheckRule, type CheckRuleId } from "./rules";
-import { exactSize } from "./exact-size";
 import { flaggedPlaces, type ElementRange } from "./score";
 
 export interface Finding {
@@ -140,11 +139,11 @@ const isActive = (rule: CheckRule, rules: Partial<Linter.RulesRecord>): boolean 
 
 /**
  * With `fix`, the findings are the ones that stay after every repair a Kit rule knows, and `repaired` holds the new
- * text of the files. `sizes` also writes exact pixel sizes as steps. That leaves the writing, and the question whether to write, to the command.
+ * text of the files. That leaves the writing, and the question whether to write, to the command.
  */
-export async function lintApp(cwd: string, paths: string[], fix?: { sizes: boolean }): Promise<LintReport> {
+export async function lintApp(cwd: string, paths: string[], options: { fix?: boolean } = {}): Promise<LintReport> {
   try {
-    return await lint(cwd, paths, fix);
+    return await lint(cwd, paths, options.fix ?? false);
   } catch (error) {
     // The app's ESLint config loads a package that is not there, as right after `revido init`.
     const missing = (error as NodeJS.ErrnoException).code === "ERR_MODULE_NOT_FOUND" ? /^Cannot find package '([^']+)'/.exec((error as Error).message)?.[1] : undefined;
@@ -153,7 +152,7 @@ export async function lintApp(cwd: string, paths: string[], fix?: { sizes: boole
   }
 }
 
-async function lint(cwd: string, paths: string[], fix?: { sizes: boolean }): Promise<LintReport> {
+async function lint(cwd: string, paths: string[], fix: boolean): Promise<LintReport> {
   const Eslint = (await fromApp(cwd, "eslint"))?.ESLint as (typeof ESLint) | undefined;
   if (!Eslint) throw new Error(`The check uses ESLint. Install it: ${installCommand(cwd, ["eslint", "eslint-plugin-better-tailwindcss", "typescript-eslint"])}`);
   const version = String((Eslint as { version?: string }).version ?? "");
@@ -173,12 +172,12 @@ async function lint(cwd: string, paths: string[], fix?: { sizes: boolean }): Pro
       ...(hasConfig ? {} : { overrideConfigFile: true }),
       overrideConfig: [
         ...extra,
-        { plugins: { "revido-check": { rules: { elements: counter, "exact-size": exactSize } } }, rules: { "revido-check/elements": "error", ...(fix?.sizes ? { "revido-check/exact-size": "error" } : {}) } },
+        { plugins: { "revido-check": { rules: { elements: counter } } }, rules: { "revido-check/elements": "error" } },
         ...(fix ? [{ settings: { [UPGRADE_SETTING]: true } }] : []),
       ],
       // Only the Kit's rules: an app's other rules are its own business, and slow.
-      ruleFilter: ({ ruleId }) => ruleId.startsWith("revido-check/") || ESLINT_RULES.has(ruleId),
-      ...(fix ? { fix: ({ ruleId, message }: Linter.LintMessage) => ruleId === "revido-check/exact-size" || kitRule(ruleId, message) !== undefined } : {}),
+      ruleFilter: ({ ruleId }) => ruleId === "revido-check/elements" || ESLINT_RULES.has(ruleId),
+      ...(fix ? { fix: ({ ruleId, message }: Linter.LintMessage) => kitRule(ruleId, message) !== undefined } : {}),
     });
     /** The rules for a file, when the Kit's are among them. */
     const kitRules = async (file: string): Promise<Partial<Linter.RulesRecord> | undefined> => {
@@ -207,7 +206,8 @@ async function lint(cwd: string, paths: string[], fix?: { sizes: boolean }): Pro
     const file = relative(cwd, result.filePath).split(sep).join("/");
     const { ranges, lineStarts } = elements.get(result.filePath) ?? { ranges: [], lineStarts: [] };
     const offsets: number[] = [];
-    if (result.output !== undefined) report.repaired.push({ file, text: result.output });
+    // A repair that ESLint cannot read back is no repair.
+    if (result.output !== undefined && !result.messages.some(({ fatal }) => fatal)) report.repaired.push({ file, text: result.output });
     for (const { ruleId, message, line, column, fatal } of result.messages) {
       if (fatal) report.unreadable.push({ file, line: line ?? 1, message });
       const rule = kitRule(ruleId, message);

@@ -38,11 +38,13 @@ function isPlainText(node) {
 /** A condition that holds only while there is an error, read without running anything: `errors.name`, `hasError && "…"`, `bad ? "…" : undefined`. */
 function isConditionalError(node) {
   if (node?.type === "ChainExpression") return isConditionalError(node.expression);
-  if (node?.type === "Identifier") return /error|issue|problem/i.test(node.name) && !/^[A-Z\d_]+$/.test(node.name);
-  if (node?.type === "MemberExpression") return !node.computed && /error|issue|problem/i.test(pathOf(node));
+  if (node?.type === "Identifier") return isErrorName(node.name);
+  if (node?.type === "MemberExpression") return !node.computed && isErrorName(pathOf(node));
   if (node?.type === "LogicalExpression") return node.operator === "&&" && isStill(node.left) && isPlainText(node.right);
   return node?.type === "ConditionalExpression" && isStill(node.test) && isPlainText(node.consequent) && isNothing(node.alternate);
 }
+/** `error` and `errors.name`, not a constant and not a function such as `formatError`. */
+const isErrorName = (name) => /error|issue|problem/i.test(name) && !/^[A-Z\d_]+$/.test(name) && !/(?:^|\.)(?:format|get|render|to|make|create|show|on|has|is)[A-Z]\w*$/.test(name);
 const isNothing = (node) => (node.type === "Identifier" && node.name === "undefined") || (node.type === "Literal" && !node.value);
 /** No call in it, so writing it twice changes nothing. */
 const isStill = (node) => {
@@ -63,10 +65,9 @@ const noMisuse = {
       empty: "No empty state: `{{component}}` {{silence}} when there are no rows. Say what belongs here and how to add it: `{{prop}}={{example}}`.",
       dead: "Dead control: `{{component}}` has `{{state}}` but no `{{handler}}`, so it never changes when people use it. Add `{{handler}}`, or use `{{initial}}` when the app does not need the value.",
       both: "No effect: `{{initial}}` does nothing beside `{{state}}`. Keep `{{state}}` with `{{handler}}`, or only `{{initial}}`.",
-      error: "No effect: `{{component}}` shows `errorMessage` only while it is invalid. Add `isInvalid={Boolean({{error}})}`.",
+      error: "No effect: `{{component}}` shows `errorMessage` only while it is invalid. Add `isInvalid={Boolean({{error}})}`, and clear the error when people change the value.",
       reason: "No effect: `disabledReason` shows only on a disabled button. Add `disabled` with the condition.",
       link: "No effect: `{{prop}}` {{need}}.",
-      addName: "Name the button after its tooltip",
       addInvalid: "Add `isInvalid`",
       addReload: "Add `reloadDocument`",
     },
@@ -149,8 +150,9 @@ const noMisuse = {
         if (shown(node.children).length || attribute(opening, "children") || has(opening, AT_REST.slice(-2))) return;
         hint = "Put the words inside it, or add an `aria-label`.";
       } else if (NAMED_GROUPS.includes(component)) {
-        const inside = elementsIn(node.children, (each) => /^(?:Radio|Checkbox)/.test(kit(each) ?? ""));
-        if (!inside || inside.some((each) => kit(each) === "Label")) return;
+        // A `Label` among the choices names none of them: the group takes its name only from its own props.
+        if (!elementsIn(node.children, (each) => /^(?:Radio|Checkbox)/.test(kit(each) ?? ""))) return;
+        hint = "Add `label`, or `aria-label` when the words are already above it. A `Label` inside does not name the group.";
       } else if (shown(node.children).some((child) => child.type !== "JSXElement" || !/Item$|Section$/.test(kit(child) ?? "")) && !["Select", "ComboBox", "MultiComboBox"].includes(component)) return;
       else if (attribute(opening, "placeholder")) hint = "A placeholder is gone as soon as people type. Add `label`, or `aria-label` with the same words.";
       context.report({ node: opening, messageId: "name", data: { component, hint } });
@@ -173,14 +175,20 @@ const noMisuse = {
         const definition = findVariable(sourceCode, node, value.name)?.defs[0];
         if (definition?.type === "Variable" && definition.parent.kind === "const" && definition.node.id.type === "Identifier") value = plain(definition.node.init);
       }
+      // A list from another file can be a fixed one.
+      if (value?.type === "Identifier" && importSource(sourceCode, value, value.name)) return true;
       return value?.type === "ArrayExpression" && value.elements.some((each) => each && each.type !== "SpreadElement");
     }
 
-    /** The screen shows an EmptyState of its own beside the list, or asks for the number of rows first. */
+    /** The screen shows something else without rows: an EmptyState beside the list, a look at the number of rows, or a condition around it. */
     function handlesEmpty(node) {
       let outer = null;
-      for (const parent of ancestors(node)) if (isFunction(parent) || parent.type === "FunctionDeclaration") outer = parent;
-      return /<\w*Empty|\.(?:length|size)\b/.test(outer ? sourceCode.getText(outer) : "");
+      for (const parent of ancestors(node)) {
+        if (isFunction(parent) || parent.type === "FunctionDeclaration") outer = parent;
+        const test = parent.type === "ConditionalExpression" ? parent.test : parent.type === "LogicalExpression" ? parent.left : undefined;
+        if (test && !/load|pending|fetching|busy/i.test(sourceCode.getText(test))) return true;
+      }
+      return /<(?:\w*Empty|No[A-Z])|\.(?:length|size)\b/.test(outer ? sourceCode.getText(outer) : "");
     }
 
     function checkEmpty(node, component) {
@@ -200,7 +208,13 @@ const noMisuse = {
     }
 
     /** A wrapper hands on both props, and its user gives one of them. */
-    const isPassedOn = (value) => value?.type === "Identifier" && findVariable(sourceCode, value, value.name)?.defs[0]?.type === "Parameter";
+    const isPassedOn = (value) => (value?.type === "MemberExpression" ? isPassedOn(value.object) : value?.type === "Identifier" && findVariable(sourceCode, value, value.name)?.defs[0]?.type === "Parameter");
+
+    /** Tabs that are links: the address changes them, not a handler. */
+    function areLinks(node) {
+      const inside = elementsIn(node.children);
+      return !inside || inside.some((each) => kit(each) === "Tab" && (hasSpread(each.openingElement) || attribute(each.openingElement, "href")));
+    }
 
     function checkState(node, component) {
       const opening = node.openingElement;
@@ -211,6 +225,7 @@ const noMisuse = {
         if (opening.attributes.some((attr) => CHANGES.test(attr.name.name)) || has(opening, AT_REST)) continue;
         // `value={undefined}` holds nothing, and a hidden or a button input is not typed in.
         if (valueOf(held)?.name === "undefined" || (component === "Input" && /^(?:hidden|submit|reset|button|radio|checkbox)$/.test(valueOf(attribute(opening, "type"))?.value))) continue;
+        if (component === "Tabs" && areLinks(node)) continue;
         if (state === "isOpen") {
           // A trigger around it holds the state; a surface that cannot be dismissed is closed by what is in it.
           if ([...ancestors(node)].some((parent) => parent.type === "JSXElement" && /Trigger$/.test(kit(parent) ?? ""))) continue;
@@ -229,7 +244,10 @@ const noMisuse = {
       const isSure = isConditionalError(value);
       const condition = value.type === "ConditionalExpression" ? value.test : value.type === "LogicalExpression" ? value.left : value;
       const error = isSure ? sourceCode.getText(condition) : "…";
-      context.report({ node: message, messageId: "error", data: { component, error }, ...remedy(context, "addInvalid", {}, isSure && write(opening, `isInvalid={Boolean(${error})}`)) });
+      context.report({ node: message, messageId: "error", data: { component, error }, 
+        // Always a choice: an invalid field holds back its form until the app clears the error.
+        ...(isSure ? { suggest: [{ messageId: "addInvalid", fix: write(opening, `isInvalid={Boolean(${error})}`) }] } : {}),
+      });
     }
 
     function checkButtonProps(opening) {
@@ -237,10 +255,11 @@ const noMisuse = {
       const reason = attribute(opening, "disabledReason");
       if (reason && !attribute(opening, "disabled")) context.report({ node: reason, messageId: "reason" });
       const reload = attribute(opening, "reloadDocument");
-      const extra = ["target", "download"].map((name) => attribute(opening, name)).find(Boolean) ?? reload;
+      // `_self` is what a link does anyway.
+      const extra = ["target", "download"].map((name) => attribute(opening, name)).find((attr) => attr && valueOf(attr)?.value !== "_self") ?? reload;
       if (!extra) return;
       if (!attribute(opening, "href")) context.report({ node: extra, messageId: "link", data: { prop: extra.name.name, need: "works only on a button with an `href`. Add the `href`" } });
-      else if (!reload) context.report({ node: extra, messageId: "link", data: { prop: extra.name.name, need: "works only with `reloadDocument`, which makes the button a plain link. Add `reloadDocument`" }, ...remedy(context, "addReload", {}, write(opening, "reloadDocument")) });
+      else if (!reload) context.report({ node: extra, messageId: "link", data: { prop: extra.name.name, need: "works only with `reloadDocument`, which makes the button a plain link. Add `reloadDocument`" }, ...remedy(context, "addReload", {}, (extra.name.name === "download" || valueOf(extra)?.value === "_blank") && write(opening, "reloadDocument")) });
     }
 
     return {

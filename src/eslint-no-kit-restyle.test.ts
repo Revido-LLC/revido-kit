@@ -173,16 +173,16 @@ describe("no-kit-restyle repairs", () => {
 
   it.each([
     ['<Button className="rounded-full order-1">Save</Button>', '<Button shape="pill" className="order-1">Save</Button>'],
-    ['<Card className="p-4 w-full"><p>One</p></Card>', '<Card padding="md" className="w-full"><p>One</p></Card>'],
-    ['<Card className="p-3 gap-3"><p>One</p><p>Two</p></Card>', '<Card padding="sm"><p>One</p><p>Two</p></Card>'],
-    ['<Icon className="text-success" />', '<Icon tone="success" />'],
+    ['<Icon className="text-success hover:text-warning" />', '<Icon tone="success" className="hover:text-warning" />'],
+    ["<Button className='rounded-full [&>svg]:order-1'>Save</Button>", '<Button shape="pill" className="[&>svg]:order-1">Save</Button>'],
   ])("writes %s as a prop", (code, output) => expect(run(from + code)).toBe(from + output));
 
   it.each([
     '<Button className="rounded-full" shape="control">Save</Button>', '<Button variant="link" className="rounded-full">Save</Button>', '<Button className="md:rounded-full">Save</Button>',
-    // The prop brings a gap, and takes the padding of the parts away.
-    '<Card className="p-4"><p>One</p><p>Two</p></Card>', '<Card className="p-4 gap-2"><p>One</p><p>Two</p></Card>', '<Card className="p-4"><CardContent /></Card>', '<Card className="p-4">{children}</Card>', '<Card className="p-4 pt-3"><p>One</p></Card>',
-    '<Card className="p-6"><p>One</p></Card>', '<Icon className="size-5" />', '<Icon className="text-success text-warning" />',
+    // The prop of a Card also spaces and reshapes what is inside.
+    '<Card className="p-4"><p>One</p></Card>',
+    // Quotes, entities and comments would not survive.
+    `<Button className='rounded-full [&[data-state="open"]]:w-full'>Save</Button>`, '<Button className="rounded-full data-[x=&quot;y&quot;]:w-full">Save</Button>', '<Button className={/* keep */ "rounded-full"}>Save</Button>', '<Icon className="size-5" />', '<Icon className="text-success text-warning" />',
   ])("leaves %s to a person", (code) => expect(run(from + code)).toBe(from + code));
 
   it("gives the size of an icon as a prop during an upgrade, with its line weight", () => {

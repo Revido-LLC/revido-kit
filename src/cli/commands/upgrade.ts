@@ -11,6 +11,7 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { applyReplacements, type TextReplacement } from "../../lib/ast-patch";
+import { withSteps } from "../check/exact-size";
 import { lintApp, type Finding } from "../check/lint";
 import type { CheckRuleId } from "../check/rules";
 import type { CliIO } from "../io";
@@ -115,6 +116,9 @@ export function readGitStatus(cwd: string): GitStatus {
   return { isRepo: true, dirty: status.length > 0, status };
 }
 
+/** Where each line starts, as ESLint counts lines. */
+const lineStarts = (text: string) => [0, ...[...text.matchAll(/\r\n|[\r\n\u2028\u2029]/g)].map((match) => match.index + match[0].length)];
+
 const perRule = (findings: readonly Finding[]) => {
   const counts: Partial<Record<CheckRuleId, number>> = {};
   for (const { rule } of findings) counts[rule] = (counts[rule] ?? 0) + 1;
@@ -127,11 +131,23 @@ const places = (count: number) => `${count} ${count === 1 ? "place" : "places"}`
 /** Repairs what the Kit's rules can, and says what stays for a person. */
 async function repair(options: UpgradeOptions, io: CliIO): Promise<Pick<UpgradeResult, "changedFiles" | "repaired" | "left">> {
   const before = await lintApp(options.cwd, []);
-  const after = before.findings.length ? await lintApp(options.cwd, [...new Set(before.findings.map(({ file }) => file))], { sizes: !before.inactive.includes("arbitrary-size") }) : before;
-  const left = perRule(after.findings);
+  const after = before.findings.length ? await lintApp(options.cwd, [...new Set(before.findings.map(({ file }) => file))], { fix: true }) : before;
+  const texts = new Map(after.repaired.map(({ file, text }) => [file, text]));
+  const broken = new Set(after.unreadable.map(({ file }) => file));
+  const left = perRule([...after.findings, ...before.findings.filter(({ file }) => broken.has(file))]);
+  const sized = after.findings.filter(({ rule, file }) => rule === "arbitrary-size" && !broken.has(file));
+  for (const file of new Set(sized.map((finding) => finding.file))) {
+    const text = texts.get(file) ?? readFileSync(join(options.cwd, file), "utf8");
+    const lines = lineStarts(text);
+    const steps = withSteps(text, sized.filter((finding) => finding.file === file).map(({ line, column }) => lines[line - 1]! + column - 1));
+    if (!steps.count) continue;
+    texts.set(file, steps.text);
+    left["arbitrary-size"]! -= steps.count;
+    if (!left["arbitrary-size"]) delete left["arbitrary-size"];
+  }
   const repaired = Object.fromEntries(Object.entries(perRule(before.findings)).map(([rule, count]) => [rule, count - (left[rule as CheckRuleId] ?? 0)]).filter(([, count]) => Number(count) > 0)) as Partial<Record<CheckRuleId, number>>;
-  const changedFiles = after.repaired.map(({ file }) => file).sort();
-  if (!options.dryRun) for (const { file, text } of after.repaired) writeFileSync(join(options.cwd, file), text);
+  const changedFiles = [...texts.keys()].sort();
+  if (!options.dryRun) for (const [file, text] of texts) writeFileSync(join(options.cwd, file), text);
 
   if (changedFiles.length) {
     io.out(`${options.dryRun ? "Would repair" : "Repaired"} ${places(total(repaired))} in ${changedFiles.length} file(s): ${inWords(repaired)}.`);

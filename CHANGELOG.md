@@ -15,7 +15,7 @@
 
 - `revido upgrade` repairs what has one answer, besides the old import paths: a size on a Lucide icon becomes `Icon`, a class with an equal prop becomes that prop, an icon button gets the words of its tooltip as its name, and `w-[320px]` becomes `w-80`. It works on a clean git tree, `--dry-run` shows the changes first, and it counts what is left for you.
 
-  Three repairs can be seen. An `Icon` has the line weight of the Kit, a little thinner than Lucide's own. An `errorMessage` that never showed now shows when there is an error. A `Button` with `target="_blank"` really opens a new tab. `eslint --fix` does not make these three; your editor offers them.
+  Three repairs can be seen. An `Icon` has the line weight of the Kit, a little thinner than Lucide's own. Text in `text-primary` gets the text shade of that color, which is easier to read. A `Button` with `target="_blank"` really opens a new tab. An `errorMessage` without `isInvalid` is never repaired for you, because an invalid field also stops its form from being sent: your editor offers it.
 
 ## 0.42.0
 

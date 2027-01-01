@@ -7,7 +7,7 @@ export const NAMED_FIELDS = [
   "ComboBox", "CountrySelect", "CurrencyField", "DatePicker", "DateRangePicker", "MultiComboBox", "NumberField", "OneTimeCodeField", "PhoneField",
   "RecipientField", "SearchField", "Select", "Slider", "TagField", "TextField", "TimeField", "TimeSlotPicker", "WeeklyHoursEditor",
 ];
-/** Groups of choices; a `Label` inside names them too. */
+/** Groups of choices, named the same way. */
 export const NAMED_GROUPS = ["CheckboxGroup", "RadioCardGroup", "RadioGroup"];
 /** Controls that are named by their children. */
 export const NAMED_BOXES = ["Checkbox", "Switch"];

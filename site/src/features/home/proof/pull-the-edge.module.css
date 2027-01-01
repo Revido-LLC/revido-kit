@@ -21,6 +21,7 @@
 .facts{display:flex;flex-direction:column;justify-content:space-between;gap:24px;block-size:100%;padding-inline-start:40px}
 .number{font:600 clamp(64px,24cqi,220px)/.84 var(--site-display-font);letter-spacing:var(--track-display);font-variant-numeric:tabular-nums;white-space:nowrap}
 .number span{font:var(--type-heading);letter-spacing:0}
+.unknown{visibility:hidden}
 .facts ul{display:grid;gap:.3em;font:600 clamp(20px,4.2cqi,34px)/1.2 var(--site-display-font);letter-spacing:var(--track-title)}
 @container(max-width:300px){.facts{visibility:hidden}}
 @media(max-width:1099px){

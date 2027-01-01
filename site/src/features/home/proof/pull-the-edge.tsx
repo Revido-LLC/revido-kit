@@ -76,9 +76,10 @@ export function PullTheEdge() {
   const screen = <KitThemeScope theme={dark ? DARK : LIGHT} className={styles.scope}>
     <div className={styles.window} data-window role="group" aria-label="Tally invoices, a sample app you can use">{app}</div>
   </KitThemeScope>;
+  // Before the window is measured nothing here is known, but it keeps its room.
   const facts = <div className={styles.facts}>
     <p className={styles.number}>{room ? shown : '\u00a0'}<span> px wide</span></p>
-    <ul>{changesAt(shown).map(change => <li key={change}>{change}</li>)}</ul>
+    <ul className={room ? undefined : styles.unknown}>{changesAt(shown).map(change => <li key={change}>{change}</li>)}</ul>
   </div>;
 
   return <section className={styles.section} aria-labelledby="pull-title">
@@ -89,7 +90,7 @@ export function PullTheEdge() {
     <div className={styles.poster}>
       {/* eslint-disable-next-line revido-kit/no-kit-restyle -- the controls stand on the poster, and a scope has no prop to leave out its background */}
       <KitThemeScope theme={CONTROLS} className="bg-transparent"><div className={styles.controls}>
-        <SegmentedControl<Device> aria-label="Width of the screen" size="lg" value={deviceAt(shown)} onChange={glide} options={DEVICES} />
+        <SegmentedControl<Device | ''> aria-label="Width of the screen" size="lg" value={room ? deviceAt(shown) : ''} onChange={device => {if (device) glide(device);}} options={DEVICES} />
         <div className={styles.switches} role="group" aria-label="Look of the screen">
           <Switch size="lg" isSelected={dark} onChange={setDark}>Dark</Switch>
           <Switch size="lg" isSelected={arabic} onChange={setArabic}>Arabic, right to left</Switch>

@@ -56,10 +56,10 @@ export const { meta, examples } = defineExamples({
     render: () => <div className="w-(--size-step-55) max-w-full"><StatGroup items={[{ label: "Long estimate label", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} /></div>,
     code: `<StatGroup items={[{ label: "Estimate", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} />` },
   { name: "Drawer summary", description: "Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.",
-    render: () => <div className="flex flex-col gap-4"><div className="w-(--size-step-80) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div><div className="w-(--size-step-130) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div></div>,
+    render: () => <div className="flex flex-col gap-4"><div className="w-(--size-step-80) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "€1,417.50" }, { label: "If they finish their list", value: "€1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div><div className="w-(--size-step-130) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "€1,417.50" }, { label: "If they finish their list", value: "€1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div></div>,
     code: `<StatGroup items={[
-  { label: "Fee so far", value: "$1,417.50" },
-  { label: "If they finish their list", value: "$1,890.00" },
+  { label: "Fee so far", value: "€1,417.50" },
+  { label: "If they finish their list", value: "€1,890.00" },
   { label: "Funding", value: "100%" },
   { label: "Carried in", value: "0" },
 ]} />` },

@@ -66,7 +66,7 @@ Shows long label in prose with RecordChip. Use it for name a known, available re
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<p>Please review <RecordChip type="proposal" displayId="ACME-P2" label={proposal.title} /> before Friday.</p>
+<p>Please review <RecordChip type="proposal" displayId="WIL-P2" label={proposal.title} /> before Friday.</p>
 ```
 
 ### Compact anatomy
@@ -76,7 +76,7 @@ One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinte
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordChip type="deal" displayId="ACME-D2" label="Renewal" href="/deals/2" />
+<RecordChip type="deal" displayId="WIL-D2" label="Renewal" href="/deals/2" />
 ```
 
 ### Light and dark

@@ -10,7 +10,7 @@ describe("LauncherButton examples", () => {
   it("previews one launcher", () => {
     const { container } = render(<>{meta.preview!()}</>);
     expect(container.querySelectorAll('[data-slot="launcher-button"]')).toHaveLength(1);
-    expect(screen.getByRole("button", { name: /Ask Rev anything…/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Ask anything…/ })).toBeInTheDocument();
   });
 
   it("renders every example", () => {

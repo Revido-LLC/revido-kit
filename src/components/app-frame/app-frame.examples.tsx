@@ -93,7 +93,7 @@ export const { meta, examples } = defineExamples(
       description: "The same code with a theme that sets frame.inset: the page is a sheet with its own corners, ring and shadow.",
       render: () => <KitThemeScope theme={SHEET}><Window><Desk /></Window></KitThemeScope>,
       code: `// The theme sets the look; the app's code stays the same.
-createTheme({ name: "acme", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: "raised" } });`,
+createTheme({ name: "willow", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: "raised" } });`,
     },
     {
       name: "Beside the icon rail",

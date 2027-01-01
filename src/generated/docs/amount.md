@@ -60,7 +60,7 @@ Shows money, percent and units with Amount. Use it for money and quantities in t
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Amount value={48250} minorUnits format={{ style: "currency", currency: "USD" }} />  // $482.50
+<Amount value={48250} minorUnits format={{ style: "currency", currency: "EUR" }} />  // €482.50
 ```
 
 ### In a stat and a table cell
@@ -70,7 +70,7 @@ Shows in a stat and a table cell with Amount. Use it for money and quantities in
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} />
+<StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "EUR" }} />} />
 <DataTable aria-label="Payments" data={rows} columns={columns} columnAlign={{ value: "end" }} />
 ```
 

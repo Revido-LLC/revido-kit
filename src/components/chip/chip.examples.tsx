@@ -7,7 +7,7 @@ import { Avatar } from "../avatar/avatar";
 import { Chip } from "./chip";
 import { ChipSheet } from "./chip-sheet.demo";
 
-const PEOPLE = ["Ada Lovelace", "Grace Hopper", "Alan Turing"];
+const PEOPLE = ["Nora Lind", "Priya Nair", "Tomas Reyes"];
 
 function People() {
   const [people, setPeople] = useState(PEOPLE);
@@ -46,7 +46,7 @@ export const { meta, examples } = defineExamples(
       name: "People",
       description: "An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`.",
       render: () => <People />,
-      code: `<Chip leading={<Avatar name="Ada Lovelace" size="sm" />} onRemove={remove}>Ada Lovelace</Chip>`,
+      code: `<Chip leading={<Avatar name="Nora Lind" size="sm" />} onRemove={remove}>Nora Lind</Chip>`,
     },
     {
       name: "States",
@@ -55,11 +55,11 @@ export const { meta, examples } = defineExamples(
         <div className="flex flex-wrap items-center gap-1.5">
           <Chip leading={<Hash aria-hidden />} onRemove={() => {}}>design</Chip>
           <Choice />
-          <Chip isInvalid onRemove={() => {}}>ada@example</Chip>
+          <Chip isInvalid onRemove={() => {}}>nora@example</Chip>
           <Chip isDisabled onRemove={() => {}}>Locked</Chip>
         </div>
       ),
-      code: `<Chip isInvalid onRemove={remove}>ada@example</Chip>
+      code: `<Chip isInvalid onRemove={remove}>nora@example</Chip>
 <Chip isSelected={on} onPress={toggle}>Weekdays</Chip>`,
     },
     {

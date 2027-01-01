@@ -23,7 +23,7 @@ function ComposerDemo() {
   return (
     <div className="flex max-w-(--conversation-width) flex-col gap-2">
       <EditorComposer
-        aria-label="Ask Rev"
+        aria-label="Ask the assistant"
         size="compact"
         hasDraft
         footer={{ left: <ModelPicker models={models} value={model} onChange={setModel} />, right: <ContextMeter value={85} label="~21k left" showLabel="from-warning" tooltipText="85% used" /> }}

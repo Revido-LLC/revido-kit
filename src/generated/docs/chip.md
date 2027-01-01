@@ -67,7 +67,7 @@ An avatar at the start, a remove button at the end. `leading` takes an element o
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Chip leading={<Avatar name="Ada Lovelace" size="sm" />} onRemove={remove}>Ada Lovelace</Chip>
+<Chip leading={<Avatar name="Nora Lind" size="sm" />} onRemove={remove}>Nora Lind</Chip>
 ```
 
 ### States
@@ -77,7 +77,7 @@ With an icon, selected, invalid and disabled.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Chip isInvalid onRemove={remove}>ada@example</Chip>
+<Chip isInvalid onRemove={remove}>nora@example</Chip>
 <Chip isSelected={on} onPress={toggle}>Weekdays</Chip>
 ```
 

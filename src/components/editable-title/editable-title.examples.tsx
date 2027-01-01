@@ -29,7 +29,7 @@ function CenteredTitle() {
 }
 
 function EditableTitlePlayground({ mode }: { mode: "clickToEdit" | "input" }) {
-  const [value, setValue] = useState("Acme rollout");
+  const [value, setValue] = useState("Willow rollout");
   return (
     <div className="w-(--size-step-80) max-w-full">
       <EditableTitle mode={mode} value={value} onChange={setValue} placeholder="Name…" />

@@ -18,10 +18,10 @@ export const { meta, examples } = defineExamples({
   keyboard: ["Enter/Space — open editor", "Enter — finish editing", "Escape — dismiss editor"],
   tokens: ["foreground-tertiary", "background-hover", "control-compact"],
   related: ["PropertyField", "TextField", "Link"],
-  preview: () => <Demo initial="https://preview.example.com/build/42" />,
+  preview: () => <Demo initial="https://preview.trailhead.example/build/42" />,
 }, [
   { name: "URL value",
-  description: "Shows url value with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.", render: () => <Demo initial="https://preview.example.com/build/42" />, code: '<PropertyField label="Preview link"><PropertyLink label="Preview link" value={url} onChange={setUrl} /></PropertyField>' },
+  description: "Shows url value with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.", render: () => <Demo initial="https://preview.trailhead.example/build/42" />, code: '<PropertyField label="Preview link"><PropertyLink label="Preview link" value={url} onChange={setUrl} /></PropertyField>' },
   { name: "Empty and disabled",
   description: "Shows empty and disabled with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.", render: () => <div className="flex flex-col gap-2"><Demo /><Demo disabled /></div>, code: '<PropertyLink label="Preview link" value="" onChange={setUrl} isDisabled />' },
   { name: "Branch reference",

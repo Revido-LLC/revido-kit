@@ -32,13 +32,13 @@ import { RecordDecisionBar } from "./record-actions";
 import { RecordSection } from "./record-section";
 
 const RECORDS = [
-  { id: "ACME-42", title: "Review client portal permissions and the onboarding experience", status: "in_progress", priority: "high", assignee: "ada", due: "oct16", progress: 67, description: "Make the first visit feel effortless. Clients should see their projects, understand what needs their input, and know exactly who to contact.", tasks: ["Audit client and team permissions", "Review the first-login experience", "Validate invitations on mobile"] },
-  { id: "ACME-43", title: "Design the invitation and first-login flow", status: "todo", priority: "medium", assignee: "grace", due: "oct19", progress: 33, description: "Create a clear path from the invitation email to the first project. Keep the copy personal and explain what happens next.", tasks: ["Draft invitation copy", "Design the welcome checklist", "Test expired invitations"] },
-  { id: "ACME-44", title: "Ship the project overview and launch checklist", status: "done", priority: "medium", assignee: "ada", due: "oct23", progress: 100, description: "Give clients one place to follow milestones, review deliverables, and approve the work that is ready for launch.", tasks: ["Review milestone summaries", "Verify shared project links", "Publish the launch checklist"] },
+  { id: "WIL-42", title: "Review client portal permissions and the onboarding experience", status: "in_progress", priority: "high", assignee: "nora", due: "oct16", progress: 67, description: "Make the first visit feel effortless. Clients should see their projects, understand what needs their input, and know exactly who to contact.", tasks: ["Audit client and team permissions", "Review the first-login experience", "Validate invitations on mobile"] },
+  { id: "WIL-43", title: "Design the invitation and first-login flow", status: "todo", priority: "medium", assignee: "priya", due: "oct19", progress: 33, description: "Create a clear path from the invitation email to the first project. Keep the copy personal and explain what happens next.", tasks: ["Draft invitation copy", "Design the welcome checklist", "Test expired invitations"] },
+  { id: "WIL-44", title: "Ship the project overview and launch checklist", status: "done", priority: "medium", assignee: "nora", due: "oct23", progress: 100, description: "Give clients one place to follow milestones, review deliverables, and approve the work that is ready for launch.", tasks: ["Review milestone summaries", "Verify shared project links", "Publish the launch checklist"] },
 ];
 const STATUS = [statusOption("todo", "Not started", "todo"), statusOption("in_progress", "In progress", "in-progress"), statusOption("done", "Done", "done")];
 const PRIORITY = priorityOptions();
-const PEOPLE = [personOption({ id: "ada", name: "Ada Lovelace" }), personOption({ id: "grace", name: "Grace Hopper" }), personOption({ id: "ana", name: "Ana Costa" })];
+const PEOPLE = [personOption({ id: "nora", name: "Nora Lind" }), personOption({ id: "priya", name: "Priya Nair" }), personOption({ id: "ana", name: "Ana Costa" })];
 const DATES: PropertyOption[] = [{ id: "oct16", label: "Oct 16", leading: { kind: "icon", icon: <CalendarDays /> } }, { id: "oct19", label: "Oct 19", leading: { kind: "icon", icon: <CalendarDays /> } }, { id: "oct23", label: "Oct 23", leading: { kind: "icon", icon: <CalendarDays /> } }];
 type LeaveGuard = (action: () => void) => Promise<void>;
 
@@ -111,11 +111,11 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
   };
   const contextComments: StreamItem[] = create ? [] : [
     { id: "context", kind: "comment", createdAt: "2026-10-09", render: () => <FixtureComment name="Ana Costa" date="Oct 9">Let&apos;s make the welcome flow feel like a conversation, with one clear next step.</FixtureComment> },
-    ...Array.from({ length: 6 }, (_, i) => ({ id: `earlier-${i}`, kind: "comment" as const, createdAt: "2026-10-10", render: () => <FixtureComment name={i % 2 ? "Grace Hopper" : "Ada Lovelace"} date="Oct 10">{i % 2 ? "Invitation copy is ready for review." : "The permission checks now cover shared projects."}</FixtureComment> })),
-    { id: "design", kind: "comment", createdAt: "2026-10-11", render: () => <FixtureComment name="Grace Hopper" date="Yesterday">The updated welcome screen is ready. I added the mobile states to the design file.</FixtureComment> },
-    ...(!readOnly ? [{ id: "internal", kind: "comment" as const, createdAt: "2026-10-12", render: () => <FixtureComment name="Ada Lovelace" date="Today · 09:14" internal>Check the project-role mapping before the client review.</FixtureComment> }] : []),
+    ...Array.from({ length: 6 }, (_, i) => ({ id: `earlier-${i}`, kind: "comment" as const, createdAt: "2026-10-10", render: () => <FixtureComment name={i % 2 ? "Priya Nair" : "Nora Lind"} date="Oct 10">{i % 2 ? "Invitation copy is ready for review." : "The permission checks now cover shared projects."}</FixtureComment> })),
+    { id: "design", kind: "comment", createdAt: "2026-10-11", render: () => <FixtureComment name="Priya Nair" date="Yesterday">The updated welcome screen is ready. I added the mobile states to the design file.</FixtureComment> },
+    ...(!readOnly ? [{ id: "internal", kind: "comment" as const, createdAt: "2026-10-12", render: () => <FixtureComment name="Nora Lind" date="Today · 09:14" internal>Check the project-role mapping before the client review.</FixtureComment> }] : []),
     { id: "review", kind: "comment", createdAt: "2026-10-12", unread: true, render: () => <FixtureComment name="Ana Costa" date="Today · 10:32">This is much clearer. Can we keep the invitation link available for seven days?</FixtureComment> },
-    { id: "status-event", kind: "event", createdAt: "2026-10-12", render: () => <p className="flex items-center gap-2 text-xs text-foreground-tertiary"><CircleDot />Ada moved this feature to In progress</p> },
+    { id: "status-event", kind: "event", createdAt: "2026-10-12", render: () => <p className="flex items-center gap-2 text-xs text-foreground-tertiary"><CircleDot />Nora moved this feature to In progress</p> },
   ];
 
   const comments: StreamItem[] = [...contextComments, ...(posted[recordKey] ?? []).filter((comment) => !readOnly || !comment.internal).map((comment, i) => ({ id: `posted-${i}`, kind: "comment" as const, createdAt: "2026-10-12", render: () => <FixtureComment name="You" date="Just now" internal={comment.internal}>{comment.body}</FixtureComment> }))];
@@ -130,8 +130,8 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
     </div>
     {feedback ? <p role="status" className="text-xs text-foreground-secondary">{feedback}</p> : null}
     <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType={`showcase-${size}`} size={size} mode={create ? "create" : "view"} aria-label={create ? "New feature" : title}
-      recordId={create ? undefined : { label: record.id, copyValue: `/projects/acme/features/${record.id}` }}
-      breadcrumb={<Breadcrumbs items={[{ label: "Acme", onAction: () => setFeedback("Client: Acme") }, { label: "Client portal", onAction: () => setFeedback("Project: Client portal") }, { label: create ? "New feature" : record.id }]} />}
+      recordId={create ? undefined : { label: record.id, copyValue: `/projects/willow/features/${record.id}` }}
+      breadcrumb={<Breadcrumbs items={[{ label: "Willow", onAction: () => setFeedback("Client: Willow") }, { label: "Client portal", onAction: () => setFeedback("Project: Client portal") }, { label: create ? "New feature" : record.id }]} />}
       title={<FixtureTitle key={`${mode}-${record.id}`} value={title} create={create} readOnly={readOnly} guardRef={guard} onCommit={(value) => { if (create) setNewTitle(value); else setTitles((previous) => ({ ...previous, [record.id]: value })); }} />}
       actions={[
         { id: "template", label: "Save as template", icon: <Copy />, onAction: () => setFeedback("Template saved in this preview"), isHidden: readOnly || create },
@@ -152,7 +152,7 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
       comments={withComments ? <RecordCommentStream key={record.id} items={comments} composer={<FixtureComposer readOnly={readOnly} onSend={(body, internal) => setPosted((previous) => ({ ...previous, [recordKey]: [...(previous[recordKey] ?? []), { body, internal }] }))} /> } /> : undefined}
       rail={withRail ? <>
         <RecordSection title="Details"><PropertyGrid>
-          <PropertyField label="Client"><PropertyValue icon={<Avatar name="Acme" shape="company" size="xs" />}>Acme</PropertyValue></PropertyField>
+          <PropertyField label="Client"><PropertyValue icon={<Avatar name="Willow" shape="company" size="xs" />}>Willow</PropertyValue></PropertyField>
           <PropertyField label="Project"><PropertyValue>Client portal</PropertyValue></PropertyField>
           <PropertyField label="Module"><PropertyValue>Onboarding</PropertyValue></PropertyField>
           <PropertyField label="Owner"><PropertyValue icon={<Avatar name="Ana Costa" size="xs" />}>Ana Costa</PropertyValue></PropertyField>
@@ -169,8 +169,8 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
         </RecordSection>
         <RecordSection title="Links" actions={!readOnly ? <Button variant="ghost" size="icon-sm" aria-label="Add link" onPress={() => setFeedback("Link added in this preview")}><Plus /></Button> : undefined}><PropertyGrid>
           <PropertyField label="Preview"><PropertyLink label="Preview" value={properties[recordKey]?.preview ?? ""} onChange={(value) => change("preview", value)} isDisabled={readOnly} /></PropertyField>
-          <PropertyField label="Design"><PropertyValue><span className="text-xs"><Link href="https://www.figma.com">Welcome flow design</Link></span></PropertyValue></PropertyField>
-          <PropertyField label="Pull request"><PropertyValue><span className="text-xs"><Link href="https://github.com">Permission review</Link></span></PropertyValue></PropertyField>
+          <PropertyField label="Design"><PropertyValue><span className="text-xs"><Link href="https://trailhead.example/welcome-flow">Welcome flow design</Link></span></PropertyValue></PropertyField>
+          <PropertyField label="Pull request"><PropertyValue><span className="text-xs"><Link href="https://trailhead.example/permissions">Permission review</Link></span></PropertyValue></PropertyField>
         </PropertyGrid></RecordSection>
       </> : undefined}
       footer={create ? <RecordFooter primary={{ label: "Create feature", isDisabled: !newTitle.trim(), disabledReason: !newTitle.trim() ? "Give your feature a title to continue." : undefined, onPress: () => { setFeedback(`Created ${newTitle.trim()}`); setOpen(false); setNewTitle(""); } }} cancel={{ onPress: () => setOpen(false) }} /> : undefined}
@@ -178,7 +178,7 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
       <section className="flex flex-col gap-2"><SectionHeading title="Description" level={3} /><p className="text-body leading-relaxed text-foreground-secondary">{create ? "Describe the outcome and what a successful first visit should feel like." : record.description}</p>{!create ? <p className="text-body leading-relaxed text-foreground-secondary">Keep permissions clear, make invitations easy to recover, and check every step on a narrow screen.</p> : null}</section>
       <RecordSection title="Tasks" count={tasks.length} actions={!readOnly ? <Button variant="ghost" size="sm" aria-label="Add task" onPress={addTask}><Plus /><span className="hidden @md:inline">Add task</span></Button> : undefined}>
         {tasks.length ? <ListView aria-label="Feature tasks" selectionMode="none" items={tasks.map((task, i) => ({ id: `task-${i}`, title: task, done: !create && i < 2 }))}>
-          {(task) => <ListRow id={task.id} title={task.title} leading={statusOption(task.id, task.done ? "Done" : "Not started", task.done ? "done" : "todo").leading} trailing={<Avatar name={task.done ? "Ada Lovelace" : "Grace Hopper"} size="xs" />} />}
+          {(task) => <ListRow id={task.id} title={task.title} leading={statusOption(task.id, task.done ? "Done" : "Not started", task.done ? "done" : "todo").leading} trailing={<Avatar name={task.done ? "Nora Lind" : "Priya Nair"} size="xs" />} />}
         </ListView> : <p className="text-body text-foreground-tertiary">Break this feature into a few clear next steps.</p>}
       </RecordSection>
       <RecordSection title="Bugs" count={bugs[recordKey] ? 1 : 0} actions={!readOnly ? <Button variant="ghost" size="sm" aria-label="Add bug" onPress={addBug}><Plus /><span className="hidden @md:inline">Add bug</span></Button> : undefined}>
@@ -200,7 +200,7 @@ function RecordDrawerPreview() {
   return <>
     <Button variant="outline" size="sm" onPress={() => setOpen(true)}>Open record</Button>
     <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="preview-feature" size="sm" aria-label="Review permissions" title="Review permissions"
-      breadcrumb={<Breadcrumbs items={[{ label: "Client portal" }, { label: "ACME-42" }]} />}
+      breadcrumb={<Breadcrumbs items={[{ label: "Client portal" }, { label: "WIL-42" }]} />}
       propertyBar={<PropertySelect label="Status" options={STATUS} value={status} onChange={setStatus} />}>
       <p className="text-body text-foreground-secondary">Check client access before launch.</p>
     </RecordDrawer>
@@ -226,11 +226,11 @@ export const { meta, examples } = defineExamples({
   playgroundCode: ({ size, mode, withRail, withComments, readOnly }) => `<RecordDrawer
   isOpen={open} onOpenChange={setOpen} recordType="feature" size="${size}" mode="${readOnly ? "view" : mode}"
   aria-label={title}
-  breadcrumb={<Breadcrumbs items={[{ label: "Acme", onAction: openClient }, { label: "Client portal", onAction: openProject }, { label: "ACME-42" }]} />}
+  breadcrumb={<Breadcrumbs items={[{ label: "Willow", onAction: openClient }, { label: "Client portal", onAction: openProject }, { label: "WIL-42" }]} />}
   title={<EditableTitle ${mode === "create" && !readOnly ? 'mode="input" ' : ""}${readOnly ? "disabled " : ""}value={title} onChange={setTitle} className="max-w-xl" />}
   propertyBar={${readOnly ? "readOnlyProperties" : "propertyChips"}}
   ${withComments ? `comments={<RecordCommentStream items={${readOnly ? "sharedComments" : "comments"}} composer={composer} />}` : ""}
-  ${withRail ? 'rail={<RecordSection placement="rail" title="Details"><PropertyGrid><PropertyField label="Client"><PropertyValue>Acme</PropertyValue></PropertyField></PropertyGrid></RecordSection>}' : ""}
+  ${withRail ? 'rail={<RecordSection placement="rail" title="Details"><PropertyGrid><PropertyField label="Client"><PropertyValue>Willow</PropertyValue></PropertyField></PropertyGrid></RecordSection>}' : ""}
   ${mode === "create" && !readOnly ? 'footer={<RecordFooter primary={{ label: "Create feature", onPress: createFeature, isDisabled: !title.trim(), disabledReason: "Give the feature a title." }} cancel={{ onPress: close }} />}' : ""}
 >
   {description}
@@ -238,7 +238,7 @@ export const { meta, examples } = defineExamples({
   <RecordSection title="Bugs" count={0}>{bugsEmptyState}</RecordSection>
 </RecordDrawer>`,
 }, [
-  { name: "A complete feature", description: "Property bar, description and content sections, then one chronological comment and event stream with its composer last. A quiet property rail scrolls alongside the main column.", render: () => <RecordDrawerShowcase />, code: '<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: "ACME-13", copyValue: "/projects/acme?feature=ACME-13" }} propertyBar={properties} comments={comments} rail={rail}>\n  <RecordSection title="Tasks" count={3}>{tasks}</RecordSection>\n</RecordDrawer>' },
+  { name: "A complete feature", description: "Property bar, description and content sections, then one chronological comment and event stream with its composer last. A quiet property rail scrolls alongside the main column.", render: () => <RecordDrawerShowcase />, code: '<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: "WIL-13", copyValue: "/projects/willow?feature=WIL-13" }} propertyBar={properties} comments={comments} rail={rail}>\n  <RecordSection title="Tasks" count={3}>{tasks}</RecordSection>\n</RecordDrawer>' },
   { name: "Aligned rail contract", description: "Sections, a nested subsection, empty values, date and switch rows, and stat rows share one drawer-owned rail.", render: () => <RecordDrawerShowcase />, code: `<RecordDrawer rail={<>\n  <RecordSection title="Properties"><PropertyGrid>\n    <PropertyField label="Owner"><PropertySelect label="Owner" value={owner} onChange={setOwner} options={people} placeholder="Unassigned" /></PropertyField>\n    <PropertyField label="Milestone"><PropertyValue isEmpty>No milestone</PropertyValue></PropertyField>\n    <PropertyField label="Dates"><DatePicker aria-label="Dates" variant="ghost" /></PropertyField>\n    <PropertyField label="Public"><Switch aria-label="Public" isSelected={isPublic} onChange={setPublic} /></PropertyField>\n  </PropertyGrid></RecordSection>\n  <RecordSection title="Tracking"><StatGroup layout="rows" items={stats} />\n    <RecordSection title="Review">{review}</RecordSection>\n  </RecordSection>\n</>} {...recordProps}>{content}</RecordDrawer>` },
   { name: "Create a feature", description: "The title receives focus. The footer places its reason beside the actions at wider widths and above them on narrow screens.", render: () => <RecordDrawerShowcase mode="create" />, code: '<RecordDrawer isOpen={open} onOpenChange={setOpen} mode="create" recordType="feature" title={<EditableTitle mode="input" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: "Create feature", onPress: create, isDisabled: !title.trim(), disabledReason: "Give the feature a title." }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>' },
   { name: "Compact peek", description: "Rail groups stack beneath the main column; with a breadcrumb, the title keeps two lines instead of truncating early.", render: () => <RecordDrawerShowcase size="sm" />, code: '<RecordDrawer size="sm" isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} rail={rail}>{description}</RecordDrawer>' },

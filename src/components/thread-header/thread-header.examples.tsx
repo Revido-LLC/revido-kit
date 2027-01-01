@@ -46,13 +46,13 @@ export const { meta, examples } = defineExamples(
     tokens: ["border-subtle"],
     related: ["ConversationRow", "Conversation", "PageHeader"],
     preview: () => <ThreadHeader className="w-full" leading={<Avatar size="xl" name="Hanna Vos" />} title="Hanna Vos" description="Email" />,
-    playground: () => <ThreadHeader className="w-full" leading={<Avatar size="xl" name="Hanna Vos" />} title="Hanna Vos" description="hanna@example.com · Email" actions={<OwnerAndMenu />} />,
+    playground: () => <ThreadHeader className="w-full" leading={<Avatar size="xl" name="Hanna Vos" />} title="Hanna Vos" description="hanna@trailhead.example · Email" actions={<OwnerAndMenu />} />,
   },
   [
     {
       name: "Owner and more",
       description: "An owner picker and one menu keep the header calm; everything else goes in the menu.",
-      render: () => <ThreadHeader className="w-full" leading={<Avatar size="xl" name="Hanna Vos" />} title="Hanna Vos" labels={<Badge size="sm" tone="warning">Workshop</Badge>} description="hanna@example.com · Email" actions={<OwnerAndMenu />} />,
+      render: () => <ThreadHeader className="w-full" leading={<Avatar size="xl" name="Hanna Vos" />} title="Hanna Vos" labels={<Badge size="sm" tone="warning">Workshop</Badge>} description="hanna@trailhead.example · Email" actions={<OwnerAndMenu />} />,
       code: `<ThreadHeader
   leading={<Avatar size="xl" name={person.name} src={person.photo} />}
   title={person.name}

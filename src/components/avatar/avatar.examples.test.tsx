@@ -10,8 +10,8 @@ describe("Avatar examples", () => {
     const { container } = render(<>{meta.preview!()}</>);
     expect(container.querySelectorAll('[data-slot="avatar"]')).toHaveLength(4);
     expect(container.querySelector('[data-slot="example-matrix"]')).toBeNull();
-    expect(screen.getByRole("img", { name: "Ada Lovelace" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Acme Corp" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Nora Lind" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Willow Clinic" })).toBeInTheDocument();
   });
 
   it("retains every shape and size in an accessible matrix", () => {
@@ -19,8 +19,8 @@ describe("Avatar examples", () => {
     const matrix = screen.getByRole("table", { name: "Avatar sizes and shapes" });
     expect(within(matrix).getAllByRole("rowheader")).toHaveLength(2);
     expect(within(matrix).getAllByRole("cell")).toHaveLength(12);
-    expect(within(matrix).getAllByRole("img", { name: "Ada Lovelace" })).toHaveLength(6);
-    expect(within(matrix).getAllByRole("img", { name: "Acme Corp" })).toHaveLength(6);
+    expect(within(matrix).getAllByRole("img", { name: "Nora Lind" })).toHaveLength(6);
+    expect(within(matrix).getAllByRole("img", { name: "Willow Clinic" })).toHaveLength(6);
   });
 
   // Docs sites, the agent docs and the component previews all render this example. A real missing file would send a

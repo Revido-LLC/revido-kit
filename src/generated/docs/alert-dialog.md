@@ -123,7 +123,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AlertDialog
-  title="Send proposal to Acme?"
+  title="Send proposal to Willow?"
   description="The client gets an email with a link to review and sign."
   confirmLabel="Send"
   onConfirm={() => sendProposal(id)}

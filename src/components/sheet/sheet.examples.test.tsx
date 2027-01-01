@@ -12,7 +12,7 @@ describe(`${meta.component} examples`, () => {
     expect(screen.getAllByRole("button")).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Open sheet" }));
     expect(screen.getByRole("dialog", { name: "Client details" })).toHaveAttribute("data-side", "right");
-    expect(screen.getByText("Acme Corp")).toBeInTheDocument();
+    expect(screen.getByText("Willow Clinic")).toBeInTheDocument();
   });
 
   it("keeps the full comparison in an accessible matrix", () => {

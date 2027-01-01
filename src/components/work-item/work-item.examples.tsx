@@ -14,7 +14,7 @@ import { PropertySelect } from "../property/property-select";
 import { WorkItemList, WorkItemRow } from "./work-item";
 
 function TasksDemo({ compact = true, actionsAlwaysVisible = true }: { compact?: boolean; actionsAlwaysVisible?: boolean }) {
-  const [items, setItems] = useState([{ id: "ACME-APP-13", name: "Analytics widgets" }, { id: "ACME-APP-14", name: "Export dashboard" }]);
+  const [items, setItems] = useState([{ id: "WIL-APP-13", name: "Analytics widgets" }, { id: "WIL-APP-14", name: "Export dashboard" }]);
   const [opened, setOpened] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>("started");
   const [priority, setPriority] = useState<string | null>("high");
@@ -26,10 +26,10 @@ function TasksDemo({ compact = true, actionsAlwaysVisible = true }: { compact?: 
         metadata={<>{!index && <ProgressPill variant="ghost" value={40} />}<span>3–5 SP</span></>}
         actionsAlwaysVisible={actionsAlwaysVisible} actions={<>
           <PropertySelect label="Priority" presentation="icon" size="xs" value={priority} onChange={setPriority} options={priorityOptions()} />
-          <PropertySelect label="Assignee" presentation="icon" size="xs" icon={<Icon as={UserRound} size="sm" />} value={assignee} onChange={setAssignee} options={[personOption({ id: "ana", name: "Ana Costa", role: "QA" }), personOption({ id: "grace", name: "Grace Hopper", role: "Developer" })]} searchable allowNone noneLabel="Unassigned" />
+          <PropertySelect label="Assignee" presentation="icon" size="xs" icon={<Icon as={UserRound} size="sm" />} value={assignee} onChange={setAssignee} options={[personOption({ id: "ana", name: "Ana Costa", role: "QA" }), personOption({ id: "priya", name: "Priya Nair", role: "Developer" })]} searchable allowNone noneLabel="Unassigned" />
           <Button variant="ghost" size="icon-xs" aria-label={`Complete ${item.name}`} onPress={() => setStatus("done")}><Icon as={Check} size="xs" /></Button>
         </>} />)}
-      <InlineAddRow label="Add task" compact={compact} onCreate={(name) => setItems((current) => [...current, { id: `ACME-APP-${current.length + 13}`, name }])} onOpenFullForm={() => setOpened("Full task form")} />
+      <InlineAddRow label="Add task" compact={compact} onCreate={(name) => setItems((current) => [...current, { id: `WIL-APP-${current.length + 13}`, name }])} onOpenFullForm={() => setOpened("Full task form")} />
     </WorkItemList>
     {opened && <p role="status" className="text-xs text-foreground-tertiary">Opened: {opened}</p>}
   </div>;

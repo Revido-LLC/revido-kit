@@ -66,24 +66,24 @@ Usage fragment · Supply the application values shown below.
 <TypingIndicator label="Assistent antwoordt" />
 ```
 
-### Rev working and reduced motion
+### Assistant working and reduced motion
 
-The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.
+The brand ring breathes while the assistant waits; the same ring is static when the visitor prefers reduced motion.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TypingIndicator busy label="Rev is responding" />
+<TypingIndicator busy label="The assistant is responding" />
 ```
 
 ### Inline reply in a comment
 
-A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
+A compact status keeps the assistant's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TypingIndicator variant="inline" busy label="Rev is replying…" />
+<TypingIndicator variant="inline" busy label="The assistant is replying…" />
 ```
 
 ## Tokens
@@ -159,8 +159,8 @@ Usage fragment · Supply the application values shown below.
 - `typing-indicator/waiting-for-a-reply` — The default mark lines up with assistant messages in the transcript.
 - `typing-indicator/without-the-mark` — Omit the leading mark when the surrounding layout already identifies the assistant.
 - `typing-indicator/custom-label` — Translate the status text for the UI locale.
-- `typing-indicator/rev-working-and-reduced-motion` — The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.
-- `typing-indicator/inline-reply-in-a-comment` — A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
+- `typing-indicator/assistant-working-and-reduced-motion` — The brand ring breathes while the assistant waits; the same ring is static when the visitor prefers reduced motion.
+- `typing-indicator/inline-reply-in-a-comment` — A compact status keeps the assistant's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
 
 ## Unsupported props
 

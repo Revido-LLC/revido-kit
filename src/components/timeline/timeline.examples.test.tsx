@@ -10,8 +10,8 @@ describe("Timeline examples", () => {
     expect(meta.status).toBe("stable");
     expect(container.querySelectorAll('[data-slot="timeline-item"]')).toHaveLength(4);
     expect(screen.getAllByText("System")[0]!.closest('[data-slot="timeline-item"]')).toHaveAttribute("data-tone", "warning");
-    expect(screen.getByText("Ada")).toBeInTheDocument();
-    expect(screen.getByText("Rev")).toBeInTheDocument();
+    expect(screen.getByText("Nora")).toBeInTheDocument();
+    expect(screen.getByText("Assistant")).toBeInTheDocument();
   });
   it("shows the remaining example history on demand", () => {
     const { container } = render(<>{examples[1]!.render()}</>);

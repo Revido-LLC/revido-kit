@@ -203,6 +203,59 @@
   }
 }
 
+/* The variants below have a name because their selectors are long and their classes stand on every cell, card or field: written
+   out, they are a large part of the HTML that a server sends. */
+
+/* The states of a field that can be used and, for a hover or a press, changed. React Aria's own `hover:` and `focus:`
+   need its data attributes; these also work on a plain input. */
+@custom-variant field-hover {
+  @media (hover: hover) {
+    &:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly]) {
+      @slot;
+    }
+  }
+}
+@custom-variant field-active (&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly]));
+@custom-variant field-focus (&:focus:not(:disabled):not([data-disabled]));
+@custom-variant field-focus-visible (&:focus-visible:not(:disabled):not([data-disabled]));
+
+/* The icons in a control that have no tone of their own. */
+@custom-variant plain-icon (& [data-slot="icon"][data-tone="default"]);
+/* A Badge that stands alone in the cell of a table. */
+@custom-variant cell-badge {
+  & > [data-slot="badge"] {
+    @slot;
+  }
+  & > [data-slot="data-table-value"] > [data-slot="badge"] {
+    @slot;
+  }
+}
+/* A value of a stacked row that another value with something to see follows. */
+@custom-variant before-meta (&:has(~ [data-narrow="meta"] > :not(:empty, [data-empty])));
+
+/* Set on a CardHeader. A title alone beside one button, or beside several: */
+@custom-variant title-by-action {
+  &:has(> [data-slot="card-action"]:not([data-several]) :is(button, a)):not(:has(> :not([data-slot="card-title"], [data-slot="card-action"]))) > [data-slot="card-title"] {
+    @slot;
+  }
+}
+@custom-variant title-by-actions {
+  &:has(> [data-slot="card-action"][data-several] :is(button, a)):not(:has(> :not([data-slot="card-title"], [data-slot="card-action"]))) > [data-slot="card-title"] {
+    @slot;
+  }
+}
+/* One action, or several, beside a title with a second line under it: */
+@custom-variant action-by-lines {
+  &:has(> [data-slot="card-title"]):has(> :not([data-slot="card-title"], [data-slot="card-action"])) > [data-slot="card-action"]:not([data-several]) {
+    @slot;
+  }
+}
+@custom-variant actions-by-lines {
+  &:has(> [data-slot="card-title"]):has(> :not([data-slot="card-title"], [data-slot="card-action"])) > [data-slot="card-action"][data-several] {
+    @slot;
+  }
+}
+
 @custom-variant row-actions-idle {
   @media (hover: hover) and (pointer: fine) {
     [data-slot="conversation-row"]:not(:hover, [data-focus-visible], [data-focus-visible-within]):not(:has([aria-expanded="true"])) & {
@@ -237,6 +290,14 @@
   &:has(:is([contenteditable="true"], input, textarea):focus) {
     --composer-ring: var(--ring);
   }
+}
+
+/* How far the invisible area to press of `touchTarget` and `touchTargetBlock` reaches: to 44px, and not past `--touch-reach`. */
+@utility touch-area {
+  inset: max(calc(var(--touch-reach, var(--size-step-11)) * -1), min(0px, calc((100% - var(--size-step-11)) / 2)));
+}
+@utility touch-strip {
+  height: clamp(0px, calc((var(--size-step-11) - 100%) / 2), var(--touch-reach, var(--size-step-11)));
 }
 
 /*

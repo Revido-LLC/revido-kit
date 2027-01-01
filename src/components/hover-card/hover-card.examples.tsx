@@ -3,7 +3,7 @@ import { defineExamples } from "../../lib/examples";
 import { HoverCard } from "./hover-card";
 import { RecordPreview } from "../records/record-preview";
 import type { RecordSummary } from "../records/types";
-const summary: RecordSummary = { type: "feature", id: "f1", href: "/features/f1", title: "Performance Optimization", identifier: "ACME-APP-11", leading: { kind: "status", category: "in-progress" }, status: { label: "In review", category: "in-review" }, context: "Acme Mobile App", metric: { label: "Story points", value: "5 pts" }, fields: [{ key: "assignee", label: "Assignee", value: "Dev User" }, { key: "due", label: "Due", value: "Nov 28, 2026" }] };
+const summary: RecordSummary = { type: "feature", id: "f1", href: "/features/f1", title: "Performance Optimization", identifier: "WIL-APP-11", leading: { kind: "status", category: "in-progress" }, status: { label: "In review", category: "in-review" }, context: "Willow Mobile App", metric: { label: "Story points", value: "5 pts" }, fields: [{ key: "assignee", label: "Assignee", value: "Dev User" }, { key: "due", label: "Due", value: "Nov 28, 2026" }] };
 export const { meta, examples } = defineExamples({ component: "HoverCard",
   samples: {
     HoverCard: `<HoverCard trigger={<Link href="/people/alex">Alex</Link>}>Designer in the web team</HoverCard>`,

@@ -182,7 +182,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 const [open, setOpen] = useState(false);
 <Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>
-  <Sparkles /> Rev
+  <Sparkles /> Assistant
 </Button>
 ```
 
@@ -205,9 +205,9 @@ Usage fragment · Supply the application values shown below.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Button href="/api/xero/connect" reloadDocument>Connect Xero</Button>
+<Button href="/api/tally/connect" reloadDocument>Connect Tally</Button>
 <Button variant="outline" href="/exports/invoices.csv" reloadDocument download>Download CSV</Button>
-<Button variant="outline" href="https://login.xero.com" reloadDocument target="_blank">Open Xero <ArrowUpRight /></Button>
+<Button variant="outline" href="https://login.tally.example" reloadDocument target="_blank">Open Tally <ArrowUpRight /></Button>
 ```
 
 ### Link button in a tooltip

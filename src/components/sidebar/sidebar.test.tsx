@@ -491,7 +491,7 @@ describe("Sidebar examples", () => {
 
     fireEvent.click(expand);
     expect(sidebar()).toHaveAttribute("data-state", "expanded");
-    expect(screen.getByText("Acme")).toBeVisible();
+    expect(screen.getByText("Willow")).toBeVisible();
   });
 
   it("shows an expand control when the icon rail example starts collapsed", () => {

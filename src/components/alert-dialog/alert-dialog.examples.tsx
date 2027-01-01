@@ -165,7 +165,7 @@ async function removeComment() {
         <DialogTrigger>
           <Button>Send proposal</Button>
           <AlertDialog
-            title="Send proposal to Acme?"
+            title="Send proposal to Willow?"
             description="The client gets an email with a link to review and sign."
             confirmLabel="Send"
             onConfirm={() => wait(1200)}
@@ -173,7 +173,7 @@ async function removeComment() {
         </DialogTrigger>
       ),
       code: `<AlertDialog
-  title="Send proposal to Acme?"
+  title="Send proposal to Willow?"
   description="The client gets an email with a link to review and sign."
   confirmLabel="Send"
   onConfirm={() => sendProposal(id)}

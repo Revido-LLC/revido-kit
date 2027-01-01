@@ -16,7 +16,7 @@ describe("Page preview", () => {
     expect(screen.getByRole("heading", { name: "Deals", level: 2 })).toBeInTheDocument();
     expect(screen.queryByRole("banner")).not.toBeInTheDocument();
     expect(container.querySelectorAll("li")).toHaveLength(1);
-    expect(screen.getByText("Acme portal")).toBeInTheDocument();
+    expect(screen.getByText("Willow portal")).toBeInTheDocument();
     expect(container.querySelector("table, [role=table], .overflow-x-scroll")).not.toBeInTheDocument();
   });
 });

@@ -18,9 +18,9 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Adds no focus stop. Put it in a Link or ListRowButton when it opens something."],
     tokens: ["foreground", "foreground-tertiary"],
     related: ["Avatar", "AvatarGroup", "PropertySelect"],
-    preview: () => <PersonName name="Ada Lovelace" description="Engineering lead" />,
+    preview: () => <PersonName name="Nora Lind" description="Engineering lead" />,
     controls: {
-      name: { type: "text", default: "Ada Lovelace" },
+      name: { type: "text", default: "Nora Lind" },
       description: { type: "text", default: "" },
       size: { type: "select", options: PERSON_NAME_SIZES, default: "md" },
       shape: { type: "select", options: ["person", "company"], default: "person" },
@@ -39,8 +39,8 @@ export const { meta, examples } = defineExamples(
           columns={["Name", "With a description", "Company"]}
           rowHeading="size"
           renderCell={(size, column) => column === "Company"
-            ? <PersonName name="Acme Studio" shape="company" size={size} />
-            : <PersonName name="Ada Lovelace" size={size} description={column === "Name" ? undefined : "ada@example.com"} />}
+            ? <PersonName name="Willow Studio" shape="company" size={size} />
+            : <PersonName name="Nora Lind" size={size} description={column === "Name" ? undefined : "nora@trailhead.example"} />}
         />
       ),
       code: `<PersonName name={task.assignee?.name} src={task.assignee?.avatarUrl} />

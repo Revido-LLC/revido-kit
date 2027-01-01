@@ -100,8 +100,8 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <StatGroup items={[
-  { label: "Fee so far", value: "$1,417.50" },
-  { label: "If they finish their list", value: "$1,890.00" },
+  { label: "Fee so far", value: "€1,417.50" },
+  { label: "If they finish their list", value: "€1,890.00" },
   { label: "Funding", value: "100%" },
   { label: "Carried in", value: "0" },
 ]} />

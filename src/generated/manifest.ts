@@ -998,7 +998,7 @@ export const manifest: KitManifest = {
         {
           "id": "amount/money-percent-and-units",
           "description": "Shows money, percent and units with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
-          "element": {"type":"Amount","props":{"value":48250,"minorUnits":true,"format":{"style":"currency","currency":"USD"}}}
+          "element": {"type":"Amount","props":{"value":48250,"minorUnits":true,"format":{"style":"currency","currency":"EUR"}}}
         },
         {
           "id": "amount/in-a-stat-and-a-table-cell#balance",
@@ -1006,7 +1006,7 @@ export const manifest: KitManifest = {
           "element": {
             "type": "StatCard",
             "props": {"label":"Balance"},
-            "slots": {"value":{"type":"Amount","props":{"value":1234.5,"format":{"style":"currency","currency":"USD"}}}}
+            "slots": {"value":{"type":"Amount","props":{"value":1234.5,"format":{"style":"currency","currency":"EUR"}}}}
           }
         },
         {
@@ -1897,12 +1897,12 @@ export const manifest: KitManifest = {
         {
           "id": "avatar/sizes-and-shapes#md",
           "description": "People are circles, companies rounded squares.",
-          "element": {"type":"Avatar","props":{"name":"Ada Lovelace","size":"md"}}
+          "element": {"type":"Avatar","props":{"name":"Nora Lind","size":"md"}}
         },
         {
           "id": "avatar/sizes-and-shapes#lg",
           "description": "People are circles, companies rounded squares.",
-          "element": {"type":"Avatar","props":{"name":"Acme Corp","shape":"company","size":"lg"}}
+          "element": {"type":"Avatar","props":{"name":"Willow Clinic","shape":"company","size":"lg"}}
         },
         {
           "id": "avatar/colored-initials#support",
@@ -2654,7 +2654,7 @@ export const manifest: KitManifest = {
         {
           "id": "button/full-page-navigation#primary",
           "description": "`reloadDocument` with `href` renders a plain `<a href>` that the Kit router never intercepts, so the browser makes the request: use it for an API route that sets a cookie and redirects to another site, a file download or a sign-out. Variants and sizes are unchanged; `loading` or `disabled` leave it without an href and out of the tab order. `target=\"_blank\"` adds `rel=\"noopener noreferrer\"` and a screen-reader note.",
-          "element": {"type":"Button","props":{"href":"/api/xero/connect","reloadDocument":true,"children":"Connect Xero"}}
+          "element": {"type":"Button","props":{"href":"/api/tally/connect","reloadDocument":true,"children":"Connect Tally"}}
         },
         {
           "id": "button/disabled-with-a-reason",
@@ -3344,7 +3344,7 @@ export const manifest: KitManifest = {
               {
                 "type": "CardHeader",
                 "props": {"className":"pb-6"},
-                "children": [{"type":"CardTitle","props":{"children":"Acme B.V."}},{"type":"CardDescription","props":{"children":"3 active projects"}}]
+                "children": [{"type":"CardTitle","props":{"children":"Willow B.V."}},{"type":"CardDescription","props":{"children":"3 active projects"}}]
               }
             ]
           }
@@ -3638,7 +3638,7 @@ export const manifest: KitManifest = {
               {
                 "type": "CardHeader",
                 "props": {"className":"pb-6"},
-                "children": [{"type":"CardTitle","props":{"children":"Acme B.V."}},{"type":"CardDescription","props":{"children":"3 active projects"}}]
+                "children": [{"type":"CardTitle","props":{"children":"Willow B.V."}},{"type":"CardDescription","props":{"children":"3 active projects"}}]
               }
             ]
           }
@@ -6886,7 +6886,7 @@ export const manifest: KitManifest = {
             "props": {"width":"full","density":"compact"},
             "children": [
               {"type":"Message","props":{"from":"user","children":"Any blockers?"}},
-              {"type":"Message","props":{"from":"assistant","author":"Rev","avatar":null,"children":"Waiting on one document from the client."}}
+              {"type":"Message","props":{"from":"assistant","author":"Assistant","avatar":null,"children":"Waiting on one document from the client."}}
             ]
           }
         }
@@ -12691,16 +12691,22 @@ export const manifest: KitManifest = {
             "children": [
               {
                 "type": "EmailMessage",
-                "props": {"sender":"Anna Visser","senderLabel":"Team","email":"anna@example.com","time":"Yesterday","text":"The new delivery is confirmed for Friday."}
+                "props": {
+                  "sender": "Anna Visser",
+                  "senderLabel": "Team",
+                  "email": "anna@trailhead.example",
+                  "time": "Yesterday",
+                  "text": "The new delivery is confirmed for Friday."
+                }
               },
               {
                 "type": "EmailMessage",
                 "props": {
                   "isUnread": true,
                   "sender": "Mark de Boer",
-                  "email": "mark@example.com",
-                  "to": [{"email":"support@example.com","isMe":true}],
-                  "cc": [{"email":"tom@example.com","name":"Tom"}],
+                  "email": "mark@trailhead.example",
+                  "to": [{"email":"support@trailhead.example","isMe":true}],
+                  "cc": [{"email":"tom@trailhead.example","name":"Tom"}],
                   "time": "Today, 09:12",
                   "text": "Friday works, but only before noon."
                 }
@@ -12716,7 +12722,7 @@ export const manifest: KitManifest = {
             "props": {
               "subject": "Friday, before noon please",
               "sender": "Mark de Boer",
-              "email": "mark@example.com",
+              "email": "mark@trailhead.example",
               "time": "09:12",
               "text": "Friday works, but only before noon."
             }
@@ -12803,16 +12809,22 @@ export const manifest: KitManifest = {
             "children": [
               {
                 "type": "EmailMessage",
-                "props": {"sender":"Anna Visser","senderLabel":"Team","email":"anna@example.com","time":"Yesterday","text":"The new delivery is confirmed for Friday."}
+                "props": {
+                  "sender": "Anna Visser",
+                  "senderLabel": "Team",
+                  "email": "anna@trailhead.example",
+                  "time": "Yesterday",
+                  "text": "The new delivery is confirmed for Friday."
+                }
               },
               {
                 "type": "EmailMessage",
                 "props": {
                   "isUnread": true,
                   "sender": "Mark de Boer",
-                  "email": "mark@example.com",
-                  "to": [{"email":"support@example.com","isMe":true}],
-                  "cc": [{"email":"tom@example.com","name":"Tom"}],
+                  "email": "mark@trailhead.example",
+                  "to": [{"email":"support@trailhead.example","isMe":true}],
+                  "cc": [{"email":"tom@trailhead.example","name":"Tom"}],
                   "time": "Today, 09:12",
                   "text": "Friday works, but only before noon."
                 }
@@ -16090,7 +16102,7 @@ export const manifest: KitManifest = {
           "element": {
             "type": "ListView",
             "props": {"aria-label":"Projects"},
-            "children": [{"type":"ListRow","props":{"id":"mobile","title":"Mobile app","subtitle":"Acme · In progress","leading":{"kind":"icon","icon":"folder-kanban"}}}]
+            "children": [{"type":"ListRow","props":{"id":"mobile","title":"Mobile app","subtitle":"Willow · In progress","leading":{"kind":"icon","icon":"folder-kanban"}}}]
           }
         },
         {
@@ -16431,7 +16443,7 @@ export const manifest: KitManifest = {
           "element": {
             "type": "ListView",
             "props": {"aria-label":"Projects"},
-            "children": [{"type":"ListRow","props":{"id":"mobile","title":"Mobile app","subtitle":"Acme · In progress","leading":{"kind":"icon","icon":"folder-kanban"}}}]
+            "children": [{"type":"ListRow","props":{"id":"mobile","title":"Mobile app","subtitle":"Willow · In progress","leading":{"kind":"icon","icon":"folder-kanban"}}}]
           }
         },
         {
@@ -18703,7 +18715,7 @@ export const manifest: KitManifest = {
               "emphasis": "strong",
               "tone": "warning",
               "action": {"label":"Go to Billing","href":"/billing"},
-              "children": "Not linked to Xero: invoices from Xero cannot show this Client yet."
+              "children": "Not linked to Tally: invoices from Tally cannot show this Client yet."
             }
           }
         }
@@ -21152,7 +21164,7 @@ export const manifest: KitManifest = {
         {
           "id": "project-card/project-metrics",
           "description": "Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.",
-          "element": {"type":"ProjectCard","props":{"size":"compact","title":"Client portal","metric":{"label":"Labour cost","value":"$6,043"}}}
+          "element": {"type":"ProjectCard","props":{"size":"compact","title":"Client portal","metric":{"label":"Labour cost","value":"€6,043"}}}
         },
         {
           "id": "project-card/project-context",
@@ -22542,7 +22554,7 @@ export const manifest: KitManifest = {
           "description": "A short, complete RecipientField.",
           "element": {
             "type": "RecipientField",
-            "props": {"label":"To","defaultValue":[{"email":"alex@example.com","name":"Alex"}],"suggestions":[{"email":"sam@example.com","name":"Sam"}]}
+            "props": {"label":"To","defaultValue":[{"email":"alex@trailhead.example","name":"Alex"}],"suggestions":[{"email":"sam@trailhead.example","name":"Sam"}]}
           }
         }
       ],
@@ -22698,7 +22710,7 @@ export const manifest: KitManifest = {
           "description": "A short, complete RecipientFields.",
           "element": {
             "type": "RecipientFields",
-            "props": {"defaultValue":{"to":[{"email":"alex@example.com","name":"Alex"}]},"suggestions":[{"email":"sam@example.com","name":"Sam"}]}
+            "props": {"defaultValue":{"to":[{"email":"alex@trailhead.example","name":"Alex"}]},"suggestions":[{"email":"sam@trailhead.example","name":"Sam"}]}
           }
         }
       ],
@@ -22956,7 +22968,7 @@ export const manifest: KitManifest = {
         {
           "id": "record-chip/compact-anatomy",
           "description": "One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.",
-          "element": {"type":"RecordChip","props":{"type":"deal","displayId":"ACME-D2","label":"Renewal","href":"/deals/2"}}
+          "element": {"type":"RecordChip","props":{"type":"deal","displayId":"WIL-D2","label":"Renewal","href":"/deals/2"}}
         },
         {
           "id": "record-chip/light-and-dark",
@@ -24082,7 +24094,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "record-peek/compact-rows-and-card",
-          "description": "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
+          "description": "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.",
           "element": {"type":"RecordPeek","props":{}},
           "unsupported": "Prop summary is not a literal or binding."
         }
@@ -24596,7 +24608,7 @@ export const manifest: KitManifest = {
       "candidates": [
         {
           "id": "record-provider/compact-rows-and-card",
-          "description": "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
+          "description": "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.",
           "element": {"type":"RecordProvider","props":{}},
           "unsupported": "Prop summary is not a literal or binding."
         }
@@ -24633,7 +24645,7 @@ export const manifest: KitManifest = {
       "import": "@revido/kit",
       "description": "A two-line record opener with a visible type word and full accessible name.",
       "whenToUse": [
-        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show mixed record summaries in an assistant reply or read-only record section.",
         "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": ["Use ListRow for selectable work lists and KanbanCard for board lanes."],
@@ -26619,7 +26631,7 @@ export const manifest: KitManifest = {
                   "href": "/clients",
                   "pendingLabel": "Still to link",
                   "pending": [
-                    {"id":"acme","name":"Acme Corp","href":"/clients/acme"},
+                    {"id":"willow","name":"Willow Clinic","href":"/clients/willow"},
                     {"id":"northwind","name":"Northwind","href":"/clients/northwind"},
                     {"id":"solstice","name":"Solstice","href":"/clients/solstice"},
                     {"id":"harbor","name":"Harbor Labs","href":"/clients/harbor"}
@@ -26781,7 +26793,7 @@ export const manifest: KitManifest = {
                   {
                     "type": "SheetHeader",
                     "props": {},
-                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
                   },
                   {"type":"SheetBody","props":{"children":"…"}},
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -26800,7 +26812,7 @@ export const manifest: KitManifest = {
               {
                 "type": "SheetHeader",
                 "props": {},
-                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
               },
               {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
               {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -26896,7 +26908,7 @@ export const manifest: KitManifest = {
                   {
                     "type": "SheetHeader",
                     "props": {},
-                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
                   },
                   {"type":"SheetBody","props":{"children":"…"}},
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -26915,7 +26927,7 @@ export const manifest: KitManifest = {
               {
                 "type": "SheetHeader",
                 "props": {},
-                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
               },
               {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
               {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27056,7 +27068,7 @@ export const manifest: KitManifest = {
                   {
                     "type": "SheetHeader",
                     "props": {},
-                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
                   },
                   {"type":"SheetBody","props":{"children":"…"}},
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27075,7 +27087,7 @@ export const manifest: KitManifest = {
               {
                 "type": "SheetHeader",
                 "props": {},
-                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
               },
               {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
               {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27174,7 +27186,7 @@ export const manifest: KitManifest = {
                   {
                     "type": "SheetHeader",
                     "props": {},
-                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
                   },
                   {"type":"SheetBody","props":{"children":"…"}},
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27193,7 +27205,7 @@ export const manifest: KitManifest = {
               {
                 "type": "SheetHeader",
                 "props": {},
-                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
               },
               {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
               {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27284,7 +27296,7 @@ export const manifest: KitManifest = {
                   {
                     "type": "SheetHeader",
                     "props": {},
-                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
                   },
                   {"type":"SheetBody","props":{"children":"…"}},
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27303,7 +27315,7 @@ export const manifest: KitManifest = {
               {
                 "type": "SheetHeader",
                 "props": {},
-                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
               },
               {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
               {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27394,7 +27406,7 @@ export const manifest: KitManifest = {
                   {
                     "type": "SheetHeader",
                     "props": {},
-                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
                   },
                   {"type":"SheetBody","props":{"children":"…"}},
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27413,7 +27425,7 @@ export const manifest: KitManifest = {
               {
                 "type": "SheetHeader",
                 "props": {},
-                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
               },
               {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
               {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27505,7 +27517,7 @@ export const manifest: KitManifest = {
                   {
                     "type": "SheetHeader",
                     "props": {},
-                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                    "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
                   },
                   {"type":"SheetBody","props":{"children":"…"}},
                   {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27524,7 +27536,7 @@ export const manifest: KitManifest = {
               {
                 "type": "SheetHeader",
                 "props": {},
-                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Acme Corp"}}]
+                "children": [{"type":"SheetTitle","props":{"children":"Website redesign"}},{"type":"SheetDescription","props":{"children":"Deal · Willow Clinic"}}]
               },
               {"type":"SheetBody","props":{"children":"Stage: Proposal sent"}},
               {"type":"SheetFooter","props":{},"children":[{"type":"SheetClose","props":{}},{"type":"Button","props":{"children":"Save changes"}}]}
@@ -27582,14 +27594,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -27674,7 +27686,7 @@ export const manifest: KitManifest = {
                     "children": [
                       {
                         "type": "SidebarAccount",
-                        "props": {"name":"Alex","description":"alex@example.com"},
+                        "props": {"name":"Alex","description":"alex@trailhead.example"},
                         "slots": {
                           "menu": {"type":"Menu","props":{"aria-label":"Account"},"children":[{"type":"MenuItem","props":{"id":"sign-out","children":"Sign out"}}]}
                         }
@@ -27695,7 +27707,7 @@ export const manifest: KitManifest = {
             "children": [
               {
                 "type": "SidebarAccount",
-                "props": {"name":"Ada Lovelace","description":"Acme Logistics","aria-label":"Account menu for Ada Lovelace"},
+                "props": {"name":"Nora Lind","description":"Willow Logistics","aria-label":"Account menu for Nora Lind"},
                 "slots": {"menu":{"type":"Menu","props":{},"children":[{"type":"MenuItem","props":{"id":"logout","tone":"danger","children":"Log out"}}]}}
               }
             ]
@@ -27803,14 +27815,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -27880,7 +27892,7 @@ export const manifest: KitManifest = {
             "children": [
               {
                 "type": "SidebarAccount",
-                "props": {"name":"Ada Lovelace","description":"Acme Logistics","aria-label":"Account menu for Ada Lovelace"},
+                "props": {"name":"Nora Lind","description":"Willow Logistics","aria-label":"Account menu for Nora Lind"},
                 "slots": {"menu":{"type":"Menu","props":{},"children":[{"type":"MenuItem","props":{"id":"logout","tone":"danger","children":"Log out"}}]}}
               }
             ]
@@ -27898,14 +27910,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -27987,14 +27999,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -28067,14 +28079,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -28165,14 +28177,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -28242,14 +28254,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -28327,14 +28339,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -28402,14 +28414,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -28478,14 +28490,14 @@ export const manifest: KitManifest = {
                 "type": "Sidebar",
                 "props": {},
                 "children": [
-                  {"type":"SidebarHeader","props":{"children":"Rev"}},
+                  {"type":"SidebarHeader","props":{"children":"Assistant"}},
                   {
                     "type": "SidebarContent",
                     "props": {},
                     "children": [
                       {
                         "type": "SidebarGroup",
-                        "props": {"label":"Rev"},
+                        "props": {"label":"Assistant"},
                         "children": [
                           {
                             "type": "SidebarSection",
@@ -29245,12 +29257,12 @@ export const manifest: KitManifest = {
         {
           "id": "stat-card/metrics-row#pipeline",
           "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
-          "element": {"type":"StatCard","props":{"label":"Pipeline","value":"$128k","detail":"12 open"}}
+          "element": {"type":"StatCard","props":{"label":"Pipeline","value":"€128k","detail":"12 open"}}
         },
         {
           "id": "stat-card/metrics-row#won-mtd",
           "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
-          "element": {"type":"StatCard","props":{"label":"Won (MTD)","value":"$42k","detail":"+8%","valueClassName":"text-success"}}
+          "element": {"type":"StatCard","props":{"label":"Won (MTD)","value":"€42k","detail":"+8%","valueClassName":"text-success"}}
         },
         {
           "id": "stat-card/in-a-narrow-place",
@@ -29416,8 +29428,8 @@ export const manifest: KitManifest = {
             "type": "StatGroup",
             "props": {
               "items": [
-                {"label":"Fee so far","value":"$1,417.50"},
-                {"label":"If they finish their list","value":"$1,890.00"},
+                {"label":"Fee so far","value":"€1,417.50"},
+                {"label":"If they finish their list","value":"€1,890.00"},
                 {"label":"Funding","value":"100%"},
                 {"label":"Carried in","value":"0"}
               ]
@@ -31497,12 +31509,12 @@ export const manifest: KitManifest = {
         {
           "id": "text-field/joined-addons-and-copy#workspace-url",
           "description": "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
-          "element": {"type":"TextField","props":{"label":"Workspace URL","prefix":"https://","suffix":".revido.co","defaultValue":"acme"}}
+          "element": {"type":"TextField","props":{"label":"Workspace URL","prefix":"https://","suffix":".trailhead.example","defaultValue":"willow"}}
         },
         {
           "id": "text-field/joined-addons-and-copy#webhook-url",
           "description": "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
-          "element": {"type":"TextField","props":{"label":"Webhook URL","prefix":"https://","value":"hooks.revido.co/v1/ingest","isReadOnly":true,"copyable":true}}
+          "element": {"type":"TextField","props":{"label":"Webhook URL","prefix":"https://","value":"hooks.trailhead.example/v1/ingest","isReadOnly":true,"copyable":true}}
         }
       ],
       "readiness": "composable",
@@ -32486,14 +32498,14 @@ export const manifest: KitManifest = {
           "element": {"type":"TypingIndicator","props":{"label":"Assistent antwoordt"}}
         },
         {
-          "id": "typing-indicator/rev-working-and-reduced-motion",
-          "description": "The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.",
-          "element": {"type":"TypingIndicator","props":{"busy":true,"label":"Rev is responding"}}
+          "id": "typing-indicator/assistant-working-and-reduced-motion",
+          "description": "The brand ring breathes while the assistant waits; the same ring is static when the visitor prefers reduced motion.",
+          "element": {"type":"TypingIndicator","props":{"busy":true,"label":"The assistant is responding"}}
         },
         {
           "id": "typing-indicator/inline-reply-in-a-comment",
-          "description": "A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
-          "element": {"type":"TypingIndicator","props":{"variant":"inline","busy":true,"label":"Rev is replying…"}}
+          "description": "A compact status keeps the assistant's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
+          "element": {"type":"TypingIndicator","props":{"variant":"inline","busy":true,"label":"The assistant is replying…"}}
         }
       ],
       "readiness": "composable",

@@ -20,7 +20,7 @@ function FieldDemo({ layout = "row", adornment = false, withIcon = true }: { lay
 }
 function AssigneeField() {
   const [value, setValue] = useState<string | null>("ana");
-  return <div className="w-(--size-step-72) max-w-full"><PropertyField label="Assignee" layout="row" icon={<Icon as={UserPlus} tone="tertiary" />}><PropertySelect label="Assignee" searchable options={[personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "Developer" })]} value={value} onChange={setValue} allowNone noneLabel="Unassigned" /></PropertyField></div>;
+  return <div className="w-(--size-step-72) max-w-full"><PropertyField label="Assignee" layout="row" icon={<Icon as={UserPlus} tone="tertiary" />}><PropertySelect label="Assignee" searchable options={[personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "Developer" })]} value={value} onChange={setValue} allowNone noneLabel="Unassigned" /></PropertyField></div>;
 }
 function fieldCode(layout: string, adornment: boolean, withIcon: boolean): string {
   return `"use client";\nimport { useState } from "react";\nimport { Clock } from "lucide-react";\nimport { Icon, PropertyField, PropertyNumber } from "@revido/kit";\n\nexport default function Example() {\n  const [estimate, setEstimate] = useState<number | null>(3.5);\n  return (\n    <PropertyField label="Estimate" layout=${JSON.stringify(layout)}${withIcon ? ' icon={<Icon as={Clock} tone="tertiary" />}' : ""}${adornment ? " labelAdornment={<span>Optional</span>}" : ""}>\n      <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" />\n    </PropertyField>\n  );\n}`;

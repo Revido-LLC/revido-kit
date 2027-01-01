@@ -37416,7 +37416,7 @@
               "minorUnits": true,
               "format": {
                 "style": "currency",
-                "currency": "USD"
+                "currency": "EUR"
               }
             }
           }
@@ -37446,7 +37446,7 @@
               "value": 1234.5,
               "format": {
                 "style": "currency",
-                "currency": "USD"
+                "currency": "EUR"
               }
             }
           }
@@ -37862,7 +37862,7 @@
           "element-0": {
             "type": "Avatar",
             "props": {
-              "name": "Ada Lovelace",
+              "name": "Nora Lind",
               "size": "md"
             }
           }
@@ -37880,7 +37880,7 @@
           "element-0": {
             "type": "Avatar",
             "props": {
-              "name": "Acme Corp",
+              "name": "Willow Clinic",
               "shape": "company",
               "size": "lg"
             }
@@ -38660,9 +38660,9 @@
           "element-0": {
             "type": "Button",
             "props": {
-              "href": "/api/xero/connect",
+              "href": "/api/tally/connect",
               "reloadDocument": true,
-              "children": "Connect Xero"
+              "children": "Connect Tally"
             }
           }
         }
@@ -39513,7 +39513,7 @@
           "element-2": {
             "type": "CardTitle",
             "props": {
-              "children": "Acme B.V."
+              "children": "Willow B.V."
             }
           },
           "element-3": {
@@ -40006,7 +40006,7 @@
           "element-2": {
             "type": "CardTitle",
             "props": {
-              "children": "Acme B.V."
+              "children": "Willow B.V."
             }
           },
           "element-3": {
@@ -42070,7 +42070,7 @@
             "type": "Message",
             "props": {
               "from": "assistant",
-              "author": "Rev",
+              "author": "Assistant",
               "avatar": null,
               "children": "Waiting on one document from the client."
             }
@@ -43860,7 +43860,7 @@
             "props": {
               "sender": "Anna Visser",
               "senderLabel": "Team",
-              "email": "anna@example.com",
+              "email": "anna@trailhead.example",
               "time": "Yesterday",
               "text": "The new delivery is confirmed for Friday."
             }
@@ -43870,16 +43870,16 @@
             "props": {
               "isUnread": true,
               "sender": "Mark de Boer",
-              "email": "mark@example.com",
+              "email": "mark@trailhead.example",
               "to": [
                 {
-                  "email": "support@example.com",
+                  "email": "support@trailhead.example",
                   "isMe": true
                 }
               ],
               "cc": [
                 {
-                  "email": "tom@example.com",
+                  "email": "tom@trailhead.example",
                   "name": "Tom"
                 }
               ],
@@ -43903,7 +43903,7 @@
             "props": {
               "subject": "Friday, before noon please",
               "sender": "Mark de Boer",
-              "email": "mark@example.com",
+              "email": "mark@trailhead.example",
               "time": "09:12",
               "text": "Friday works, but only before noon."
             }
@@ -43935,7 +43935,7 @@
             "props": {
               "sender": "Anna Visser",
               "senderLabel": "Team",
-              "email": "anna@example.com",
+              "email": "anna@trailhead.example",
               "time": "Yesterday",
               "text": "The new delivery is confirmed for Friday."
             }
@@ -43945,16 +43945,16 @@
             "props": {
               "isUnread": true,
               "sender": "Mark de Boer",
-              "email": "mark@example.com",
+              "email": "mark@trailhead.example",
               "to": [
                 {
-                  "email": "support@example.com",
+                  "email": "support@trailhead.example",
                   "isMe": true
                 }
               ],
               "cc": [
                 {
-                  "email": "tom@example.com",
+                  "email": "tom@trailhead.example",
                   "name": "Tom"
                 }
               ],
@@ -45511,7 +45511,7 @@
             "props": {
               "id": "mobile",
               "title": "Mobile app",
-              "subtitle": "Acme · In progress",
+              "subtitle": "Willow · In progress",
               "leading": {
                 "kind": "icon",
                 "icon": "folder-kanban"
@@ -45670,7 +45670,7 @@
             "props": {
               "id": "mobile",
               "title": "Mobile app",
-              "subtitle": "Acme · In progress",
+              "subtitle": "Willow · In progress",
               "leading": {
                 "kind": "icon",
                 "icon": "folder-kanban"
@@ -47333,7 +47333,7 @@
                 "label": "Go to Billing",
                 "href": "/billing"
               },
-              "children": "Not linked to Xero: invoices from Xero cannot show this Client yet."
+              "children": "Not linked to Tally: invoices from Tally cannot show this Client yet."
             }
           }
         }
@@ -48992,7 +48992,7 @@
               "title": "Client portal",
               "metric": {
                 "label": "Labour cost",
-                "value": "$6,043"
+                "value": "€6,043"
               }
             }
           }
@@ -49677,13 +49677,13 @@
               "label": "To",
               "defaultValue": [
                 {
-                  "email": "alex@example.com",
+                  "email": "alex@trailhead.example",
                   "name": "Alex"
                 }
               ],
               "suggestions": [
                 {
-                  "email": "sam@example.com",
+                  "email": "sam@trailhead.example",
                   "name": "Sam"
                 }
               ]
@@ -49706,14 +49706,14 @@
               "defaultValue": {
                 "to": [
                   {
-                    "email": "alex@example.com",
+                    "email": "alex@trailhead.example",
                     "name": "Alex"
                   }
                 ]
               },
               "suggestions": [
                 {
-                  "email": "sam@example.com",
+                  "email": "sam@trailhead.example",
                   "name": "Sam"
                 }
               ]
@@ -49812,7 +49812,7 @@
             "type": "RecordChip",
             "props": {
               "type": "deal",
-              "displayId": "ACME-D2",
+              "displayId": "WIL-D2",
               "label": "Renewal",
               "href": "/deals/2"
             }
@@ -51195,9 +51195,9 @@
                   "pendingLabel": "Still to link",
                   "pending": [
                     {
-                      "id": "acme",
-                      "name": "Acme Corp",
-                      "href": "/clients/acme"
+                      "id": "willow",
+                      "name": "Willow Clinic",
+                      "href": "/clients/willow"
                     },
                     {
                       "id": "northwind",
@@ -51431,7 +51431,7 @@
           "element-5": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-6": {
@@ -51498,7 +51498,7 @@
           "element-3": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-4": {
@@ -51665,7 +51665,7 @@
           "element-5": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-6": {
@@ -51732,7 +51732,7 @@
           "element-3": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-4": {
@@ -51899,7 +51899,7 @@
           "element-5": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-6": {
@@ -51966,7 +51966,7 @@
           "element-3": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-4": {
@@ -52133,7 +52133,7 @@
           "element-5": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-6": {
@@ -52200,7 +52200,7 @@
           "element-3": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-4": {
@@ -52367,7 +52367,7 @@
           "element-5": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-6": {
@@ -52434,7 +52434,7 @@
           "element-3": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-4": {
@@ -52601,7 +52601,7 @@
           "element-5": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-6": {
@@ -52668,7 +52668,7 @@
           "element-3": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-4": {
@@ -52835,7 +52835,7 @@
           "element-5": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-6": {
@@ -52902,7 +52902,7 @@
           "element-3": {
             "type": "SheetDescription",
             "props": {
-              "children": "Deal · Acme Corp"
+              "children": "Deal · Willow Clinic"
             }
           },
           "element-4": {
@@ -52964,7 +52964,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -52977,7 +52977,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -53050,7 +53050,7 @@
             "type": "SidebarAccount",
             "props": {
               "name": "Alex",
-              "description": "alex@example.com"
+              "description": "alex@trailhead.example"
             },
             "slots": {
               "menu": "element-4"
@@ -53093,9 +53093,9 @@
           "element-1": {
             "type": "SidebarAccount",
             "props": {
-              "name": "Ada Lovelace",
-              "description": "Acme Logistics",
-              "aria-label": "Account menu for Ada Lovelace"
+              "name": "Nora Lind",
+              "description": "Willow Logistics",
+              "aria-label": "Account menu for Nora Lind"
             },
             "slots": {
               "menu": "element-2"
@@ -53201,7 +53201,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -53214,7 +53214,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -53270,9 +53270,9 @@
           "element-1": {
             "type": "SidebarAccount",
             "props": {
-              "name": "Ada Lovelace",
-              "description": "Acme Logistics",
-              "aria-label": "Account menu for Ada Lovelace"
+              "name": "Nora Lind",
+              "description": "Willow Logistics",
+              "aria-label": "Account menu for Nora Lind"
             },
             "slots": {
               "menu": "element-2"
@@ -53328,7 +53328,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -53341,7 +53341,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -53411,7 +53411,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -53424,7 +53424,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -53494,7 +53494,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -53507,7 +53507,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -53577,7 +53577,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -53590,7 +53590,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -53660,7 +53660,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -53673,7 +53673,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -53743,7 +53743,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -53756,7 +53756,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -53826,7 +53826,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -53839,7 +53839,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -53909,7 +53909,7 @@
           "element-3": {
             "type": "SidebarHeader",
             "props": {
-              "children": "Rev"
+              "children": "Assistant"
             }
           },
           "element-4": {
@@ -53922,7 +53922,7 @@
           "element-5": {
             "type": "SidebarGroup",
             "props": {
-              "label": "Rev"
+              "label": "Assistant"
             },
             "children": [
               "element-6"
@@ -54364,7 +54364,7 @@
             "type": "StatCard",
             "props": {
               "label": "Pipeline",
-              "value": "$128k",
+              "value": "€128k",
               "detail": "12 open"
             }
           }
@@ -54383,7 +54383,7 @@
             "type": "StatCard",
             "props": {
               "label": "Won (MTD)",
-              "value": "$42k",
+              "value": "€42k",
               "detail": "+8%",
               "valueClassName": "text-success"
             }
@@ -54599,11 +54599,11 @@
               "items": [
                 {
                   "label": "Fee so far",
-                  "value": "$1,417.50"
+                  "value": "€1,417.50"
                 },
                 {
                   "label": "If they finish their list",
-                  "value": "$1,890.00"
+                  "value": "€1,890.00"
                 },
                 {
                   "label": "Funding",
@@ -57043,8 +57043,8 @@
             "props": {
               "label": "Workspace URL",
               "prefix": "https://",
-              "suffix": ".revido.co",
-              "defaultValue": "acme"
+              "suffix": ".trailhead.example",
+              "defaultValue": "willow"
             }
           }
         }
@@ -57063,7 +57063,7 @@
             "props": {
               "label": "Webhook URL",
               "prefix": "https://",
-              "value": "hooks.revido.co/v1/ingest",
+              "value": "hooks.trailhead.example/v1/ingest",
               "isReadOnly": true,
               "copyable": true
             }
@@ -57452,8 +57452,8 @@
       }
     },
     {
-      "id": "typing-indicator/rev-working-and-reduced-motion",
-      "description": "The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.",
+      "id": "typing-indicator/assistant-working-and-reduced-motion",
+      "description": "The brand ring breathes while the assistant waits; the same ring is static when the visitor prefers reduced motion.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -57463,7 +57463,7 @@
             "type": "TypingIndicator",
             "props": {
               "busy": true,
-              "label": "Rev is responding"
+              "label": "The assistant is responding"
             }
           }
         }
@@ -57471,7 +57471,7 @@
     },
     {
       "id": "typing-indicator/inline-reply-in-a-comment",
-      "description": "A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
+      "description": "A compact status keeps the assistant's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
       "spec": {
         "kitVersion": "0.43.1",
         "schemaVersion": 1,
@@ -57482,7 +57482,7 @@
             "props": {
               "variant": "inline",
               "busy": true,
-              "label": "Rev is replying…"
+              "label": "The assistant is replying…"
             }
           }
         }

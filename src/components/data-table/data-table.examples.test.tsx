@@ -11,7 +11,7 @@ describe("DataTable examples", () => {
     const grid = screen.getByRole("grid", { name: "Team preview" });
     expect(within(grid).getAllByRole("columnheader")).toHaveLength(3);
     expect(within(grid).getAllByRole("row")).toHaveLength(4);
-    expect(within(grid).getByText("Ada")).toBeInTheDocument();
+    expect(within(grid).getByText("Nora")).toBeInTheDocument();
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 
@@ -34,8 +34,8 @@ describe("DataTable examples", () => {
   it("names the Selectable example's row checkboxes from getRowLabel, not the row id", () => {
     const selectable = examples.find(({ name }) => name === "Selectable")!;
     render(<>{selectable.render()}</>);
-    expect(screen.getByRole("checkbox", { name: "Select ada@example.com Ada Lovelace — client portal engineering" })).toBeInTheDocument();
-    expect(screen.getByRole("checkbox", { name: "Select grace@example.com Grace Hopper" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select nora@trailhead.example Nora Lind — client portal engineering" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select priya@trailhead.example Priya Nair" })).toBeInTheDocument();
     expect(screen.queryByRole("checkbox", { name: /^Select [0-9] / })).not.toBeInTheDocument();
   });
 

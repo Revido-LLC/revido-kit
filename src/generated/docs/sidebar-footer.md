@@ -43,9 +43,9 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <SidebarFooter>
   <SidebarAccount
-    name="Ada Lovelace"
-    description="Acme Logistics"
-    aria-label="Account menu for Ada Lovelace"
+    name="Nora Lind"
+    description="Willow Logistics"
+    aria-label="Account menu for Nora Lind"
     menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
   />
 </SidebarFooter>

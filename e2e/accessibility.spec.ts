@@ -33,6 +33,27 @@ test("arrow keys choose a segment, also right to left, and Tab stops once", asyn
   }
 });
 
+for (const dir of ["ltr", "rtl"]) for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`a segmented control whose options get narrower, as when its font arrives, has no fade, ${dir}, motion ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await open(page, "segmented-control", `&dir=${dir}`);
+    const group = page.getByRole("radiogroup").first();
+    await group.getByRole("radio").last().click();
+    const width = () => group.evaluate((track) => track.clientWidth);
+    const before = await width();
+    await group.evaluate((track) => { track.style.letterSpacing = "2px"; });
+    await expect.poll(width).toBeGreaterThan(before);
+    // The pill has to be under the wide option first, so that it sticks out when the option gets narrow again.
+    await expect.poll(() => group.evaluate((track) => Math.abs(track.querySelector("[data-slot=segmented-control-indicator]")!.getBoundingClientRect().left - track.querySelector("[role=radio][aria-checked=true]")!.getBoundingClientRect().left))).toBeLessThan(1);
+    await group.evaluate((track) => { track.style.letterSpacing = ""; });
+    await expect.poll(width).toBe(before);
+    // Longer than the pill needs to glide to its new place.
+    await page.waitForTimeout(400);
+    await expect(group).not.toHaveAttribute("data-overflow");
+    expect(await group.evaluate((track) => getComputedStyle(track).maskImage)).toBe("none");
+  });
+}
+
 test.describe("forced colors", () => {
   test.use({ contextOptions: { forcedColors: "active", reducedMotion: "reduce" } });
 

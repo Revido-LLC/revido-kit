@@ -80,9 +80,9 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <Breadcrumbs items={[
-  { label: "Acme", href: "/projects/acme" },
+  { label: "Willow", href: "/projects/willow" },
   { label: "Messaging", onAction: () => openFeature(featureId) },
-  { label: "ACME-8" },
+  { label: "WIL-8" },
 ]} />
 ```
 

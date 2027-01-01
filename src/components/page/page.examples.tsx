@@ -23,7 +23,7 @@ import { PageProvider } from "./page-context";
 // Live examples sit inside a documentation page, so their bars take a headingLevel: the page keeps one h1 and one
 // banner. The code shown beside them is for a real page, where the bar is both.
 const DEALS = [
-  { id: "D-31", title: "Acme internal tools", status: "in-progress", value: "€24,000" },
+  { id: "D-31", title: "Willow internal tools", status: "in-progress", value: "€24,000" },
   { id: "D-29", title: "Globex mobile v2", status: "in-review", value: "€18,500" },
   { id: "D-27", title: "Initech data platform", status: "todo", value: "€5,500" },
 ] as const;
@@ -101,7 +101,7 @@ function NarrowPageExample() {
           <Page width="narrow">
             <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check /> }} />
             <TextField label="Name" defaultValue="Ana Silva" />
-            <TextField label="Email" defaultValue="ana@acme.com" />
+            <TextField label="Email" defaultValue="ana@willow.example" />
           </Page>
         </PageContent>
       </PageProvider>
@@ -143,7 +143,7 @@ export const { meta, examples } = defineExamples(
           <Page>
             <PageHeader title="Deals" count={3} />
             <ul>
-              <li className="flex h-row items-center gap-2 px-3 text-body"><StatusIcon category="in-progress" /><span>Acme portal</span></li>
+              <li className="flex h-row items-center gap-2 px-3 text-body"><StatusIcon category="in-progress" /><span>Willow portal</span></li>
             </ul>
           </Page>
         </PageProvider>
@@ -295,7 +295,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Long record title",
       description: "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
-      render: () => <div className="w-(--size-step-80) max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar headingLevel={4} crumbs={[{ label: "Projects", href: "#" }, { label: "Acme Mobile App — delivery and implementation" }]} /><PageContent><Page><PageHeader title="Acme Mobile App — delivery and implementation" count={12} /><p className="text-xs text-foreground-tertiary">Focus or hover the title to read the complete name.</p></Page></PageContent></PageProvider></div>,
+      render: () => <div className="w-(--size-step-80) max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar headingLevel={4} crumbs={[{ label: "Projects", href: "#" }, { label: "Willow Mobile App — delivery and implementation" }]} /><PageContent><Page><PageHeader title="Willow Mobile App — delivery and implementation" count={12} /><p className="text-xs text-foreground-tertiary">Focus or hover the title to read the complete name.</p></Page></PageContent></PageProvider></div>,
       code: '<PageProvider>\n  <PageBar crumbs={[{ label: "Projects", href: "/projects" }, { label: record.name }]} />\n  <PageContent><Page><PageHeader title={record.name} /></Page></PageContent>\n</PageProvider>',
     },
   ],

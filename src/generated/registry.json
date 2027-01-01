@@ -939,7 +939,7 @@
         {
           "name": "Async confirm",
           "description": "Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves. When it fails the dialog stays open and `onError` takes the error, for a message of your own.",
-          "code": "<AlertDialog\n  title=\"Send proposal to Acme?\"\n  description=\"The client gets an email with a link to review and sign.\"\n  confirmLabel=\"Send\"\n  onConfirm={() => sendProposal(id)}\n  onError={() => toast.error(\"Couldn't send the proposal. Try again.\")}\n/>"
+          "code": "<AlertDialog\n  title=\"Send proposal to Willow?\"\n  description=\"The client gets an email with a link to review and sign.\"\n  confirmLabel=\"Send\"\n  onConfirm={() => sendProposal(id)}\n  onError={() => toast.error(\"Couldn't send the proposal. Try again.\")}\n/>"
         },
         {
           "name": "Leave without saving",
@@ -1172,12 +1172,12 @@
         {
           "name": "Money, percent and units",
           "description": "Shows money, percent and units with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
-          "code": "<Amount value={48250} minorUnits format={{ style: \"currency\", currency: \"USD\" }} />  // $482.50"
+          "code": "<Amount value={48250} minorUnits format={{ style: \"currency\", currency: \"EUR\" }} />  // €482.50"
         },
         {
           "name": "In a stat and a table cell",
           "description": "Shows in a stat and a table cell with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
-          "code": "<StatCard label=\"Balance\" value={<Amount value={1234.5} format={{ style: \"currency\", currency: \"USD\" }} />} />\n<DataTable aria-label=\"Payments\" data={rows} columns={columns} columnAlign={{ value: \"end\" }} />"
+          "code": "<StatCard label=\"Balance\" value={<Amount value={1234.5} format={{ style: \"currency\", currency: \"EUR\" }} />} />\n<DataTable aria-label=\"Payments\" data={rows} columns={columns} columnAlign={{ value: \"end\" }} />"
         },
         {
           "name": "Missing value",
@@ -1453,7 +1453,7 @@
         {
           "name": "Raised sheet",
           "description": "The same code with a theme that sets frame.inset: the page is a sheet with its own corners, ring and shadow.",
-          "code": "// The theme sets the look; the app's code stays the same.\ncreateTheme({ name: \"acme\", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: \"raised\" } });"
+          "code": "// The theme sets the look; the app's code stays the same.\ncreateTheme({ name: \"willow\", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: \"raised\" } });"
         },
         {
           "name": "Beside the icon rail",
@@ -2496,7 +2496,7 @@
       "controls": {
         "name": {
           "type": "text",
-          "default": "Ada Lovelace"
+          "default": "Nora Lind"
         },
         "size": {
           "type": "select",
@@ -2542,7 +2542,7 @@
         {
           "name": "Sizes and shapes",
           "description": "People are circles, companies rounded squares.",
-          "code": "<Avatar name=\"Ada Lovelace\" size=\"md\" />\n<Avatar name=\"Acme Corp\" shape=\"company\" size=\"lg\" />"
+          "code": "<Avatar name=\"Nora Lind\" size=\"md\" />\n<Avatar name=\"Willow Clinic\" shape=\"company\" size=\"lg\" />"
         },
         {
           "name": "Image with fallback",
@@ -3232,7 +3232,7 @@
         {
           "name": "In-place parent record",
           "description": "Open a parent in the current drawer through onAction, without changing the route.",
-          "code": "<Breadcrumbs items={[\n  { label: \"Acme\", href: \"/projects/acme\" },\n  { label: \"Messaging\", onAction: () => openFeature(featureId) },\n  { label: \"ACME-8\" },\n]} />"
+          "code": "<Breadcrumbs items={[\n  { label: \"Willow\", href: \"/projects/willow\" },\n  { label: \"Messaging\", onAction: () => openFeature(featureId) },\n  { label: \"WIL-8\" },\n]} />"
         }
       ],
       "props": [
@@ -3640,7 +3640,7 @@
         {
           "name": "Toggle (pressed)",
           "description": "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (for example the assistant button in an app header).",
-          "code": "const [open, setOpen] = useState(false);\n<Button variant=\"ghost\" aria-pressed={open} onPress={() => setOpen(!open)}>\n  <Sparkles /> Rev\n</Button>"
+          "code": "const [open, setOpen] = useState(false);\n<Button variant=\"ghost\" aria-pressed={open} onPress={() => setOpen(!open)}>\n  <Sparkles /> Assistant\n</Button>"
         },
         {
           "name": "States",
@@ -3650,7 +3650,7 @@
         {
           "name": "Full page navigation",
           "description": "`reloadDocument` with `href` renders a plain `<a href>` that the Kit router never intercepts, so the browser makes the request: use it for an API route that sets a cookie and redirects to another site, a file download or a sign-out. Variants and sizes are unchanged; `loading` or `disabled` leave it without an href and out of the tab order. `target=\"_blank\"` adds `rel=\"noopener noreferrer\"` and a screen-reader note.",
-          "code": "<Button href=\"/api/xero/connect\" reloadDocument>Connect Xero</Button>\n<Button variant=\"outline\" href=\"/exports/invoices.csv\" reloadDocument download>Download CSV</Button>\n<Button variant=\"outline\" href=\"https://login.xero.com\" reloadDocument target=\"_blank\">Open Xero <ArrowUpRight /></Button>"
+          "code": "<Button href=\"/api/tally/connect\" reloadDocument>Connect Tally</Button>\n<Button variant=\"outline\" href=\"/exports/invoices.csv\" reloadDocument download>Download CSV</Button>\n<Button variant=\"outline\" href=\"https://login.tally.example\" reloadDocument target=\"_blank\">Open Tally <ArrowUpRight /></Button>"
         },
         {
           "name": "Link button in a tooltip",
@@ -7127,12 +7127,12 @@
         {
           "name": "People",
           "description": "An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`.",
-          "code": "<Chip leading={<Avatar name=\"Ada Lovelace\" size=\"sm\" />} onRemove={remove}>Ada Lovelace</Chip>"
+          "code": "<Chip leading={<Avatar name=\"Nora Lind\" size=\"sm\" />} onRemove={remove}>Nora Lind</Chip>"
         },
         {
           "name": "States",
           "description": "With an icon, selected, invalid and disabled.",
-          "code": "<Chip isInvalid onRemove={remove}>ada@example</Chip>\n<Chip isSelected={on} onPress={toggle}>Weekdays</Chip>"
+          "code": "<Chip isInvalid onRemove={remove}>nora@example</Chip>\n<Chip isSelected={on} onPress={toggle}>Weekdays</Chip>"
         },
         {
           "name": "All chips",
@@ -7243,7 +7243,7 @@
         {
           "name": "Cited reason",
           "description": "Shows cited reason with CitationMarker. Use it to show a numbered source beside a decision reason or agent contribution.",
-          "code": "<CitationMarker number={1} title=\"ACME-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />"
+          "code": "<CitationMarker number={1} title=\"WIL-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />"
         }
       ],
       "props": [
@@ -9537,12 +9537,12 @@
         {
           "name": "Assistant reply with a table",
           "description": "A full reply: finished work steps, prose, a table with linked records, and quiet actions.",
-          "code": "<Conversation>\n  <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n  <Message from=\"assistant\" author=\"Rev\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n    <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n    <Prose density=\"compact\"><p>One of ten projects reports a health status.</p></Prose>\n    <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n  </Message>\n</Conversation>"
+          "code": "<Conversation>\n  <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n  <Message from=\"assistant\" author=\"Assistant\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n    <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n    <Prose density=\"compact\"><p>One of ten projects reports a health status.</p></Prose>\n    <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n  </Message>\n</Conversation>"
         },
         {
           "name": "While a reply is running",
           "description": "The log is busy; the running work steps report what the assistant is doing.",
-          "code": "<Conversation isBusy>\n  <Message from=\"user\">Which deals need me this week?</Message>\n  <Message from=\"assistant\" author=\"Rev\" status=\"streaming\">\n    <WorkSteps state=\"running\" startedAt={startedAt} steps={steps} />\n  </Message>\n</Conversation>"
+          "code": "<Conversation isBusy>\n  <Message from=\"user\">Which deals need me this week?</Message>\n  <Message from=\"assistant\" author=\"Assistant\" status=\"streaming\">\n    <WorkSteps state=\"running\" startedAt={startedAt} steps={steps} />\n  </Message>\n</Conversation>"
         },
         {
           "name": "With an outline",
@@ -9552,7 +9552,7 @@
         {
           "name": "Side panel",
           "description": "Full-width messages and compact spacing inside a narrow panel.",
-          "code": "<Conversation width=\"full\" density=\"compact\">\n  <Message from=\"user\">Any blockers?</Message>\n  <Message from=\"assistant\" author=\"Rev\" avatar={null}>Waiting on one document from the client.</Message>\n</Conversation>"
+          "code": "<Conversation width=\"full\" density=\"compact\">\n  <Message from=\"user\">Any blockers?</Message>\n  <Message from=\"assistant\" author=\"Assistant\" avatar={null}>Waiting on one document from the client.</Message>\n</Conversation>"
         },
         {
           "name": "Scrolled up",
@@ -9727,9 +9727,9 @@
           "code": "<ConversationEmpty title=\"Start a conversation\" description=\"Ask about the work on your desk.\" />"
         },
         {
-          "name": "New Rev chat with composer",
+          "name": "New assistant chat with composer",
           "description": "The empty greeting occupies the same readable Conversation column as its footer composer in a new chat.",
-          "code": "<Conversation footer={<EditorComposer aria-label=\"Ask Rev\" sendAction={{ label: \"Send\", onPress: send }} />}><ConversationEmpty title=\"What can I help you move forward?\" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>"
+          "code": "<Conversation footer={<EditorComposer aria-label=\"Ask the assistant\" sendAction={{ label: \"Send\", onPress: send }} />}><ConversationEmpty title=\"What can I help you move forward?\" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>"
         }
       ],
       "props": [
@@ -10814,7 +10814,7 @@
           "type": "select",
           "options": [
             "EUR",
-            "USD",
+            "EUR",
             "GBP",
             "JPY"
           ],
@@ -12633,7 +12633,7 @@
         {
           "name": "In a settings card",
           "description": "Inside CardContent: the card owns the padding and the list adds none. Values can hold a Badge, a Link or a Button.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Xero</CardTitle>\n    <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <DescriptionList\n      items={[\n        { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n        { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n        { term: \"Connected by\", details: \"sam@example.com\" },\n        { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n      ]}\n    />\n  </CardContent>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Tally</CardTitle>\n    <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <DescriptionList\n      items={[\n        { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n        { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n        { term: \"Connected by\", details: \"sam@trailhead.example\" },\n        { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n      ]}\n    />\n  </CardContent>\n</Card>"
         },
         {
           "name": "Columns in a narrow container",
@@ -13966,7 +13966,7 @@
           "name": "Click to edit",
           "description": "Shows click to edit with EditableTitle. Use it for record names in peek / sheet headers.",
           "code": "<EditableTitle mode=\"clickToEdit\" value={name} onChange={setName} />",
-          "recipe": "\"use client\";\n\nimport { useState } from \"react\";\nimport { EditableTitle } from \"@revido/kit\";\n\nexport default function PreviewTitle() {\n  const [value, setValue] = useState(\"Acme rollout\");\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\n  </div>;\n}"
+          "recipe": "\"use client\";\n\nimport { useState } from \"react\";\nimport { EditableTitle } from \"@revido/kit\";\n\nexport default function PreviewTitle() {\n  const [value, setValue] = useState(\"Willow rollout\");\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\n  </div>;\n}"
         },
         {
           "name": "Always input",
@@ -14228,8 +14228,8 @@
         },
         {
           "name": "Composer triggers",
-          "description": "A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.",
-          "code": "import { EditorComposer } from \"@revido/kit/editor\";\n<EditorComposer aria-label=\"Rev message\" menuPlacement=\"auto\" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ \"@\": { label: \"People and records\", filters }, \"$\": { label: \"Agents\" }, \"/\": { label: \"Skills\" } }} />",
+          "description": "An assistant's composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.",
+          "code": "import { EditorComposer } from \"@revido/kit/editor\";\n<EditorComposer aria-label=\"Message to the assistant\" menuPlacement=\"auto\" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ \"@\": { label: \"People and records\", filters }, \"$\": { label: \"Agents\" }, \"/\": { label: \"Skills\" } }} />",
           "layout": "fill"
         },
         {
@@ -15295,7 +15295,7 @@
         {
           "name": "Thread",
           "description": "The newest and unread emails are open, the others are one row each, and older ones fold into one line.",
-          "code": "<EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n  <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@example.com\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n  <EmailMessage isUnread sender=\"Mark de Boer\" email=\"mark@example.com\"\n    to={[{ email: \"support@example.com\", isMe: true }]} cc={[{ email: \"tom@example.com\", name: \"Tom\" }]}\n    time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n</EmailThread>"
+          "code": "<EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n  <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@trailhead.example\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n  <EmailMessage isUnread sender=\"Mark de Boer\" email=\"mark@trailhead.example\"\n    to={[{ email: \"support@trailhead.example\", isMe: true }]} cc={[{ email: \"tom@trailhead.example\", name: \"Tom\" }]}\n    time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n</EmailThread>"
         },
         {
           "name": "HTML with a wide table",
@@ -15315,7 +15315,7 @@
         {
           "name": "Email and chat in one timeline",
           "description": "The bubble is a chat message, the full-width layout is an email.",
-          "code": "<ChatMessageGroup direction=\"in\" sender=\"Mark de Boer\">\n  <ChatBubble messageId=\"1\" sender=\"Mark de Boer\" time=\"08:58\" direction=\"in\" text=\"Did you see my email?\" />\n</ChatMessageGroup>\n<EmailMessage subject=\"Friday, before noon please\" sender=\"Mark de Boer\" email=\"mark@example.com\" time=\"09:12\" text=\"Friday works, but only before noon.\" />"
+          "code": "<ChatMessageGroup direction=\"in\" sender=\"Mark de Boer\">\n  <ChatBubble messageId=\"1\" sender=\"Mark de Boer\" time=\"08:58\" direction=\"in\" text=\"Did you see my email?\" />\n</ChatMessageGroup>\n<EmailMessage subject=\"Friday, before noon please\" sender=\"Mark de Boer\" email=\"mark@trailhead.example\" time=\"09:12\" text=\"Friday works, but only before noon.\" />"
         }
       ],
       "props": [
@@ -18332,7 +18332,7 @@
         {
           "name": "Joined addons and copy",
           "description": "Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.",
-          "code": "<TextField label=\"Workspace URL\" prefix=\"https://\" suffix=\".revido.co\" defaultValue=\"acme\" />\n<TextField label=\"Webhook URL\" prefix=\"https://\" value=\"hooks.revido.co/v1/ingest\" isReadOnly copyable />"
+          "code": "<TextField label=\"Workspace URL\" prefix=\"https://\" suffix=\".trailhead.example\" defaultValue=\"willow\" />\n<TextField label=\"Webhook URL\" prefix=\"https://\" value=\"hooks.trailhead.example/v1/ingest\" isReadOnly copyable />"
         },
         {
           "name": "Bare input",
@@ -19857,7 +19857,7 @@
       "controls": {
         "title": {
           "type": "text",
-          "default": "Ask Rev anything…"
+          "default": "Ask anything…"
         },
         "description": {
           "type": "text",
@@ -19875,7 +19875,7 @@
         {
           "name": "Assistant launcher",
           "description": "Mark, prompt, hint line and shortcut, evenly inset. Use it as the floating entry point to an assistant.",
-          "code": "<LauncherButton\n  leading={<RevMarkCircle />}\n  title=\"Ask Rev anything…\"\n  description=\"Projects · clients · meetings · docs\"\n  shortcut=\"mod+j\"\n  onPress={openRev}\n/>"
+          "code": "<LauncherButton\n  leading={<RevMarkCircle />}\n  title=\"Ask anything…\"\n  description=\"Projects · clients · meetings · docs\"\n  shortcut=\"mod+j\"\n  onPress={openRev}\n/>"
         },
         {
           "name": "Title only",
@@ -20825,7 +20825,7 @@
         {
           "name": "Icon beside first line",
           "description": "A two-line row keeps its leading icon beside the title.",
-          "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
+          "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Willow · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
         },
         {
           "name": "People beside the open record",
@@ -22756,7 +22756,7 @@
         {
           "name": "Copy a reply",
           "description": "A reply without its visible identity reveals time, copy and retry together beneath the text.",
-          "code": "<Message from=\"assistant\" identity=\"hidden\" author=\"Rev\" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Retry\" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>"
+          "code": "<Message from=\"assistant\" identity=\"hidden\" author=\"Assistant\" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Retry\" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>"
         },
         {
           "name": "User message being edited",
@@ -22776,7 +22776,7 @@
         {
           "name": "Grouped answer and model switch",
           "description": "Copy answer joins the three messages in reading order; hover, focus, or tap a message for its own Copy and model. A model notice closes the first group before the next mark.",
-          "code": "<MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>"
+          "code": "<MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Assistant\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>"
         },
         {
           "name": "Inherited inline identity and raised question",
@@ -23247,7 +23247,7 @@
         {
           "name": "Grouped answer and model switch",
           "description": "Shows MessageGroup in the Message pattern. Use it when composing that part of Message.",
-          "code": "<MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>"
+          "code": "<MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Assistant\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>"
         }
       ],
       "props": [
@@ -24446,7 +24446,7 @@
         {
           "name": "Strong, page-level",
           "description": "Shows strong page-level emphasis with Notice. Use it for one notice per page that asks the reader to act; the action is a separate button that drops below the sentence in a narrow container.",
-          "code": "<Notice emphasis=\"strong\" tone=\"warning\" action={{ label: \"Go to Billing\", href: \"/billing\" }}>Not linked to Xero: invoices from Xero cannot show this Client yet.</Notice>"
+          "code": "<Notice emphasis=\"strong\" tone=\"warning\" action={{ label: \"Go to Billing\", href: \"/billing\" }}>Not linked to Tally: invoices from Tally cannot show this Client yet.</Notice>"
         }
       ],
       "props": [
@@ -25182,7 +25182,7 @@
         {
           "name": "Workflow presets",
           "description": "Status categories use their glyphs; priorities use bars or the urgent alert; people keep their avatar in both the list and selected value.",
-          "code": "const statuses = [statusOption(\"todo\", \"Not started\", \"todo\"), statusOption(\"active\", \"In progress\", \"in-progress\"), statusOption(\"done\", \"Done\", \"done\")];\nconst priorities = priorityOptions();\nconst people = [personOption({ id: \"ana\", name: \"Ana Costa\", email: \"ana@revido.co\", role: \"Developer\" })];\n<PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus} />\n<PropertySelect label=\"Priority\" options={priorities} value={priority} onChange={setPriority} />\n<PropertySelect label=\"Assignee\" searchable options={people} value={assignee} onChange={setAssignee} allowNone noneLabel=\"Unassigned\" />"
+          "code": "const statuses = [statusOption(\"todo\", \"Not started\", \"todo\"), statusOption(\"active\", \"In progress\", \"in-progress\"), statusOption(\"done\", \"Done\", \"done\")];\nconst priorities = priorityOptions();\nconst people = [personOption({ id: \"ana\", name: \"Ana Costa\", email: \"ana@trailhead.example\", role: \"Developer\" })];\n<PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus} />\n<PropertySelect label=\"Priority\" options={priorities} value={priority} onChange={setPriority} />\n<PropertySelect label=\"Assignee\" searchable options={people} value={assignee} onChange={setAssignee} allowNone noneLabel=\"Unassigned\" />"
         },
         {
           "name": "Row anatomy and states",
@@ -26039,7 +26039,7 @@
           "code": "<PageHeader title={title} accessory={<><Badge>{audience}</Badge><span>{scope}</span></>} overflowActions={actions} />"
         },
         {
-          "name": "Non-Rev project baseline",
+          "name": "Non-assistant project baseline",
           "description": "At a 375-wide viewport, the Projects accessory stacks under its title and the ⋯ follows Notifications; other routes keep their own search and account controls.",
           "code": "<PageBar crumbs={[{ label: \"Projects\", href: \"/dash/projects\" }, { label: project.name }]} trailing={<AppControls />} /><PageHeader title={project.name} accessory={<ProjectBadge />} overflowActions={projectActions} />"
         },
@@ -26051,12 +26051,12 @@
         {
           "name": "Page header with sidebar",
           "description": "A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.",
-          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Assistant navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={[{ label: \"Portal access\" }]} leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
         },
         {
-          "name": "Rev page focus order",
-          "description": "A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.",
-          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Rev navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
+          "name": "Assistant page focus order",
+          "description": "A composed Kit page with the assistant sidebar, bar, outline, grouped answer and composer for recording keyboard order.",
+          "code": "<SidebarProvider><div className=\"w-(--sidebar-width) shrink-0 max-md:hidden\"><Sidebar aria-label=\"Assistant navigation\">…</Sidebar></div><PageProvider><PageBar crumbs={crumbs} /><PageHeader title={title} /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
         },
         {
           "name": "Inline accessory at 320px",
@@ -27311,7 +27311,7 @@
       "controls": {
         "name": {
           "type": "text",
-          "default": "Ada Lovelace"
+          "default": "Nora Lind"
         },
         "description": {
           "type": "text",
@@ -28449,7 +28449,7 @@
         {
           "name": "Project metrics",
           "description": "Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.",
-          "code": "<ProjectCard size=\"compact\" title=\"Client portal\" metric={{ label: \"Labour cost\", value: \"$6,043\" }} />"
+          "code": "<ProjectCard size=\"compact\" title=\"Client portal\" metric={{ label: \"Labour cost\", value: \"€6,043\" }} />"
         },
         {
           "name": "Project context",
@@ -29274,7 +29274,7 @@
         {
           "name": "Assignee avatars and Unassigned",
           "description": "People use circular avatars, optional src images and initials fallback. Unassigned clears to null with a neutral minus.",
-          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { UserPlus } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst options: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@revido.co\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@revido.co\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"ana\");\n  return (\n    <PropertySelect\n      label=\"Assignee\" icon={<Icon as={UserPlus} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={true}\n      placeholder=\"Set assignee\"\n      allowNone={true} noneLabel=\"Unassigned\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}"
+          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { UserPlus } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst options: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@trailhead.example\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@trailhead.example\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"ana\");\n  return (\n    <PropertySelect\n      label=\"Assignee\" icon={<Icon as={UserPlus} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={true}\n      placeholder=\"Set assignee\"\n      allowNone={true} noneLabel=\"Unassigned\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}"
         },
         {
           "name": "Labels with colour swatches",
@@ -29289,7 +29289,7 @@
         {
           "name": "Project and company avatars",
           "description": "Company avatars use rounded squares via shape company, with optional src and a name fallback.",
-          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { FolderKanban } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst options: PropertyOption[] = [\n  { id: \"revido\", label: \"Revido\", leading: {\"kind\":\"avatar\",\"name\":\"Revido\",\"shape\":\"company\"} },\n  { id: \"acme\", label: \"Acme Studio\", leading: {\"kind\":\"avatar\",\"name\":\"Acme Studio\",\"shape\":\"company\"} },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"revido\");\n  return (\n    <PropertySelect\n      label=\"Client\" icon={<Icon as={FolderKanban} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={false}\n      placeholder=\"Set client\"\n      allowNone={false} noneLabel=\"None\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}"
+          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { FolderKanban } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst options: PropertyOption[] = [\n  { id: \"revido\", label: \"Revido\", leading: {\"kind\":\"avatar\",\"name\":\"Revido\",\"shape\":\"company\"} },\n  { id: \"willow\", label: \"Willow Studio\", leading: {\"kind\":\"avatar\",\"name\":\"Willow Studio\",\"shape\":\"company\"} },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"revido\");\n  return (\n    <PropertySelect\n      label=\"Client\" icon={<Icon as={FolderKanban} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={false}\n      placeholder=\"Set client\"\n      allowNone={false} noneLabel=\"None\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}"
         },
         {
           "name": "Due date with plain text values",
@@ -29299,7 +29299,7 @@
         {
           "name": "Empty property and placeholder",
           "description": "With no value and allowNone off, show the property icon plus placeholder. Pick a person to replace it with their avatar.",
-          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { UserPlus } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst options: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@revido.co\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@revido.co\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <PropertySelect\n      label=\"Assignee\" icon={<Icon as={UserPlus} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={true}\n      placeholder=\"Set assignee\"\n      allowNone={false} noneLabel=\"None\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}"
+          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { UserPlus } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst options: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@trailhead.example\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@trailhead.example\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <PropertySelect\n      label=\"Assignee\" icon={<Icon as={UserPlus} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={true}\n      placeholder=\"Set assignee\"\n      allowNone={false} noneLabel=\"None\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}"
         },
         {
           "name": "Disabled with reason",
@@ -29314,22 +29314,22 @@
         {
           "name": "Rail field layout",
           "description": "Each row has a fixed wrapping label column and a value chip aligned to the left. Use label icons throughout a group or omit them throughout.",
-          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CircleDashed, Flag, UserPlus, Tags, Sparkles, Calendar, Bug, CheckSquare2, Wrench } from \"lucide-react\";\nimport { Icon, PropertySelect, PropertyGrid, type PropertyOption } from \"@revido/kit\";\n\nconst statusOptions: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\nconst priorityOptions: PropertyOption[] = [\n  { id: \"none\", label: \"No priority\", leading: {\"kind\":\"priority\",\"level\":\"none\"} },\n  { id: \"low\", label: \"Low\", leading: {\"kind\":\"priority\",\"level\":\"low\"} },\n  { id: \"medium\", label: \"Medium\", leading: {\"kind\":\"priority\",\"level\":\"medium\"} },\n  { id: \"high\", label: \"High\", leading: {\"kind\":\"priority\",\"level\":\"high\"} },\n  { id: \"urgent\", label: \"Urgent\", leading: {\"kind\":\"priority\",\"level\":\"urgent\"} },\n];\nconst assigneeOptions: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@revido.co\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@revido.co\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\nconst labelsOptions: PropertyOption[] = [\n  { id: \"design\", label: \"Design\", leading: {\"kind\":\"color\",\"color\":\"var(--primary)\"} },\n  { id: \"frontend\", label: \"Frontend\", leading: {\"kind\":\"color\",\"color\":\"var(--success)\"} },\n  { id: \"billing\", label: \"Billing\", leading: {\"kind\":\"color\",\"color\":\"var(--warning)\"} },\n  { id: \"security\", label: \"Security\", leading: {\"kind\":\"color\",\"color\":\"var(--destructive)\"} },\n];\nconst typeOptions: PropertyOption[] = [\n  { id: \"feature\", label: \"Feature\", leading: { kind: \"icon\", icon: <Icon as={Sparkles} tone=\"primary\" />, tone: \"primary\" } },\n  { id: \"bug\", label: \"Bug\", leading: { kind: \"icon\", icon: <Icon as={Bug} tone=\"danger\" />, tone: \"danger\" } },\n  { id: \"task\", label: \"Task\", leading: { kind: \"icon\", icon: <Icon as={CheckSquare2} tone=\"info\" />, tone: \"info\" } },\n  { id: \"chore\", label: \"Chore\", leading: { kind: \"icon\", icon: <Icon as={Wrench} tone=\"secondary\" />, tone: \"secondary\" } },\n];\nconst dueOptions: PropertyOption[] = [\n  { id: \"today\", label: \"Today\" },\n  { id: \"tomorrow\", label: \"Tomorrow\" },\n  { id: \"next-week\", label: \"Next week\" },\n];\n\nexport default function RecordProperties() {\n  const [status, setStatus] = useState<string | null>(\"active\");\n  const [priority, setPriority] = useState<string | null>(\"high\");\n  const [assignee, setAssignee] = useState<string | null>(\"ana\");\n  const [labels, setLabels] = useState<string[]>([\"design\",\"frontend\",\"billing\"]);\n  const [type, setType] = useState<string | null>(\"bug\");\n  const [due, setDue] = useState<string | null>(\"tomorrow\");\n  return (\n    <PropertyGrid>\n      <PropertySelect\n        label=\"Status\" icon={<Icon as={CircleDashed} tone=\"tertiary\" />}\n        options={statusOptions} value={status} onChange={setStatus}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set status\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Priority\" icon={<Icon as={Flag} tone=\"tertiary\" />}\n        options={priorityOptions} value={priority} onChange={setPriority}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set priority\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Assignee\" icon={<Icon as={UserPlus} tone=\"tertiary\" />}\n        options={assigneeOptions} value={assignee} onChange={setAssignee}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={true}\n        placeholder=\"Set assignee\"\n        allowNone={true} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Labels\" icon={<Icon as={Tags} tone=\"tertiary\" />}\n        options={labelsOptions} value={labels} onChange={setLabels}\n        layout=\"field\" selectionMode=\"multiple\"\n        searchable={false}\n        placeholder=\"Set labels\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Type\" icon={<Icon as={Sparkles} tone=\"tertiary\" />}\n        options={typeOptions} value={type} onChange={setType}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set type\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Due date\" icon={<Icon as={Calendar} tone=\"tertiary\" />}\n        options={dueOptions} value={due} onChange={setDue}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set due date\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n    </PropertyGrid>\n  );\n}"
+          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CircleDashed, Flag, UserPlus, Tags, Sparkles, Calendar, Bug, CheckSquare2, Wrench } from \"lucide-react\";\nimport { Icon, PropertySelect, PropertyGrid, type PropertyOption } from \"@revido/kit\";\n\nconst statusOptions: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\nconst priorityOptions: PropertyOption[] = [\n  { id: \"none\", label: \"No priority\", leading: {\"kind\":\"priority\",\"level\":\"none\"} },\n  { id: \"low\", label: \"Low\", leading: {\"kind\":\"priority\",\"level\":\"low\"} },\n  { id: \"medium\", label: \"Medium\", leading: {\"kind\":\"priority\",\"level\":\"medium\"} },\n  { id: \"high\", label: \"High\", leading: {\"kind\":\"priority\",\"level\":\"high\"} },\n  { id: \"urgent\", label: \"Urgent\", leading: {\"kind\":\"priority\",\"level\":\"urgent\"} },\n];\nconst assigneeOptions: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@trailhead.example\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@trailhead.example\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\nconst labelsOptions: PropertyOption[] = [\n  { id: \"design\", label: \"Design\", leading: {\"kind\":\"color\",\"color\":\"var(--primary)\"} },\n  { id: \"frontend\", label: \"Frontend\", leading: {\"kind\":\"color\",\"color\":\"var(--success)\"} },\n  { id: \"billing\", label: \"Billing\", leading: {\"kind\":\"color\",\"color\":\"var(--warning)\"} },\n  { id: \"security\", label: \"Security\", leading: {\"kind\":\"color\",\"color\":\"var(--destructive)\"} },\n];\nconst typeOptions: PropertyOption[] = [\n  { id: \"feature\", label: \"Feature\", leading: { kind: \"icon\", icon: <Icon as={Sparkles} tone=\"primary\" />, tone: \"primary\" } },\n  { id: \"bug\", label: \"Bug\", leading: { kind: \"icon\", icon: <Icon as={Bug} tone=\"danger\" />, tone: \"danger\" } },\n  { id: \"task\", label: \"Task\", leading: { kind: \"icon\", icon: <Icon as={CheckSquare2} tone=\"info\" />, tone: \"info\" } },\n  { id: \"chore\", label: \"Chore\", leading: { kind: \"icon\", icon: <Icon as={Wrench} tone=\"secondary\" />, tone: \"secondary\" } },\n];\nconst dueOptions: PropertyOption[] = [\n  { id: \"today\", label: \"Today\" },\n  { id: \"tomorrow\", label: \"Tomorrow\" },\n  { id: \"next-week\", label: \"Next week\" },\n];\n\nexport default function RecordProperties() {\n  const [status, setStatus] = useState<string | null>(\"active\");\n  const [priority, setPriority] = useState<string | null>(\"high\");\n  const [assignee, setAssignee] = useState<string | null>(\"ana\");\n  const [labels, setLabels] = useState<string[]>([\"design\",\"frontend\",\"billing\"]);\n  const [type, setType] = useState<string | null>(\"bug\");\n  const [due, setDue] = useState<string | null>(\"tomorrow\");\n  return (\n    <PropertyGrid>\n      <PropertySelect\n        label=\"Status\" icon={<Icon as={CircleDashed} tone=\"tertiary\" />}\n        options={statusOptions} value={status} onChange={setStatus}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set status\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Priority\" icon={<Icon as={Flag} tone=\"tertiary\" />}\n        options={priorityOptions} value={priority} onChange={setPriority}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set priority\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Assignee\" icon={<Icon as={UserPlus} tone=\"tertiary\" />}\n        options={assigneeOptions} value={assignee} onChange={setAssignee}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={true}\n        placeholder=\"Set assignee\"\n        allowNone={true} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Labels\" icon={<Icon as={Tags} tone=\"tertiary\" />}\n        options={labelsOptions} value={labels} onChange={setLabels}\n        layout=\"field\" selectionMode=\"multiple\"\n        searchable={false}\n        placeholder=\"Set labels\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Type\" icon={<Icon as={Sparkles} tone=\"tertiary\" />}\n        options={typeOptions} value={type} onChange={setType}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set type\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Due date\" icon={<Icon as={Calendar} tone=\"tertiary\" />}\n        options={dueOptions} value={due} onChange={setDue}\n        layout=\"field\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set due date\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n    </PropertyGrid>\n  );\n}"
         },
         {
           "name": "Record property bar",
           "description": "Status, priority, assignee, multiple labels and due date compose the property bar used in RecordDrawer.",
-          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CircleDashed, Flag, UserPlus, Tags, Calendar } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst statusOptions: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\nconst priorityOptions: PropertyOption[] = [\n  { id: \"none\", label: \"No priority\", leading: {\"kind\":\"priority\",\"level\":\"none\"} },\n  { id: \"low\", label: \"Low\", leading: {\"kind\":\"priority\",\"level\":\"low\"} },\n  { id: \"medium\", label: \"Medium\", leading: {\"kind\":\"priority\",\"level\":\"medium\"} },\n  { id: \"high\", label: \"High\", leading: {\"kind\":\"priority\",\"level\":\"high\"} },\n  { id: \"urgent\", label: \"Urgent\", leading: {\"kind\":\"priority\",\"level\":\"urgent\"} },\n];\nconst assigneeOptions: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@revido.co\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@revido.co\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\nconst labelsOptions: PropertyOption[] = [\n  { id: \"design\", label: \"Design\", leading: {\"kind\":\"color\",\"color\":\"var(--primary)\"} },\n  { id: \"frontend\", label: \"Frontend\", leading: {\"kind\":\"color\",\"color\":\"var(--success)\"} },\n  { id: \"billing\", label: \"Billing\", leading: {\"kind\":\"color\",\"color\":\"var(--warning)\"} },\n  { id: \"security\", label: \"Security\", leading: {\"kind\":\"color\",\"color\":\"var(--destructive)\"} },\n];\nconst dueOptions: PropertyOption[] = [\n  { id: \"today\", label: \"Today\" },\n  { id: \"tomorrow\", label: \"Tomorrow\" },\n  { id: \"next-week\", label: \"Next week\" },\n];\n\nexport default function RecordProperties() {\n  const [status, setStatus] = useState<string | null>(\"active\");\n  const [priority, setPriority] = useState<string | null>(\"high\");\n  const [assignee, setAssignee] = useState<string | null>(\"ana\");\n  const [labels, setLabels] = useState<string[]>([\"design\",\"frontend\",\"billing\"]);\n  const [due, setDue] = useState<string | null>(\"tomorrow\");\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <PropertySelect\n        label=\"Status\" icon={<Icon as={CircleDashed} tone=\"tertiary\" />}\n        options={statusOptions} value={status} onChange={setStatus}\n        layout=\"chip\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set status\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Priority\" icon={<Icon as={Flag} tone=\"tertiary\" />}\n        options={priorityOptions} value={priority} onChange={setPriority}\n        layout=\"chip\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set priority\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Assignee\" icon={<Icon as={UserPlus} tone=\"tertiary\" />}\n        options={assigneeOptions} value={assignee} onChange={setAssignee}\n        layout=\"chip\" selectionMode=\"single\"\n        searchable={true}\n        placeholder=\"Set assignee\"\n        allowNone={true} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Labels\" icon={<Icon as={Tags} tone=\"tertiary\" />}\n        options={labelsOptions} value={labels} onChange={setLabels}\n        layout=\"chip\" selectionMode=\"multiple\"\n        searchable={false}\n        placeholder=\"Set labels\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Due date\" icon={<Icon as={Calendar} tone=\"tertiary\" />}\n        options={dueOptions} value={due} onChange={setDue}\n        layout=\"chip\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set due date\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n    </div>\n  );\n}"
+          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CircleDashed, Flag, UserPlus, Tags, Calendar } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst statusOptions: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\nconst priorityOptions: PropertyOption[] = [\n  { id: \"none\", label: \"No priority\", leading: {\"kind\":\"priority\",\"level\":\"none\"} },\n  { id: \"low\", label: \"Low\", leading: {\"kind\":\"priority\",\"level\":\"low\"} },\n  { id: \"medium\", label: \"Medium\", leading: {\"kind\":\"priority\",\"level\":\"medium\"} },\n  { id: \"high\", label: \"High\", leading: {\"kind\":\"priority\",\"level\":\"high\"} },\n  { id: \"urgent\", label: \"Urgent\", leading: {\"kind\":\"priority\",\"level\":\"urgent\"} },\n];\nconst assigneeOptions: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@trailhead.example\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@trailhead.example\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\nconst labelsOptions: PropertyOption[] = [\n  { id: \"design\", label: \"Design\", leading: {\"kind\":\"color\",\"color\":\"var(--primary)\"} },\n  { id: \"frontend\", label: \"Frontend\", leading: {\"kind\":\"color\",\"color\":\"var(--success)\"} },\n  { id: \"billing\", label: \"Billing\", leading: {\"kind\":\"color\",\"color\":\"var(--warning)\"} },\n  { id: \"security\", label: \"Security\", leading: {\"kind\":\"color\",\"color\":\"var(--destructive)\"} },\n];\nconst dueOptions: PropertyOption[] = [\n  { id: \"today\", label: \"Today\" },\n  { id: \"tomorrow\", label: \"Tomorrow\" },\n  { id: \"next-week\", label: \"Next week\" },\n];\n\nexport default function RecordProperties() {\n  const [status, setStatus] = useState<string | null>(\"active\");\n  const [priority, setPriority] = useState<string | null>(\"high\");\n  const [assignee, setAssignee] = useState<string | null>(\"ana\");\n  const [labels, setLabels] = useState<string[]>([\"design\",\"frontend\",\"billing\"]);\n  const [due, setDue] = useState<string | null>(\"tomorrow\");\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <PropertySelect\n        label=\"Status\" icon={<Icon as={CircleDashed} tone=\"tertiary\" />}\n        options={statusOptions} value={status} onChange={setStatus}\n        layout=\"chip\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set status\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Priority\" icon={<Icon as={Flag} tone=\"tertiary\" />}\n        options={priorityOptions} value={priority} onChange={setPriority}\n        layout=\"chip\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set priority\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Assignee\" icon={<Icon as={UserPlus} tone=\"tertiary\" />}\n        options={assigneeOptions} value={assignee} onChange={setAssignee}\n        layout=\"chip\" selectionMode=\"single\"\n        searchable={true}\n        placeholder=\"Set assignee\"\n        allowNone={true} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Labels\" icon={<Icon as={Tags} tone=\"tertiary\" />}\n        options={labelsOptions} value={labels} onChange={setLabels}\n        layout=\"chip\" selectionMode=\"multiple\"\n        searchable={false}\n        placeholder=\"Set labels\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n      <PropertySelect\n        label=\"Due date\" icon={<Icon as={Calendar} tone=\"tertiary\" />}\n        options={dueOptions} value={due} onChange={setDue}\n        layout=\"chip\" selectionMode=\"single\"\n        searchable={false}\n        placeholder=\"Set due date\"\n        allowNone={false} noneLabel=\"Unassigned\"\n        isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n      />\n    </div>\n  );\n}"
         },
         {
           "name": "Grouped people with roles",
           "description": "Unassigned stays above section headers. Search names, email addresses or roles; role chips appear in the list only.",
-          "code": "\"use client\";\nimport { useState } from \"react\";\nimport { PropertySelect, personOption, type OptionSection } from \"@revido/kit\";\nconst options: OptionSection[] = [\n  { id: \"project\", label: \"In this project\", options: [personOption({ id: \"ana\", name: \"Ana Costa\", email: \"ana@revido.co\", role: \"QA\" })] },\n  { id: \"other\", label: \"Other people\", options: [personOption({ id: \"sam\", name: \"Sam Lee\", email: \"sam@revido.co\", role: \"Developer\" })] },\n];\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"ana\");\n  return <PropertySelect label=\"Assignee\" searchable options={options} value={value} onChange={setValue} allowNone noneLabel=\"Unassigned\" />;\n}"
+          "code": "\"use client\";\nimport { useState } from \"react\";\nimport { PropertySelect, personOption, type OptionSection } from \"@revido/kit\";\nconst options: OptionSection[] = [\n  { id: \"project\", label: \"In this project\", options: [personOption({ id: \"ana\", name: \"Ana Costa\", email: \"ana@trailhead.example\", role: \"QA\" })] },\n  { id: \"other\", label: \"Other people\", options: [personOption({ id: \"sam\", name: \"Sam Lee\", email: \"sam@trailhead.example\", role: \"Developer\" })] },\n];\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"ana\");\n  return <PropertySelect label=\"Assignee\" searchable options={options} value={value} onChange={setValue} allowNone noneLabel=\"Unassigned\" />;\n}"
         },
         {
           "name": "Compact icon controls",
           "description": "Always-visible status, priority and person controls in a work row. Closed triggers omit labels and chevrons; open pickers retain their full option content.",
-          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CircleDashed, Flag, UserPlus } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst statusOptions: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\nconst priorityOptions: PropertyOption[] = [\n  { id: \"none\", label: \"No priority\", leading: {\"kind\":\"priority\",\"level\":\"none\"} },\n  { id: \"low\", label: \"Low\", leading: {\"kind\":\"priority\",\"level\":\"low\"} },\n  { id: \"medium\", label: \"Medium\", leading: {\"kind\":\"priority\",\"level\":\"medium\"} },\n  { id: \"high\", label: \"High\", leading: {\"kind\":\"priority\",\"level\":\"high\"} },\n  { id: \"urgent\", label: \"Urgent\", leading: {\"kind\":\"priority\",\"level\":\"urgent\"} },\n];\nconst assigneeOptions: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@revido.co\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@revido.co\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\n\nexport default function CompactControls() {\n  const [status, setStatus] = useState<string | null>(\"active\");\n  const [priority, setPriority] = useState<string | null>(\"high\");\n  const [assignee, setAssignee] = useState<string | null>(\"ana\");\n  return <div className=\"flex items-center gap-1\">\n    <PropertySelect label=\"Status\" presentation=\"icon\" size=\"xs\"\n      options={statusOptions} value={status} onChange={setStatus} />\n    <PropertySelect label=\"Priority\" presentation=\"icon\" size=\"xs\"\n      options={priorityOptions} value={priority} onChange={setPriority} />\n    <PropertySelect label=\"Assignee\" presentation=\"icon\" size=\"xs\"\n      options={assigneeOptions} value={assignee} onChange={setAssignee} searchable allowNone noneLabel=\"Unassigned\" icon={<Icon as={UserPlus} size=\"sm\" />} />\n  </div>;\n}"
+          "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CircleDashed, Flag, UserPlus } from \"lucide-react\";\nimport { Icon, PropertySelect, type PropertyOption } from \"@revido/kit\";\n\nconst statusOptions: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\nconst priorityOptions: PropertyOption[] = [\n  { id: \"none\", label: \"No priority\", leading: {\"kind\":\"priority\",\"level\":\"none\"} },\n  { id: \"low\", label: \"Low\", leading: {\"kind\":\"priority\",\"level\":\"low\"} },\n  { id: \"medium\", label: \"Medium\", leading: {\"kind\":\"priority\",\"level\":\"medium\"} },\n  { id: \"high\", label: \"High\", leading: {\"kind\":\"priority\",\"level\":\"high\"} },\n  { id: \"urgent\", label: \"Urgent\", leading: {\"kind\":\"priority\",\"level\":\"urgent\"} },\n];\nconst assigneeOptions: PropertyOption[] = [\n  { id: \"ana\", label: \"Ana Costa\", leading: {\"kind\":\"avatar\",\"name\":\"Ana Costa\"}, meta: \"QA\", keywords: [\"ana@trailhead.example\",\"QA\"] },\n  { id: \"sam\", label: \"Sam Lee\", leading: {\"kind\":\"avatar\",\"name\":\"Sam Lee\"}, meta: \"Developer\", keywords: [\"sam@trailhead.example\",\"Developer\"] },\n  { id: \"maya\", label: \"Maya Patel\", leading: {\"kind\":\"avatar\",\"name\":\"Maya Patel\"}, meta: \"PO\", keywords: [\"PO\"] },\n];\n\nexport default function CompactControls() {\n  const [status, setStatus] = useState<string | null>(\"active\");\n  const [priority, setPriority] = useState<string | null>(\"high\");\n  const [assignee, setAssignee] = useState<string | null>(\"ana\");\n  return <div className=\"flex items-center gap-1\">\n    <PropertySelect label=\"Status\" presentation=\"icon\" size=\"xs\"\n      options={statusOptions} value={status} onChange={setStatus} />\n    <PropertySelect label=\"Priority\" presentation=\"icon\" size=\"xs\"\n      options={priorityOptions} value={priority} onChange={setPriority} />\n    <PropertySelect label=\"Assignee\" presentation=\"icon\" size=\"xs\"\n      options={assigneeOptions} value={assignee} onChange={setAssignee} searchable allowNone noneLabel=\"Unassigned\" icon={<Icon as={UserPlus} size=\"sm\" />} />\n  </div>;\n}"
         }
       ],
       "props": [
@@ -29810,12 +29810,12 @@
         {
           "name": "Document",
           "description": "Document scale for headings, links, inline code, lists and quotations.",
-          "code": "<Prose><h1>Release notes</h1><p>Read the <a href=\"https://example.com/guide\">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>"
+          "code": "<Prose><h1>Release notes</h1><p>Read the <a href=\"https://trailhead.example/guide\">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>"
         },
         {
           "name": "Conversation reply",
           "description": "A final answer starts with a lead, then a heading, list and framed five-column module table in the conversation body.",
-          "code": "<Prose density=\"compact\"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>"
+          "code": "<Prose density=\"compact\"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Nora</td></tr></tbody></table></Prose>"
         },
         {
           "name": "Readable measure",
@@ -31010,7 +31010,7 @@
         }
       ],
       "composedWith": "RecipientFields",
-      "sample": "import { RecipientField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecipientField label=\"To\" defaultValue={[{ email: \"alex@example.com\", name: \"Alex\" }]} suggestions={[{ email: \"sam@example.com\", name: \"Sam\" }]} />\n  );\n}\n"
+      "sample": "import { RecipientField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecipientField label=\"To\" defaultValue={[{ email: \"alex@trailhead.example\", name: \"Alex\" }]} suggestions={[{ email: \"sam@trailhead.example\", name: \"Sam\" }]} />\n  );\n}\n"
     },
     {
       "slug": "recipient-fields",
@@ -31218,7 +31218,7 @@
           "source": "kit"
         }
       ],
-      "sample": "import { RecipientFields } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecipientFields defaultValue={{ to: [{ email: \"alex@example.com\", name: \"Alex\" }] }} suggestions={[{ email: \"sam@example.com\", name: \"Sam\" }]} />\n  );\n}\n"
+      "sample": "import { RecipientFields } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecipientFields defaultValue={{ to: [{ email: \"alex@trailhead.example\", name: \"Alex\" }] }} suggestions={[{ email: \"sam@trailhead.example\", name: \"Sam\" }]} />\n  );\n}\n"
     },
     {
       "slug": "record-card",
@@ -31229,7 +31229,7 @@
       "docs": "Single-record answer with up to three summary fields. Boards should keep KanbanCard.",
       "whenToUse": [
         "Use RecordCard when composing RecordRow.",
-        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show mixed record summaries in an assistant reply or read-only record section.",
         "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
@@ -31357,12 +31357,12 @@
         {
           "name": "Long label in prose",
           "description": "Shows long label in prose with RecordChip. Use it for name a known, available record or person inside a message.",
-          "code": "<p>Please review <RecordChip type=\"proposal\" displayId=\"ACME-P2\" label={proposal.title} /> before Friday.</p>"
+          "code": "<p>Please review <RecordChip type=\"proposal\" displayId=\"WIL-P2\" label={proposal.title} /> before Friday.</p>"
         },
         {
           "name": "Compact anatomy",
           "description": "One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.",
-          "code": "<RecordChip type=\"deal\" displayId=\"ACME-D2\" label=\"Renewal\" href=\"/deals/2\" />"
+          "code": "<RecordChip type=\"deal\" displayId=\"WIL-D2\" label=\"Renewal\" href=\"/deals/2\" />"
         },
         {
           "name": "Light and dark",
@@ -31747,7 +31747,7 @@
         {
           "name": "A complete feature",
           "description": "Property bar, description and content sections, then one chronological comment and event stream with its composer last. A quiet property rail scrolls alongside the main column.",
-          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: \"ACME-13\", copyValue: \"/projects/acme?feature=ACME-13\" }} propertyBar={properties} comments={comments} rail={rail}>\n  <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n</RecordDrawer>"
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: \"WIL-13\", copyValue: \"/projects/willow?feature=WIL-13\" }} propertyBar={properties} comments={comments} rail={rail}>\n  <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n</RecordDrawer>"
         },
         {
           "name": "Aligned rail contract",
@@ -32048,7 +32048,7 @@
       "docs": "Reply surface: ordered mixed records, final-size loading rows, retry, and in-place expansion.",
       "whenToUse": [
         "Use RecordList when composing RecordRow.",
-        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show mixed record summaries in an assistant reply or read-only record section.",
         "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
@@ -32145,7 +32145,7 @@
       "docs": "Read-only record panel on RecordDrawer; host drawer handover uses returnToWorkspace.",
       "whenToUse": [
         "Use RecordPeek when composing RecordRow.",
-        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show mixed record summaries in an assistant reply or read-only record section.",
         "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
@@ -32461,7 +32461,7 @@
       "docs": "Supplies Kit record surfaces with app-owned loading and actions, and hosts one read-only peek.",
       "whenToUse": [
         "Use RecordProvider when composing RecordRow.",
-        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show mixed record summaries in an assistant reply or read-only record section.",
         "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
@@ -32592,7 +32592,7 @@
       "description": "A two-line record opener with a visible type word and full accessible name.",
       "docs": "Two-line record opener for lists of mixed records. Use a plain ListRow for selectable work lists.",
       "whenToUse": [
-        "Show mixed record summaries in a Rev reply or read-only record section.",
+        "Show mixed record summaries in an assistant reply or read-only record section.",
         "Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider."
       ],
       "whenNotToUse": [
@@ -32632,12 +32632,12 @@
       "examples": [
         {
           "name": "Compact rows and card",
-          "description": "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
+          "description": "Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.",
           "code": "<RecordRow summary={summary} density=\"compact\" onOpen={openRecord} />"
         },
         {
           "name": "Preview body",
-          "description": "Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
+          "description": "Shows preview body with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.",
           "code": "<div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview summary={summary} /></div>"
         },
         {
@@ -32647,17 +32647,17 @@
         },
         {
           "name": "Long meeting title and metric",
-          "description": "Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
+          "description": "Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.",
           "code": "<RecordRow summary={longMeeting} />"
         },
         {
           "name": "Loaded list",
-          "description": "Shows loaded list with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
+          "description": "Shows loaded list with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.",
           "code": "<RecordList refs={refs} results={results} />"
         },
         {
           "name": "Unavailable contact",
-          "description": "Shows unavailable contact with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.",
+          "description": "Shows unavailable contact with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.",
           "code": "<RecordRow summary={contactWithoutHref} />"
         },
         {
@@ -34891,7 +34891,7 @@
         {
           "name": "Onboarding checklist with pending chips",
           "description": "Shows completed steps with a Done badge, promotes the first incomplete step to primary, and caps pending chips with an overflow count.",
-          "code": "<SetupChecklist\n  title=\"Billing setup\"\n  description=\"Complete these steps to activate automated invoicing.\"\n  steps={[\n    { id: \"bank\", title: \"Connect bank feed\", done: true },\n    {\n      id: \"clients\",\n      title: \"Link client accounts\",\n      description: \"Map active workspaces to invoicing contacts.\",\n      done: false,\n      actionLabel: \"Review clients\",\n      href: \"/clients\",\n      pendingLabel: \"Still to link\",\n      pending: [\n        { id: \"acme\", name: \"Acme Corp\", href: \"/clients/acme\" },\n        { id: \"northwind\", name: \"Northwind\", href: \"/clients/northwind\" },\n        { id: \"solstice\", name: \"Solstice\", href: \"/clients/solstice\" },\n        { id: \"harbor\", name: \"Harbor Labs\", href: \"/clients/harbor\" },\n      ],\n    },\n    { id: \"schedule\", title: \"Schedule monthly run\", done: false, actionLabel: \"Configure\", href: \"/billing/schedule\" },\n  ]}\n/>"
+          "code": "<SetupChecklist\n  title=\"Billing setup\"\n  description=\"Complete these steps to activate automated invoicing.\"\n  steps={[\n    { id: \"bank\", title: \"Connect bank feed\", done: true },\n    {\n      id: \"clients\",\n      title: \"Link client accounts\",\n      description: \"Map active workspaces to invoicing contacts.\",\n      done: false,\n      actionLabel: \"Review clients\",\n      href: \"/clients\",\n      pendingLabel: \"Still to link\",\n      pending: [\n        { id: \"willow\", name: \"Willow Clinic\", href: \"/clients/willow\" },\n        { id: \"northwind\", name: \"Northwind\", href: \"/clients/northwind\" },\n        { id: \"solstice\", name: \"Solstice\", href: \"/clients/solstice\" },\n        { id: \"harbor\", name: \"Harbor Labs\", href: \"/clients/harbor\" },\n      ],\n    },\n    { id: \"schedule\", title: \"Schedule monthly run\", done: false, actionLabel: \"Configure\", href: \"/billing/schedule\" },\n  ]}\n/>"
         },
         {
           "name": "Interactive completion",
@@ -35098,7 +35098,7 @@
         {
           "name": "Edit record",
           "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
-          "code": "<DialogTrigger>\n  <Button>Edit deal</Button>\n  <Sheet size=\"lg\">\n    <SheetHeader>\n      <SheetTitle>Website redesign</SheetTitle>\n      <SheetDescription>Deal · Acme Corp</SheetDescription>\n    </SheetHeader>\n    <SheetBody>…</SheetBody>\n    <SheetFooter>\n      <SheetClose />\n      <Button>Save changes</Button>\n    </SheetFooter>\n  </Sheet>\n</DialogTrigger>"
+          "code": "<DialogTrigger>\n  <Button>Edit deal</Button>\n  <Sheet size=\"lg\">\n    <SheetHeader>\n      <SheetTitle>Website redesign</SheetTitle>\n      <SheetDescription>Deal · Willow Clinic</SheetDescription>\n    </SheetHeader>\n    <SheetBody>…</SheetBody>\n    <SheetFooter>\n      <SheetClose />\n      <Button>Save changes</Button>\n    </SheetFooter>\n  </Sheet>\n</DialogTrigger>"
         },
         {
           "name": "Non-modal (peek)",
@@ -35108,7 +35108,7 @@
         {
           "name": "Open in the page",
           "description": "`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.",
-          "code": "<Sheet inline size=\"sm\">\n  <SheetHeader>\n    <SheetTitle>Website redesign</SheetTitle>\n    <SheetDescription>Deal · Acme Corp</SheetDescription>\n  </SheetHeader>\n  <SheetBody>Stage: Proposal sent</SheetBody>\n  <SheetFooter>\n    <SheetClose />\n    <Button>Save changes</Button>\n  </SheetFooter>\n</Sheet>"
+          "code": "<Sheet inline size=\"sm\">\n  <SheetHeader>\n    <SheetTitle>Website redesign</SheetTitle>\n    <SheetDescription>Deal · Willow Clinic</SheetDescription>\n  </SheetHeader>\n  <SheetBody>Stage: Proposal sent</SheetBody>\n  <SheetFooter>\n    <SheetClose />\n    <Button>Save changes</Button>\n  </SheetFooter>\n</Sheet>"
         }
       ],
       "props": [
@@ -35821,7 +35821,7 @@
         {
           "name": "Mobile",
           "description": "Below 768px the sidebar is a sheet: place SidebarTrigger in your header.",
-          "code": "<SidebarProvider>\n  <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n    <SidebarTrigger className=\"inline-flex\" />\n    <span>Acme</span>\n  </div>\n  <SidebarColumn><Sidebar aria-label=\"Main\">\n    <Brand />\n    <SidebarContent>…</SidebarContent>\n  </Sidebar></SidebarColumn>\n</SidebarProvider>"
+          "code": "<SidebarProvider>\n  <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n    <SidebarTrigger className=\"inline-flex\" />\n    <span>Willow</span>\n  </div>\n  <SidebarColumn><Sidebar aria-label=\"Main\">\n    <Brand />\n    <SidebarContent>…</SidebarContent>\n  </Sidebar></SidebarColumn>\n</SidebarProvider>"
         },
         {
           "name": "Framework links",
@@ -35846,15 +35846,15 @@
         {
           "name": "Account menu",
           "description": "The signed-in person at the foot: one full-width row that opens the account menu above it. The avatar alone in the rail.",
-          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
+          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Nora Lind\"\n    description=\"Willow Logistics\"\n    aria-label=\"Account menu for Nora Lind\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
         },
         {
           "name": "Row states",
           "description": "Pinned and disabled rows.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label=\"Assistant\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         },
         {
-          "name": "Rev empty recents",
+          "name": "Assistant empty recents",
           "description": "The empty state appears only when there are no saved chats.",
           "code": "<SidebarGroup label=\"Recents\"><p>Saved chats appear here.</p></SidebarGroup>"
         }
@@ -35930,7 +35930,7 @@
         {
           "name": "Account menu",
           "description": "Shows SidebarAccount in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
+          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Nora Lind\"\n    description=\"Willow Logistics\"\n    aria-label=\"Account menu for Nora Lind\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
         }
       ],
       "props": [
@@ -35986,7 +35986,7 @@
         }
       ],
       "composedWith": "Sidebar",
-      "sample": "import { SidebarAccount, SidebarProvider, Sidebar, SidebarFooter, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <Sidebar aria-label=\"Main\">\n        <SidebarFooter>\n          <SidebarAccount name=\"Alex\" description=\"alex@example.com\" menu={<Menu aria-label=\"Account\"><MenuItem id=\"sign-out\">Sign out</MenuItem></Menu>} />\n        </SidebarFooter>\n      </Sidebar>\n    </SidebarProvider>\n  );\n}\n"
+      "sample": "import { SidebarAccount, SidebarProvider, Sidebar, SidebarFooter, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <Sidebar aria-label=\"Main\">\n        <SidebarFooter>\n          <SidebarAccount name=\"Alex\" description=\"alex@trailhead.example\" menu={<Menu aria-label=\"Account\"><MenuItem id=\"sign-out\">Sign out</MenuItem></Menu>} />\n        </SidebarFooter>\n      </Sidebar>\n    </SidebarProvider>\n  );\n}\n"
     },
     {
       "slug": "sidebar-action",
@@ -36125,7 +36125,7 @@
         {
           "name": "Mobile",
           "description": "Shows SidebarContent in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "<SidebarProvider>\n  <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n    <SidebarTrigger className=\"inline-flex\" />\n    <span>Acme</span>\n  </div>\n  <SidebarColumn><Sidebar aria-label=\"Main\">\n    <Brand />\n    <SidebarContent>…</SidebarContent>\n  </Sidebar></SidebarColumn>\n</SidebarProvider>"
+          "code": "<SidebarProvider>\n  <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n    <SidebarTrigger className=\"inline-flex\" />\n    <span>Willow</span>\n  </div>\n  <SidebarColumn><Sidebar aria-label=\"Main\">\n    <Brand />\n    <SidebarContent>…</SidebarContent>\n  </Sidebar></SidebarColumn>\n</SidebarProvider>"
         }
       ],
       "props": [
@@ -36192,7 +36192,7 @@
         {
           "name": "Account menu",
           "description": "Shows SidebarFooter in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Ada Lovelace\"\n    description=\"Acme Logistics\"\n    aria-label=\"Account menu for Ada Lovelace\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
+          "code": "<SidebarFooter>\n  <SidebarAccount\n    name=\"Nora Lind\"\n    description=\"Willow Logistics\"\n    aria-label=\"Account menu for Nora Lind\"\n    menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n  />\n</SidebarFooter>"
         }
       ],
       "props": [
@@ -36341,7 +36341,7 @@
         {
           "name": "Row states",
           "description": "Shows SidebarHeader in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label=\"Assistant\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         }
       ],
       "props": [
@@ -36687,7 +36687,7 @@
         {
           "name": "Row states",
           "description": "Shows SidebarSection in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label=\"Assistant\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         }
       ],
       "props": [
@@ -36798,7 +36798,7 @@
         {
           "name": "Row states",
           "description": "Shows SidebarToggle in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label=\"Assistant\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         }
       ],
       "props": [
@@ -36859,7 +36859,7 @@
         {
           "name": "Mobile",
           "description": "Shows SidebarTrigger in the Sidebar pattern. Use it when composing that part of Sidebar.",
-          "code": "<SidebarProvider>\n  <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n    <SidebarTrigger className=\"inline-flex\" />\n    <span>Acme</span>\n  </div>\n  <SidebarColumn><Sidebar aria-label=\"Main\">\n    <Brand />\n    <SidebarContent>…</SidebarContent>\n  </Sidebar></SidebarColumn>\n</SidebarProvider>"
+          "code": "<SidebarProvider>\n  <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n    <SidebarTrigger className=\"inline-flex\" />\n    <span>Willow</span>\n  </div>\n  <SidebarColumn><Sidebar aria-label=\"Main\">\n    <Brand />\n    <SidebarContent>…</SidebarContent>\n  </Sidebar></SidebarColumn>\n</SidebarProvider>"
         }
       ],
       "props": [
@@ -37401,7 +37401,7 @@
         {
           "name": "Inline with a label",
           "description": "When visible text explains the wait, pass `label=\"\"` so screen readers do not hear it twice.",
-          "code": "<span className=\"inline-flex items-center gap-1.5\">\n  <Spinner size=\"sm\" label=\"\" /> Syncing with Xero…\n</span>"
+          "code": "<span className=\"inline-flex items-center gap-1.5\">\n  <Spinner size=\"sm\" label=\"\" /> Syncing with Tally…\n</span>"
         }
       ],
       "props": [
@@ -37872,7 +37872,7 @@
         },
         "value": {
           "type": "text",
-          "default": "$128k"
+          "default": "€128k"
         },
         "detail": {
           "type": "text",
@@ -37891,7 +37891,7 @@
         {
           "name": "Metrics row",
           "description": "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
-          "code": "<StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n<StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />"
+          "code": "<StatCard label=\"Pipeline\" value=\"€128k\" detail=\"12 open\" />\n<StatCard label=\"Won (MTD)\" value=\"€42k\" detail=\"+8%\" valueClassName=\"text-success\" />"
         },
         {
           "name": "In a narrow place",
@@ -37901,7 +37901,7 @@
         {
           "name": "Aligned footer actions",
           "description": "Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
-          "code": "<StatCard\n  label=\"Receivables\"\n  value=\"$73.5k\"\n  detail=\"12 open\"\n  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n/>"
+          "code": "<StatCard\n  label=\"Receivables\"\n  value=\"€73.5k\"\n  detail=\"12 open\"\n  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n/>"
         }
       ],
       "props": [
@@ -38130,7 +38130,7 @@
         {
           "name": "Drawer summary",
           "description": "Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.",
-          "code": "<StatGroup items={[\n  { label: \"Fee so far\", value: \"$1,417.50\" },\n  { label: \"If they finish their list\", value: \"$1,890.00\" },\n  { label: \"Funding\", value: \"100%\" },\n  { label: \"Carried in\", value: \"0\" },\n]} />"
+          "code": "<StatGroup items={[\n  { label: \"Fee so far\", value: \"€1,417.50\" },\n  { label: \"If they finish their list\", value: \"€1,890.00\" },\n  { label: \"Funding\", value: \"100%\" },\n  { label: \"Carried in\", value: \"0\" },\n]} />"
         }
       ],
       "props": [
@@ -39290,7 +39290,7 @@
         {
           "name": "In a card, with two lines per row",
           "description": "Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         },
         {
           "name": "Numeric columns",
@@ -39357,7 +39357,7 @@
         {
           "name": "In a card, with two lines per row",
           "description": "Shows TableBody in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -39415,7 +39415,7 @@
         {
           "name": "In a card, with two lines per row",
           "description": "Shows TableCell in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -39540,7 +39540,7 @@
         {
           "name": "In a card, with two lines per row",
           "description": "Shows TableHead in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -39606,7 +39606,7 @@
         {
           "name": "In a card, with two lines per row",
           "description": "Shows TableHeader in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -39664,7 +39664,7 @@
         {
           "name": "In a card, with two lines per row",
           "description": "Shows TableRow in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -39722,7 +39722,7 @@
         {
           "name": "In a card, with two lines per row",
           "description": "Shows TableTitle in the Table pattern. Use it when composing that part of Table.",
-          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n    <CardDescription>People with access to this project.</CardDescription>\n    <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n  </CardHeader>\n  <Table>\n    <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n    <TableBody>\n      <TableRow>\n        <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n        <TableCell>Designer</TableCell>\n      </TableRow>\n    </TableBody>\n  </Table>\n</Card>"
         }
       ],
       "props": [
@@ -41776,7 +41776,7 @@
         {
           "name": "Kinds",
           "description": "Mount <Toaster /> once in the root layout.",
-          "code": "toast(\"Link copied\");\ntoast.success(\"Proposal sent\", { description: \"Acme will get an email.\" });\ntoast.error(\"Couldn't save\");"
+          "code": "toast(\"Link copied\");\ntoast.success(\"Proposal sent\", { description: \"Willow will get an email.\" });\ntoast.error(\"Couldn't save\");"
         },
         {
           "name": "Undo",
@@ -42295,14 +42295,14 @@
           "code": "<TypingIndicator label=\"Assistent antwoordt\" />"
         },
         {
-          "name": "Rev working and reduced motion",
-          "description": "The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.",
-          "code": "<TypingIndicator busy label=\"Rev is responding\" />"
+          "name": "Assistant working and reduced motion",
+          "description": "The brand ring breathes while the assistant waits; the same ring is static when the visitor prefers reduced motion.",
+          "code": "<TypingIndicator busy label=\"The assistant is responding\" />"
         },
         {
           "name": "Inline reply in a comment",
-          "description": "A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
-          "code": "<TypingIndicator variant=\"inline\" busy label=\"Rev is replying…\" />"
+          "description": "A compact status keeps the assistant's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
+          "code": "<TypingIndicator variant=\"inline\" busy label=\"The assistant is replying…\" />"
         }
       ],
       "props": [

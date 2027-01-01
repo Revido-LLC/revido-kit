@@ -17,8 +17,8 @@ function BoardExample() {
       <div className="text-body font-medium">Project delivery</div>
       <KanbanBoard aria-label="Project delivery">
         <KanbanColumn name="Todo" count={1} secondaryCount={{ value: 3, label: "3 features in Todo modules" }} addAction={{ label: "Add to Todo" }}>
-          <WorkItemKanbanCard displayId="ACME-12" title="Client portal" priority={<Badge tone="warning" size="sm">High</Badge>}
-            client="Acme" points="3 SP" isSelected={selected} tabIndex={0} onClick={() => setSelected(!selected)} />
+          <WorkItemKanbanCard displayId="WIL-12" title="Client portal" priority={<Badge tone="warning" size="sm">High</Badge>}
+            client="Willow" points="3 SP" isSelected={selected} tabIndex={0} onClick={() => setSelected(!selected)} />
         </KanbanColumn>
         <KanbanColumn name="Doing" count={0} statusIcon="in-progress"><KanbanEmptyState message="No items" /></KanbanColumn>
         <KanbanColumn name="Done" count={0} statusIcon="done"><KanbanEmptyState message="No items" /></KanbanColumn>
@@ -29,7 +29,7 @@ function BoardExample() {
 
 export const { meta, examples } = defineExamples(
   {
-    preview: () => <WorkItemKanbanCard className="w-full" displayId="ACME-12" title="Client portal" client="Acme" points="3 SP" />,
+    preview: () => <WorkItemKanbanCard className="w-full" displayId="WIL-12" title="Client portal" client="Willow" points="3 SP" />,
     component: "KanbanBoard",
     subcomponents: ["KanbanColumn", "KanbanEmptyState", "KanbanCard", "KanbanCardHeader", "KanbanCardTitle", "KanbanCardTags", "KanbanCardTag", "KanbanCardFooter", "KanbanCardMenuButton", "WorkItemKanbanCard"],
     category: "layout",

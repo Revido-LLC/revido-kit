@@ -86,8 +86,8 @@ Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JS
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<TextField label="Workspace URL" prefix="https://" suffix=".revido.co" defaultValue="acme" />
-<TextField label="Webhook URL" prefix="https://" value="hooks.revido.co/v1/ingest" isReadOnly copyable />
+<TextField label="Workspace URL" prefix="https://" suffix=".trailhead.example" defaultValue="willow" />
+<TextField label="Webhook URL" prefix="https://" value="hooks.trailhead.example/v1/ingest" isReadOnly copyable />
 ```
 
 ### Bare input

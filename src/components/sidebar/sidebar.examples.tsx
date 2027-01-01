@@ -63,7 +63,7 @@ function Brand() {
           <span className="flex size-(--size-step-6) shrink-0 items-center justify-center rounded-sm bg-primary text-2xs font-semibold text-primary-foreground">
             R
           </span>
-          <span className="truncate text-body font-semibold">Acme</span>
+          <span className="truncate text-body font-semibold">Willow</span>
           <span className="flex-1" /><SidebarToggle />
         </>
       )}
@@ -75,9 +75,9 @@ function Brand() {
 function Account() {
   return (
     <SidebarAccount
-      name="Ada Lovelace"
-      description="Acme Logistics"
-      aria-label="Account menu for Ada Lovelace"
+      name="Nora Lind"
+      description="Willow Logistics"
+      aria-label="Account menu for Nora Lind"
       menu={
         <Menu>
           <MenuItem id="language" leading={{ kind: "icon", icon: <Languages /> }}>Language</MenuItem>
@@ -183,7 +183,7 @@ export const { meta, examples } = defineExamples(
       SidebarAccount: `<SidebarProvider>
   <Sidebar aria-label="Main">
     <SidebarFooter>
-      <SidebarAccount name="Alex" description="alex@example.com" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
+      <SidebarAccount name="Alex" description="alex@trailhead.example" menu={<Menu aria-label="Account"><MenuItem id="sign-out">Sign out</MenuItem></Menu>} />
     </SidebarFooter>
   </Sidebar>
 </SidebarProvider>`,
@@ -284,7 +284,7 @@ export const { meta, examples } = defineExamples(
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
                 <SidebarTrigger className="inline-flex" />
-                <span className="text-body font-semibold">Acme</span>
+                <span className="text-body font-semibold">Willow</span>
               </div>
               <div className="flex min-h-0 flex-1">
                 <NavContents />
@@ -296,7 +296,7 @@ export const { meta, examples } = defineExamples(
       code: `<SidebarProvider>
   <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
-    <span>Acme</span>
+    <span>Willow</span>
   </div>
   <SidebarColumn><Sidebar aria-label="Main">
     <Brand />
@@ -392,9 +392,9 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<SidebarFooter>
   <SidebarAccount
-    name="Ada Lovelace"
-    description="Acme Logistics"
-    aria-label="Account menu for Ada Lovelace"
+    name="Nora Lind"
+    description="Willow Logistics"
+    aria-label="Account menu for Nora Lind"
     menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
   />
 </SidebarFooter>`,
@@ -402,11 +402,11 @@ export const { meta, examples } = defineExamples(
 
     { name: "Row states", description: "Pinned and disabled rows.", render: () => (
       <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row">
-        <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2 md:hidden"><SidebarTrigger /><span className="text-body font-semibold">Rev</span></div>
-        <SidebarColumn><Sidebar aria-label="Rev"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarItem icon={<Home />} isActive>Overview</SidebarItem><SidebarItem icon={<FolderKanban />} isDisabled disabledReason="Reports are paused while the workspace reconnects">Reports</SidebarItem></SidebarGroup><SidebarGroup label="Recents"><SidebarItem icon={<Pin />} badge="Pinned" badgeLabel="Pinned" trailing={<span className="text-2xs">Today</span>} trailingLabel="Updated today" isActive>Portal access overview</SidebarItem><SidebarItem onPress={() => {}}>View more</SidebarItem></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarColumn>
+        <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2 md:hidden"><SidebarTrigger /><span className="text-body font-semibold">Assistant</span></div>
+        <SidebarColumn><Sidebar aria-label="Assistant"><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label="Assistant"><SidebarItem icon={<Home />} isActive>Overview</SidebarItem><SidebarItem icon={<FolderKanban />} isDisabled disabledReason="Reports are paused while the workspace reconnects">Reports</SidebarItem></SidebarGroup><SidebarGroup label="Recents"><SidebarItem icon={<Pin />} badge="Pinned" badgeLabel="Pinned" trailing={<span className="text-2xs">Today</span>} trailingLabel="Updated today" isActive>Portal access overview</SidebarItem><SidebarItem onPress={() => {}}>View more</SidebarItem></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarColumn>
       </div></SidebarProvider>
     ), code: `// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>` },
-    { name: "Rev empty recents", description: "The empty state appears only when there are no saved chats.", render: () => <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row"><div className="flex h-(--size-step-12) items-center border-b border-border px-2 md:hidden"><SidebarTrigger /></div><SidebarColumn><Sidebar aria-label="Rev empty"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Recents"><p className="px-2 text-xs text-foreground-tertiary">Saved chats appear here.</p></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarColumn></div></SidebarProvider>, code: `<SidebarGroup label="Recents"><p>Saved chats appear here.</p></SidebarGroup>` },
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label="Assistant"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>` },
+    { name: "Assistant empty recents", description: "The empty state appears only when there are no saved chats.", render: () => <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row"><div className="flex h-(--size-step-12) items-center border-b border-border px-2 md:hidden"><SidebarTrigger /></div><SidebarColumn><Sidebar aria-label="Assistant empty"><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label="Recents"><p className="px-2 text-xs text-foreground-tertiary">Saved chats appear here.</p></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarColumn></div></SidebarProvider>, code: `<SidebarGroup label="Recents"><p>Saved chats appear here.</p></SidebarGroup>` },
   ],
 );

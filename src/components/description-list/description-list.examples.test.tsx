@@ -14,7 +14,7 @@ describe("DescriptionList examples", () => {
   it("renders the settings card example with a connected badge and an external link", () => {
     render(<>{examples.find((example) => example.name === "In a settings card")!.render()}</>);
     expect(screen.getByText("Connected")).toBeInTheDocument();
-    const link = screen.getByRole("link", { name: /Open in Xero/ });
+    const link = screen.getByRole("link", { name: /Open in Tally/ });
     expect(link).toHaveAttribute("target", "_blank");
     expect(screen.getAllByRole("term")).toHaveLength(5);
   });

@@ -31,7 +31,7 @@ export const { meta, examples } = defineExamples({
   related: ["DataTable", "DataGrid"],
   preview: sample,
 }, [{ name: "In a card, with two lines per row",
-description: "Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar.", render: () => <Card className="w-full max-w-xl"><CardHeader><CardTitle>Team members <Badge size="sm">2</Badge></CardTitle><CardDescription>People with access to this project.</CardDescription><CardAction><Button variant="outline" size="sm">Export</Button><Button size="sm">Invite</Button></CardAction></CardHeader><Table><TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader><TableBody>{[["Sam Lee", "sam@acme.example", "Designer"], ["Ana Costa", "ana@acme.example", "Project lead"]].map(([name, email, role]) => <TableRow key={email}><TableCell><TableTitle leading={<Avatar name={name} isDecorative />} detail={email}>{name}</TableTitle></TableCell><TableCell>{role}</TableCell></TableRow>)}</TableBody></Table></Card>, code: `<Card>
+description: "Put the table straight into a Card under its CardHeader: the card is the frame, a Badge in the title shows the count, and TableTitle gives the first cell a second line and an avatar.", render: () => <Card className="w-full max-w-xl"><CardHeader><CardTitle>Team members <Badge size="sm">2</Badge></CardTitle><CardDescription>People with access to this project.</CardDescription><CardAction><Button variant="outline" size="sm">Export</Button><Button size="sm">Invite</Button></CardAction></CardHeader><Table><TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader><TableBody>{[["Sam Lee", "sam@willow.example", "Designer"], ["Ana Costa", "ana@willow.example", "Project lead"]].map(([name, email, role]) => <TableRow key={email}><TableCell><TableTitle leading={<Avatar name={name} isDecorative />} detail={email}>{name}</TableTitle></TableCell><TableCell>{role}</TableCell></TableRow>)}</TableBody></Table></Card>, code: `<Card>
   <CardHeader>
     <CardTitle>Team members <Badge size="sm">2</Badge></CardTitle>
     <CardDescription>People with access to this project.</CardDescription>
@@ -41,7 +41,7 @@ description: "Put the table straight into a Card under its CardHeader: the card 
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>

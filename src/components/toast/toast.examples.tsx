@@ -66,13 +66,13 @@ export const { meta, examples } = defineExamples(
           <ExampleMatrix label="Toaster kinds" rows={["Message", "Success", "Error"] as const} columns={["Notification"] as const}
             renderCell={(kind) => <Button variant="outline" onPress={() => {
               if (kind === "Message") toast("Link copied", KINDS_ID);
-              else if (kind === "Success") toast.success("Proposal sent", { ...KINDS_ID, description: "Acme will get an email." });
+              else if (kind === "Success") toast.success("Proposal sent", { ...KINDS_ID, description: "Willow will get an email." });
               else toast.error("Couldn't save", { ...KINDS_ID, description: "Check your connection." });
             }}>Show toast</Button>} />
         </>
       ),
       code: `toast("Link copied");
-toast.success("Proposal sent", { description: "Acme will get an email." });
+toast.success("Proposal sent", { description: "Willow will get an email." });
 toast.error("Couldn't save");`,
     },
     {

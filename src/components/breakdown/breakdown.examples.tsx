@@ -4,7 +4,7 @@ import { defineExamples } from "../../lib/examples";
 import { Amount } from "../amount/amount";
 import { Breakdown } from "./breakdown";
 
-const usd = { style: "currency", currency: "USD" } as const;
+const usd = { style: "currency", currency: "EUR" } as const;
 
 /** Live examples and documentation metadata for Breakdown. */
 export const { meta, examples } = defineExamples({

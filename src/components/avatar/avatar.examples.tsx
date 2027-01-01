@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AVATAR_COLORS, AVATAR
 
 const SHAPES = ["person", "company"] as const;
 const COLORS = ["neutral", "auto", ...AVATAR_COLORS] as const;
-const TEAM = ["Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson", "Linus Torvalds", "Margaret Hamilton"];
+const TEAM = ["Nora Lind", "Priya Nair", "Tomas Reyes", "Jonas Wolf", "Ines Duarte", "Elif Kaya"];
 /** An image that fails to decode: shows the fallback without a failing request from every page that renders the example. */
 const BROKEN_IMAGE = "data:image/png;base64,AA==";
 const PHOTO = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#CFE3D4"/><circle cx="32" cy="26" r="11" fill="#5B4636"/><path d="M10 64c2-15 11-22 22-22s20 7 22 22z" fill="#2F6B4F"/></svg>');
@@ -30,14 +30,14 @@ export const { meta, examples } = defineExamples(
     related: ["Badge"],
     preview: () => (
       <div className="flex items-center gap-3">
-        <Avatar name="Ada Lovelace" size="lg" />
-        <Avatar name="Grace Hopper" size="lg" />
-        <Avatar name="Acme Corp" shape="company" size="lg" />
+        <Avatar name="Nora Lind" size="lg" />
+        <Avatar name="Priya Nair" size="lg" />
+        <Avatar name="Willow Clinic" shape="company" size="lg" />
         <Avatar name="Initech" shape="company" size="lg" />
       </div>
     ),
     controls: {
-      name: { type: "text", default: "Ada Lovelace" },
+      name: { type: "text", default: "Nora Lind" },
       size: { type: "select", options: AVATAR_SIZES, default: "lg" },
       shape: { type: "select", options: SHAPES, default: "person" },
       color: { type: "select", options: COLORS, default: "neutral" },
@@ -52,20 +52,20 @@ export const { meta, examples } = defineExamples(
       description: "People are circles, companies rounded squares.",
       render: () => (
         <ExampleMatrix label="Avatar sizes and shapes" rows={SHAPES} columns={AVATAR_SIZES}
-          renderCell={(shape, size) => <Avatar size={size} shape={shape} name={shape === "person" ? "Ada Lovelace" : "Acme Corp"} />} />
+          renderCell={(shape, size) => <Avatar size={size} shape={shape} name={shape === "person" ? "Nora Lind" : "Willow Clinic"} />} />
       ),
-      code: `<Avatar name="Ada Lovelace" size="md" />
-<Avatar name="Acme Corp" shape="company" size="lg" />`,
+      code: `<Avatar name="Nora Lind" size="md" />
+<Avatar name="Willow Clinic" shape="company" size="lg" />`,
     },
     {
       name: "Image with fallback",
       description: "Initials show while the image loads and when it fails; an icon when there are no letters.",
       render: () => (
         <div className="flex items-center gap-3">
-          <Avatar name="Ada Lovelace" src={PHOTO} />
+          <Avatar name="Nora Lind" src={PHOTO} />
           <Avatar name="Broken image" src={BROKEN_IMAGE} />
           <Avatar>
-            <AvatarImage src={BROKEN_IMAGE} alt="Grace Hopper" />
+            <AvatarImage src={BROKEN_IMAGE} alt="Priya Nair" />
             <AvatarFallback>GH</AvatarFallback>
           </Avatar>
           <Avatar name="+31 20 555 0142" />
@@ -84,9 +84,9 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <div className="flex flex-wrap items-center gap-4">
           {AVATAR_SIZES.map((size) => (
-            <Avatar key={size} name="Ada Lovelace" size={size} badgeLabel="Verified" badge={<span className="flex size-full items-center justify-center bg-success text-success-foreground"><Check strokeWidth={3} /></span>} />
+            <Avatar key={size} name="Nora Lind" size={size} badgeLabel="Verified" badge={<span className="flex size-full items-center justify-center bg-success text-success-foreground"><Check strokeWidth={3} /></span>} />
           ))}
-          <Avatar name="Acme Corp" shape="company" size="xl" badge={<Mail />} badgeLabel="Email" />
+          <Avatar name="Willow Clinic" shape="company" size="xl" badge={<Mail />} badgeLabel="Email" />
         </div>
       ),
       code: `<Avatar name={contact.name} size="xl" badge={<EmailLogo />} badgeLabel="Email" />`,

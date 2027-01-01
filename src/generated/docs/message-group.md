@@ -68,7 +68,7 @@ Shows MessageGroup in the Message pattern. Use it when composing that part of Me
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
+<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Assistant" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
 ```
 
 ## Tokens

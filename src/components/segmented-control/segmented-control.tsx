@@ -50,6 +50,7 @@ export interface SegmentedControlProps<T extends string> {
 }
 
 const SEGMENT_SELECTOR = '[data-slot="segmented-control-option"]';
+const INDICATOR_SELECTOR = '[data-slot="segmented-control-indicator"]';
 
 const HIDDEN_LABEL = { sm: "max-sm:sr-only", md: "max-md:sr-only" } as const;
 
@@ -57,6 +58,29 @@ interface TrackOverflow { overflow: boolean; start: boolean; end: boolean; rtl: 
 const FITS: TrackOverflow = { overflow: false, start: false, end: false, rtl: false };
 /** What the server sends: it cannot measure, so the track can scroll until the browser knows that it fits. */
 const UNMEASURED: TrackOverflow = { ...FITS, overflow: true };
+
+/**
+ * How much of the options the track hides, in px. The pill follows one render after the options, or glides, so for a
+ * moment it can stick out past options that just got narrower: that is not a hidden option, and nothing would measure
+ * again once it is in place.
+ */
+function hiddenWidth(track: HTMLElement): number {
+  const hidden = track.scrollWidth - track.clientWidth;
+  const pill = track.querySelector<HTMLElement>(INDICATOR_SELECTOR);
+  const options = [...track.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR)];
+  if (hidden <= 1 || !pill || options.length === 0) return hidden;
+  const { direction, paddingInlineEnd } = getComputedStyle(track);
+  const rects = options.map((option) => option.getBoundingClientRect());
+  const isRtl = direction === "rtl";
+  const pillSticksOut = isRtl
+    ? pill.getBoundingClientRect().left < Math.min(...rects.map((rect) => rect.left))
+    : pill.getBoundingClientRect().right > Math.max(...rects.map((rect) => rect.right));
+  if (!pillSticksOut) return hidden;
+  const room = Number.parseFloat(paddingInlineEnd) || 0;
+  return isRtl
+    ? room - Math.min(...options.map((option) => option.offsetLeft))
+    : room + Math.max(...options.map((option) => option.offsetLeft + option.offsetWidth)) - track.clientWidth;
+}
 
 /**
  * When the options are wider than the room the track has, the track scrolls sideways instead of spilling out. Each
@@ -74,7 +98,7 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
     const track = trackRef.current;
     if (!track) return;
     const update = () => {
-      const hidden = track.scrollWidth - track.clientWidth;
+      const hidden = hiddenWidth(track);
       const overflow = hidden > 1;
       // RTL tracks report a negative scrollLeft that grows towards the inline end.
       const offset = Math.abs(track.scrollLeft);
@@ -92,7 +116,7 @@ function useTrackOverflow(trackRef: RefObject<HTMLElement | null>, value: string
     }
     update();
     track.addEventListener("scroll", update, { passive: true });
-    const stopObserving = observeResize([track], update);
+    const stopObserving = observeResize([track, ...track.querySelectorAll(SEGMENT_SELECTOR)], update);
     return () => {
       track.removeEventListener("scroll", update);
       stopObserving();
@@ -190,6 +214,8 @@ export function SegmentedControl<T extends string>({
         segmentStyles.track,
         "group/segments relative isolate",
         "data-overflow:scroll-fade-x data-overflow:overflow-x-auto data-overflow:overscroll-x-contain data-overflow:[scrollbar-width:none] data-overflow:[&::-webkit-scrollbar]:hidden",
+        // A scrolling track cuts off what sticks out, so there the area to press fills the track.
+        emphasis === "primary" ? "data-overflow:[--touch-reach:var(--size-step-1)]" : "data-overflow:[--touch-reach:var(--size-step-0-5)]",
         emphasis === "primary" && "gap-1 rounded-control border border-border p-1",
         className,
       )}
@@ -205,8 +231,6 @@ export function SegmentedControl<T extends string>({
             excludeFromTabOrder={option.value !== tabStop}
             data-slot="segmented-control-option"
             className={cn(...segmentStyles.segment, segmentStyles.sizes[size], "group-data-overflow/segments:focus-visible:ring-inset",
-              // A scrolling track cuts off what sticks out, so there the area to press fills the track.
-              emphasis === "primary" ? "pointer-coarse:group-data-overflow/segments:before:h-(--size-step-1) pointer-coarse:group-data-overflow/segments:after:h-(--size-step-1)" : "pointer-coarse:group-data-overflow/segments:before:h-(--size-step-0-5) pointer-coarse:group-data-overflow/segments:after:h-(--size-step-0-5)",
               emphasis === "primary" && "rounded-control selected:bg-primary selected:text-primary-foreground selected:font-semibold")}
           >
             <OptionItemContent inheritIconColor={emphasis === "primary"} presentation="value" label={option.label} leading={option.leading} hideLabel={iconOnly} labelClassName={hideLabelsBelow ? HIDDEN_LABEL[hideLabelsBelow] : undefined} />

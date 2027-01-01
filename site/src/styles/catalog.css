@@ -17,6 +17,9 @@
 .catalog-sidebar [data-slot=sidebar-content]{overscroll-behavior:contain;padding-block:12px 48px;mask-image:linear-gradient(to bottom,transparent,var(--foreground) 16px calc(100% - 40px),transparent)}
 .catalog-group-name{overflow:hidden;padding-block-end:2px;padding-inline:8px;font-size:14px;font-weight:600;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
 .catalog-sidebar [data-slot=sidebar-item]{font-size:14px}
+/* In the sheet and under a finger the names are full touch targets. The Kit gives that room by the pointer alone, and a small
+   window or a remote phone can report a mouse. */
+@media(max-width:767px),(pointer:coarse){.catalog-sidebar [data-slot=sidebar-item]{min-block-size:44px;font-size:15px}}
 .catalog-item{display:flex;flex-direction:column;gap:2px;min-inline-size:0}
 .catalog-part-links{display:flex;flex-direction:column;gap:2px;padding-inline-start:16px}
 .catalog-none{padding:12px;color:var(--foreground-secondary);font-size:14px}

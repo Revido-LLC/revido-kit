@@ -11,7 +11,7 @@ import { Icon, type IconTone } from "../icon/icon";
 import type { IconName } from "../icon/icon-registry";
 import { Kbd } from "../kbd/kbd";
 import { StatusIcon } from "../status-icon/status-icon";
-import type { OptionLeading } from "./option";
+import { isOptionLeading, type LeadingVisual, type OptionLeading } from "./option";
 
 const TONES: Record<IconTone, string> = {
   default: "text-foreground", secondary: "text-foreground-secondary", tertiary: "text-foreground-tertiary",
@@ -31,13 +31,17 @@ export function PriorityIcon({ level }: {
   </svg>;
 }
 
+/** 16px, so the text of every row starts on one line, and wider for an avatar that is larger: it would lie over the text. */
+const LEADING_BOX = "flex size-(--size-step-4) min-w-(--size-step-4) shrink-0 items-center justify-center has-[[data-slot=avatar]]:w-auto";
+
 /** The same decorative 16px leading box in lists, selected values and chips. */
 export function OptionLeadingContent({ leading, inheritColor = false }: {
-  /** Icon, avatar, status or other visual. */
-  leading?: OptionLeading;
+  /** Icon, avatar, status or other visual. An element of your own, such as an `Avatar`, keeps its size. */
+  leading?: LeadingVisual;
   /** Use the surrounding text colour. */
   inheritColor?: boolean }) {
   if (!leading) return null;
+  if (!isOptionLeading(leading)) return <span aria-hidden data-slot="option-leading" data-kind="element" className={cn(LEADING_BOX, "w-auto [&>svg]:size-(--size-step-4) [&>svg]:text-foreground-tertiary")}>{leading}</span>;
   let visual: ReactNode;
   switch (leading.kind) {
     case "icon": {
@@ -53,7 +57,7 @@ export function OptionLeadingContent({ leading, inheritColor = false }: {
     case "priority": visual = <PriorityIcon level={leading.level} />; break;
     case "flag": visual = <CountryFlag country={leading.country} />; break;
   }
-  return <span aria-hidden data-slot="option-leading" data-kind={leading.kind} className={cn("flex size-(--size-step-4) shrink-0 items-center justify-center", leading.kind !== "flag" && "[&_svg]:size-(--size-step-4)")}>{visual}</span>;
+  return <span aria-hidden data-slot="option-leading" data-kind={leading.kind} className={cn(LEADING_BOX, leading.kind !== "flag" && "[&_svg]:size-(--size-step-4)")}>{visual}</span>;
 }
 
 function OptionShortcut({ shortcut }: { shortcut: string }) {
@@ -82,8 +86,8 @@ export interface OptionItemContentProps {
   description?: ReactNode;
   /** Neutral role/category chip, shown beside the name in lists only. */
   meta?: string;
-  /** Icon, avatar, status or other visual before the text. */
-  leading?: OptionLeading;
+  /** Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size. */
+  leading?: LeadingVisual;
   /** Shows a keyboard shortcut; the app registers the shortcut itself. */
   shortcut?: string;
   /** Why the option cannot be chosen; shown below the text. */

@@ -6,12 +6,14 @@ import { Button as AriaButton } from "react-aria-components";
 import { chipSurface, chipText, pressableFill, pressableFrame, thingBody, thingFrame, thingLeading, thingSize } from "../../lib/chip-styles";
 import { cn } from "../../lib/cn";
 import { chipRemoveButton } from "../../lib/surface-styles";
+import { Avatar } from "../avatar/avatar";
+import { isOptionLeading, OptionLeadingContent, type LeadingVisual } from "../option";
 import { useKitMessages } from "../../providers/kit-messages";
 
 export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, "onClick"> {
   ref?: Ref<HTMLSpanElement>;
-  /** Avatar, tiny picture or icon at the start. Decorative: the text names the chip. */
-  leading?: ReactNode;
+  /** Avatar, tiny picture or icon at the start, or a semantic visual such as `{ kind: "avatar", name }`, as in `ListRow`. Decorative: the text names the chip. */
+  leading?: LeadingVisual;
   /** Shows a remove button. Delete and Backspace on the chip do the same. */
   onRemove?: () => void;
   /** Name of the remove button. Default "Remove" and the text. */
@@ -24,6 +26,12 @@ export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, "onClic
   isDisabled?: boolean;
   /** Brand fill. With `onPress` the chip is a toggle. */
   isSelected?: boolean;
+}
+
+/** A chip shows its avatar at 20px, up to the edge; every other semantic visual is the one of a list. */
+function chipLeading(leading: LeadingVisual): ReactNode {
+  if (!isOptionLeading(leading)) return leading;
+  return leading.kind === "avatar" ? <Avatar size="sm" name={leading.name} src={leading.src} shape={leading.shape} /> : <OptionLeadingContent leading={leading} />;
 }
 
 /**
@@ -40,7 +48,7 @@ export function Chip({ leading, onRemove, removeLabel, onPress, isInvalid, isDis
   const removeOnKey = onRemove && ((event: Pick<KeyboardEvent, "key">) => {
     if (!isDisabled && (event["key"] === "Delete" || event["key"] === "Backspace")) onRemove();
   });
-  const start = isInvalid ? <CircleAlert role="img" aria-label={t("Invalid")} className="text-destructive" /> : leading;
+  const start = isInvalid ? <CircleAlert role="img" aria-label={t("Invalid")} className="text-destructive" /> : chipLeading(leading);
   const body = (
     <>
       {/* The space keeps "Invalid" apart from the text in the accessible name. */}

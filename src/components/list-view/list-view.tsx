@@ -20,7 +20,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { Button } from "../button/button";
 import { toReorderArgs, type ListReorderPosition } from "./reorder";
 import { OptionItemContent } from "../option/option-item-content";
-import type { OptionLeading } from "../option/option";
+import type { LeadingVisual } from "../option/option";
 
 // The package builds without Node types. Consumer bundlers replace `process.env.NODE_ENV`; without a bundler the warning is skipped.
 declare const process: { env: { NODE_ENV?: string } };
@@ -30,6 +30,12 @@ export interface ListViewProps<T extends object>
   className?: string;
   /** The `ListRow`s, or a function that renders one per item. */
   children: GridListProps<T>["children"];
+  /**
+   * Keeps at least one row selected: pressing the selected row, or Escape, no longer clears the selection. For a list
+   * beside the record it opens, where one row is always the open one.
+   * @default false
+   */
+  disallowEmptySelection?: boolean;
   /** Dense 36px rows (default) matching DESIGN.md list density. */
   density?: "default" | "compact";
   /**
@@ -189,8 +195,8 @@ export interface ListRowProps extends Omit<GridListItemProps, "className" | "chi
   subtitle?: ReactNode;
   /** Trailing property pickers / badges (status, assignee, priority). */
   trailing?: ReactNode;
-  /** Semantic leading visual (status, priority, avatar, icon). */
-  leading?: OptionLeading;
+  /** Visual before the text: `{ kind: "avatar", name }` and the like in the Kit's size, or an element such as `<Avatar size="md" />`, as in `Chip`. Decorative: the title names the row. */
+  leading?: LeadingVisual;
   /** The row's content. */
   children?: ReactNode;
 }

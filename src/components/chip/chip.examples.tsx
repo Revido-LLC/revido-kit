@@ -41,7 +41,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "People",
-      description: "An avatar at the start, a remove button at the end.",
+      description: "An avatar at the start, a remove button at the end. `leading` takes an element or a semantic visual such as `{ kind: \"avatar\", name }`, as in `ListRow`.",
       render: () => <People />,
       code: `<Chip leading={<Avatar name="Ada Lovelace" size="sm" />} onRemove={remove}>Ada Lovelace</Chip>`,
     },

@@ -79,4 +79,11 @@ describe("Chip", () => {
     expect(screen.getByRole("button")).toHaveClass("shrink-0", "relative");
     expect(document.body.innerHTML).not.toMatch(/[\s"](?:pl|pr|ml|mr|left|right)-/);
   });
+
+  it("takes the same leading visuals as a list row: an element, or a semantic one", () => {
+    const { container } = render(<><Chip leading={<Avatar size="sm" name="Ada Lovelace" />}>Ada</Chip><Chip leading={{ kind: "avatar", name: "Ada Lovelace" }}>Ada</Chip><Chip leading={{ kind: "priority", level: "high" }}>High</Chip></>);
+    const [element, semantic] = container.querySelectorAll('[data-slot="avatar"]');
+    expect(semantic!.outerHTML).toBe(element!.outerHTML);
+    expect(container.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "priority");
+  });
 });

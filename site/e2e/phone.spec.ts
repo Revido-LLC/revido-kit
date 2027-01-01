@@ -24,7 +24,7 @@ for(const width of [320,360,390]){
   await page.goto('/');
   const app=page.locator('[data-slot=page-bar]',{hasText:'Overview'}).first();
   await expect(async()=>{
-   await page.getByText('Finance',{exact:true}).first().tap();
+   await page.getByRole('radio',{name:'Finance',exact:true}).tap();
    await expect(app).toBeVisible({timeout:1500});
   }).toPass({timeout:30000});
   await expect(page.getByText('€1,366,000',{exact:true}).first()).toBeVisible();

@@ -126,18 +126,20 @@ const PART = {span: 3, height: 0};
 /**
  * How a tile stands on a phone, where every preview keeps its real size. Without an entry it is half as wide as the
  * screen and holds a small component whole. `wide` takes the whole width, `low` too, for what is broad but not tall.
+ * `window` is as wide and shows the start of a whole window, which on a tablet needs more room than its tile has.
  * `start` is a small tile that shows the part of a big component where reading starts.
  */
-export type OnPhone = 'wide' | 'low' | 'start';
+export type OnPhone = 'wide' | 'low' | 'window' | 'start';
 const ON_PHONE: Record<OnPhone, readonly string[]> = {
   wide: [
     'bulk-action-bar', 'calendar', 'combo-box', 'radio-card', 'address-fields', 'weekly-hours-editor', 'time-slot-picker', 'file-drop-zone', 'editor', 'map-pin-picker',
     'list-view', 'timeline', 'data-grid', 'map-split', 'review-row', 'table', 'record-row', 'bar-chart', 'grouped-bar-chart', 'stacked-bar-chart', 'breakdown',
     'chat-thread', 'conversation-empty', 'conversation-row', 'email-thread', 'editor-composer', 'composer-surface', 'file-preview',
-    'sidebar', 'filter-bar', 'display-options', 'app-frame', 'auth-layout', 'setup-checklist', 'empty-state',
+    'sidebar', 'filter-bar', 'display-options', 'auth-layout', 'setup-checklist', 'empty-state',
     'menu', 'sheet', 'record-drawer', 'alert-dialog', 'popover',
   ],
-  low: ['date-range-picker', 'phone-field', 'property-field', 'property-editor', 'work-item-row', 'project-card', 'progress-ring', 'thread-header', 'steps', 'breadcrumbs', 'property-grid', 'kit-provider', 'tier-stepper', 'page-header'],
+  low: ['tabs', 'color-picker', 'description-list', 'date-range-picker', 'phone-field', 'property-field', 'property-editor', 'work-item-row', 'project-card', 'progress-ring', 'thread-header', 'steps', 'breadcrumbs', 'property-grid', 'kit-provider', 'tier-stepper', 'page-header'],
+  window: ['app-frame'],
   start: ['stat-card', 'record-preview', 'card', 'collapsible-card', 'accordion', 'resizable-group', 'page', 'peek', 'hover-card', 'overlay-host', 'email-message', 'toaster'],
 };
 const onPhone = new Map(Object.entries(ON_PHONE).flatMap(([how, slugs]) => slugs.map(slug => [slug, how as OnPhone] as const)));

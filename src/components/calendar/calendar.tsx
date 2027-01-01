@@ -119,7 +119,6 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
   const dateText = useDateText();
   const iconButtonClassName = cn(iconButtonBase, useContext(LargeContext) && touchSquare);
   const { start, end } = state.visibleRange;
-  const month = dateText.month(start, "long");
   const title = rangeTitle(dateText, start, end);
   const titleParts = dateText.monthYearParts(start);
   // React Aria names these buttons itself, in its own languages.
@@ -145,7 +144,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
           </AriaButton>
         ) : null}
         {view === "day" ? (
-          <Caption label={t("Choose month, {month}", { month })} expanded={false} onPress={() => setView("month")}>
+          <Caption label={t("Choose month, {month}", { month: dateText.monthYear(start) })} expanded={false} onPress={() => setView("month")}>
             <span className="whitespace-nowrap capitalize">
               {titleParts.map((part, index) => (
                 <span key={index} className={part.type === "year" ? "font-normal tabular-nums text-foreground-tertiary" : undefined}>
@@ -156,7 +155,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
           </Caption>
         ) : (
           <Caption
-            label={view === "month" ? t("Choose year, {year}", { year: start.year }) : t("Back to days")}
+            label={view === "month" ? t("Choose year, {year}", { year: start.year }) : `${t("Back to days")}, ${start.year}`}
             expanded={view === "year"}
             onPress={() => setView(view === "month" ? "year" : "day")}
           >
@@ -312,8 +311,8 @@ function cellClassName(state: CalendarCellRenderProps, date: CalendarDate, { ran
   const rowStart = weekday === 0 || date.day === 1;
   const rowEnd = weekday === 6 || date.day === date.calendar.getDaysInMonth(date);
   return cn(
-    "group/cell relative flex size-(--size-step-9) cursor-pointer items-center justify-center outline-none",
-    isLarge && touchSquare,
+    "group/cell relative flex h-(--size-step-9) w-full min-w-(--size-step-9) cursor-pointer items-center justify-center outline-none",
+    isLarge && "pointer-coarse:h-(--size-step-11) pointer-coarse:min-w-(--size-step-11)",
     inBand && !isSelectionStart && !isSelectionEnd && "bg-primary-subtle",
     // Range ends: the band starts/stops at the middle of the cell, behind the cobalt cap.
     inBand && isSelectionStart && "bg-linear-to-r rtl:bg-linear-to-l from-transparent from-50% to-primary-subtle to-50%",
@@ -393,7 +392,7 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
   const month = state.visibleRange.start.add({ months: offset });
   const monthLabel = dateText.monthYear(month);
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 max-sm:flex-1">
       {label ? (
         <div aria-hidden className="text-center text-xs font-medium capitalize text-foreground-secondary">
           {monthLabel}
@@ -402,7 +401,8 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
       <CalendarGrid
         offset={{ months: offset }}
         weekdayStyle="short"
-        className="border-collapse [&_td]:p-0 [&_td]:py-0.5"
+        // On a phone the calendar is as wide as its place, and the days spread over it.
+        className="border-collapse max-sm:w-full [&_td]:p-0 [&_td]:py-0.5"
         // React Aria's own label wins over a prop, so its month is replaced on the element.
         {...(dateText.isTranslated ? { render: (props) => <table {...props} aria-label={props["aria-label"]?.replace(dateText.nativeMonthYear(month), () => monthLabel)} /> } : {})}
       >

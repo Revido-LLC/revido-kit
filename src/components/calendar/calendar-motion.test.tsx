@@ -71,13 +71,13 @@ describe("Calendar month motion", () => {
 
   it("animates the final picker jump relative to the last visible days", () => {
     render(<Calendar aria-label="Date" defaultFocusedValue={parseDate("2026-10-10")} />);
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Choose year, 2026" }));
     fireEvent.click(screen.getByRole("button", { name: "2030" }));
     expect(startAnimation).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Oct" }));
     expectEntrance("forward");
-    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Choose month, October \d{4}$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Mar" }));
     expectEntrance("backward");
   });

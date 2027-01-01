@@ -32,9 +32,9 @@ describe("PropertyGrid", () => {
     const { container } = render(<PropertyGrid columns={2}><PropertyField label="Notes" span={2}><textarea aria-label="Notes" /></PropertyField></PropertyGrid>);
     const grid = container.querySelector('[data-slot="property-grid"]') as HTMLElement;
     const field = container.querySelector('[data-slot="property-field"]')!;
-    expect(grid).toHaveClass("grid-cols-2");
+    expect(grid.className).toContain("grid-cols-[repeat(auto-fill,");
     expect(grid.style.gridTemplateColumns).toBe("");
-    expect(field).toHaveClass("col-span-2");
+    expect(field).toHaveAttribute("data-span", "2");
     expect(field).not.toHaveClass("grid-cols-subgrid");
   });
 });

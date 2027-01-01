@@ -33,11 +33,11 @@ describe("RecordSection", () => {
   it("keeps property rails in one column while main groups can use two", () => {
     const { container, rerender } = render(<RecordSection title="Properties" placement="rail"><PropertyGrid columns={2}><PropertyField label="Dates" span={2}>Values</PropertyField></PropertyGrid></RecordSection>);
     expect(container.querySelector('[data-slot="property-grid"]')).toHaveStyle({ gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" });
-    expect(container.querySelector('[data-slot="property-grid"]')).not.toHaveClass("grid-cols-2");
+    expect(container.querySelector('[data-slot="property-grid"]')).not.toHaveClass("grid-cols-1");
     expect(container.querySelector('[data-slot="property-field"]')).not.toHaveClass("col-span-2");
     rerender(<RecordSection title="Properties" placement="main"><PropertyGrid columns={2}><PropertyField label="Dates" span={2}>Values</PropertyField></PropertyGrid></RecordSection>);
-    expect(container.querySelector('[data-slot="property-grid"]')).toHaveClass("grid-cols-2");
-    expect(container.querySelector('[data-slot="property-field"]')).toHaveClass("col-span-2");
+    expect(container.querySelector('[data-slot="property-grid"]')!.className).toContain("grid-cols-[repeat(auto-fill,");
+    expect(container.querySelector('[data-slot="property-field"]')).toHaveAttribute("data-span", "2");
   });
   it.each([0, 3])("renders the list count %s next to its title", (count) => {
     render(<RecordSection title="Tasks" count={count}>Content</RecordSection>);

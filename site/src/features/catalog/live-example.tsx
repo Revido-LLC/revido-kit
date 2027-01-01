@@ -4,11 +4,26 @@ import {Button, KitProvider} from '@revido/kit';
 import {PreviewBoundary} from './preview-boundary';
 import {PreviewStage} from './preview-stage';
 import {useScrollRegion} from './scroll-region';
+import {useGivesFocusTo} from '../loading/keep-place';
 import {useHeadingLevels} from './use-heading-levels';
 
 /** The playground renders through a component of its own, so the hooks inside it keep their place when values change. */
 function Render({children}: {children: () => ReactNode}) {
   return children();
+}
+
+/**
+ * While the code loads, and when it did not. It is one status all the time, so that screen readers hear what changes in it,
+ * and the button stays under the focus until the example is there.
+ */
+function Waiting({hasFailed, onRetry}: {hasFailed: boolean; onRetry?: () => void}) {
+  const box = useRef<HTMLDivElement>(null);
+  const [isAgain, setAgain] = useState(false);
+  useGivesFocusTo(box, element => [element.closest('.example-canvas')]);
+  return <div ref={box} className="stage-start" role="status">
+    <p dir="auto" className="stage-note">{hasFailed ? 'This preview could not be loaded.' : isAgain ? 'Loading again…' : 'Loading preview…'}</p>
+    {(hasFailed || isAgain) && <Button variant="outline" pending={!hasFailed} onPress={() => {setAgain(true); onRetry?.();}}>Try again</Button>}
+  </div>;
 }
 
 /** One thing up to this size on a large stage is shown larger. */
@@ -32,11 +47,10 @@ export function LiveExample({label, render, loading, onDemand = false, isLarge =
     const element = stage.current;
     if (isLarge && isDrawn && element && element.offsetWidth <= SMALL.width && element.offsetHeight <= SMALL.height) element.dataset.small = '';
   }, [isLarge, isDrawn]);
-  const note = (text: string) => <p className="stage-note">{text}</p>;
+  const note = (text: string) => <p dir="auto" className="stage-note">{text}</p>;
   return <div {...region} className="example-canvas">
     <PreviewStage ref={stage} key={loading || onRetry ? 'note' : 'render'}>
-      {onRetry ? <div className="stage-start" role="status">{note('This preview could not be loaded.')}<Button variant="outline" onPress={onRetry}>Try again</Button></div>
-        : loading ? note('Loading preview…')
+      {loading || onRetry ? <Waiting hasFailed={Boolean(onRetry)} onRetry={onRetry} />
         : !render ? note('This one has no live preview. Its code is below.')
         : !started ? <div className="stage-start">{note('This example opens or takes the focus as soon as it runs.')}<Button variant="outline" onPress={() => setStarted(true)}>Show live preview</Button></div>
         : <KitProvider locale={isRtl ? RTL_ENGLISH : undefined}><PreviewBoundary fallback={note('This preview could not be drawn with these values.')}><Render>{render}</Render></PreviewBoundary></KitProvider>}

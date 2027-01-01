@@ -242,32 +242,49 @@ export function nearPart<Props extends object>(load: () => Promise<ComponentType
     const [part, setPart] = useState<{Part: ComponentType<Props>; drawings: ReadonlyMap<string, string>} | null>(null);
     const {listen, handOverFocus, handOver} = useHandOver(box);
     const isLive = part !== null;
-    const [hasFailed, setFailed] = useState(false);
+    const [problem, setProblem] = useState<object | null>(null);
     const again = useRef(() => undefined as void);
 
     useEffect(() => {
       const element = box.current;
       if (isLive || !element || (isFirst && !isDrawn)) return;
       let isOn = true;
+      /** Several can ask while one load runs: a press, the place on the page and the clock. It ends once for all of them. */
+      let isRunning = false;
+      /** Somebody waits for it, and hears when it does not come. */
+      let isAwaited = false;
       let tries = 0;
       let timer: ReturnType<typeof setTimeout> | undefined;
-      /** `isAsked`: somebody waits for it, and hears when it does not come. */
-      const bring = (isAsked = false) => void get().then(Part => {
+      const bring = (isAsked = false) => {
         if (!isOn) return;
-        isOn = false;
-        if (isAsked) clearNotLoaded();
-        const drawings = new Map([...element.querySelectorAll<HTMLElement>('[data-turn]')].map(turn => [turn.dataset.turn!, turn.innerHTML]));
-        // In steps, so a large part never holds up the scrolling that asked for it.
-        startTransition(() => setPart({Part, drawings}));
-      }, async error => {
-        if (!isOn) return;
+        if (isAsked) {
+          isAwaited = true;
+          tries = 0;
+        }
+        if (isRunning) return;
+        isRunning = true;
         clearTimeout(timer);
-        if (tries < TRY_AGAIN.length) timer = setTimeout(bring, TRY_AGAIN[tries++]);
-        if (!isDrawn) setFailed(true);
-        if (isAsked && !await reloadIfOutdated(error) && isOn) tellNotLoaded(() => bring(true));
-      });
-      again.current = () => {setFailed(false); bring(true);};
-      const stopListening = listen(() => bring(true));
+        void get().then(Part => {
+          if (!isOn) return;
+          isOn = false;
+          // Somebody who pressed sees that it works again. A part that comes by itself says nothing about the others.
+          clearNotLoaded(isAwaited ? undefined : get);
+          const drawings = new Map([...element.querySelectorAll<HTMLElement>('[data-turn]')].map(turn => [turn.dataset.turn!, turn.innerHTML]));
+          // In steps, so a large part never holds up the scrolling that asked for it.
+          startTransition(() => setPart({Part, drawings}));
+        }, async error => {
+          if (!isOn) return;
+          isRunning = false;
+          const wasAwaited = isAwaited;
+          isAwaited = false;
+          if (tries < TRY_AGAIN.length) timer = setTimeout(bring, TRY_AGAIN[tries++]);
+          // Where nothing is drawn the message stands in the empty room, and otherwise at the bottom of the window.
+          if (!isDrawn) setProblem({});
+          if (wasAwaited && !await reloadIfOutdated(error) && isOn && isDrawn) tellNotLoaded(get, () => bring(true));
+        });
+      };
+      again.current = () => bring(true);
+      const stopListening = isDrawn ? listen(() => bring(true)) : undefined;
       const watch = new IntersectionObserver(entries => {if (entries.some(entry => entry.isIntersecting)) bring();}, {rootMargin: '800px 0px'});
       if (isDrawn) watch.observe(element);
       else bring();
@@ -277,7 +294,8 @@ export function nearPart<Props extends object>(load: () => Promise<ComponentType
         clearTimeout(timer);
         stop();
         watch.disconnect();
-        stopListening();
+        stopListening?.();
+        clearNotLoaded(get);
       };
     }, [isLive, isDrawn, listen]);
     useLayoutEffect(() => {if (isLive) handOverFocus();}, [isLive, handOverFocus]);
@@ -286,9 +304,9 @@ export function nearPart<Props extends object>(load: () => Promise<ComponentType
 
     if (Drawn) return <div className={className}><Drawn {...props} /></div>;
     if (isFirst && !isDrawn) return <div className={className}>{createElement(Awaited, props)}</div>;
-    if (part) return <div key="live" ref={box} className={className}><Drawings value={part.drawings}><part.Part {...props} /></Drawings></div>;
+    if (part) return <div key={isDrawn ? 'live' : 'empty'} ref={box} className={className}><Drawings value={part.drawings}><part.Part {...props} /></Drawings></div>;
     return isDrawn
       ? <div key="drawn" ref={box} className={className} suppressHydrationWarning dangerouslySetInnerHTML={{__html: ''}} />
-      : <div key="empty" ref={box} className={className} style={{minBlockSize: '100vh'}}>{hasFailed && <LoadProblem onRetry={() => again.current()} />}</div>;
+      : <div key="empty" ref={box} className={className} style={{minBlockSize: '100vh'}}><LoadProblem problem={problem} onRetry={() => again.current()} /></div>;
   };
 }

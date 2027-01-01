@@ -4,7 +4,7 @@ import {act, cleanup, fireEvent, waitFor} from '@testing-library/react';
 import {hydrateRoot, type Root} from 'react-dom/client';
 import {renderToString} from 'react-dom/server';
 import {afterEach, beforeEach, expect, it, vi} from 'vitest';
-import {clearNotLoaded, LoadNotice} from './load-notice';
+import {clearNotLoaded, LoadNotice, tellNotLoaded} from './load-notice';
 import {nearPart, Turn} from './near-part';
 
 function Counter() {
@@ -231,4 +231,76 @@ it('says when the code does not come, and works after another try', async () => 
   await act(async () => {fireEvent.click(again);});
   await waitFor(() => expect(box.querySelector('button')!.textContent).toBe('Pressed 1'));
   expect(box.querySelector('.load-notice')!.textContent).toBe('');
+});
+
+/** A part with the notice of the site beside it, whose code comes or fails when the test says so. */
+async function besideNotice() {
+  const loads: {arrive: () => void; fail: () => void}[] = [];
+  const load = vi.fn(() => new Promise<ComponentType>((resolve, reject) => {loads.push({arrive: () => resolve(Counter), fail: () => reject(new Error('Failed to load'))});}));
+  const Drawn = nearPart(load, () => Counter);
+  const InBrowser = nearPart(load, () => null);
+  const box = document.createElement('div');
+  document.body.append(box);
+  const page = (Part: ComponentType) => createElement('div', null, createElement(Part), createElement(LoadNotice));
+  box.innerHTML = renderToString(page(Drawn));
+  await act(async () => {root = hydrateRoot(box, page(InBrowser));});
+  vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout']});
+  const pass = (time: number) => act(() => vi.advanceTimersByTimeAsync(time));
+  const last = (what: 'arrive' | 'fail') => act(async () => loads.at(-1)![what]());
+  return {box, load, pass, last, press: () => act(async () => {fireEvent.click(box.querySelector('button')!);}), notice: () => box.querySelector('.load-notice')!, again: () => [...box.querySelectorAll('button')].find(button => button.textContent === 'Try again')!};
+}
+
+it('tries twice more by itself, also when several asked for the same load', async () => {
+  const {box, load, pass, last, press} = await besideNotice();
+  for (let time = 0; time < 3; time += 1) await press();
+  expect(load).toHaveBeenCalledTimes(1);
+  await last('fail');
+  await pass(3000);
+  expect(load).toHaveBeenCalledTimes(2);
+  await last('fail');
+  await pass(12_000);
+  expect(load).toHaveBeenCalledTimes(3);
+  await last('arrive');
+  await pass(50);
+  expect(box.querySelector('button')!.textContent).toBe('Pressed 3');
+});
+
+it('takes the message away when it comes by itself after all', async () => {
+  const {pass, last, press, notice} = await besideNotice();
+  await press();
+  await last('fail');
+  expect(notice().textContent).toContain('could not be loaded');
+  await pass(3000);
+  await last('arrive');
+  await pass(50);
+  expect(notice().textContent).toBe('');
+});
+
+it('leaves the message of another part alone when it comes by itself', async () => {
+  vi.stubGlobal('IntersectionObserver', class {constructor(private see: (entries: {isIntersecting: boolean}[]) => void) {} observe() {this.see([{isIntersecting: true}]);} disconnect() {}});
+  const {last, pass, notice} = await besideNotice();
+  await act(async () => tellNotLoaded({}, () => undefined));
+  await last('arrive');
+  await pass(50);
+  expect(notice().textContent).toContain('could not be loaded');
+});
+
+it('keeps "Try again" in place with the focus on it while it loads, and then goes back to what was pressed', async () => {
+  const {box, pass, last, press, notice, again} = await besideNotice();
+  act(() => box.querySelector<HTMLElement>('button')!.focus());
+  await press();
+  await last('fail');
+  const button = again();
+  act(() => button.focus());
+  await act(async () => {fireEvent.click(button);});
+  expect(document.activeElement).toBe(button);
+  expect(notice().textContent).toContain('Loading again');
+  await last('fail');
+  expect(document.activeElement).toBe(button);
+  expect(notice().textContent).toContain('could not be loaded');
+  await act(async () => {fireEvent.click(button);});
+  await last('arrive');
+  await pass(50);
+  expect(notice().textContent).toBe('');
+  expect(document.activeElement).toBe(box.querySelector('button'));
 });

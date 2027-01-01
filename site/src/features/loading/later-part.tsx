@@ -36,14 +36,15 @@ export function laterPart<Props extends object>(load: () => Promise<ComponentTyp
     }, []);
     const open = useCallback((then: () => void, otherwise?: () => void) => {
       const attempt = () => void get().then(() => {
-        if (!isMounted.current) return;
+        // The press it was for is gone with its page, so the message is too.
+        if (!isMounted.current) return clearNotLoaded(get);
         clearNotLoaded();
         setHere(true);
         then();
       }, async error => {
-        if (!isMounted.current || await reloadIfOutdated(error) || !isMounted.current) return;
+        if (!isMounted.current || await reloadIfOutdated(error) || !isMounted.current) return clearNotLoaded(get);
         if (otherwise) otherwise();
-        else tellNotLoaded(attempt);
+        else tellNotLoaded(get, attempt);
       });
       attempt();
     }, []);

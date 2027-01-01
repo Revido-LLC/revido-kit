@@ -158,6 +158,16 @@ export function ChartRowLabel({ label, isHighlighted }: { label: string; isHighl
   return <div aria-hidden title={label} className={cn("flex h-control w-(--size-step-28) shrink-0 items-center text-xs", categoryTone(isHighlighted))}><span className="truncate">{label}</span></div>;
 }
 
+/**
+ * Room in rem for the longest of some figures at the 11px of a chart, as a padding beside the longest bar. An estimate
+ * from the characters, so a page sent by the server has it too: only digits all have one width.
+ * @internal
+ */
+export function figureRoom(figures: readonly string[], atLeast: number): string {
+  const widths = figures.map((figure) => Array.from(figure).reduce((sum, character) => sum + (/[\s.,:;'’]/.test(character) ? 0.2 : character > "\u2e7f" ? 0.7 : 0.44), 0));
+  return `${Math.max(atLeast, Math.ceil((Math.max(0, ...widths) + 0.5) * 100) / 100)}rem`;
+}
+
 export interface VerticalPlotProps {
   slot: string;
   /** Tick values from low to high, evenly spread over the height of the plot. */
@@ -177,10 +187,11 @@ export function VerticalPlot({ slot, ticks, positionOf, format, children }: Vert
   const top = (tick: number, indexFromTop: number) => `${positionOf ? positionOf(tick) * 100 : (indexFromTop / (ticks.length - 1)) * 100}%`;
   const hasNegatives = ticks.some((tick) => tick < 0);
   return (
-    <div className="flex gap-2 pt-5">
-      <div aria-hidden data-slot={`${slot}-axis`} className={
+    // The room above the plot is inside the scroller, which would cut off the figure on a bar as high as the axis.
+    <div className="flex gap-2">
+      <div className="shrink-0 pt-5"><div aria-hidden data-slot={`${slot}-axis`} className={
         // direction-exception: chart x axis uses physical coordinates
-        "relative h-(--size-step-40) w-(--size-step-12) shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+        "relative h-(--size-step-40) w-(--size-step-12) text-right text-2xs tabular-nums text-foreground-tertiary"
       }>
         {[...ticks].reverse().map((tick, index) => (
           <span key={index} className={
@@ -189,8 +200,8 @@ export function VerticalPlot({ slot, ticks, positionOf, format, children }: Vert
             "absolute right-0 -translate-y-1/2"
           } style={{ top: top(tick, index) }}>{format(tick)}</span>
         ))}
-      </div>
-      <div data-slot={`${slot}-scroll`} className="min-w-0 flex-1 overflow-x-auto scroll-fade-x pb-1">
+      </div></div>
+      <div data-slot={`${slot}-scroll`} className="min-w-0 flex-1 overflow-x-auto scroll-fade-x pt-5 pb-1">
         <div className="relative min-w-max">
           <div aria-hidden className={
             // position-exception: chart marks and gridlines overlay the numeric plot
@@ -229,44 +240,44 @@ export interface HorizontalPlotProps {
   /** Tick values from zero up, evenly spread over the width of the plot. */
   ticks: readonly number[];
   format: ValueFormat;
-  /** Inset classes that keep the gridlines off labels beside the bars. */
-  gridInset: string;
-  /** Padding that lines the tick labels up with the gridlines. */
-  axisInset?: string;
+  /** Room for the names in front of the bars, which the gridlines and the axis start after. */
+  labelRoom?: `var(--${string})`;
+  /** Room for the figures after the bars, which the gridlines and the axis end before. */
+  figuresRoom?: string;
   /** The marks, one row per category. */
   children: ReactNode;
 }
 
-/** Gridlines behind lying marks, with the value axis below. The chart sets the padding around it. @internal */
-export function HorizontalPlot({ slot, ticks, format, gridInset, axisInset, children }: HorizontalPlotProps) {
+/** Gridlines behind lying marks, with the value axis below. It all starts on the side the text starts on. @internal */
+export function HorizontalPlot({ slot, ticks, format, labelRoom, figuresRoom, children }: HorizontalPlotProps) {
+  // Long labels need their room sooner, so a narrow plot names every second tick, and a very narrow one its ends.
+  const isLong = ticks.some((tick) => format(tick).length > 6);
   return (
     <>
       <div className="relative">
-        <div aria-hidden className={cn(
+        <div aria-hidden className={
           // position-exception: chart marks and gridlines overlay the numeric plot
-          "pointer-events-none absolute",
-          gridInset,
-        )}>
+          "pointer-events-none absolute inset-y-0"
+        } style={{ insetInlineStart: labelRoom ?? 0, insetInlineEnd: figuresRoom ?? 0 }}>
           {ticks.slice(1).map((_, index) => (
             <div key={index} data-slot={`${slot}-gridline`} className={
-              // direction-exception: chart x axis uses physical coordinates
               // position-exception: chart marks and gridlines overlay the numeric plot
-              "absolute inset-y-0 border-l border-border-subtle"
+              "absolute inset-y-0 border-s border-border-subtle"
             } style={{
-              // direction-exception: chart gridlines use a physical x axis
-              left: `${((index + 1) / (ticks.length - 1)) * 100}%`,
+              insetInlineStart: `${((index + 1) / (ticks.length - 1)) * 100}%`,
             }} />
           ))}
           <div data-slot={`${slot}-baseline`} className={
-            // direction-exception: chart x axis uses physical coordinates
             // position-exception: chart marks and gridlines overlay the numeric plot
-            "absolute inset-y-0 left-0 border-l border-border-subtle"
+            "absolute inset-y-0 start-0 border-s border-border-subtle"
           } />
         </div>
         {children}
       </div>
-      <div aria-hidden className={cn("flex justify-between", axisInset, "text-2xs tabular-nums text-foreground-tertiary")}>
-        {ticks.map((tick, index) => <span key={index} className={index % 2 ? "max-sm:hidden" : undefined}>{format(tick)}</span>)}
+      <div aria-hidden className={cn("text-2xs tabular-nums text-foreground-tertiary", labelRoom && "pt-2")} style={{ paddingInlineStart: labelRoom, paddingInlineEnd: figuresRoom }}>
+        <div className="@container"><div data-slot={`${slot}-axis`} className="flex justify-between">
+          {ticks.map((tick, index) => <span key={index} className={cn("whitespace-nowrap", index % 2 ? cn("max-sm:hidden", isLong && "@max-xs:hidden") : isLong && index > 0 && index < ticks.length - 1 && "@max-3xs:hidden")}>{format(tick)}</span>)}
+        </div></div>
       </div>
     </>
   );

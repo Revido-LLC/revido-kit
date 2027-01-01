@@ -82,7 +82,7 @@ describe("plots", () => {
   });
 
   it("spreads the gridlines of a horizontal plot over its width", () => {
-    render(<HorizontalPlot slot="new-chart" ticks={[0, 10, 20]} gridInset="inset-0" format={plain}>Bars</HorizontalPlot>);
-    expect(slots("new-chart-gridline").map((line) => line.style.left)).toEqual(["50%", "100%"]);
+    render(<HorizontalPlot slot="new-chart" ticks={[0, 10, 20]} format={plain}>Bars</HorizontalPlot>);
+    expect(slots("new-chart-gridline").map((line) => line.style.insetInlineStart)).toEqual(["50%", "100%"]);
   });
 });

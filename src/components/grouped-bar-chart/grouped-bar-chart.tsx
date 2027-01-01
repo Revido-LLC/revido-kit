@@ -125,8 +125,7 @@ export function GroupedBarChart({
                 // direction-exception: chart x axis uses physical coordinates
                 "bottom-0 left-0 h-full w-full rounded-t-sm"
                 :
-                // direction-exception: chart x axis uses physical coordinates
-                "top-1/2 left-0 h-(--size-step-3) -translate-y-1/2 rounded-r-sm",
+                "top-1/2 start-0 h-(--size-step-3) -translate-y-1/2 rounded-e-sm",
               // Always the legend's fill: a paler bar reads as another series.
               tone.solid,
             )}
@@ -191,22 +190,12 @@ export function GroupedBarChart({
           </div>
         </VerticalPlot>
       ) : (
-        <div className={
-          // direction-exception: chart x axis uses physical coordinates
-          "pr-10"
-        }>
+        <div className="pe-10">
           <HorizontalPlot
             slot="grouped-bar-chart"
             ticks={ticks}
             format={format}
-            gridInset={
-              // direction-exception: chart x axis uses physical coordinates
-              "inset-0 left-28"
-            }
-            axisInset={
-              // direction-exception: chart x axis uses physical coordinates
-              "pl-28 pt-2"
-            }
+            labelRoom="var(--size-step-28)"
           >
             <div className="relative flex flex-col gap-2">
               {data.map((category, index) => categoryGroup(category, index))}

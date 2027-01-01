@@ -7,6 +7,11 @@ import { Peek, PeekBody, PeekClose, PeekTitle, peekWidthFromCookie } from "./pee
 afterEach(cleanup);
 
 describe("Peek", () => {
+  it("has its resize handle inside the dialog", () => {
+    render(<Peek isOpen aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
+    expect(screen.getByRole("dialog")).toContainElement(screen.getByRole("separator", { name: "Resize peek" }));
+  });
+
   it("renders when open and closes on Escape from inside", () => {
     const onOpenChange = vi.fn();
     render(

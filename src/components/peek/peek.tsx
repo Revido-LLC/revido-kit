@@ -394,45 +394,46 @@ export function Peek({
               exit={{ x: "110%" }}
               transition={transition}
             >
-              {!expanded && !fullWidth ? (
-                <div
-                  role="separator"
-                  aria-orientation="vertical"
-                  aria-label={t("Resize peek")}
-                  aria-controls={panelId}
-                  aria-valuemin={MIN_WIDTH_PX}
-                  aria-valuemax={maxWidthPx}
-                  aria-valuenow={Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, Math.round(measuredWidth || width || MIN_WIDTH_PX)))}
-                  data-slot="peek-resize"
-                  tabIndex={0}
-                  className={cn(
-
-                    // direction-exception: peek resizes from the physical left edge
-
-                    // position-exception: resize handle overlaps the Peek edge
-                    "absolute top-0 left-0 z-raised h-full w-(--size-step-1-5) -translate-x-1/2 touch-none cursor-col-resize outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-                    // position-exception: the after pseudo-element widens the drag target past the visible edge
-                    "after:absolute after:inset-y-0 after:-inset-x-1 after:content-['']",
-                    "hover:bg-primary/40 active:bg-primary focus-visible:bg-primary focus-visible:ring-2 focus-visible:ring-ring",
-                  )}
-                  onPointerDown={onResizePointerDown}
-                  onKeyDown={(event) => {
-                    const direction = event.key === "ArrowLeft" ? 1 : event.key === "ArrowRight" ? -1 : 0;
-                    if (!direction) return;
-                    event.preventDefault();
-                    const current = width ?? (panelRef.current?.getBoundingClientRect().width || MIN_WIDTH_PX);
-                    const next = Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, current + direction * RESIZE_STEP_PX));
-                    setWidth(next);
-                    writeCookieWidth(widthCookie, next);
-                  }}
-                />
-              ) : null}
               <ModalPortalProvider panel={portalHost}>
               <AriaDialog
                 aria-label={ariaLabel}
                 aria-describedby={describedBy}
                 className="flex h-full min-h-0 flex-col outline-none"
               >
+                {/* Inside the dialog, or a screen reader that reads the dialog does not reach it. It is placed against the panel. */}
+                {!expanded && !fullWidth ? (
+                  <div
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label={t("Resize peek")}
+                    aria-controls={panelId}
+                    aria-valuemin={MIN_WIDTH_PX}
+                    aria-valuemax={maxWidthPx}
+                    aria-valuenow={Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, Math.round(measuredWidth || width || MIN_WIDTH_PX)))}
+                    data-slot="peek-resize"
+                    tabIndex={0}
+                    className={cn(
+
+                      // direction-exception: peek resizes from the physical left edge
+
+                      // position-exception: resize handle overlaps the Peek edge
+                      "absolute top-0 left-0 z-raised h-full w-(--size-step-1-5) -translate-x-1/2 touch-none cursor-col-resize outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+                      // position-exception: the after pseudo-element widens the drag target past the visible edge
+                      "after:absolute after:inset-y-0 after:-inset-x-1 after:content-['']",
+                      "hover:bg-primary/40 active:bg-primary focus-visible:bg-primary focus-visible:ring-2 focus-visible:ring-ring",
+                    )}
+                    onPointerDown={onResizePointerDown}
+                    onKeyDown={(event) => {
+                      const direction = event.key === "ArrowLeft" ? 1 : event.key === "ArrowRight" ? -1 : 0;
+                      if (!direction) return;
+                      event.preventDefault();
+                      const current = width ?? (panelRef.current?.getBoundingClientRect().width || MIN_WIDTH_PX);
+                      const next = Math.min(maxWidthPx, Math.max(MIN_WIDTH_PX, current + direction * RESIZE_STEP_PX));
+                      setWidth(next);
+                      writeCookieWidth(widthCookie, next);
+                    }}
+                  />
+                ) : null}
                 {children}
               </AriaDialog>
               </ModalPortalProvider>

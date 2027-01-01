@@ -1,5 +1,14 @@
 # @revido/kit
 
+## 0.43.1
+
+### Patch Changes
+
+- A page-wide list or field stays usable beside a `Peek` or `RecordDrawer`. Before, a `ListView` with its middle under the drawer could not be clicked at all when the page opened with the drawer already open, such as after a reload or from a shared link. The same goes for a control cut by the edge of the drawer.
+- Tab goes from a list at the end of the page into an open `Peek` or `RecordDrawer`. Before, it stayed on the row.
+- With a `Peek` or `RecordDrawer` open, Tab from an open `ComboBox` or `MultiComboBox` at the end of the page or the drawer takes the marked choice along, as it does everywhere else. Before, the choice was lost.
+- An `AudioPlayer` no longer says that it loads while the sound is already going on, when the browser does not report the end of the wait.
+
 ## 0.43.0
 
 ### Minor Changes

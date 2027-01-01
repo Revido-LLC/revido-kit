@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import {createElement, useState, type ComponentType} from 'react';
+import {createElement, useState, type ChangeEvent, type ComponentType} from 'react';
 import {act, cleanup, fireEvent, waitFor} from '@testing-library/react';
 import {hydrateRoot, type Root} from 'react-dom/client';
 import {renderToString} from 'react-dom/server';
@@ -8,9 +8,13 @@ import {nearPart, Turn} from './near-part';
 
 function Counter() {
   const [count, setCount] = useState(0);
+  const [name, setName] = useState('');
+  const [isOn, setOn] = useState(false);
   return createElement('div', null,
     createElement('button', {type: 'button', onClick: () => setCount(now => now + 1)}, `Pressed ${count}`),
-    createElement('input', {'aria-label': 'Name'}));
+    createElement('input', {'aria-label': 'Name', value: name, onChange: (event: ChangeEvent<HTMLInputElement>) => setName(event.target.value)}),
+    createElement('output', null, name),
+    createElement('label', null, createElement('input', {type: 'checkbox', checked: isOn, onChange: () => setOn(now => !now)}), 'On'));
 }
 
 let root: Root | undefined;
@@ -54,6 +58,41 @@ it('does a press that came before the code', async () => {
   expect(load).toHaveBeenCalledOnce();
   expect(box.querySelector('button')!.textContent).toBe('Pressed 0');
   await arrive();
+  await waitFor(() => expect(box.querySelector('button')!.textContent).toBe('Pressed 1'));
+});
+
+it('does every press, also when there were more than one', async () => {
+  const {box, arrive} = await serverDrawn();
+  for (let press = 0; press < 3; press += 1) fireEvent.click(box.querySelector('button')!);
+  await arrive();
+  await waitFor(() => expect(box.querySelector('button')!.textContent).toBe('Pressed 3'));
+});
+
+it('keeps what somebody typed before the code', async () => {
+  const {box, arrive} = await serverDrawn();
+  const drawn = box.querySelector('input')!;
+  for (const value of ['N', 'No', 'Nora']) fireEvent.input(drawn, {target: {value}});
+  await arrive();
+  await waitFor(() => expect(box.querySelector('output')!.textContent).toBe('Nora'));
+  expect(box.querySelector('input')!.value).toBe('Nora');
+});
+
+it('turns a box with a label on once', async () => {
+  const {box, arrive} = await serverDrawn();
+  act(() => box.querySelector('label')!.click());
+  await arrive();
+  await waitFor(() => expect(box.querySelector<HTMLInputElement>('[type=checkbox]')!.checked).toBe(true));
+  await act(() => new Promise(resolve => setTimeout(resolve, 20)));
+  expect(box.querySelector<HTMLInputElement>('[type=checkbox]')!.checked).toBe(true);
+});
+
+it('finishes a press that began on what the server drew', async () => {
+  const {box, arrive} = await serverDrawn();
+  fireEvent.pointerDown(box.querySelector('button')!);
+  act(() => box.querySelector('input')!.focus());
+  await arrive();
+  document.elementFromPoint = () => box.querySelector('button');
+  fireEvent.pointerUp(window);
   await waitFor(() => expect(box.querySelector('button')!.textContent).toBe('Pressed 1'));
 });
 

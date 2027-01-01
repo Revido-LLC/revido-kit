@@ -5,54 +5,111 @@ import {atRest} from './at-rest';
 
 const never = () => () => undefined;
 
-/** Where an element is inside `root`, as the number of each ancestor among its siblings. */
-function pathTo(element: Element, root: Element): number[] {
-  const path: number[] = [];
-  for (let at = element; at !== root && at.parentElement; at = at.parentElement) path.unshift([...at.parentElement.children].indexOf(at));
-  return path;
-}
-const elementAt = (root: Element, path: readonly number[]) => path.reduce<Element | undefined>((at, index) => at?.children[index], root);
+const CONTROL = 'button,input,select,textarea,a[href],label,[role],[tabindex]';
+/** The same kind of element with the same name. The live part can have an element more or less around it. */
+const alike = (root: Element, tag: string, name: string) => [...root.querySelectorAll<HTMLElement>(tag)].filter(element => nameOf(element) === name);
+const nameOf = (element: Element) => element.getAttribute('aria-label') ?? element.textContent;
 
-interface Waiting {path: number[]; kind: 'press' | 'focus'}
+/** A control, in a way that finds it again in another drawing of the same part. */
+interface Place {tag: string; name: string; index: number; /** The same by its number among all elements, for a control whose name has changed meanwhile. */ order: number}
+function placeOf(target: Element, root: Element): Place {
+  const control = target.closest(CONTROL);
+  const element = control && root.contains(control) ? control : target;
+  const [tag, name] = [element.localName, nameOf(element)];
+  return {tag, name, index: alike(root, tag, name).indexOf(element as HTMLElement), order: [...root.querySelectorAll(tag)].indexOf(element)};
+}
+const elementAt = (root: Element, {tag, name, index, order}: Place) => alike(root, tag, name)[index] ?? root.querySelectorAll<HTMLElement>(tag)[order];
+
+/** A press, or with `value` what somebody typed. */
+interface Act {place: Place; value?: string}
+
+/** As if a person typed it: React hears of a value only when it is set behind its back and then told. */
+function type(field: HTMLInputElement | HTMLTextAreaElement, value: string) {
+  const kind = field instanceof HTMLInputElement ? HTMLInputElement : HTMLTextAreaElement;
+  Object.getOwnPropertyDescriptor(kind.prototype, 'value')!.set!.call(field, value);
+  field.dispatchEvent(new Event('input', {bubbles: true}));
+}
 
 /**
- * Somebody can press or focus something that is drawn but not yet live. `listen` notes it and asks for the code;
- * `handOver`, called when the live part has taken the same place, does it there.
+ * Somebody can use something that is drawn but not yet live. `listen` notes it and asks for the code; `handOver`, called
+ * when the live part has taken the same place, does it there: every press and every text, in the same order.
  */
 function useHandOver(box: RefObject<HTMLElement | null>) {
-  const waiting = useRef<Waiting | null>(null);
+  const acts = useRef<Act[]>([]);
+  const focused = useRef<Place | null>(null);
+  /** A press that has begun and not ended. */
+  const held = useRef<Place | null>(null);
   const listen = useCallback((bring: () => void) => {
     const element = box.current;
     if (!element) return () => undefined;
-    const keep = (kind: Waiting['kind']) => (event: Event) => {
-      const target = event.target instanceof Element ? event.target : null;
+    const press = ({target}: Event) => {
       // A link works without any script.
-      if (!target || (kind === 'press' && target.closest('a[href]'))) return;
-      if (kind === 'press' || waiting.current?.kind !== 'press') waiting.current = {path: pathTo(target, element), kind};
+      if (!(target instanceof Element) || target.closest('a[href]')) return;
+      // The browser presses the field of a label itself, which comes here too.
+      const field = target.closest('label')?.control;
+      if (field && !field.contains(target)) return;
+      acts.current.push({place: placeOf(target, element)});
       bring();
     };
-    const press = keep('press');
-    const focus = keep('focus');
-    const leave = ({relatedTarget}: FocusEvent) => {
-      if (waiting.current?.kind === 'focus' && !(relatedTarget instanceof Node && element.contains(relatedTarget))) waiting.current = null;
+    const write = ({target}: Event) => {
+      if (!(target instanceof HTMLTextAreaElement) && !(target instanceof HTMLInputElement && !/^(checkbox|radio|file)$/.test(target.type))) return;
+      const place = placeOf(target, element);
+      const last = acts.current.at(-1);
+      if (last?.value !== undefined && last.place.order === place.order && last.place.tag === place.tag) last.value = target.value;
+      else acts.current.push({place, value: target.value});
+      bring();
     };
-    if (waiting.current?.kind !== 'press' && document.activeElement && element.contains(document.activeElement)) waiting.current = {path: pathTo(document.activeElement, element), kind: 'focus'};
-    element.addEventListener('click', press);
-    element.addEventListener('focusin', focus);
-    element.addEventListener('focusout', leave);
+    const focus = ({target}: Event) => {
+      if (!(target instanceof Element)) return;
+      focused.current = placeOf(target, element);
+      bring();
+    };
+    const leave = ({target, relatedTarget}: FocusEvent) => {
+      if (relatedTarget instanceof Node && element.contains(relatedTarget)) return;
+      // The browser says the same when the drawn part is taken away, and that is no reason to forget the focus.
+      queueMicrotask(() => {if ((target as Node).isConnected) focused.current = null;});
+    };
+    const hold = ({target}: Event) => {if (target instanceof Element && !target.closest('a[href]')) held.current = placeOf(target, element);};
+    const release = () => {held.current = null;};
+    if (document.activeElement && element.contains(document.activeElement)) focused.current = placeOf(document.activeElement, element);
+    const listeners = [['click', press], ['input', write], ['focusin', focus], ['focusout', leave], ['pointerdown', hold]] as [string, EventListener][];
+    for (const [name, listener] of listeners) element.addEventListener(name, listener);
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
     return () => {
-      element.removeEventListener('click', press);
-      element.removeEventListener('focusin', focus);
-      element.removeEventListener('focusout', leave);
+      for (const [name, listener] of listeners) element.removeEventListener(name, listener);
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('pointercancel', release);
     };
   }, [box]);
   const handOver = useCallback(() => {
-    if (!box.current || !waiting.current) return;
-    const {path, kind} = waiting.current;
-    waiting.current = null;
-    const target = elementAt(box.current, path);
-    target?.closest<HTMLElement>('button,input,select,textarea,[tabindex],[role]')?.focus({preventScroll: true});
-    if (kind === 'press' && target instanceof HTMLElement) target.click();
+    const element = box.current;
+    if (!element) return;
+    const focus = focused.current && elementAt(element, focused.current);
+    focused.current = null;
+    focus?.focus({preventScroll: true});
+    const next = () => {
+      const act = acts.current.shift();
+      if (!act) return;
+      const target = elementAt(element, act.place);
+      if (act.value === undefined) target?.click();
+      else if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) type(target, act.value);
+      // What one act changed is on the page before the next one.
+      if (acts.current.length > 0) setTimeout(next);
+    };
+    next();
+    // The browser makes no click of a press that began on an element that is gone by now.
+    const begun = held.current;
+    held.current = null;
+    if (!begun) return;
+    const end = ({type: how, clientX, clientY}: PointerEvent) => {
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      const target = elementAt(element, begun);
+      if (how === 'pointerup' && target?.contains(document.elementFromPoint(clientX, clientY))) target.click();
+    };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
   }, [box]);
   return {listen, handOver};
 }

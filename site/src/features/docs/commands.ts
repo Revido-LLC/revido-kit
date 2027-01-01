@@ -45,6 +45,9 @@ export const SET_UP: Commands = {
   bun: `bunx ${KIT} init`,
 };
 
+/** What an agent runs to set the Kit up. Without a terminal `init` cannot ask, and without `--yes` it then changes nothing. */
+export const agentSetUp = (version?: string) => `npx ${KIT}${version ? `@${version}` : ''} init --yes`;
+
 export const addDev = (packages: string): Commands => ({
   npm: `npm install -D ${packages}`,
   pnpm: `pnpm add -D ${packages}`,

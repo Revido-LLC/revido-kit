@@ -6,7 +6,7 @@ import {BadgeCode} from '../../features/docs/badge-code';
 import {CHECK_RESULT} from '../../features/docs/check-sample';
 import {Code} from '../../features/docs/code';
 import {Command} from '../../features/docs/command';
-import {addDev, inOrder, installKit, KIT, RELEASE, RUN_PROJECT, runKit, SET_UP} from '../../features/docs/commands';
+import {addDev, agentSetUp, inOrder, installKit, KIT, RELEASE, RUN_PROJECT, runKit, SET_UP} from '../../features/docs/commands';
 import {asPage} from '../../features/docs/first-screen-code';
 import {OnThisPage, type Part} from '../../features/docs/on-this-page';
 import {ColorStep, DarkPicture, FirstScreenPicture, LanguagePicture, StartPicture} from '../../features/docs/pictures';
@@ -70,7 +70,7 @@ const messages = {
 <NextKitProvider locale="nl-NL" messages={messages}>{children}</NextKitProvider>`;
 
 const AGENT_PROMPT = `Use ${KIT} for the interface of this project.
-Read https://kit.revido.co/llms.txt first. If the Kit is not set up yet, follow https://kit.revido.co/docs.
+Read https://kit.revido.co/llms.txt first. If the Kit is not set up yet, run: ${agentSetUp()}
 Find a component with "npx ${KIT} find <words>" and read its page with "npx ${KIT} docs <Component>" before you use it.
 Before you finish, run "npx ${KIT} check", fix each new finding, and look at the result in a browser at desktop and phone widths.`;
 
@@ -190,7 +190,7 @@ export default function Docs() {
           <p className={styles.text}>Both read the version that is installed in the project.</p>
           <Command label="search commands" commands={inOrder(runKit('find date range'), runKit('docs DateRangePicker'))} />
           <h3>Or start from an idea</h3>
-          <p className={styles.text}>Describe a page in the page builder, and it writes a prompt for your coding agent. Or open a starter there and choose Download React project. You get a Vite project that runs, made from Kit components and synthetic sample data. Run this in it:</p>
+          <p className={styles.text}>Describe a page in the page builder, and it writes a prompt for your coding agent. Or open one of its working pages, try it, and download it as a React project: a Vite app with Kit components and sample data. Run this in the folder you get:</p>
           <Command label="project commands" commands={RUN_PROJECT} />
           <div className={styles.actions}><Button variant="outline" href="/build">Open the page builder</Button></div>
         </section>

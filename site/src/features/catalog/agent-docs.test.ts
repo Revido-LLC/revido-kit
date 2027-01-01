@@ -22,6 +22,10 @@ describe('renderAgentDocs with the Markdown the Kit ships',()=>{
  it('starts every component page with its name as the title',()=>{
   for(const item of registry.components)expect(out.get(`components/${item.slug}.md`)!.split('\n')[0],item.slug).toBe(`# ${item.component}`);
  });
+ it('gives the setup command in the form that works without a terminal',()=>{
+  expect(out.get('llms.txt')).toContain('npx @revido/kit init --yes');
+  for(const [path,text] of out)expect(text,path).not.toMatch(/(@revido\/kit|\brevido) init(?! --yes)/);
+ });
  it('only links to component pages that exist, so no agent follows a dead link',()=>{
   const known=new Set(slugs);
   for(const [path,text] of out)

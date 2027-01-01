@@ -143,6 +143,6 @@ test('the AI prompt and the code under the stage copy the same complete range ex
   }, prompt => {
     expect(prompt).toContain(source);
     expect(prompt).toContain('development preview');
-    expect(prompt).not.toMatch(/npm install --save-exact @revido(?:-llc)?\/kit@/);
+    expect(prompt).not.toMatch(/@revido(?:-llc)?\/kit@/);
   });
 });

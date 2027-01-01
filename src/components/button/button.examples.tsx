@@ -152,7 +152,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Variants",
-      description: "Compare all seven variants across the four text-button sizes.",
+      description: "Compare all eight variants across the four text-button sizes.",
       render: () => (
         <ExampleMatrix label="Button variants and sizes" rowHeading="Variant" rows={VARIANTS} columns={SIZES}
           rowLabel={(variant) => variant[0]!.toUpperCase() + variant.slice(1)} columnLabel={(size) => size.toUpperCase()}
@@ -164,6 +164,7 @@ export const { meta, examples } = defineExamples(
 <Button size="lg">Save</Button>
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
+<Button variant="primary-outline">Assign</Button>
 <Button variant="ghost">More</Button>
 <Button variant="quiet">Edit</Button>
 <Button variant="danger">Delete</Button>

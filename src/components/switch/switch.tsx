@@ -3,7 +3,7 @@
 import { useContext, useState, type ReactNode, type Ref } from "react";
 import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlHeight, type ControlSize } from "../../lib/control-styles";
+import { controlHeight, touchTarget, type ControlSize } from "../../lib/control-styles";
 import { railValueInset } from "../../lib/rail-value";
 import { FieldDescription } from "../field/field";
 import { splitDataAttributes } from "../../lib/split-data-attributes";
@@ -142,12 +142,12 @@ export function Switch({
         className={(state) =>
           hasLabel
             ? cn(
-                "relative inline-flex cursor-pointer items-center gap-2 rounded-control px-1 wrap-anywhere text-foreground outline-none",
+                "relative inline-flex cursor-pointer items-center gap-2 rounded-control pe-1 wrap-anywhere text-foreground outline-none",
                 labelledHeight[size], size === "sm" || size === "compact" ? "text-xs" : "text-body",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn("relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control outline-none", controlHeight[size], size === "sm" || size === "compact" ? "min-w-(--size-step-7)" : size === "lg" ? "min-w-(--size-step-10)" : "min-w-(--size-step-8)", state.isDisabled && "cursor-not-allowed", inRailValue && railValueInset, className)
+            : cn("relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control outline-none", touchTarget, controlHeight[size], size === "sm" || size === "compact" ? "min-w-(--size-step-7)" : size === "lg" ? "min-w-(--size-step-10)" : "min-w-(--size-step-8)", state.isDisabled && "cursor-not-allowed", inRailValue && railValueInset, className)
         }
       >
         {(state) =>
@@ -165,7 +165,7 @@ export function Switch({
           )
         }
       </SwitchButton>
-      {description && hasLabel ? <FieldDescription className={size === "sm" ? "ps-8" : "ps-10"}>{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className={size === "sm" || size === "compact" ? "ps-9" : "ps-10"}>{description}</FieldDescription> : null}
     </SwitchField>
   );
 }

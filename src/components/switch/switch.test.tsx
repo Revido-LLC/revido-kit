@@ -144,3 +144,21 @@ describe("Switch thumb", () => {
     expect(thumb).toHaveClass("bg-primary-foreground");
   });
 });
+
+it("starts on the line of the fields above it, with its help under its label", () => {
+  const { container, rerender } = render(<Switch description="Help">Active</Switch>);
+  const root = () => container.querySelector('[data-slot="switch"]')!;
+  expect(root()).not.toHaveClass("px-1");
+  expect(root().className).not.toMatch(/(^| )ps-/);
+  // Track and gap: 32 + 8, and 28 + 8 for the small track.
+  expect(screen.getByText("Help")).toHaveClass("ps-10");
+  for (const size of ["sm", "compact"] as const) {
+    rerender(<Switch size={size} description="Help">Active</Switch>);
+    expect(screen.getByText("Help")).toHaveClass("ps-9");
+  }
+});
+
+it("has 44px to press on touch screens without a label", () => {
+  const { container } = render(<Switch aria-label="Active" size="sm" />);
+  expect(container.querySelector('[data-slot="switch"]')).toHaveClass("relative", "pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]");
+});

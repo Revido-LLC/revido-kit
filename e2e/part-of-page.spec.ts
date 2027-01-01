@@ -114,3 +114,40 @@ test.describe("color picker on touch screens", () => {
     }
   });
 });
+
+/* ---- Switch ---- */
+
+for (const dir of ["ltr", "rtl"]) test(`a switch starts where the fields above it start, and its help where its label does: ${dir}`, async ({ page }) => {
+  await open(page, `part=switch&dir=${dir}`);
+  const starts = await page.evaluate((rtl) => {
+    const start = (rect: DOMRect) => Math.round(rtl ? rect.right : rect.left);
+    const text = (element: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents([...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE)!);
+      return start(range.getBoundingClientRect());
+    };
+    return {
+      field: start(document.querySelector("input[type=text]")!.getBoundingClientRect()),
+      tracks: [...document.querySelectorAll("[data-slot=switch-track]")].slice(0, 3).map((track) => start(track.getBoundingClientRect())),
+      labels: [...document.querySelectorAll("[data-slot=switch]")].slice(1, 3).map(text),
+      help: [...document.querySelectorAll("[slot=description]")].map(text),
+    };
+  }, dir === "rtl");
+  expect(starts.tracks).toEqual([starts.field, starts.field, starts.field]);
+  expect(starts.help).toHaveLength(2);
+  expect(starts.help).toEqual(starts.labels);
+});
+
+test.describe("switch on touch screens", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  test("a switch without a label has 44px to press", async ({ page }) => {
+    await open(page, "part=switch");
+    for (const size of ["sm", "md", "lg"]) {
+      // Alone, so that the area of the next one does not count.
+      const target = page.locator("[data-slot=switch]", { has: page.getByRole("switch", { name: `Bare ${size}` }) });
+      const at = await box(target);
+      await page.touchscreen.tap(at.x + at.width / 2, at.y + at.height / 2 - 21);
+      await expect(page.getByRole("switch", { name: `Bare ${size}` })).toBeChecked();
+    }
+  });
+});

@@ -178,6 +178,7 @@ export const kitMessageKeys = [
   "Could not read the dropped files. Choose the files again.",
   "Could not save",
   "Could not save the name. Try again.",
+  "Couldn't complete the action. Try again.",
   "Couldn't copy link",
   "Couldn't save the decision. {error}",
   "Couldn't save.",

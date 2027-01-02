@@ -99,9 +99,11 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
       data-title-size={titleSize}
       className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}
     >
-      <div className="flex min-h-(--header-height) flex-wrap items-center justify-end gap-1 ps-4 pe-2 py-1 at-md:gap-x-3 at-md:px-6">
+      {/* The title and the controls are each as high as a bar of one row is inside. So one row keeps the height of the bar,
+          and two rows have room above, between and below. */}
+      <div className="flex min-h-(--header-height) flex-wrap items-center justify-end gap-x-1 ps-4 pe-2 py-1 pointer-coarse:gap-y-1 at-md:gap-x-3 at-md:px-6">
         {/* The title gives way first, down to min-w-(--size-step-32). Then the controls take a row of their own. */}
-        <div className="flex min-w-(--size-step-32) flex-1 items-center gap-2">
+        <div className="flex min-h-[calc(var(--header-height)-var(--size-step-2))] min-w-(--size-step-32) flex-1 items-center gap-2">
           {leading}
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {parent?.href ? (
@@ -129,7 +131,7 @@ export function PageBar({ crumbs, leading, trailing, headingLevel = 1, titleSize
             ) : null}
           </div>
         </div>
-        <div className="flex min-w-0 items-center gap-1 at-md:gap-2">
+        <div className="flex min-h-[calc(var(--header-height)-var(--size-step-2))] min-w-0 items-center gap-1 at-md:gap-2">
           <div
             ref={slotRef}
             data-slot="page-bar-actions"

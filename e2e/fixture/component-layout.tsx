@@ -1,6 +1,6 @@
 import { Component, useState, type CSSProperties, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { AuthLayout, Badge, Button, Calendar, Card, CardAction, CardDescription, CardHeader, CardTitle, Checkbox, CheckboxGroup, CollapsibleCard, ComboChart, CommandDialog, CommandInput, CommandItem, CommandList, DataTable, defineStatuses, DialogTrigger, KanbanBoard, KanbanCard, KanbanCardTitle, KanbanColumn, KanbanEmptyState, KitProvider, Menu, MenuItem, MenuTrigger, PageHeader, Popover, Radio, RadioGroup, RecordDrawer, ResizableGroup, ResizableHandle, ResizablePanel, SetupChecklist, Sheet, Status, SubmenuTrigger } from "../../src";
+import { AuthLayout, Badge, Button, Calendar, Card, CardAction, CardDescription, CardHeader, CardTitle, Checkbox, CheckboxGroup, CollapsibleCard, ComboChart, CommandDialog, CommandInput, CommandItem, CommandList, DataTable, defineStatuses, DialogTrigger, KanbanBoard, KanbanCard, KanbanCardTitle, KanbanColumn, KanbanEmptyState, KitProvider, Menu, MenuItem, MenuTrigger, PageBar, PageHeader, PageProvider, Popover, Radio, RadioGroup, RecordDrawer, ResizableGroup, ResizableHandle, ResizablePanel, SetupChecklist, Sheet, Status, SubmenuTrigger } from "../../src";
 import "./style.css";
 
 /** Small layouts that only a browser can measure: `?case=kanban`, with `&theme=dark` and `&dir=rtl`. */
@@ -57,6 +57,10 @@ const CASES: Record<string, ReactNode> = {
     <div data-lanes="track" className="overflow-x-auto"><div className="flex w-max">{["To do", "Done"].map(lane)}</div></div>
     <div data-lanes="inline" className="inline-flex">{lane("To do")}</div>
   </>,
+  bar: <>{([["one", 1000], ["two", 460]] as const).map(([name, width]) => <div key={name} data-bar={name} style={{ width }}><PageProvider>
+    <PageBar headingLevel={2} crumbs={[{ label: "Projects" }]} trailing={<><Button size="sm">Ask</Button><Button size="sm">Account</Button></>} />
+    <PageHeader title="Projects" count={23} primaryAction={{ label: "New project", onPress: () => {} }} secondaryActions={[{ label: "Sort the work", onPress: () => {} }]} />
+  </PageProvider></div>)}</>,
   header: <div className="py-4"><PageHeader title="Projects" primaryAction={{ label: "New project", onPress: () => {} }} /></div>,
   drawer: <RecordDrawer isOpen onOpenChange={() => {}} recordType="Task" title="Client portal">Details</RecordDrawer>,
   sheet: <Sheet isOpen aria-label="Filters" {...(query.has("padded") ? { className: "p-6" } : {})}>Body</Sheet>,

@@ -29,7 +29,7 @@ test('a click on a picture opens the app, like its button', async ({page}) => {
 });
 
 test('a starter opens the builder with its page', async ({page}) => {
-  await page.goto('/examples');
+  await page.goto('http://localhost:3188/examples');
   const starters = page.getByRole('region', {name: 'Start with one page'});
   await expect(starters.getByRole('heading', {level: 3})).toHaveText(['Project dashboard', 'Client overview', 'Billing overview']);
   await starters.getByRole('button', {name: 'Start with Client overview'}).click();

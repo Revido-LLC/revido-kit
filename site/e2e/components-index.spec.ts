@@ -270,6 +270,14 @@ test.describe('components index',()=>{
   expect(problems).toEqual([]);
  });
 
+ for(const width of [1024,1280])test(`every name fits its tile at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:800});
+  await page.goto('http://localhost:3188/components');
+  await page.evaluate(()=>document.fonts.ready);
+  const long=await page.locator('.gallery-tile').evaluateAll(tiles=>tiles.filter(tile=>tile.querySelector('.gallery-name strong')!.getBoundingClientRect().right>tile.getBoundingClientRect().right).map(tile=>tile.querySelector('.gallery-name strong')!.textContent));
+  expect(long).toEqual([]);
+ });
+
  test.describe('on a phone',()=>{
   test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
 

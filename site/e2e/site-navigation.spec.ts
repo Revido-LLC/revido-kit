@@ -82,7 +82,8 @@ test('footer uses the Kit link for safe external navigation',async({page})=>{
 
 test('keyboard users can skip to the main content on every public route', async ({page}) => {
   for (const route of ['/', '/components', '/components/button', '/examples', '/docs', '/build', '/share', '/preview/model-picker/0']) {
-    await page.goto(route);
+    // The built site: a dev server that compiles every page for the first time runs out of time.
+    await page.goto(`http://localhost:3188${route}`);
     const skip = page.getByRole('link', {name: 'Skip to content'});
     await page.keyboard.press('Tab');
     await expect(skip).toBeFocused();

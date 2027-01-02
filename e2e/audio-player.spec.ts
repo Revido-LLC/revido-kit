@@ -124,7 +124,8 @@ test("a renewed address continues the sound where it was @webkit", async ({ page
   await page.mouse.click(box.x + box.width * 0.52, box.y + 8);
   await expect(time(page, "Renewed")).toHaveText("0:10 / 0:20");
   await player(page, "Renewed").getByRole("button", { name: "Play", exact: true }).click();
-  await expect(player(page, "Renewed")).toHaveAttribute("data-state", "playing");
+  // The sound is fetched again here, which takes the iPhone browser a while on a busy machine.
+  await expect(player(page, "Renewed")).toHaveAttribute("data-state", "playing", { timeout: 15_000 });
   await expect(time(page, "Renewed")).toHaveText(/^0:1[1-9] \/ 0:20$/);
 });
 

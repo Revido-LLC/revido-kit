@@ -68,6 +68,8 @@ for (const mode of ['light', 'dark'] as const) {
       await page.addInitScript(value => localStorage.setItem('revido-kit-theme', value), mode);
       await page.goto(path);
       await readAll(page);
+      // A handle between two panels has its value once the page's script runs, which on a slow machine is later than quiet.
+      await expect(page.locator('[role=separator][tabindex]:not([aria-valuenow])')).toHaveCount(0);
       expect(await axe(page, path)).toEqual([]);
       await expect(page.getByRole('heading', {level: 1})).toHaveCount(1);
       await expect(page.getByRole('main')).toHaveCount(1);

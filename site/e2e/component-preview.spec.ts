@@ -130,7 +130,7 @@ test.describe('every component page, as shipped',()=>{
   await page.goto('/components/data-table');
   const code=page.locator('.doc-preview .example-code pre');
   await expect(code).toContainText('Team members',{timeout:30000});
-  expect(await code.evaluate(element=>element.scrollWidth>element.clientWidth)).toBe(true);
+  await expect.poll(()=>code.evaluate(element=>element.scrollWidth>element.clientWidth)).toBe(true);
   await expect(code).toHaveAttribute('tabindex','0');
  });
 

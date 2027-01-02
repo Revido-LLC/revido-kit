@@ -24,7 +24,7 @@ for (const slug of ['sidebar', 'editor', 'page', 'app-frame', 'dialog']) {
       .filter(element => !element.closest('[contenteditable],[inert],[aria-hidden=true]'))
       .map(element => Number(element.getAttribute('aria-level') ?? element.tagName[1])));
     expect(Math.min(...inStages, 9)).toBeGreaterThan(2);
-    expect(asked.filter(url => url.includes('loom.com'))).toEqual([]);
+    expect(asked.filter(url => /(^|\.)loom\.com$/.test(new URL(url).hostname))).toEqual([]);
   });
 }
 

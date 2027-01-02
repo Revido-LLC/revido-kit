@@ -140,6 +140,8 @@ function preparePage(spec: unknown, manifest: RuntimeManifest, sources: { data?:
     if (globalErrors.length) return { ok: false, type: label, messages: globalErrors.map((error) => error.message) };
     // A missing child is handled where it is referenced, preserving its parent's siblings.
     for (const error of errors) {
+      // For whoever makes the page. A page that is saved, or still arriving, shows the part as it is.
+      if (error.code === "incomplete") continue;
       if (error.code === "orphan" || error.code === "missing_element" || error.path === "root") continue;
       const id = error.elementId;
       if (id !== undefined) nodeErrors.set(id, [...(nodeErrors.get(id) ?? []), error]);

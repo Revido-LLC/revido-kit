@@ -1,4 +1,5 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactElement } from "react";
+import type { Complete, NeedsInputHandler } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { controlInputVariants, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { FieldTouchArea } from "../../lib/field-touch-area";
@@ -46,6 +47,7 @@ export type InputProps = Omit<ComponentProps<"input">, "size"> & {
  * Pair it with Label (`htmlFor`) in existing forms. New forms should prefer
  * TextField (label, description and validation wired by React Aria).
  */
+export function Input<P extends InputProps>(props: Complete<P, InputProps, NeedsInputHandler<P>>): ReactElement | null;
 export function Input({ className, type, size = "md", variant = "default", shape = "control", hasTouchArea = false, ...props }: InputProps) {
   const fieldSize: ControlSize = typeof size === "number" ? "md" : size;
   const input = (

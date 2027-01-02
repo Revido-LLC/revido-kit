@@ -208,21 +208,29 @@ async function lint(cwd: string, paths: string[], fix: boolean): Promise<LintRep
     const offsets: number[] = [];
     // A repair that ESLint cannot read back is no repair.
     if (result.output !== undefined && !result.messages.some(({ fatal }) => fatal)) report.repaired.push({ file, text: result.output });
-    for (const { ruleId, message, line, column, fatal } of result.messages) {
-      if (fatal) report.unreadable.push({ file, line: line ?? 1, message });
-      const rule = kitRule(ruleId, message);
-      if (!rule) continue;
+    const add = (rule: CheckRuleId, { line, column, message }: Pick<Linter.LintMessage, "line" | "column" | "message">) => {
       report.findings.push({ file, line, column, rule, message });
       offsets.push((lineStarts[line - 1] ?? 0) + column - 1);
       const rules = (report.counts[file] ??= {});
       rules[rule] = (rules[rule] ?? 0) + 1;
+    };
+    for (const each of result.messages) {
+      if (each.fatal) report.unreadable.push({ file, line: each.line ?? 1, message: each.message });
+      const rule = kitRule(each.ruleId, each.message);
+      if (rule) add(rule, each);
     }
-    report.excused += result.suppressedMessages.filter(({ ruleId, message }) => kitRule(ruleId, message)).length;
+    for (const { ruleId, message, line, column, suppressions } of result.suppressedMessages) {
+      if (!kitRule(ruleId, message)) continue;
+      // A comment is a choice, and that needs a reason.
+      const isSilent = suppressions.some(({ kind, justification }) => kind === "directive" && !justification.trim());
+      if (isSilent) add("silent-exception", { line, column, message: `No reason: a comment turns ${ruleId} off here. Follow the rule, or write why not after "--". It says: ${message}` });
+      else report.excused += 1;
+    }
     if (ranges.length > 0 || offsets.length > 0) report.files += 1;
     const { places, flagged } = flaggedPlaces(ranges, offsets);
     report.places += places;
     report.flagged += flagged;
   }
-  if (covered.size) report.inactive = CHECK_RULES.filter((rule) => ![...covered.values()].some((rules) => isActive(rule, rules))).map(({ id }) => id);
+  if (covered.size) report.inactive = CHECK_RULES.filter((rule) => rule.eslint.length > 0 && ![...covered.values()].some((rules) => isActive(rule, rules))).map(({ id }) => id);
   return report;
 }

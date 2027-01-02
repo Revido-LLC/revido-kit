@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, useContext, type ReactElement } from "react";
+import type { Complete, NeedsHandler } from "../../lib/complete-props";
 import { PropertyRailContext } from "../../lib/property-context";
 import { cn } from "../../lib/cn";
 import { Disclosure, type DisclosureProps } from "../disclosure/disclosure";
@@ -24,6 +25,7 @@ export const RecordSectionPlacementContext = createContext<"main" | "rail" | nul
  * Customize its message with emptyState and icon with emptyIcon; null suppresses
  * it while an inline draft is open. Use headerActions for independent controls.
  */
+export function RecordSection<P extends RecordSectionProps>(props: Complete<P, RecordSectionProps, NeedsHandler<P, "isExpanded", "onExpandedChange", "defaultExpanded">>): ReactElement | null;
 export function RecordSection({ placement, className, children, ...props }: RecordSectionProps) {
   const inheritedPlacement = useContext(RecordSectionPlacementContext);
   const resolvedPlacement = inheritedPlacement ?? placement ?? "main";

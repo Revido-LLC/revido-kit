@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode, Ref } from "react";
+import type { ReactNode, Ref, ReactElement } from "react";
 import { RadioButton, RadioField, type RadioFieldProps } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { radioCircleClassName, RadioGroup, type RadioGroupProps } from "../radio-group/radio-group";
 
@@ -21,6 +22,7 @@ export interface RadioCardGroupProps extends Omit<RadioGroupProps, "orientation"
  * Use when each option needs a logo, a description or a price (choose a
  * carrier, a plan). For short text-only options use RadioGroup.
  */
+export function RadioCardGroup<P extends RadioCardGroupProps>(props: Complete<P, RadioCardGroupProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement | null;
 export function RadioCardGroup({ className, orientation = "vertical", children, ...props }: RadioCardGroupProps) {
   return (
     <RadioGroup {...props} orientation={orientation} className={cn("[&_[data-slot=radio-card]]:w-full", className)}>

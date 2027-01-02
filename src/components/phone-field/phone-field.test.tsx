@@ -137,7 +137,7 @@ describe("PhoneField", () => {
   });
 
   it("reverts an edit the controlling parent refuses", () => {
-    render(<PhoneField label="Phone" value="+31612345678" />);
+    render(<PhoneField label="Phone" value="+31612345678" onChange={() => {}} />);
     type(numberInput(), "0201234567");
     expect(numberInput()).toHaveValue("06 12345678");
   });

@@ -12761,7 +12761,7 @@
         {
           "name": "Sizes",
           "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
-          "code": "<DialogTrigger>\n  <Button variant=\"outline\">Open</Button>\n  <Dialog size=\"lg\">…</Dialog>\n</DialogTrigger>"
+          "code": "<DialogTrigger>\n  <Button variant=\"outline\">Open</Button>\n  <Dialog size=\"lg\">\n    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n    <DialogBody>…</DialogBody>\n  </Dialog>\n</DialogTrigger>"
         },
         {
           "name": "Controlled",
@@ -12941,9 +12941,9 @@
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
-          "name": "Layered preview",
+          "name": "Sizes",
           "description": "Shows DialogBody in the Dialog pattern. Use it when composing that part of Dialog.",
-          "code": "<Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n  <DialogBody>{image}</DialogBody>\n</Dialog>"
+          "code": "<DialogTrigger>\n  <Button variant=\"outline\">Open</Button>\n  <Dialog size=\"lg\">\n    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n    <DialogBody>…</DialogBody>\n  </Dialog>\n</DialogTrigger>"
         }
       ],
       "props": [
@@ -13297,9 +13297,9 @@
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
-          "name": "Invoice details",
+          "name": "Sizes",
           "description": "Shows DialogHeader in the Dialog pattern. Use it when composing that part of Dialog.",
-          "code": "<DialogTrigger>\n  <Button variant=\"outline\">View invoice</Button>\n  <Dialog>\n    <DialogHeader>\n      <DialogTitle>Invoice INV-204</DialogTitle>\n      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n    </DialogHeader>\n    <DialogBody>Design work, due on October 31.</DialogBody>\n    <DialogFooter>\n      <DialogClose>Close</DialogClose>\n    </DialogFooter>\n  </Dialog>\n</DialogTrigger>"
+          "code": "<DialogTrigger>\n  <Button variant=\"outline\">Open</Button>\n  <Dialog size=\"lg\">\n    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n    <DialogBody>…</DialogBody>\n  </Dialog>\n</DialogTrigger>"
         }
       ],
       "props": [
@@ -13363,9 +13363,9 @@
       "source": "src/components/dialog/dialog.examples.tsx",
       "examples": [
         {
-          "name": "Invoice details",
+          "name": "Sizes",
           "description": "Shows DialogTitle in the Dialog pattern. Use it when composing that part of Dialog.",
-          "code": "<DialogTrigger>\n  <Button variant=\"outline\">View invoice</Button>\n  <Dialog>\n    <DialogHeader>\n      <DialogTitle>Invoice INV-204</DialogTitle>\n      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n    </DialogHeader>\n    <DialogBody>Design work, due on October 31.</DialogBody>\n    <DialogFooter>\n      <DialogClose>Close</DialogClose>\n    </DialogFooter>\n  </Dialog>\n</DialogTrigger>"
+          "code": "<DialogTrigger>\n  <Button variant=\"outline\">Open</Button>\n  <Dialog size=\"lg\">\n    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n    <DialogBody>…</DialogBody>\n  </Dialog>\n</DialogTrigger>"
         }
       ],
       "props": [
@@ -13447,7 +13447,7 @@
         {
           "name": "Sizes",
           "description": "Shows DialogTrigger in the Dialog pattern. Use it when composing that part of Dialog.",
-          "code": "<DialogTrigger>\n  <Button variant=\"outline\">Open</Button>\n  <Dialog size=\"lg\">…</Dialog>\n</DialogTrigger>"
+          "code": "<DialogTrigger>\n  <Button variant=\"outline\">Open</Button>\n  <Dialog size=\"lg\">\n    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n    <DialogBody>…</DialogBody>\n  </Dialog>\n</DialogTrigger>"
         }
       ],
       "props": [
@@ -35102,7 +35102,7 @@
         {
           "name": "Sides",
           "description": "Right is the default; bottom suits mobile-first flows.",
-          "code": "<DialogTrigger>\n  <Button variant=\"outline\">Filters</Button>\n  <Sheet side=\"left\" size=\"sm\">…</Sheet>\n</DialogTrigger>"
+          "code": "<DialogTrigger>\n  <Button variant=\"outline\">Filters</Button>\n  <Sheet side=\"left\" size=\"sm\">\n    <SheetHeader><SheetTitle>Filters</SheetTitle></SheetHeader>\n    <SheetBody>…</SheetBody>\n  </Sheet>\n</DialogTrigger>"
         },
         {
           "name": "Edit record",

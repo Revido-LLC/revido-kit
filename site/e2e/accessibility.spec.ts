@@ -131,6 +131,38 @@ test('somebody faster than the home page goes back up with the keyboard and miss
   }
 });
 
+// Each of these is drawn a moment later than its part, or twice: a table measures its room first, and so do tabs.
+// On a slow machine it is not a moment but seconds.
+for (const [what, selector, name, slower] of [['a column of a table', 'main button', 'Status', 1], ['a column of a table on a slow machine', 'main button', 'Status', 4], ['a field in a row of a table', 'main button', 'Status of Winter routes', 1], ['the text of a tab', 'main [role=tabpanel]', '', 1]] as const) {
+  test(`the focus on ${what} stays on the page while the home page goes live`, async ({page}) => {
+    test.setTimeout(90_000);
+    if (slower > 1) await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', {rate: slower});
+    await page.addInitScript(([selector, name]) => {
+      addEventListener('DOMContentLoaded', () => {
+        const isIt = (element: Element) => element.matches(selector) && (!name || (element.getAttribute('aria-label') ?? element.textContent) === name);
+        const drawn = [...document.querySelectorAll<HTMLElement>(selector)].find(isIt)!;
+        drawn.focus({preventScroll: true});
+        const seen = {had: document.activeElement === drawn, isLive: false, lost: 0, isOnIt: false};
+        Object.assign(window, {seen});
+        const look = () => {
+          seen.isLive ||= !drawn.isConnected;
+          if (document.activeElement === document.body) seen.lost += 1;
+          // The same one in the live part, not only something near it.
+          seen.isOnIt = isIt(document.activeElement!) && document.activeElement !== drawn;
+          requestAnimationFrame(look);
+        };
+        look();
+      });
+    }, [selector, name] as const);
+    await page.goto('/');
+    const seen = () => page.evaluate(() => (window as unknown as {seen: object}).seen);
+    await expect.poll(seen, {timeout: 60_000}).toEqual({had: true, isLive: true, lost: 0, isOnIt: true});
+    // A part can draw itself once more.
+    await page.waitForTimeout(1500);
+    expect(await seen()).toEqual({had: true, isLive: true, lost: 0, isOnIt: true});
+  });
+}
+
 test('the sample app on a phone does not repeat the name of the site menu', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   for (const path of ['/', '/colors']) {

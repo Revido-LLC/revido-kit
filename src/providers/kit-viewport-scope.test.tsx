@@ -41,7 +41,7 @@ describe("KitViewportScope", () => {
   });
 
   it("gives a dialog inside it the window again", () => {
-    render(<KitViewportScope><Dialog isOpen><DialogTitle>Title</DialogTitle><Size /></Dialog></KitViewportScope>);
+    render(<KitViewportScope><Dialog isOpen onOpenChange={() => {}}><DialogTitle>Title</DialogTitle><Size /></Dialog></KitViewportScope>);
     expect(screen.getByRole("status")).toHaveTextContent("wide");
   });
 

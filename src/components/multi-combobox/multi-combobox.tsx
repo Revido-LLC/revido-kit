@@ -1,8 +1,9 @@
 "use client";
 
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown, X } from "lucide-react";
-import { useContext, useRef, useState, type Ref } from "react";
+import { useContext, useRef, useState, type Ref, type ReactElement } from "react";
 import {
   Button as AriaButton, ComboBox as AriaComboBox, ComboBoxStateContext, ComboBoxValue, Group, Input, ListBox,
   ListBoxItem, Tag, TagGroup, TagList, Text, type ComboBoxProps as AriaComboBoxProps, type Key,
@@ -82,6 +83,7 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
  * label/empty-state props still take precedence. The complete catalog is in
  * `@revido/kit/docs/localization.md`.
  */
+export function MultiComboBox<P extends MultiComboBoxProps>(props: Complete<P, MultiComboBoxProps, NeedsName<P> & NeedsHandler<P, "selectedKeys", "onSelectionChange", "defaultSelectedKeys"> & NeedsInvalid<P>>): ReactElement | null;
 export function MultiComboBox({ ref, className, items = [], selectedKeys, defaultSelectedKeys = [], onSelectionChange,
   inputValue, onInputChange, loadOptions, isLoading = false, loadError, onRetry, onCreate, createLabel: createLabelMessageOverride,
   placeholder, size = "md", variant = "default", shape = "control", emptyState: emptyStateMessageOverride, label, hideRequiredMark, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {

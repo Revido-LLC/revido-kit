@@ -3,6 +3,7 @@ import type { JSONSchema7, ManifestComponent } from "../../src/manifest/types";
 import { blockedPropReason } from "../../src/manifest/prop-policy";
 import { classNameDescription } from "../class-name-doc";
 import { literalKey, memberComparator, sortPropsBySource, sourceDeclarations, typeComparator, type MemberComparator } from "./source-order";
+import { componentSignature } from "./component-signature";
 
 export interface PropsSchemaResult {
   schema: JSONSchema7;
@@ -71,7 +72,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
   const result: PropsSchemaResult = { schema: { type: "object", properties: {}, additionalProperties: false }, unsupported: [], slots: [], events: [] };
   if (!declaration) return result;
   const type = symbol.flags & ts.SymbolFlags.Value ? checker.getTypeOfSymbolAtLocation(symbol, declaration) : checker.getDeclaredTypeOfSymbol(symbol);
-  const signature = type.getCallSignatures()[0];
+  const signature = componentSignature(symbol, type, checker);
   const parameter = signature?.getParameters()[0];
   let props = parameter ? checker.getTypeOfSymbolAtLocation(parameter, declaration) : !(symbol.flags & ts.SymbolFlags.Value) ? type : undefined;
   if (!props) return result;

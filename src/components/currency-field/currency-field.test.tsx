@@ -279,7 +279,7 @@ describe("CurrencyField in forms", () => {
   });
 
   it("shows a NaN, which other number fields use for empty, as empty", () => {
-    render(<CurrencyField aria-label="Amount" value={Number.NaN} />);
+    render(<CurrencyField aria-label="Amount" value={Number.NaN} onChange={() => {}} />);
     expect(input()).toHaveValue("");
   });
 

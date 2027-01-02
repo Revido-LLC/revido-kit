@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode, type Ref, type ReactElement } from "react";
 import {
   Input as AriaInput,
   TextField as AriaTextField,
   useLocale,
   type Key,
 } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { FieldTouchArea } from "../../lib/field-touch-area";
 import { useCountryName, type CountryNames } from "../../lib/country-names";
@@ -156,6 +157,7 @@ function stateFromValue(value: string | undefined, country: PhoneCountryCode, al
  * Use for any phone number a person enters. Not for short codes, extensions or free-form contact
  * notes (TextField).
  */
+export function PhoneField<P extends PhoneFieldProps>(props: Complete<P, PhoneFieldProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement | null;
 export function PhoneField({
   ref,
   className,

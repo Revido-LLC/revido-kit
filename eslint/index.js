@@ -22,12 +22,12 @@ const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-resty
  * @property {string} [tailwindEntry] Tailwind CSS entry point for class checks.
  * @property {string} [uiImportHint] Import path named in fix instructions.
  * @property {string} [docsHint] Where fix instructions point for token docs.
- * @property {"warn" | "error" | "off"} [restyle] Severity of no-kit-restyle (default "warn"); "off" does not disable strictRestyle components.
- * @property {"warn" | "error" | "off"} [margins] Severity of no-margin (default "warn"): space comes from gaps and padding.
- * @property {"warn" | "error" | "off"} [cutOffButtons] Severity of no-cut-off-button (default "warn"): a Button with several lines needs `height="content"`.
- * @property {"warn" | "error" | "off"} [ownParts] Severity of no-own-part (default "warn"): headings, dates, status colors, confirms, people and icon sizes come from their Kit part.
+ * @property {"warn" | "error" | "off"} [restyle] Severity of no-kit-restyle (default "error"); "off" does not disable strictRestyle components.
+ * @property {"warn" | "error" | "off"} [margins] Severity of no-margin (default "error"): space comes from gaps and padding.
+ * @property {"warn" | "error" | "off"} [cutOffButtons] Severity of no-cut-off-button (default "error"): a Button with several lines needs `height="content"`.
+ * @property {"warn" | "error" | "off"} [ownParts] Severity of no-own-part (default "error"): headings, dates, status colors, confirms, people and icon sizes come from their Kit part.
  * @property {("heading" | "date" | "status" | "confirm" | "person" | "icon-size")[]} [allowOwnParts] Parts this app may write itself.
- * @property {"warn" | "error" | "off"} [misuse] Severity of no-misuse (default "warn"): a field without a name, a list without an empty state, a control without its handler, a prop that does nothing.
+ * @property {"warn" | "error" | "off"} [misuse] Severity of no-misuse (default "error"): a field without a name, a list without an empty state, a control without its handler, a prop that does nothing.
  * @property {string[]} [strictRestyle] Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
  * @property {string[]} [kitImportSources] Extra import sources whose components count as Kit components (for re-export shims). An entry ending in `*` is a prefix match, e.g. `"@/components/ui/*"`.
  */
@@ -47,12 +47,12 @@ export function kitEslint(options = {}) {
     tailwindEntry,
     uiImportHint = "@revido/kit",
     docsHint = DEFAULT_DOCS,
-    restyle = "warn",
-    margins = "warn",
-    cutOffButtons = "warn",
-    ownParts = "warn",
+    restyle = "error",
+    margins = "error",
+    cutOffButtons = "error",
+    ownParts = "error",
     allowOwnParts = [],
-    misuse = "warn",
+    misuse = "error",
     strictRestyle = [],
     kitImportSources = [],
   } = options;

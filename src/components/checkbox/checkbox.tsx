@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Minus } from "lucide-react";
-import { useContext, useState, type ReactNode, type Ref } from "react";
+import { useContext, useState, type ReactNode, type Ref, type ReactElement } from "react";
 import {
   CheckboxButton,
   LabelContext,
@@ -12,6 +12,7 @@ import {
   type CheckboxGroupProps as AriaCheckboxGroupProps,
   type CheckboxRenderProps,
 } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName, NeedsWords } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { touchReach, touchTarget, touchTargetBlock } from "../../lib/control-styles";
 import {
@@ -119,6 +120,7 @@ export interface CheckboxProps
  * `onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,
  * and exposes `data-state="checked|unchecked|indeterminate"` on the root.
  */
+export function Checkbox<P extends CheckboxProps>(props: Complete<P, CheckboxProps, NeedsWords<P> & NeedsHandler<P, "checked" | "isSelected", "onChange", "defaultSelected">>): ReactElement | null;
 export function Checkbox({
   ref,
   className,
@@ -215,6 +217,7 @@ export interface CheckboxGroupProps
  * Use for "pick any" questions (notification channels, visible columns).
  * For a single yes/no use one Checkbox; for "pick one" use RadioGroup.
  */
+export function CheckboxGroup<P extends CheckboxGroupProps>(props: Complete<P, CheckboxGroupProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement | null;
 export function CheckboxGroup({
   ref,
   className,

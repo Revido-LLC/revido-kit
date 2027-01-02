@@ -114,7 +114,10 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <DialogTrigger>
   <Button variant="outline">Filters</Button>
-  <Sheet side="left" size="sm">…</Sheet>
+  <Sheet side="left" size="sm">
+    <SheetHeader><SheetTitle>Filters</SheetTitle></SheetHeader>
+    <SheetBody>…</SheetBody>
+  </Sheet>
 </DialogTrigger>
 ```
 

@@ -8,16 +8,16 @@ afterEach(cleanup);
 
 describe("Peek", () => {
   it("has its resize handle inside the dialog", () => {
-    render(<Peek isOpen aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
+    render(<Peek isOpen onOpenChange={() => {}} aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
     expect(screen.getByRole("dialog")).toContainElement(screen.getByRole("separator", { name: "Resize peek" }));
   });
 
   it("fills a phone in the record sizes, without a handle", () => {
     vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(width < 40rem)", addEventListener: () => {}, removeEventListener: () => {} }));
     try {
-      const view = render(<Peek isOpen size="sm" aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
+      const view = render(<Peek isOpen onOpenChange={() => {}} size="sm" aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
       expect(screen.queryByRole("separator")).toBeNull();
-      view.rerender(<Peek isOpen aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
+      view.rerender(<Peek isOpen onOpenChange={() => {}} aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
       expect(screen.getByRole("separator")).toBeInTheDocument();
     } finally {
       vi.unstubAllGlobals();
@@ -40,7 +40,7 @@ describe("Peek", () => {
 
   it("expands on Enter, but leaves Enter on a link to the link", () => {
     render(
-      <Peek isOpen aria-label="Record">
+      <Peek isOpen onOpenChange={() => {}} aria-label="Record">
         <PeekBody>
           <p tabIndex={-1}>Details</p>
           <a href="#pr">Pull request</a>
@@ -55,7 +55,7 @@ describe("Peek", () => {
 
   it("clips instead of hiding overflow, so overlays portaled into the panel can never scroll it", () => {
     render(
-      <Peek isOpen aria-label="Record">
+      <Peek isOpen onOpenChange={() => {}} aria-label="Record">
         <PeekBody>Details</PeekBody>
       </Peek>,
     );
@@ -68,7 +68,7 @@ describe("Peek", () => {
 
   it("exposes a resize handle when not expanded", () => {
     render(
-      <Peek isOpen aria-label="Record">
+      <Peek isOpen onOpenChange={() => {}} aria-label="Record">
         <PeekBody>Details</PeekBody>
       </Peek>,
     );
@@ -77,7 +77,7 @@ describe("Peek", () => {
 
   it("exposes the resize handle as a separator with a value, range and the controlled panel", () => {
     render(
-      <Peek isOpen aria-label="Record">
+      <Peek isOpen onOpenChange={() => {}} aria-label="Record">
         <PeekBody>Details</PeekBody>
       </Peek>,
     );
@@ -100,7 +100,7 @@ describe("Peek", () => {
     render(
       <>
         <button type="button">Page</button>
-        <Peek isOpen aria-label="Record">
+        <Peek isOpen onOpenChange={() => {}} aria-label="Record">
           <PeekBody>Details</PeekBody>
         </Peek>
       </>,
@@ -138,7 +138,7 @@ describe("Peek", () => {
 
   it("floats inset from the viewport with card chrome (not flush full-bleed)", () => {
     render(
-      <Peek isOpen aria-label="Record">
+      <Peek isOpen onOpenChange={() => {}} aria-label="Record">
         <PeekBody>Details</PeekBody>
       </Peek>,
     );
@@ -156,13 +156,13 @@ describe("Peek", () => {
   it("notifies onExitComplete after isOpen becomes false", async () => {
     const onExitComplete = vi.fn();
     const { rerender } = render(
-      <Peek isOpen onExitComplete={onExitComplete} aria-label="Record">
+      <Peek isOpen onOpenChange={() => {}} onExitComplete={onExitComplete} aria-label="Record">
         <PeekBody>Details</PeekBody>
       </Peek>,
     );
     expect(document.querySelector('[data-slot="peek"]')).toBeTruthy();
     rerender(
-      <Peek isOpen={false} onExitComplete={onExitComplete} aria-label="Record">
+      <Peek isOpen={false} onOpenChange={() => {}} onExitComplete={onExitComplete} aria-label="Record">
         <PeekBody>Details</PeekBody>
       </Peek>,
     );

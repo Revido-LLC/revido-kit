@@ -1,10 +1,11 @@
 "use client";
 
+import type { Complete, NeedsOpenHandler } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 
 import { Command as Cmdk, useCommandState } from "cmdk";
 import { Search } from "lucide-react";
-import { createContext, useCallback, useContext, useId, useMemo, type ComponentProps, type ReactNode, type Ref } from "react";
+import { createContext, useCallback, useContext, useId, useMemo, type ComponentProps, type ReactNode, type Ref, type ReactElement } from "react";
 import { mergeRefs } from "react-aria";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
@@ -280,6 +281,7 @@ export interface CommandDialogProps extends Omit<CommandProps, "children"> {
  * close the palette when selected (`closeOnSelect`); search resets each time
  * it opens. It opens and closes without animation.
  */
+export function CommandDialog<P extends CommandDialogProps>(props: Complete<P, CommandDialogProps, NeedsOpenHandler<P>>): ReactElement | null;
 export function CommandDialog({
   isOpen,
   defaultOpen,

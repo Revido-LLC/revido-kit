@@ -32,6 +32,7 @@ describe("RadioGroup", () => {
       const [value, setValue] = useState("create");
       return (
         <RadioGroup
+          aria-label="Destination"
           value={value}
           onValueChange={(next) => {
             setValue(next);

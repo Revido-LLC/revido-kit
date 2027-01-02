@@ -214,6 +214,7 @@ export function emailMarkupToText(content: EmailContent): string {
   let out = "";
   let link: { href: string; start: number } | null = null;
   const rows: boolean[] = [];
+  let isAfterAction = false;
   let at = 0;
   while (at < markup.length) {
     const open = markup.indexOf("<", at);
@@ -230,11 +231,16 @@ export function emailMarkupToText(content: EmailContent): string {
       out = out.slice(0, link.start) + (!label || label === link.href ? label : `${label}: ${link.href}`);
       link = null;
     } else if (tag === "tr" || tag.startsWith("tr ")) {
+      isAfterAction = false;
       rows.push(tag === `tr class="${LINE}"`);
     } else if (tag === "/tr" && rows.pop()) {
       out = `${out.trimEnd()}\n`;
     } else if (tag === "br" || ["/p", "/h1", "/h2", "/tr", "/div"].includes(tag)) {
       out += "\n";
+    } else if (tag.startsWith("td class=\"rk-action\"")) {
+      // Two addresses on one line read as one, and some mail programs make one link of them.
+      if (isAfterAction) out = `${out.trimEnd()}\n`;
+      isAfterAction = true;
     } else if (tag === "/td") {
       out += " ";
     }

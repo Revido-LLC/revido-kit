@@ -1,7 +1,8 @@
 "use client";
 
-import { useContext, useState, type ReactNode, type Ref } from "react";
+import { useContext, useState, type ReactNode, type Ref, type ReactElement } from "react";
 import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProps } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsWords } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { controlHeight, touchTarget, touchTargetBlock, type ControlSize } from "../../lib/control-styles";
 import { railValueInset } from "../../lib/rail-value";
@@ -96,6 +97,7 @@ export interface SwitchProps
  * `onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,
  * and exposes `data-state="checked|unchecked"` on the root.
  */
+export function Switch<P extends SwitchProps>(props: Complete<P, SwitchProps, NeedsWords<P> & NeedsHandler<P, "checked" | "isSelected", "onChange", "defaultSelected">>): ReactElement | null;
 export function Switch({
   ref,
   className,

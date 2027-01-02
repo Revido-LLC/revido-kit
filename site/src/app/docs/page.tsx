@@ -118,8 +118,8 @@ export default function Docs() {
               <Code label="lint rules" file="eslint.config.mjs" lang="tsx">{`import { kitEslint } from "${KIT}/eslint";\n\n...kitEslint({ tailwindEntry: "src/app/globals.css" }),`}</Code>
             </div>
             <div className={styles.change}>
-              <div><h3>Check script</h3><p>Shows how far your app uses the Kit. <Link href="#check">More about the check</Link>.</p></div>
-              <Code label="check script" file="package.json" lang="json">{'"kit:check": "revido check"'}</Code>
+              <div><h3>Check before every build</h3><p>Stops a build when a screen does not follow the Kit. <Link href="#check">More about the check</Link>.</p></div>
+              <Code label="check script" file="package.json" lang="json">{'"build": "revido check && next build",\n"kit:check": "revido check"'}</Code>
             </div>
           </div>
           <h3>Add the font</h3>

@@ -13,7 +13,7 @@ import { join, relative, sep } from "node:path";
 import { applyReplacements, type TextReplacement } from "../../lib/ast-patch";
 import { withSteps } from "../check/exact-size";
 import { lintApp, type Finding } from "../check/lint";
-import type { CheckRuleId } from "../check/rules";
+import { CHECK_RULES, type CheckRuleId } from "../check/rules";
 import type { CliIO } from "../io";
 
 export interface UpgradeOptions {
@@ -154,6 +154,8 @@ async function repair(options: UpgradeOptions, io: CliIO): Promise<Pick<UpgradeR
     for (const file of changedFiles) io.out(`  ${file}`);
   } else io.out("Nothing the Kit's rules can repair by themselves.");
   if (total(left)) io.out(`Left for you: ${places(total(left))} that need words or a choice: ${inWords(left)}. \`revido check --all\` lists them.`);
+  const rules = [...new Set(CHECK_RULES.filter(({ id }) => left[id]).flatMap(({ eslint }) => eslint as readonly string[]))];
+  if (rules.length) io.out(`ESLint reports these as errors. Fix them, or keep today's and stop new ones: \`revido check --save\`, and for ESLint itself (9.24 or later) \`npx eslint . ${rules.map((rule) => `--suppress-rule ${rule}`).join(" ")}\`.`);
   if (changedFiles.length && !options.dryRun) io.out("Read the changes and run your type check and tests. With a kit-baseline.json, `revido check --save` then lowers it.");
   for (const { file, line, message } of after.unreadable) io.err(`${file}:${line} was left alone, ESLint cannot read it: ${message}`);
   return { changedFiles, repaired, left };

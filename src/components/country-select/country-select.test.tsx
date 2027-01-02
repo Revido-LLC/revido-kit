@@ -17,7 +17,7 @@ const openList = () => {
 
 describe("CountrySelect", () => {
   it("shows the flag before the selected country name", () => {
-    const { container } = render(<CountrySelect label="Country" value="NL" />);
+    const { container } = render(<CountrySelect label="Country" value="NL" onChange={() => {}} />);
     expect(screen.getByRole("combobox", { name: "Country" })).toHaveValue("Netherlands");
     const flag = container.querySelector('[data-slot="country-flag"]');
     expect(flag).toHaveAttribute("data-country", "NL");
@@ -68,7 +68,7 @@ describe("CountrySelect", () => {
   });
 
   it("localizes the names in the Kit locale", () => {
-    render(<I18nProvider locale="nl-NL"><CountrySelect label="Land" value="DE" /></I18nProvider>);
+    render(<I18nProvider locale="nl-NL"><CountrySelect label="Land" value="DE" onChange={() => {}} /></I18nProvider>);
     expect(screen.getByRole("combobox", { name: "Land" })).toHaveValue("Duitsland");
   });
 
@@ -98,6 +98,6 @@ describe("CountrySelect", () => {
 });
 
 it("shows the app's country names", () => {
-  render(<CountrySelect label="Country" value="AL" countryNames={{ AL: "Shqipëri" }} />);
+  render(<CountrySelect label="Country" value="AL" onChange={() => {}} countryNames={{ AL: "Shqipëri" }} />);
   expect(screen.getByRole("combobox")).toHaveValue("Shqipëri");
 });

@@ -2,8 +2,9 @@
 
 import { startOfWeek, isWeekend, CalendarDate, Time } from "@internationalized/date";
 import { Copy, Minus, Plus } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type Ref, type ReactElement } from "react";
 import { useLocale, type CalendarProps, type DateValue } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { useDateText } from "../../lib/date-names";
 import { clock } from "../../lib/format-date";
@@ -244,6 +245,7 @@ function DayRow({ day, week, hours, editor, isDisabled, onRanges, onCopy }: {
  *
  * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`, as with TimeField.
  */
+export function WeeklyHoursEditor<P extends WeeklyHoursEditorProps>(props: Complete<P, WeeklyHoursEditorProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement | null;
 export function WeeklyHoursEditor({
   ref,
   value,

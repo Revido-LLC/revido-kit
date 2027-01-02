@@ -256,7 +256,7 @@ describe("CommandDialog", () => {
 
   it("lets a CommandDialog grow its results list with size lg", () => {
     render(
-      <CommandDialog isOpen size="lg" label="Search">
+      <CommandDialog isOpen onOpenChange={() => {}} size="lg" label="Search">
         <CommandInput />
         <CommandList>
           <CommandItem>One</CommandItem>
@@ -297,7 +297,7 @@ describe("CommandItem height", () => {
 });
 
 describe("CommandDialog width and preview", () => {
-  const palette = (props: object) => <CommandDialog isOpen label="Search" {...props}><CommandInput /><CommandList><CommandItem>Projects</CommandItem></CommandList></CommandDialog>;
+  const palette = (props: object) => <CommandDialog isOpen onOpenChange={() => {}} label="Search" {...props}><CommandInput /><CommandList><CommandItem>Projects</CommandItem></CommandList></CommandDialog>;
   const size = () => document.querySelector('[data-slot="dialog"]')!.getAttribute("data-size");
 
   it("is medium, as wide as asked, and wide by itself beside a preview", () => {
@@ -314,7 +314,7 @@ describe("CommandDialog width and preview", () => {
 
   it("leaves the keys of a control in the preview to that control", () => {
     const onSelect = vi.fn();
-    render(<CommandDialog isOpen label="Search" preview={<button type="button">Pin</button>}><CommandInput /><CommandList><CommandItem onSelect={onSelect}>Projects</CommandItem></CommandList></CommandDialog>);
+    render(<CommandDialog isOpen onOpenChange={() => {}} label="Search" preview={<button type="button">Pin</button>}><CommandInput /><CommandList><CommandItem onSelect={onSelect}>Projects</CommandItem></CommandList></CommandDialog>);
     fireEvent.keyDown(screen.getByText("Pin"), { key: "Enter" });
     expect(onSelect).not.toHaveBeenCalled();
     fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });

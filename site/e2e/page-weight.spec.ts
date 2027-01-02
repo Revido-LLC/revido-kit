@@ -2,7 +2,6 @@ import {existsSync} from 'node:fs';
 import {expect, test, type Page} from '@playwright/test';
 
 /** What a page loads before anybody does something. Measured on the production export, as the browser gets it. */
-test.use({baseURL: 'http://localhost:3188'});
 test.beforeEach(() => test.skip(!existsSync(new URL('../out/index.html', import.meta.url)), 'needs the production export: run pnpm build first'));
 
 const KB = 1000;

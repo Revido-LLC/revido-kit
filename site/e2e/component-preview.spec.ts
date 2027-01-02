@@ -6,7 +6,7 @@ import {scanStructure} from './scan-structure';
 
 test('shows the real component preview and fails closed for unknown pages',async({page})=>{
  await page.goto('/components/badge');
- // A freshly compiled page can take a while under a busy dev server (the whole suite runs in parallel), so allow headroom.
+ // The whole suite runs in parallel, so allow headroom.
  await expect(page.getByRole('heading',{name:'Badge',exact:true})).toBeVisible({timeout:30000});
  await expect(page.locator('.doc-preview [data-slot="badge"]').first()).toBeVisible({timeout:30000});
  const missing=await page.goto('/components/does-not-exist');
@@ -19,7 +19,7 @@ const overflow=(page:Page)=>page.evaluate(()=>document.documentElement.scrollWid
 // Every component page, on the production export. Each shard keeps a few tabs open and moves between pages through the
 // site's own router, so the app starts once per tab instead of once per page.
 test.describe('every component page, as shipped',()=>{
- test.use({baseURL:'http://localhost:3188',viewport:{width:1280,height:900}});
+ test.use({viewport:{width:1280,height:900}});
  test.describe.configure({mode:'parallel'});
  const SHARDS=4;
  const TABS=2;

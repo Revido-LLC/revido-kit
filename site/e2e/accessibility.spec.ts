@@ -2,7 +2,7 @@ import {createRequire} from 'node:module';
 import {expect, test, type Page, type Request} from '@playwright/test';
 
 // The production export: many pages, and the styles people really get.
-test.use({baseURL: 'http://localhost:3188', contextOptions: {reducedMotion: 'reduce'}});
+test.use({contextOptions: {reducedMotion: 'reduce'}});
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const PAGES = ['/', '/components', '/components/button', '/examples', '/examples/projects', '/examples/projects/app', '/colors', '/playground', '/docs', '/build', '/share', '/404'];

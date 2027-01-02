@@ -1,6 +1,5 @@
 import {expect, test, type Page} from '@playwright/test';
 
-test.use({baseURL: 'http://localhost:3188'});
 
 /** The heading levels people hear, without the written documents inside an editor: their headings belong to the text. */
 const outline = (page: Page) => page.locator('main').evaluate(main => [...main.querySelectorAll('h1,h2,h3,h4,h5,h6,[role=heading]')]

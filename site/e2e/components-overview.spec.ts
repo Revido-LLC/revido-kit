@@ -30,7 +30,7 @@ test.describe('components overview',()=>{
  test('thumbnails never take over the page while scrolling through every card',async({page})=>{
   const problems:string[]=[];
   page.on('pageerror',error=>problems.push(error.message));
-  // The dev server has no studio builder, so /api/* 404s by design; everything else must load.
+  // The server of the tests has no studio builder, so /api/* 404s by design; everything else must load.
   page.on('console',message=>{if(message.type()==='error'&&!message.text().startsWith('Failed to load resource'))problems.push(message.text())});
   page.on('response',response=>{if(response.status()>=400&&!new URL(response.url()).pathname.startsWith('/api/'))problems.push(`${response.status()} ${response.url()}`)});
   await page.goto('/components');

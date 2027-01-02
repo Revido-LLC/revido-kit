@@ -271,7 +271,7 @@ test.describe('components index',()=>{
  });
 
  test('no name leaves its tile, from a tablet to a wide screen',async({page})=>{
-  await page.goto('http://localhost:3188/components');
+  await page.goto('/components');
   await page.evaluate(()=>document.fonts.ready);
   for(const width of [744,768,820,980,1024,1060,1100,1200,1280,1440]){
    await page.setViewportSize({width,height:800});
@@ -368,7 +368,7 @@ test.describe('components index',()=>{
 test('the production page lists every real component without JavaScript',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false});
  const page=await context.newPage();
- await page.goto('http://localhost:3188/components');
+ await page.goto('/components');
  await expect(page.locator('.components-main section[data-job] a[href^="/components/"]')).toHaveCount(realComponents);
  await context.close();
 });

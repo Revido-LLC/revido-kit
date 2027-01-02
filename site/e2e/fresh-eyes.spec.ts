@@ -8,8 +8,7 @@ for (const width of [390, 1440, 2560]) {
     await page.setViewportSize({width, height: 900});
     const logos: number[] = [];
     for (const path of ['/', '/components', '/components/date-picker', '/examples', '/docs', '/colors']) {
-      // The built site: a dev server that compiles every page for the first time runs out of time.
-      await page.goto(`http://localhost:3188${path}`);
+      await page.goto(path);
       const edge = await page.evaluate(() => {
         const logo = document.querySelector('.nav .brand-mark')!.getBoundingClientRect();
         const range = document.createRange();

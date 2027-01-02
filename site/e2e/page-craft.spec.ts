@@ -103,7 +103,7 @@ test('names stay in one piece on a phone', async ({page}) => {
 
 test('what is for coding agents is folded, and still in the page', async ({browser}) => {
   const page = await browser.newPage({viewport: phone, javaScriptEnabled: false});
-  const html = await (await page.goto('http://localhost:3188/components/button'))!.text();
+  const html = await (await page.goto('/components/button'))!.text();
   expect(html).toContain('Details for coding agents');
   expect(html).toContain('disabledReason');
   const fold = page.getByRole('button', {name: 'Details for coding agents'});

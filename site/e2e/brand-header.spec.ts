@@ -52,8 +52,7 @@ test('the wordmark has no underline and retains its keyboard focus ring', async 
 
 test('a theme from the panel dresses every route and the search, and resets on a phone', async ({page}) => {
   await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
-  // Exercise a built site so a dev-server compile cannot stall client navigation.
-  await page.goto('http://localhost:3188/');
+  await page.goto('/');
   const header = page.getByRole('banner',{name:'Revido Kit'});
   const site = page.locator('.site');
   const initial = await accent(header);

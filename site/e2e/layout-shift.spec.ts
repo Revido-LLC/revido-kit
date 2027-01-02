@@ -4,7 +4,6 @@ import registry from '@revido/kit/registry.json' with {type:'json'};
 import {plainLine} from '../src/features/catalog/plain-words';
 
 /** What moved by itself while the page loaded, on an empty cache with fonts that arrive late. 0 is still, 0.1 is annoying. */
-test.use({baseURL:'http://localhost:3188'});
 
 async function shift(page:Page,path:string,ready:string){
  test.skip(!existsSync(new URL('../out/components/button.html',import.meta.url)),'needs the production export: run pnpm build first');

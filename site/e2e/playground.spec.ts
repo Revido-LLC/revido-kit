@@ -1,8 +1,6 @@
 import {expect,test,type Locator,type Page} from '@playwright/test';
 import { expectCopied } from './clipboard';
 
-// The built site: the editor works as fast as for people, and nothing is compiled while it measures its page.
-test.use({baseURL:'http://localhost:3188'});
 
 const ready = (page: Page) => expect(page.locator('[data-playground][data-ready=true]')).toBeVisible({timeout:60_000});
 const open = async (page: Page, search = '', size = {width:1440,height:900}) => {

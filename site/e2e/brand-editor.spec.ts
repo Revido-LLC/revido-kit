@@ -8,9 +8,8 @@ async function openEditor(page: Page) {
 }
 
 test('heading and body font searches preview different typefaces and apply across routes', async ({page}) => {
-  // The built site, so a dev server that compiles a page for the first time cannot stall it.
   await page.setViewportSize({width:1130,height:960});
-  await page.goto('http://localhost:3188/');
+  await page.goto('/');
   const editor = await openEditor(page);
   const preview = editor.getByRole('region',{name:'Theme preview'});
   const family = {heading: /instrument.?serif/i, body: /dm.?sans/i};
@@ -31,7 +30,7 @@ test('heading and body font searches preview different typefaces and apply acros
   await editor.getByRole('button',{name:'Use theme'}).click();
   await expect(editor).toBeHidden();
   await expect(page.locator('main h1')).toHaveCSS('font-family',family.heading);
-  await page.goto('http://localhost:3188/docs');
+  await page.goto('/docs');
   await expect(page.locator('main h1')).toHaveCSS('font-family',family.heading);
   await expect(page.locator('body')).toHaveCSS('font-family',family.body);
 });

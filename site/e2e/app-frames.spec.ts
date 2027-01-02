@@ -1,6 +1,5 @@
 import {expect, test} from '@playwright/test';
 
-test.use({baseURL: 'http://localhost:3188'});
 
 for (const mode of ['light', 'dark'] as const) for (const path of ['/examples/projects', '/examples/delivery', '/playground']) {
   test(`the loading sign of ${path} goes when the app is there, in ${mode}`, async ({page}) => {

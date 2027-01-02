@@ -2,7 +2,6 @@ import {existsSync} from 'node:fs';
 import {expect, test, type Page} from '@playwright/test';
 
 // The production export: only there is code split the way people get it.
-test.use({baseURL: 'http://localhost:3188'});
 test.beforeAll(() => expect(existsSync(new URL('../out/index.html', import.meta.url)), 'This file needs the production export. Run `pnpm build` in site/ first.').toBe(true));
 
 /** Nothing loads ahead of time, so the press itself asks for the code. */

@@ -1,7 +1,6 @@
 import {existsSync} from 'node:fs';
 import {expect,test} from '@playwright/test';
 
-test.use({baseURL:'http://localhost:3188'});
 test.beforeEach(()=>test.skip(!existsSync(new URL('../out/components.html',import.meta.url)),'needs the production export: run pnpm build first'));
 
 // Each tile is a live component, and drawing one takes time. Someone who scrolls fast still has to see components.
@@ -19,7 +18,7 @@ test('tiles are there for a reader who scrolls down the gallery',async({page})=>
 });
 
 test('a tile that is not drawn yet shows a placeholder, not an empty box',async({browser})=>{
- const context=await browser.newContext({baseURL:'http://localhost:3188',javaScriptEnabled:false});
+ const context=await browser.newContext({javaScriptEnabled:false});
  const page=await context.newPage();
  await page.goto('/components');
  const tile=page.locator('[data-thumbnail="pending"]').first();

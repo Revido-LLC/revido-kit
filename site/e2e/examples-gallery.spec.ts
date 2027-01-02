@@ -20,8 +20,7 @@ test('the gallery draws every app as a live picture that keyboard and screen rea
 });
 
 test('a click on a picture opens the app, like its button', async ({page}) => {
-  // The built site, so a dev server that compiles a page for the first time cannot stall it.
-  await page.goto('http://localhost:3188/examples');
+  await page.goto('/examples');
   await expect(page.locator('[data-picture="projects"]').getByText('Trail conditions on the map')).toBeVisible({timeout: 20_000});
   const box = (await page.locator('[data-picture="projects"]').boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + 60);
@@ -29,7 +28,7 @@ test('a click on a picture opens the app, like its button', async ({page}) => {
 });
 
 test('a starter opens the builder with its page', async ({page}) => {
-  await page.goto('http://localhost:3188/examples');
+  await page.goto('/examples');
   const starters = page.getByRole('region', {name: 'Start with one page'});
   await expect(starters.getByRole('heading', {level: 3})).toHaveText(['Project dashboard', 'Client overview', 'Billing overview']);
   await starters.getByRole('button', {name: 'Start with Client overview'}).click();

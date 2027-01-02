@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.45.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.46.0:manifest:1",
   "components": {
     "Accordion": {
       "type": "object",

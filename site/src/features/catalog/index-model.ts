@@ -1,10 +1,12 @@
-import type {BrowseComponent} from './browse';
+import type {SearchComponent} from './search';
 import {JOBS, assignJobs, type Job, type JobId} from './component-jobs';
 import type {PreviewPolicy} from './preview-policy';
 import {searchComponents} from './search';
 
 /** A registry entry as the index shows it: the browser's fields plus its job and how it relates to a parent component. */
-export interface IndexComponent extends BrowseComponent {
+export interface IndexComponent extends SearchComponent {
+  status: string;
+  exampleCount: number;
   job: JobId;
   /** The first "when to use" line: the one-line reason to open it. */
   useWhen: string;
@@ -59,8 +61,8 @@ export function toIndexComponents(entries: readonly RegistryEntry[]): IndexCompo
   }).sort(byName);
 }
 
-export interface IndexState {query: string; job: JobId | 'all'; status: 'all' | 'stable' | 'beta'; showParts: boolean}
-export const DEFAULT_STATE: IndexState = {query: '', job: 'all', status: 'all', showParts: false};
+export interface IndexState {query: string; status: 'all' | 'stable' | 'beta'; showParts: boolean}
+export const DEFAULT_STATE: IndexState = {query: '', status: 'all', showParts: false};
 
 const MAX_QUERY = 80;
 const jobIds: ReadonlySet<string> = new Set(JOBS.map(job => job.id));
@@ -69,14 +71,18 @@ const statuses: ReadonlySet<string> = new Set(['all', 'stable', 'beta']);
 /** Never throws: anything unrecognised in the URL falls back to the default for that field. */
 export function parseIndexState(search: string): IndexState {
   const params = new URLSearchParams(search);
-  const job = params.get('job') ?? '';
   const status = params.get('status') ?? '';
   return {
     query: (params.get('q') ?? '').trim().slice(0, MAX_QUERY),
-    job: jobIds.has(job) ? (job as JobId) : 'all',
     status: statuses.has(status) ? (status as IndexState['status']) : 'all',
     showParts: params.get('parts') === '1',
   };
+}
+
+/** The group a link such as `/components?job=navigate` asks for. Every component page's breadcrumb links that way. */
+export function requestedJob(search: string): JobId | null {
+  const job = new URLSearchParams(search).get('job') ?? '';
+  return jobIds.has(job) ? (job as JobId) : null;
 }
 
 /** A query string for the state (with its leading `?`), or an empty string when nothing differs from the default. */
@@ -84,7 +90,6 @@ export function serializeIndexState(state: IndexState): string {
   const params = new URLSearchParams();
   const query = state.query.trim().slice(0, MAX_QUERY);
   if (query) params.set('q', query);
-  if (state.job !== 'all') params.set('job', state.job);
   if (state.status !== 'all') params.set('status', state.status);
   if (state.showParts) params.set('parts', '1');
   const text = params.toString();
@@ -95,31 +100,29 @@ export type IndexResult =
   | {mode: 'grouped'; groups: {job: Job; items: IndexComponent[]}[]; total: number}
   | {mode: 'ranked'; items: IndexComponent[]; total: number};
 
-/** What the query, status and parts switch leave, before a job is chosen. A search finds parts even while they are hidden. */
-function beforeJob(items: readonly IndexComponent[], state: IndexState): IndexComponent[] {
-  const byStatus = state.status === 'all' ? items : items.filter(item => item.status === state.status);
-  if (state.query.trim()) return [...searchComponents(state.query, byStatus)];
-  return state.showParts ? [...byStatus] : byStatus.filter(item => !item.isPart);
-}
-
+/** Without words to search for: the groups. With them: the best match first. A search finds parts even while they are hidden. */
 export function filterComponents(items: readonly IndexComponent[], state: IndexState): IndexResult {
-  const candidates = beforeJob(items, state);
-  const chosen = state.job === 'all' ? candidates : candidates.filter(item => item.job === state.job);
-  if (state.query.trim()) return {mode: 'ranked', items: chosen, total: chosen.length};
-  const groups = JOBS.filter(job => state.job === 'all' || job.id === state.job)
-    .map(job => ({job, items: chosen.filter(item => item.job === job.id)}))
-    .filter(group => group.items.length > 0);
-  return {mode: 'grouped', groups, total: chosen.length};
+  const byStatus = state.status === 'all' ? items : items.filter(item => item.status === state.status);
+  if (state.query.trim()) {
+    const found = [...searchComponents(state.query, byStatus)];
+    return {mode: 'ranked', items: found, total: found.length};
+  }
+  const shown = state.showParts ? byStatus : byStatus.filter(item => !item.isPart);
+  const groups = JOBS.map(job => ({job, items: shown.filter(item => item.job === job.id)})).filter(group => group.items.length > 0);
+  return {mode: 'grouped', groups, total: shown.length};
 }
 
-/** Per-job counts for the chips: they follow the search, status and parts switch, but not the chosen job itself. */
-export function jobCounts(items: readonly IndexComponent[], state: IndexState): Record<JobId | 'all', number> {
-  const counts = Object.fromEntries([['all', 0], ...JOBS.map(job => [job.id, 0] as const)]) as Record<JobId | 'all', number>;
-  for (const item of beforeJob(items, state)) {
-    counts.all += 1;
-    counts[item.job] += 1;
-  }
-  return counts;
+const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/**
+ * The names the side navigation keeps while someone types: those that hold the typed letters ("datep" finds
+ * DatePicker), or else those a full search finds by what they do. Spaces and dashes do not matter.
+ */
+export function namesMatching(items: readonly IndexComponent[], query: string): ReadonlySet<string> | null {
+  if (!query.trim()) return null;
+  const wanted = plain(query);
+  const byLetters = wanted ? items.filter(item => plain(item.component).includes(wanted)) : [];
+  return new Set((byLetters.length ? byLetters : searchComponents(query, items)).map(item => item.slug));
 }
 
 /**

@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import registry from '@revido/kit/registry.json' with {type: 'json'};
 import {verifyPublicKit} from './verify-public-kit';
 import kitPackage from '@revido/kit/package.json' with {type: 'json'};
-import {rewriteKitLinks} from '../src/features/catalog/agent-prompt';
+import {textForAgents} from '../src/features/catalog/agent-prompt';
 import {renderAgentDocs} from '../src/features/catalog/agent-docs';
 
 const require = createRequire(import.meta.url);
@@ -30,7 +30,7 @@ const files = renderAgentDocs({
 // already-rewritten pages so every link points at kit.revido.co instead of the internal /design hub.
 const componentPages = [...files.keys()].filter(path => path.startsWith('components/')).map(path => files.get(path)!.trimEnd());
 files.set('llms-full.txt', `${[files.get('llms.txt')!.trimEnd(), ...componentPages].join('\n\n---\n\n')}\n`);
-files.set('search-index.json', rewriteKitLinks(readKit('search-index.json')));
+files.set('search-index.json', textForAgents(readKit('search-index.json')));
 
 rmSync(join(publicDir, 'components'), {recursive: true, force: true});
 for (const [path, text] of files) {

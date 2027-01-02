@@ -2,69 +2,63 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {ImageResponse} from 'next/og';
 import {MARK_PATH} from '../../brand/revido-mark';
-import {SHARE_CARD_SIZE, type CodeLine, type ShareCard} from './cards';
-
-// The same palette, fonts and right-hand grid panel as the brand card in src/app (scripts/generate-brand-assets.mjs),
-// so a shared component page reads as the same site as a shared home page.
-const INK = '#121212';
-const PAPER = '#f2f3fa';
-const BLUE = '#3447cf';
-const MUTED = '#42424b';
-const CODE_TONE: Record<CodeLine[number]['tone'], string> = {keyword: '#9fb0ff', name: '#ffffff', string: '#f4c58f', plain: '#b9bdd0'};
+import {SHARE_CARD_SIZE, type ShareCard} from './cards';
+import {POSTERS} from './posters';
 
 // Cards render once, at build time, from the site directory (where next build and the tests run).
 const font = (file: string) => readFile(join(process.cwd(), 'src/features/seo/share-card/fonts', file));
 
-// Width of the text column, and Bricolage's average advance at the card's tracking (measured: about 0.48em, rounded up).
-const TITLE_WIDTH = 720;
-const TITLE_ADVANCE = 0.5;
+const EDGE = 64;
+const TITLE_WIDTH = SHARE_CARD_SIZE.width - 2 * EDGE;
+// Bricolage's average advance at the title's tracking, rounded up so a wide name still fits.
+const TITLE_ADVANCE = 0.54;
+const LARGEST = 208;
 
-/**
- * Title size steps down with length so phrases stay within two lines, and never so large that the longest word
- * (component names like ConversationOutlineButton cannot wrap) runs under the panel.
- */
-export function titleSize(title: string): number {
-  const length = title.length;
-  const step = length <= 12 ? 112 : length <= 18 ? 96 : length <= 26 ? 80 : 64;
-  const longestWord = Math.max(...title.split(/\s+/).map(word => word.length));
-  return Math.min(step, Math.floor(TITLE_WIDTH / (longestWord * TITLE_ADVANCE)));
+/** How many lines a text takes at a size, by words that cannot break. */
+function linesAt(title: string, size: number): number {
+  const room = Math.floor(TITLE_WIDTH / (size * TITLE_ADVANCE));
+  let lines = 1;
+  let used = 0;
+  for (const word of title.split(/\s+/)) {
+    if (word.length > room) return Infinity;
+    if (used && used + 1 + word.length > room) {lines += 1; used = word.length;}
+    else used += (used ? 1 : 0) + word.length;
+  }
+  return lines;
 }
 
-/** Code text shrinks for long lines so a component name like ConversationOutlineButton fits the panel unbroken. */
-export function codeSize(code: readonly CodeLine[]): number {
-  const longest = Math.max(...code.map(line => line.reduce((length, token) => length + token.text.length, 0)));
-  return longest <= 20 ? 19 : longest <= 24 ? 17 : 15;
+/** As large as the card allows, because most people see a card at a third of its size: one line for a name, two for a phrase. */
+export function titleSize(title: string, lines?: readonly string[]): number {
+  for (let size = LARGEST; size > 40; size -= 2) {
+    const fits = lines ? lines.every(line => linesAt(line, size) === 1) : linesAt(title, size) <= 2;
+    if (fits && (lines?.length ?? linesAt(title, size)) * size <= 270) return size;
+  }
+  return 40;
 }
 
 export async function renderShareCard(card: ShareCard): Promise<ImageResponse> {
   const [inter500, inter640, bricolage] = await Promise.all([font('inter-500.ttf'), font('inter-640.ttf'), font('bricolage-760.ttf')]);
-  const size = titleSize(card.title);
+  const {ground, ink, shade} = POSTERS[card.poster];
+  const size = titleSize(card.title, card.lines);
   return new ImageResponse(
-    <div style={{display: 'flex', width: '100%', height: '100%', background: PAPER, color: INK, fontFamily: 'Inter', padding: '58px 58px 58px 68px', gap: 40}}>
-      <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 16, fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em'}}>
-          <svg width="52" height="52" viewBox="0 0 1600 1600" fill="none">
-            <circle cx="800" cy="800" r="800" fill={BLUE} />
-            <path d={MARK_PATH} fill={PAPER} transform="translate(-48, 0)" />
-          </svg>
-          <span style={{display: 'flex', gap: 10}}>Revido<span style={{color: '#55555e', fontWeight: 500}}>Kit</span></span>
-        </div>
-        <div style={{display: 'flex', flexDirection: 'column', gap: 18}}>
-          <div style={{display: 'flex', fontSize: 24, fontWeight: 600, color: BLUE, textTransform: 'uppercase', letterSpacing: '0.08em'}}>{card.eyebrow}</div>
-          <div style={{display: 'flex', flexDirection: 'column', gap: 10, fontFamily: 'Bricolage', fontWeight: 700, fontSize: size, lineHeight: 0.92, letterSpacing: '-0.05em'}}>
-            <span>{card.title}</span>
-            {card.kicker && <span style={{color: BLUE, fontSize: Math.max(34, Math.round(size * 0.52)), letterSpacing: '-0.03em'}}>{card.kicker}</span>}
+    <div style={{display: 'flex', position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: ground, color: ink, fontFamily: 'Inter'}}>
+      {/* The mark's R, far larger than the card: color and shape instead of an empty corner. */}
+      <svg style={{position: 'absolute', top: -230, left: 620}} width="860" height="860" viewBox="0 0 1600 1600" fill="none"><path d={MARK_PATH} fill={shade} /></svg>
+      <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', padding: `52px ${EDGE}px 56px`}}>
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em'}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
+            <svg width="56" height="56" viewBox="0 0 1600 1600" fill="none"><circle cx="800" cy="800" r="800" fill={ink} /><path d={MARK_PATH} fill={ground} transform="translate(-48, 0)" /></svg>
+            Revido Kit
           </div>
+          <span style={{fontWeight: 500}}>kit.revido.co</span>
         </div>
-        <div style={{display: 'flex', fontSize: 27, lineHeight: 1.35, color: MUTED, letterSpacing: '-0.01em', maxWidth: 720}}>{card.description}</div>
-      </div>
-      <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 300, padding: 20, borderRadius: 18, border: '1px solid #aab6e0', backgroundColor: '#a8b8e2', backgroundImage: 'linear-gradient(#6579ac33 1px, transparent 1px), linear-gradient(90deg, #6579ac33 1px, transparent 1px)', backgroundSize: '25px 25px'}}>
-        <div style={{display: 'flex', flexDirection: 'column', gap: 6, padding: '16px 18px', borderRadius: 10, background: INK, fontSize: codeSize(card.code), fontWeight: 500, lineHeight: 1.3}}>
-          {card.code.map((line, row) => <div key={row} style={{display: 'flex', flexWrap: 'wrap'}}>
-            {line.map((token, index) => <span key={index} style={{color: CODE_TONE[token.tone], whiteSpace: 'pre', wordBreak: 'break-all'}}>{token.text}</span>)}
-          </div>)}
+        <div style={{display: 'flex', flexDirection: 'column'}}>
+          <div style={{display: 'flex', flexDirection: 'column', fontFamily: 'Bricolage', fontWeight: 700, fontSize: size, lineHeight: 0.98, letterSpacing: '-0.035em'}}>
+            {(card.lines ?? [card.title]).map(line => <span key={line}>{line}</span>)}
+          </div>
+          <div style={{display: 'flex', paddingTop: 30, fontSize: 42, fontWeight: 600, letterSpacing: '-0.02em'}}>{card.kicker}</div>
+          <div style={{display: 'flex', paddingTop: 12, maxWidth: 980, fontSize: 28, fontWeight: 500, lineHeight: 1.35, letterSpacing: '-0.01em'}}>{card.description}</div>
         </div>
-        <div style={{display: 'flex', padding: '12px 14px', borderRadius: 8, background: PAPER, fontSize: 18, fontWeight: 600}}>kit.revido.co</div>
       </div>
     </div>,
     {

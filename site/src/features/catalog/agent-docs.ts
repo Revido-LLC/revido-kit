@@ -1,4 +1,4 @@
-import {KIT_BASE_URL, kitLlmsTxt, rewriteKitLinks} from './agent-prompt';
+import {KIT_BASE_URL, kitLlmsTxt, textForAgents} from './agent-prompt';
 
 export interface AgentDocsSource {
   /** Every component slug the site serves a page for. */
@@ -23,7 +23,7 @@ export function renderAgentDocs(source: AgentDocsSource, baseUrl: string = KIT_B
       throw new Error(`Kit Markdown for "${slug}" is missing: ${error instanceof Error ? error.message : String(error)}`);
     }
     if (!markdown.trim()) throw new Error(`Kit Markdown for "${slug}" is empty`);
-    files.set(`components/${slug}.md`, rewriteKitLinks(markdown, baseUrl));
+    files.set(`components/${slug}.md`, textForAgents(markdown, baseUrl));
   }
   return files;
 }

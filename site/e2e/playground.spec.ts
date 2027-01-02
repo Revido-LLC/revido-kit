@@ -1,6 +1,7 @@
 import {expect,test,type Locator,type Page} from '@playwright/test';
 import { expectCopied } from './clipboard';
 
+
 const ready = (page: Page) => expect(page.locator('[data-playground][data-ready=true]')).toBeVisible({timeout:60_000});
 const open = async (page: Page, search = '', size = {width:1440,height:900}) => {
   await page.setViewportSize(size);
@@ -42,23 +43,89 @@ test.describe('the editor', () => {
     // The other buttons are marked, because the same value changes them.
     await expect.poll(() => stage(page).locator('[data-mark=shared]').count(),{timeout:20_000}).toBeGreaterThan(2);
     await expect(panel(page).getByText(/^Also changes ghost button/)).toBeVisible({timeout:20_000});
-    await panel(page).getByRole('button',{name:'Back to the Kit look'}).click();
+    await panel(page).getByRole('button',{name:'Back to the Kit theme'}).click();
     await expect(page).toHaveURL(/\/playground$/);
   });
 
   test('every part answers with its own name and values', async ({page}) => {
     await open(page,'?avatar.color=auto');
-    await choose(page,stage(page).getByText('And the front brake'),'Received message');
+    await choose(page,stage(page).getByText('Can I also rent snowshoes for it?'),'Received message');
     await expect(panel(page).getByRole('slider',{name:/Corners/})).toBeVisible();
     await choose(page,stage(page).locator('[data-slot=avatar]').first(),'Avatar');
     await expect(panel(page).getByRole('button',{name:/Initials/})).toBeVisible();
     await choose(page,stage(page).getByPlaceholder('Search'),'Search field');
-    await choose(page,stage(page).getByText('Sent',{exact:true}),'Menu item');
+    await choose(page,stage(page).getByText('Snoozed',{exact:true}),'Menu item');
     // What it sits in is one click away.
     await panel(page).getByRole('button',{name:'Sidebar'}).click({timeout:20_000});
     await expect(panel(page).getByRole('heading',{name:'Sidebar'})).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(panel(page).getByRole('heading',{name:'Theme'})).toBeVisible();
+  });
+
+  test('a part that arrived after the page was measured answers with its own values', async ({page}) => {
+    // A busy computer: the app is not to be seen yet when the editor tries out what each value changes.
+    await page.addInitScript(() => {
+      if (self === top) return;
+      const late = document.createElement('style');
+      late.textContent = '[data-slot=stage-page] *{opacity:0!important}';
+      const state = Object.assign(window,{late,hides:true,measured:0});
+      const set = Element.prototype.setAttribute;
+      Element.prototype.setAttribute = function(name, value) {
+        if (name === 'data-measuring') {
+          state.measured = performance.now();
+          if (state.hides) document.head.append(late);
+        }
+        set.call(this,name,value);
+      };
+    });
+    await open(page);
+    const inside = page.frames().find(frame => frame.url().includes('/playground/stage'))!;
+    await expect.poll(() => inside.evaluate(() => {
+      const {measured} = window as unknown as {measured:number};
+      return measured > 0 && performance.now() - measured > 700;
+    }),{timeout:20_000}).toBe(true);
+    await inside.evaluate(() => {
+      const state = window as unknown as {late:HTMLElement;hides:boolean};
+      state.hides = false;
+      state.late.remove();
+    });
+    await choose(page,send(page),'Primary button');
+    await expect(panel(page).getByRole('slider')).toHaveCount(2);
+    // Then the rest of the page is looked at again, so it also says what else a value changes and what the part sits in.
+    await expect(panel(page).getByRole('group',{name:'Part of'})).toBeVisible({timeout:20_000});
+  });
+
+  test('a part chosen while the page is still being measured gets the whole answer, also when it came too late for that', async ({page}) => {
+    // The app is not to be seen when the measuring begins, and the measuring waits half way until the part is chosen.
+    await page.addInitScript(() => {
+      if (self === top) return;
+      const late = document.createElement('style');
+      late.textContent = '[data-slot=stage-page] *{opacity:0!important}';
+      const state = Object.assign(window,{began:false,chosen:false});
+      const set = Element.prototype.setAttribute;
+      Element.prototype.setAttribute = function(name, value) {
+        if (name === 'data-measuring' && !state.began) document.head.append(late);
+        set.call(this,name,value);
+      };
+      const idle = window.requestIdleCallback.bind(window);
+      window.requestIdleCallback = (work, options) => idle(() => {
+        if (state.began && !state.chosen) {
+          window.requestIdleCallback(work,options);
+          return;
+        }
+        work({didTimeout:true,timeRemaining:() => 0} satisfies IdleDeadline);
+        if (document.head.contains(late)) {
+          state.began = true;
+          late.remove();
+        }
+      },{timeout:50});
+    });
+    await open(page);
+    const inside = page.frames().find(frame => frame.url().includes('/playground/stage'))!;
+    await expect.poll(() => inside.evaluate(() => (window as unknown as {began:boolean}).began),{timeout:20_000}).toBe(true);
+    await choose(page,send(page),'Primary button');
+    await inside.evaluate(() => { (window as unknown as {chosen:boolean}).chosen = true; });
+    await expect(panel(page).getByRole('group',{name:'Part of'})).toBeVisible({timeout:20_000});
   });
 
   test('something the app hides under the pointer can still be chosen, and small parts are a click away', async ({page}) => {
@@ -97,16 +164,15 @@ test.describe('the editor', () => {
 
   test('clicks choose, or use the app when asked to', async ({page}) => {
     await open(page);
-    const toggle = stage(page).getByRole('button',{name:/sidebar/i}).first();
-    const width = () => stage(page).locator('[data-slot=sidebar-panel],[data-slot=sidebar]').first().evaluate(element => Math.round(element.getBoundingClientRect().width));
-    const wide = await width();
-    await toggle.click();
+    const folder = stage(page).getByText('Snoozed',{exact:true});
+    const title = (name: string) => stage(page).getByRole('heading',{level:1,name});
+    await folder.click();
     await expect(panel(page).getByRole('heading',{level:2})).not.toHaveText('Theme',{timeout:20_000});
-    expect(await width()).toBe(wide);
+    await expect(title('Inbox')).toBeVisible();
     await page.getByRole('radio',{name:'Use the app'}).click();
     await expect(panel(page).getByRole('heading',{name:'Theme'})).toBeVisible();
-    await toggle.click();
-    await expect.poll(width).toBeLessThan(wide);
+    await folder.click();
+    await expect(title('Snoozed')).toBeVisible();
   });
 
   test('a late answer about a part does not open it again', async ({page}) => {
@@ -202,11 +268,13 @@ test.describe('the editor', () => {
   test('both sides of a divider scroll together, also one that comes later', async ({page}) => {
     await open(page,'?show=card,calendar,callout,sidebar,chat-thread,filter-bar&examples=1');
     const top = (side: string) => stage(page,side).locator('body').evaluate(() => Math.round(document.scrollingElement!.scrollTop));
-    await stage(page).locator('body').evaluate(() => scrollTo(0,500));
+    // Like a person: a side only leads once its wheel, a key or a press was used.
+    const scroll = (side: string, to: number) => stage(page,side).locator('body').evaluate((_, y) => { window.dispatchEvent(new WheelEvent('wheel')); scrollTo(0,y); }, to);
+    await scroll('theme',500);
     await expect.poll(() => top('theme')).toBe(500);
     await page.getByRole('radiogroup',{name:'Mode'}).getByRole('radio',{name:'Split'}).click();
     await expect.poll(() => top('dark').catch(() => 0),{timeout:30_000}).toBe(500);
-    await stage(page,'dark').locator('body').evaluate(() => scrollTo(0,300));
+    await scroll('dark',300);
     await expect.poll(() => top('theme')).toBe(300);
     expect(await top('dark')).toBe(300);
     // Other content can start scrolled down; a side that comes after it starts there too.
@@ -224,14 +292,23 @@ test.describe('the editor', () => {
     const thread = (side: string) => stage(page,side).locator('[data-slot=conversation-log]').evaluate(element => Math.round(element.scrollTop));
     // It starts at the last message.
     await expect.poll(() => thread('theme')).toBeGreaterThan(60);
-    await stage(page).getByText('And the front brake').hover();
+    await stage(page).getByText('Can I also rent snowshoes for it?').hover();
     await page.mouse.wheel(0,-2000);
     await expect.poll(() => thread('theme')).toBe(0);
     await page.getByRole('radiogroup',{name:'Mode'}).getByRole('radio',{name:'Split'}).click();
-    await expect(stage(page,'dark').getByText('And the front brake')).toBeVisible({timeout:30_000});
+    await expect(stage(page,'dark').getByText('Can I also rent snowshoes for it?')).toBeVisible({timeout:30_000});
     await expect.poll(() => thread('dark')).toBe(0);
     await page.waitForTimeout(500);
     expect([await thread('theme'), await thread('dark')]).toEqual([0,0]);
+  });
+
+  test('a scroll that nobody made by hand stays, like the one of find in page', async ({page}) => {
+    await open(page,'',{width:1440,height:560});
+    const log = stage(page).locator('[data-slot=conversation-log]');
+    await expect.poll(() => log.evaluate(element => element.scrollTop)).toBeGreaterThan(60);
+    await log.evaluate(element => { element.scrollTop = 0; });
+    await page.waitForTimeout(500);
+    expect(await log.evaluate(element => element.scrollTop)).toBe(0);
   });
 
   test('before and after puts the Kit next to the theme', async ({page}) => {
@@ -381,7 +458,7 @@ test.describe('the editor on a phone', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
     const height = async () => (await panel(page).boundingBox())!.height;
     expect(await height()).toBeLessThan(120);
-    await stage(page).getByText('Riverside Cycling Club').tap();
+    await stage(page).getByText('Riverside Hiking Club').tap();
     await expect(panel(page).getByRole('heading',{name:'Conversation'})).toBeAttached({timeout:20_000});
     await expect.poll(height).toBeGreaterThan(300);
     // The click of a tap must not reach the app that comes free under the sheet, which would open it again.
@@ -440,7 +517,9 @@ test.describe('the plain views for scripts', () => {
   test('a screen fills the window in one theme, without the page around it', async ({page}) => {
     await open(page,'?show=inbox,button&screen=1&frame.inset=8&mode=dark',{width:1280,height:800});
     await expect(page.locator('[data-specimen]')).toHaveCount(1);
-    await expect(page.getByRole('heading',{level:1})).toHaveCount(0);
+    // The app has drawn its own title, and the only one: the playground's is gone.
+    await expect(page.locator('[data-specimen]').getByRole('heading',{level:1,name:'Inbox'})).toBeVisible();
+    await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
     await expect(page.getByRole('complementary',{name:'Theme values'})).toHaveCount(0);
     expect(await page.locator('[data-slot=app-frame]').boundingBox()).toEqual({x:0,y:0,width:1280,height:800});
     expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([1280,800]);

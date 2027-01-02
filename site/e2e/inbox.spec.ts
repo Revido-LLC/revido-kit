@@ -9,9 +9,9 @@ const conversation = (page: Page, name: string) => page.getByRole('grid',{name:'
 
 test('an email is opened, its prepared reply edited and sent', async ({page}) => {
   await open(page,1440,900);
-  await conversation(page,'Riverside Cycling Club').click();
-  const thread = page.getByRole('region',{name:'Conversation with Riverside Cycling Club'});
-  await expect(thread.getByRole('heading',{name:'Spring check for twelve bikes'})).toBeAttached();
+  await conversation(page,'Riverside Hiking Club').click();
+  const thread = page.getByRole('region',{name:'Conversation with Riverside Hiking Club'});
+  await expect(thread.getByRole('heading',{name:'Spring hike for twelve people'})).toBeAttached();
   const messages = thread.getByRole('article');
   const before = await messages.count();
   await thread.getByRole('button',{name:'Edit'}).click();

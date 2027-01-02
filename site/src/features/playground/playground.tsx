@@ -6,6 +6,7 @@ import {Callout} from '@revido/kit';
 import {createKitThemeSnapshot, type Mode} from '@revido/kit/tokens';
 import {Editor} from './editor';
 import type {PlaygroundEntry} from './entries';
+import type {Problem} from './readability';
 import {change, redo, startHistory, undo, type History} from './history';
 import {DEFAULT_STATE, parsePlayground, serializePlayground, themeFromLook, type PlaygroundState} from './model';
 import {Specimen, previewKey, type Settle, type Variant} from './specimen';
@@ -18,7 +19,7 @@ const KIT = {light: createKitThemeSnapshot(undefined, 'light'), dark: createKitT
  * address applies after mount and follows every change, so a link always opens what its sender saw. `data-ready` turns
  * true once everything asked for is on screen, which is what a screenshot waits for.
  */
-export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
+export function Playground({entries, problems}: {entries: readonly PlaygroundEntry[]; /** What is hard to read in the Kit's own theme. */ problems: readonly Problem[]}) {
   const [view, setView] = useState<Omit<PlaygroundState, 'look'>>(DEFAULT_STATE);
   const [history, setHistory] = useState<History>(() => startHistory({}));
   const [ignored, setIgnored] = useState<string[]>([]);
@@ -84,7 +85,7 @@ export function Playground({entries}: {entries: readonly PlaygroundEntry[]}) {
   const onRedo = useCallback(() => setHistory(redo), []);
 
   if (state.bare || state.screen) return <PlainView entries={entries} state={state} ignored={ignored} opened={opened} />;
-  return <Editor entries={entries} state={state} history={history} ignored={ignored} opened={opened} onPatch={onPatch} onChange={onChange} onUndo={onUndo} onRedo={onRedo} />;
+  return <Editor entries={entries} state={state} history={history} ignored={ignored} opened={opened} problemsAtStart={problems} onPatch={onPatch} onChange={onChange} onUndo={onUndo} onRedo={onRedo} />;
 }
 
 /** Only the components, for pictures: beside the unchanged Kit, or the first one alone in the whole window. */

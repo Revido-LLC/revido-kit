@@ -1,0 +1,13 @@
+.find{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.search{display:grid;max-inline-size:36rem}
+.none{font-size:15px;color:var(--foreground-secondary)}
+.group{display:grid;gap:20px}
+.group h2{font:var(--type-heading)}
+.group ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:12px}
+/* The whole tile is the link; its words stay selectable text for a screen reader. */
+.group li{position:relative;display:grid;align-content:start;gap:4px;min-block-size:96px;padding:18px 20px;border-radius:16px;background:var(--site-stage);transition:background-color 120ms var(--ease-standard)}
+@media(hover:hover){.group li:hover{background:var(--background-active)}}
+.group li a{font-size:16px;font-weight:600;color:var(--foreground)}
+.group li a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.group li:has(a:focus-visible){outline:2px solid var(--ring);outline-offset:2px}
+.group li p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:14px;line-height:1.5;color:var(--foreground-secondary)}

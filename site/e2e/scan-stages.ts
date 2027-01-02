@@ -25,6 +25,11 @@ export function scanStages(): string[] {
     }
     // A component that measures its container reports no width of its own, so any that is left almost none has collapsed.
     for (const element of stage.querySelectorAll<HTMLElement>('[class*="@container"]')) {
+      // The axis of a chart is as wide as its bars, beside the names and the totals: its figures have to fit, whatever that is.
+      if (element.querySelector(':scope > [data-slot$="-axis"]')) {
+        if (element.offsetHeight > 0 && element.scrollWidth > element.clientWidth + 1) problems.add(`${where}: the figures of a chart's axis need ${element.scrollWidth}px and have ${element.clientWidth}px`);
+        continue;
+      }
       if (element.offsetHeight > 0 && element.offsetWidth < 120) problems.add(`${where}: a container-sized component is only ${element.offsetWidth}px wide`);
     }
   }

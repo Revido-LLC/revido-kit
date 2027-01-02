@@ -1,9 +1,9 @@
 'use client';
 
-import {useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps, type PointerEvent} from 'react';
 import {Button, Callout, EditableTitle, Icon, Link, Menu, MenuItem, MenuSection, MenuTrigger, Popover, PopoverTrigger, SegmentedControl, Tooltip} from '@revido/kit';
 import type {Mode} from '@revido/kit/tokens';
-import {Check, Columns2, Ellipsis, Monitor, Moon, MousePointer2, Pointer, Redo2, Smartphone, Sun, TriangleAlert, Undo2} from 'lucide-react';
+import {ArrowLeft, Check, Columns2, Ellipsis, Monitor, Moon, MousePointer2, Pointer, Redo2, Smartphone, Sun, TriangleAlert, Undo2} from 'lucide-react';
 import {RevidoMark} from '../brand/revido-mark';
 import type {PlaygroundEntry} from './entries';
 import {BRANDS, withColor} from './choices';
@@ -15,10 +15,15 @@ import {AllSettings, PartPanel, ProblemNote, ThemePanel, partValues} from './pan
 import {ScreenPicker} from './screen-picker';
 import {StageFrames, type Side} from './stage-frames';
 import {contentKey, undoOrRedo, type PartInfo, type StageMessage, type StageView} from './stage-protocol';
-import {PasteDialog, UseThemeDialog} from './theme-dialogs';
+import type {Problem} from './readability';
+import type {PasteDialog, UseThemeDialog} from './theme-dialogs';
+import {laterPart} from '../loading/later-part';
 import {useProblems} from './use-problems';
 import type {Change} from './value-controls';
 import styles from './editor.module.css';
+
+const useTakeDialog = laterPart<ComponentProps<typeof UseThemeDialog>>(() => import('./theme-dialogs').then(part => part.UseThemeDialog));
+const usePasteDialog = laterPart<ComponentProps<typeof PasteDialog>>(() => import('./theme-dialogs').then(part => part.PasteDialog));
 
 const KIT: Look = {};
 const MODES = [{id: 'light', label: 'Light', icon: Sun}, {id: 'dark', label: 'Dark', icon: Moon}, {id: 'both', label: 'Split', icon: Columns2}] as const;
@@ -37,6 +42,8 @@ export interface EditorProps {
   history: History;
   ignored: readonly string[];
   opened: boolean;
+  /** What is hard to read in the theme the page opens with. */
+  problemsAtStart: readonly Problem[];
   onPatch: (patch: Partial<Omit<PlaygroundState, 'look'>>) => void;
   onChange: Change;
   onUndo: () => void;
@@ -44,7 +51,7 @@ export interface EditorProps {
 }
 
 /** A theme on a real app: the stage, the controls for it, and the ways to take it along. */
-export function Editor({entries, state, history, ignored, opened, onPatch, onChange, onUndo, onRedo}: EditorProps) {
+export function Editor({entries, state, history, ignored, opened, problemsAtStart, onPatch, onChange, onUndo, onRedo}: EditorProps) {
   const {look, mode, compare, show, examples, name} = state;
   const [scope, setScope] = useState<Scope>('both');
   const [selected, setSelected] = useState<string | null>(null);
@@ -57,9 +64,13 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
   const [narrow, setNarrow] = useState(false);
   const [settled, setSettled] = useState<Readonly<Record<string, string | null>>>({});
   const [dialog, setDialog] = useState<'use' | 'paste' | null>(null);
+  const take = useTakeDialog();
+  const paste = usePasteDialog();
   const [sheet, setSheet] = useState<Sheet>('closed');
   const panel = useRef<HTMLElement>(null);
-  const problems = useProblems(look);
+  const answer = useProblems(look, problemsAtStart);
+  // Before the address is read nobody knows which theme this is.
+  const problems = opened ? answer : null;
   const small = useSyncExternalStore(onSmall, () => window.matchMedia(SMALL).matches, () => false);
 
   const split = mode === 'both';
@@ -158,10 +169,10 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
   const count = problems?.length ?? 0;
 
   return <div data-playground="full" data-ready={ready} className={styles.editor} data-sheet={sheet}>
-    <h1 className="sr-only">Theme editor</h1>
     <header className={styles.bar}>
+      <h1 className="sr-only">Theme editor</h1>
       <div className={styles.barStart}>
-        <Tooltip content="Revido Kit home"><Link href="/" variant="subtle" underline={false} aria-label="Revido Kit home" className={styles.home}><RevidoMark size={22} tone="brand" /></Link></Tooltip>
+        <Link href="/" variant="subtle" underline={false} aria-label="Back to Revido Kit" className={styles.homeLink}><span className={styles.home}><Icon as={ArrowLeft} size="sm" className="rtl:-scale-x-100" /><RevidoMark size={24} tone="brand" /><span className={styles.homeName}>Revido <b>Kit</b></span></span></Link>
         <div className={styles.name}><EditableTitle mode="clickToEdit" size="sm" value={name} onChange={next => onPatch({name: cleanName(next)})} placeholder="My theme" aria-label="Theme name" commitMode="blur" truncate /></div>
         <Tooltip content={step ? `Undo ${step.toLowerCase()}` : 'Undo'} shortcut={['Ctrl', 'Z']}><Button variant="ghost" size="icon" aria-label="Undo" disabled={history.past.length === 0} onPress={onUndo}><Icon as={Undo2} /></Button></Tooltip>
         <Tooltip content={history.future[0] ? `Redo ${history.future[0].label.toLowerCase()}` : 'Redo'} shortcut={['Ctrl', 'Shift', 'Z']}><Button variant="ghost" size="icon" aria-label="Redo" disabled={history.future.length === 0} onPress={onRedo}><Icon as={Redo2} /></Button></Tooltip>
@@ -169,17 +180,17 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
       </div>
       <div className={styles.barMiddle}>
         <ScreenPicker entries={entries} show={show} examples={examples} onShow={next => onPatch({show: next, examples: false})} onExamples={next => onPatch({examples: next})} />
-        <SegmentedControl aria-label="Mode" className={styles.modes} value={mode} onChange={setMode} options={MODES.map(({id, label, icon: Glyph}) => ({value: id, label, leading: {kind: 'icon', icon: <Glyph />}}))} />
+        <div className={styles.modes}><SegmentedControl aria-label="Mode" value={mode} onChange={setMode} options={MODES.map(({id, label, icon: Glyph}) => ({value: id, label, leading: {kind: 'icon', icon: <Glyph />}}))} /></div>
         <div className={styles.wide}>
           <SegmentedControl aria-label="Window" iconOnly value={phone ? 'phone' : 'desktop'} onChange={next => onPatch({phone: next === 'phone'})} options={[{value: 'desktop', label: 'Desktop', leading: {kind: 'icon', icon: <Monitor />}}, {value: 'phone', label: 'Phone', leading: {kind: 'icon', icon: <Smartphone />}}]} />
           <SegmentedControl aria-label="Clicks" iconOnly value={trying ? 'use' : 'choose'} onChange={next => { if ((next === 'use') !== trying) toggleTrying(); }} options={[{value: 'choose', label: 'Click to change a part', leading: {kind: 'icon', icon: <MousePointer2 />}}, {value: 'use', label: 'Use the app', leading: {kind: 'icon', icon: <Pointer />}}]} />
         </div>
       </div>
       <div className={styles.barEnd}>
-        <Button variant="outline" className={styles.wideOnly} aria-pressed={compare && !split} onPress={toggleCompare}>Before and after</Button>
-        <CopyButton text={link} label="Share" done="Link copied" className={styles.wideOnly} />
-        <MenuTrigger>
-          <Button variant="ghost" size="icon" className={styles.slimOnly} aria-label="More"><Icon as={Ellipsis} /></Button>
+        <div className={styles.wideOnly}><Button variant="outline" aria-pressed={compare && !split} onPress={toggleCompare}>Before and after</Button>
+        <CopyButton text={link} label="Share" done="Link copied" /></div>
+        <div className={styles.slimOnly}><MenuTrigger>
+          <Button variant="ghost" size="icon" aria-label="More"><Icon as={Ellipsis} /></Button>
           <Menu onAction={action => { if (action === 'light' || action === 'dark' || action === 'both') setMode(action); else if (action === 'compare') toggleCompare(); else if (action === 'use') toggleTrying(); else void copyLink(); }}>
             {small && <MenuSection title="Mode">
               {MODES.map(({id, label, icon: Glyph}) => <MenuItem key={id} id={id} leading={{kind: 'icon', icon: mode === id ? <Check /> : <Glyph />}}>{label}</MenuItem>)}
@@ -188,8 +199,8 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
             <MenuItem id="use">{trying ? 'Click to change a part' : 'Use the app'}</MenuItem>
             <MenuItem id="share">Copy link</MenuItem>
           </Menu>
-        </MenuTrigger>
-        <Button onPress={() => setDialog('use')}>Use theme</Button>
+        </MenuTrigger></div>
+        <Button onPress={() => take.open(() => setDialog('use'))}>Use theme</Button>
       </div>
     </header>
 
@@ -199,28 +210,28 @@ export function Editor({entries, state, history, ignored, opened, onPatch, onCha
       <div data-panel-body className={styles.panelBody}>
         {part ? <PartPanel {...panelProps} part={part} onBack={back} onMark={setMarked} onPart={setSelected} />
           : all ? <AllSettings {...panelProps} onBack={() => setAll(false)} />
-            : <ThemePanel {...panelProps} onPaste={() => setDialog('paste')} onAll={() => setAll(true)} />}
+            : <ThemePanel {...panelProps} onPaste={() => paste.open(() => setDialog('paste'))} onAll={() => setAll(true)} />}
       </div>
-      <footer className={styles.foot} role="status">
+      <div className={styles.foot} role="status">
         {problems === null ? <span className={styles.hint}>Checking contrast</span>
           : count === 0 ? <><Icon as={Check} size="sm" tone="success" /><span>Readable in light and dark</span></>
             : <PopoverTrigger>
               <Button variant="ghost" size="sm"><Icon as={TriangleAlert} size="sm" tone="warning" />{count === 1 ? '1 thing to fix' : `${count} things to fix`}</Button>
               <Popover aria-label="Things to fix" size="sm" placement="top start"><div className="flex flex-col gap-2">{problems.map(problem => <ProblemNote key={problem.path} problem={problem} look={look} onChange={onChange} />)}</div></Popover>
             </PopoverTrigger>}
-      </footer>
+      </div>
     </aside>
 
     <main id="main-content" tabIndex={-1} className={styles.work}>
       {ignored.length > 0 && <div className={styles.ignored}><Callout tone="warning" title="Some of this link was not used"><span data-ignored>{ignored.join(', ')}</span></Callout></div>}
       {opened && <StageFrames sides={sides} phone={phone} app={app} onMessage={onMessage} onNarrow={setNarrow} />}
     </main>
-    <UseThemeDialog isOpen={dialog === 'use'} onOpenChange={open => setDialog(open ? 'use' : null)} look={look} name={name} link={link} />
-    <PasteDialog isOpen={dialog === 'paste'} onOpenChange={open => setDialog(open ? 'paste' : null)} onTheme={({look: pasted, name: named, colorOnly}) => {
+    {take.render({isOpen: dialog === 'use', onOpenChange: open => setDialog(open ? 'use' : null), look, name, link})}
+    {paste.render({isOpen: dialog === 'paste', onOpenChange: open => setDialog(open ? 'paste' : null), onTheme: ({look: pasted, name: named, colorOnly}) => {
       onChange(colorOnly ? withColor(look, 'colors.brand', String(pasted['colors.brand'] ?? BRANDS[0]!.color)) : pasted, 'Pasted theme', `paste ${Date.now()}`);
       // Code only has the short form of a name; the one already here can be the long form of the same.
       if (named && themeId(named) !== themeId(name)) onPatch({name: cleanName(named)});
-    }} />
+    }})}
   </div>;
 }
 

@@ -5,7 +5,7 @@ import {jobNeighbors,railOrder,toIndexComponents} from '../src/features/catalog/
 const SECTIONS=['Take actions','Collect input','Show records','Chart and measure','Chat and assistants','Navigate','Structure a page','Give feedback and status','Layer on top'];
 const items=toIndexComponents(registry.components);
 const rail=(page:Page)=>page.locator('aside[data-slot="sidebar"]');
-const section=(page:Page,name:string)=>rail(page).getByRole('button',{name,exact:true});
+const section=(page:Page,name:string)=>rail(page).getByRole('group',{name,exact:true});
 // A component with parts is announced as "Button, 1 part", so rail links are found by destination, not by exact name.
 const railLink=(page:Page,slug:string)=>rail(page).locator(`a[href="/components/${slug}"]`);
 const search=(page:Page)=>rail(page).getByRole('searchbox',{name:'Search components'});
@@ -14,36 +14,35 @@ test.describe('components browser sidebar',()=>{
  test('lists every job with its components',async({page})=>{
   await page.goto('/components');
   for(const name of SECTIONS)await expect(section(page,name)).toBeVisible();
-  await section(page,'Take actions').click();
   await expect(railLink(page,'button')).toBeVisible();
+  await expect(rail(page).locator('a[href^="/components/"]')).toHaveCount(items.filter(item=>!item.isPart).length);
+  await expect(rail(page).locator('[aria-expanded]')).toHaveCount(0);
  });
 
  test('reveals the current component for a deep link',async({page})=>{
   await page.goto('/components/calendar');
-  await expect(section(page,'Collect input')).toHaveAttribute('aria-expanded','true');
-  await expect(section(page,'Take actions')).toHaveAttribute('aria-expanded','false');
   const current=railLink(page,'calendar');
   await expect(current).toHaveAttribute('aria-current','page');
   await expect(current).toBeInViewport();
  });
 
- test('the desktop sidebar uses the header palette and the catalog heading font',async({page})=>{
+ test('the rail stands on the page\'s own ground, without a line, and marks the current name in the brand color',async({page})=>{
   await page.goto('/components/calendar');
-  const layout=rail(page).locator('.catalog-sidebar');
-  const header=page.getByRole('banner',{name:'Revido Kit'});
-  const headingFont=await page.getByRole('heading',{name:'Calendar',level:1}).evaluate(el=>getComputedStyle(el).fontFamily);
-  await expect(section(page,'Collect input')).toHaveCSS('font-family',headingFont);
-  await expect(section(page,'Collect input').locator('svg[data-slot="icon"]')).toHaveCount(1);
-  const accent=await section(page,'Collect input').locator('svg[data-slot="icon"]').evaluate(el=>getComputedStyle(el).color);
-  await expect(railLink(page,'calendar')).toHaveCSS('color',accent);
-  expect(await layout.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await header.evaluate(el=>getComputedStyle(el).backgroundColor));
+  await expect(rail(page)).toHaveCSS('border-inline-end-width','0px');
+  const ground=await page.locator('.site').evaluate(el=>getComputedStyle(el).backgroundColor);
+  await expect(rail(page).locator('.catalog-sidebar')).toHaveCSS('background-color',ground);
+  const brand=await rail(page).evaluate(el=>{const probe=el.appendChild(document.createElement('i'));probe.style.color='var(--primary-text)';const color=getComputedStyle(probe).color;probe.remove();return color});
+  await expect(railLink(page,'calendar')).toHaveCSS('color',brand);
+  await expect(railLink(page,'button')).not.toHaveCSS('color',brand);
+  // Plain sentence-case names, not small capitals.
+  await expect(section(page,'Collect input')).toHaveCSS('text-transform','none');
  });
 
   // The index offers no rail search (its toolbar filters instead), so the rail search is exercised on a detail page.
  test('search filters the sidebar and clearing restores it',async({page})=>{
   const problems:string[]=[];
   page.on('pageerror',error=>problems.push(error.message));
-  // The dev server has no studio builder, so /api/* 404s by design; every other failure still counts.
+  // The server of the tests has no studio builder, so /api/* 404s by design; every other failure still counts.
   page.on('console',message=>{if(message.type()==='error'&&!message.text().startsWith('Failed to load resource'))problems.push(message.text())});
   page.on('response',response=>{if(response.status()>=400&&!new URL(response.url()).pathname.startsWith('/api/'))problems.push(`${response.status()} ${response.url()}`)});
   await page.goto('/components/button');
@@ -64,16 +63,35 @@ test.describe('components browser sidebar',()=>{
   expect(problems).toEqual([]);
  });
 
- test('reopens a collapsed job when moving to the next component in it, parts included',async({page})=>{
+ test('keeps its place from one component to the next',async({page})=>{
+  await page.goto('/components/select');
+  const box=rail(page).locator('[data-slot="sidebar-content"]');
+  await expect.poll(()=>box.evaluate(element=>element.scrollTop)).toBeGreaterThan(0);
+  const before=await box.evaluate(element=>element.scrollTop);
+  await railLink(page,'slider').click();
+  await expect(page).toHaveURL(/\/components\/slider$/);
+  await expect(railLink(page,'slider')).toHaveAttribute('aria-current','page');
+  await page.waitForTimeout(500);
+  expect(await box.evaluate(element=>element.scrollTop)).toBe(before);
+ });
+
+ test('follows the next link into a part',async({page})=>{
   const around=jobNeighbors(items,'button')!;
   expect(around.next).not.toBeNull();
   await page.goto('/components/button');
-  await section(page,'Take actions').click();
-  await expect(section(page,'Take actions')).toHaveAttribute('aria-expanded','false');
   await page.getByRole('link',{name:/^Next:/}).click();
   await expect(page).toHaveURL(new RegExp(`/components/${around.next!.slug}$`));
-  await expect(section(page,'Take actions')).toHaveAttribute('aria-expanded','true');
   await expect(railLink(page,around.next!.slug)).toHaveAttribute('aria-current','page');
+ });
+
+ test('typing in the gallery\'s search narrows the names beside it',async({page})=>{
+  await page.goto('/components');
+  const gallery=page.getByRole('searchbox',{name:'Filter components'});
+  await expect(async()=>{
+   await gallery.fill('badge');
+   await expect(railLink(page,'button')).toHaveCount(0,{timeout:1500});
+  }).toPass({timeout:20000});
+  await expect(railLink(page,'badge')).toBeVisible();
  });
 
  test('a deep link to a component at the bottom of the list does not scroll the page',async({page})=>{
@@ -104,7 +122,6 @@ test.describe('components browser sidebar',()=>{
 
  test('keeps the sidebar while moving between components',async({page})=>{
   await page.goto('/components');
-  await section(page,'Take actions').click();
   await railLink(page,'button').click();
   await expect(page).toHaveURL(/\/components\/button$/);
   await expect(rail(page)).toBeVisible();
@@ -117,21 +134,23 @@ test.describe('components browser on a phone',()=>{
  test('opens from a menu button, closes after choosing, and fits the screen',async({page})=>{
   await page.goto('/components');
   await expect(rail(page)).toBeHidden();
-  await page.getByRole('button',{name:'Open components menu'}).click();
+  await page.getByRole('button',{name:'All components'}).click();
   const sheet=page.getByRole('dialog');
   await expect(sheet).toBeVisible();
-  await sheet.getByRole('button',{name:'Take actions',exact:true}).click();
+  await expect(sheet.getByRole('group',{name:'Take actions',exact:true})).toBeVisible();
+  for(const link of (await sheet.locator('a').all()).slice(0,5))expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await sheet.getByRole('searchbox',{name:'Search components'}).fill('butt');
+  await expect(sheet.locator('a[href="/components/calendar"]')).toHaveCount(0);
   await sheet.locator('a[href="/components/button"]').click();
   await expect(page).toHaveURL(/\/components\/button$/);
   await expect(sheet).toBeHidden();
  });
 
- test('the mobile sidebar uses the same brand palette in dark mode',async({page})=>{
+ test('the sheet stands on the page\'s ground in dark mode, with the current name in view',async({page})=>{
   await page.emulateMedia({colorScheme:'dark'});
   await page.goto('/components/button');
-  const header=page.getByRole('banner',{name:'Revido Kit'});
-  const background=await header.evaluate(el=>getComputedStyle(el).backgroundColor);
-  const open=page.getByRole('button',{name:'Open components menu'});
+  const background=await page.locator('.site').evaluate(el=>getComputedStyle(el).backgroundColor);
+  const open=page.getByRole('button',{name:'All components'});
   const sheet=page.getByRole('dialog',{name:'Components'});
   await expect(async()=>{
    if(!await sheet.isVisible())await open.click();
@@ -139,6 +158,7 @@ test.describe('components browser on a phone',()=>{
   }).toPass({timeout:15000});
   await expect(sheet.locator('.catalog-sidebar')).toHaveCSS('background-color',background);
   await expect(sheet.getByRole('searchbox',{name:'Search components'})).toBeVisible();
+  await expect(sheet.locator('a[aria-current="page"]')).toBeInViewport();
  });
  for(const width of [320,375,414]){
   test(`has no horizontal scroll at ${width}px`,async({page})=>{

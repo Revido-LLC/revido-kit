@@ -1,64 +1,78 @@
 'use client';
-import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {createElement, startTransition, useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {KitProvider} from '@revido/kit';
 import {loadPreview} from '../examples/load-preview';
+import type {JobId} from './component-jobs';
+import {useGalleryFit} from './gallery-fit';
+import {FILL, type Tile} from './gallery-layout';
 import {PreviewBoundary} from './preview-boundary';
 import {PreviewStage} from './preview-stage';
-import {RegistryText} from './registry-text';
 import {actsOnMountPreview, type PreviewPolicy} from './preview-policy';
-import {useInView} from './use-in-view';
+import {RegistryText} from './registry-text';
+import {loadShowcase} from './showcase';
+import {waitForTurn} from './tile-queue';
 
 type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
+interface Props extends Pick<Tile, 'width' | 'crop' | 'poster'> {
+  slug: string;
+  job?: JobId;
+  /** The words shown when there is nothing to draw. */
+  fallback?: string;
+  previewPolicy?: PreviewPolicy;
+}
+
+/** The gallery's own picture first, then the Kit's example. Null means the component has nothing to draw. */
+async function loadPicture(slug: string, job: JobId | undefined, previewPolicy: PreviewPolicy | undefined): Promise<ReactNode> {
+  const show = job ? await loadShowcase(job, slug) : null;
+  if (show) return createElement(show);
+  if (actsOnMountPreview(slug, previewPolicy)) return null;
+  const module = await loadPreview(slug);
+  return module && typeof module.meta.preview === 'function' ? module.meta.preview() : null;
+}
 
 /**
- * The component's real preview, scaled down inside a clipped box. It mounts only once the card is near the
- * viewport, is inert and hidden from assistive tech (the card's link carries the name), and never throws.
- * The box clips and contains fixed-position children, so an overlay-like preview cannot cover the page.
+ * The real component at its real size; the small tiles of a phone show a part of a big one (gallery-fit.ts). It mounts when its turn comes,
+ * the tiles near the screen first, is inert and hidden from assistive tech (the tile's link carries the name), and never
+ * throws. The box has its height from the start and contains fixed-position children, so nothing moves when a preview
+ * arrives and none can cover the page.
  */
-export function ComponentThumbnail({slug, fallback, maxScale = .9, previewPolicy}: {slug: string; fallback?: string; maxScale?: number; previewPolicy?: PreviewPolicy}) {
-  const [ref, inView] = useInView<HTMLDivElement>();
-  const [state, setState] = useState<ThumbnailState>(actsOnMountPreview(slug, previewPolicy) ? 'static' : 'pending');
-  const [preview, setPreview] = useState<ReactNode>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const stage = stageRef.current;
-    const frame = stage?.closest<HTMLElement>('[data-thumbnail]');
-    if (!stage || !frame) return;
-    // Fit the natural preview with its padding before the transform is applied.
-    const fit = () => {
-      const scale = Math.min(maxScale, frame.clientWidth / stage.offsetWidth, frame.clientHeight / stage.offsetHeight);
-      stage.style.setProperty('--thumbnail-scale', String(scale));
-    };
-    fit();
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(fit);
-    observer.observe(frame);
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, [state, maxScale]);
+export function ComponentThumbnail({slug, job, fallback, previewPolicy, width, crop, poster}: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const isDrawn = useRef<(() => void) | null>(null);
+  const fit = useGalleryFit();
+  const [state, setState] = useState<ThumbnailState>('pending');
+  const [picture, setPicture] = useState<ReactNode>(null);
+  /** Counts, because the next picture can leave the state as it was. The queue waits for each one. */
+  const [drawings, setDrawings] = useState(0);
 
   useEffect(() => {
-    if (!inView || actsOnMountPreview(slug, previewPolicy)) return;
-    let active = true;
-    loadPreview(slug)
-      .then(module => {
-        if (!active) return;
-        if (module && typeof module.meta.preview === 'function') {
-          setPreview(module.meta.preview());
-          setState('ready');
-        } else setState('static');
-      })
-      .catch(() => { if (active) setState('failed'); });
-    return () => { active = false; };
-  }, [inView, slug, previewPolicy]);
+    const leave = waitForTurn(box.current!, {
+      load: () => loadPicture(slug, job, previewPolicy),
+      draw: next => new Promise(resolve => {
+        isDrawn.current = resolve;
+        startTransition(() => { setPicture(next); setState(next === null ? 'static' : 'ready'); setDrawings(count => count + 1); });
+      }),
+      fail: () => setState('failed'),
+    });
+    return () => { leave(); isDrawn.current?.(); };
+  }, [slug, job, previewPolicy]);
+  useEffect(() => { if (drawings > 0) isDrawn.current?.(); }, [drawings]);
 
-  const summary = fallback ? <RegistryText links={false}>{fallback}</RegistryText> : null;
-  return (
-    <div ref={ref} data-thumbnail={state} className="thumbnail site-grid" aria-hidden="true" inert>
-      {state === 'ready'
-        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{summary}</span>} onError={() => setState('failed')}><div ref={stageRef} className="thumbnail-stage"><PreviewStage>{preview}</PreviewStage></div></PreviewBoundary></KitProvider>
-        : <span className="thumbnail-fallback">{state === 'pending' ? null : summary}</span>}
-    </div>
-  );
+  const words = fallback ? <span className="gallery-words"><RegistryText links={false}>{fallback}</RegistryText></span> : null;
+  return <div
+    ref={box}
+    className="gallery-stage"
+    data-thumbnail={state}
+    data-crop={crop || undefined}
+    data-poster={poster}
+    data-width={width}
+    data-fill={width === FILL || undefined}
+    style={width ? {'--preview-width': `${width}px`} as CSSProperties : undefined}
+    aria-hidden="true"
+    inert
+  >
+    {state === 'ready'
+      ? <KitProvider><PreviewBoundary fallback={words} onError={() => setState('failed')}><div ref={fit} className="gallery-picture"><PreviewStage>{picture}</PreviewStage></div></PreviewBoundary></KitProvider>
+      : state === 'pending' ? null : words}
+  </div>;
 }

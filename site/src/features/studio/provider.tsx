@@ -54,6 +54,8 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  useEffect(()=>{const query=matchMedia('(prefers-color-scheme: dark)');const update=()=>{let saved:string|null=null;try{saved=localStorage.getItem('revido-kit-theme')}catch{}setTheme(saved==='dark'||saved==='light'?saved:query.matches?'dark':'light')};update();query.addEventListener('change',update);return ()=>query.removeEventListener('change',update)},[]);
  useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle('dark',theme==='dark')},[theme]);
  const [mounted,setMounted]=useState(false);const [generation,setGeneration]=useState<GenerationState>('connecting');const [prompt,setPromptState]=useState('');const [error,setError]=useState('');const [brand,setBrandState]=useState<BrandGuide|null>(null);const brandRef=useRef<BrandGuide|null>(null);
+ /** True once a page shows the builder. It is 2 MB of script, so no other page loads it. */
+ const [isWanted, setWanted] = useState(false);
  const [turns, setTurns] = useState<ChatTurn[]>([]);
  const [submitting, setSubmitting] = useState(false);
  const [starter, setStarter] = useState<StudioSeed>();
@@ -99,6 +101,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  }, [applyStarter, setPrompt]);
  const attach=useCallback((slot:HTMLElement,mode:Mode,initialSeed?:StudioSeed)=>{
    activeMode.current=mode;
+   setWanted(true);
    const active=controller.current;
    active?.setMode(mode);
    if(mode!=='share'&&!draftChoice.current){
@@ -118,7 +121,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
    const usesLocalStarterEdit = starter === 'projects' && quickProjectEdits.some(edit => edit.prompt === message);
    const instruction = [message, usesLocalStarterEdit ? '' : brandPromptSuffix(brandRef.current)].filter(Boolean).join('\n\n');
    if (Array.from(instruction).length > 2000) {
-     setError('Use at most 2,000 characters, including the brand guide.');
+     setError('Use at most 2,000 characters, including the notes of your theme.');
      return false;
    }
 
@@ -157,6 +160,9 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  }, [setPrompt, starter]);
  useEffect(()=>{
   try{const stored=JSON.parse(sessionStorage.getItem('revido-kit-draft')??'null') as {prompt?:unknown;expiresAt?:unknown}|null;if(stored&&typeof stored.prompt==='string'&&typeof stored.expiresAt==='number'&&stored.expiresAt>Date.now()){draft.current=stored.prompt;setPromptState(stored.prompt)}}catch{/* Storage is optional. */}
+ },[]);
+ useEffect(()=>{
+  if(!isWanted)return;
   const abort=new AbortController();const container=document.createElement('div');host.current=container;(currentSlot.current??parking.current)?.append(container);let owned:StudioController|null=null;
   const fork=()=>{
    draftChoice.current={explicit:true};inFlight.current=null;setTurns([]);setStarter(undefined);setSubmitting(false);setError('');setPrompt('');
@@ -206,7 +212,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
    }
   }
   void init();return ()=>{abort.abort();container.removeEventListener('revido:fork',fork);if(owned)unloadStudio(container);if(controller.current===owned)controller.current=null;container.remove();if(host.current===container)host.current=null};
- },[applyStarter,router,setPrompt]);
+ },[isWanted,applyStarter,router,setPrompt]);
  return <Context.Provider value={{theme,toggleTheme,mounted,generation,prompt,error,turns,submitting,starter,startFresh,setPrompt,submit,attach,park,brand,setBrand,setPreviewTheme,openLiveData}}>{children}<div ref={parking} hidden/></Context.Provider>;
 }
 export function useStudio(){const value=useContext(Context);if(!value)throw new Error('StudioProvider is required');return value}

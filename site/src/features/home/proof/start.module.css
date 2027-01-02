@@ -1,0 +1,31 @@
+.section{--bleed:clamp(8px,1.1vw,16px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3.4vw,52px);inline-size:100%;max-inline-size:var(--site-frame-width);justify-self:center;padding-inline:var(--bleed)}
+.section h2{padding-inline:calc(var(--inset) - var(--bleed));font:var(--type-display);letter-spacing:var(--track-display);text-wrap:balance}
+/* Three posters, each around the thing you need: their headings, cards and links stand on the same lines. */
+.ways{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,1.2vw,20px)}
+.way{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start;padding:clamp(20px,2vw,32px) clamp(12px,1.8vw,28px) clamp(16px,2vw,28px);border-radius:var(--site-round);background:var(--poster);color:var(--poster-ink)}
+.way[data-poster=coral]{--poster:var(--poster-coral);--poster-ink:var(--poster-coral-ink)}
+.way[data-poster=mint]{--poster:var(--poster-mint);--poster-ink:var(--poster-mint-ink)}
+.way[data-poster=cobalt]{--poster:var(--poster-cobalt);--poster-ink:var(--poster-cobalt-ink)}
+.words{display:grid;gap:10px;align-content:start;padding-inline:4px}
+.words h3{font:600 clamp(26px,2.3vw,34px)/1.1 var(--site-display-font);letter-spacing:var(--track-title)}
+.words p{max-inline-size:44ch;font-size:16px;line-height:1.5;text-wrap:pretty}
+.card{min-inline-size:0}
+.inside{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:start;align-content:start;padding:clamp(12px,1.2vw,18px)}
+.inside>*{min-inline-size:0;max-inline-size:100%}
+.inside>[role=grid]{inline-size:100%}
+.commands{display:flex;align-items:start;justify-content:space-between;gap:8px;inline-size:100%;min-inline-size:0;padding:12px 8px 12px 16px;border-radius:12px;background:var(--site-stage)}
+.commands pre{min-inline-size:0;font:500 14px/1.8 var(--font-mono),ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.commands span{display:block;padding-inline-start:2ch;text-indent:-2ch}
+.adds{display:grid;gap:10px;padding-inline:4px;font-size:15px;line-height:1.45}
+.adds h4{font-weight:600}
+.adds ul{display:grid;gap:8px}
+.adds li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.adds li::before{content:"+";color:var(--success);font-family:var(--font-mono);font-weight:600}
+.adds p{color:var(--foreground-secondary)}
+@media(min-width:1100px){
+  .ways{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr auto}
+  .way{grid-row:span 3;grid-template-rows:subgrid;align-content:stretch}
+  .way:is([data-poster=coral],[data-poster=cobalt]) .inside{block-size:100%;grid-template-rows:auto auto 1fr}
+  .adds{grid-template-rows:auto auto 1fr}
+  .adds p{align-self:end}
+}

@@ -10,13 +10,13 @@ test('searches components with an accessible empty state', async ({ page }) => {
   await expect(page.getByText('No components found.')).toBeVisible();
   await search.fill('');
   // Clearing brings the job sections back.
-  await expect(page.locator('aside[data-slot="sidebar"]').getByRole('button', { name: 'Take actions', exact: true })).toBeVisible();
+  await expect(page.locator('aside[data-slot="sidebar"]').getByRole('group', { name: 'Take actions', exact: true })).toBeVisible();
 });
 
 test('mobile navigation exposes component, example and documentation links', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'Open navigation' }).click();
   const navigation = page.getByRole('navigation', { name: 'Mobile navigation' });
   await expect(navigation.getByRole('link', { name: 'Components' })).toBeVisible();
   await navigation.getByRole('link', { name: 'Examples' }).click();
@@ -25,33 +25,46 @@ test('mobile navigation exposes component, example and documentation links', asy
 
 test('documentation explains setup and prototype scope honestly', async ({ page }) => {
   await page.goto('/docs');
-  await expect(page.getByRole('link', { name: 'public npm registry' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@revido-llc/kit');
-  await expect(page.getByRole('link', { name: /Get the Next.js starter/ })).toHaveAttribute('href', 'https://github.com/Revido-LLC/revido-kit-starter-public');
-  await expect(page.getByText('npm install --save-exact @revido-llc/kit@0.14.0', {exact:true})).toBeVisible();
-  await expect(page.getByText(/the local catalog may show upcoming APIs/i)).toBeVisible();
-  await expect(page.getByText('@revido-llc/kit/css', {exact:false}).first()).toBeVisible();
-  await expect(page.getByText('KitProvider', {exact:false}).first()).toBeVisible();
-  await expect(page.getByText(/synthetic/i)).toBeVisible();
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: 'public npm registry' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@revido/kit');
+  await expect(main.getByRole('link', { name: /Get the Next.js starter/ })).toHaveAttribute('href', 'https://github.com/Revido-LLC/revido-kit-starter-public');
+  // Only a build with a verified release names a version; any other says that it installs the public release.
+  await expect(main.getByRole('figure', { name: 'install command', exact: true }).locator('code')).toHaveText('npm install --save-exact @revido/kit\nnpx @revido/kit init');
+  await expect(main.getByText('A component on this site can be newer than that release.')).toBeVisible();
+  await expect(main.getByRole('figure', { name: 'global stylesheet', exact: true })).toContainText('@import "@revido/kit/css";');
+  await expect(main.getByRole('figure', { name: 'provider', exact: true })).toContainText('NextKitProvider');
+  await expect(main.getByText(/synthetic/i)).toBeVisible();
 });
 
 test('documentation tells AI agents where to read the Kit', async ({ page }) => {
-  await page.goto('/docs');
-  await expect(page.getByRole('heading', { name: 'Use the Kit with AI agents' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'llms.txt' })).toHaveAttribute('href', '/llms.txt');
-  await expect(page.getByText('Use with AI', { exact: false }).first()).toBeVisible();
+  await page.goto('/docs#coding-agents');
+  const agents = page.getByRole('region', { name: 'Use the Kit with AI agents' });
+  await expect(agents.getByRole('heading', { level: 2 })).toBeInViewport();
+  await expect(agents.getByRole('link', { name: 'llms.txt' })).toHaveAttribute('href', '/llms.txt');
+  await expect(agents.getByText('Use with AI', { exact: true })).toBeVisible();
+  await expect(agents.getByRole('figure', { name: 'prompt for your agent' })).toContainText('https://kit.revido.co/llms.txt');
 });
 
 test('the generation prompt has a visible keyboard focus indicator', async ({ page }) => {
   await page.goto('/build');
   const prompt = page.getByRole('textbox', { name: 'What page do you want to build?' });
-  const composer = page.locator('[data-slot="chat-composer-shell"]');
-  const idle = await composer.evaluate(el => getComputedStyle(el).boxShadow);
-  await page.getByRole('button',{name:'New chat'}).focus();
-  for (let i = 0; i < 20 && !(await prompt.evaluate(el => el === document.activeElement)); i++) {
+  /** The line of the field in the Kit's focus color, and a ring of at least 2px around it. */
+  const ring = () => prompt.evaluate(el => {
+    const probe = el.ownerDocument.body.appendChild(el.ownerDocument.createElement('i'));
+    probe.style.color = getComputedStyle(el).getPropertyValue('--ring');
+    const focusColor = getComputedStyle(probe).color;
+    probe.remove();
+    const {borderColor, boxShadow} = getComputedStyle(el);
+    const around = boxShadow.split(/,(?![^(]*\))/).filter(shadow => !shadow.includes('inset') && !/rgba\(0, 0, 0, 0\)/.test(shadow));
+    const widest = Math.max(0, ...around.map(shadow => Number(/(\S+)px$/.exec(shadow.trim())?.[1] ?? 0)));
+    return {line: borderColor === focusColor, ring: widest >= 2};
+  });
+  expect(await ring()).toEqual({line: false, ring: false});
+  for (let i = 0; i < 40 && !(await prompt.evaluate(el => el === document.activeElement)); i++) {
     await page.keyboard.press('Tab');
   }
   await expect(prompt).toBeFocused();
-  await expect.poll(()=>composer.evaluate(el=>getComputedStyle(el).boxShadow)).not.toBe(idle);
+  await expect.poll(ring).toEqual({line: true, ring: true});
 });
 
 test('page headings use the homepage display font at phone widths', async ({ page }) => {

@@ -193,21 +193,42 @@ it('keeps the focus when the live part draws itself twice', async () => {
   expect(document.activeElement).toBe(box.querySelector('input'));
 });
 
-/** As the text of a tab: it takes the focus only until it is known that there is something in it to go to. */
+/** As the text of a tab with a link in it: it takes the focus as it is drawn, and in the live part the link does. */
 function Panel() {
-  const [isStop, setStop] = useState(true);
-  useLayoutEffect(() => setStop(false), []);
-  return createElement('div', null, createElement('button', {type: 'button'}, 'Another'), createElement('div', {role: 'tabpanel', 'aria-label': 'Text', tabIndex: isStop ? 0 : undefined}, 'Words'));
+  return createElement('div', null, createElement('button', {type: 'button'}, 'Another'), createElement('div', {role: 'tabpanel', 'aria-label': 'Text', tabIndex: isDrawing ? 0 : undefined}, 'Words'));
+}
+async function onPanel() {
+  isDrawing = true;
+  const drawn = serverDrawn(Panel);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelector<HTMLElement>('[role=tabpanel]')!.focus());
+  return {box, arrive};
 }
 
 it('stays on the text of a tab that is no stop any more', async () => {
-  const {box, arrive} = await serverDrawn(Panel);
-  act(() => box.querySelector<HTMLElement>('[role=tabpanel]')!.focus());
+  const {box, arrive} = await onPanel();
   await arrive();
   const panel = box.querySelector<HTMLElement>('[role=tabpanel]')!;
   expect(document.activeElement).toBe(panel);
+  // Somebody who leaves it for nothing on the page is not called back.
   act(() => panel.blur());
   expect(panel.hasAttribute('tabindex')).toBe(false);
+  panel.parentElement!.append(document.createElement('p'));
+  await settle();
+  expect(document.activeElement).toBe(document.body);
+});
+
+it('does not try again and again on something hidden', async () => {
+  const {box, arrive} = await onPanel();
+  const focus = vi.spyOn(HTMLElement.prototype, 'focus').mockImplementation(() => undefined);
+  await arrive();
+  await settle();
+  // The text, the control beside it and the part itself, and not again after that.
+  expect(focus.mock.calls.length).toBeGreaterThan(0);
+  expect(focus.mock.calls.length).toBeLessThan(8);
+  expect(box.querySelector('[role=tabpanel]')!.hasAttribute('tabindex')).toBe(false);
+  focus.mockRestore();
 });
 
 it('leaves somebody alone who takes the focus away from the part', async () => {

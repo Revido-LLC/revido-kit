@@ -8,7 +8,8 @@ export function focusPlace(place: HTMLElement) {
   if (!isOurs) return;
   // Something hidden takes no focus, and then it keeps nothing of this.
   if (document.activeElement !== place) place.removeAttribute('tabindex');
-  else place.addEventListener('blur', () => place.removeAttribute('tabindex'), {once: true});
+  // React can give it a `tabindex` of its own meanwhile, and that one stays.
+  else place.addEventListener('blur', () => {if (place.getAttribute('tabindex') === '-1') place.removeAttribute('tabindex');}, {once: true});
 }
 
 /**

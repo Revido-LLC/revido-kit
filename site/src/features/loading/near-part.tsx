@@ -79,35 +79,45 @@ function keepFocus(root: HTMLElement, {place, around}: Focused) {
   const isNowhere = () => !document.activeElement || document.activeElement === document.body;
   let given: Element | null = null;
   let isBeside = false;
+  /** What got a `tabindex` from `focusPlace`, which goes again with the focus. */
+  const placed = new Set<Node>([root]);
   /** Somebody who went on is not called back: the focus is elsewhere, or they took it from something that is still there. */
-  const hasLeft = () => isNowhere() ? given === root || given instanceof HTMLElement && !isGone(given) : document.activeElement !== given;
+  const hasLeft = () => isNowhere() ? given instanceof HTMLElement && (placed.has(given) ? given.isConnected : !isGone(given)) : document.activeElement !== given;
   const look = () => {
     if (performance.now() > until || !root.isConnected || hasLeft()) return stop();
     if (!isNowhere() && !isBeside) return;
     const target = elementAt(root, place);
     target?.focus({preventScroll: true});
     // The text of a tab could take the focus where it was drawn, and can no longer once it has a link of its own.
-    if (target && document.activeElement !== target && !target.matches(':disabled')) focusPlace(target);
+    if (target && document.activeElement !== target && !target.matches(':disabled')) {
+      placed.add(target);
+      focusPlace(target);
+    }
     isBeside = !target || document.activeElement !== target;
     given = isBeside && isNowhere() ? focusBeside(root, around) : document.activeElement;
   };
-  // A key press was meant for the control that is not there yet, never for the one beside it.
-  const hush = (event: KeyboardEvent) => {
-    if (!isBeside || document.activeElement !== given || event.key !== 'Enter' && event.key !== ' ') return;
+  // A press was meant for the control that is not there yet, never for the one beside it. A screen reader sends a click
+  // without a key; with a pointer this is over before the click. The presses that are made up for the live part go through.
+  const hush = (event: KeyboardEvent | MouseEvent) => {
+    if (!isBeside || document.activeElement !== given) return;
+    if ('key' in event ? event.key !== 'Enter' && event.key !== ' ' : !event.isTrusted || given === root || !given?.contains(event.target as Node)) return;
     event.preventDefault();
     // The Kit's buttons listen to the key itself.
     event.stopPropagation();
   };
-  const watch = new MutationObserver(look);
+  // Its own changes are no news: on something hidden, which takes no focus, they would go on without an end.
+  const watch = new MutationObserver(changes => {if (changes.some(({target, attributeName}) => attributeName !== 'tabindex' || !placed.has(target))) look();});
   const stop = () => {
     watch.disconnect();
     clearTimeout(timer);
     root.removeEventListener('keydown', hush, true);
+    root.removeEventListener('click', hush, true);
     window.removeEventListener('pointerdown', stop, true);
   };
   const timer = setTimeout(stop, PATIENCE);
   watch.observe(root, {childList: true, subtree: true, attributes: true, attributeFilter: ['tabindex', 'disabled']});
   root.addEventListener('keydown', hush, true);
+  root.addEventListener('click', hush, true);
   // A press on plain text moves the focus nowhere, and nothing else tells that somebody went on.
   window.addEventListener('pointerdown', stop, true);
   look();
